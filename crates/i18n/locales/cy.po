@@ -4376,3 +4376,43 @@ msgstr "Chwiliwch y gosodiadau…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Nid oes gosodiad yn cyfateb."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Dangos y bin sbwriel"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Nodiadau rhyddhau"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Ail-lwytho'r coffr"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Dewis fformat y nodiadau dyddiol"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Agor y ddewislen cyd-destun"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Dangos troednodiadau"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Dim troednodiadau"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Dewiswch fformat…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Ychwanegu bysell frys"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Ychwanegu bysell frys"

@@ -4364,3 +4364,43 @@ msgstr "Bilatu ezarpenetan…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ez dago bat datorren ezarpenik."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Erakutsi zakarrontzia"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Bertsio-oharrak"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Birkargatu kutxa gotorra"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Aukeratu eguneroko oharren formatua"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Ireki laster-menua"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Erakutsi oin-oharrak"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Ez dago oin-oharrik"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Aukeratu formatu bat…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Gehitu lasterbidea"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Gehitu lasterbidea"

@@ -4362,3 +4362,43 @@ msgstr "Որոնեք կարգավորումներում…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ոչ մի կարգավորում չի համապատասխանում։"
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Ցույց տալ աղբարկղը"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Թողարկման նշումներ"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Վերաբեռնել պահոցը"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Ընտրել օրագրային նշումների ձևաչափը"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Բացել համատեքստային ընտրացանկը"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Ցույց տալ ծանոթագրությունները"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Ծանոթագրություններ չկան"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Ընտրեք ձևաչափ…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Ավելացնել դյուրանցում"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Ավելացնել դյուրանցում"

@@ -4367,3 +4367,43 @@ msgstr "Hanapin sa mga setting…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Walang tumutugmang setting."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Ipakita ang basurahan"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Mga tala ng release"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "I-reload ang vault"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Piliin ang format ng pang-araw-araw na tala"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Buksan ang context menu"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Ipakita ang mga footnote"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Walang footnote"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Pumili ng format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Magdagdag ng hotkey"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Magdagdag ng hotkey"

@@ -4344,3 +4344,43 @@ msgstr "설정 검색…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "일치하는 설정이 없습니다."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "휴지통 표시"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "릴리스 노트"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "보관함 다시 불러오기"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "일일 노트 형식 선택"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "컨텍스트 메뉴 열기"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "각주 표시"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "각주 없음"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "형식 선택…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "단축키 추가"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "단축키 추가"

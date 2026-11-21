@@ -4365,3 +4365,43 @@ msgstr "Pretražite postavke…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Nijedna postavka ne odgovara."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Prikaži smeće"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Napomene o izdanju"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Ponovo učitaj trezor"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Odaberi format dnevnih bilješki"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Otvori kontekstni meni"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Prikaži fusnote"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Nema fusnota"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Odaberite format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Dodaj prečicu"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Dodaj prečicu"

@@ -4371,3 +4371,43 @@ msgstr "Fittex fis-settings…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "L-ebda setting ma jaqbel."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Uri l-iskart"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Noti tar-rilaxx"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Erġa' tella' l-kaxxaforti"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Agħżel il-format tan-noti tal-jum"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Iftaħ il-menu tal-kuntest"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Uri n-noti ta' qiegħ il-paġna"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "L-ebda nota ta' qiegħ il-paġna"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Agħżel format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Żid hotkey"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Żid hotkey"

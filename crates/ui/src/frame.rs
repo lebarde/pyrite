@@ -221,6 +221,8 @@ impl App {
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
             && self.help.is_none()
+            && self.release_notes.is_none()
+            && !self.editor.caret_menu.is_open()
             && self.table_picker.is_none()
             && self.history.is_none()
             && !self.agent_window)
@@ -400,6 +402,7 @@ impl App {
                 },
                 RightView::Properties => self.properties.show(ui, look, s),
                 RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
+                RightView::Footnotes => panels::footnotes(ui, look, s),
                 RightView::LocalGraph => {
                     *graph_ask = self.side_graph.show_side(ui, look, s);
                     None
@@ -542,6 +545,7 @@ impl App {
         self.palette(ctx);
         self.settings_window(ctx);
         self.help_window(ctx);
+        self.release_notes_window(ctx);
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
         self.download_dialog(ctx);

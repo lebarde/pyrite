@@ -18,7 +18,7 @@ pub const TARGET: &str = "Obsidian 1.15.1";
 /// The parity percentage may never fall below this. Raise it when you close gaps. It only falls
 /// when the owner widens the objectives: on 2026-11-09 (gap #22, a wider catalog), and on
 /// 2026-11-20 (the target moved from 1.8.10 to 1.15.1), to this.
-pub const PARITY_FLOOR: f64 = 88.9;
+pub const PARITY_FLOOR: f64 = 91.7;
 
 /// `Area|Group|Feature|command id`. The rows at the end, from `Highlight Colours` on, came with
 /// the move to 1.15.1 (2026-11-20): what Obsidian gained after 1.8.10, and what observing 1.15.1's
@@ -289,7 +289,6 @@ File|Vault|Open the Sandbox Vault|vault.openSandbox
 File|Settings|Default File to Open|files.setDefaultFile
 File|Settings|Delete a Note's Attachments with It|files.setDeleteAttachments
 Links|Navigation|Backlinks at the Foot of the Note|link.setBacklinksInDocument
-Links|URI|Append or Prepend under a Heading|uri.appendHeading
 Links|URI|Unique Note by URI|uri.unique
 Links|URI|Choose a Vault by URI|uri.chooseVault
 Bookmarks|Edit|Bookmark a Heading|bookmark.addHeading
@@ -316,9 +315,10 @@ Tools|Notes|Insert a Unique Note Link|tools.insertUniqueLink
 Tools|Daily Notes|Daily Note Format Picker|tools.pickDailyFormat
 ";
 
-/// What the coverage doesn't count: services that wait for the owner's decision, and any feature
-/// Obsidian gains after the target ([`TARGET`]). `Area|Group|Feature|planned command id|since`,
-/// the version it came with, or `service`. When one gets its command, it moves to [`CATALOG`] or
+/// What the coverage doesn't count: services that wait for the owner's decision, features the
+/// owner declined, and any feature Obsidian gains after the target ([`TARGET`]).
+/// `Area|Group|Feature|planned command id|since`: the version it came with, `service`, or
+/// `declined`. When one gets its command, it moves to [`CATALOG`] or
 /// is removed (a test says so). Details: docs/obsidian-inventory.md.
 pub const LATER: &str = "\
 Services|Owner's Decision|Sync|sync.start|service
@@ -330,6 +330,7 @@ Services|Owner's Decision|Import from Other Apps|tools.import|service
 Services|Owner's Decision|Web Clipper|tools.webClipper|service
 Services|Owner's Decision|Mobile Apps|app.mobile|service
 Services|Owner's Decision|Download a Note's Attachments|file.downloadAttachments|service
+Links|Owner's Decision|Append or Prepend under a Heading by URI|uri.appendHeading|declined
 ";
 
 /// Catalog entries: (area, group, feature, id).
@@ -429,7 +430,7 @@ pub fn markdown(reg: &Registry) -> String {
         out.push('\n');
     }
     out.push_str("## Later\n\n");
-    out.push_str("Not counted above: services that wait for the owner, and what Obsidian gains after the target ");
+    out.push_str("Not counted above: services that wait for the owner, features the owner declined, and what Obsidian gains after the target ");
     out.push_str("([obsidian-inventory.md](obsidian-inventory.md)).\n\n");
     out.push_str("| Area | Group | Feature | Planned id | Since |\n|---|---|---|---|---|\n");
     for (area, group, feature, id, since) in later() {

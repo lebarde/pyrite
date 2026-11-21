@@ -4365,3 +4365,43 @@ msgstr "Търсете в настройките…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Няма съвпадаща настройка."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Показване на кошчето"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Бележки по изданието"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Презареждане на хранилището"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Избор на формат на дневните бележки"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Отваряне на контекстното меню"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Показване на бележките под линия"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Няма бележки под линия"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Изберете формат…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Добавяне на клавишна комбинация"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Добавяне на клавишна комбинация"

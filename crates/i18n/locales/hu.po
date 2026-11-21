@@ -4363,3 +4363,43 @@ msgstr "Keressen a beállításokban…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Egyik beállítás sem egyezik."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Kuka megjelenítése"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Kiadási megjegyzések"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "A széf újratöltése"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Napi jegyzetek formátumának kiválasztása"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Helyi menü megnyitása"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Lábjegyzetek megjelenítése"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Nincsenek lábjegyzetek"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Válasszon formátumot…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Billentyűparancs hozzáadása"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Billentyűparancs hozzáadása"

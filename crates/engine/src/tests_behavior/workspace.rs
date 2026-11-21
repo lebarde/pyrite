@@ -625,6 +625,42 @@ fn a_hotkey_used_elsewhere_is_taken_only_when_asked() {
     assert_eq!(s.by_shortcut("Mod+Shift+P").map(|c| c.id), Some("workspace.commandPalette"));
 }
 
+/// A command can have several keys (Obsidian 1.15's several hotkeys): one added runs it beside
+/// its own; a key added to another command leaves the first; its own key taken off, an added
+/// one takes its place; at most four are added.
+#[test]
+fn a_command_has_several_keys() {
+    let mut s = session("x");
+    let add = |s: &mut Session, command: &str, key: &str, replace: bool| {
+        s.run("hotkeys.add", &json!({"command": command, "key": key, "replace": replace}))
+    };
+    let r = add(&mut s, "format.bold", "Mod+Alt+B", false).unwrap();
+    assert_eq!((r["key"].clone(), r["more"].clone()), (json!("Mod+B"), json!(["Mod+Alt+B"])));
+    assert_eq!(s.by_shortcut("Mod+Alt+B").map(|c| c.id), Some("format.bold"));
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+    assert!(add(&mut s, "format.italic", "Mod+Alt+B", false).is_err(), "bold has it");
+    add(&mut s, "format.italic", "Mod+Alt+B", true).unwrap();
+    assert_eq!(s.by_shortcut("Mod+Alt+B").map(|c| c.id), Some("format.italic"));
+    assert!(s.added_keys("format.bold").is_empty());
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"), "bold keeps its own");
+    assert!(add(&mut s, "format.bold", "K", false).is_err(), "not a key");
+
+    // Its own key off: the one added takes its place.
+    s.run("hotkeys.set", &json!({"command": "format.italic", "key": ""})).unwrap();
+    let italic = s.registry().get("format.italic").unwrap().clone();
+    assert_eq!(s.shortcut(&italic), "Mod+Alt+B");
+    assert!(s.added_keys("format.italic").is_empty());
+
+    for key in ["F6", "F8", "F9", "Mod+Alt+Shift+Y"] {
+        add(&mut s, "format.bold", key, true).unwrap();
+    }
+    assert!(add(&mut s, "format.bold", "Mod+Alt+Shift+U", true).is_err(), "four at most");
+    s.run("hotkeys.add", &json!({"command": "format.bold", "key": "F8", "remove": true})).unwrap();
+    assert_eq!(s.added_keys("format.bold"), ["F6", "F9", "Mod+Alt+Shift+Y"]);
+    assert!(s.by_shortcut("F8").is_none_or(|c| c.id != "format.bold"));
+    assert!(s.run("hotkeys.add", &json!({"command": "format.bold", "key": "F8", "remove": true})).is_err());
+}
+
 /// Typing and the window keep their keys.
 #[test]
 fn some_keys_and_commands_are_not_given() {
@@ -931,4 +967,63 @@ fn the_settings_are_searched() {
     let found = crate::cmd::settings::matching(&description, "ECRAN", french);
     assert_eq!(found.len(), 1);
     assert_eq!(found[0].1["id"], json!("restoreTabs"));
+}
+
+/// Help's other commands: the release notes read from the changelog; the vault read again
+/// from the disk, its tabs as they were, what changed behind Pyrite's back showing.
+#[test]
+fn the_release_notes_show_and_the_vault_reloads() {
+    let r = Session::new(Document::new()).run("app.releaseNotes", &json!({"count": 2})).unwrap();
+    let notes = r["notes"].as_array().unwrap();
+    assert_eq!(notes.len(), 2);
+    assert_eq!(notes[0]["date"].as_str().unwrap().len(), 10);
+    assert!(!notes[0]["text"].as_str().unwrap().contains("**"));
+
+    assert!(Session::new(Document::new()).run("app.reload", &json!({})).is_err(), "no vault");
+    let (dir, mut s) = temp_vault("reload");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("B.md"), "beta").unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    s.run("text.insert", &json!({"text": "mine "})).unwrap();
+    std::fs::write(dir.join("A.md"), "alpha, changed elsewhere").unwrap();
+    std::fs::write(dir.join("C.md"), "new").unwrap();
+    s.run("app.reload", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "B"]);
+    assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "mine beta", "saved first");
+    assert!(!s.tab.dirty);
+    assert!(s.graph.notes().count() >= 3, "the new note is indexed");
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "alpha, changed elsewhere");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The trash shown in the file manager: the folder deleted files go to, as the setting says.
+#[test]
+fn the_trash_is_shown() {
+    let (dir, mut s) = temp_vault("show-trash");
+    std::fs::write(dir.join("Gone.md"), "bye").unwrap();
+    s.run("files.setDeletedLocation", &json!({"location": "vault"})).unwrap();
+    assert!(s.run("files.showTrash", &json!({})).is_err(), "nothing deleted yet");
+    s.run("file.delete", &json!({"path": "Gone.md"})).unwrap();
+    let r = s.run("files.showTrash", &json!({})).unwrap();
+    assert!(r["folder"].as_str().unwrap().ends_with(".trash"), "{r}");
+    s.run("files.setDeletedLocation", &json!({"location": "permanent"})).unwrap();
+    assert!(s.run("files.showTrash", &json!({})).is_err(), "deleted for good");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The footnotes view lists the note's footnotes as Reading view numbers them; the context
+/// menu opens at the caret only where a note's text shows.
+#[test]
+fn the_footnotes_are_listed_and_the_menu_opens_at_the_caret() {
+    let mut s = session("Second[^b] then first[^a].\n\n[^a]: Alpha note.\n[^b]: Beta note.\n[^c]: Unused.");
+    let r = s.run("workspace.showFootnotes", &json!({})).unwrap();
+    assert!(s.workspace.right_sidebar && s.workspace.right_view == crate::RightView::Footnotes);
+    let notes = r["footnotes"].as_array().unwrap();
+    let shown: Vec<_> = notes.iter().map(|n| (n["number"].clone(), n["text"].clone(), n["line"].clone())).collect();
+    assert_eq!(shown, [(json!(1), json!("Beta note."), json!(3)), (json!(2), json!("Alpha note."), json!(2))]);
+    assert!(s.run("editor.contextMenu", &json!({})).is_ok());
+    s.run("graph.open", &json!({})).unwrap();
+    assert!(s.run("editor.contextMenu", &json!({})).is_err(), "the graph has no caret");
 }

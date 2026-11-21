@@ -125,6 +125,22 @@ pub enum Action {
     ReplaceWord(Selection, String),
 }
 
+/// The context menu opened at the caret from the keyboard.
+#[derive(Default)]
+pub struct CaretMenu {
+    /// Asked for: it opens at the next frame, where the caret shows.
+    pub open: bool,
+    /// Where it shows, while it is open.
+    at: Option<Pos2>,
+}
+
+impl CaretMenu {
+    /// Whether it is showing.
+    pub fn is_open(&self) -> bool {
+        self.at.is_some()
+    }
+}
+
 /// Editor state kept between frames.
 #[derive(Default)]
 pub struct Editor {
@@ -138,6 +154,8 @@ pub struct Editor {
     properties_height: f32,
     /// Bring the caret into view at the next frame.
     pub reveal: bool,
+    /// The context menu opened from the keyboard, at the caret (`editor.contextMenu`).
+    pub caret_menu: CaretMenu,
     /// Focus Mode: paragraphs other than the caret's are dimmed (`--focus-dim`, an opacity).
     pub dim: bool,
     /// Focus Mode: the caret's line is kept in the middle of the view (typewriter scrolling).
@@ -391,6 +409,9 @@ impl Editor {
                     self.caret(ui, &lines, view, content, &editor_style);
                 }
                 self.mouse(ui, look, s, &resp, &lines, &st, view, mode, &at, &mut asked);
+                if view.active {
+                    self.caret_menu(ui, look, s, &lines, view, &mut asked);
+                }
                 self.lines = lines;
             },
         );
@@ -1050,6 +1071,45 @@ impl Editor {
                 *asked = Some(Action::Run(id, params));
             }
         });
+    }
+
+    /// The context menu opened from the keyboard (`editor.contextMenu`): the right click's menu,
+    /// under the caret; a choice, Escape or a click elsewhere closes it.
+    fn caret_menu(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        lines: &[Line],
+        view: View<'_>,
+        asked: &mut Option<Action>,
+    ) {
+        if std::mem::take(&mut self.caret_menu.open) {
+            let focus = view.sel.focus;
+            self.caret_menu.at = lines.iter().find(|l| l.block == focus.block).map(|line| {
+                let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
+                line.caret_rect(text, focus.off).left_bottom()
+            });
+        }
+        let Some(p) = self.caret_menu.at else { return };
+        let ctx = ui.ctx().clone();
+        let area = egui::Area::new(ui.id().with("caret-menu"))
+            .order(egui::Order::Foreground)
+            .fixed_pos(p)
+            .show(&ctx, |ui| egui::Frame::menu(ui.style()).show(ui, |ui| crate::menu::editor(ui, look, s)).inner);
+        if let Some((id, params)) = area.inner {
+            *asked = Some(Action::Run(id, params));
+            self.caret_menu.at = None;
+            return;
+        }
+        // A click let go elsewhere (a submenu's row answers above, on that same frame).
+        let elsewhere = ctx.input(|i| {
+            i.pointer.any_released() && i.pointer.interact_pos().is_some_and(|q| !area.response.rect.contains(q))
+        });
+        let escape = ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+        if elsewhere || escape {
+            self.caret_menu.at = None;
+        }
     }
 
     /// Dragging the selection: a press inside it starts it, the place it would land shows as

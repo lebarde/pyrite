@@ -4362,3 +4362,43 @@ msgstr "ابحث في الإعدادات…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "لا يطابق أي إعداد."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "إظهار سلة المحذوفات"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "ملاحظات الإصدار"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "إعادة تحميل الخزنة"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "اختيار تنسيق الملاحظات اليومية"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "فتح قائمة السياق"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "إظهار الحواشي السفلية"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "لا توجد حواشٍ سفلية"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "اختر تنسيقًا…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "إضافة مفتاح اختصار"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "إضافة مفتاح اختصار"

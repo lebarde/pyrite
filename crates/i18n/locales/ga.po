@@ -4375,3 +4375,43 @@ msgstr "Cuardaigh na socruithe…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Níl socrú ar bith comhoiriúnach."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Taispeáin an bosca bruscair"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Nótaí eisiúna"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Athlódáil an cruinneachán"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Roghnaigh formáid na nótaí laethúla"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Oscail an roghchlár comhthéacs"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Taispeáin fonótaí"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Níl fonótaí ann"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Roghnaigh formáid…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Cuir aicearra leis"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Cuir aicearra leis"

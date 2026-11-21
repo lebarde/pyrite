@@ -461,6 +461,31 @@ impl App {
         }
     }
 
+    /// The release notes (`app.releaseNotes`): what each day brought, most recent first.
+    pub(crate) fn release_notes_window(&mut self, ctx: &egui::Context) {
+        let Some(notes) = self.release_notes.as_ref() else { return };
+        let mut open = !ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
+        let version = at(notes, "version").as_str().unwrap_or("");
+        let rows = at(notes, "notes").as_array().cloned().unwrap_or_default();
+        egui::Window::new(tr("Release Notes")).open(&mut open).collapsible(false).default_size([560.0, 480.0]).show(
+            ctx,
+            |ui| {
+                ui.strong(format!("Pyrite {version}"));
+                ui.add_space(4.0);
+                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                    for row in &rows {
+                        ui.label(egui::RichText::new(at(row, "date").as_str().unwrap_or("")).weak());
+                        ui.label(at(row, "text").as_str().unwrap_or(""));
+                        ui.add_space(8.0);
+                    }
+                });
+            },
+        );
+        if !open {
+            self.release_notes = None;
+        }
+    }
+
     /// Do what a `window.*` command asked of the window.
     pub(crate) fn window_request(&mut self, ctx: &egui::Context) {
         let Some(r) = self.session.window_request.take() else { return };

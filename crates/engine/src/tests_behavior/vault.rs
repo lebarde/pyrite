@@ -908,3 +908,22 @@ fn a_notes_own_attachments_go_with_it() {
     assert!(dir.join("img/shared.png").exists(), "another note names it");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The daily notes' format chosen among common ones, each shown with the name it gives that
+/// day; a format of one's own is offered first, as it is.
+#[test]
+fn the_daily_format_is_picked_from_examples() {
+    let (dir, mut s) = temp_vault("daily-format");
+    let r = s.run("tools.pickDailyFormat", &json!({"now": "2026-11-21"})).unwrap();
+    let (formats, labels) = (r["formats"].as_array().unwrap(), r["labels"].as_array().unwrap());
+    assert_eq!(formats.len(), labels.len());
+    assert_eq!(formats[0], json!("YYYY-MM-DD"));
+    assert_eq!(labels[0], json!("YYYY-MM-DD — 2026-11-21"));
+    assert!(labels.contains(&json!("YYYY/MM/YYYY-MM-DD — 2026/11/2026-11-21")));
+    s.run("tools.pickDailyFormat", &json!({"format": "DD-MM-YYYY"})).unwrap();
+    assert_eq!(s.options.daily_format, "DD-MM-YYYY");
+    s.run("tools.setDailyNote", &json!({"format": "YY.MM.DD"})).unwrap();
+    let r = s.run("tools.pickDailyFormat", &json!({"now": "2026-11-21"})).unwrap();
+    assert_eq!((r["formats"][0].clone(), r["labels"][0].clone()), (json!("YY.MM.DD"), json!("YY.MM.DD — 26.11.21")));
+    let _ = std::fs::remove_dir_all(&dir);
+}

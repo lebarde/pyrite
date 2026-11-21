@@ -118,6 +118,7 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
             ("workspace.showProperties", v == RightView::Properties),
             ("workspace.showOutgoing", v == RightView::Outgoing),
             ("workspace.showLocalGraph", v == RightView::LocalGraph),
+            ("workspace.showFootnotes", v == RightView::Footnotes),
         ],
     )
 }
@@ -650,6 +651,28 @@ pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
             let indent = 12.0 * f32::from(level.saturating_sub(top));
             if row(ui, look, BACKLINKS, classes, indent, text, "", None).clicked() {
                 ask = Some(Ask::Caret(*block));
+            }
+        }
+    });
+    ask
+}
+
+/// The footnotes pane: the open note's footnotes, numbered as Reading view numbers them, each
+/// with its text; a click goes to its definition.
+pub fn footnotes(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    let notes = pyrite_engine::cmd::document::footnotes(&s.tab.doc);
+    if notes.is_empty() {
+        hint(ui, look, BACKLINKS, "No footnotes");
+        return None;
+    }
+    let caret = s.tab.sel.focus.block;
+    let mut ask = None;
+    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        for n in &notes {
+            let classes: &[&str] = if n.line == caret { &["note", "is-active"] } else { &["note"] };
+            let text = if n.text.is_empty() { n.label.as_str() } else { n.text.as_str() };
+            if row(ui, look, BACKLINKS, classes, 0.0, &format!("{}. {text}", n.number), "", None).clicked() {
+                ask = Some(Ask::Caret(n.line));
             }
         }
     });

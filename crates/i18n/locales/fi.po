@@ -4365,3 +4365,43 @@ msgstr "Hae asetuksista…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Mikään asetus ei vastaa."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Näytä roskakori"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Julkaisutiedot"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Lataa holvi uudelleen"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Valitse päivän muistiinpanojen muoto"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Avaa pikavalikko"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Näytä alaviitteet"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Ei alaviitteitä"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Valitse muoto…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Lisää pikanäppäin"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Lisää pikanäppäin"

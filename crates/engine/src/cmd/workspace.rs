@@ -179,6 +179,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("workspace.showLocalGraph", "Show Local Graph", "View › Sidebars", show_local_graph)
             .keeps_document(),
+        CommandSpec::new("editor.contextMenu", "Open the Context Menu", "Edit", |_: &mut Session, _: NoParams| {
+            Ok(json!({}))
+        })
+        .note("the menu a right click opens, at the caret, for the keyboard")
+        .shows(Shows::CaretMenu)
+        .when(shows_a_note)
+        .keeps_document(),
+        CommandSpec::new("workspace.showFootnotes", "Show Footnotes", "View › Sidebars", show_footnotes)
+            .note("the open note's footnotes in the right panel, numbered as Reading view numbers them; a click goes to one")
+            .keeps_document(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
             .note("a new pane beside the focused one, with a new tab; at most 16 panes")
             .keeps_document(),
@@ -630,6 +640,24 @@ fn show_properties(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn show_local_graph(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::LocalGraph)
+}
+
+/// The active tab shows a note's text (not a graph, a canvas, a base or a medium).
+fn shows_a_note(s: &Session) -> Option<&'static str> {
+    let t = &s.tab;
+    if t.graph_view.is_some() || t.canvas.is_some() || t.base.is_some() || t.media.is_some() {
+        Some("the tab shows no note")
+    } else {
+        None
+    }
+}
+
+fn show_footnotes(s: &mut Session, _: NoParams) -> CmdResult {
+    let mut r = right(s, crate::RightView::Footnotes)?;
+    if let Some(o) = r.as_object_mut() {
+        o.insert("footnotes".into(), json!(super::document::footnotes(&s.tab.doc)));
+    }
+    Ok(r)
 }
 
 fn split_open(s: &Session) -> Option<&'static str> {

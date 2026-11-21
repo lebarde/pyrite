@@ -4364,3 +4364,43 @@ msgstr "Meklējiet iestatījumos…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Neviens iestatījums neatbilst."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Rādīt atkritni"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Laidiena piezīmes"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Pārlādēt glabātuvi"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Izvēlēties dienas piezīmju formātu"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Atvērt konteksta izvēlni"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Rādīt vēres"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Nav vēru"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Izvēlieties formātu…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Pievienot īsinājumtaustiņu"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Pievienot īsinājumtaustiņu"

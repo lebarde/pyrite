@@ -4365,3 +4365,43 @@ msgstr "Căutați în setări…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Nicio setare nu se potrivește."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Arată coșul de gunoi"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Note de lansare"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Reîncarcă seiful"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Alege formatul notelor zilnice"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Deschide meniul contextual"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Arată notele de subsol"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Nicio notă de subsol"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Alegeți un format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Adaugă o comandă rapidă"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Adaugă o comandă rapidă"

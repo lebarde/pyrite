@@ -4355,3 +4355,43 @@ msgstr "Cari dalam tetapan…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Tiada tetapan yang sepadan."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Paparkan tong sampah"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Nota keluaran"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Muat semula brankas"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Pilih format nota harian"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Buka menu konteks"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Paparkan nota kaki"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Tiada nota kaki"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Pilih format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Tambah pintasan"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Tambah pintasan"

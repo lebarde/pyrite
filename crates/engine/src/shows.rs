@@ -17,6 +17,8 @@ pub enum Shows {
     SettingsSearch,
     /// The answer opens as the help page.
     Help,
+    /// The answer's `notes` open as the release notes.
+    ReleaseNotes,
     /// The agents' window opens.
     Agents,
     /// The answer's snapshots open, to read one and put it back.
@@ -36,6 +38,8 @@ pub enum Shows {
     Title,
     /// The answer shows in a popover at the caret (a page preview).
     Popover,
+    /// The note's context menu opens at the caret, as a right click there would open it.
+    CaretMenu,
     /// When none of these parameters is given, the window asks for them with its own dialog
     /// instead of running the command.
     Asks(&'static [&'static str], Dialog),
@@ -76,6 +80,8 @@ pub enum List {
     Bookmarks,
     /// The saved layouts (`layouts`).
     Layouts,
+    /// Formats of a name by the date (`formats`).
+    Formats,
 }
 
 impl List {
@@ -91,6 +97,7 @@ impl List {
             List::Folders => "folders",
             List::Bookmarks => "bookmarks",
             List::Layouts => "layouts",
+            List::Formats => "formats",
         }
     }
 }

@@ -4357,3 +4357,43 @@ msgstr "Søk i innstillingene…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ingen innstilling passer."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Vis papirkurven"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Versjonsmerknader"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Last inn hvelvet på nytt"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Velg format for dagsnotater"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Åpne hurtigmenyen"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Vis fotnoter"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Ingen fotnoter"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Velg et format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Legg til hurtigtast"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Legg til hurtigtast"

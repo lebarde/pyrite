@@ -4362,3 +4362,43 @@ msgstr "Leitaðu í stillingum…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Engin stilling passar."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Sýna ruslafötuna"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Útgáfupunktar"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Endurhlaða hvelfingu"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Velja snið dagbókarfærslna"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Opna samhengisvalmynd"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Sýna neðanmálsgreinar"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Engar neðanmálsgreinar"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Veldu snið…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Bæta við flýtilykli"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Bæta við flýtilykli"

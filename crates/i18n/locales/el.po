@@ -4368,3 +4368,43 @@ msgstr "Αναζητήστε στις ρυθμίσεις…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Καμία ρύθμιση δεν ταιριάζει."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Εμφάνιση κάδου απορριμμάτων"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Σημειώσεις έκδοσης"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Επαναφόρτωση του θησαυροφυλακίου"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Επιλογή μορφής ημερήσιων σημειώσεων"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Άνοιγμα μενού περιβάλλοντος"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Εμφάνιση υποσημειώσεων"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Καμία υποσημείωση"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Επιλέξτε μορφή…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Προσθήκη συντόμευσης"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Προσθήκη συντόμευσης"

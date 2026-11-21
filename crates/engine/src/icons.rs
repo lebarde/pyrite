@@ -408,6 +408,7 @@ pub const ICONS: &[(&str, &str)] = &[
     // A safe: the vault.
     ("vault", "M3 4h18v15H3z M5 19v2 M19 19v2 M8 11.5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M11 8.5v-1 M17.5 9v5"),
     ("save", "M4 4h13l3 3v13H4z M8 4v5h7V4 M7 14h10v6H7z"),
+    ("footnotes", "M4 7h10 M4 12h10 M4 17h6 M17 5l2-1v6 M17 10h4"),
     ("trash", "M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7"),
     // A name field with a text cursor.
     ("rename", "M3 7h13v10H3z M19 4v16 M17 4h4 M17 20h4 M6 12h6"),
@@ -680,8 +681,19 @@ pub fn for_command(id: &str) -> &'static str {
         "app.zoomReset" => "search",
         "window.toggleAlwaysOnTop" => "pin",
         "app.debugInfo" => "info",
+        "app.releaseNotes" => "file-text",
+        "app.reload" => "refresh",
+        "files.showTrash" => "trash",
+        "tools.pickDailyFormat" => "calendar",
+        "workspace.showFootnotes" => "footnotes",
+        "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
-        "appearance.toggleHints" | "workspace.hints" | "hotkeys.list" | "hotkeys.set" | "hotkeys.reset" => "keyboard",
+        "appearance.toggleHints"
+        | "workspace.hints"
+        | "hotkeys.list"
+        | "hotkeys.set"
+        | "hotkeys.add"
+        | "hotkeys.reset" => "keyboard",
         "editor.setKeymap" | "keys.press" => "keyboard",
         "graph.toggleScope" | "graph.cycleNext" | "graph.cyclePrevious" => "graph",
         id if id.starts_with("table.") => "table",

@@ -4364,3 +4364,43 @@ msgstr "Cerqueu a la configuració…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Cap paràmetre no coincideix."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Mostra la paperera"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Notes de la versió"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Torna a carregar la caixa forta"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Tria el format de les notes diàries"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Obre el menú contextual"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Mostra les notes al peu"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Cap nota al peu"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Trieu un format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Afegeix una drecera"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Afegeix una drecera"

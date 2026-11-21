@@ -20,6 +20,8 @@ const WINDOW_KEYS: &[&str] = &["Mod+Tab", "Mod+Shift+Tab"];
 const MAX_KEY_NAME: usize = 16;
 /// Most changed keys kept: more than there are commands.
 pub const MAX_HOTKEYS: usize = 1024;
+/// Most keys a command has besides its own.
+pub const MAX_MORE_KEYS: usize = 4;
 
 /// Why a command can't take a key.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -77,6 +79,8 @@ pub struct Hotkey {
     pub location: &'static str,
     /// Its key now (`""`: none).
     pub key: String,
+    /// The keys it has besides (`hotkeys.add`).
+    pub more: Vec<String>,
     /// Its default key.
     pub default: &'static str,
     /// The user changed it.
@@ -84,12 +88,20 @@ pub struct Hotkey {
 }
 
 impl Session {
-    /// A command's keys now: the one shown, and those that run it too.
-    fn keys_of<'a>(&'a self, spec: &'a CommandSpec) -> (&'a str, &'static [&'static str]) {
-        match self.options.hotkeys.get(spec.id) {
+    /// A command's keys now: the one shown, and those that run it too (its default ones while
+    /// its own is the default, and those the user added).
+    fn keys_of<'a>(&'a self, spec: &'a CommandSpec) -> (&'a str, impl Iterator<Item = &'a str> + 'a) {
+        let (first, also): (&str, &[&str]) = match self.options.hotkeys.get(spec.id) {
             Some(key) => (key, &[]),
             None => (spec.shortcut, spec.also),
-        }
+        };
+        let added = self.options.more_hotkeys.get(spec.id).into_iter().flatten().map(String::as_str);
+        (first, also.iter().copied().chain(added))
+    }
+
+    /// The keys the user added to a command.
+    pub fn added_keys(&self, id: &str) -> &[String] {
+        self.options.more_hotkeys.get(id).map_or(&[], Vec::as_slice)
     }
 
     /// The key that runs a command now (`""`: none).
@@ -111,11 +123,14 @@ impl Session {
     /// The command a key runs now. A key the user gave goes first, for a default one that
     /// stayed on another command (a settings file edited by hand).
     pub fn by_shortcut(&self, key: &str) -> Option<&CommandSpec> {
-        let chosen = self.options.hotkeys.iter().find(|(_, k)| same_key(k, key));
-        chosen.and_then(|(id, _)| self.registry().get(id)).or_else(|| {
+        let o = &self.options;
+        let chosen = o.hotkeys.iter().find(|(_, k)| same_key(k, key)).map(|(id, _)| id).or_else(|| {
+            o.more_hotkeys.iter().find(|(_, keys)| keys.iter().any(|k| same_key(k, key))).map(|(id, _)| id)
+        });
+        chosen.and_then(|id| self.registry().get(id)).or_else(|| {
             self.registry().all().iter().find(|spec| {
-                let (first, others) = self.keys_of(spec);
-                same_key(first, key) || others.iter().any(|k| same_key(k, key))
+                let (first, mut others) = self.keys_of(spec);
+                same_key(first, key) || others.any(|k| same_key(k, key))
             })
         })
     }
@@ -141,6 +156,7 @@ impl Session {
             label: spec.label,
             location: spec.location,
             key: self.shortcut(spec).to_string(),
+            more: self.added_keys(spec.id).to_vec(),
             default: spec.shortcut,
             custom: self.options.hotkeys.contains_key(spec.id),
         })
@@ -171,18 +187,66 @@ impl Session {
     /// Give `key` (`""`: none) to a command. `canonical` and [`Self::key_problem`] came first;
     /// a key used elsewhere leaves that command, which keeps another key if it has one.
     pub(crate) fn assign_key(&mut self, spec: &CommandSpec, key: &str) {
-        let owner = Some(key).filter(|k| !k.is_empty()).and_then(|k| self.by_shortcut(k));
-        if let Some(owner) = owner.filter(|o| o.id != spec.id) {
-            let (first, others) = self.keys_of(owner);
-            let left = std::iter::once(first).chain(others.iter().copied()).find(|k| !same_key(k, key));
-            let kept = left.unwrap_or("").to_string();
-            let id = owner.id;
-            self.options.hotkeys.insert(id.to_string(), kept);
+        // Its own key taken off, a key added becomes its own.
+        let promoted = if key.is_empty() { self.added_keys(spec.id).first().cloned() } else { None };
+        if let Some(added) = &promoted {
+            self.remove_added_key(spec.id, added);
         }
+        let key = promoted.as_deref().unwrap_or(key);
+        self.release_key(spec.id, key);
         if key == spec.shortcut {
             self.options.hotkeys.remove(spec.id);
         } else {
             self.options.hotkeys.insert(spec.id.to_string(), key.to_string());
         }
+    }
+
+    /// Add `key` to a command's keys (its own key, if it has none). As [`Self::assign_key`],
+    /// the key leaves the command that had it. `false`: the command has as many as it can.
+    pub(crate) fn add_key(&mut self, spec: &CommandSpec, key: &str) -> bool {
+        let own = self.shortcut(spec);
+        if own.is_empty() {
+            self.assign_key(spec, key);
+            return true;
+        }
+        if same_key(own, key) || self.added_keys(spec.id).iter().any(|k| same_key(k, key)) {
+            return true;
+        }
+        if self.added_keys(spec.id).len() >= MAX_MORE_KEYS {
+            return false;
+        }
+        self.release_key(spec.id, key);
+        self.options.more_hotkeys.entry(spec.id.to_string()).or_default().push(key.to_string());
+        true
+    }
+
+    /// Take a key the user added off a command. `false`: it wasn't one.
+    pub(crate) fn remove_added_key(&mut self, id: &str, key: &str) -> bool {
+        let Some(keys) = self.options.more_hotkeys.get_mut(id) else { return false };
+        let before = keys.len();
+        keys.retain(|k| !same_key(k, key));
+        let removed = keys.len() < before;
+        if keys.is_empty() {
+            self.options.more_hotkeys.remove(id);
+        }
+        removed
+    }
+
+    /// `key` leaves whichever command has it but `id`: as a key added, it goes; as a command's
+    /// own, that command takes another of its keys, if it has one.
+    fn release_key(&mut self, id: &str, key: &str) {
+        if key.is_empty() {
+            return;
+        }
+        let o = &mut self.options;
+        o.more_hotkeys.values_mut().for_each(|keys| keys.retain(|k| !same_key(k, key)));
+        o.more_hotkeys.retain(|_, keys| !keys.is_empty());
+        let Some(owner) = self.by_shortcut(key).filter(|o| o.id != id) else { return };
+        let (first, others) = self.keys_of(owner);
+        let kept = std::iter::once(first).chain(others).find(|k| !same_key(k, key)).unwrap_or("").to_string();
+        let owner = owner.id;
+        // A key added that becomes the command's own isn't added any more.
+        self.remove_added_key(owner, &kept);
+        self.options.hotkeys.insert(owner.to_string(), kept);
     }
 }

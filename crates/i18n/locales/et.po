@@ -4358,3 +4358,43 @@ msgstr "Otsige sätetest…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ükski säte ei sobi."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Näita prügikasti"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Väljalaske märkmed"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Laadi hoidla uuesti"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Vali päevamärkmete vorming"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Ava kontekstimenüü"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Näita allmärkusi"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Allmärkusi pole"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Vali vorming…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Lisa kiirklahv"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Lisa kiirklahv"

@@ -1,6 +1,6 @@
 //! Settings › Hotkeys: every command the user can give a key to, filtered as they type. A
-//! click on a command's key listens for the next one pressed; a key another command has is
-//! given only after asking.
+//! click on a command's key listens for the next one pressed, a click on its `+` for a key
+//! more; a key another command has is given only after asking.
 
 use egui::{Event, Key};
 use pyrite_engine::Session;
@@ -16,16 +16,23 @@ use crate::keys::{mac_keys, shortcut_name};
 enum Answer {
     /// The key can't be given.
     Reserved(&'static str),
-    /// `owner` has the key: taken from it if the user says so.
-    Taken { command: &'static str, key: String, owner: &'static str },
+    /// `owner` has the key: taken from it if the user says so (`adding`: as a key more).
+    Taken { command: &'static str, key: String, owner: &'static str, adding: bool },
+}
+
+/// The command waiting for a key: for its own (`adding` false), or for one more.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Listening {
+    command: &'static str,
+    adding: bool,
 }
 
 /// The list's state while the settings are open.
 #[derive(Default)]
 pub struct Editor {
     filter: String,
-    /// The command waiting for its key.
-    listening: Option<&'static str>,
+    /// The command waiting for a key.
+    listening: Option<Listening>,
     answer: Option<Answer>,
 }
 
@@ -38,7 +45,7 @@ impl Editor {
     /// Take the key pressed for the command waiting for one. Runs before anything else reads
     /// the keys: Escape only stops listening, it doesn't close the window.
     pub(crate) fn listen(&mut self, ctx: &egui::Context, s: &Session, runs: &mut Vec<(String, Value)>) {
-        let Some(command) = self.listening else { return };
+        let Some(Listening { command, adding }) = self.listening else { return };
         let pressed = ctx.input_mut(|i| {
             let found = i.events.iter().find_map(|e| match e {
                 Event::Key { key, pressed: true, modifiers, .. } => Some((*key, *modifiers)),
@@ -53,7 +60,7 @@ impl Editor {
         self.listening = None;
         if key != Key::Escape {
             let (key, m) = mac_keys(key, modifiers);
-            self.give(s, command, &shortcut_name(key, m.command, m.shift, m.alt), runs);
+            self.give(s, command, &shortcut_name(key, m.command, m.shift, m.alt), adding, runs);
         }
     }
 
@@ -63,14 +70,14 @@ impl Editor {
         self.answer = None;
     }
 
-    /// Give `key` (`""`: none) to a command, or say why not.
-    fn give(&mut self, s: &Session, command: &'static str, key: &str, runs: &mut Vec<(String, Value)>) {
+    /// Give `key` (`""`: none) to a command, as its own or one more (`adding`), or say why not.
+    fn give(&mut self, s: &Session, command: &'static str, key: &str, adding: bool, runs: &mut Vec<(String, Value)>) {
         self.answer = None;
         match s.key_problem(command, key).filter(|_| !key.is_empty()) {
-            None => runs.push(("hotkeys.set".into(), json!({"command": command, "key": key}))),
+            None => runs.push(run(command, key, adding, false)),
             Some(KeyProblem::Reserved) => self.answer = Some(Answer::Reserved(command)),
             Some(KeyProblem::UsedBy(owner)) => {
-                self.answer = Some(Answer::Taken { command, key: key.to_string(), owner })
+                self.answer = Some(Answer::Taken { command, key: key.to_string(), owner, adding })
             }
         }
     }
@@ -93,21 +100,38 @@ impl Editor {
             ui.weak(tr(h.location));
             ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 ui.add_space(BAR_ROOM);
-                let shown = match (self.listening == Some(h.spec_id), h.key.is_empty()) {
+                let listening = self.listening;
+                let waiting = |adding| listening == Some(Listening { command: h.spec_id, adding });
+                let stroke = ui.visuals().widgets.noninteractive.bg_stroke;
+                if !h.key.is_empty() || waiting(true) {
+                    let plus =
+                        if waiting(true) { tr("Press the keys… Esc to cancel").to_string() } else { "+".into() };
+                    if ui.add(egui::Button::new(plus).stroke(stroke)).on_hover_text(tr("Add a hotkey")).clicked() {
+                        self.listening = Some(Listening { command: h.spec_id, adding: true });
+                        self.answer = None;
+                    }
+                }
+                // From the end: `+`, the keys added (each with its ×), the command's own.
+                for key in h.more.iter().rev() {
+                    if ui.small_button("×").on_hover_text(tr("Remove hotkey")).clicked() {
+                        runs.push(run(h.spec_id, key, true, true));
+                    }
+                    ui.add(egui::Button::new(key_label(key)).stroke(stroke).sense(egui::Sense::hover()));
+                }
+                let shown = match (waiting(false), h.key.is_empty()) {
                     (true, _) => tr("Press the keys… Esc to cancel").to_string(),
                     (false, true) => NO_KEY.to_string(),
                     (false, false) => key_label(&h.key),
                 };
-                let button = egui::Button::new(shown).stroke(ui.visuals().widgets.noninteractive.bg_stroke);
-                if ui.add(button).clicked() {
-                    self.listening = Some(h.spec_id);
+                if ui.add(egui::Button::new(shown).stroke(stroke)).clicked() {
+                    self.listening = Some(Listening { command: h.spec_id, adding: false });
                     self.answer = None;
                 }
                 if h.custom && ui.small_button(tr("Reset")).clicked() {
-                    self.give(s, h.spec_id, h.default, runs);
+                    self.give(s, h.spec_id, h.default, false, runs);
                 }
                 if !h.key.is_empty() && ui.small_button("×").on_hover_text(tr("Remove hotkey")).clicked() {
-                    self.give(s, h.spec_id, "", runs);
+                    self.give(s, h.spec_id, "", false, runs);
                 }
             });
         });
@@ -120,13 +144,17 @@ impl Editor {
             Some(Answer::Reserved(command)) if *command == h.spec_id => {
                 ui.weak(tr("Pyrite keeps this key: choose another one"));
             }
-            Some(Answer::Taken { command, key, owner }) if *command == h.spec_id => {
+            Some(Answer::Taken { command, key, owner, adding }) if *command == h.spec_id => {
                 let label = s.registry().get(owner).map_or(*owner, |spec| tr(spec.label));
                 let mut close = false;
                 ui.horizontal(|ui| {
                     ui.weak(tr("Already used by {command}").replace("{command}", label));
                     if ui.button(tr("Reassign")).clicked() {
-                        runs.push(("hotkeys.set".into(), json!({"command": command, "key": key, "replace": true})));
+                        let (id, mut params) = run(command, key, *adding, false);
+                        if let Some(o) = params.as_object_mut() {
+                            o.insert("replace".into(), json!(true));
+                        }
+                        runs.push((id, params));
                         close = true;
                     }
                     close |= ui.button(tr("Cancel")).clicked();
@@ -137,6 +165,16 @@ impl Editor {
             }
             _ => {}
         }
+    }
+}
+
+/// The command that gives `key` to `command`: as its own (`hotkeys.set`), or one more
+/// (`hotkeys.add`), or that takes an added one off (`remove`).
+fn run(command: &str, key: &str, adding: bool, remove: bool) -> (String, Value) {
+    if adding {
+        ("hotkeys.add".into(), json!({"command": command, "key": key, "remove": remove}))
+    } else {
+        ("hotkeys.set".into(), json!({"command": command, "key": key}))
     }
 }
 

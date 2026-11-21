@@ -4461,3 +4461,43 @@ msgstr "Busque en los ajustes…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ningún ajuste coincide."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Mostrar la papelera"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Notas de la versión"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Recargar la bóveda"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Elegir el formato de las notas diarias"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Abrir el menú contextual"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Mostrar las notas al pie"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Sin notas al pie"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Elige un formato…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Añadir atajo"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Añadir atajo"

@@ -4343,3 +4343,43 @@ msgstr "搜尋設定…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "沒有符合的設定。"
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "顯示資源回收筒"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "版本資訊"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "重新載入儲存庫"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "選擇日記格式"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "開啟內容選單"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "顯示註腳"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "沒有註腳"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "選擇格式…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "新增快捷鍵"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "新增快捷鍵"

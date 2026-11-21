@@ -4360,3 +4360,43 @@ msgstr "Баптаулардан іздеңіз…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Сәйкес баптау жоқ."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Қоқыс жәшігін көрсету"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Шығарылым жазбалары"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Қойманы қайта жүктеу"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Күнделік жазбалардың пішімін таңдау"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Мәтінмәндік мәзірді ашу"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Сілтемелерді көрсету"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Сілтемелер жоқ"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Пішімді таңдаңыз…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Жылдам перне қосу"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Жылдам перне қосу"

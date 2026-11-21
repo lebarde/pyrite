@@ -250,6 +250,11 @@ pub fn specs() -> Vec<CommandSpec> {
         .shows(Shows::System("folder"))
         .example(r#"{"path": "example.md"}"#)
         .keeps_document(),
+        CommandSpec::new("files.showTrash", "Show the Trash", "File › Vault", show_trash)
+            .note("the folder deleted files go to, in the system's file manager: the vault's .trash folder or the system's trash, as Settings › Files and links says")
+            .shows(Shows::System("folder"))
+            .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
+            .keeps_document(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
             .note("pictures embedded alone on a line are drawn")
             .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
@@ -780,6 +785,25 @@ fn reveal_in_navigation(s: &mut Session, v: Reveal) -> CmdResult {
         }
     }
     Ok(json!({"revealed": canon, "path": rel}))
+}
+
+/// The folder deleted files go to, for the system's file manager.
+fn show_trash(s: &mut Session, _: NoParams) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let folder = match bin(s, &root.join(".trash"), false)? {
+        Some(Bin::Folder(f)) => f,
+        // The files themselves; `info/` beside them says where they were.
+        Some(Bin::System(t)) => t.join("files"),
+        Some(Bin::Gone) | None => {
+            return Err(CmdError::Disabled(
+                "deleted files are deleted for good (Settings › Files and links › Deleted files)".into(),
+            ));
+        }
+    };
+    if !io::exists(&s.access, &folder) {
+        return Err(CmdError::Disabled("the trash is empty".into()));
+    }
+    Ok(json!({"folder": folder}))
 }
 
 fn show_in_system_explorer(s: &mut Session, v: OptPath) -> CmdResult {

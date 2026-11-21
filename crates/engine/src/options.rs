@@ -282,6 +282,8 @@ pub struct Options {
     pub snapshot_days: u32,
     /// The commands whose key differs from the default, by id, with their key (`""`: none).
     pub hotkeys: BTreeMap<String, String>,
+    /// The keys commands have besides their own (`hotkeys.add`), by id.
+    pub more_hotkeys: BTreeMap<String, Vec<String>>,
     /// The file explorer shows the active note: its folders open, its row scrolled to.
     pub auto_reveal: bool,
     /// Deleting a file asks first.
@@ -356,6 +358,7 @@ impl Default for Options {
             snapshot_minutes: 5,
             snapshot_days: 7,
             hotkeys: BTreeMap::new(),
+            more_hotkeys: BTreeMap::new(),
             auto_reveal: true,
             confirm_delete: true,
             delete_attachments: false,
@@ -449,6 +452,18 @@ impl Options {
                 kept.map(|k| (id, k))
             })
             .collect();
+        let more = std::mem::take(&mut self.more_hotkeys).into_iter().take(crate::hotkeys::MAX_HOTKEYS);
+        self.more_hotkeys = more
+            .filter_map(|(id, keys)| {
+                let mut kept: Vec<String> = Vec::new();
+                for key in keys.iter().filter_map(|k| crate::hotkeys::canonical(k)) {
+                    if !kept.contains(&key) && kept.len() < crate::hotkeys::MAX_MORE_KEYS {
+                        kept.push(key);
+                    }
+                }
+                (!kept.is_empty()).then_some((id, kept))
+            })
+            .collect();
         self
     }
 }
@@ -465,5 +480,10 @@ mod tests {
         assert_eq!(o.hotkeys.get("a.b"), None);
         assert_eq!(o.hotkeys.get("c.d").map(String::as_str), Some("Mod+K"));
         assert_eq!(o.hotkeys.get("e.f").map(String::as_str), Some(""));
+        let o: Options =
+            serde_json::from_str(r#"{"moreHotkeys": {"a.b": ["k", "alt+j", "Alt+J"], "c.d": ["x"]}}"#).unwrap();
+        let o = o.clamped();
+        assert_eq!(o.more_hotkeys.get("a.b"), Some(&vec!["Alt+J".to_string()]));
+        assert_eq!(o.more_hotkeys.get("c.d"), None);
     }
 }

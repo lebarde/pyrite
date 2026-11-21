@@ -27,6 +27,30 @@ params! {
 }
 
 params! {
+    pub struct PickFormat {
+        /// The daily notes' format; default: common formats to choose from, each with the name it
+        /// gives today.
+        format: Option<String>,
+        /// The moment the names are shown for (default: now), `YYYY-MM-DD[THH:MM[:SS]]`.
+        now: Option<String>,
+    }
+}
+
+/// The daily notes' formats offered ([`pick_daily_format`]): the default, others' orders of the
+/// day, month and year, and folders by year and month.
+const DAILY_FORMATS: &[&str] = &[
+    crate::options::DAILY_FORMAT,
+    "DD-MM-YYYY",
+    "MM-DD-YYYY",
+    "YYYYMMDD",
+    "YYYY-MM-DD dddd",
+    "dddd, MMMM Do YYYY",
+    "YYYY/YYYY-MM-DD",
+    "YYYY/MM/YYYY-MM-DD",
+    "YYYY/MM-MMMM/YYYY-MM-DD-dddd",
+];
+
+params! {
     pub struct Dated {
         /// The folder they go in ("": the vault's root).
         folder: Option<String>,
@@ -104,6 +128,17 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .unrecorded()
         .example(r#"{"folder": "Journal", "format": "YYYY/MM/YYYY-MM-DD", "template": "Templates/Day"}"#)
+        .keeps_document(),
+        CommandSpec::new(
+            "tools.pickDailyFormat",
+            "Choose the Daily Notes' Format",
+            "Settings › Daily notes",
+            pick_daily_format,
+        )
+        .unrecorded()
+        .shows(crate::shows::Shows::Picks("format", crate::shows::List::Formats))
+        .note("common formats, each shown with the name it gives today; any other is typed in Settings › Daily notes")
+        .example(r#"{"format": "YYYY/MM/YYYY-MM-DD"}"#)
         .keeps_document(),
         CommandSpec::new("tools.setUniqueNote", "Unique Note Settings", "Settings › Unique notes", |s, v: Dated| {
             settings(s, v, Kind::Unique)
@@ -272,6 +307,21 @@ fn insert_now(s: &mut Session, v: Now, format: impl Fn(&Session) -> String) -> C
     let text = clock::format(&format(s), &t);
     s.run("text.insert", &json!({"text": text}))?;
     Ok(json!({"text": text}))
+}
+
+fn pick_daily_format(s: &mut Session, v: PickFormat) -> CmdResult {
+    let Some(format) = v.format else {
+        let t = moment(v.now.as_deref())?;
+        let current = s.options.daily_format.clone();
+        let mut formats: Vec<&str> = DAILY_FORMATS.to_vec();
+        if !formats.contains(&current.as_str()) {
+            formats.insert(0, &current);
+        }
+        // Each shown with today's name; choosing one sets the format.
+        let labels: Vec<String> = formats.iter().map(|f| format!("{f} — {}", clock::format(f, &t))).collect();
+        return Ok(json!({"formats": formats, "labels": labels, "current": current}));
+    };
+    settings(s, Dated { folder: None, format: Some(format), template: None }, Kind::Daily)
 }
 
 fn settings(s: &mut Session, v: Dated, kind: Kind) -> CmdResult {

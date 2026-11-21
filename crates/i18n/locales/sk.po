@@ -4363,3 +4363,43 @@ msgstr "Hľadajte v nastaveniach…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Žiadne nastavenie nezodpovedá."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Zobraziť kôš"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Poznámky k vydaniu"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Znova načítať trezor"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Vybrať formát denných poznámok"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Otvoriť kontextovú ponuku"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Zobraziť poznámky pod čiarou"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Žiadne poznámky pod čiarou"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Vyberte formát…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Pridať klávesovú skratku"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Pridať klávesovú skratku"

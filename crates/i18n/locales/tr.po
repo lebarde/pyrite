@@ -4359,3 +4359,43 @@ msgstr "Ayarlarda arayın…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Eşleşen ayar yok."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Çöp kutusunu göster"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Sürüm notları"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Kasayı yeniden yükle"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Günlük notların biçimini seç"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Bağlam menüsünü aç"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Dipnotları göster"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Dipnot yok"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Bir biçim seçin…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Kısayol ekle"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Kısayol ekle"

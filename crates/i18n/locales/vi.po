@@ -4353,3 +4353,43 @@ msgstr "Tìm trong cài đặt…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Không có cài đặt nào khớp."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Hiện thùng rác"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Ghi chú phát hành"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Tải lại kho"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Chọn định dạng ghi chú hằng ngày"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Mở menu ngữ cảnh"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Hiện chú thích cuối trang"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Không có chú thích cuối trang"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Chọn định dạng…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Thêm phím tắt"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Thêm phím tắt"

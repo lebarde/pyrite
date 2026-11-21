@@ -87,6 +87,31 @@ pub fn headings(doc: &pyrite_model::Document) -> Vec<(u8, String, usize)> {
     doc.blocks.iter().enumerate().filter_map(|(i, b)| b.kind.heading_level().map(|l| (l, heading_text(b), i))).collect()
 }
 
+/// A footnote as the footnotes view lists it.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Footnote {
+    /// Its number in Reading view (the order of its first reference).
+    pub number: usize,
+    pub label: String,
+    /// Its definition's text.
+    pub text: String,
+    /// Its definition's line.
+    pub line: usize,
+}
+
+/// The note's footnotes that are referred to and defined, in the order Reading view numbers them.
+pub fn footnotes(doc: &pyrite_model::Document) -> Vec<Footnote> {
+    pyrite_render::footnote::footnotes(doc)
+        .notes
+        .into_iter()
+        .map(|n| {
+            let def = doc.blocks.get(n.def).map_or("", |b| b.text.as_str());
+            let text = pyrite_render::footnote_def(def).and_then(|(_, end)| def.get(end..)).unwrap_or("");
+            Footnote { number: n.number, label: n.label, text: text.trim().to_string(), line: n.def }
+        })
+        .collect()
+}
+
 fn outline(s: &mut Session, _: NoParams) -> CmdResult {
     let hs = headings(&s.tab.doc);
     let caret = s.tab.sel.focus.block;

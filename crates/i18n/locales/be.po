@@ -4363,3 +4363,43 @@ msgstr "Шукайце ў наладах…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ніводная налада не адпавядае."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Паказаць сметніцу"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Нататкі да выпуску"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Перазагрузіць сховішча"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Выбраць фармат нататак дня"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Адкрыць кантэкстнае меню"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Паказаць зноскі"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Няма зносак"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Выберыце фармат…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Дадаць спалучэнне клавіш"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Дадаць спалучэнне клавіш"

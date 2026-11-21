@@ -4363,3 +4363,43 @@ msgstr "Шукайте в налаштуваннях…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Жодне налаштування не відповідає."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Показати кошик"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Примітки до випуску"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Перезавантажити сховище"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Вибрати формат нотаток дня"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Відкрити контекстне меню"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Показати виноски"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Немає виносок"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Виберіть формат…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Додати гарячу клавішу"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Додати гарячу клавішу"

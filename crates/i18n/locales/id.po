@@ -4357,3 +4357,43 @@ msgstr "Cari di pengaturan…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Tidak ada pengaturan yang cocok."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Tampilkan tempat sampah"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Catatan rilis"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Muat ulang brankas"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Pilih format catatan harian"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Buka menu konteks"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Tampilkan catatan kaki"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Tidak ada catatan kaki"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Pilih format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Tambah pintasan"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Tambah pintasan"

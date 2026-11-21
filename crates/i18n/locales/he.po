@@ -4350,3 +4350,43 @@ msgstr "חפשו בהגדרות…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "אף הגדרה אינה תואמת."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "הצגת האשפה"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "הערות גרסה"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "טעינה מחדש של הכספת"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "בחירת התבנית של הפתקים היומיים"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "פתיחת תפריט ההקשר"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "הצגת הערות השוליים"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "אין הערות שוליים"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "בחירת תבנית…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "הוספת קיצור מקשים"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "הוספת קיצור מקשים"

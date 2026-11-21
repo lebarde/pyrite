@@ -1428,6 +1428,57 @@ fn the_bookmarks_are_searched_from_the_palette() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A list with labels beside it (the daily notes' formats, each with today's name): the
+/// labels show, the chosen one's value runs.
+#[test]
+fn the_daily_format_is_chosen_by_its_example() {
+    let (dir, mut s) = vault("daily-format");
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("tools.pickDailyFormat", json!({}));
+    h.run();
+    let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone()).unwrap();
+    assert!(items[0].starts_with("YYYY-MM-DD — "), "{items:?}");
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().expect("the palette's field").type_text("YYYYMMDD");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.options.daily_format, "YYYYMMDD");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The release notes open in a window of their own; the footnotes in the right panel, a click
+/// on one going to it; the context menu at the caret from the keyboard, Escape closing it.
+#[test]
+fn release_notes_footnotes_and_the_caret_menu_show() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("Text[^a].\n\n[^a]: The note.").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("app.releaseNotes", json!({"count": 3}));
+    h.run();
+    assert!(h.query_by_label("Release Notes").is_some());
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().release_notes.is_none());
+
+    h.state_mut().run("workspace.showFootnotes", json!({}));
+    h.run();
+    h.get_by_label("1. The note.").click();
+    h.run();
+    assert_eq!(h.state().session.tab.sel.focus.block, 2);
+
+    h.state_mut().run("editor.contextMenu", json!({}));
+    h.run();
+    h.run();
+    assert!(h.state().editor.caret_menu.is_open());
+    assert!(h.query_by_label("Copy link to block").is_some());
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(!h.state().editor.caret_menu.is_open());
+}
+
 /// An on/off setting is a switch that shows when it is off too (owner's review, 2026-11-04:
 /// an unticked box drew nothing): its track has a colour of its own, the accent when on. A
 /// click on the switch or on the setting's name flips it.
@@ -2158,6 +2209,8 @@ fn the_canvas_adds_a_medium_of_the_vault() {
     let (dir, mut s) = vault("board-media");
     std::fs::write(dir.join("photo.png"), b"not really a png").unwrap();
     s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    // The board's width alone decides its buttons' size: no right panel taking from it.
+    s.run("workspace.toggleRightSidebar", &json!({"value": false})).unwrap();
     let mut h = harness(s);
     h.run();
     let button = h.get_by_label("Add media from vault").rect();
@@ -3088,6 +3141,16 @@ fn a_hotkey_is_chosen_in_the_settings() {
     h.get_by_label("Reset").click();
     h.run();
     assert_eq!(h.state().session.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+
+    // `+`: a key more, the command's own kept (Bold's row comes first).
+    h.get_all_by_label("+").next().unwrap().click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::ALT, Key::J);
+    h.run();
+    let s = &h.state().session;
+    assert_eq!(s.by_shortcut("Mod+Alt+J").map(|c| c.id), Some("format.bold"));
+    assert_eq!(s.by_shortcut("Mod+B").map(|c| c.id), Some("format.bold"));
+    h.get_by_label(&crate::bars::key_label("Mod+Alt+J"));
 }
 
 /// A key on a command that needs parameters asks for them, as the palette does.

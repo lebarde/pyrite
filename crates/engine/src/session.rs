@@ -62,6 +62,8 @@ pub enum RightView {
     Outgoing,
     /// The local graph of the open note.
     LocalGraph,
+    /// The open note's footnotes.
+    Footnotes,
 }
 
 /// The window's layout, as commands see it.

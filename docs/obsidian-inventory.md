@@ -44,31 +44,31 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
 | A URL pasted over a selection makes a link (1.11) | done (2026-11-20): `Mod+V` over text on one line, `[text](https://…)` | `edit.paste` | done |
 | A table's row or column duplicated | done (2026-11-20) | `table.duplicateRow`, `table.duplicateColumn` | done |
-| The context menu opened at the caret, from the keyboard | the mouse's right click | `editor.contextMenu` | S |
+| The context menu opened at the caret, from the keyboard | done (2026-11-21): the right click's menu under the caret; no key yet (Shift+F10 to propose to the owner) | `editor.contextMenu` | done |
 | The properties folded | done (2026-11-20): their heading folds them, per tab | `props.toggleFold` | done |
 | An alias added | done (2026-11-20) | `props.addAlias` | done |
 | The properties cleared | done (2026-11-20) | `props.clear` | done |
 | Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | deleted everywhere: done (a right click on its ×); Markdown links absent | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
 | A heading's section extracted to a note | done (the heading at or above the caret; a name taken gets a number) | `file.extractHeading` | S |
 | A file opened from outside the vault | absent | `file.openOutside` | M |
-| The vault's trash shown | `.trash` hidden | `files.showTrash` | S |
+| The vault's trash shown | done (2026-11-21): the folder deleted files go to, in the system's file manager (the vault's `.trash` or the system's trash) | `files.showTrash` | done |
 | A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
 | Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |
 | Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
-| `unique`, `choose-vault`, append under a heading (URI) | `unique`, `choose-vault` done (2026-11-21); appending under a heading left: a link never changes a note today (to decide with the owner) | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S left |
+| `unique`, `choose-vault`, append under a heading (URI) | `unique`, `choose-vault` done (2026-11-21); appending under a heading declined by the owner (2026-11-21): a `pyrite://` link never changes a note, any web page can open one (`LATER`, `declined`) | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | — |
 | A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
-| Footnotes view (1.9) | footnotes rendered, no view | `workspace.showFootnotes` | S |
+| Footnotes view (1.9) | done (2026-11-21): in the right panel, numbered as Reading view numbers them, a click goes to one | `workspace.showFootnotes` | done |
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
 | The window kept on top | done | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
 | A search in the settings (1.13), font size commands (1.14) | done (font size 2026-11-20; the settings' search 2026-11-21: every section's settings that match, translated, case and accents aside) | `workspace.searchSettings`, `appearance.stepFontSize` | — |
-| Release notes, debug information, reload | debug information: done (copied as text, no note named); release notes and reload absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
+| Release notes, debug information, reload | done (2026-11-21): debug information copied as text, no note named; release notes from the changelog (in English, as Obsidian's); reload reads the vault, its settings and open notes again, the tabs kept | `app.releaseNotes`, `app.debugInfo`, `app.reload` | done |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
-| Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |
+| Daily note format picker (1.11) | done (2026-11-21): common formats, each with the name it gives today; one's own offered first | `tools.pickDailyFormat` | done |
 | Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
 
 Left out: Sync, Publish, the web viewer (services, `LATER`), Download Attachments (the network: `LATER`), the mobile Quick Action (mobile only). Settings were not observed yet, only commands: the next step of this gap.
@@ -109,7 +109,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Templates: insert date, time | at the caret | done (2026-11-20) | `tools.insertDate`, `tools.insertTime` | done |
 | Format converter | older syntaxes rewritten across the vault | absent | `tools.convertFormats` | M |
 | Core plugin switches | each one on or off | always on | `plugins.setCorePlugin` | M |
-| Footnotes view | list of the note's footnotes (1.9) | footnotes rendered, no view | `workspace.showFootnotes` (gap #33) | S |
+| Footnotes view | list of the note's footnotes (1.9) | done (2026-11-21) | `workspace.showFootnotes` (gap #33) | done |
 
 ## Editing (gap #26)
 
@@ -171,7 +171,7 @@ To observe in Obsidian 1.8.10: whether `#height=` counts screen pixels of the em
 
 ## Window and appearance
 
-Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`: done, 2026-11-21); the ribbon configured (`appearance.setRibbon`, S); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`, S). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
+Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`: done, 2026-11-21); the ribbon configured (`appearance.setRibbon`, S); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`: done, 2026-11-21, a `+` in Settings › Hotkeys, four more at most). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
 
 ## Services and ecosystem (gaps #14, #32)
 

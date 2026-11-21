@@ -4358,3 +4358,43 @@ msgstr "Parametrlərdə axtarın…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Heç bir parametr uyğun gəlmir."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Zibil qutusunu göstər"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Buraxılış qeydləri"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Anbarı yenidən yüklə"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Gündəlik qeydlərin formatını seç"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Kontekst menyusunu aç"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Haşiyələri göstər"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Haşiyə yoxdur"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Format seçin…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Qısayol əlavə et"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Qısayol əlavə et"

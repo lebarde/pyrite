@@ -4359,3 +4359,43 @@ msgstr "მოძებნეთ პარამეტრებში…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "არცერთი პარამეტრი არ ემთხვევა."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "ნაგვის ყუთის ჩვენება"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "გამოშვების შენიშვნები"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "საცავის ხელახლა ჩატვირთვა"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "დღიური ჩანაწერების ფორმატის არჩევა"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "კონტექსტური მენიუს გახსნა"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "სქოლიოების ჩვენება"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "სქოლიოები არ არის"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "აირჩიეთ ფორმატი…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "მალსახმობის დამატება"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "მალსახმობის დამატება"

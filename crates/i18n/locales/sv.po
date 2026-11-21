@@ -4362,3 +4362,43 @@ msgstr "Sök i inställningarna…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Ingen inställning matchar."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Visa papperskorgen"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Versionsinformation"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Läs in valvet igen"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Välj format för dagsanteckningar"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Öppna snabbmenyn"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Visa fotnoter"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Inga fotnoter"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Välj ett format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Lägg till kortkommando"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Lägg till kortkommando"

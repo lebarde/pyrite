@@ -4367,3 +4367,43 @@ msgstr "An den Astellungen sichen…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Keng Astellung passt."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Dreckskëscht weisen"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Versiounsnotizen"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Tresor nei lueden"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Format vun den Dagesnotizen wielen"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Kontextmenü opmaachen"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Foussnoten weisen"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Keng Foussnoten"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "E Format wielen…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Tastekierzel derbäisetzen"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Tastekierzel derbäisetzen"

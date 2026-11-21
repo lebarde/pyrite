@@ -199,6 +199,8 @@ pub struct App {
     vault_list: Option<(u64, Vec<Value>)>,
     /// The help window (`workspace.openHelp`'s answer), while it is open.
     help: Option<Value>,
+    /// The release notes (`app.releaseNotes`'s answer), while they are open.
+    release_notes: Option<Value>,
     /// The table picker (Insert Table…), while it is open.
     pub table_picker: Option<table_picker::TablePicker>,
 }
@@ -276,6 +278,7 @@ impl App {
             icon: None,
             vault_list: None,
             help: None,
+            release_notes: None,
             table_picker: None,
         };
         // The caret of a reopened note is brought into view.
@@ -451,6 +454,8 @@ impl App {
                 self.settings = Some(settings::Dialog::searching(query));
             }
             Shows::Help => self.help = Some(answer.clone()),
+            Shows::ReleaseNotes => self.release_notes = Some(answer.clone()),
+            Shows::CaretMenu => self.editor.caret_menu.open = true,
             Shows::Agents => self.agent_window = true,
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),
@@ -502,13 +507,28 @@ impl App {
             List::Groups => "Choose a group…",
             List::Bookmarks => "Search the bookmarks…",
             List::Layouts => "Choose a layout…",
+            List::Formats => "Choose a format…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",
             List::Media => "Choose a picture, PDF, sound or video of the vault…",
         };
         let folders = list == List::Folders;
-        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders, options: Vec::new() };
+        // Labels beside the list, one each: they show, the list's values run.
+        let labels: Vec<String> = answer
+            .get("labels")
+            .and_then(Value::as_array)
+            .into_iter()
+            .flatten()
+            .filter_map(|t| t.as_str().map(String::from))
+            .collect();
+        let (items, options) = if labels.len() == items.len() && !labels.is_empty() {
+            let options = labels.iter().zip(&items).map(|(l, v)| (l.clone(), json!({param: v}))).collect();
+            (labels, options)
+        } else {
+            (items, Vec::new())
+        };
+        let choices = Choices { command: id, param, hint, items, base: params.clone(), folders, options };
         self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
     }
 

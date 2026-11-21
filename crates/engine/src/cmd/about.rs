@@ -1,10 +1,24 @@
-//! What Pyrite says about itself: the information a bug report needs.
+//! What Pyrite says about itself: the information a bug report needs, what each version brought
+//! (its changelog), and the vault read again from the disk.
 
 use serde_json::{Value, json};
 
 use crate::params::NoParams;
 use crate::shows::Shows;
-use crate::{CmdResult, CommandSpec, Session};
+use crate::{CmdError, CmdResult, CommandSpec, Session, params};
+
+/// The changelog, a table of dated rows, most recent first: the release notes.
+const CHANGELOG: &str = include_str!("../../../../CHANGELOG.md");
+/// Release notes shown by default, and at most.
+const NOTES: usize = 30;
+const MAX_NOTES: usize = 500;
+
+params! {
+    pub struct ReleaseNotes {
+        /// How many of the latest rows (default 30, at most 500).
+        count: Option<usize>,
+    }
+}
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -12,7 +26,76 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the version, the system, the language, the theme and the vault's size, as text copied to the clipboard for a bug report; no note's name or content")
             .shows(Shows::Clipboard)
             .keeps_document(),
+        CommandSpec::new("app.releaseNotes", "Release Notes", "Help", release_notes)
+            .note("what landed lately, most recent first, from Pyrite's changelog (in English)")
+            .example(r#"{"count": 5}"#)
+            .shows(Shows::ReleaseNotes)
+            .keeps_document(),
+        CommandSpec::new("app.reload", "Reload the Vault", "Help", reload)
+            .note("the open notes saved, then the vault's files, settings and open notes read again from the disk, the tabs as they were")
+            .when(|s| {
+                if s.vault_root.is_some() { None } else { Some("no vault is open") }
+            })
+            .loads(),
     ]
+}
+
+fn release_notes(_: &mut Session, v: ReleaseNotes) -> CmdResult {
+    let count = v.count.unwrap_or(NOTES).min(MAX_NOTES);
+    let notes: Vec<Value> =
+        changelog_rows(CHANGELOG).take(count).map(|(date, text)| json!({"date": date, "text": text})).collect();
+    Ok(json!({"version": env!("CARGO_PKG_VERSION"), "notes": notes}))
+}
+
+/// The changelog's rows, `| YYYY-MM-DD | text |`, the text in plain words: no `**`, a link's
+/// words without its target.
+fn changelog_rows(md: &str) -> impl Iterator<Item = (&str, String)> {
+    md.lines().filter_map(|line| {
+        let (date, text) = line.strip_prefix("| ")?.split_once(" | ")?;
+        let dated = date.len() == 10
+            && date.bytes().enumerate().all(|(i, b)| if i == 4 || i == 7 { b == b'-' } else { b.is_ascii_digit() });
+        dated.then(|| (date, plain(text.strip_suffix(" |").unwrap_or(text))))
+    })
+}
+
+/// `[words](target)` → `words`, and no `**`.
+fn plain(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(open) = rest.find('[') {
+        let (before, after) = rest.split_at(open);
+        out.push_str(before);
+        let link = after
+            .find("](")
+            .filter(|mid| !after.get(1..*mid).unwrap_or("[").contains(['[', ']']))
+            .and_then(|mid| Some((mid, after.get(mid..)?.find(')')? + mid)));
+        match link {
+            Some((mid, close)) => {
+                out.push_str(after.get(1..mid).unwrap_or(""));
+                rest = after.get(close + 1..).unwrap_or("");
+            }
+            None => {
+                out.push('[');
+                rest = after.get(1..).unwrap_or("");
+            }
+        }
+    }
+    out.push_str(rest);
+    out.replace("**", "")
+}
+
+/// Read the vault again: what changed on the disk behind Pyrite's back shows, the tabs stay.
+fn reload(s: &mut Session, _: NoParams) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    super::workspace::ready_to_close_all(s, false)?;
+    let tabs = crate::tabs::saved::current(s, true);
+    s.close_all_tabs();
+    let index = crate::vault::reindex(s);
+    let settings = super::file::load_settings(s);
+    let restored = crate::tabs::saved::restore(s, &tabs);
+    // Notes opened, not edited.
+    s.loaded = true;
+    Ok(json!({"reloaded": root, "index": index, "options": settings.get("options"), "tabs": restored}))
 }
 
 fn debug_info(s: &mut Session, _: NoParams) -> CmdResult {
@@ -46,4 +129,17 @@ fn text(info: &Value) -> String {
         out.push_str(&format!("{k}: {v}\n"));
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_changelog_rows_read_as_plain_notes() {
+        let md = "# Changelog\n\n| Date | What landed |\n|---|---|\n| 2026-11-21 | **Bold** and a [link](docs/x.md) [not one |\n| soon | no |\n";
+        let rows: Vec<_> = changelog_rows(md).collect();
+        assert_eq!(rows, vec![("2026-11-21", "Bold and a link [not one".to_string())]);
+        assert!(changelog_rows(CHANGELOG).count() > 10, "the real changelog reads");
+    }
 }

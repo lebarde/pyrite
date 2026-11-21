@@ -4362,3 +4362,43 @@ msgstr "Kërkoni te rregullimet…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "Asnjë rregullim nuk përputhet."
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "Shfaq koshin"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "Shënime versioni"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "Ringarko kasafortën"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "Zgjidh formatin e shënimeve ditore"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "Hap menynë e kontekstit"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "Shfaq shënimet e fundfaqes"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "Nuk ka shënime fundfaqeje"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "Zgjidhni një format…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "Shto shkurtore"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "Shto shkurtore"

@@ -4345,3 +4345,43 @@ msgstr "設定を検索…"
 #: crates/ui
 msgid "No setting matches."
 msgstr "一致する設定はありません。"
+
+#: label files.showTrash
+msgid "Show the Trash"
+msgstr "ゴミ箱を表示"
+
+#: label app.releaseNotes
+msgid "Release Notes"
+msgstr "リリースノート"
+
+#: label app.reload
+msgid "Reload the Vault"
+msgstr "保管庫を再読み込み"
+
+#: label tools.pickDailyFormat
+msgid "Choose the Daily Notes' Format"
+msgstr "デイリーノートの形式を選択"
+
+#: label editor.contextMenu
+msgid "Open the Context Menu"
+msgstr "コンテキストメニューを開く"
+
+#: label workspace.showFootnotes
+msgid "Show Footnotes"
+msgstr "脚注を表示"
+
+#: crates/ui
+msgid "No footnotes"
+msgstr "脚注はありません"
+
+#: crates/ui
+msgid "Choose a format…"
+msgstr "形式を選択…"
+
+#: label hotkeys.add
+msgid "Add a Hotkey"
+msgstr "ホットキーを追加"
+
+#: crates/ui
+msgid "Add a hotkey"
+msgstr "ホットキーを追加"

@@ -4277,3 +4277,91 @@ msgstr "Ieškoti žymelėse"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Ieškokite žymelėse…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Užrašų kūrėjas"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Kūrėjo parinktys"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Sujungti užrašus"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Įterpti naują užrašą"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Užrašo pabaiga"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Nuoroda į naują užrašą"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Užrašo pradžia"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Kas pakeičia į naują užrašą iškeltą tekstą"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kur patenka sujungto užrašo tekstas užraše, į kurį jis sujungiamas"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Tekstas po iškėlimo"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Teksto vieta sujungiant"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Pasirinkti saugyklą per URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unikalus užrašas per URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Nustatymai › Užrašų kūrėjas"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Įrašyti išdėstymą"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Įkelti išdėstymą"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Ištrinti išdėstymą"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Rodinys › Išdėstymai"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Pasirinkite išdėstymą…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Ieškoti nustatymuose"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Ieškokite nustatymuose…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nė vienas nustatymas neatitinka."

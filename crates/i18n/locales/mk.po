@@ -4275,3 +4275,91 @@ msgstr "Пребарај во обележувачите"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Пребарајте во обележувачите…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Составувач на белешки"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Опции на составувачот"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Спој белешки"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Вгради ја новата белешка"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Крајот на белешката"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Врска до новата белешка"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Почетокот на белешката"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Што го зазема местото на текстот извлечен во нова белешка"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Каде оди текстот на споената белешка во белешката во која се спојува"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Текст по извлекувањето"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Позиција на текстот при спојување"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Избери трезор преку URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Единствена белешка преку URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Поставки › Составувач на белешки"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Зачувај распоред"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Вчитај распоред"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Избриши распоред"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Приказ › Распореди"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Изберете распоред…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Пребарај во поставките"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Пребарајте во поставките…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ниедна поставка не одговара."

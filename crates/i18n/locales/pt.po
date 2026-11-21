@@ -4371,3 +4371,91 @@ msgstr "Pesquisar nos favoritos"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Pesquise nos favoritos…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Compositor de notas"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opções do compositor"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Fundir notas"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Incorporar a nota nova"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Fim da nota"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Ligação para a nota nova"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Início da nota"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "O que ocupa o lugar do texto extraído para uma nota nova"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Onde vai o texto de uma nota fundida na nota em que é fundida"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Texto após a extração"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Posição do texto ao fundir"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Escolher um cofre por URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nota única por URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Configurações › Compositor de notas"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Guardar esquema"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Carregar esquema"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Eliminar esquema"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Exibir › Esquemas"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Escolha um esquema…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Pesquisar nas configurações"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Pesquise nas configurações…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nenhuma configuração corresponde."

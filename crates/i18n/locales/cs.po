@@ -4274,3 +4274,91 @@ msgstr "Hledat v záložkách"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Hledejte v záložkách…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Skladatel poznámek"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Možnosti skladatele"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Sloučit poznámky"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Vložit novou poznámku"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Konec poznámky"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Odkaz na novou poznámku"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Začátek poznámky"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Co nahradí text vyjmutý do nové poznámky"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kam jde text sloučené poznámky v poznámce, do které se slučuje"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Text po vyjmutí"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Umístění textu při slučování"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Vybrat trezor přes URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Jedinečná poznámka přes URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Nastavení › Skladatel poznámek"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Uložit rozvržení"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Načíst rozvržení"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Smazat rozvržení"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Zobrazení › Rozvržení"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Vyberte rozvržení…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Hledat v nastavení"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Hledejte v nastavení…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Žádné nastavení neodpovídá."

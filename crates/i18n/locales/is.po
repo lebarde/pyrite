@@ -4274,3 +4274,91 @@ msgstr "Leita í bókamerkjum"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Leitaðu í bókamerkjum…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Glósusmiður"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Valkostir glósusmiðs"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Sameina glósur"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Ívefja nýju glósuna"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Endir glósunnar"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Tengill á nýju glósuna"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Upphaf glósunnar"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Hvað kemur í stað textans sem fluttur var í nýja glósu"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Hvert texti sameinaðrar glósu fer í glósunni sem hún sameinast"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Texti eftir útdrátt"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Staðsetning texta við sameiningu"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Velja hvelfingu með URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Einstök glósa með URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Stillingar › Glósusmiður"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Vista útlit"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Hlaða útliti"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Eyða útliti"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Skoða › Útlit"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Veldu útlit…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Leita í stillingum"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Leitaðu í stillingum…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Engin stilling passar."

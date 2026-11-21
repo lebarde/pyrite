@@ -4270,3 +4270,91 @@ msgstr "Otsi järjehoidjatest"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Otsige järjehoidjatest…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Märkmete koostaja"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Koostaja valikud"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Ühenda märkmed"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Manusta uus märge"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Märkme lõpp"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link uuele märkmele"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Märkme algus"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Mis asendab uude märkmesse välja võetud teksti"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kuhu läheb ühendatud märkme tekst märkmes, millega see ühendatakse"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Tekst pärast väljavõtmist"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Teksti asukoht ühendamisel"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Vali hoidla URI kaudu"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unikaalne märge URI kaudu"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Sätted › Märkmete koostaja"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Salvesta paigutus"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Laadi paigutus"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Kustuta paigutus"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Vaade › Paigutused"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Valige paigutus…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Otsi sätetest"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Otsige sätetest…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ükski säte ei sobi."

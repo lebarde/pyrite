@@ -4271,3 +4271,91 @@ msgstr "სანიშნებში ძიება"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "მოძებნეთ სანიშნებში…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "ჩანაწერების შემდგენი"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "შემდგენის პარამეტრები"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "ჩანაწერების გაერთიანება"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "ახალი ჩანაწერის ჩაშენება"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "ჩანაწერის ბოლო"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "ბმული ახალ ჩანაწერზე"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "ჩანაწერის დასაწყისი"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "რა იკავებს ახალ ჩანაწერში გატანილი ტექსტის ადგილს"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "სად მიდის გაერთიანებული ჩანაწერის ტექსტი იმ ჩანაწერში, რომელსაც უერთდება"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "ტექსტი გატანის შემდეგ"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "ტექსტის პოზიცია გაერთიანებისას"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "საცავის არჩევა URI-ით"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "უნიკალური ჩანაწერი URI-ით"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "პარამეტრები › ჩანაწერების შემდგენი"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "განლაგების შენახვა"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "განლაგების ჩატვირთვა"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "განლაგების წაშლა"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "ხედი › განლაგებები"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "აირჩიეთ განლაგება…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "პარამეტრებში ძიება"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "მოძებნეთ პარამეტრებში…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "არცერთი პარამეტრი არ ემთხვევა."

@@ -4271,3 +4271,91 @@ msgstr "Yer İmlerinde Ara"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Yer imlerinde arayın…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Not düzenleyici"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Düzenleyici seçenekleri"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Notları birleştir"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Yeni notu yerleştir"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Notun sonu"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Yeni nota bağlantı"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Notun başı"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Yeni bir nota çıkarılan metnin yerini ne alır"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Birleştirilen notun metni birleştiği notun neresine gider"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Çıkarmadan sonraki metin"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Birleştirmede metnin konumu"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "URI ile kasa seç"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "URI ile benzersiz not"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Ayarlar › Not düzenleyici"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Düzeni kaydet"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Düzen yükle"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Düzen sil"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Görünüm › Düzenler"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Bir düzen seçin…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Ayarlarda Ara"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Ayarlarda arayın…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Eşleşen ayar yok."

@@ -4288,3 +4288,91 @@ msgstr "Chwilio'r nodau tudalen"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Chwiliwch y nodau tudalen…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Cyfansoddwr nodiadau"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Dewisiadau'r cyfansoddwr"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Uno nodiadau"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Mewnblannu'r nodyn newydd"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Diwedd y nodyn"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Dolen i'r nodyn newydd"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Dechrau'r nodyn"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Beth sy'n cymryd lle'r testun a dynnwyd i nodyn newydd"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Ble mae testun nodyn wedi'i uno'n mynd yn y nodyn y mae'n uno iddo"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Testun ar ôl echdynnu"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Safle'r testun wrth uno"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Dewis claddgell drwy URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nodyn unigryw drwy URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Gosodiadau › Cyfansoddwr nodiadau"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Cadw cynllun"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Llwytho cynllun"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Dileu cynllun"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Gweld › Cynlluniau"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Dewiswch gynllun…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Chwilio'r gosodiadau"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Chwiliwch y gosodiadau…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nid oes gosodiad yn cyfateb."

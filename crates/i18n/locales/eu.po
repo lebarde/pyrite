@@ -4276,3 +4276,91 @@ msgstr "Bilatu laster-marketan"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Bilatu laster-marketan…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Ohar-konposatzailea"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Konposatzailearen aukerak"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Bateratu oharrak"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Txertatu ohar berria"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Oharraren amaiera"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Ohar berrirako esteka"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Oharraren hasiera"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Zerk hartzen duen ohar berri batera ateratako testuaren lekua"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Non doan bateratutako ohar baten testua bateratzen den oharrean"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Testua atera ondoren"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Testuaren kokapena bateratzean"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Aukeratu ganga URI bidez"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Ohar bakarra URI bidez"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Ezarpenak › Ohar-konposatzailea"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Gorde diseinua"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Kargatu diseinua"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Ezabatu diseinua"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Ikusi › Diseinuak"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Aukeratu diseinu bat…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Bilatu ezarpenetan"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Bilatu ezarpenetan…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ez dago bat datorren ezarpenik."

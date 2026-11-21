@@ -4274,3 +4274,91 @@ msgstr "Kërko te faqerojtësit"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Kërkoni te faqerojtësit…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Kompozitori i shënimeve"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opsionet e kompozitorit"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Bashko shënimet"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Trupëzo shënimin e ri"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Fundi i shënimit"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Lidhje te shënimi i ri"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Fillimi i shënimit"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Çfarë zë vendin e tekstit të nxjerrë në një shënim të ri"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Ku shkon teksti i një shënimi të bashkuar në shënimin ku bashkohet"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Teksti pas nxjerrjes"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Pozicioni i tekstit gjatë bashkimit"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Zgjidh një kasafortë përmes URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Shënim unik përmes URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Rregullime › Kompozitori i shënimeve"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Ruaj paraqitjen"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Ngarko paraqitje"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Fshi paraqitje"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Pamje › Paraqitjet"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Zgjidhni një paraqitje…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Kërko te rregullimet"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Kërkoni te rregullimet…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Asnjë rregullim nuk përputhet."

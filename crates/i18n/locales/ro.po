@@ -4277,3 +4277,91 @@ msgstr "Caută în marcaje"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Căutați în marcaje…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Compozitor de notițe"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opțiunile compozitorului"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Îmbină notițe"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Încorporează notița nouă"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Sfârșitul notiței"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link către notița nouă"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Începutul notiței"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Ce ia locul textului extras într-o notiță nouă"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Unde ajunge textul unei notițe îmbinate în notița în care este îmbinată"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Text după extragere"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Poziția textului la îmbinare"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Alege un seif prin URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Notiță unică prin URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Setări › Compozitor de notițe"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Salvează aranjamentul"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Încarcă un aranjament"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Șterge un aranjament"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Vizualizare › Aranjamente"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Alegeți un aranjament…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Caută în setări"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Căutați în setări…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nicio setare nu se potrivește."

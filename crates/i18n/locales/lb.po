@@ -4279,3 +4279,91 @@ msgstr "An de Lieszeeche sichen"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "An de Lieszeeche sichen…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Notizen-Komponist"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Optioune vum Komponist"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Notizen zesummeféieren"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Nei Notiz abetten"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Enn vun der Notiz"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link op déi nei Notiz"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Ufank vun der Notiz"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Wat un d'Plaz vum Text kënnt, deen an eng nei Notiz erausgeholl gouf"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Wou den Text vun enger zesummegefouerter Notiz an der Zilnotiz hikënnt"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Text no der Extraktioun"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Positioun vum Text beim Zesummeféieren"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Tresor per URI wielen"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Eenzegaarteg Notiz per URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Astellungen › Notizen-Komponist"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Layout späicheren"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Layout lueden"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Layout läschen"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Usiicht › Layouten"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Layout wielen…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "An den Astellungen sichen"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "An den Astellungen sichen…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Keng Astellung passt."

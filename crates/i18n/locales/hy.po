@@ -4274,3 +4274,91 @@ msgstr "Որոնել էջանիշներում"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Որոնեք էջանիշներում…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Նշումների կազմող"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Կազմողի ընտրանքներ"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Միավորել նշումները"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Ներդնել նոր նշումը"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Նշման վերջը"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Հղում նոր նշմանը"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Նշման սկիզբը"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Ինչն է փոխարինում նոր նշման մեջ հանված տեքստը"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Ուր է գնում միավորված նշման տեքստը այն նշման մեջ, որին միավորվում է"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Տեքստը հանելուց հետո"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Տեքստի դիրքը միավորելիս"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Ընտրել պահոց URI-ով"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Եզակի նշում URI-ով"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Կարգավորումներ › Նշումների կազմող"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Պահել դասավորությունը"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Բեռնել դասավորություն"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Ջնջել դասավորություն"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Տեսք › Դասավորություններ"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Ընտրեք դասավորություն…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Որոնել կարգավորումներում"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Որոնեք կարգավորումներում…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ոչ մի կարգավորում չի համապատասխանում։"

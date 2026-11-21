@@ -4268,3 +4268,91 @@ msgstr "Søg i bogmærkerne"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Søg i bogmærkerne…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Notekomponist"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Indstillinger for komponisten"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Flet noter"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Indlejr den nye note"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Slutningen af noten"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link til den nye note"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Starten af noten"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Hvad der træder i stedet for teksten, der er trukket ud i en ny note"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Hvor en flettet notes tekst havner i den note, den flettes ind i"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Tekst efter udtrækning"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Tekstens placering ved fletning"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Vælg en boks via URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unik note via URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Indstillinger › Notekomponist"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Gem layout"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Indlæs layout"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Slet layout"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Vis › Layouts"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Vælg et layout…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Søg i indstillingerne"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Søg i indstillingerne…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ingen indstilling passer."

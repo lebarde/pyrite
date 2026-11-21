@@ -4275,3 +4275,91 @@ msgstr "Szukaj w zakładkach"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Szukaj w zakładkach…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Kompozytor notatek"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opcje kompozytora"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Scal notatki"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Osadź nową notatkę"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Koniec notatki"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link do nowej notatki"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Początek notatki"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Co zastępuje tekst wyodrębniony do nowej notatki"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Gdzie trafia tekst scalanej notatki w notatce, z którą jest scalana"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Tekst po wyodrębnieniu"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Położenie tekstu przy scalaniu"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Wybierz sejf przez URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unikalna notatka przez URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Ustawienia › Kompozytor notatek"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Zapisz układ"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Wczytaj układ"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Usuń układ"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Widok › Układy"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Wybierz układ…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Szukaj w ustawieniach"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Szukaj w ustawieniach…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Żadne ustawienie nie pasuje."

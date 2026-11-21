@@ -1,4 +1,5 @@
-//! `pyrite://` links, which reach Pyrite from outside: `open`, `new`, `daily`, `search`.
+//! `pyrite://` links, which reach Pyrite from outside: `open`, `new`, `daily`, `unique`,
+//! `search`, `choose-vault`.
 //!
 //! Anything on the web can ask for such a link, so what one can do is bounded: it opens what
 //! the vault has, or adds a new note. It never changes or replaces a note (`overwrite` and
@@ -58,6 +59,15 @@ params! {
 }
 
 params! {
+    pub struct UniqueNote {
+        /// The vault's folder name (default: the open vault).
+        vault: Option<String>,
+        /// Its text, after its template's.
+        content: Option<String>,
+    }
+}
+
+params! {
     pub struct SearchVault {
         /// The vault's folder name (default: the open vault).
         vault: Option<String>,
@@ -70,7 +80,7 @@ pub fn specs() -> Vec<CommandSpec> {
     let area = "Links › URI";
     vec![
         CommandSpec::new("uri.handle", "Handle a pyrite:// Link", area, handle)
-            .note("what the system runs for a link; `uri.open`, `uri.new`, `uri.daily`, `uri.search` are its actions. Links' commands: the palette has its own (Quick Switcher, New Note, Daily Note, Search in All Files)")
+            .note("what the system runs for a link; `uri.open`, `uri.new`, `uri.daily`, `uri.unique`, `uri.search`, `uri.chooseVault` (`choose-vault`) are its actions. Links' commands: the palette has its own (Quick Switcher, New Note, Daily Note, Search in All Files)")
             .not_in_palette()
             .example(r#"{"uri": "pyrite://open?file=My%20Note"}"#),
         CommandSpec::new("uri.open", "Open a Note by URI", area, open).not_in_palette().example(r#"{"file": "My Note"}"#),
@@ -78,7 +88,15 @@ pub fn specs() -> Vec<CommandSpec> {
             .not_in_palette()
             .example(r#"{"name": "From a link", "content": "Hello", "silent": true}"#),
         CommandSpec::new("uri.daily", "Open the Daily Note by URI", area, daily).not_in_palette(),
+        CommandSpec::new("uri.unique", "Unique Note by URI", area, unique)
+            .not_in_palette()
+            .note("a new unique note, named by the time (tools.newUniqueNote), the link's `content` after its template's")
+            .example(r#"{"content": "From a link"}"#),
         CommandSpec::new("uri.search", "Search by URI", area, search).not_in_palette().example(r#"{"query": "word"}"#),
+        CommandSpec::new("uri.chooseVault", "Choose a Vault by URI", area, choose_vault)
+            .not_in_palette()
+            .note("the window opens its vault picker; answers the vaults opened here")
+            .keeps_document(),
         CommandSpec::new("uri.setCallbacks", "Allow URI Callbacks", "Settings › Files and links", set_callbacks)
             .example(r#"{"value": true}"#)
             .keeps_document(),
@@ -108,7 +126,9 @@ fn accepted(action: &str) -> Option<&'static [&'static str]> {
         "open" => Some(&["vault", "file"]),
         "new" => Some(&["vault", "name", "file", "content", "silent"]),
         "daily" => Some(&["vault"]),
+        "unique" => Some(&["vault", "content"]),
         "search" => Some(&["vault", "query"]),
+        "choose-vault" => Some(&[]),
         _ => None,
     }
 }
@@ -135,7 +155,8 @@ fn handle(s: &mut Session, v: Handle) -> CmdResult {
             params.insert((*key).to_string(), param_value(key, value));
         }
     }
-    let result = s.run(&format!("uri.{action}"), &Value::Object(params));
+    let command = if action == "choose-vault" { "uri.chooseVault".to_string() } else { format!("uri.{action}") };
+    let result = s.run(&command, &Value::Object(params));
     let callback = if result.is_ok() { success } else { failure };
     s.pending_url = callback.filter(|url| s.options.uri_callbacks && callback_allowed(url));
     result
@@ -204,6 +225,26 @@ fn new_note(s: &mut Session, v: NewNote) -> CmdResult {
 fn daily(s: &mut Session, v: InVault) -> CmdResult {
     go_to_vault(s, v.vault.as_deref())?;
     s.run("tools.openDailyNote", &json!({}))
+}
+
+/// Always a new note: its content goes after its template's, saved, never into a note that
+/// exists.
+fn unique(s: &mut Session, v: UniqueNote) -> CmdResult {
+    go_to_vault(s, v.vault.as_deref())?;
+    let made = s.run("tools.newUniqueNote", &json!({}))?;
+    if let Some(content) = v.content.as_deref().filter(|c| !c.is_empty()) {
+        s.run("caret.docEnd", &json!({}))?;
+        let joined = if s.tab.doc.plain_text().is_empty() { content.to_string() } else { format!("\n{content}") };
+        s.run("text.insert", &json!({"text": joined}))?;
+        s.run("file.save", &json!({}))?;
+    }
+    Ok(made)
+}
+
+fn choose_vault(s: &mut Session, _: crate::params::NoParams) -> CmdResult {
+    s.choose_vault = true;
+    let known = s.recent_vaults.as_deref().map(crate::recent::read).transpose()?.unwrap_or_default();
+    Ok(json!({"vaults": known}))
 }
 
 fn search(s: &mut Session, v: SearchVault) -> CmdResult {

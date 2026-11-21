@@ -865,6 +865,23 @@ fn a_link_creates_a_new_note_and_never_replaces_one() {
     assert!(!dir.parent().unwrap().join("out.md").exists());
 }
 
+/// `unique` makes a unique note (its content after its template's, a new file always);
+/// `choose-vault` asks the window for its vault picker.
+#[test]
+fn a_link_makes_a_unique_note_or_asks_for_a_vault() {
+    let (dir, mut s) = vault_of("uri-unique", &[("A.md", "a")]);
+    s.run("tools.setUniqueNote", &json!({"folder": "Inbox"})).unwrap();
+    let r = link(&mut s, "pyrite://unique?content=from%20a%20link").unwrap();
+    let note = r["note"].as_str().unwrap().to_string();
+    assert!(note.starts_with("Inbox/"), "{note}");
+    assert_eq!(std::fs::read_to_string(dir.join(&note)).unwrap(), "from a link");
+    assert!(!s.tab.dirty);
+    assert!(!s.choose_vault);
+    let r = link(&mut s, "pyrite://choose-vault").unwrap();
+    assert!(r["vaults"].is_array());
+    assert!(s.choose_vault);
+}
+
 #[test]
 fn a_link_cant_change_a_note() {
     let (dir, mut s) = vault_of("uri-change", &[("A.md", "a")]);
@@ -1014,5 +1031,50 @@ fn a_heading_or_a_selection_is_extracted_to_a_note() {
     s.run("link.extractSelection", &json!({"title": "Top.md"})).unwrap();
     assert!(s.tab.doc.plain_text().starts_with("[[Top]]\n"), "{}", s.tab.doc.plain_text());
     assert_eq!(std::fs::read_to_string(dir.join("Top.md")).unwrap(), "top");
+    // Composer Options: the extracted text leaves the note embedded, or nothing.
+    s.run("composer.setOptions", &json!({"afterExtract": "embed"})).unwrap();
+    s.run("select.text", &json!({"text": "intro"})).unwrap();
+    s.run("link.extractSelection", &json!({"title": "Intro"})).unwrap();
+    assert!(s.tab.doc.plain_text().contains("\n![[Intro]]\n"), "{}", s.tab.doc.plain_text());
+    s.run("composer.setOptions", &json!({"afterExtract": "none"})).unwrap();
+    s.run("select.text", &json!({"text": "end"})).unwrap();
+    s.run("link.extractSelection", &json!({"title": "End"})).unwrap();
+    assert!(s.tab.doc.plain_text().ends_with("## Next\n"), "{}", s.tab.doc.plain_text());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Note Composer's Merge: the open note's text goes at the end of the one chosen (or its start),
+/// with the properties it lacks; the links to the merged note lead to the other; the merged
+/// note goes where deleted files go, and the other opens.
+#[test]
+fn a_note_is_merged_into_another() {
+    let (dir, mut s) = temp_vault("merge");
+    std::fs::write(dir.join("Into.md"), "---\ntitle: Into\n---\n# Into\nmine").unwrap();
+    std::fs::write(dir.join("notes/From.md"), "---\ntitle: From\nstatus: draft\n---\n## Part\ntheirs").unwrap();
+    std::fs::write(dir.join("Links.md"), "see [[From]] and [[From#Part|part]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/From.md"})).unwrap();
+    let r = s.run("file.merge", &json!({})).unwrap();
+    let files = r["files"].as_array().unwrap();
+    assert!(files.contains(&json!("Into.md")) && !files.contains(&json!("notes/From.md")), "{r}");
+    assert!(s.run("file.merge", &json!({"path": "notes/From.md"})).is_err(), "not into itself");
+    assert!(s.run("file.merge", &json!({"path": "Nope.md"})).is_err());
+    let r = s.run("file.merge", &json!({"path": "Into.md"})).unwrap();
+    assert_eq!(r["links"]["links"], json!(2), "{r}");
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Into.md")).unwrap(),
+        "---\ntitle: Into\nstatus: draft\n---\n# Into\nmine\n\n## Part\ntheirs"
+    );
+    assert!(!dir.join("notes/From.md").exists());
+    assert_eq!(std::fs::read_to_string(dir.join("Links.md")).unwrap(), "see [[Into]] and [[Into#Part|part]]");
+    assert!(s.tab.path.as_ref().unwrap().ends_with("Into.md") && !s.tab.dirty);
+    // At the start, under the properties.
+    std::fs::write(dir.join("Other.md"), "first").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("composer.setOptions", &json!({"mergeAt": "start"})).unwrap();
+    s.run("file.open", &json!({"path": "Other.md"})).unwrap();
+    s.run("file.merge", &json!({"path": "Into.md"})).unwrap();
+    let text = std::fs::read_to_string(dir.join("Into.md")).unwrap();
+    assert!(text.starts_with("---\ntitle: Into\nstatus: draft\n---\nfirst\n\n# Into"), "{text}");
     let _ = std::fs::remove_dir_all(&dir);
 }

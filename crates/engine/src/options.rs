@@ -88,6 +88,28 @@ impl SearchSort {
 }
 
 crate::choice! {
+    /// Where Note Composer puts a merged note's text in the note it merges into.
+    pub enum MergePlace default End {
+        /// after its text
+        End = "end",
+        /// before its text, under its properties
+        Start = "start",
+    }
+}
+
+crate::choice! {
+    /// What takes the place of the text Note Composer extracts to a new note.
+    pub enum ExtractLeaves default Link {
+        /// a link to the new note
+        Link = "link",
+        /// the new note embedded
+        Embed = "embed",
+        /// nothing
+        Nothing = "none",
+    }
+}
+
+crate::choice! {
     /// How a note shows its properties on top (Obsidian's "Properties in document"). In
     /// Source mode they always show as YAML.
     pub enum PropertiesDisplay default Visible {
@@ -208,6 +230,9 @@ pub struct Options {
     pub default_file: String,
     /// How notes show their properties.
     pub properties_display: PropertiesDisplay,
+    /// Note Composer: where a merged note's text goes, what an extraction leaves.
+    pub merge_at: MergePlace,
+    pub extract_leaves: ExtractLeaves,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
     pub focus_dim: bool,
     /// Focus Mode: text can be deleted (off: only writing forward, like a writing sprint).
@@ -306,6 +331,8 @@ impl Default for Options {
             restore_tabs: true,
             default_file: String::new(),
             properties_display: PropertiesDisplay::Visible,
+            merge_at: MergePlace::End,
+            extract_leaves: ExtractLeaves::Link,
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,

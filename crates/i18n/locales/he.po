@@ -4262,3 +4262,91 @@ msgstr "חיפוש בסימניות"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "חפשו בסימניות…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "מחבר פתקים"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "אפשרויות המחבר"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "מיזוג פתקים"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "הטמעת הפתק החדש"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "סוף הפתק"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "קישור לפתק החדש"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "תחילת הפתק"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "מה בא במקום הטקסט שחולץ לפתק חדש"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "לאן הולך טקסט הפתק הממוזג בתוך הפתק שאליו הוא ממוזג"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "טקסט אחרי חילוץ"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "מיקום הטקסט במיזוג"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "בחירת כספת דרך URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "פתק ייחודי דרך URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "הגדרות › מחבר פתקים"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "שמירת פריסה"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "טעינת פריסה"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "מחיקת פריסה"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "תצוגה › פריסות"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "בחרו פריסה…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "חיפוש בהגדרות"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "חפשו בהגדרות…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "אף הגדרה אינה תואמת."

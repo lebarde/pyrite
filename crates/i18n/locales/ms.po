@@ -4267,3 +4267,91 @@ msgstr "Cari dalam Penanda"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Cari dalam penanda…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Penyusun nota"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Pilihan penyusun"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Gabungkan nota"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Benamkan nota baharu"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Hujung nota"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Pautan ke nota baharu"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Permulaan nota"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Apa yang menggantikan teks yang diekstrak ke nota baharu"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Ke mana teks nota yang digabungkan pergi dalam nota yang digabungkan dengannya"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Teks selepas pengekstrakan"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Kedudukan teks semasa menggabung"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Pilih bilik kebal melalui URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nota unik melalui URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Tetapan › Penyusun nota"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Simpan susun atur"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Muatkan susun atur"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Padam susun atur"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Paparan › Susun atur"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Pilih susun atur…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Cari dalam Tetapan"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Cari dalam tetapan…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Tiada tetapan yang sepadan."

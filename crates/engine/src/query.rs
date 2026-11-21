@@ -156,6 +156,11 @@ impl Compare {
     }
 }
 
+/// `text` as a loose search compares it: lowercase, accents aside (the settings' search).
+pub fn loose(text: &str) -> String {
+    Compare { case_sensitive: false, ignore_accents: true }.fold(text)
+}
+
 /// A parsed query.
 #[derive(Clone, Debug)]
 pub struct Query {

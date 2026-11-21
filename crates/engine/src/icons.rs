@@ -469,6 +469,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("card-plus", "M3 5h14v10H3z M19 15v6 M16 18h6 M6 9h8 M6 12h5"),
     // An arrow out of a sheet: a new note from the selection.
     ("file-export", "M6 3h8l4 4v4 M18 17v4H6V3 M14 3v4h4 M10 14h11 M18 11l3 3-3 3"),
+    ("file-merge", "M3 3h6v6H3Z M3 15h6v6H3Z M9 6h3v12H9 M12 12h3 M13 10l2 2-2 2 M16 7h5v10h-5Z"),
     ("clock", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M12 7v5l3 3"),
     // A sweep of dots growing out of one: the vault unfolding in time.
     (
@@ -572,7 +573,7 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.prevTab" => "tab-prev",
         "workspace.goToTab" | "workspace.tabs" => "tabs",
         "workspace.reopenClosedTab" | "workspace.restoreTabs" | "workspace.setRestoreTabs" => "history",
-        "workspace.openSettings" => "settings",
+        "workspace.openSettings" | "workspace.searchSettings" => "settings",
         "workspace.openHelp" => "help",
         "window.minimize" => "window-minimize",
         "window.toggleMaximize" => "window-maximize",
@@ -847,7 +848,8 @@ pub fn for_command(id: &str) -> &'static str {
         "link.suggestBlocks" | "link.suggestVaultHeadings" => "link",
         "link.renameHeading" => "edit",
         "files.setNewLinkFormat" | "files.setUseWikilinks" => "link",
-        "uri.handle" | "uri.open" | "uri.new" | "uri.daily" | "uri.search" | "uri.setCallbacks" => "link",
+        "uri.handle" | "uri.open" | "uri.new" | "uri.daily" | "uri.search" | "uri.unique" | "uri.chooseVault"
+        | "uri.setCallbacks" => "link",
         "nav.back" => "arrow-left",
         "nav.forward" => "arrow-right",
         "edit.indent" => "indent",
@@ -870,6 +872,11 @@ pub fn for_command(id: &str) -> &'static str {
         "link.followLink" => "external",
         "link.openInSplit" => "split",
         "link.extractSelection" | "file.extractHeading" => "file-export",
+        "file.merge" => "file-merge",
+        "workspaces.save" => "save",
+        "workspaces.load" => "tabs",
+        "workspaces.delete" => "trash",
+        "composer.setOptions" => "settings",
         _ => "",
     }
 }

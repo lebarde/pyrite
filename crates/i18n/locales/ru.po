@@ -4277,3 +4277,91 @@ msgstr "Поиск по закладкам"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Ищите по закладкам…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Компоновщик заметок"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Параметры компоновщика"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Объединить заметки"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Встроить новую заметку"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Конец заметки"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Ссылка на новую заметку"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Начало заметки"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Что занимает место текста, вынесенного в новую заметку"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Куда попадает текст объединяемой заметки в той, с которой её объединяют"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Текст после выноса"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Положение текста при объединении"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Выбрать хранилище по URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Уникальная заметка по URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Настройки › Компоновщик заметок"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Сохранить макет"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Загрузить макет"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Удалить макет"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Вид › Макеты"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Выберите макет…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Поиск по настройкам"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Ищите по настройкам…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Нет подходящих настроек."

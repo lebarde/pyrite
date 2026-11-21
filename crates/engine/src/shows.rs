@@ -13,6 +13,8 @@ pub enum Shows {
     QuickSwitcher,
     /// The settings open.
     Settings,
+    /// The settings open on their search field (with the `query` parameter in it).
+    SettingsSearch,
     /// The answer opens as the help page.
     Help,
     /// The agents' window opens.
@@ -72,6 +74,8 @@ pub enum List {
     Folders,
     /// The bookmarks that open (`bookmarks`).
     Bookmarks,
+    /// The saved layouts (`layouts`).
+    Layouts,
 }
 
 impl List {
@@ -86,6 +90,7 @@ impl List {
             List::Groups => "groups",
             List::Folders => "folders",
             List::Bookmarks => "bookmarks",
+            List::Layouts => "layouts",
         }
     }
 }
@@ -135,6 +140,7 @@ mod tests {
         assert_eq!(shows("workspace.commandPalette"), Some(Shows::Palette));
         assert_eq!(shows("nav.quickSwitcher"), Some(Shows::QuickSwitcher));
         assert_eq!(shows("workspace.openSettings"), Some(Shows::Settings));
+        assert_eq!(shows("workspace.searchSettings"), Some(Shows::SettingsSearch));
         assert_eq!(shows("file.rename"), Some(Shows::Asks(&["to"], Dialog::Rename)));
         assert_eq!(shows("file.copyPath"), Some(Shows::Clipboard));
         assert_eq!(shows("edit.copy"), Some(Shows::Clipboard));

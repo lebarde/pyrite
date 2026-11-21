@@ -55,7 +55,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
 | Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |
 | Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
-| `unique`, `choose-vault`, append under a heading (URI) | absent | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S |
+| `unique`, `choose-vault`, append under a heading (URI) | `unique`, `choose-vault` done (2026-11-21); appending under a heading left: a link never changes a note today (to decide with the owner) | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S left |
 | A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
@@ -65,7 +65,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
 | The window kept on top | done | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
-| A search in the settings (1.13), font size commands (1.14) | font size: done (one pixel up or down); the settings' search absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
+| A search in the settings (1.13), font size commands (1.14) | done (font size 2026-11-20; the settings' search 2026-11-21: every section's settings that match, translated, case and accents aside) | `workspace.searchSettings`, `appearance.stepFontSize` | — |
 | Release notes, debug information, reload | debug information: done (copied as text, no note named); release notes and reload absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |
@@ -98,9 +98,9 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| Note Composer: merge | merge a note into another, at its start or end | absent | `file.merge` | M |
-| Note Composer: options | what the extracted text leaves (a link, an embed, nothing), a template | `link.extractSelection` extracts, no options | `composer.setOptions` | S |
-| Workspaces | save, load and delete window layouts | one layout, restored with the vault (`workspace.restoreTabs`) | `workspaces.save`, `.load`, `.delete` | M |
+| Note Composer: merge | merge a note into another, at its start or end | done (2026-11-21): the open note's text and the properties the other lacks go into it, the links follow, the note is deleted as Delete File does | `file.merge` | done |
+| Note Composer: options | what the extracted text leaves (a link, an embed, nothing), a template | done (2026-11-21) but the template: what an extraction leaves, where a merge goes (Settings › Note composer) | `composer.setOptions` | done |
+| Workspaces | save, load and delete window layouts | done (2026-11-21): the tabs, their panes and the side panels under a name (`workspaces.json`) | `workspaces.save`, `.load`, `.delete` | done |
 | Unique note creator | a note named by a timestamp, in a folder, from a template | done (2026-11-20; and a link to a new one at the caret, `tools.insertUniqueLink`) | `tools.newUniqueNote`, `tools.setUniqueNote` | done |
 | Slides | a note cut at `---`, shown full window | absent | `slides.start` | M |
 | Audio recorder | records into the vault, embeds it in the note | absent; needs a pure-Rust capture path | `audio.toggleRecording` | L |
@@ -124,7 +124,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | URI scheme, the rest | `overwrite`, `append`; a running window takes the link; Windows and macOS register the scheme | handled: `open`, `new`, `daily`, `search`, callbacks (Linux entry; a new window per link) | `uri.*` | M |
-| After 1.8.10 | `unique`, `choose-vault`, append under a heading | absent | gap #33 | S |
+| After 1.8.10 | `unique`, `choose-vault`, append under a heading | done but appending under a heading | gap #33 | S |
 
 ## Files (gap #28)
 

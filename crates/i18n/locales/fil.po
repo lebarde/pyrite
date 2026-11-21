@@ -4279,3 +4279,91 @@ msgstr "Hanapin sa mga Bookmark"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Hanapin sa mga bookmark…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Tagabuo ng tala"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Mga opsyon ng tagabuo"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Pagsamahin ang mga tala"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "I-embed ang bagong tala"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Dulo ng tala"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link sa bagong tala"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Simula ng tala"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Ang papalit sa tekstong inilipat sa bagong tala"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kung saan mapupunta ang teksto ng pinagsamang tala sa talang pinagsasamahan"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Teksto pagkatapos ng paglipat"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Posisyon ng teksto sa pagsasama"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Pumili ng vault sa URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Natatanging tala sa URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Mga setting › Tagabuo ng tala"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "I-save ang layout"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "I-load ang layout"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Burahin ang layout"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "View › Mga layout"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Pumili ng layout…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Hanapin sa mga setting"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Hanapin sa mga setting…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Walang tumutugmang setting."

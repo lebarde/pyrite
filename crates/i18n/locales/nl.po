@@ -4276,3 +4276,91 @@ msgstr "Bladwijzers doorzoeken"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Doorzoek de bladwijzers…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Notitiecomponist"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opties van de componist"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Notities samenvoegen"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "De nieuwe notitie insluiten"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Einde van de notitie"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link naar de nieuwe notitie"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Begin van de notitie"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Wat in de plaats komt van de tekst die naar een nieuwe notitie is verplaatst"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Waar de tekst van een samengevoegde notitie terechtkomt in de notitie waarin hij wordt samengevoegd"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Tekst na uitpakken"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Positie van de tekst bij samenvoegen"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Een kluis kiezen via URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unieke notitie via URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Instellingen › Notitiecomponist"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Indeling opslaan"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Indeling laden"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Indeling verwijderen"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Beeld › Indelingen"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Kies een indeling…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Instellingen doorzoeken"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Doorzoek de instellingen…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Geen instelling komt overeen."

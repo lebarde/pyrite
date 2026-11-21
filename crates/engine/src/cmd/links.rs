@@ -6,7 +6,7 @@ use pyrite_model::{Pos, VaultPath, WikiLink};
 use serde_json::{Value, json};
 
 use crate::options::LinkFormat;
-use crate::params::{FilePath, NoParams};
+use crate::params::FilePath;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
 params! {
@@ -87,13 +87,6 @@ params! {
     }
 }
 
-params! {
-    pub struct Extract {
-        /// The new note's name.
-        title: String,
-    }
-}
-
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.insertWikilink", "Insert Wikilink", "Links › Creation", insert_wikilink)
@@ -122,13 +115,6 @@ pub fn specs() -> Vec<CommandSpec> {
             .not_in_palette()
             .example(r#"{"target": "My Note"}"#)
             .when(|s| if typing_link(s).is_some() { None } else { Some("no link is being typed at the caret") }),
-        CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)
-            .note("in the folder for new notes, with a number when the name is taken; a link takes its place")
-            .example(r#"{"title": "Extracted Note"}"#),
-        CommandSpec::new("file.extractHeading", "Extract This Heading", "Links › Refactor", extract_heading)
-            .note("the section of the heading at or above the caret goes to a note named after it; a link takes its place")
-            .when(has_heading_above)
-            .files(),
     ]
 }
 
@@ -364,86 +350,6 @@ fn open_in_split(s: &mut Session, v: Split) -> CmdResult {
         obj.insert("split".to_string(), json!(s.panes().pane_count() > 1));
     }
     Ok(res)
-}
-
-fn extract_selection(s: &mut Session, v: Extract) -> CmdResult {
-    let title = v.title.as_str().trim();
-    let title = title.strip_suffix(".md").unwrap_or(title).trim();
-    if title.is_empty() {
-        return Err(CmdError::Params("`title` cannot be empty".into()));
-    }
-    if let Some(c) = pyrite_model::forbidden_name_char(title) {
-        return Err(CmdError::Params(format!("a name can't contain {c:?} (nor any of / \\ : * ? \" < > |)")));
-    }
-    let text = s.selected_text();
-    if text.is_empty() {
-        return Err(CmdError::Params("select text to extract first".into()));
-    }
-    let (a, b) = s.tab.sel.ordered();
-    extract(s, title, &text, a, b)
-}
-
-/// Note Composer's Extract this Heading: the section of the heading at or above the caret (to
-/// the next heading as high) goes to a new note named after it, and a link takes its place.
-fn extract_heading(s: &mut Session, _: NoParams) -> CmdResult {
-    let line = heading_above(s).ok_or_else(|| CmdError::Disabled("no heading at or above the caret".into()))?;
-    let lines = crate::cmd::anchors::heading_section(&s.tab.doc, line);
-    let block = s.tab.doc.block(line).ok_or_else(|| CmdError::Disabled("no heading".into()))?;
-    let title = note_name_from(&crate::cmd::document::heading_text(block));
-    if title.is_empty() {
-        return Err(CmdError::Disabled("the heading has no text to name a note".into()));
-    }
-    let body: Vec<&str> = lines.clone().skip(1).filter_map(|i| s.tab.doc.block(i)).map(|b| b.text.as_str()).collect();
-    let text = body.join("\n").trim_matches('\n').to_string();
-    let last = lines.end.saturating_sub(1);
-    let end = Pos::new(last, s.tab.doc.block(last).map_or(0, |b| b.text.len()));
-    extract(s, &title, &text, Pos::new(line, 0), end)
-}
-
-fn heading_above(s: &Session) -> Option<usize> {
-    let caret = s.tab.sel.focus.block;
-    (0..=caret).rev().find(|l| s.tab.doc.block(*l).is_some_and(|b| b.kind.heading_level().is_some()))
-}
-
-fn has_heading_above(s: &Session) -> Option<&'static str> {
-    if heading_above(s).is_some() { None } else { Some("no heading at or above the caret") }
-}
-
-/// A heading's text as a note's name: what a name can't hold, and what a link can't (`# ^ [ ]`),
-/// becomes a space.
-fn note_name_from(heading: &str) -> String {
-    let cleaned: String = heading
-        .chars()
-        .map(
-            |c| if pyrite_model::forbidden_name_char(&c.to_string()).is_some() || "#^[]".contains(c) { ' ' } else { c },
-        )
-        .collect();
-    let name = cleaned.split_whitespace().collect::<Vec<_>>().join(" ");
-    name.trim_start_matches('.').to_string()
-}
-
-/// `text` goes to a new note named `title` (with a number when the name is taken) in the folder
-/// for new notes, and a link to it replaces `a..b` in the open note.
-fn extract(s: &mut Session, title: &str, text: &str, a: Pos, b: Pos) -> CmdResult {
-    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
-    let folder = new_note_folder(s);
-    let dir = if folder.is_empty() { root.clone() } else { root.join(VaultPath::new(&folder)?.as_str()) };
-    crate::io::ensure_folder(&s.access, &dir)?;
-    let path = crate::io::free_name(&dir, title, "md");
-    crate::io::write_text(&s.access, &path, text)?;
-    let note = crate::vault::note_path(s, &path)
-        .ok_or_else(|| CmdError::Params("the new note is outside the vault".into()))?;
-    s.graph.index_note(&note, text);
-    s.files_version = s.files_version.wrapping_add(1);
-    // By its name, unless another note has it: then by its path.
-    let name = note.note_name().to_string();
-    let shared = s.graph.notes().filter(|n| n.note_name() == name).count() > 1;
-    let target = if shared { note.as_str().strip_suffix(".md").unwrap_or(note.as_str()).to_string() } else { name };
-    let link = written_link(s, &target);
-    let at = s.tab.doc.delete_range(a, b)?;
-    let to = s.tab.doc.insert_text(at, &link)?;
-    s.tab.sel = crate::Selection::caret(to);
-    Ok(json!({"extractedTo": path, "note": note.as_str(), "link": link}))
 }
 
 fn insert_markdown_link(s: &mut Session, v: MarkdownLink) -> CmdResult {

@@ -1625,10 +1625,11 @@ fn a_text_setting_runs_its_command_on_enter() {
     h.run();
     h.get_by_label("Files and links").click();
     h.run();
-    // The first text field of the section: the folder for new notes.
-    h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().click();
+    // The first text field of the section (after the settings' search): the folder for new
+    // notes.
+    h.get_all_by_role(egui::accesskit::Role::TextInput).nth(1).unwrap().click();
     h.run();
-    h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().type_text("Inbox");
+    h.get_all_by_role(egui::accesskit::Role::TextInput).nth(1).unwrap().type_text("Inbox");
     h.run();
     assert_eq!(h.state().session.options.new_note_folder, "");
     h.key_press(Key::Enter);
@@ -3013,6 +3014,30 @@ fn the_settings_list_the_snippets_with_a_switch_each() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Search the Settings opens them on their search field: the settings of every section that
+/// match show, under their section's name, and work there; a section clicked ends the search.
+#[test]
+fn the_settings_are_searched_in_their_window() {
+    let (dir, s) = vault("settings-search");
+    let mut h = harness(s);
+    h.state_mut().run("workspace.searchSettings", json!({}));
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).next().unwrap().type_text("merging");
+    h.run();
+    h.get_by_label("Text position when merging");
+    assert!(h.query_by_label("Reopen tabs at startup").is_none());
+    h.state_mut().run("workspace.searchSettings", json!({"query": "startup"}));
+    h.run();
+    h.get_all_by_label("Reopen tabs at startup").next().unwrap().click();
+    h.run();
+    assert!(!h.state().session.options.restore_tabs);
+    h.get_all_by_label("Editor").next().unwrap().click();
+    h.run();
+    assert!(h.query_by_label("Reopen tabs at startup").is_none());
+    h.get_by_label("Default view");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and
 /// the palette name them. Escape stops listening without closing the window; a key another
 /// command has is given only after asking.
@@ -3023,10 +3048,11 @@ fn a_hotkey_is_chosen_in_the_settings() {
     h.run();
     h.get_all_by_label("Hotkeys").next().unwrap().click();
     h.run();
-    let field = h.get_by_role(egui::accesskit::Role::TextInput);
+    // The hotkeys' filter (the settings' search field comes first).
+    let field = h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap();
     field.focus();
     h.run();
-    h.get_by_role(egui::accesskit::Role::TextInput).type_text("bold");
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("bold");
     h.run();
 
     // Listening, then Escape: the window stays.
@@ -4411,6 +4437,7 @@ const PALETTE_PROMPTS: &[&str] = &[
     "link.extractSelection",
     "link.renameHeading",
     "bookmark.addGroup",
+    "workspaces.save",
     "bookmark.addTabs",
     "props.addProperty",
     "props.addTag",

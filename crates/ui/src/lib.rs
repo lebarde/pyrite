@@ -446,6 +446,10 @@ impl App {
             Shows::Palette => self.palette = Some(Palette::default()),
             Shows::QuickSwitcher => self.open_switcher(),
             Shows::Settings => self.settings = Some(settings::Dialog::default()),
+            Shows::SettingsSearch => {
+                let query = params.get("query").and_then(Value::as_str).unwrap_or_default();
+                self.settings = Some(settings::Dialog::searching(query));
+            }
             Shows::Help => self.help = Some(answer.clone()),
             Shows::Agents => self.agent_window = true,
             Shows::History => self.history = Some(History::new(answer)),
@@ -497,6 +501,7 @@ impl App {
             List::Parts => "Choose a heading or a block…",
             List::Groups => "Choose a group…",
             List::Bookmarks => "Search the bookmarks…",
+            List::Layouts => "Choose a layout…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",

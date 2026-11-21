@@ -4272,3 +4272,91 @@ msgstr "Бетбелгілерден іздеу"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Бетбелгілерден іздеңіз…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Жазба құрастырушы"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Құрастырушы параметрлері"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Жазбаларды біріктіру"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Жаңа жазбаны ендіру"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Жазбаның соңы"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Жаңа жазбаға сілтеме"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Жазбаның басы"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Жаңа жазбаға шығарылған мәтіннің орнын не басады"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Біріктірілген жазбаның мәтіні ол қосылатын жазбаның қай жеріне түседі"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Шығарудан кейінгі мәтін"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Біріктіру кезіндегі мәтін орны"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "URI арқылы қойманы таңдау"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "URI арқылы бірегей жазба"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Баптаулар › Жазба құрастырушы"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Орналасуды сақтау"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Орналасуды жүктеу"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Орналасуды жою"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Көрініс › Орналасулар"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Орналасуды таңдаңыз…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Баптаулардан іздеу"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Баптаулардан іздеңіз…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Сәйкес баптау жоқ."

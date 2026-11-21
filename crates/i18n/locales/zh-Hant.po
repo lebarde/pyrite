@@ -4255,3 +4255,91 @@ msgstr "搜尋書籤"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "搜尋書籤…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "筆記編排器"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "編排器選項"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "合併筆記"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "嵌入新筆記"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "筆記末尾"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "指向新筆記的連結"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "筆記開頭"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "提取到新筆記的文字原處留下什麼"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "被合併筆記的文字放在目標筆記的什麼位置"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "提取後的文字"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "合併時文字的位置"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "透過 URI 選擇儲存庫"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "透過 URI 建立唯一筆記"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "設定 › 筆記編排器"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "儲存版面配置"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "載入版面配置"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "刪除版面配置"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "檢視 › 版面配置"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "選擇版面配置…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "搜尋設定"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "搜尋設定…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "沒有符合的設定。"

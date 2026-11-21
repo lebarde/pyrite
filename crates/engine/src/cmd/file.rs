@@ -869,15 +869,7 @@ pub(crate) fn load_settings(s: &mut Session) -> Value {
 /// one. Its edited notes are saved first and its tabs stay saved in it (they come back when it
 /// opens again); a new note with no file stops the switch unless `discard` gives it up.
 fn leave_vault(s: &mut Session, discard: bool) -> Result<(), CmdError> {
-    let unsaved = s.tabs().iter().filter(|t| t.dirty && t.path.is_none()).count();
-    if unsaved > 0 && !discard {
-        return Err(CmdError::Params(format!(
-            "{unsaved} tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
-        )));
-    }
-    if s.tab.dirty && s.tab.path.is_some() {
-        s.run("file.save", &json!({}))?;
-    }
+    crate::cmd::workspace::ready_to_close_all(s, discard)?;
     if s.keep_tabs {
         crate::tabs::saved::save(s);
     }

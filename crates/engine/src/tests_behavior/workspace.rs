@@ -873,3 +873,62 @@ fn the_window_zooms_stays_on_top_and_describes_itself() {
     assert!(!text.contains("Secret"), "{text}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Layouts (Obsidian's Workspaces): the tabs, their panes and the side panels saved under a
+/// name come back in one go, the tabs open then closed first; a note gone is skipped; deleted,
+/// a layout is no longer offered; a temporary vault keeps none.
+#[test]
+fn a_layout_is_saved_loaded_and_deleted() {
+    let (dir, mut s) = temp_vault("layouts");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("notes/B.md"), "beta").unwrap();
+    std::fs::write(dir.join("C.md"), "gamma").unwrap();
+    assert!(s.run("workspaces.load", &json!({})).is_err(), "none saved yet");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/B.md", "newTab": true})).unwrap();
+    s.run("workspace.showBookmarks", &json!({})).unwrap();
+    let r = s.run("workspaces.save", &json!({"name": " Writing "})).unwrap();
+    assert_eq!((r["saved"].clone(), r["tabs"].clone()), (json!("Writing"), json!(2)));
+    assert!(s.run("workspaces.save", &json!({"name": "  "})).is_err());
+    // Another arrangement, then the layout back.
+    s.run("file.open", &json!({"path": "C.md", "newTab": true})).unwrap();
+    s.run("workspace.closeOtherTabs", &json!({"index": 2})).unwrap();
+    s.run("workspace.showFiles", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "edited "})).unwrap();
+    assert_eq!(s.run("workspaces.load", &json!({})).unwrap()["layouts"], json!(["Writing"]));
+    s.run("workspaces.load", &json!({"name": "Writing"})).unwrap();
+    assert_eq!(tab_titles(&s), ["A", "B"]);
+    assert_eq!(s.active_tab(), 1);
+    assert_eq!(s.workspace.left_view, crate::LeftView::Bookmarks);
+    assert!(!s.tab.dirty && !s.can_undo());
+    assert!(std::fs::read_to_string(dir.join("C.md")).unwrap().starts_with("edited "), "saved before closing");
+    // A note gone is skipped.
+    std::fs::remove_file(dir.join("A.md")).unwrap();
+    s.run("workspaces.load", &json!({"name": "Writing"})).unwrap();
+    assert_eq!(tab_titles(&s), ["B"]);
+    assert!(s.run("workspaces.load", &json!({"name": "Nope"})).is_err());
+    assert_eq!(s.run("workspaces.delete", &json!({"name": "Writing"})).unwrap()["layouts"], json!([]));
+    assert!(s.run("workspaces.delete", &json!({"name": "Writing"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Search the Settings: the settings whose name or description hold the words, case and
+/// accents aside, each with its section.
+#[test]
+fn the_settings_are_searched() {
+    let mut s = Session::new(Document::new());
+    let r = s.run("workspace.searchSettings", &json!({"query": "MERGING"})).unwrap();
+    assert_eq!(
+        r["settings"],
+        json!([{"section": "Note composer", "id": "mergeAt", "label": "Text position when merging", "command": "composer.setOptions"}])
+    );
+    let r = s.run("workspace.searchSettings", &json!({"query": "tabs at startup"})).unwrap();
+    assert_eq!(r["settings"][0]["id"], json!("restoreTabs"));
+    assert_eq!(s.run("workspace.searchSettings", &json!({})).unwrap()["settings"], json!([]));
+    // As the window shows them: translated, accents aside.
+    let description = crate::cmd::settings::describe(&s);
+    let french = |t: &str| if t == "Reopen tabs at startup" { "Rouvrir à l'écran".into() } else { t.to_string() };
+    let found = crate::cmd::settings::matching(&description, "ECRAN", french);
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].1["id"], json!("restoreTabs"));
+}

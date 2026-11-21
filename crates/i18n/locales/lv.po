@@ -4276,3 +4276,91 @@ msgstr "Meklēt grāmatzīmēs"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Meklējiet grāmatzīmēs…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Piezīmju sastādītājs"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Sastādītāja opcijas"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Apvienot piezīmes"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Iegult jauno piezīmi"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Piezīmes beigas"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Saite uz jauno piezīmi"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Piezīmes sākums"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Kas aizstāj jaunā piezīmē izvilkto tekstu"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kur nonāk apvienotās piezīmes teksts piezīmē, ar kuru to apvieno"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Teksts pēc izvilkšanas"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Teksta novietojums apvienojot"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Izvēlēties glabātuvi ar URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Unikāla piezīme ar URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Iestatījumi › Piezīmju sastādītājs"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Saglabāt izkārtojumu"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Ielādēt izkārtojumu"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Dzēst izkārtojumu"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Skats › Izkārtojumi"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Izvēlieties izkārtojumu…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Meklēt iestatījumos"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Meklējiet iestatījumos…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Neviens iestatījums neatbilst."

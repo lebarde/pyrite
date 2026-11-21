@@ -4374,3 +4374,91 @@ msgstr "Cerca nei segnalibri"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Cerca nei segnalibri…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Compositore di note"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opzioni del compositore"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Unisci note"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Incorpora la nuova nota"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Fine della nota"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link alla nuova nota"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Inizio della nota"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Cosa prende il posto del testo estratto in una nuova nota"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Dove va il testo di una nota unita nella nota in cui viene unita"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Testo dopo l'estrazione"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Posizione del testo durante l'unione"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Scegli una cassaforte tramite URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nota unica tramite URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Impostazioni › Compositore di note"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Salva layout"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Carica layout"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Elimina layout"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Visualizza › Layout"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Scegli un layout…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Cerca nelle impostazioni"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Cerca nelle impostazioni…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nessuna impostazione corrisponde."

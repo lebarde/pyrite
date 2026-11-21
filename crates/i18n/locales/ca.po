@@ -4276,3 +4276,91 @@ msgstr "Cerca a les adreces d’interès"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Cerqueu a les adreces d’interès…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Compositor de notes"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opcions del compositor"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Fusiona notes"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Incrusta la nota nova"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Final de la nota"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Enllaç a la nota nova"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Inici de la nota"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Què ocupa el lloc del text extret a una nota nova"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "On va el text d'una nota fusionada dins la nota on es fusiona"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Text després de l'extracció"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Posició del text en fusionar"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Tria una caixa forta per URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nota única per URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Configuració › Compositor de notes"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Desa la disposició"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Carrega una disposició"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Elimina una disposició"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Visualització › Disposicions"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Trieu una disposició…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Cerca a la configuració"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Cerqueu a la configuració…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Cap paràmetre no coincideix."

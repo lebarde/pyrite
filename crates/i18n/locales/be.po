@@ -4275,3 +4275,91 @@ msgstr "Пошук у закладках"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Шукайце ў закладках…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Кампазітар нататак"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Параметры кампазітара"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Аб'яднаць нататкі"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Убудаваць новую нататку"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Канец нататкі"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Спасылка на новую нататку"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Пачатак нататкі"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Што займае месца тэксту, вынесенага ў новую нататку"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Куды трапляе тэкст аб'яднанай нататкі ў той, з якой яе аб'ядноўваюць"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Тэкст пасля вынясення"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Месца тэксту пры аб'яднанні"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Выбраць сховішча па URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Унікальная нататка па URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Налады › Кампазітар нататак"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Захаваць макет"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Загрузіць макет"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Выдаліць макет"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Выгляд › Макеты"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Выберыце макет…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Пошук у наладах"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Шукайце ў наладах…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ніводная налада не адпавядае."

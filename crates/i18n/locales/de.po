@@ -4379,3 +4379,91 @@ msgstr "Lesezeichen durchsuchen"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Lesezeichen durchsuchen…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Notiz-Komponist"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Komponist-Optionen"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Notizen zusammenführen"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Neue Notiz einbetten"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Ende der Notiz"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link zur neuen Notiz"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Anfang der Notiz"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Was an die Stelle des in eine neue Notiz ausgelagerten Textes tritt"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Wohin der Text einer zusammengeführten Notiz in der Zielnotiz kommt"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Text nach dem Auslagern"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Textposition beim Zusammenführen"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Tresor per URI wählen"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Eindeutige Notiz per URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Einstellungen › Notiz-Komponist"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Layout speichern"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Layout laden"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Layout löschen"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Ansicht › Layouts"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Layout wählen…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Einstellungen durchsuchen"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Einstellungen durchsuchen…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Keine Einstellung passt."

@@ -4287,3 +4287,91 @@ msgstr "Cuardaigh na Leabharmharcanna"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Cuardaigh na leabharmharcanna…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Cumadóir nótaí"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Roghanna an chumadóra"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Cumaisc nótaí"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Leabaigh an nóta nua"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Deireadh an nóta"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Nasc chuig an nóta nua"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Tús an nóta"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Cad a thógann áit an téacs a baineadh amach chuig nóta nua"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Cá dtéann téacs nóta cumaiscthe sa nóta a gcumasctar é"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Téacs tar éis eastóscadh"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Ionad an téacs agus cumasc á dhéanamh"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Roghnaigh cruinneachán trí URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nóta uathúil trí URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Socruithe › Cumadóir nótaí"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Sábháil leagan amach"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Luchtaigh leagan amach"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Scrios leagan amach"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Amharc › Leaganacha amach"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Roghnaigh leagan amach…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Cuardaigh na socruithe"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Cuardaigh na socruithe…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Níl socrú ar bith comhoiriúnach."

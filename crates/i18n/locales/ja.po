@@ -4257,3 +4257,91 @@ msgstr "ブックマークを検索"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "ブックマークを検索…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "ノートコンポーザー"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "コンポーザーのオプション"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "ノートを統合"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "新しいノートを埋め込む"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "ノートの末尾"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "新しいノートへのリンク"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "ノートの先頭"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "新しいノートに抽出したテキストの代わりに残るもの"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "統合されたノートのテキストが統合先のノートのどこに入るか"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "抽出後のテキスト"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "統合時のテキストの位置"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "URIで保管庫を選択"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "URIでユニークノート"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "設定 › ノートコンポーザー"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "レイアウトを保存"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "レイアウトを読み込む"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "レイアウトを削除"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "表示 › レイアウト"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "レイアウトを選択…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "設定を検索"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "設定を検索…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "一致する設定はありません。"

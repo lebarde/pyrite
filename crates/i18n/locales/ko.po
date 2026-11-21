@@ -4256,3 +4256,91 @@ msgstr "북마크 검색"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "북마크 검색…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "노트 작성기"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "작성기 옵션"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "노트 병합"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "새 노트 임베드"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "노트 끝"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "새 노트로의 링크"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "노트 시작"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "새 노트로 추출한 텍스트 자리에 남는 것"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "병합되는 노트의 텍스트가 대상 노트의 어디에 들어가는지"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "추출 후 텍스트"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "병합 시 텍스트 위치"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "URI로 보관함 선택"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "URI로 고유 노트"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "설정 › 노트 작성기"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "레이아웃 저장"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "레이아웃 불러오기"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "레이아웃 삭제"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "보기 › 레이아웃"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "레이아웃 선택…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "설정 검색"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "설정 검색…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "일치하는 설정이 없습니다."

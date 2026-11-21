@@ -161,6 +161,9 @@ pub struct Session {
     pub bookmarks: crate::bookmarks::Bookmarks,
     /// An address for the window to open (a `pyrite://` link's callback).
     pub pending_url: Option<String>,
+    /// A link asked to choose a vault (`pyrite://choose-vault`): the window opens its vault
+    /// picker.
+    pub choose_vault: bool,
     /// The system has a program to hand a file to and a file manager
     /// ([`crate::desktop::SYSTEM_APPS`]): the window offers the commands that use them.
     pub system_apps: bool,
@@ -247,6 +250,7 @@ impl Session {
             spell: crate::spell::Spell::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             pending_url: None,
+            choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
             recent_vaults: None,
             recent_commands: Vec::new(),

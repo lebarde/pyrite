@@ -4275,3 +4275,91 @@ msgstr "Keresés a könyvjelzőkben"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Keressen a könyvjelzőkben…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Jegyzetszerkesztő"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "A szerkesztő beállításai"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Jegyzetek egyesítése"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Az új jegyzet beágyazása"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "A jegyzet vége"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Hivatkozás az új jegyzetre"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "A jegyzet eleje"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Mi kerül az új jegyzetbe kiemelt szöveg helyére"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Hová kerül az egyesített jegyzet szövege abban a jegyzetben, amelybe beolvad"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Szöveg kiemelés után"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "A szöveg helye egyesítéskor"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Széf választása URI-val"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Egyedi jegyzet URI-val"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Beállítások › Jegyzetszerkesztő"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Elrendezés mentése"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Elrendezés betöltése"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Elrendezés törlése"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Nézet › Elrendezések"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Válasszon elrendezést…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Keresés a beállításokban"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Keressen a beállításokban…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Egyik beállítás sem egyezik."

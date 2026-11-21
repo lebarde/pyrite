@@ -4274,3 +4274,91 @@ msgstr "البحث في الإشارات المرجعية"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "ابحث في الإشارات المرجعية…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "منشئ الملاحظات"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "خيارات المنشئ"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "دمج الملاحظات"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "تضمين الملاحظة الجديدة"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "نهاية الملاحظة"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "رابط إلى الملاحظة الجديدة"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "بداية الملاحظة"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "ما يحل محل النص المستخرج إلى ملاحظة جديدة"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "أين يذهب نص الملاحظة المدمجة في الملاحظة التي تُدمج فيها"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "النص بعد الاستخراج"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "موضع النص عند الدمج"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "اختيار خزنة عبر URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "ملاحظة فريدة عبر URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "الإعدادات › منشئ الملاحظات"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "حفظ التخطيط"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "تحميل تخطيط"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "حذف تخطيط"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "عرض › التخطيطات"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "اختر تخطيطًا…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "البحث في الإعدادات"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "ابحث في الإعدادات…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "لا يطابق أي إعداد."

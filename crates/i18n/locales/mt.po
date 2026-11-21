@@ -4283,3 +4283,91 @@ msgstr "Fittex fil-Bookmarks"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Fittex fil-bookmarks…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Kompożitur tan-noti"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Għażliet tal-kompożitur"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Għaqqad in-noti"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Inkorpora n-nota l-ġdida"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Tmiem in-nota"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Link għan-nota l-ġdida"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Bidu tan-nota"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "X'jieħu post it-test estratt f'nota ġdida"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Fejn imur it-test ta' nota magħquda fin-nota li tingħaqad magħha"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Test wara l-estrazzjoni"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Pożizzjoni tat-test meta tgħaqqad"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Agħżel kaxxaforti permezz ta' URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Nota unika permezz ta' URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Settings › Kompożitur tan-noti"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Issejvja t-tqassim"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Tella' tqassim"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Ħassar tqassim"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Uri › Tqassim"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Agħżel tqassim…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Fittex fis-Settings"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Fittex fis-settings…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "L-ebda setting ma jaqbel."

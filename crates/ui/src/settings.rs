@@ -21,6 +21,17 @@ pub struct Dialog {
     editing: Option<(String, String)>,
     /// The Hotkeys section.
     hotkeys: crate::hotkeys::Editor,
+    /// What the search field holds: the settings of every section that match it show.
+    query: String,
+    /// The search field takes the keyboard on the next frame.
+    focus_query: bool,
+}
+
+impl Dialog {
+    /// The settings opened on their search field, holding `query`.
+    pub(crate) fn searching(query: &str) -> Dialog {
+        Dialog { query: query.to_string(), focus_query: true, ..Dialog::default() }
+    }
 }
 
 /// The window's size when it first opens (smaller when the main window is), and the least it
@@ -73,10 +84,20 @@ impl App {
                     ui.horizontal_top(|ui| {
                         ui.with_layout(crate::mirror::column(), |ui| {
                             ui.set_width(SECTIONS_WIDTH);
+                            let field = ui.add(
+                                egui::TextEdit::singleline(&mut dialog.query)
+                                    .hint_text(tr("Search settings…"))
+                                    .desired_width(SECTIONS_WIDTH),
+                            );
+                            if std::mem::take(&mut dialog.focus_query) {
+                                field.request_focus();
+                            }
+                            let searching = !dialog.query.trim().is_empty();
                             for (i, sec) in sections.iter().enumerate() {
                                 let label = tr(at(sec, "label").as_str().unwrap_or(""));
-                                if ui.selectable_label(i == dialog.section, label).clicked() {
+                                if ui.selectable_label(!searching && i == dialog.section, label).clicked() {
                                     dialog.section = i;
+                                    dialog.query.clear();
                                     dialog.dragging = None;
                                     dialog.hotkeys.stop();
                                 }
@@ -90,6 +111,26 @@ impl App {
                         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                             ui.with_layout(crate::mirror::column(), |ui| {
                                 ui.set_width(rest);
+                                if !dialog.query.trim().is_empty() {
+                                    let query = dialog.query.clone();
+                                    let found =
+                                        pyrite_engine::cmd::settings::matching(&desc, &query, |t| tr(t).to_string());
+                                    if found.is_empty() {
+                                        ui.label(tr("No setting matches."));
+                                    }
+                                    let mut shown_section = None;
+                                    for (i, set) in found {
+                                        if shown_section != Some(i) {
+                                            shown_section = Some(i);
+                                            let label =
+                                                sections.get(i).and_then(|s| at(s, "label").as_str()).unwrap_or("");
+                                            ui.label(egui::RichText::new(tr(label)).weak());
+                                        }
+                                        setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
+                                        ui.separator();
+                                    }
+                                    return;
+                                }
                                 let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
                                 for set in settings.into_iter().flatten() {
                                     setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);

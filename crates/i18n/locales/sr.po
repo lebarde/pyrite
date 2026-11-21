@@ -4276,3 +4276,91 @@ msgstr "Претражи обележиваче"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Претражите обележиваче…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Састављач белешки"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Опције састављача"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Споји белешке"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Угради нову белешку"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Крај белешке"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Веза ка новој белешци"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Почетак белешке"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Шта заузима место текста издвојеног у нову белешку"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Где иде текст спојене белешке у белешци у коју се спаја"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Текст након издвајања"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Положај текста при спајању"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Изабери трезор преко URI-ја"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Јединствена белешка преко URI-ја"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Подешавања › Састављач белешки"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Сачувај распоред"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Учитај распоред"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Избриши распоред"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Приказ › Распореди"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Изаберите распоред…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Претражи подешавања"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Претражите подешавања…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Ниједно подешавање не одговара."

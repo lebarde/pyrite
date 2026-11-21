@@ -329,6 +329,19 @@ fn window(s: &mut Session, r: crate::window::Request) -> CmdResult {
     Ok(json!({"window": r}))
 }
 
+/// Before every tab closes (another vault, a layout loaded): the open note's changes are
+/// saved (parked notes with a file never have any); a new note with unsaved changes and no
+/// file stops it, unless `discard` gives it up.
+pub(crate) fn ready_to_close_all(s: &mut Session, discard: bool) -> Result<(), CmdError> {
+    let unsaved = s.tabs().iter().filter(|t| t.dirty && t.path.is_none()).count();
+    if unsaved > 0 && !discard {
+        return Err(CmdError::Params(format!(
+            "{unsaved} tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
+        )));
+    }
+    leave(s).map(|_| ())
+}
+
 /// Save the active note before another tab becomes active (a parked tab with a file is never
 /// dirty). Whether it was saved.
 pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {

@@ -4278,3 +4278,91 @@ msgstr "Išči po zaznamkih"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Iščite po zaznamkih…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Sestavljalnik zapiskov"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Možnosti sestavljalnika"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Združi zapiske"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Vdelaj nov zapisek"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Konec zapiska"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Povezava do novega zapiska"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Začetek zapiska"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Kaj zasede mesto besedila, izvlečenega v nov zapisek"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Kam gre besedilo združenega zapiska v zapisku, v katerega se združi"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Besedilo po izvlečku"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Položaj besedila pri združevanju"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Izberi trezor prek URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Edinstven zapisek prek URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Nastavitve › Sestavljalnik zapiskov"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Shrani postavitev"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Naloži postavitev"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Izbriši postavitev"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Pogled › Postavitve"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Izberite postavitev…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Išči po nastavitvah"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Iščite po nastavitvah…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Nobena nastavitev se ne ujema."

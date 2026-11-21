@@ -4270,3 +4270,91 @@ msgstr "Əlfəcinlərdə axtar"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Əlfəcinlərdə axtarın…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Qeyd tərtibçisi"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Tərtibçi seçimləri"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Qeydləri birləşdir"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Yeni qeydi yerləşdir"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Qeydin sonu"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Yeni qeydə keçid"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Qeydin əvvəli"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Yeni qeydə çıxarılan mətnin yerini nə tutur"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Birləşdirilən qeydin mətni birləşdiyi qeydin harasına gedir"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Çıxarışdan sonrakı mətn"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Birləşdirmədə mətnin yeri"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "URI ilə anbar seç"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "URI ilə unikal qeyd"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Parametrlər › Qeyd tərtibçisi"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Düzəni saxla"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Düzəni yüklə"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Düzəni sil"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Görünüş › Düzənlər"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Düzən seçin…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Parametrlərdə axtar"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Parametrlərdə axtarın…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Heç bir parametr uyğun gəlmir."

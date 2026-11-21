@@ -4265,3 +4265,91 @@ msgstr "Tìm trong dấu trang"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Tìm trong dấu trang…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Trình soạn ghi chú"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Tùy chọn trình soạn"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Gộp ghi chú"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Nhúng ghi chú mới"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Cuối ghi chú"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Liên kết tới ghi chú mới"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Đầu ghi chú"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Thứ thay thế văn bản đã tách sang ghi chú mới"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Văn bản của ghi chú được gộp sẽ nằm ở đâu trong ghi chú đích"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Văn bản sau khi tách"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Vị trí văn bản khi gộp"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Chọn kho qua URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Ghi chú duy nhất qua URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Cài đặt › Trình soạn ghi chú"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Lưu bố cục"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Tải bố cục"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Xóa bố cục"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Xem › Bố cục"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Chọn bố cục…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Tìm trong cài đặt"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Tìm trong cài đặt…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Không có cài đặt nào khớp."

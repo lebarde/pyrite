@@ -17,6 +17,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Settings)
             .key("Mod+,")
             .keeps_document(),
+        CommandSpec::new("workspace.searchSettings", "Search the Settings", "View › Settings", search_settings)
+            .shows(Shows::SettingsSearch)
+            .note("answers the settings whose name or description holds `query` (case and accents aside), each with its section; the window opens the settings on their search field")
+            .example(r#"{"query": "font"}"#)
+            .keeps_document(),
     ]
 }
 
@@ -108,6 +113,14 @@ pub fn describe(s: &Session) -> Value {
     .filter(|(v, _)| *v != "system" || crate::system_trash::supported())
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let merge_places = [("end", "End of the note"), ("start", "Start of the note")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mergeAt": v})))
+        .collect();
+    let extract_leaves = [("link", "Link to the new note"), ("embed", "Embed the new note"), ("none", "None")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"afterExtract": v})))
+        .collect();
     let config_folder = s.config_folder.clone().unwrap_or_default();
     let bar_places = [("top", "Above the note"), ("bottom", "Under the note"), ("hidden", "Hidden")]
         .into_iter()
@@ -190,6 +203,10 @@ pub fn describe(s: &Session) -> Value {
             text("uniqueFolder", "New file location", "The folder they go in; empty: the vault's root", &o.unique_folder, "tools.setUniqueNote", "folder", "Inbox"),
             text("uniqueTemplate", "Template file location", "The note a new one starts from; empty: none", &o.unique_template, "tools.setUniqueNote", "template", "Templates/Unique"),
         ]},
+        {"id": "composer", "label": "Note composer", "settings": [
+            choice("mergeAt", "Text position when merging", "Where a merged note's text goes in the note it merges into", o.merge_at.as_str(), "composer.setOptions", merge_places),
+            choice("afterExtract", "Text after extraction", "What takes the place of the text extracted to a new note", o.extract_leaves.as_str(), "composer.setOptions", extract_leaves),
+        ]},
         {"id": "recovery", "label": "File recovery", "settings": [
             {"id": "snapshotMinutes", "label": "Snapshot interval", "doc": "Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them", "kind": "number", "value": o.snapshot_minutes, "min": 0, "max": crate::options::MAX_SNAPSHOT_MINUTES, "unit": "min", "command": "recovery.setInterval", "param": "minutes"},
             {"id": "snapshotDays", "label": "History length", "doc": "Days a snapshot is kept", "kind": "number", "value": o.snapshot_days, "min": 1, "max": crate::options::MAX_SNAPSHOT_DAYS, "unit": "days", "command": "recovery.setKeepDays", "param": "days"},
@@ -256,6 +273,48 @@ fn theme_choice(current: Option<&Sheet>, scheme: Scheme) -> (String, Vec<(String
         options.push((t.name.clone(), format!("{} (custom)", t.name), Value::Null));
     }
     (current.map_or_else(|| "default".to_string(), |t| t.name.clone()), options)
+}
+
+crate::params! {
+    pub struct SearchSettings {
+        /// Words of a setting's name or description.
+        query: Option<String>,
+    }
+}
+
+/// The settings of `description` whose name or description, as `shown` writes them (the
+/// window: translated), holds `query`, case and accents aside: each with its section's index.
+pub fn matching<'a>(description: &'a Value, query: &str, shown: impl Fn(&str) -> String) -> Vec<(usize, &'a Value)> {
+    let wanted = crate::query::loose(query.trim());
+    if wanted.is_empty() {
+        return Vec::new();
+    }
+    let sections = description.get("sections").and_then(Value::as_array).into_iter().flatten();
+    let text = |set: &Value, key: &str| set.get(key).and_then(Value::as_str).map(&shown).unwrap_or_default();
+    sections
+        .enumerate()
+        .flat_map(|(i, sec)| {
+            sec.get("settings").and_then(Value::as_array).into_iter().flatten().map(move |set| (i, set))
+        })
+        .filter(|(_, set)| {
+            crate::query::loose(&text(set, "label")).contains(&wanted)
+                || crate::query::loose(&text(set, "doc")).contains(&wanted)
+        })
+        .collect()
+}
+
+fn search_settings(s: &mut Session, v: SearchSettings) -> CmdResult {
+    let description = describe(s);
+    let query = v.query.unwrap_or_default();
+    let sections = description.get("sections").and_then(Value::as_array).cloned().unwrap_or_default();
+    let found: Vec<Value> = matching(&description, &query, str::to_string)
+        .into_iter()
+        .map(|(i, set)| {
+            let section = sections.get(i).and_then(|sec| sec.get("label")).cloned().unwrap_or(Value::Null);
+            json!({"section": section, "id": set.get("id"), "label": set.get("label"), "command": set.get("command")})
+        })
+        .collect();
+    Ok(json!({"query": query, "settings": found}))
 }
 
 fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {

@@ -4269,3 +4269,91 @@ msgstr "Cari di Markah"
 #: crates/ui
 msgid "Search the bookmarks…"
 msgstr "Cari di markah…"
+
+#: crates/ui
+msgid "Note composer"
+msgstr "Penyusun catatan"
+
+#: label composer.setOptions
+msgid "Composer Options"
+msgstr "Opsi penyusun"
+
+#: label file.merge
+msgid "Merge Notes"
+msgstr "Gabungkan catatan"
+
+#: crates/ui
+msgid "Embed the new note"
+msgstr "Sematkan catatan baru"
+
+#: crates/ui
+msgid "End of the note"
+msgstr "Akhir catatan"
+
+#: crates/ui
+msgid "Link to the new note"
+msgstr "Tautan ke catatan baru"
+
+#: crates/ui
+msgid "Start of the note"
+msgstr "Awal catatan"
+
+#: crates/ui
+msgid "What takes the place of the text extracted to a new note"
+msgstr "Apa yang menggantikan teks yang diekstrak ke catatan baru"
+
+#: crates/ui
+msgid "Where a merged note's text goes in the note it merges into"
+msgstr "Ke mana teks catatan yang digabung masuk dalam catatan tujuannya"
+
+#: crates/ui
+msgid "Text after extraction"
+msgstr "Teks setelah ekstraksi"
+
+#: crates/ui
+msgid "Text position when merging"
+msgstr "Posisi teks saat menggabungkan"
+
+#: label uri.chooseVault
+msgid "Choose a Vault by URI"
+msgstr "Pilih brankas lewat URI"
+
+#: label uri.unique
+msgid "Unique Note by URI"
+msgstr "Catatan unik lewat URI"
+
+#: crates/ui
+msgid "Settings › Note composer"
+msgstr "Pengaturan › Penyusun catatan"
+
+#: label workspaces.save
+msgid "Save Layout"
+msgstr "Simpan tata letak"
+
+#: label workspaces.load
+msgid "Load Layout"
+msgstr "Muat tata letak"
+
+#: label workspaces.delete
+msgid "Delete Layout"
+msgstr "Hapus tata letak"
+
+#: crates/ui
+msgid "View › Layouts"
+msgstr "Tampilan › Tata letak"
+
+#: crates/ui
+msgid "Choose a layout…"
+msgstr "Pilih tata letak…"
+
+#: label workspace.searchSettings
+msgid "Search the Settings"
+msgstr "Cari di Pengaturan"
+
+#: crates/ui
+msgid "Search settings…"
+msgstr "Cari di pengaturan…"
+
+#: crates/ui
+msgid "No setting matches."
+msgstr "Tidak ada pengaturan yang cocok."

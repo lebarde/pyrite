@@ -102,6 +102,9 @@ impl App {
             self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
         }
         self.windows(&ctx);
+        if std::mem::take(&mut self.session.choose_vault) {
+            self.browse(None);
+        }
         if let Some(url) = self.session.pending_url.take() {
             ctx.open_url(egui::OpenUrl::new_tab(url));
         }

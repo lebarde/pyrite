@@ -4215,3 +4215,15 @@ msgstr "Поголем текст"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Помал текст"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Информации за дебагирање"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Ресетирај зумирање"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Држи го прозорецот над другите"

@@ -115,6 +115,19 @@ impl Themes {
     }
 }
 
+/// The interface's zoom levels (`app.zoomIn`, `app.zoomOut`), as a browser's: 1 is none.
+pub const ZOOMS: &[f32] = &[0.5, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0];
+
+/// The zoom level after `zoom` one step `larger` or smaller, the last one staying.
+pub fn zoom_step(zoom: f32, larger: bool) -> f32 {
+    let next = if larger {
+        ZOOMS.iter().copied().find(|z| *z > zoom + 0.001)
+    } else {
+        ZOOMS.iter().rev().copied().find(|z| *z < zoom - 0.001)
+    };
+    next.unwrap_or(zoom)
+}
+
 /// Smallest and largest note text size (`appearance.setFontSize`), in pixels.
 pub const FONT_SIZES: std::ops::RangeInclusive<f32> = 8.0..=48.0;
 
@@ -255,6 +268,8 @@ pub struct Appearance {
     pub inline_title: bool,
     /// The status bar shows the shortcuts useful where the user is ([`crate::hints`]).
     pub hints: bool,
+    /// The whole window's zoom, one of [`ZOOMS`] (`app.zoomIn`).
+    pub zoom: f32,
     built: Arc<Theme>,
 }
 
@@ -273,6 +288,7 @@ impl Default for Appearance {
             format_bar_bottom: false,
             inline_title: true,
             hints: true,
+            zoom: 1.0,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -419,6 +435,9 @@ pub struct Settings {
     pub inline_title: Option<bool>,
     /// Whether the status bar shows shortcut hints (`None`: it does).
     pub hints: Option<bool>,
+    /// The interface's zoom (`None`: 1, none).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub zoom: Option<f32>,
 }
 
 /// The folder of the CSS snippets, in the vault's settings folder.
@@ -464,6 +483,7 @@ impl Appearance {
             format_bar_bottom: Some(self.format_bar_bottom),
             inline_title: Some(self.inline_title),
             hints: Some(self.hints),
+            zoom: Some(self.zoom).filter(|z| *z != 1.0),
         }
     }
 
@@ -532,6 +552,8 @@ impl Appearance {
         self.format_bar_bottom = settings.format_bar_bottom.unwrap_or(false);
         self.inline_title = settings.inline_title.unwrap_or(true);
         self.hints = settings.hints.unwrap_or(true);
+        // A zoom that isn't a level (edited by hand) goes back to none rather than to a guess.
+        self.zoom = settings.zoom.filter(|z| ZOOMS.contains(z)).unwrap_or(1.0);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

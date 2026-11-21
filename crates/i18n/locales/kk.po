@@ -4212,3 +4212,15 @@ msgstr "Үлкенірек мәтін"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Кішірек мәтін"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Жөндеу ақпараты"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Масштабты қалпына келтіру"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Терезені үстінде ұстау"

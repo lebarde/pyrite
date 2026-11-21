@@ -4217,3 +4217,15 @@ msgstr "Text mai mare"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Text mai mic"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Informații de depanare"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Resetează zoomul"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Păstrează fereastra deasupra"

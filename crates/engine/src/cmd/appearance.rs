@@ -12,7 +12,9 @@ use pyrite_render::{
 use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
-use crate::appearance::{Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, file_name, font_name};
+use crate::appearance::{
+    Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, file_name, font_name, zoom_step,
+};
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
 
@@ -287,6 +289,23 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("appearance.stepFontSize", "Change Font Size", "Settings › Appearance", step_font_size)
             .note("one pixel from the size shown, within 8 to 48")
             .example(r#"{"step": "larger"}"#)
+            .keeps_document(),
+        CommandSpec::new("app.zoomIn", "Zoom In", "Settings › Appearance", |s, _: NoParams| {
+            zoom(s, zoom_step(s.appearance.zoom, true))
+        })
+        .note("the whole window, a step larger (up to 300 %)")
+        .key("Mod+=")
+        .also_keys(&["Mod+Shift+="])
+        .keeps_document(),
+        CommandSpec::new("app.zoomOut", "Zoom Out", "Settings › Appearance", |s, _: NoParams| {
+            zoom(s, zoom_step(s.appearance.zoom, false))
+        })
+        .note("the whole window, a step smaller (down to 50 %)")
+        .key("Mod+-")
+        .keeps_document(),
+        CommandSpec::new("app.zoomReset", "Reset Zoom", "Settings › Appearance", |s, _: NoParams| zoom(s, 1.0))
+            .note("the window at its own size")
+            .key("Mod+0")
             .keeps_document(),
         CommandSpec::new("appearance.systemFonts", "System Fonts", "Settings › Appearance", system_fonts)
             .note("the families installed, by name: what `appearance.setFont` can use besides the bundled ones")
@@ -769,6 +788,13 @@ fn step_font_size(s: &mut Session, v: StepFontSize) -> CmdResult {
     s.appearance.settings.font_size = Some(size);
     s.appearance.rebuild();
     done(s, json!({"fontSize": size}))
+}
+
+fn zoom(s: &mut Session, level: f32) -> CmdResult {
+    s.appearance.zoom = level;
+    // As the level is written (1.1, not the f32's 1.100000023841858).
+    let shown = (f64::from(level) * 100.0).round() / 100.0;
+    done(s, json!({"zoom": shown}))
 }
 
 fn system_fonts(_: &mut Session, _: NoParams) -> CmdResult {

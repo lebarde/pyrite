@@ -4217,3 +4217,15 @@ msgstr "Крупнее"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Мельче"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Отладочная информация"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Сбросить масштаб"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Поверх других окон"

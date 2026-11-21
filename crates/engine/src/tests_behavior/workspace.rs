@@ -819,3 +819,38 @@ fn the_pane_on_a_side_takes_the_focus() {
     assert_eq!(s.tab_id(), c);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The window's zoom goes by levels, 50 % to 300 %, and is kept with the vault's appearance; the
+/// window can stay on top; the debug information names the version, never a note.
+#[test]
+fn the_window_zooms_stays_on_top_and_describes_itself() {
+    let (dir, mut s) = temp_vault("zoom");
+    std::fs::write(dir.join("Secret plans.md"), "x").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(s.run("app.zoomIn", &json!({})).unwrap()["zoom"], json!(1.1));
+    s.run("app.zoomIn", &json!({})).unwrap();
+    assert_eq!(s.appearance.zoom, 1.25);
+    for _ in 0..20 {
+        s.run("app.zoomOut", &json!({})).unwrap();
+    }
+    assert_eq!(s.appearance.zoom, 0.5, "the smallest level stays");
+    s.run("app.zoomIn", &json!({})).unwrap();
+    let mut t = Session::new(Document::new());
+    t.access = crate::FileAccess::Unrestricted;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.zoom, 0.67, "kept with the vault");
+    t.run("app.zoomReset", &json!({})).unwrap();
+    assert_eq!(t.appearance.zoom, 1.0);
+
+    assert!(!t.workspace.on_top);
+    t.run("window.toggleAlwaysOnTop", &json!({})).unwrap();
+    assert!(t.workspace.on_top);
+    t.run("window.toggleAlwaysOnTop", &json!({"value": false})).unwrap();
+    assert!(!t.workspace.on_top);
+
+    let r = t.run("app.debugInfo", &json!({})).unwrap();
+    let text = r["text"].as_str().unwrap();
+    assert!(text.contains(env!("CARGO_PKG_VERSION")) && text.contains("notes: 1"), "{text}");
+    assert!(!text.contains("Secret"), "{text}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

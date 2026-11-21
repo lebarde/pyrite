@@ -124,6 +124,10 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .note("the open note is saved first")
         .keeps_document(),
+        CommandSpec::new("window.toggleAlwaysOnTop", "Keep the Window on Top", "View › Window", toggle_on_top)
+            .note("above the other programs' windows, even without the focus")
+            .example(r#"{"value": true}"#)
+            .keeps_document(),
         CommandSpec::new("workspace.toggleFullscreen", "Toggle Full Screen", "View › Full Screen", toggle_fullscreen)
             .key("F11")
             .note("the whole window; leaving it leaves Focus Mode too")
@@ -526,6 +530,11 @@ fn toggle_fullscreen(s: &mut Session, v: Toggle) -> CmdResult {
     // Focus Mode is a kind of full screen: it never outlives it, and this never starts it.
     s.workspace.focus &= s.workspace.fullscreen;
     Ok(json!({"workspace": s.workspace, "focus": s.focus_mode()}))
+}
+
+fn toggle_on_top(s: &mut Session, v: Toggle) -> CmdResult {
+    s.workspace.on_top = v.value.unwrap_or(!s.workspace.on_top);
+    Ok(json!({"onTop": s.workspace.on_top}))
 }
 
 fn toggle_focus_mode(s: &mut Session, v: Toggle) -> CmdResult {

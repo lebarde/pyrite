@@ -4216,3 +4216,15 @@ msgstr "Grotere tekst"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Kleinere tekst"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Foutopsporingsgegevens"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Zoom herstellen"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Venster altijd bovenop"

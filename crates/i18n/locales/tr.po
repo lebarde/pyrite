@@ -4211,3 +4211,15 @@ msgstr "Daha büyük metin"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Daha küçük metin"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Hata ayıklama bilgileri"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Yakınlaştırmayı sıfırla"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Pencereyi üstte tut"

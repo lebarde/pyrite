@@ -4228,3 +4228,15 @@ msgstr "Testun mwy"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Testun llai"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Gwybodaeth dadfygio"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Ailosod chwyddo"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Cadw'r ffenestr ar y brig"

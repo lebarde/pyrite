@@ -4196,3 +4196,15 @@ msgstr "텍스트 크게"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "텍스트 작게"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "디버그 정보"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "확대/축소 초기화"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "창을 항상 위에 유지"

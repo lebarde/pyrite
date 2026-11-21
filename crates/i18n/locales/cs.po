@@ -4214,3 +4214,15 @@ msgstr "Větší text"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Menší text"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Ladicí informace"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Obnovit přiblížení"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Ponechat okno navrchu"

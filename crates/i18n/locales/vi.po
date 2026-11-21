@@ -4205,3 +4205,15 @@ msgstr "Chữ lớn hơn"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Chữ nhỏ hơn"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Thông tin gỡ lỗi"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Đặt lại thu phóng"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Giữ cửa sổ trên cùng"

@@ -163,6 +163,8 @@ pub struct App {
     fonts_installed: bool,
     /// The full screen state last asked of the window.
     fullscreen: bool,
+    /// Whether the window was last asked to stay on top (it follows `workspace.on_top`).
+    on_top: bool,
     /// Whether the window was narrow at the last frame: a phone's, or a computer's window
     /// made narrow (`frame::COMPACT`). The side panels are then drawers over the panes.
     compact: bool,
@@ -258,6 +260,7 @@ impl App {
             now: 0.0,
             fonts_installed: false,
             fullscreen: false,
+            on_top: false,
             compact: false,
             drawers_open: (false, false),
             focused: true,

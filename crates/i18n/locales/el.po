@@ -4220,3 +4220,15 @@ msgstr "Μεγαλύτερο κείμενο"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Μικρότερο κείμενο"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Πληροφορίες αποσφαλμάτωσης"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Επαναφορά ζουμ"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Παράθυρο πάντα στην κορυφή"

@@ -4214,3 +4214,15 @@ msgstr "Ավելի մեծ տեքստ"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Ավելի փոքր տեքստ"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Վրիպազերծման տեղեկություններ"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Վերակայել մասշտաբը"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Պահել պատուհանը վերևում"

@@ -4223,3 +4223,15 @@ msgstr "Test akbar"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Test iżgħar"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Informazzjoni tad-debugging"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Erġa' ssettja z-zoom"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Żomm it-tieqa fuq"

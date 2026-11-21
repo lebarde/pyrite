@@ -4214,3 +4214,15 @@ msgstr "نص أكبر"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "نص أصغر"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "معلومات التصحيح"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "إعادة تعيين التكبير"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "إبقاء النافذة في المقدمة"

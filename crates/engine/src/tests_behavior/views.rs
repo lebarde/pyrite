@@ -61,7 +61,10 @@ fn zoom_commands_ask_the_graph_view_to_zoom() {
         (json!(1), json!(-1), json!(0))
     );
     assert_eq!(c["zoom"]["serial"], json!(3));
-    assert_eq!(s.registry().get("graph.zoomIn").map(|c| c.shortcut), Some("Mod+="));
+    // Mod+= zooms the window elsewhere (`app.zoomIn`); over the graph, the graph's binding wins.
+    assert_eq!(s.registry().get("app.zoomIn").map(|c| c.shortcut), Some("Mod+="));
+    let graph = s.registry().get("graph.zoomIn").expect("graph.zoomIn");
+    assert!(graph.bindings.iter().any(|b| b.key == "Mod+="));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

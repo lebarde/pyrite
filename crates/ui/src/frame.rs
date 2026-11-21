@@ -130,6 +130,17 @@ impl App {
             self.fullscreen = self.session.workspace.fullscreen;
             ctx.send_viewport_cmd(egui::ViewportCommand::Fullscreen(self.fullscreen));
         }
+        // Above the other windows (`window.toggleAlwaysOnTop`).
+        if self.session.workspace.on_top != self.on_top {
+            self.on_top = self.session.workspace.on_top;
+            let level = if self.on_top { egui::WindowLevel::AlwaysOnTop } else { egui::WindowLevel::Normal };
+            ctx.send_viewport_cmd(egui::ViewportCommand::WindowLevel(level));
+        }
+        // The whole window's zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`).
+        let zoom = self.session.appearance.zoom;
+        if (ctx.zoom_factor() - zoom).abs() > 0.001 {
+            ctx.set_zoom_factor(zoom);
+        }
         let focus = self.session.focus_mode();
         self.editor.dim = focus && self.session.options.focus_dim;
         self.editor.typewriter = focus && self.session.options.focus_typewriter;
@@ -160,6 +171,8 @@ impl App {
             self.look.fonts_ready = true;
         } else {
             look::install_fonts(ctx);
+            // The window's zoom is the session's (`app.zoomIn`, its keys and setting), not egui's own.
+            ctx.options_mut(|o| o.zoom_with_keyboard = false);
             self.fonts_installed = true;
             ctx.request_repaint();
         }

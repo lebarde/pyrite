@@ -78,6 +78,8 @@ pub struct Workspace {
     pub fullscreen: bool,
     /// Focus Mode (`workspace.toggleFocusMode`, Mod+F11): full screen, only the note showing.
     pub focus: bool,
+    /// The window stays above the others (`window.toggleAlwaysOnTop`).
+    pub on_top: bool,
 }
 
 impl Default for Workspace {
@@ -89,6 +91,7 @@ impl Default for Workspace {
             right_view: RightView::Backlinks,
             fullscreen: false,
             focus: false,
+            on_top: false,
         }
     }
 }

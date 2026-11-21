@@ -4219,3 +4219,15 @@ msgstr "Méi groussen Text"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Méi klengen Text"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Debug-Informatiounen"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Zoom zrécksetzen"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Fënster ëmmer uewen halen"

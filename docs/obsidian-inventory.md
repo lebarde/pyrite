@@ -63,10 +63,10 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Footnotes view (1.9) | footnotes rendered, no view | `workspace.showFootnotes` | S |
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
-| The window kept on top | absent | `window.toggleAlwaysOnTop` | S |
+| The window kept on top | done | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
 | A search in the settings (1.13), font size commands (1.14) | font size: done (one pixel up or down); the settings' search absent | `workspace.searchSettings`, `appearance.stepFontSize` | M, S |
-| Release notes, debug information, reload | absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
+| Release notes, debug information, reload | debug information: done (copied as text, no note named); release notes and reload absent | `app.releaseNotes`, `app.debugInfo`, `app.reload` | S |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | absent | `tools.pickDailyFormat` | S |
 | Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
@@ -171,7 +171,7 @@ To observe in Obsidian 1.8.10: whether `#height=` counts screen pixels of the em
 
 ## Window and appearance
 
-Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`, S); the ribbon configured (`appearance.setRibbon`, S); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`, S). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
+Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`: done, 2026-11-21); the ribbon configured (`appearance.setRibbon`, S); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`, S). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
 
 ## Services and ecosystem (gaps #14, #32)
 

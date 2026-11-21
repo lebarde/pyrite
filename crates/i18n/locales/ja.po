@@ -4197,3 +4197,15 @@ msgstr "文字を大きく"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "文字を小さく"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "デバッグ情報"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "ズームをリセット"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "ウィンドウを常に手前に表示"

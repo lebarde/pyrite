@@ -4211,3 +4211,15 @@ msgstr "უფრო დიდი ტექსტი"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "უფრო პატარა ტექსტი"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "გამართვის ინფორმაცია"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "მასშტაბის აღდგენა"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "ფანჯრის ყოველთვის ზემოთ შენარჩუნება"

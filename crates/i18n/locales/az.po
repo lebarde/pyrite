@@ -4210,3 +4210,15 @@ msgstr "Daha böyük mətn"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Daha kiçik mətn"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Sazlama məlumatı"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Miqyası sıfırla"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Pəncərəni öndə saxla"

@@ -4216,3 +4216,15 @@ msgstr "Lielāks teksts"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Mazāks teksts"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Atkļūdošanas informācija"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Atiestatīt tālummaiņu"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Turēt logu virspusē"

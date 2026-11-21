@@ -4207,3 +4207,15 @@ msgstr "Teks lebih besar"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Teks lebih kecil"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Maklumat nyahpepijat"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Tetapkan semula zum"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Kekalkan tetingkap di atas"

@@ -30,6 +30,9 @@ fn shortcut_names_match_the_registry() {
     assert_eq!(shortcut_name(egui::Key::Comma, true, false, false), "Mod+,");
     assert_eq!(shortcut_name(egui::Key::Backtick, true, true, false), "Mod+Shift+`");
     assert_eq!(shortcut_name(egui::Key::Quote, true, true, false), "Mod+Shift+'");
+    // egui's symbol for Minus is the typographic `−`: the registry's is the key's `-`.
+    assert_eq!(shortcut_name(egui::Key::Minus, true, false, false), "Mod+-");
+    assert_eq!(shortcut_name(egui::Key::Minus, false, false, false), "-");
     let s = Session::new(sample_document());
     assert_eq!(s.by_shortcut(&shortcut_name(egui::Key::Z, true, false, false)).map(|c| c.id), Some("edit.undo"));
 }
@@ -182,6 +185,44 @@ fn the_graph_view_shows_the_vault_and_opens_a_note() {
     assert!(h.state().session.tab.graph_view.is_none(), "the graph steps aside");
     assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
     assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Mod+= and Mod+- zoom the whole window, Mod+0 puts it back; over the graph, they zoom the graph
+/// instead. Keep the Window on Top asks the window to.
+#[test]
+fn the_window_zooms_and_stays_on_top() {
+    let (dir, mut s) = vault("winzoom");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Equals);
+    h.run();
+    assert_eq!(h.state().session.appearance.zoom, 1.1);
+    assert!((h.ctx.zoom_factor() - 1.1).abs() < 0.001, "{}", h.ctx.zoom_factor());
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Minus);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Minus);
+    h.run();
+    assert_eq!(h.state().session.appearance.zoom, 0.9);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Num0);
+    h.run();
+    assert!((h.ctx.zoom_factor() - 1.0).abs() < 0.001);
+    // Over the graph, the graph zooms and the window stays.
+    h.state_mut().session.run("graph.openGlobal", &json!({})).unwrap();
+    h.run_steps(5);
+    let before = h.state().graph.zoom();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Equals);
+    h.run_steps(30);
+    assert_eq!(h.state().session.appearance.zoom, 1.0);
+    assert!(h.state().graph.zoom() > before * 1.2, "the graph zoomed");
+    h.state_mut().session.run("window.toggleAlwaysOnTop", &json!({})).unwrap();
+    h.run_steps(1);
+    let asked = h
+        .output()
+        .viewport_output
+        .values()
+        .any(|v| v.commands.contains(&egui::ViewportCommand::WindowLevel(egui::WindowLevel::AlwaysOnTop)));
+    assert!(asked || h.state().on_top, "the window is asked to stay on top");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

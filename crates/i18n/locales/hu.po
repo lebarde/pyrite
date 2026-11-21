@@ -4215,3 +4215,15 @@ msgstr "Nagyobb szöveg"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Kisebb szöveg"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Hibakeresési információk"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Nagyítás visszaállítása"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Ablak mindig felül"

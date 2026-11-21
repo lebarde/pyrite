@@ -169,9 +169,10 @@ const MAX_TICKS: usize = 2000;
 
 /// The graph's keys while it shows (the note's editing keys do nothing there).
 const CLOSE_KEYS: &[Binding] = &[Binding::new("Escape", "{}")];
-const ZOOM_IN_KEYS: &[Binding] = &[Binding::new("+", "{}"), Binding::new("=", "{}")];
-const ZOOM_OUT_KEYS: &[Binding] = &[Binding::new("-", "{}")];
-const FIT_KEYS: &[Binding] = &[Binding::new("0", "{}")];
+/// `Mod+=`, `Mod+-` and `Mod+0` zoom the window elsewhere (`app.zoomIn`): over the graph, the graph.
+const ZOOM_IN_KEYS: &[Binding] = &[Binding::new("+", "{}"), Binding::new("=", "{}"), Binding::new("Mod+=", "{}")];
+const ZOOM_OUT_KEYS: &[Binding] = &[Binding::new("-", "{}"), Binding::new("Mod+-", "{}")];
+const FIT_KEYS: &[Binding] = &[Binding::new("0", "{}"), Binding::new("Mod+0", "{}")];
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
@@ -205,17 +206,14 @@ pub fn specs() -> Vec<CommandSpec> {
             .bindings(CLOSE_KEYS)
             .keeps_document(),
         CommandSpec::new("graph.zoomIn", "Zoom In", "View › Graph", zoom_in)
-            .key("Mod+=")
             .bindings(ZOOM_IN_KEYS)
             .when(shown)
             .keeps_document(),
         CommandSpec::new("graph.zoomOut", "Zoom Out", "View › Graph", zoom_out)
-            .key("Mod+-")
             .bindings(ZOOM_OUT_KEYS)
             .when(shown)
             .keeps_document(),
         CommandSpec::new("graph.zoomToFit", "Zoom to Fit", "View › Graph", zoom_fit)
-            .key("Mod+0")
             .bindings(FIT_KEYS)
             .when(shown)
             .keeps_document(),

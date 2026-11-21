@@ -4217,3 +4217,15 @@ msgstr "Didesnis tekstas"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Mažesnis tekstas"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Derinimo informacija"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Atstatyti mastelį"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Laikyti langą viršuje"

@@ -4202,3 +4202,15 @@ msgstr "טקסט גדול יותר"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "טקסט קטן יותר"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "מידע לניפוי באגים"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "איפוס מרחק התצוגה"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "השארת החלון מעל כולם"

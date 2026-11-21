@@ -4227,3 +4227,15 @@ msgstr "Téacs níos mó"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Téacs níos lú"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Faisnéis dífhabhtaithe"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Athshocraigh an súmáil"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Coinnigh an fhuinneog ar barr"

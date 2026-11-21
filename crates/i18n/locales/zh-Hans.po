@@ -4195,3 +4195,15 @@ msgstr "增大文字"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "缩小文字"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "调试信息"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "重置缩放"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "窗口保持置顶"

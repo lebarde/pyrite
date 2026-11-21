@@ -4210,3 +4210,15 @@ msgstr "Suurem tekst"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Väiksem tekst"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Silumisteave"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Lähtesta suum"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Hoia aken pealmisena"

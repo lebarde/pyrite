@@ -384,8 +384,13 @@ pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> S
     if shift {
         s.push_str("Shift+");
     }
-    // Punctuation by its character, as the registry writes it (`Mod+,`, `Mod+Shift+'`).
-    let symbol = if key == egui::Key::Quote { "'" } else { key.symbol_or_name() };
+    // Punctuation by its character, as the registry writes it (`Mod+,`, `Mod+Shift+'`); egui
+    // writes Minus as the typographic `−` (U+2212), the registry as the key's own `-`.
+    let symbol = match key {
+        egui::Key::Quote => "'",
+        egui::Key::Minus => "-",
+        _ => key.symbol_or_name(),
+    };
     let punct = symbol.len() == 1 && symbol.bytes().all(|b| b.is_ascii_punctuation());
     s.push_str(if punct { symbol } else { key.name() });
     s

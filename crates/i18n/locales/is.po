@@ -4214,3 +4214,15 @@ msgstr "Stærri texti"
 #: crates/ui
 msgid "Smaller Text"
 msgstr "Minni texti"
+
+#: label app.debugInfo
+msgid "Debug Information"
+msgstr "Villuleitarupplýsingar"
+
+#: label app.zoomReset
+msgid "Reset Zoom"
+msgstr "Endurstilla aðdrátt"
+
+#: label window.toggleAlwaysOnTop
+msgid "Keep the Window on Top"
+msgstr "Halda glugganum efst"

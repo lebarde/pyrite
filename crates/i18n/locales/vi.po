@@ -4229,3 +4229,19 @@ msgstr "Xóa thuộc tính ở mọi nơi"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Gỡ khỏi tất cả ghi chú ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Xóa tệp đính kèm cùng ghi chú"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Xóa tệp đính kèm cùng ghi chú"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Hình ảnh và tệp mà ghi chú bị xóa nhúng sẽ bị xóa theo, trừ khi ghi chú khác nhắc đến chúng"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Mức độ liên quan"

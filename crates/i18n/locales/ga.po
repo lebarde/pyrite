@@ -4251,3 +4251,19 @@ msgstr "Scrios an t-airí i ngach áit"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Bain de gach nóta ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Scrios na ceangaltáin leis an nóta"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Scrios na ceangaltáin leis an nóta"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Imíonn na pictiúir agus na comhaid a leabaíonn nóta scriosta leis, mura n-ainmníonn nóta eile iad"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Ábharthacht"

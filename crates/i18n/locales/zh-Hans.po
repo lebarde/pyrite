@@ -4219,3 +4219,19 @@ msgstr "在所有位置删除属性"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "从全部笔记中移除（{notes}）"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "随笔记一起删除附件"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "随笔记一起删除附件"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "删除笔记时一并删除其嵌入的图片和文件，除非其他笔记提到它们"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "相关性"

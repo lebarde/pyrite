@@ -4239,3 +4239,19 @@ msgstr "Видалити властивість усюди"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Вилучити з усіх нотаток ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Видаляти вкладення разом із нотаткою"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Видаляти вкладення разом із нотаткою"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Зображення й файли, вбудовані у видалену нотатку, видаляються разом із нею, якщо їх не згадує інша нотатка"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Релевантність"

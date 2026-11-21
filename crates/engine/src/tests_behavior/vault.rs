@@ -885,3 +885,26 @@ fn a_property_is_deleted_from_every_note() {
     assert!(s.run("props.deleteEverywhere", &json!({"key": "nowhere"})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Delete Attachments with the Note: the pictures a deleted note embeds go with it, unless
+/// another note names them; off (the default), they stay.
+#[test]
+fn a_notes_own_attachments_go_with_it() {
+    let (dir, mut s) = temp_vault("ownattach");
+    std::fs::create_dir_all(dir.join("img")).unwrap();
+    for f in ["img/mine.png", "img/shared.png", "img/kept.png"] {
+        std::fs::write(dir.join(f), b"png").unwrap();
+    }
+    std::fs::write(dir.join("Note.md"), "![[mine.png]] ![[shared.png]]").unwrap();
+    std::fs::write(dir.join("Other.md"), "![[shared.png]]").unwrap();
+    std::fs::write(dir.join("Third.md"), "![[kept.png]]").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.delete", &json!({"path": "Third.md"})).unwrap();
+    assert!(dir.join("img/kept.png").exists(), "off by default");
+    s.run("files.setDeleteAttachments", &json!({"value": true})).unwrap();
+    let r = s.run("file.delete", &json!({"path": "Note.md"})).unwrap();
+    assert_eq!(r["attachments"].as_array().map(Vec::len), Some(1), "{r}");
+    assert!(!dir.join("img/mine.png").exists() && dir.join(".trash/mine.png").exists(), "to the trash");
+    assert!(dir.join("img/shared.png").exists(), "another note names it");
+    let _ = std::fs::remove_dir_all(&dir);
+}

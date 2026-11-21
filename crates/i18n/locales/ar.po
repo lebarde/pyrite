@@ -4238,3 +4238,19 @@ msgstr "حذف الخاصية من كل مكان"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "إزالة من كل الملاحظات ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "حذف المرفقات مع الملاحظة"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "حذف المرفقات مع الملاحظة"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "تُحذف الصور والملفات المضمّنة في الملاحظة المحذوفة معها، ما لم تذكرها ملاحظة أخرى"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "الصلة"

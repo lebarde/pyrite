@@ -4240,3 +4240,19 @@ msgstr "Dzēst rekvizītu visur"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Noņemt no visām piezīmēm ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Dzēst pielikumus kopā ar piezīmi"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Dzēst pielikumus kopā ar piezīmi"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Dzēstās piezīmes iegultie attēli un faili tiek dzēsti kopā ar to, ja vien tos nemin cita piezīme"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Atbilstība"

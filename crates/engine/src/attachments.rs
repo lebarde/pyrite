@@ -85,8 +85,13 @@ fn ext_of(name: &str) -> String {
     pyrite_model::split_extension(name).1.to_ascii_lowercase()
 }
 
-/// The file an embed names, and what it shows. Never outside the vault.
+/// The file an embed of the open note names, and what it shows. Never outside the vault.
 pub fn resolve(s: &Session, target: &str) -> Option<Embedded> {
+    resolve_from(s, s.tab.path.as_deref(), target)
+}
+
+/// The file an embed in the note at `source` names (from its folder first).
+pub fn resolve_from(s: &Session, source: Option<&std::path::Path>, target: &str) -> Option<Embedded> {
     let root = s.vault_root.as_ref()?;
     let (path, heading, _) = split_target(target);
     if path.is_empty() {
@@ -111,7 +116,7 @@ pub fn resolve(s: &Session, target: &str) -> Option<Embedded> {
         return Some(kind(root.join(note.as_str())));
     }
     // From the note's folder, then from the root.
-    let here = s.tab.path.as_ref().and_then(|p| p.parent().map(|d| d.join(&path)));
+    let here = source.and_then(|p| p.parent().map(|d| d.join(&path)));
     for p in here.into_iter().chain(std::iter::once(root.join(&path))) {
         if inside(p.clone()) {
             return Some(kind(p));

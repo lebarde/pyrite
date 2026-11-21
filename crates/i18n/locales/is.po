@@ -4238,3 +4238,19 @@ msgstr "Eyða eiginleika alls staðar"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Fjarlægja úr öllum minnispunktum ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Eyða viðhengjum með minnispunktinum"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Eyða viðhengjum með minnispunktinum"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Myndir og skrár sem eyddur minnispunktur ívefur fara með honum, nema annar minnispunktur nefni þær"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Mikilvægi"

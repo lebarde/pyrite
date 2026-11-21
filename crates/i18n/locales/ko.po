@@ -4220,3 +4220,19 @@ msgstr "모든 곳에서 속성 삭제"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "모든 노트에서 제거 ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "노트와 함께 첨부 파일 삭제"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "노트와 함께 첨부 파일 삭제"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "삭제한 노트에 삽입된 이미지와 파일도 함께 삭제됩니다(다른 노트가 언급하지 않는 경우)"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "관련성"

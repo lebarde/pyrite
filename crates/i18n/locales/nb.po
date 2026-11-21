@@ -4233,3 +4233,19 @@ msgstr "Slett egenskapen overalt"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Fjern fra alle notater ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Slett vedlegg sammen med notatet"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Slett vedlegg sammen med notatet"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Bilder og filer som et slettet notat bygger inn, slettes med det, med mindre et annet notat nevner dem"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevans"

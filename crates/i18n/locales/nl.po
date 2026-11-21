@@ -4240,3 +4240,19 @@ msgstr "Eigenschap overal verwijderen"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Uit alle notities verwijderen ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Bijlagen met de notitie verwijderen"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Bijlagen met de notitie verwijderen"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Afbeeldingen en bestanden die een verwijderde notitie insluit, gaan mee, tenzij een andere notitie ze noemt"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevantie"

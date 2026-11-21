@@ -4241,3 +4241,19 @@ msgstr "Poista ominaisuus kaikkialta"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Poista kaikista muistiinpanoista ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Poista liitteet muistiinpanon mukana"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Poista liitteet muistiinpanon mukana"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Poistetun muistiinpanon upottamat kuvat ja tiedostot poistetaan sen mukana, ellei toinen muistiinpano mainitse niitä"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Osuvuus"

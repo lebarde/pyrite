@@ -4233,3 +4233,19 @@ msgstr "Hapus properti di mana saja"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Hapus dari semua catatan ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Hapus lampiran bersama catatan"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Hapus lampiran bersama catatan"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Gambar dan berkas yang disematkan catatan yang dihapus ikut terhapus, kecuali catatan lain menyebutnya"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevansi"

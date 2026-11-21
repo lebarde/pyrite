@@ -4238,3 +4238,19 @@ msgstr "Ta bort egenskapen överallt"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Ta bort från alla anteckningar ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Ta bort bilagor med anteckningen"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Ta bort bilagor med anteckningen"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Bilder och filer som en borttagen anteckning bäddar in tas bort med den, om ingen annan anteckning nämner dem"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevans"

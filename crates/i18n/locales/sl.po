@@ -4242,3 +4242,19 @@ msgstr "Izbriši lastnost povsod"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Odstrani iz vseh zapiskov ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Izbriši priloge skupaj z zapiskom"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Brisanje prilog skupaj z zapiskom"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Slike in datoteke, ki jih vdela izbrisani zapisek, gredo z njim, razen če jih omenja drug zapisek"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Ustreznost"

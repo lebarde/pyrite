@@ -4247,3 +4247,19 @@ msgstr "Ħassar il-proprjetà kullimkien"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Neħħi min-noti kollha ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Ħassar l-annessi man-nota"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Ħassar l-annessi man-nota"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "L-istampi u l-fajls li tinkorpora nota mħassra jmorru magħha, sakemm nota oħra ma ssemmihomx"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Rilevanza"

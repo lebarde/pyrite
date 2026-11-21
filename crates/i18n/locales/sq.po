@@ -4238,3 +4238,19 @@ msgstr "Fshi vetinë kudo"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Hiqe nga të gjitha shënimet ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Fshi bashkëngjitjet me shënimin"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Fshi bashkëngjitjet me shënimin"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Imazhet dhe skedarët që ngulit një shënim i fshirë shkojnë bashkë me të, përveç nëse i përmend një shënim tjetër"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Përshtatshmëria"

@@ -4241,3 +4241,19 @@ msgstr "Șterge proprietatea peste tot"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Elimină din toate notițele ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Șterge atașamentele odată cu notița"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Șterge atașamentele odată cu notița"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Imaginile și fișierele încorporate de o notiță ștearsă pleacă odată cu ea, dacă nicio altă notiță nu le numește"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevanță"

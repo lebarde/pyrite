@@ -59,6 +59,35 @@ crate::choice! {
 }
 
 crate::choice! {
+    /// The order of the notes a search finds: the file explorer's orders, or by relevance.
+    pub enum SearchSort default NameAsc {
+        /// the most matches first; a name that matches counts most
+        Relevance = "relevance",
+        NameAsc = "nameAsc",
+        NameDesc = "nameDesc",
+        ModifiedNew = "modifiedNew",
+        ModifiedOld = "modifiedOld",
+        CreatedNew = "createdNew",
+        CreatedOld = "createdOld",
+    }
+}
+
+impl SearchSort {
+    /// The explorer's order this is (`None`: by relevance).
+    pub fn by_file(self) -> Option<FileSort> {
+        Some(match self {
+            SearchSort::Relevance => return None,
+            SearchSort::NameAsc => FileSort::NameAsc,
+            SearchSort::NameDesc => FileSort::NameDesc,
+            SearchSort::ModifiedNew => FileSort::ModifiedNew,
+            SearchSort::ModifiedOld => FileSort::ModifiedOld,
+            SearchSort::CreatedNew => FileSort::CreatedNew,
+            SearchSort::CreatedOld => FileSort::CreatedOld,
+        })
+    }
+}
+
+crate::choice! {
     /// How a note shows its properties on top (Obsidian's "Properties in document"). In
     /// Source mode they always show as YAML.
     pub enum PropertiesDisplay default Visible {
@@ -111,7 +140,7 @@ pub const MAX_QUERY_CHARS: usize = 1000;
 #[serde(default, rename_all = "camelCase")]
 pub struct SearchOptions {
     /// The order of the notes found (`search.setSort`).
-    pub sort: FileSort,
+    pub sort: SearchSort,
     /// The query is explained in words over the results (`search.setExplain`).
     pub explain: bool,
     /// Only the notes found show, not their lines (`search.setCollapsed`).
@@ -229,6 +258,9 @@ pub struct Options {
     pub auto_reveal: bool,
     /// Deleting a file asks first.
     pub confirm_delete: bool,
+    /// Deleting a note deletes the files it embeds that no other note names
+    /// (`files.setDeleteAttachments`).
+    pub delete_attachments: bool,
     /// The file explorer lists every file (off: only those Pyrite opens or shows).
     pub show_all_types: bool,
     /// Where a deleted file goes.
@@ -295,6 +327,7 @@ impl Default for Options {
             hotkeys: BTreeMap::new(),
             auto_reveal: true,
             confirm_delete: true,
+            delete_attachments: false,
             // Pyrite listed every file before the setting existed (Obsidian's default is off).
             show_all_types: true,
             deleted_location: DeletedLocation::Vault,

@@ -4243,3 +4243,19 @@ msgstr "Eegeschaft iwwerall läschen"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Aus all Notizen ewechhuelen ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Unhäng mat der Notiz läschen"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Unhäng mat der Notiz läschen"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "D'Biller an d'Fichieren, déi eng geläschten Notiz abett, ginn mat hir, ausser eng aner Notiz nennt se"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevanz"

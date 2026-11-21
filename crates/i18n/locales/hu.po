@@ -4239,3 +4239,19 @@ msgstr "Tulajdonság törlése mindenhonnan"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Eltávolítás az összes jegyzetből ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Mellékletek törlése a jegyzettel"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Mellékletek törlése a jegyzettel"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "A törölt jegyzetbe ágyazott képek és fájlok vele együtt törlődnek, hacsak egy másik jegyzet nem hivatkozik rájuk"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevancia"

@@ -4236,3 +4236,19 @@ msgstr "Қасиетті барлық жерден жою"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Барлық жазбадан алып тастау ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Тіркемелерді жазбамен бірге жою"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Тіркемелерді жазбамен бірге жою"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Жойылған жазбаға енгізілген суреттер мен файлдар онымен бірге жойылады, егер басқа жазба оларды атамаса"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Сәйкестік"

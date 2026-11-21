@@ -50,7 +50,7 @@ params! {
         /// Notes, at most 1000.
         limit: Option<usize> = 200,
         /// Their order; default: the search pane's (`search.setSort`).
-        sort: Option<crate::options::FileSort>,
+        sort: Option<crate::options::SearchSort>,
         /// Each line with the lines around it (`before`, `after`), and longer; default: the
         /// search pane's (`search.setContext`).
         context: Option<bool>,
@@ -72,7 +72,7 @@ params! {
 /// query explained, and where it looks (one note, or the whole vault).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Shape {
-    pub sort: crate::options::FileSort,
+    pub sort: crate::options::SearchSort,
     pub context: bool,
     pub explain: bool,
     pub file: Option<VaultPath>,
@@ -224,11 +224,17 @@ pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> Cmd
 }
 
 /// The order key of a note found: its name (case aside, then as written) or a date.
-type Rank = (Option<std::time::SystemTime>, String, String);
+/// How a note found sorts: its date (for the orders by date), its relevance (for that order),
+/// its name in lower case, its name.
+type Rank = (Option<std::time::SystemTime>, usize, String, String);
+
+/// Points a name that matches is worth, against one per match in the text: the note named after
+/// what is looked for comes first.
+const NAME_RELEVANCE: usize = 20;
 
 /// [`search`], in the order and with the context `shape` asks for.
 pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize, shape: Shape) -> CmdResult {
-    use crate::options::FileSort;
+    use crate::options::{FileSort, SearchSort};
     let q = crate::query::Query::parse_with(raw, s.search_compare(case_sensitive));
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
@@ -278,12 +284,15 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
         }
         let name = note.note_name();
         let mut lines = Vec::new();
+        let mut relevance = 0usize;
         if q.has_content_terms() {
+            relevance = NAME_RELEVANCE.saturating_mul(usize::from(!q.hits(name).is_empty()));
             for (i, b) in doc.blocks.iter().enumerate() {
                 let hits = q.hits(&b.text);
                 if hits.is_empty() {
                     continue;
                 }
+                relevance = relevance.saturating_add(hits.len());
                 if lines.len() >= MAX_LINES_PER_NOTE {
                     break;
                 }
@@ -302,11 +311,11 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
                 lines.push(line);
             }
         }
-        let when = match shape.sort {
-            FileSort::NameAsc | FileSort::NameDesc => None,
-            order => root.as_ref().and_then(|r| io::sort_time(access, &r.join(note.as_str()), order)),
+        let when = match shape.sort.by_file() {
+            None | Some(FileSort::NameAsc | FileSort::NameDesc) => None,
+            Some(order) => root.as_ref().and_then(|r| io::sort_time(access, &r.join(note.as_str()), order)),
         };
-        let rank = (when, name.to_lowercase(), name.to_string());
+        let rank = (when, relevance, name.to_lowercase(), name.to_string());
         Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
     };
     // The notes are read in batches, each shared out between the cores, in the vault's order;
@@ -321,16 +330,18 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
             results.push(found);
         }
     }
+    let by_name = |a: &Rank, b: &Rank| (&a.2, &a.3).cmp(&(&b.2, &b.3));
     match shape.sort {
-        FileSort::NameAsc => results.sort_by(|a, b| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2))),
-        FileSort::NameDesc => results.sort_by(|a, b| (&b.0.1, &b.0.2).cmp(&(&a.0.1, &a.0.2))),
+        SearchSort::Relevance => results.sort_by(|a, b| b.0.1.cmp(&a.0.1).then_with(|| by_name(&a.0, &b.0))),
+        SearchSort::NameAsc => results.sort_by(|a, b| by_name(&a.0, &b.0)),
+        SearchSort::NameDesc => results.sort_by(|a, b| by_name(&b.0, &a.0)),
         // New to old: the newest first; a note without a date last.
-        FileSort::ModifiedNew | FileSort::CreatedNew => {
-            results.sort_by(|a, b| b.0.0.cmp(&a.0.0).then_with(|| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2))))
+        SearchSort::ModifiedNew | SearchSort::CreatedNew => {
+            results.sort_by(|a, b| b.0.0.cmp(&a.0.0).then_with(|| by_name(&a.0, &b.0)))
         }
-        FileSort::ModifiedOld | FileSort::CreatedOld => results.sort_by(|a, b| {
+        SearchSort::ModifiedOld | SearchSort::CreatedOld => results.sort_by(|a, b| {
             let key = |r: &Rank| (r.0.is_none(), r.0);
-            key(&a.0).cmp(&key(&b.0)).then_with(|| (&a.0.1, &a.0.2).cmp(&(&b.0.1, &b.0.2)))
+            key(&a.0).cmp(&key(&b.0)).then_with(|| by_name(&a.0, &b.0))
         }),
     }
     if results.len() > limit {

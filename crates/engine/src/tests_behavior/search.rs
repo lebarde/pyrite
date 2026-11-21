@@ -41,6 +41,16 @@ fn search_results_are_sorted_explained_and_given_context() {
         ["apple", "Banana"]
     );
     assert!(s.run("search.setSort", &json!({"order": "sideways"})).is_err());
+    // By relevance: the most matches first, a name that matches before them all.
+    std::fs::write(
+        dir.join("notes/Entropy.md"),
+        "said once: entropy
+",
+    )
+    .unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let relevant = json!({"query": "entropy", "sort": "relevance"});
+    assert_eq!(names(&s.run("search.global", &relevant).unwrap()), ["Entropy", "Banana", "apple"]);
     // Explained.
     assert!(s.run("search.global", &q).unwrap().get("explain").is_none());
     assert_eq!(s.run("search.setExplain", &json!({})).unwrap()["explain"], true);
@@ -53,7 +63,7 @@ fn search_results_are_sorted_explained_and_given_context() {
             {"op": "path", "value": "\"notes\"", "caseSensitive": false},
         ]}),
     );
-    assert_eq!(names(&r), ["apple"]);
+    assert_eq!(names(&r), ["apple", "Entropy"]);
     // More context: the lines around each one found.
     assert_eq!(s.run("search.setContext", &json!({"value": true})).unwrap()["context"], true);
     let r = s.run("search.global", &json!({"query": "\"the entropy\""})).unwrap();
@@ -66,7 +76,10 @@ fn search_results_are_sorted_explained_and_given_context() {
     again.access = crate::FileAccess::Unrestricted;
     again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     let o = &again.options.search;
-    assert_eq!((o.sort, o.explain, o.collapsed, o.context), (crate::options::FileSort::ModifiedOld, true, true, true));
+    assert_eq!(
+        (o.sort, o.explain, o.collapsed, o.context),
+        (crate::options::SearchSort::ModifiedOld, true, true, true)
+    );
     let _ = std::fs::remove_dir_all(&dir);
 }
 

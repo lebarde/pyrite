@@ -4240,3 +4240,19 @@ msgstr "Ezabatu propietatea leku guztietatik"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Kendu ohar guztietatik ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Ezabatu eranskinak oharrarekin"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Ezabatu eranskinak oharrarekin"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Ezabatutako ohar batek txertatzen dituen irudiak eta fitxategiak harekin doaz, beste ohar batek aipatzen ez baditu"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Garrantzia"

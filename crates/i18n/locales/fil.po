@@ -4243,3 +4243,19 @@ msgstr "Burahin ang property saanman"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Alisin sa lahat ng tala ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Burahin ang mga attachment kasama ng tala"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Burahin ang mga attachment kasama ng tala"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Kasama ng binurang tala ang mga larawan at file na naka-embed dito, maliban kung binabanggit ito ng ibang tala"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Kaugnayan"

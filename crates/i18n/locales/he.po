@@ -4226,3 +4226,19 @@ msgstr "מחיקת המאפיין מכל מקום"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "הסרה מכל הפתקים ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "מחיקת הקבצים המצורפים עם הפתק"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "מחיקת הקבצים המצורפים עם הפתק"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "התמונות והקבצים שפתק שנמחק מטמיע נמחקים איתו, אלא אם פתק אחר מזכיר אותם"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "רלוונטיות"

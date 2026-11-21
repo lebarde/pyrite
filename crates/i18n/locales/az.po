@@ -4234,3 +4234,19 @@ msgstr "Xüsusiyyəti hər yerdən sil"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Bütün qeydlərdən sil ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Qoşmaları qeydlə birlikdə sil"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Qoşmaları qeydlə birlikdə sil"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Silinən qeydin yerləşdirdiyi şəkillər və fayllar onunla birlikdə silinir, başqa qeyd onları adlandırmırsa"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Uyğunluq"

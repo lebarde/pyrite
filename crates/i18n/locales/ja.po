@@ -4221,3 +4221,19 @@ msgstr "プロパティをすべての場所から削除"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "すべてのノートから削除 ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "ノートと一緒に添付ファイルを削除"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "ノートと一緒に添付ファイルを削除"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "削除したノートが埋め込む画像やファイルも一緒に削除します（他のノートが参照していない場合）"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "関連度"

@@ -77,6 +77,11 @@ pub(crate) const SORTS: &[(&str, &str)] = &[
     ("Created (oldest first)", "createdOld"),
 ];
 
+/// The search pane's orders (`search.setSort`): by relevance, then the explorer's.
+pub(crate) fn search_sorts() -> impl Iterator<Item = (&'static str, &'static str)> {
+    std::iter::once(("Relevance", "relevance")).chain(SORTS.iter().copied())
+}
+
 /// The file explorer's state: the vault tree (reloaded when files change). The folded folders
 /// and the selection are the session's ([`pyrite_engine::cmd::explorer::Explorer`]).
 #[derive(Default)]

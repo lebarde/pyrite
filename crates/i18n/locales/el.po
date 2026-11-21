@@ -4244,3 +4244,19 @@ msgstr "Διαγραφή ιδιότητας παντού"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Αφαίρεση από όλες τις σημειώσεις ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Διαγραφή συνημμένων μαζί με τη σημείωση"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Διαγραφή συνημμένων μαζί με τη σημείωση"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Οι εικόνες και τα αρχεία που ενσωματώνει μια διαγραμμένη σημείωση φεύγουν μαζί της, εκτός αν τα αναφέρει άλλη σημείωση"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Συνάφεια"

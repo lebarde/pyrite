@@ -4335,3 +4335,19 @@ msgstr "Eliminar a propriedade em todo o lado"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Remover de todas as notas ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Eliminar os anexos com a nota"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Eliminar os anexos com a nota"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "As imagens e ficheiros que uma nota eliminada incorpora vão com ela, a menos que outra nota os nomeie"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevância"

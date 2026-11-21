@@ -4234,3 +4234,19 @@ msgstr "Kustuta omadus kõikjalt"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Eemalda kõigist märkmetest ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Kustuta manused koos märkmega"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Kustuta manused koos märkmega"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Kustutatud märkmesse põimitud pildid ja failid kustutatakse koos sellega, kui ükski teine märge neid ei nimeta"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Asjakohasus"

@@ -4239,3 +4239,19 @@ msgstr "Odstrániť vlastnosť všade"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Odstrániť zo všetkých poznámok ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Odstraňovať prílohy s poznámkou"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Odstraňovať prílohy s poznámkou"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Obrázky a súbory vložené do odstránenej poznámky odídu s ňou, ak ich nespomína iná poznámka"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevantnosť"

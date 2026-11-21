@@ -716,7 +716,7 @@ pub fn for_command(id: &str) -> &'static str {
         "file.rename" => "rename",
         "file.resolveConflict" => "split",
         "vault.refresh" => "refresh",
-        "file.delete" | "files.setDeletedLocation" => "trash",
+        "file.delete" | "files.setDeletedLocation" | "files.setDeleteAttachments" => "trash",
         "files.expandAll" => "unfold-all",
         "files.collapseAll" => "fold-all",
         "files.toggleFolder" => "fold",

@@ -199,9 +199,8 @@ impl App {
                 .iter()
                 .map(|(l, a)| (*l, json!({"align": a})))
                 .collect(),
-            "search.setSort" | "files.setSort" => {
-                crate::shell::SORTS.iter().map(|(l, o)| (*l, json!({"order": o}))).collect()
-            }
+            "search.setSort" => crate::shell::search_sorts().map(|(l, o)| (l, json!({"order": o}))).collect(),
+            "files.setSort" => crate::shell::SORTS.iter().map(|(l, o)| (*l, json!({"order": o}))).collect(),
             "file.resolveConflict" => [("Keep both", "both"), ("Keep mine", "mine"), ("Keep the other", "disk")]
                 .iter()
                 .map(|(l, k)| (*l, json!({"keep": k})))

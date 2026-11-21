@@ -4241,3 +4241,19 @@ msgstr "Изтриване на свойството навсякъде"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Премахване от всички бележки ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Изтриване на прикачените файлове с бележката"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Изтриване на прикачените файлове с бележката"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Изображенията и файловете, вградени в изтритата бележка, се изтриват с нея, освен ако друга бележка не ги споменава"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Релевантност"

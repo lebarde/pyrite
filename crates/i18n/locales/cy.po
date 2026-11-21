@@ -4252,3 +4252,19 @@ msgstr "Dileu'r briodwedd ym mhobman"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Tynnu o bob nodyn ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Dileu atodiadau gyda'r nodyn"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Dileu atodiadau gyda'r nodyn"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Mae'r lluniau a'r ffeiliau y mae nodyn wedi'i ddileu yn eu mewnosod yn mynd gydag ef, oni bai bod nodyn arall yn eu henwi"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Perthnasedd"

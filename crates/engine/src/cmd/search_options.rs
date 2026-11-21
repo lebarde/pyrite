@@ -6,14 +6,14 @@
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
-use crate::options::FileSort;
+use crate::options::SearchSort;
 use crate::params::Toggle;
 use crate::shows::Shows;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
 params! {
     pub struct SetSort {
-        order: FileSort,
+        order: SearchSort,
     }
 }
 

@@ -4241,3 +4241,19 @@ msgstr "Izbriši svojstvo svugdje"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Ukloni iz svih bilješki ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Izbriši priloge s bilješkom"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Brisanje priloga s bilješkom"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Slike i datoteke koje izbrisana bilješka ugrađuje idu s njom, osim ako ih druga bilješka ne navodi"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Relevantnost"

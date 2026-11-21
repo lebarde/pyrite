@@ -4235,3 +4235,19 @@ msgstr "თვისების წაშლა ყველგან"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "ყველა ჩანაწერიდან წაშლა ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "დანართების წაშლა ჩანაწერთან ერთად"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "დანართების წაშლა ჩანაწერთან ერთად"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "წაშლილ ჩანაწერში ჩასმული სურათები და ფაილები მასთან ერთად იშლება, თუ სხვა ჩანაწერი მათ არ ასახელებს"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "რელევანტურობა"

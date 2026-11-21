@@ -610,7 +610,58 @@ fn delete(s: &mut Session, v: Delete) -> CmdResult {
             s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
         }
     };
-    delete_one(s, &target, permanent)
+    let attachments = if s.options.delete_attachments { own_attachments(s, &target) } else { Vec::new() };
+    let mut answer = delete_one(s, &target, permanent)?;
+    if !attachments.is_empty() {
+        let gone: Vec<Value> = attachments
+            .iter()
+            .filter_map(|a| delete_one(s, a, permanent).ok())
+            .filter_map(|r| r.get("deleted").cloned())
+            .collect();
+        if let Some(o) = answer.as_object_mut() {
+            o.insert("attachments".into(), json!(gone));
+        }
+    }
+    Ok(answer)
+}
+
+/// The pictures and files the note at `note` embeds that no other note names (by file name:
+/// in doubt, a file stays).
+fn own_attachments(s: &Session, note: &Path) -> Vec<PathBuf> {
+    use crate::attachments::Embedded;
+    let Some(this) = crate::vault::note_path(s, note) else { return Vec::new() };
+    let mut files: Vec<PathBuf> = s
+        .graph
+        .embeds_of(&this)
+        .iter()
+        .filter_map(|t| match crate::attachments::resolve_from(s, Some(note), t)? {
+            Embedded::Image(p) | Embedded::File(p) => Some(p),
+            Embedded::Note(..) => None,
+        })
+        .collect();
+    files.sort();
+    files.dedup();
+    let file_name = |t: &str| {
+        let (path, _, _) = crate::attachments::split_target(t);
+        path.rsplit('/').next().unwrap_or_default().to_lowercase()
+    };
+    let named_elsewhere: std::collections::HashSet<String> = s
+        .graph
+        .notes()
+        .filter(|n| **n != this)
+        .flat_map(|n| {
+            s.graph
+                .embeds_of(n)
+                .iter()
+                .map(|t| file_name(t))
+                .chain(s.graph.outgoing_links(n).iter().map(|l| file_name(&l.target)))
+        })
+        .collect();
+    files.retain(|p| {
+        let name = p.file_name().and_then(|n| n.to_str()).unwrap_or_default().to_lowercase();
+        !named_elsewhere.contains(&name)
+    });
+    files
 }
 
 /// A vault path as typed in a list (`/` around it trimmed), checked.

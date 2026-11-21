@@ -4239,3 +4239,19 @@ msgstr "Usuń właściwość wszędzie"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Usuń ze wszystkich notatek ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Usuwaj załączniki wraz z notatką"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Usuwaj załączniki wraz z notatką"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Obrazy i pliki osadzone w usuniętej notatce są usuwane razem z nią, chyba że inna notatka je wymienia"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Trafność"

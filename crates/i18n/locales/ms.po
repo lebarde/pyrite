@@ -4231,3 +4231,19 @@ msgstr "Padam sifat di semua tempat"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Alih keluar daripada semua nota ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Padam lampiran bersama nota"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Padam lampiran bersama nota"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Gambar dan fail yang dibenamkan oleh nota yang dipadam turut dipadam, melainkan nota lain menamakannya"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Kerelevanan"

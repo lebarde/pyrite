@@ -129,6 +129,12 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .example(r#"{"value": false}"#)
         .keeps_document(),
+        CommandSpec::new("files.setDeleteAttachments", "Delete Attachments with the Note", "Settings › Files and links", |s, v: Toggle| {
+            toggled(s, v, "deleteAttachments", |o| &mut o.delete_attachments)
+        })
+        .note("the pictures and files a deleted note embeds go with it, unless another note names them")
+        .example(r#"{"value": true}"#)
+        .keeps_document(),
         CommandSpec::new("files.setShowAllTypes", "Show All File Types", "Settings › Files and links", set_show_all)
             .example(r#"{"value": false}"#)
             .keeps_document(),

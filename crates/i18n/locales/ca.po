@@ -4240,3 +4240,19 @@ msgstr "Suprimeix la propietat arreu"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Elimina de totes les notes ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Suprimeix els adjunts amb la nota"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Suprimeix els adjunts amb la nota"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Les imatges i els fitxers que incrusta una nota suprimida se'n van amb ella, tret que una altra nota els anomeni"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Rellevància"

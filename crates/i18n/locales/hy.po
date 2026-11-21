@@ -4238,3 +4238,19 @@ msgstr "Ջնջել հատկությունն ամենուր"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Հեռացնել բոլոր նշումներից ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Ջնջել կցորդները նշման հետ"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Ջնջել կցորդները նշման հետ"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Ջնջված նշման մեջ ներդրված պատկերներն ու ֆայլերը ջնջվում են դրա հետ, եթե այլ նշում դրանք չի հիշատակում"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Համապատասխանություն"

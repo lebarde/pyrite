@@ -4241,3 +4241,19 @@ msgstr "Ištrinti ypatybę visur"
 #: crates/ui
 msgid "Remove from All {notes} Notes"
 msgstr "Pašalinti iš visų užrašų ({notes})"
+
+#: label files.setDeleteAttachments
+msgid "Delete Attachments with the Note"
+msgstr "Ištrinti priedus kartu su užrašu"
+
+#: crates/ui
+msgid "Delete attachments with the note"
+msgstr "Ištrinti priedus kartu su užrašu"
+
+#: crates/ui
+msgid "The pictures and files a deleted note embeds go with it, unless another note names them"
+msgstr "Ištrinto užrašo įterpti paveikslėliai ir failai ištrinami kartu, nebent juos mini kitas užrašas"
+
+#: crates/ui
+msgid "Relevance"
+msgstr "Aktualumas"

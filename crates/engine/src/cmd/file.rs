@@ -830,8 +830,18 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
             s.loaded = true;
         }
     }
+    // No tab came back: the default note, in that same empty window (best effort: it may be
+    // gone).
+    let mut opened = Value::Null;
+    if s.keep_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty {
+        let file = s.options.default_file.clone();
+        if !file.is_empty() && s.run("file.open", &json!({"path": file})).is_ok() {
+            s.loaded = true;
+            opened = json!(file);
+        }
+    }
     Ok(
-        json!({"vault": resolved, "temporary": temporary, "tree": tree, "index": index, "appearance": settings.get("appearance"), "options": settings.get("options"), "remembered": remembered, "tabs": tabs}),
+        json!({"vault": resolved, "defaultFile": opened, "temporary": temporary, "tree": tree, "index": index, "appearance": settings.get("appearance"), "options": settings.get("options"), "remembered": remembered, "tabs": tabs}),
     )
 }
 

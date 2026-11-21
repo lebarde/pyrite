@@ -4259,3 +4259,23 @@ msgstr "Kasama ng binurang tala ang mga larawan at file na naka-embed dito, mali
 #: crates/ui
 msgid "Relevance"
 msgstr "Kaugnayan"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Default na File na Bubuksan"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Default na file na bubuksan"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Ang talang binubuksan kasama ng vault kapag walang tab na bumabalik; walang laman: wala"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Hanapin sa mga Bookmark"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Hanapin sa mga bookmark…"

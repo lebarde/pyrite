@@ -4253,3 +4253,23 @@ msgstr "As imaxes e ficheiros que incrusta unha nota eliminada vanse con ela, sa
 #: crates/ui
 msgid "Relevance"
 msgstr "Relevancia"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Ficheiro predeterminado ao abrir"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Ficheiro predeterminado ao abrir"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "A nota que se abre coa caixa forte cando non volve ningunha lapela; baleiro: ningunha"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Buscar nos marcadores"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Busque nos marcadores…"

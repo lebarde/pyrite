@@ -4267,3 +4267,23 @@ msgstr "Imíonn na pictiúir agus na comhaid a leabaíonn nóta scriosta leis, m
 #: crates/ui
 msgid "Relevance"
 msgstr "Ábharthacht"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Comhad Réamhshocraithe le hOscailt"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Comhad réamhshocraithe le hoscailt"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "An nóta a osclaítear leis an gcruinneachán nuair nach dtagann aon chluaisín ar ais; folamh: dada"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Cuardaigh na Leabharmharcanna"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Cuardaigh na leabharmharcanna…"

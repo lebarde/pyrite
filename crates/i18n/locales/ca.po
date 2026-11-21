@@ -4256,3 +4256,23 @@ msgstr "Les imatges i els fitxers que incrusta una nota suprimida se'n van amb e
 #: crates/ui
 msgid "Relevance"
 msgstr "Rellevància"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Fitxer per defecte en obrir"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Fitxer per defecte en obrir"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "La nota que s'obre amb la caixa forta quan no torna cap pestanya; buit: cap"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Cerca a les adreces d’interès"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Cerqueu a les adreces d’interès…"

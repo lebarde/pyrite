@@ -4354,3 +4354,23 @@ msgstr "Le immagini e i file incorporati da una nota eliminata vanno con lei, a 
 #: crates/ui
 msgid "Relevance"
 msgstr "Pertinenza"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "File predefinito all'apertura"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "File predefinito all'apertura"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "La nota aperta con la cassaforte quando nessuna scheda ritorna; vuoto: nessuna"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Cerca nei segnalibri"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Cerca nei segnalibri…"

@@ -198,12 +198,7 @@ fn swap_file(s: &mut Session, v: SwapFile) -> CmdResult {
         return Err(CmdError::Params("only a note or file card shows a file".into()));
     }
     let Some(file) = v.file.as_deref() else {
-        let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
-        let tree = io::scan_vault(&s.access, &root)?;
-        let mut files: Vec<String> = tree.notes().take(MAX_FILES).map(|p| p.as_str().to_string()).collect();
-        files.retain(|f| !super::canvas::is_canvas(std::path::Path::new(f)));
-        files.sort();
-        return Ok(json!({"files": files}));
+        return super::file::files_to_choose(s, |f| !super::canvas::is_canvas(std::path::Path::new(f)));
     };
     let file = vault_file(s, file)?;
     let access = s.access.clone();

@@ -360,6 +360,15 @@ fn bookmark_groups() {
     let l = s.run("bookmark.list", &json!({})).unwrap();
     assert_eq!((&l["items"][0]["type"], &l["items"][0]["count"]), (&json!("group"), &json!(1)));
     assert!(l["items"][0].get("items").is_none(), "what it holds follows it");
+    // Search the Bookmarks: the ones that open, after their groups' titles, a repeated label
+    // numbered; the one chosen opens.
+    s.run("bookmark.addSearch", &json!({"query": "b", "title": "B"})).unwrap();
+    let r = s.run("bookmark.search", &json!({})).unwrap();
+    assert_eq!(r["bookmarks"], json!(["G › A", "B", "B (2)"]));
+    assert_eq!(s.run("bookmark.search", &json!({"bookmark": "G › A"})).unwrap()["opened"], json!("A.md"));
+    assert_eq!(s.run("bookmark.search", &json!({"bookmark": "B (2)"})).unwrap()["search"], json!("b"));
+    assert!(s.run("bookmark.search", &json!({"bookmark": "G"})).is_err(), "a group doesn't open");
+    s.run("bookmark.remove", &json!({"index": 3})).unwrap();
 
     let r = s.run("bookmark.addGroup", &json!({"title": "Later"})).unwrap();
     assert_eq!(r["index"], json!(3));

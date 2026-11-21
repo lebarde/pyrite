@@ -4255,3 +4255,23 @@ msgstr "A törölt jegyzetbe ágyazott képek és fájlok vele együtt törlődn
 #: crates/ui
 msgid "Relevance"
 msgstr "Relevancia"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Alapértelmezetten megnyitott fájl"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Alapértelmezetten megnyitott fájl"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "A széffel megnyíló jegyzet, ha egy lap sem tér vissza; üres: nincs"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Keresés a könyvjelzőkben"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Keressen a könyvjelzőkben…"

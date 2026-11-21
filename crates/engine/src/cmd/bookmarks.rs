@@ -82,6 +82,15 @@ params! {
 }
 
 params! {
+    pub struct Find {
+        /// As `bookmark.search` answers it (its groups' titles first); default: the bookmarks
+        /// to choose from.
+        bookmark: Option<String>,
+        new_tab: Option<bool>,
+    }
+}
+
+params! {
     pub struct Random {
         /// The same seed picks the same note.
         seed: Option<u64>,
@@ -143,6 +152,12 @@ pub fn specs() -> Vec<CommandSpec> {
             .not_in_palette()
             .note("a note opens, at its heading for a heading; a search shows in the search pane; a folder in the file explorer")
             .example(r#"{"index": 0}"#)
+            .when(need_vault)
+            .keeps_document(),
+        CommandSpec::new("bookmark.search", "Search the Bookmarks", "Bookmarks › Navigation", search)
+            .shows(crate::shows::Shows::Picks("bookmark", crate::shows::List::Bookmarks))
+            .note("without `bookmark`, answers `bookmarks`, the labels to choose from (the groups' titles first, `Work › Plan`); with it, opens that one as bookmark.open does")
+            .example(r#"{"bookmark": "Plan"}"#)
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("workspace.showBookmarks", "Show Bookmarks", "View › Sidebars", show).keeps_document(),
@@ -314,6 +329,20 @@ fn move_item(s: &mut Session, v: Move) -> CmdResult {
 
 fn list(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(bookmarks::of(s)?.to_json())
+}
+
+fn search(s: &mut Session, v: Find) -> CmdResult {
+    let choices = bookmarks::of(s)?.to_choose();
+    let Some(wanted) = v.bookmark else {
+        let labels: Vec<&str> = choices.iter().map(|(l, _)| l.as_str()).collect();
+        return Ok(json!({"bookmarks": labels}));
+    };
+    let index = choices
+        .iter()
+        .find(|(l, _)| *l == wanted)
+        .map(|(_, i)| *i)
+        .ok_or_else(|| CmdError::Params(format!("no bookmark “{wanted}”")))?;
+    open(s, Open { index, new_tab: v.new_tab })
 }
 
 fn open(s: &mut Session, v: Open) -> CmdResult {

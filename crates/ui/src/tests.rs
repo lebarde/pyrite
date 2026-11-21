@@ -1402,6 +1402,32 @@ fn insert_template_offers_the_templates() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Search the Bookmarks lists the bookmarks that open, after their groups; Enter on one opens
+/// it.
+#[test]
+fn the_bookmarks_are_searched_from_the_palette() {
+    let (dir, mut s) = vault("bookmark-search");
+    std::fs::write(dir.join("B.md"), "beta").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("bookmark.toggleFile", &json!({"path": "A.md"})).unwrap();
+    s.run("bookmark.addGroup", &json!({"title": "Work"})).unwrap();
+    s.run("bookmark.toggleFile", &json!({"path": "B.md"})).unwrap();
+    s.run("bookmark.move", &json!({"from": 2, "to": 1, "place": "into"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("bookmark.search", json!({}));
+    h.run();
+    let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+    assert_eq!(items, Some(vec!["A".to_string(), "Work › B".to_string()]));
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().expect("the palette's field").type_text("work");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().palette.is_none());
+    assert_eq!(h.state().session.tab.doc.plain_text(), "beta");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// An on/off setting is a switch that shows when it is off too (owner's review, 2026-11-04:
 /// an unticked box drew nothing): its track has a colour of its own, the accent when on. A
 /// click on the switch or on the setting's name flips it.

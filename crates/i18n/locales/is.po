@@ -4254,3 +4254,23 @@ msgstr "Myndir og skrár sem eyddur minnispunktur ívefur fara með honum, nema 
 #: crates/ui
 msgid "Relevance"
 msgstr "Mikilvægi"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Sjálfgefin skrá við opnun"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Sjálfgefin skrá við opnun"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Glósan sem opnast með hvelfingunni þegar enginn flipi kemur aftur; autt: engin"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Leita í bókamerkjum"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Leitaðu í bókamerkjum…"

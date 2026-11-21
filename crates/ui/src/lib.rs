@@ -496,6 +496,7 @@ impl App {
             List::Files => "Choose a file of the vault…",
             List::Parts => "Choose a heading or a block…",
             List::Groups => "Choose a group…",
+            List::Bookmarks => "Search the bookmarks…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",

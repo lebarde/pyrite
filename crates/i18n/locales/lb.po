@@ -4259,3 +4259,23 @@ msgstr "D'Biller an d'Fichieren, déi eng geläschten Notiz abett, ginn mat hir,
 #: crates/ui
 msgid "Relevance"
 msgstr "Relevanz"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Standardfichier beim Opmaachen"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Standardfichier beim Opmaachen"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "D'Notiz, déi mam Tresor opgeet, wann keen Tab zréckkënnt; eidel: keng"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "An de Lieszeeche sichen"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "An de Lieszeeche sichen…"

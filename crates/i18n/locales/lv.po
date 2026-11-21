@@ -4256,3 +4256,23 @@ msgstr "Dzēstās piezīmes iegultie attēli un faili tiek dzēsti kopā ar to, 
 #: crates/ui
 msgid "Relevance"
 msgstr "Atbilstība"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Noklusējuma atveramais fails"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Noklusējuma atveramais fails"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Piezīme, kas tiek atvērta ar glabātuvi, ja neatgriežas neviena cilne; tukšs: nav"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Meklēt grāmatzīmēs"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Meklējiet grāmatzīmēs…"

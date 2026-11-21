@@ -4255,3 +4255,23 @@ msgstr "Obrazy i pliki osadzone w usuniętej notatce są usuwane razem z nią, c
 #: crates/ui
 msgid "Relevance"
 msgstr "Trafność"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Domyślny plik do otwarcia"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Domyślny plik do otwarcia"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Notatka otwierana z sejfem, gdy nie wraca żadna karta; puste: brak"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Szukaj w zakładkach"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Szukaj w zakładkach…"

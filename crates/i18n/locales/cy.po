@@ -4268,3 +4268,23 @@ msgstr "Mae'r lluniau a'r ffeiliau y mae nodyn wedi'i ddileu yn eu mewnosod yn m
 #: crates/ui
 msgid "Relevance"
 msgstr "Perthnasedd"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Ffeil Ddiofyn i'w Hagor"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Ffeil ddiofyn i'w hagor"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Y nodyn a agorir gyda'r gladdgell pan na ddaw unrhyw dab yn ôl; gwag: dim"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Chwilio'r nodau tudalen"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Chwiliwch y nodau tudalen…"

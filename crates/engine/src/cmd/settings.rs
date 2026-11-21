@@ -129,6 +129,7 @@ pub fn describe(s: &Session) -> Value {
             choice("language", "Language", "The language of the menus, settings and messages. Automatic: the system's", &s.language_choice, "app.setLanguage", languages),
             {"id": "hints", "label": "Show shortcut hints", "doc": "The status bar shows the keys useful where you are: Pyrite teaches itself as you use it", "kind": "toggle", "value": a.hints, "command": "appearance.toggleHints", "param": "value"},
             {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
+            text("defaultFile", "Default file to open", "The note opened with the vault when no tab comes back; empty: none", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
         ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),

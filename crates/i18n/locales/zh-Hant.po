@@ -4235,3 +4235,23 @@ msgstr "刪除筆記時一併刪除其嵌入的圖片和檔案，除非其他筆
 #: crates/ui
 msgid "Relevance"
 msgstr "相關性"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "預設開啟的檔案"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "預設開啟的檔案"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "沒有分頁恢復時隨儲存庫一起開啟的筆記；留空：無"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "搜尋書籤"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "搜尋書籤…"

@@ -4356,3 +4356,23 @@ msgstr "Les images et fichiers qu'intègre une note supprimée partent avec elle
 #: crates/ui
 msgid "Relevance"
 msgstr "Pertinence"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Fichier par défaut à l'ouverture"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Fichier par défaut à l'ouverture"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "La note ouverte avec le coffre quand aucun onglet ne revient ; vide : aucune"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Rechercher dans les signets"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Recherchez dans les signets…"

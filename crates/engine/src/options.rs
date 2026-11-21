@@ -203,6 +203,9 @@ pub struct Options {
     pub graph: crate::graph_view::settings::GraphSettings,
     /// Opening the vault reopens the tabs that were open when it was left.
     pub restore_tabs: bool,
+    /// The note opened with the vault when no tab comes back (Obsidian's Default file to
+    /// open), by vault path; "" for none.
+    pub default_file: String,
     /// How notes show their properties.
     pub properties_display: PropertiesDisplay,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
@@ -301,6 +304,7 @@ impl Default for Options {
             local_graph_depth: 2,
             graph: Default::default(),
             restore_tabs: true,
+            default_file: String::new(),
             properties_display: PropertiesDisplay::Visible,
             focus_dim: false,
             focus_allow_delete: true,
@@ -377,6 +381,7 @@ impl Options {
             (&mut self.unique_folder, d.unique_folder),
             (&mut self.unique_format, d.unique_format),
             (&mut self.unique_template, d.unique_template),
+            (&mut self.default_file, d.default_file),
         ] {
             if field.len() > MAX_SETTING {
                 *field = default;

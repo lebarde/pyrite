@@ -53,10 +53,10 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A file opened from outside the vault | absent | `file.openOutside` | M |
 | The vault's trash shown | `.trash` hidden | `files.showTrash` | S |
 | A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
-| Default file to open (1.11), attachments deleted with the note (1.12) | attachments: done (a setting, off by default; a file another note names stays); default file absent | `files.setDefaultFile`, `files.setDeleteAttachments` | S |
+| Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |
 | Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
 | `unique`, `choose-vault`, append under a heading (URI) | absent | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | S |
-| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | a heading, a block, all tabs done (2026-11-20); the search left | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | S left |
+| A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
@@ -133,7 +133,7 @@ Closed on 2026-11-10: dragging rows onto a folder (`files.moveDragged`), Alt+cli
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
 | Windows' Recycle Bin | Deleted files › system trash | refused on Windows (the system's API isn't bound) | `files.setDeletedLocation` | S |
-| After 1.8.10 | default file to open (1.11), attachments deleted with the note (1.12); Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | absent | gap #33 | S |
+| After 1.8.10 | default file to open (1.11), attachments deleted with the note (1.12); Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | done but Markdown links in properties | gap #33 | S |
 
 ## Search (gap #29)
 

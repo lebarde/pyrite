@@ -229,6 +229,26 @@ impl Bookmarks {
         json!({"items": items})
     }
 
+    /// The items that open (groups left out), with their index, labelled to be chosen: each
+    /// label after its groups' titles (`Work › Plan`), a repeated one numbered (`Plan (2)`).
+    pub fn to_choose(&self) -> Vec<(String, usize)> {
+        let mut groups: Vec<String> = Vec::new();
+        let mut seen: std::collections::HashMap<String, usize> = Default::default();
+        let mut out = Vec::new();
+        for (i, (at, it)) in self.flat().into_iter().enumerate() {
+            groups.truncate(at.len().saturating_sub(1));
+            if let Item::Group { title, .. } = it {
+                groups.push(title.clone());
+                continue;
+            }
+            let label = groups.iter().map(|g| format!("{g} › ")).collect::<String>() + &it.label();
+            let n = seen.entry(label.clone()).or_default();
+            *n = n.saturating_add(1);
+            out.push((if *n > 1 { format!("{label} ({n})") } else { label }, i));
+        }
+        out
+    }
+
     /// Every item in reading order, with its address.
     fn flat(&self) -> Vec<(Address, &Item)> {
         let mut out = Vec::new();

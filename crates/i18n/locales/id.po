@@ -4249,3 +4249,23 @@ msgstr "Gambar dan berkas yang disematkan catatan yang dihapus ikut terhapus, ke
 #: crates/ui
 msgid "Relevance"
 msgstr "Relevansi"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Berkas Bawaan untuk Dibuka"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Berkas bawaan untuk dibuka"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Catatan yang dibuka bersama brankas saat tidak ada tab yang kembali; kosong: tidak ada"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Cari di Markah"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Cari di markah…"

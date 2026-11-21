@@ -88,6 +88,13 @@ params! {
 }
 
 params! {
+    pub struct DefaultFile {
+        /// A note of the vault, "" for none; default: the notes to choose from.
+        path: Option<String>,
+    }
+}
+
+params! {
     pub struct PathOnly {
         /// A file (in the vault when relative); default: the open note.
         path: Option<FilePath>,
@@ -135,6 +142,11 @@ pub fn specs() -> Vec<CommandSpec> {
         .note("the pictures and files a deleted note embeds go with it, unless another note names them")
         .example(r#"{"value": true}"#)
         .keeps_document(),
+        CommandSpec::new("files.setDefaultFile", "Default File to Open", "Settings › Files and links", set_default_file)
+            .shows(Shows::Picks("path", crate::shows::List::Files))
+            .note("the note opened with the vault when no tab comes back from the last time")
+            .example(r#"{"path": "Home.md"}"#)
+            .keeps_document(),
         CommandSpec::new("files.setShowAllTypes", "Show All File Types", "Settings › Files and links", set_show_all)
             .example(r#"{"value": false}"#)
             .keeps_document(),
@@ -339,6 +351,13 @@ fn open_in_default_app(s: &mut Session, v: PathOnly) -> CmdResult {
         return Err(CmdError::Params(format!("no file {}", file.display())));
     }
     Ok(json!({"path": canon}))
+}
+
+fn set_default_file(s: &mut Session, v: DefaultFile) -> CmdResult {
+    let Some(raw) = v.path else { return super::file::files_to_choose(s, |p| p.ends_with(".md")) };
+    s.options.default_file = if raw.trim().is_empty() { String::new() } else { vault_path(&raw)? };
+    let file = s.options.default_file.clone();
+    done(s, json!({ "defaultFile": file }))
 }
 
 fn toggled(s: &mut Session, v: Toggle, name: &str, field: fn(&mut crate::options::Options) -> &mut bool) -> CmdResult {

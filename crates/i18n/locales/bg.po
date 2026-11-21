@@ -4257,3 +4257,23 @@ msgstr "Изображенията и файловете, вградени в и
 #: crates/ui
 msgid "Relevance"
 msgstr "Релевантност"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Файл по подразбиране за отваряне"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Файл по подразбиране за отваряне"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Бележката, която се отваря с хранилището, когато не се връща нито един раздел; празно: няма"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Търсене в отметките"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Търсете в отметките…"

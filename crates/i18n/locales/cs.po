@@ -4254,3 +4254,23 @@ msgstr "Obrázky a soubory vložené do smazané poznámky odejdou s ní, pokud 
 #: crates/ui
 msgid "Relevance"
 msgstr "Relevance"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Výchozí soubor k otevření"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Výchozí soubor k otevření"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Poznámka otevřená s trezorem, když se nevrátí žádná karta; prázdné: žádná"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Hledat v záložkách"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Hledejte v záložkách…"

@@ -725,7 +725,7 @@ pub fn for_command(id: &str) -> &'static str {
         "file.openToRight" => "split",
         "file.openInDefaultApp" => "external",
         "files.setAutoReveal" => "eye",
-        "files.setShowAllTypes" => "file-text",
+        "files.setShowAllTypes" | "files.setDefaultFile" => "file-text",
         "files.setExcluded" => "minus-circle",
         "files.setConfigFolder" => "folder",
         "vault.rebuildCache" => "refresh",
@@ -807,6 +807,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "bookmark.addSearch"
         | "bookmark.list"
         | "bookmark.open"
+        | "bookmark.search"
         | "workspace.showBookmarks" => "bookmark",
         "spell.toggle"
         | "spell.download"

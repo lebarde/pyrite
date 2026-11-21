@@ -70,6 +70,8 @@ pub enum List {
     Groups,
     /// The vault's folders, `""` its root (`folders`).
     Folders,
+    /// The bookmarks that open (`bookmarks`).
+    Bookmarks,
 }
 
 impl List {
@@ -83,6 +85,7 @@ impl List {
             List::Parts => "subpaths",
             List::Groups => "groups",
             List::Folders => "folders",
+            List::Bookmarks => "bookmarks",
         }
     }
 }

@@ -4236,3 +4236,23 @@ msgstr "삭제한 노트에 삽입된 이미지와 파일도 함께 삭제됩니
 #: crates/ui
 msgid "Relevance"
 msgstr "관련성"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "기본으로 열 파일"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "기본으로 열 파일"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "돌아오는 탭이 없을 때 보관함과 함께 열리는 노트; 비어 있음: 없음"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "북마크 검색"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "북마크 검색…"

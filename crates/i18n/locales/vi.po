@@ -4245,3 +4245,23 @@ msgstr "Hình ảnh và tệp mà ghi chú bị xóa nhúng sẽ bị xóa theo,
 #: crates/ui
 msgid "Relevance"
 msgstr "Mức độ liên quan"
+
+#: label files.setDefaultFile
+msgid "Default File to Open"
+msgstr "Tệp mặc định để mở"
+
+#: crates/ui
+msgid "Default file to open"
+msgstr "Tệp mặc định để mở"
+
+#: crates/ui
+msgid "The note opened with the vault when no tab comes back; empty: none"
+msgstr "Ghi chú được mở cùng kho khi không có thẻ nào quay lại; trống: không có"
+
+#: label bookmark.search
+msgid "Search the Bookmarks"
+msgstr "Tìm trong dấu trang"
+
+#: crates/ui
+msgid "Search the bookmarks…"
+msgstr "Tìm trong dấu trang…"

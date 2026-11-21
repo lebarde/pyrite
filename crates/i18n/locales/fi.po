@@ -4229,3 +4229,15 @@ msgstr "Palauta zoomaus"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Pidä ikkuna päällimmäisenä"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Erota tämä otsikko"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Poista ominaisuus kaikkialta"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Poista kaikista muistiinpanoista ({notes})"

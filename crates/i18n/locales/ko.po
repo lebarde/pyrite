@@ -4208,3 +4208,15 @@ msgstr "확대/축소 초기화"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "창을 항상 위에 유지"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "이 제목 추출"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "모든 곳에서 속성 삭제"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "모든 노트에서 제거 ({notes})"

@@ -4222,3 +4222,15 @@ msgstr "Miqyası sıfırla"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Pəncərəni öndə saxla"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Bu başlığı çıxar"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Xüsusiyyəti hər yerdən sil"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Bütün qeydlərdən sil ({notes})"

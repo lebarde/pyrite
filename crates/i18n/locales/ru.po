@@ -4229,3 +4229,15 @@ msgstr "Сбросить масштаб"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Поверх других окон"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Извлечь этот заголовок"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Удалить свойство везде"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Удалить из всех заметок ({notes})"

@@ -4228,3 +4228,15 @@ msgstr "Zoom herstellen"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Venster altijd bovenop"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Deze kop extraheren"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Eigenschap overal verwijderen"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Uit alle notities verwijderen ({notes})"

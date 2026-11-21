@@ -4229,3 +4229,15 @@ msgstr "Нулиране на мащаба"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Прозорецът винаги отгоре"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Извличане на това заглавие"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Изтриване на свойството навсякъде"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Премахване от всички бележки ({notes})"

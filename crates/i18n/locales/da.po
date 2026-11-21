@@ -4220,3 +4220,15 @@ msgstr "Nulstil zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Hold vinduet øverst"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Udtræk denne overskrift"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Slet egenskaben overalt"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Fjern fra alle noter ({notes})"

@@ -4207,3 +4207,15 @@ msgstr "重設縮放"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "視窗保持最上層"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "擷取此標題"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "在所有位置刪除屬性"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "從全部筆記中移除（{notes}）"

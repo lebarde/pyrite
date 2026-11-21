@@ -4228,3 +4228,15 @@ msgstr "Atiestatīt tālummaiņu"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Turēt logu virspusē"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Izvilkt šo virsrakstu"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Dzēst rekvizītu visur"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Noņemt no visām piezīmēm ({notes})"

@@ -4222,3 +4222,15 @@ msgstr "Lähtesta suum"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Hoia aken pealmisena"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Eralda see pealkiri"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Kustuta omadus kõikjalt"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Eemalda kõigist märkmetest ({notes})"

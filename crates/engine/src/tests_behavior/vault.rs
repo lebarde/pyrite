@@ -859,3 +859,29 @@ fn unique_notes_and_the_date_at_the_caret() {
     assert_eq!(s.tab.doc.plain_text(), "see [[202611210800]]20/11/2026 21:30");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A property deleted everywhere leaves every note that had it, the open one in its tab (to
+/// save as any edit), the others in their files, each with a snapshot of its former text; the
+/// notes without it aren't touched.
+#[test]
+fn a_property_is_deleted_from_every_note() {
+    let (dir, mut s) = temp_vault("propsall");
+    std::fs::write(dir.join("A.md"), "---\nstatus: draft\nauthor: me\n---\nA").unwrap();
+    std::fs::write(dir.join("B.md"), "---\nstatus: done\n---\nB").unwrap();
+    std::fs::write(dir.join("C.md"), "---\nauthor: you\n---\nC").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.snapshots = Some(dir.join(".snapshots"));
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let r = s.run("props.deleteEverywhere", &json!({"key": "status"})).unwrap();
+    assert_eq!((r["notes"].clone(), r["removed"].clone()), (json!(2), json!(2)), "{r}");
+    assert!(!s.tab.doc.frontmatter.contains_key("status") && s.tab.doc.frontmatter.contains_key("author"));
+    assert!(s.tab.dirty, "the open note is saved as any edit");
+    let b = std::fs::read_to_string(dir.join("B.md")).unwrap();
+    assert!(!b.contains("status"), "{b}");
+    assert_eq!(std::fs::read_to_string(dir.join("C.md")).unwrap(), "---\nauthor: you\n---\nC");
+    let b_file = s.vault_root.clone().unwrap().join("B.md");
+    let snaps = crate::recovery::list(&s, &b_file);
+    assert_eq!(crate::recovery::read(&s, &b_file, snaps[0].id).unwrap(), "---\nstatus: done\n---\nB");
+    assert!(s.run("props.deleteEverywhere", &json!({"key": "nowhere"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

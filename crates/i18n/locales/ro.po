@@ -4229,3 +4229,15 @@ msgstr "Resetează zoomul"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Păstrează fereastra deasupra"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Extrage acest titlu"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Șterge proprietatea peste tot"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Elimină din toate notițele ({notes})"

@@ -4226,3 +4226,15 @@ msgstr "إعادة تعيين التكبير"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "إبقاء النافذة في المقدمة"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "استخراج هذا العنوان"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "حذف الخاصية من كل مكان"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "إزالة من كل الملاحظات ({notes})"

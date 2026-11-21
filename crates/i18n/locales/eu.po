@@ -4228,3 +4228,15 @@ msgstr "Berrezarri zooma"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Mantendu leihoa gainean"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Atera izenburu hau"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Ezabatu propietatea leku guztietatik"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Kendu ohar guztietatik ({notes})"

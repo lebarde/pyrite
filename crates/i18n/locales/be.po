@@ -4227,3 +4227,15 @@ msgstr "Скінуць маштаб"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Трымаць акно паверх іншых"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Вынесці гэты загаловак"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Выдаліць уласцівасць усюды"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Выдаліць з усіх нататак ({notes})"

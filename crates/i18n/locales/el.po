@@ -4232,3 +4232,15 @@ msgstr "Επαναφορά ζουμ"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Παράθυρο πάντα στην κορυφή"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Εξαγωγή αυτής της επικεφαλίδας"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Διαγραφή ιδιότητας παντού"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Αφαίρεση από όλες τις σημειώσεις ({notes})"

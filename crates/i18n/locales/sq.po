@@ -4226,3 +4226,15 @@ msgstr "Rivendos zmadhimin"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Mbaje dritaren sipër"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Nxirr këtë titull"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Fshi vetinë kudo"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Hiqe nga të gjitha shënimet ({notes})"

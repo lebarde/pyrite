@@ -779,7 +779,7 @@ pub fn for_command(id: &str) -> &'static str {
         "props.addProperty" | "props.list" | "props.listAll" | "props.setType" | "props.setDisplay" => "property",
         "props.renameProperty" | "props.setSource" => "edit",
         "props.editProperty" => "edit",
-        "props.removeProperty" | "props.clear" => "minus-circle",
+        "props.removeProperty" | "props.clear" | "props.deleteEverywhere" => "minus-circle",
         "props.toggleFold" => "fold",
         "props.addAlias" => "property",
         "bookmark.addHeading" | "bookmark.addBlock" | "bookmark.addTabs" => "bookmark",
@@ -868,7 +868,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.outgoing" | "workspace.showOutgoing" => "external",
         "link.followLink" => "external",
         "link.openInSplit" => "split",
-        "link.extractSelection" => "file-export",
+        "link.extractSelection" | "file.extractHeading" => "file-export",
         _ => "",
     }
 }

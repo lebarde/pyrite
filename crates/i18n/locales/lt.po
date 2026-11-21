@@ -4229,3 +4229,15 @@ msgstr "Atstatyti mastelį"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Laikyti langą viršuje"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Išskirti šią antraštę"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Ištrinti ypatybę visur"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Pašalinti iš visų užrašų ({notes})"

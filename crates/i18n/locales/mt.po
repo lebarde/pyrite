@@ -4235,3 +4235,15 @@ msgstr "Erġa' ssettja z-zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Żomm it-tieqa fuq"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Estratta din l-intestatura"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Ħassar il-proprjetà kullimkien"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Neħħi min-noti kollha ({notes})"

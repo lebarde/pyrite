@@ -4209,3 +4209,15 @@ msgstr "ズームをリセット"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "ウィンドウを常に手前に表示"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "この見出しを抽出"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "プロパティをすべての場所から削除"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "すべてのノートから削除 ({notes})"

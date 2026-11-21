@@ -4231,3 +4231,15 @@ msgstr "Zoom zrécksetzen"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Fënster ëmmer uewen halen"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Dës Iwwerschrëft extrahéieren"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Eegeschaft iwwerall läschen"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Aus all Notizen ewechhuelen ({notes})"

@@ -94,6 +94,7 @@ pub mod raster;
 pub mod recent;
 pub mod recovery;
 pub mod relink;
+mod rewrite;
 pub mod sample;
 mod session;
 pub mod shows;

@@ -4229,3 +4229,15 @@ msgstr "Poništi zumiranje"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Drži prozor iznad ostalih"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Izdvoji ovaj naslov"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Izbriši svojstvo svugdje"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Ukloni iz svih bilješki ({notes})"

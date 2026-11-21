@@ -4219,3 +4219,15 @@ msgstr "Tetapkan semula zum"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Kekalkan tetingkap di atas"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Ekstrak tajuk ini"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Padam sifat di semua tempat"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Alih keluar daripada semua nota ({notes})"

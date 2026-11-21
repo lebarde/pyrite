@@ -4226,3 +4226,15 @@ msgstr "Obnovit přiblížení"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Ponechat okno navrchu"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Vyjmout tento nadpis"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Odstranit vlastnost všude"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Odebrat ze všech poznámek ({notes})"

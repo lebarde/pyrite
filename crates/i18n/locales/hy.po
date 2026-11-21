@@ -4226,3 +4226,15 @@ msgstr "Վերակայել մասշտաբը"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Պահել պատուհանը վերևում"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Արտահանել այս վերնագիրը"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Ջնջել հատկությունն ամենուր"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Հեռացնել բոլոր նշումներից ({notes})"

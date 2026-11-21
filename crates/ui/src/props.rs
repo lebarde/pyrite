@@ -394,9 +394,19 @@ impl Editing {
             }
             // Every × at the same place, whatever the field took.
             ui.add_space((start + value_w + warn + spacing - crate::mirror::along(ui)).max(0.0));
-            if ui.small_button("×").on_hover_text(tr("Remove Property")).clicked() {
+            let remove = ui.small_button("×").on_hover_text(tr("Remove Property"));
+            if remove.clicked() {
                 asked = Some(("props.removeProperty", json!({"key": p.key})));
             }
+            // A right click: from every note that has it (each keeps its former text in File Recovery).
+            remove.context_menu(|ui| {
+                let notes = s.graph.notes_with_property(&p.key).len().max(1);
+                let label = fill(tr("Remove from All {notes} Notes"), &[("notes", &notes)]);
+                if ui.button(label).clicked() {
+                    asked = Some(("props.deleteEverywhere", json!({"key": p.key})));
+                    ui.close();
+                }
+            });
         });
         asked
     }

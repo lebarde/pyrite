@@ -4223,3 +4223,15 @@ msgstr "Yakınlaştırmayı sıfırla"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Pencereyi üstte tut"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Bu başlığı ayıkla"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Özelliği her yerden sil"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Tüm notlardan kaldır ({notes})"

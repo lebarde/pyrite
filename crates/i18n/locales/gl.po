@@ -4225,3 +4225,15 @@ msgstr "Restablecer o zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Manter a xanela enriba"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Extraer este título"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Eliminar a propiedade en todas partes"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Quitar de todas as notas ({notes})"

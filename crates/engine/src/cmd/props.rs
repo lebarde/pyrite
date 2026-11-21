@@ -96,6 +96,15 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("props.removeProperty", "Remove Property", "Properties › Metadata", remove_property)
             .not_in_palette()
             .example(r#"{"key": "status"}"#),
+        CommandSpec::new(
+            "props.deleteEverywhere",
+            "Delete Property Everywhere",
+            "Properties › Metadata",
+            delete_everywhere,
+        )
+        .not_in_palette()
+        .note("from every note of the vault that has it; each note's former text stays in its File Recovery history")
+        .example(r#"{"key": "status"}"#),
         CommandSpec::new("props.renameProperty", "Rename Property", "Properties › Metadata", rename_property)
             .not_in_palette()
             .example(r#"{"key": "status", "name": "state"}"#),
@@ -323,6 +332,29 @@ fn remove_property(s: &mut Session, a: Key) -> CmdResult {
         }
         None => Err(CmdError::Failed(format!("property `{key}` does not exist"))),
     }
+}
+
+fn delete_everywhere(s: &mut Session, a: Key) -> CmdResult {
+    if s.vault_root.is_none() {
+        return Err(CmdError::Disabled("no vault is open".into()));
+    }
+    let key = a.key.trim();
+    let mut notes = s.graph.notes_with_property(key);
+    notes.sort();
+    // The open note as the editor has it (a property added and not saved yet counts).
+    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    if let Some(note) = active.filter(|n| s.tab.doc.frontmatter.contains_key(key) && !notes.contains(n)) {
+        notes.push(note);
+    }
+    if notes.is_empty() {
+        return Err(CmdError::Failed(format!("no note has the property `{key}`")));
+    }
+    let done = crate::rewrite::each_note(s, notes, |doc| Ok(usize::from(doc.frontmatter.remove(key).is_some())))?;
+    let mut answer = done.json("removed");
+    if let Some(o) = answer.as_object_mut() {
+        o.insert("key".into(), json!(key));
+    }
+    Ok(answer)
 }
 
 fn rename_property(s: &mut Session, a: Rename) -> CmdResult {

@@ -64,11 +64,6 @@ fn parse(raw: &str, case_sensitive: Option<bool>) -> Result<Query, CmdError> {
     Ok(q)
 }
 
-/// The note open in the active tab, if `note` is it.
-fn is_active(s: &Session, note: &VaultPath) -> bool {
-    s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)).as_ref() == Some(note)
-}
-
 /// What a replace finds in `doc`: the matches it can change, and the lines holding one it
 /// can't place (see [`Query::spans`]).
 fn count(doc: &Document, q: &Query) -> (usize, usize) {
@@ -135,42 +130,6 @@ fn rewrite(doc: &mut Document, q: &Query, with: &str) -> Result<usize, CmdError>
     Ok(done)
 }
 
-/// Rewrite a note that is not open in the active tab: from its file as it is now.
-fn rewrite_file(
-    s: &mut Session,
-    root: &std::path::Path,
-    note: &VaultPath,
-    q: &Query,
-    with: &str,
-) -> Result<usize, CmdError> {
-    let file = root.join(note.as_str());
-    let (mut doc, _) = io::open_path(&s.access, &file)?;
-    if let Some(before) = crate::recovery::text_of(&doc) {
-        crate::recovery::take(s, &file, &before, true);
-    }
-    let done = rewrite(&mut doc, q, with)?;
-    let (_, written) = io::save_path(&s.access, &file, &doc)?;
-    if let Some(text) = crate::recovery::text_of(&doc) {
-        s.graph.index_note(note, &text);
-    }
-    crate::disk::indexed(s, note, &written);
-    crate::relink::reload(s, &written);
-    Ok(done)
-}
-
-/// Rewrite the note open in the active tab, on a copy: a failure leaves the editor as it was.
-fn rewrite_active(s: &mut Session, q: &Query, with: &str) -> Result<usize, CmdError> {
-    if let (Some(file), Some(before)) = (s.tab.path.clone(), crate::recovery::text_of(&s.tab.doc)) {
-        crate::recovery::take(s, &file, &before, true);
-    }
-    let mut doc = s.tab.doc.clone();
-    let done = rewrite(&mut doc, q, with)?;
-    s.tab.doc = doc;
-    s.tab.dirty = true;
-    s.clamp_selection();
-    Ok(done)
-}
-
 fn replace_all(s: &mut Session, v: ReplaceAll) -> CmdResult {
     let q = parse(&v.query, v.case_sensitive)?;
     let with = v.replace.as_str();
@@ -178,24 +137,13 @@ fn replace_all(s: &mut Session, v: ReplaceAll) -> CmdResult {
     if with.contains(['\n', '\r']) {
         return Err(CmdError::Params("`replace` is one line (no line break)".into()));
     }
-    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let (mut notes, mut matches, mut unplaced) = (0usize, 0usize, 0usize);
-    let mut failed: Vec<String> = Vec::new();
-    for (note, found, not_placed) in plan(s, &q) {
-        unplaced = unplaced.saturating_add(not_placed);
-        if found == 0 {
-            continue;
-        }
-        let done =
-            if is_active(s, &note) { rewrite_active(s, &q, with) } else { rewrite_file(s, &root, &note, &q, with) };
-        match done {
-            Ok(n) => {
-                notes = notes.saturating_add(1);
-                matches = matches.saturating_add(n);
-            }
-            Err(e) => failed.push(format!("{}: {e}", note.as_str())),
-        }
+    let found = plan(s, &q);
+    let unplaced: usize = found.iter().map(|(_, _, u)| *u).sum();
+    let notes = found.into_iter().filter(|(_, n, _)| *n > 0).map(|(note, _, _)| note);
+    let done = crate::rewrite::each_note(s, notes, |doc| rewrite(doc, &q, with))?;
+    let mut answer = done.json("matches");
+    if let Some(o) = answer.as_object_mut() {
+        o.insert("unplaced".into(), json!(unplaced));
     }
-    s.files_version = s.files_version.wrapping_add(1);
-    Ok(json!({"notes": notes, "matches": matches, "unplaced": unplaced, "failed": failed}))
+    Ok(answer)
 }

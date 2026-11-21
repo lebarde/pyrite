@@ -4224,3 +4224,15 @@ msgstr "Масштабты қалпына келтіру"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Терезені үстінде ұстау"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Бұл тақырыпты бөліп алу"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Қасиетті барлық жерден жою"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Барлық жазбадан алып тастау ({notes})"

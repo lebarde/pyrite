@@ -4227,3 +4227,15 @@ msgstr "Ресетирај зумирање"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Држи го прозорецот над другите"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Извлечи го овој наслов"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Избриши го својството насекаде"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Отстрани од сите белешки ({notes})"

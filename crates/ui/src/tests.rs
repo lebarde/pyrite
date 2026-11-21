@@ -3099,6 +3099,39 @@ fn the_properties_heading_folds_them() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A right click on a property's ×: it goes from every note that has it.
+#[test]
+fn a_property_is_removed_from_every_note() {
+    let (dir, mut s) = note_with_properties("everywhere", "done: false");
+    std::fs::write(dir.join("B.md"), "---\ndone: true\n---\nB").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let field = h.get_by_role_and_label(egui::accesskit::Role::CheckBox, "done").rect();
+    let x = h
+        .get_all_by_label("×")
+        .map(|n| n.rect())
+        .find(|r| (r.center().y - field.center().y).abs() < field.height())
+        .expect("the property's ×");
+    h.hover_at(x.center());
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: x.center(),
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    h.get_by_label("Remove from All 2 Notes").click();
+    h.run();
+    assert!(!h.state().session.tab.doc.frontmatter.contains_key("done"));
+    assert!(!std::fs::read_to_string(dir.join("B.md")).unwrap().contains("done"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// On top of the note each property has the field of its type, and each change is a command.
 #[test]
 fn a_notes_properties_show_on_top_with_the_field_of_their_type() {

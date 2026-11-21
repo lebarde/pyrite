@@ -4227,3 +4227,15 @@ msgstr "Nagyítás visszaállítása"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Ablak mindig felül"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Címsor kiemelése"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Tulajdonság törlése mindenhonnan"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Eltávolítás az összes jegyzetből ({notes})"

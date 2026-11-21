@@ -4227,3 +4227,15 @@ msgstr "Resetuj powiększenie"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Zawsze na wierzchu"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Wyodrębnij ten nagłówek"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Usuń właściwość wszędzie"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Usuń ze wszystkich notatek ({notes})"

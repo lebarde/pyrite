@@ -4221,3 +4221,15 @@ msgstr "Atur ulang zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Jaga jendela tetap di atas"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Ekstrak judul ini"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Hapus properti di mana saja"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Hapus dari semua catatan ({notes})"

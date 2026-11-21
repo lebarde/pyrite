@@ -4230,3 +4230,15 @@ msgstr "Ponastavi povečavo"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Okno vedno na vrhu"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Izvleci ta naslov"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Izbriši lastnost povsod"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Odstrani iz vseh zapiskov ({notes})"

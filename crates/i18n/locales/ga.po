@@ -4239,3 +4239,15 @@ msgstr "Athshocraigh an súmáil"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Coinnigh an fhuinneog ar barr"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Asbhain an ceannteideal seo"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Scrios an t-airí i ngach áit"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Bain de gach nóta ({notes})"

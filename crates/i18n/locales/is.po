@@ -4226,3 +4226,15 @@ msgstr "Endurstilla aðdrátt"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Halda glugganum efst"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Draga út þessa fyrirsögn"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Eyða eiginleika alls staðar"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Fjarlægja úr öllum minnispunktum ({notes})"

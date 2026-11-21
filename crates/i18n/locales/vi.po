@@ -4217,3 +4217,15 @@ msgstr "Đặt lại thu phóng"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Giữ cửa sổ trên cùng"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Tách tiêu đề này"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Xóa thuộc tính ở mọi nơi"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Gỡ khỏi tất cả ghi chú ({notes})"

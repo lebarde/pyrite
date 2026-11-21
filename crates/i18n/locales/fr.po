@@ -4328,3 +4328,15 @@ msgstr "Réinitialiser le zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Garder la fenêtre au premier plan"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Extraire ce titre"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Supprimer la propriété partout"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Retirer des {notes} notes"

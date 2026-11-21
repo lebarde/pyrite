@@ -4240,3 +4240,15 @@ msgstr "Ailosod chwyddo"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Cadw'r ffenestr ar y brig"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Echdynnu'r pennawd hwn"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Dileu'r briodwedd ym mhobman"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Tynnu o bob nodyn ({notes})"

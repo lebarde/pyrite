@@ -44,7 +44,7 @@ fn link_refactor_and_split_and_global_search_and_workspace_commands() {
 
     // 5. Command palette programmatic query
     let pal = s.run("workspace.commandPalette", &json!({"query": "extract"})).unwrap();
-    assert_eq!(pal.get("count").and_then(serde_json::Value::as_u64), Some(1));
+    assert_eq!(pal.get("count").and_then(serde_json::Value::as_u64), Some(2));
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -975,5 +975,35 @@ fn all_tabs_are_bookmarked_as_a_group() {
         .map(|i| i["label"].as_str().unwrap().to_string())
         .collect();
     assert_eq!(labels, ["Reading", "B", "A"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Note Composer: a heading's section goes to a note named after it, a link in its place; a
+/// name already taken gets a number, never overwriting; a selection's title is checked.
+#[test]
+fn a_heading_or_a_selection_is_extracted_to_a_note() {
+    let (dir, mut s) = temp_vault("extract");
+    std::fs::write(dir.join("Main.md"), "# Main\nintro\n## Plan: v2\nstep one\n### Detail\nmore\n## Next\nend")
+        .unwrap();
+    std::fs::write(dir.join("Plan v2.md"), "already here").unwrap();
+    s.run("file.open", &json!({"path": "Main.md"})).unwrap();
+    s.tab.sel = crate::Selection::caret(Pos::new(3, 2));
+    let r = s.run("file.extractHeading", &json!({})).unwrap();
+    assert_eq!(r["note"], json!("Plan v2 1.md"), "{r}");
+    assert_eq!(s.tab.doc.plain_text(), "# Main\nintro\n[[Plan v2 1]]\n## Next\nend");
+    assert_eq!(std::fs::read_to_string(dir.join("Plan v2 1.md")).unwrap(), "step one\n### Detail\nmore");
+    assert_eq!(std::fs::read_to_string(dir.join("Plan v2.md")).unwrap(), "already here");
+    assert!(s.graph.notes().any(|n| n.as_str() == "Plan v2 1.md"), "indexed");
+    // Above the first heading: nothing to extract.
+    s.tab.sel = crate::Selection::caret(Pos::new(0, 0));
+    s.run("text.insert", &json!({"text": "top\n"})).unwrap();
+    s.tab.sel = crate::Selection::caret(Pos::new(0, 1));
+    assert!(s.run("file.extractHeading", &json!({})).is_err());
+    // A selection: its title can't name folders.
+    s.tab.sel = crate::Selection { anchor: Pos::new(0, 0), focus: Pos::new(0, 3) };
+    assert!(s.run("link.extractSelection", &json!({"title": "../Out"})).is_err());
+    s.run("link.extractSelection", &json!({"title": "Top.md"})).unwrap();
+    assert!(s.tab.doc.plain_text().starts_with("[[Top]]\n"), "{}", s.tab.doc.plain_text());
+    assert_eq!(std::fs::read_to_string(dir.join("Top.md")).unwrap(), "top");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -4228,3 +4228,15 @@ msgstr "Restableix el zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Mantén la finestra a sobre"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "Extreu aquest encapçalament"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Suprimeix la propietat arreu"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Elimina de totes les notes ({notes})"

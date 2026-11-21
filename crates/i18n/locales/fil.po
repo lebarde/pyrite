@@ -4231,3 +4231,15 @@ msgstr "I-reset ang zoom"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "Panatilihing nasa ibabaw ang window"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "I-extract ang heading na ito"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "Burahin ang property saanman"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "Alisin sa lahat ng tala ({notes})"

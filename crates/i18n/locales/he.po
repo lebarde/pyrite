@@ -4214,3 +4214,15 @@ msgstr "איפוס מרחק התצוגה"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "השארת החלון מעל כולם"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "חילוץ הכותרת הזו"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "מחיקת המאפיין מכל מקום"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "הסרה מכל הפתקים ({notes})"

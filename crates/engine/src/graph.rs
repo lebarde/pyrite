@@ -160,6 +160,15 @@ impl LinkGraph {
         self.notes.iter()
     }
 
+    /// The notes whose properties include `name`, in no particular order.
+    pub fn notes_with_property(&self, name: &str) -> Vec<VaultPath> {
+        self.note_properties
+            .iter()
+            .filter(|(_, names)| names.iter().any(|n| n == name))
+            .map(|(p, _)| p.clone())
+            .collect()
+    }
+
     /// The note a link target names, if any.
     pub fn resolve(&self, target: &str) -> Option<&VaultPath> {
         let t = link_key(target);

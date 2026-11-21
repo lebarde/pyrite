@@ -4223,3 +4223,15 @@ msgstr "მასშტაბის აღდგენა"
 #: label window.toggleAlwaysOnTop
 msgid "Keep the Window on Top"
 msgstr "ფანჯრის ყოველთვის ზემოთ შენარჩუნება"
+
+#: label file.extractHeading
+msgid "Extract This Heading"
+msgstr "ამ სათაურის ამოღება"
+
+#: label props.deleteEverywhere
+msgid "Delete Property Everywhere"
+msgstr "თვისების წაშლა ყველგან"
+
+#: crates/ui
+msgid "Remove from All {notes} Notes"
+msgstr "ყველა ჩანაწერიდან წაშლა ({notes})"

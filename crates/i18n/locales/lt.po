@@ -5007,3 +5007,7 @@ msgstr "Atnaujinti"
 #: crates/ui
 msgid "Don't update"
 msgstr "Neatnaujinti"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Norėdami išeiti, dar kartą paspauskite Atgal"

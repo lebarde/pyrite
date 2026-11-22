@@ -4999,3 +4999,7 @@ msgstr "Güncelle"
 #: crates/ui
 msgid "Don't update"
 msgstr "Güncelleme"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Çıkmak için Geri'ye tekrar basın"

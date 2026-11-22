@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M42, the owner's request, done (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M6 and M42 (the owner's request) done (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -19,7 +19,7 @@ Status: open unless said.
 | M3 | Pull-down quick action | Pulling the note down when already at its top runs a configurable command (default: the command palette) | absent | S | 1 |
 | M4 | Configurable mobile toolbar | Ordered list (drag, ×, "+ Add command…", about 60 suggestions). Default: Undo, Redo, Internal link, Embed, Tag, Attachment, Toggle heading, Bold, Italic, Strikethrough, Highlight, Code, Quote, Comment, Insert link, Bullets, Numbers, Checkbox, Indent, Unindent, Configure. A scrolling pill above the keyboard | a fixed bar | M | 1 |
 | M5 | Full screen while reading | Interface › *Full screen* (on): the top and bottom bars hide when scrolling down | absent on mobile | S | 2 |
-| M6 | Back twice to quit | A toast "Press Back again to exit" | quits at once | S | 1 |
+| M6 | Back twice to quit | A toast "Press Back again to exit" | done (2026-11-22): the first press shows the notice (a pill over the top, the style tree's `notice`), a second within 2 seconds quits | S | done |
 | M7 | Drawers with a view switcher | Left: one view at a time picked in a pill at the bottom (Files, Search, Tags, All properties, Bookmarks); its foot: vault ▾ (Manage vaults…), "N files, M folders", ⚙. Right: Backlinks, Outgoing links, Outline, Footnotes; its foot: the note's name, "67 words, 389 characters", Sync. About 84 % of the width | drawers without switcher or foot | M | 2 |
 | M8 | Tab switcher as a grid | Rendered thumbnails with ×, + at the bottom, "N tabs ▾" (New tab, Reopen closed tab), Done | a list | M | 2 |
 | M9 | Menus as bottom sheets | Grouped cards, the destructive item last in red, sub-menus that slide in with ‹. A note's ⋮: Close · Backlinks in document, Reading view, Source mode · Pin, Rename, Move file to…, Bookmark…, Merge entire file with…, Add file property, Export to PDF · Find…, Replace… · Copy path › (Obsidian URL / from vault folder) · Version history, Start presentation, Open linked view › (local graph) · Share · Delete file | desktop-style context menus | M | 1 |

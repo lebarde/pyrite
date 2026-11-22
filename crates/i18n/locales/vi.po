@@ -4991,3 +4991,7 @@ msgstr "Cập nhật"
 #: crates/ui
 msgid "Don't update"
 msgstr "Không cập nhật"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Nhấn Quay lại lần nữa để thoát"

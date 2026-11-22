@@ -201,6 +201,8 @@ pub struct App {
     drawers_open: (bool, bool),
     /// A finger swiped sideways opens and closes the side panels (#35, M42).
     swipe: swipe::Swipe,
+    /// A message shown over the top of the window until a time (`now`), as a phone's toast.
+    notice: Option<(String, f64)>,
     /// Whether the window had the focus at the last frame (getting it back checks the vault
     /// for changes made by other programs).
     focused: bool,
@@ -315,6 +317,7 @@ impl App {
             compact: false,
             drawers_open: (false, false),
             swipe: swipe::Swipe::default(),
+            notice: None,
             focused: true,
             control: None,
             frameless: false,

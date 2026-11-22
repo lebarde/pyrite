@@ -5010,3 +5010,7 @@ msgstr "Posodobi"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ne posodobi"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Za izhod znova pritisnite Nazaj"

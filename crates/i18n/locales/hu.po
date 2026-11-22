@@ -5003,3 +5003,7 @@ msgstr "Frissítés"
 #: crates/ui
 msgid "Don't update"
 msgstr "Nincs frissítés"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "A kilépéshez nyomja meg újra a Vissza gombot"

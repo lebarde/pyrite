@@ -4993,3 +4993,7 @@ msgstr "Kemas kini"
 #: crates/ui
 msgid "Don't update"
 msgstr "Jangan kemas kini"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Tekan Kembali sekali lagi untuk keluar"

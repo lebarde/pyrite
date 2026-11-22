@@ -5001,3 +5001,7 @@ msgstr "Actualizar"
 #: crates/ui
 msgid "Don't update"
 msgstr "Non actualizar"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Preme Atrás outra vez para saír"

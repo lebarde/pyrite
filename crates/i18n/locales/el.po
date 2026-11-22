@@ -5008,3 +5008,7 @@ msgstr "Ενημέρωση"
 #: crates/ui
 msgid "Don't update"
 msgstr "Χωρίς ενημέρωση"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Πατήστε ξανά Πίσω για έξοδο"

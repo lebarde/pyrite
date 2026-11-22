@@ -4997,3 +4997,7 @@ msgstr "Oppdater"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ikke oppdater"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Trykk på Tilbake igjen for å avslutte"

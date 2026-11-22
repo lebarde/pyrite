@@ -5005,3 +5005,7 @@ msgstr "Aktualizovať"
 #: crates/ui
 msgid "Don't update"
 msgstr "Neaktualizovať"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Na ukončenie stlačte znova Späť"

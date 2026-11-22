@@ -4975,7 +4975,8 @@ fn a_swipe_opens_and_closes_the_side_panels() {
 }
 
 /// The system's Back button (a phone's, #32), as Obsidian's: it closes what is open over the
-/// note (a drawer, the palette), else goes back in the tab, else leaves the app.
+/// note (a drawer, the palette), else goes back in the tab, else leaves the app once pressed
+/// twice (#35, M6: the first press says so in a notice).
 #[test]
 fn the_back_button_closes_then_goes_back_then_leaves() {
     let (dir, mut s) = vault("back");
@@ -5024,7 +5025,17 @@ fn the_back_button_closes_then_goes_back_then_leaves() {
         modifiers: Modifiers::NONE,
     });
     h.step();
-    assert!(closed(&h), "then out of the app");
+    assert!(!closed(&h), "not at once");
+    assert!(h.query_by_label("Press Back again to exit").is_some(), "it says so first");
+    h.event(egui::Event::Key {
+        key: Key::BrowserBack,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.step();
+    assert!(closed(&h), "then out of the app, pressed again");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

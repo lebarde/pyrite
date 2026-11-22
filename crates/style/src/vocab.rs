@@ -237,6 +237,13 @@ pub const NODES: &[NodeDef] = &[
     ),
     node("statusbar", &[], &[], &["app"], "the bar at the bottom: word count, view, last message"),
     node(
+        "notice",
+        &[],
+        &[],
+        &["app"],
+        "a message shown a moment over the top of the window, then gone (a phone's toast)",
+    ),
+    node(
         "palette",
         &[],
         &[],

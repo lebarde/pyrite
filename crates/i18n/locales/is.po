@@ -5002,3 +5002,7 @@ msgstr "Uppfæra"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ekki uppfæra"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Ýttu aftur á Til baka til að hætta"

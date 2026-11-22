@@ -5004,3 +5004,7 @@ msgstr "Bijwerken"
 #: crates/ui
 msgid "Don't update"
 msgstr "Niet bijwerken"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Druk nogmaals op Terug om af te sluiten"

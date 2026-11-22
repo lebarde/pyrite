@@ -10,6 +10,7 @@ use egui::Color32;
 use pyrite_engine::appearance::FontRole;
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{LeftView, RightView};
+use pyrite_i18n::tr;
 use serde_json::json;
 
 use crate::look::{self, color};
@@ -30,6 +31,10 @@ pub(crate) const COMPACT: f32 = 600.0;
 /// Largest side of a picture copied to the clipboard, in pixels.
 const COPIED_SIDE: u32 = 8192;
 const DRAWER: f32 = 320.0;
+/// How long a notice shows, in seconds (the time to press Back again, too).
+const NOTICE_TIME: f64 = 2.0;
+/// How far under the top of the window a notice shows, in points (under the title).
+const NOTICE_TOP: f32 = 48.0;
 const DRAWER_SHARE: f32 = 0.85;
 
 /// What the panes asked for while they were drawn.
@@ -107,6 +112,7 @@ impl App {
         if let Some((target, new_tab)) = self.preview.frame(&ctx, &mut self.look, &mut self.session, self.now) {
             self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
         }
+        self.notice(&ctx);
         self.windows(&ctx);
         self.separate_windows(&ctx);
         if std::mem::take(&mut self.session.choose_vault) {
@@ -313,8 +319,38 @@ impl App {
         if can_go_back {
             self.run("nav.back", json!({}));
         } else if self.editor.keyboard_on_touch {
-            self.run("window.close", json!({}));
+            // Twice to leave, as Obsidian on a phone (#35, M6): the first press says so.
+            let again = tr("Press Back again to exit").to_string();
+            if self.notice.as_ref().is_some_and(|(text, until)| *text == again && self.now < *until) {
+                self.notice = None;
+                self.run("window.close", json!({}));
+            } else {
+                self.notice = Some((again, self.now + NOTICE_TIME));
+            }
         }
+    }
+
+    /// The notice, over the top of the window (a phone's toast: a pill, as Obsidian's), until
+    /// its time is up.
+    fn notice(&mut self, ctx: &egui::Context) {
+        let Some((text, until)) = &self.notice else { return };
+        if self.now >= *until {
+            self.notice = None;
+            return;
+        }
+        ctx.request_repaint_after(std::time::Duration::from_secs_f64(until - self.now));
+        let style = self.look.style(&[Node::new("notice")]);
+        if style.hidden {
+            return;
+        }
+        let (font, ink) = (self.look.font(&style), color(style.color));
+        egui::Area::new(egui::Id::new("notice"))
+            .order(egui::Order::Tooltip)
+            .anchor(egui::Align2::CENTER_TOP, egui::vec2(0.0, NOTICE_TOP))
+            .interactable(false)
+            .show(ctx, |ui| {
+                look::frame(&style).show(ui, |ui| ui.label(egui::RichText::new(text.as_str()).font(font).color(ink)))
+            });
     }
 
     /// The title bar's place, across the window; it is drawn once the panes are, so that the

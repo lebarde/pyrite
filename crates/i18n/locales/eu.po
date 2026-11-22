@@ -5004,3 +5004,7 @@ msgstr "Eguneratu"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ez eguneratu"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Sakatu Atzera berriro irteteko"

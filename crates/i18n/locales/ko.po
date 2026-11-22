@@ -4982,3 +4982,7 @@ msgstr "업데이트"
 #: crates/ui
 msgid "Don't update"
 msgstr "업데이트 안 함"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "종료하려면 뒤로를 한 번 더 누르세요"

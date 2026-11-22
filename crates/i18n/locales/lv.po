@@ -5006,3 +5006,7 @@ msgstr "Atjaunināt"
 #: crates/ui
 msgid "Don't update"
 msgstr "Neatjaunināt"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Lai izietu, vēlreiz nospiediet Atpakaļ"

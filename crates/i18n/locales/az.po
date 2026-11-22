@@ -4998,3 +4998,7 @@ msgstr "Yenilə"
 #: crates/ui
 msgid "Don't update"
 msgstr "Yeniləmə"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Çıxmaq üçün Geri düyməsini yenidən basın"

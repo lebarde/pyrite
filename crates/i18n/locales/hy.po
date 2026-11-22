@@ -5002,3 +5002,7 @@ msgstr "Թարմացնել"
 #: crates/ui
 msgid "Don't update"
 msgstr "Չթարմացնել"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Սեղմեք «Հետ» կրկին՝ դուրս գալու համար"

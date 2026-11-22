@@ -5015,3 +5015,7 @@ msgstr "Aġġorna"
 #: crates/ui
 msgid "Don't update"
 msgstr "Taġġornax"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Agħfas Lura għal darb'oħra biex toħroġ"

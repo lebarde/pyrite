@@ -5024,3 +5024,7 @@ msgstr "Diweddaru"
 #: crates/ui
 msgid "Don't update"
 msgstr "Peidio â diweddaru"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Pwyswch Yn ôl eto i adael"

@@ -4998,3 +4998,7 @@ msgstr "Uuenda"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ära uuenda"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Väljumiseks vajutage uuesti Tagasi"

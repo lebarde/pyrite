@@ -173,6 +173,7 @@ banner { background: var(--background-secondary); color: var(--text-muted); padd
 formatbar.top { border-bottom: 1px solid var(--border); }
 formatbar.bottom { border-top: 1px solid var(--border); }
 statusbar { color: var(--text-muted); padding: 3px 8px; border-top: 1px solid var(--border); }
+notice { color: var(--background); background: var(--text); border-radius: 18px; padding: 8px 16px; }
 button { border-radius: var(--radius); padding: 4px; }
 button:hover { background: var(--background-hover); }
 button:active { background: var(--active); }

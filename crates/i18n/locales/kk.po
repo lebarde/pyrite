@@ -5000,3 +5000,7 @@ msgstr "Жаңарту"
 #: crates/ui
 msgid "Don't update"
 msgstr "Жаңартпау"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Шығу үшін «Артқа» түймесін қайта басыңыз"

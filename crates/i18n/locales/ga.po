@@ -5021,3 +5021,7 @@ msgstr "Nuashonraigh"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ná nuashonraigh"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Brúigh Siar arís chun scoir"

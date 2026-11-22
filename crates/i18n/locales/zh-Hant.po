@@ -4981,3 +4981,7 @@ msgstr "更新"
 #: crates/ui
 msgid "Don't update"
 msgstr "不更新"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "再按一次返回鍵即可退出"

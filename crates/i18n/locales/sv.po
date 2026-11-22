@@ -5002,3 +5002,7 @@ msgstr "Uppdatera"
 #: crates/ui
 msgid "Don't update"
 msgstr "Uppdatera inte"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Tryck på Tillbaka igen för att avsluta"

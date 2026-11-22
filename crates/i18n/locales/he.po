@@ -4992,3 +4992,7 @@ msgstr "עדכון"
 #: crates/ui
 msgid "Don't update"
 msgstr "לא לעדכן"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "לחצו שוב על חזרה כדי לצאת"

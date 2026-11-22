@@ -5007,3 +5007,7 @@ msgstr "Ažuriraj"
 #: crates/ui
 msgid "Don't update"
 msgstr "Ne ažuriraj"
+
+#: crates/ui
+msgid "Press Back again to exit"
+msgstr "Pritisnite Natrag ponovno za izlaz"

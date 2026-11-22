@@ -69,7 +69,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Release notes, debug information, reload | done (2026-11-21): debug information copied as text, no note named; release notes from the changelog (in English, as Obsidian's); reload reads the vault, its settings and open notes again, the tabs kept | `app.releaseNotes`, `app.debugInfo`, `app.reload` | done |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | done (2026-11-21): common formats, each with the name it gives today; one's own offered first | `tools.pickDailyFormat` | done |
-| Map view of a base (1.10) | absent | `bases.viewMap` | L, needs map tiles (network: owner's decision) |
+| Map view of a base (1.10) | absent | `bases.viewMap` | L; owner's decision of 2026-11-22: a simplified world map bundled (offline, by default), detailed tiles from a server only with consent ([below](#owners-decisions-of-2026-11-22-media-and-the-network)) |
 
 Left out: Sync, Publish, the web viewer (services, `LATER`), Download Attachments (the network: `LATER`), the mobile Quick Action (mobile only). Settings were not observed yet, only commands: the next step of this gap.
 
@@ -87,7 +87,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Filters | `and`, `or`, `not`, global and per view | 1.9 | M |
 | Table view | columns, resizing, editing a cell, keyboard navigation, copy and paste, undo | 1.9, 1.10 | L |
 | Cards, List, Kanban | a picture property, card size; a list; columns by a property | 1.9.3, 1.10, 1.14 | M each |
-| Map view | through an official community plugin | 1.10 | L, needs map tiles (network: owner's decision) |
+| Map view | through an official community plugin | 1.10 | L: a bundled world map offline, tiles with consent (owner's decision, 2026-11-22) |
 | Sort, group, summaries, limit | several sorts; one group per view with an order and collapse; average, min, max, sum, range, median, standard deviation, earliest, latest, checked, unchecked, empty, filled, unique | 1.9.3, 1.10, 1.14 | M |
 | Toolbar | views, results, sort, group, filter, properties, search, new | 1.9 to 1.14 | M |
 | Results out | CSV, clipboard; for agents, a command answering the rows as JSON | 1.9.4 | S |
@@ -103,7 +103,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Workspaces | save, load and delete window layouts | done (2026-11-21): the tabs, their panes and the side panels under a name (`workspaces.json`) | `workspaces.save`, `.load`, `.delete` | done |
 | Unique note creator | a note named by a timestamp, in a folder, from a template | done (2026-11-20; and a link to a new one at the caret, `tools.insertUniqueLink`) | `tools.newUniqueNote`, `tools.setUniqueNote` | done |
 | Slides | a note cut at `---`, shown full window | done (2026-11-22): over the whole window, the page enlarged to fill it (its text a little soft: egui scales the drawn page), the arrows, Space, Home, End and Escape, buttons at the foot | `slides.start` | done |
-| Audio recorder | records into the vault, embeds it in the note | absent; needs a pure-Rust capture path | `audio.toggleRecording` | L |
+| Audio recorder | records into the vault, embeds it in the note | absent; needs a pure-Rust capture path | `audio.toggleRecording` | L; to confirm with the owner (the same `cpal` as playback, as input) |
 | Daily notes: settings | folder, name format, template, date folders | done (2026-11-20) | `tools.setDailyNote` | done |
 | Daily notes: neighbours *(to observe)* | previous and next daily note | done (2026-11-20): the nearest that exists | `tools.previousDailyNote`, `tools.nextDailyNote` | done |
 | Templates: insert date, time | at the caret | done (2026-11-20) | `tools.insertDate`, `tools.insertTime` | done |
@@ -159,15 +159,25 @@ Done on 2026-11-10: duplicate (`canvas.duplicate`), align (`canvas.align`), dist
 
 | Feature | Pyrite today | Id | Size |
 |---|---|---|---|
-| Audio and video in a note | a tab and an embed say what the file is and open it in the system's program; nothing plays them: the system's sound output needs the C ALSA library on Linux (`cpal`'s backend), and no pure-Rust H.264 or VP9 decoder is ready | `embed.audio`, `embed.video` | L, the owner's decision (a system library linked) |
+| Audio and video in a note | a tab and an embed say what the file is and open it in the system's program; nothing plays them: the system's sound output needs the C ALSA library on Linux (`cpal`'s backend), and no pure-Rust H.264 or VP9 decoder is ready | `embed.audio`, `embed.video` | L; agreed by the owner on 2026-11-22 ([below](#owners-decisions-of-2026-11-22-media-and-the-network)) |
 | PDF in a note or a tab (`#page=`, `#height=`) | done (2026-11-10): drawn by `hayro` (pure Rust, MIT/Apache-2.0), pages one under the other, the bar's page field, zoom, rotation, find with the places highlighted; `![[x.pdf#page=3&height=400]]` shows the page in a note (the height in points at a 700-point width) | `media.goToPage`, `media.find`, `media.rotate` | done |
 | A PDF's text | a page's text copied (`media.copyText`), every page's for agents (`media.pdfText`); not selected by dragging | `media.copyText` | S for the selection |
 | A PDF's thumbnails and outline (pdf.js's sidebar) | done (2026-11-11): the right sidebar's Outline view (the bar's first button; the owner's choice, 2026-11-12: as a note's headings) lists the outline, each entry indented by its depth and leading to its page (an explicit destination, a `GoTo` action or a named one), then a thumbnail of each page, the current one framed; `media.showOutline` answers the outline for agents | `media.showOutline` | done |
 | A PDF protected by a password | done (2026-11-11): the tab asks for the password (`media.unlock`), kept in memory while the tab is open, never saved nor shown | `media.unlock` | done |
 | A picture in its own tab | done (2026-11-10): as big as fits (never bigger than its size), zoomed (the bar, + − 0 1, Mod and the wheel), turned (R), dragged around | `media.open` | done |
-| External pictures (`![](https://…)`) | not fetched: only `engine::dictionaries` goes on the network | `embed.externalImage` | M, owner's decision |
+| External pictures (`![](https://…)`) | not fetched: only `engine::dictionaries` goes on the network | `embed.externalImage` | M; with consent, owner's decision of 2026-11-22 ([below](#owners-decisions-of-2026-11-22-media-and-the-network)) |
 
 To observe in Obsidian 1.8.10: whether `#height=` counts screen pixels of the embed's frame (Pyrite takes points at a 700-point page width), and the PDF viewer's keys (Pyrite: Page Up and Down, the arrows, J K N P, Home, End, F3).
+
+## Owner's decisions of 2026-11-22: media and the network
+
+What the owner chose for the five features left (gaps #24, #25, #31); the work starts from here.
+
+- **Sounds played in a note and in their tab** (`embed.audio`): agreed. Decoding by `symphonia` (pure Rust: MP3, FLAC, Ogg Vorbis, WAV, AAC); the sound output by `cpal` (or `rodio` over it), which links the system's C ALSA library on Linux: accepted for this. First of the five to be done.
+- **Videos** (`embed.video`): agreed. No pure-Rust H.264 or VP9 decoder is ready; the way to propose to the owner before starting: FFmpeg from the system's libraries on computers only (Android and the web keep "Open in the default app"), or that link everywhere without playing.
+- **External pictures** (`embed.externalImage`, `![](https://…)`): fetched only with the user's consent, as mail programs do, since loading a picture tells its server the reader's address and when the note is read. A banner at the top of a note that has some: "This note shows N pictures from the internet. [Show them] [Always for this vault]" (Show them: this note, this session). A setting in Files and links: Remote pictures, Ask (default) / Always / Never. Before loading, each picture keeps its place (a frame with its address, so nothing jumps). Only `http` and `https`, a short timeout, a size limit, no cookies, a cache. The PDF export follows the same choice.
+- **The map view of a base** (`bases.viewMap`): offline by default, a simplified world map bundled with the app (coastlines, borders, large cities, country names: free data such as Natural Earth, a few megabytes), enough to place notes in a country or a region. Detailed tiles from a server (OpenStreetMap or another) only behind the same consent as external pictures (loading a tile tells the server where the reader looks).
+- **The audio recorder** (`audio.toggleRecording`): not decided yet; it would use `cpal` as input. To ask the owner.
 
 ## Window and appearance
 

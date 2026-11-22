@@ -4496,3 +4496,27 @@ msgstr "Lint"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Terugverwijzingen vanuit canvassen"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Hulpmiddelen › Dia's"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Presentatie starten"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Volgende dia"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Vorige dia"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Naar dia gaan"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Presentatie beëindigen"

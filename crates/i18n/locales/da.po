@@ -4488,3 +4488,27 @@ msgstr "Bånd"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Tilbagelinks fra lærreder"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Værktøjer › Dias"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Start præsentation"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Næste dias"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Forrige dias"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Gå til dias"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Afslut præsentation"

@@ -4508,3 +4508,27 @@ msgstr "Rhuban"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Ôl-ddolenni o gynfasau"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Offer › Sleidiau"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Dechrau'r cyflwyniad"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Sleid nesaf"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Sleid flaenorol"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Mynd i sleid"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Gorffen y cyflwyniad"

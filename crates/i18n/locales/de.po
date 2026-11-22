@@ -4599,3 +4599,27 @@ msgstr "Menüband"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Rückverweise aus Leinwänden"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Werkzeuge › Folien"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Präsentation starten"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Nächste Folie"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Vorherige Folie"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Zu Folie springen"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Präsentation beenden"

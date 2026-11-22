@@ -4475,3 +4475,27 @@ msgstr "功能区"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "来自画布的反向链接"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "工具 › 幻灯片"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "开始演示"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "下一张幻灯片"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "上一张幻灯片"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "转到幻灯片"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "结束演示"

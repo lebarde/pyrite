@@ -4500,3 +4500,27 @@ msgstr "Κορδέλα"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Αντίστροφοι σύνδεσμοι από καμβάδες"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Εργαλεία › Διαφάνειες"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Έναρξη παρουσίασης"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Επόμενη διαφάνεια"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Προηγούμενη διαφάνεια"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Μετάβαση σε διαφάνεια"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Τέλος παρουσίασης"

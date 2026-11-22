@@ -205,6 +205,8 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// The note being presented, one slide at a time (`slides.*`).
+    pub presentation: Option<crate::cmd::slides::Presentation>,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
     pub(crate) canvas_links: crate::canvas::links::CanvasLinks,
     /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
@@ -273,6 +275,7 @@ impl Session {
             config_folder: None,
             config_folders_file: None,
             files_version: 0,
+            presentation: None,
             canvas_links: crate::canvas::links::CanvasLinks::default(),
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),

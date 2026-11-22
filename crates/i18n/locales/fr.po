@@ -4596,3 +4596,27 @@ msgstr "Ruban"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Rétroliens depuis les canevas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Outils › Diapositives"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Lancer la présentation"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Diapositive suivante"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Diapositive précédente"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Aller à la diapositive"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Terminer la présentation"

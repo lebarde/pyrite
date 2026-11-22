@@ -4499,3 +4499,27 @@ msgstr "Bändchen"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Réckverweiser vu Leinwänn"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Geschir › Folien"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Presentatioun starten"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Nächst Folie"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Vireg Folie"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Op Folie goen"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Presentatioun ofschléissen"

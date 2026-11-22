@@ -380,3 +380,33 @@ fn a_canvas_is_edited_after_the_fact() {
     assert!(s.tab.canvas.as_ref().unwrap().canvas.edges.is_empty(), "their arrows went too");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian's Slides: the open note one slide at a time, cut at its `---` lines (not inside
+/// code, not the properties' fences); the keys of a slide shown turn the pages, Escape ends.
+#[test]
+fn a_note_is_presented_one_slide_at_a_time() {
+    let mut s = Session::new(Document::new());
+    let text = "---\ntags: [x]\n---\n# One\nfirst\n\n---\n\n## Two\n```\n---\n```\n---\nThree";
+    s.tab.doc = Document::from_text(text).unwrap();
+    assert!(s.run("slides.next", &json!({})).is_err(), "nothing is being presented");
+    let r = s.run("slides.start", &json!({})).unwrap();
+    assert_eq!((&r["slide"], &r["count"], &r["text"]), (&json!(0), &json!(3), &json!("# One\nfirst")));
+    assert_eq!(s.bound_key("Right"), Some(("slides.next", json!({}))));
+    let r = s.run("slides.next", &json!({})).unwrap();
+    assert_eq!(r["text"], json!("## Two\n```\n---\n```"));
+    s.run("slides.next", &json!({})).unwrap();
+    assert_eq!(s.run("slides.next", &json!({})).unwrap()["slide"], json!(2), "the last stays");
+    let (id, params) = s.bound_key("Home").unwrap();
+    assert_eq!(s.run(id, &params).unwrap()["slide"], json!(0));
+    assert_eq!(s.run("slides.previous", &json!({})).unwrap()["slide"], json!(0), "the first stays");
+    let (id, params) = s.bound_key("End").unwrap();
+    assert_eq!(s.run(id, &params).unwrap()["text"], json!("Three"));
+    let (id, _) = s.bound_key("Escape").unwrap();
+    assert_eq!(id, "slides.stop");
+    s.run(id, &json!({})).unwrap();
+    assert!(s.presentation.is_none() && s.bound_key("Right").is_none());
+    // A note without a rule is one slide; past the last, the last.
+    s.tab.doc = Document::from_text("only").unwrap();
+    let r = s.run("slides.start", &json!({"slide": 9})).unwrap();
+    assert_eq!((&r["slide"], &r["count"]), (&json!(0), &json!(1)));
+}

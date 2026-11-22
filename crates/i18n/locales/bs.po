@@ -4497,3 +4497,27 @@ msgstr "Traka"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Povratne poveznice s platna"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Alati › Slajdovi"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Pokreni prezentaciju"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Sljedeći slajd"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Prethodni slajd"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Idi na slajd"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Završi prezentaciju"

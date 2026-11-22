@@ -4477,3 +4477,27 @@ msgstr "リボン"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "キャンバスからのバックリンク"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "ツール › スライド"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "プレゼンテーションを開始"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "次のスライド"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "前のスライド"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "スライドへ移動"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "プレゼンテーションを終了"

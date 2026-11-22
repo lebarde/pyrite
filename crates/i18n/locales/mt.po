@@ -4503,3 +4503,27 @@ msgstr "Ribbon"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Links lura minn kanvas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Għodod › Slajds"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Ibda l-preżentazzjoni"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Is-slajd li jmiss"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Is-slajd ta' qabel"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Mur għas-slajd"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Temm il-preżentazzjoni"

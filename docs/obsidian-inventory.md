@@ -102,7 +102,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Note Composer: options | what the extracted text leaves (a link, an embed, nothing), a template | done (2026-11-21) but the template: what an extraction leaves, where a merge goes (Settings › Note composer) | `composer.setOptions` | done |
 | Workspaces | save, load and delete window layouts | done (2026-11-21): the tabs, their panes and the side panels under a name (`workspaces.json`) | `workspaces.save`, `.load`, `.delete` | done |
 | Unique note creator | a note named by a timestamp, in a folder, from a template | done (2026-11-20; and a link to a new one at the caret, `tools.insertUniqueLink`) | `tools.newUniqueNote`, `tools.setUniqueNote` | done |
-| Slides | a note cut at `---`, shown full window | absent | `slides.start` | M |
+| Slides | a note cut at `---`, shown full window | done (2026-11-22): over the whole window, the page enlarged to fill it (its text a little soft: egui scales the drawn page), the arrows, Space, Home, End and Escape, buttons at the foot | `slides.start` | done |
 | Audio recorder | records into the vault, embeds it in the note | absent; needs a pure-Rust capture path | `audio.toggleRecording` | L |
 | Daily notes: settings | folder, name format, template, date folders | done (2026-11-20) | `tools.setDailyNote` | done |
 | Daily notes: neighbours *(to observe)* | previous and next daily note | done (2026-11-20): the nearest that exists | `tools.previousDailyNote`, `tools.nextDailyNote` | done |

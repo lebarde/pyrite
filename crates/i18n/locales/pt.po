@@ -4591,3 +4591,27 @@ msgstr "Faixa"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Backlinks a partir de telas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Ferramentas › Diapositivos"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Iniciar apresentação"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Diapositivo seguinte"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Diapositivo anterior"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Ir para o diapositivo"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Terminar apresentação"

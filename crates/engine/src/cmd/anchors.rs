@@ -114,7 +114,7 @@ fn takes_id(doc: &Document, line: usize) -> bool {
 }
 
 /// The first line after the `---` frontmatter opening the note (0 without one).
-fn frontmatter_end(doc: &Document) -> usize {
+pub(crate) fn frontmatter_end(doc: &Document) -> usize {
     let is_rule = |b: &std::sync::Arc<Block>| b.text.trim_end() == "---";
     if !doc.blocks.first().is_some_and(is_rule) {
         return 0;

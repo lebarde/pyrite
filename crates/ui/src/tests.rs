@@ -5313,3 +5313,28 @@ fn a_canvas_is_among_the_backlinks() {
     assert!(h.state().session.tab.canvas.is_some(), "the board opened");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A note presented: its slide over the window, the arrows' keys and the buttons turn the
+/// pages, Escape ends; the note's keys don't reach it meanwhile.
+#[test]
+fn a_presentation_turns_its_pages_and_ends() {
+    let mut s = Session::new(sample_document());
+    s.tab.doc = pyrite_engine::model::Document::from_text("# One\n---\n# Two\n---\n# Three").unwrap();
+    s.run("slides.start", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let slide = |h: &Harness<'static, App>| h.state().session.presentation.as_ref().map(|p| p.index);
+    h.key_press(Key::ArrowRight);
+    h.run();
+    assert_eq!(slide(&h), Some(1));
+    h.get_by_label("Next Slide").click();
+    h.run();
+    assert_eq!(slide(&h), Some(2));
+    h.key_press(Key::Home);
+    h.run();
+    assert_eq!(slide(&h), Some(0));
+    assert!(!h.state().session.tab.dirty, "the note is untouched");
+    h.key_press(Key::Escape);
+    h.run();
+    assert_eq!(slide(&h), None);
+}

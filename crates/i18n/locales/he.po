@@ -4482,3 +4482,27 @@ msgstr "סרט"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "קישורים נכנסים מקנבסים"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "כלים › שקופיות"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "התחלת המצגת"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "השקופית הבאה"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "השקופית הקודמת"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "מעבר לשקופית"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "סיום המצגת"

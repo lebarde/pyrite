@@ -4490,3 +4490,27 @@ msgstr "Lint"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Tagasilingid lõuenditelt"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Tööriistad › Slaidid"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Alusta esitlust"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Järgmine slaid"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Eelmine slaid"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Mine slaidile"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Lõpeta esitlus"

@@ -36,6 +36,10 @@ pub const SANDBOX: &[(&str, &str)] = &[
         "- [x] Open the sandbox\n- [ ] Tick this box\n- [ ] Write a new note and link it from [[Start here]]\n- [ ] Open the graph view\n",
     ),
     (
+        "A presentation.md",
+        "# A presentation\n\nEach `---` line starts a new slide: run Start Presentation from the command palette.\n\n---\n\n## Second slide\n\n- The arrows go from one slide to the next\n- Escape ends the presentation\n\n---\n\n## The end\n\nThank you!\n",
+    ),
+    (
         "Ideas/A garden of notes.md",
         "---\nstatus: growing\n---\nNotes grow better linked than filed. This one lives in the folder Ideas, and still links back to [[Start here]].\n",
     ),

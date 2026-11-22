@@ -4489,3 +4489,27 @@ msgstr "Pita"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Tautan balik dari kanvas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Alat › Salindia"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Mulai presentasi"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Salindia berikutnya"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Salindia sebelumnya"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Buka salindia"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Akhiri presentasi"

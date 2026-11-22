@@ -4495,3 +4495,27 @@ msgstr "Стужка"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Зваротныя спасылкі з палотнаў"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Інструменты › Слайды"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Пачаць прэзентацыю"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Наступны слайд"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Папярэдні слайд"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Перайсці да слайда"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Завяршыць прэзентацыю"

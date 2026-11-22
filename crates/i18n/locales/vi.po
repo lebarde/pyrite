@@ -4485,3 +4485,27 @@ msgstr "Dải nút"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Liên kết ngược từ bảng vẽ"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Công cụ › Trang chiếu"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Bắt đầu trình chiếu"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Trang chiếu tiếp theo"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Trang chiếu trước"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Đi tới trang chiếu"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Kết thúc trình chiếu"

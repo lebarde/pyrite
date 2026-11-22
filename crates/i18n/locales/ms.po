@@ -4487,3 +4487,27 @@ msgstr "Reben"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Pautan balik dari kanvas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Alat › Slaid"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Mulakan pembentangan"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Slaid seterusnya"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Slaid sebelumnya"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Pergi ke slaid"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Tamatkan pembentangan"

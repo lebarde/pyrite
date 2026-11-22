@@ -4497,3 +4497,27 @@ msgstr "Лента"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Обратни връзки от платна"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Инструменти › Слайдове"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Започване на презентацията"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Следващ слайд"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Предишен слайд"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Към слайд"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Край на презентацията"

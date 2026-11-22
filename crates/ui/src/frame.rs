@@ -231,6 +231,7 @@ impl App {
             && self.help.is_none()
             && self.release_notes.is_none()
             && self.lightbox.is_none()
+            && self.session.presentation.is_none()
             && !self.editor.caret_menu.is_open()
             && self.table_picker.is_none()
             && self.history.is_none()
@@ -549,6 +550,18 @@ impl App {
         }
     }
 
+    /// A note presented, over everything: its keys and buttons turn the pages.
+    fn slides_window(&mut self, ctx: &egui::Context) {
+        if self.session.presentation.is_none() {
+            return;
+        }
+        let mut asked = crate::slides::keys(ctx, &self.session);
+        asked.extend(self.slides.show(ctx, &mut self.look, &self.session));
+        for (id, params) in asked {
+            self.run(id, params);
+        }
+    }
+
     /// What floats over the window.
     fn windows(&mut self, ctx: &egui::Context) {
         self.palette(ctx);
@@ -560,6 +573,7 @@ impl App {
         {
             self.lightbox = None;
         }
+        self.slides_window(ctx);
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
         self.download_dialog(ctx);

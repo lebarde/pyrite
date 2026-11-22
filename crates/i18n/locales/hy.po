@@ -4494,3 +4494,27 @@ msgstr "Ժապավեն"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Հետադարձ հղումներ կտավներից"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Գործիքներ › Սլայդներ"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Սկսել ներկայացումը"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Հաջորդ սլայդ"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Նախորդ սլայդ"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Անցնել սլայդին"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Ավարտել ներկայացումը"

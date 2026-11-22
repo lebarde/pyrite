@@ -53,6 +53,7 @@ pub mod query_block;
 mod rows;
 pub mod settings;
 pub mod shell;
+mod slides;
 mod spelling;
 pub mod suggest;
 mod switch;
@@ -160,6 +161,8 @@ pub struct App {
     copy_picture: Option<String>,
     /// A note's pictures full screen (`embed.lightbox`).
     lightbox: Option<lightbox::Lightbox>,
+    /// The slide shown while a note is presented (`slides.*`).
+    slides: slides::SlideView,
     /// The status bar's word count, counted again only for the lines that changed.
     words: std::cell::RefCell<pyrite_engine::model::WordCounter>,
     /// When the document was last changed from the window (for autosave), in egui time.
@@ -261,6 +264,7 @@ impl App {
             copied: None,
             copy_picture: None,
             lightbox: None,
+            slides: slides::SlideView::default(),
             words: Default::default(),
             agent_window: false,
             history: None,

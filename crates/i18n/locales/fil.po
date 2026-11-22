@@ -4499,3 +4499,27 @@ msgstr "Ribbon"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Mga backlink mula sa mga canvas"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Mga kasangkapan › Mga slide"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Simulan ang presentasyon"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Susunod na slide"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Nakaraang slide"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Pumunta sa slide"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Tapusin ang presentasyon"

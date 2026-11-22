@@ -46,6 +46,7 @@ pub mod replace;
 pub mod search;
 pub mod search_options;
 pub mod settings;
+pub mod slides;
 pub(crate) mod smart_lists;
 pub mod spell;
 pub mod table;
@@ -96,6 +97,7 @@ pub fn registry() -> Registry {
     v.extend(file::specs());
     v.extend(explorer::specs());
     v.extend(tools::specs());
+    v.extend(slides::specs());
     v.extend(convert::specs());
     v.extend(about::specs());
     v.extend(dated::specs());

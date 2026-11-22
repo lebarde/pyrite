@@ -4494,3 +4494,27 @@ msgstr "Pás"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Zpětné odkazy z pláten"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Nástroje › Snímky"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Spustit prezentaci"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Další snímek"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Předchozí snímek"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Přejít na snímek"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Ukončit prezentaci"

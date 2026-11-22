@@ -4495,3 +4495,27 @@ msgstr "Szalag"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Visszahivatkozások vásznakról"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Eszközök › Diák"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Bemutató indítása"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Következő dia"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Előző dia"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Ugrás diára"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Bemutató befejezése"

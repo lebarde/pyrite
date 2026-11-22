@@ -4496,3 +4496,27 @@ msgstr "Cinta"
 #: label canvas.backlinks
 msgid "Backlinks from Canvases"
 msgstr "Retroenllaços des dels llenços"
+
+#: location slides.*
+msgid "Tools › Slides"
+msgstr "Eines › Diapositives"
+
+#: label slides.start
+msgid "Start Presentation"
+msgstr "Inicia la presentació"
+
+#: label slides.next
+msgid "Next Slide"
+msgstr "Diapositiva següent"
+
+#: label slides.previous
+msgid "Previous Slide"
+msgstr "Diapositiva anterior"
+
+#: label slides.goTo
+msgid "Go to Slide"
+msgstr "Vés a la diapositiva"
+
+#: label slides.stop
+msgid "End Presentation"
+msgstr "Acaba la presentació"

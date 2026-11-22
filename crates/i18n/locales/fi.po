@@ -4765,3 +4765,15 @@ msgstr "Oranssi"
 #: crates/ui
 msgid "Purple"
 msgstr "Violetti"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Läpikuultava ikkuna"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Läpikuultava ikkuna"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Palkit ja sivupaneelit päästävät työpöydän näkymään läpi. Tulee voimaan, kun Pyrite käynnistyy uudelleen, työpöydällä, joka koostaa ikkunat"

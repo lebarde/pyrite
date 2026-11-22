@@ -4764,3 +4764,15 @@ msgstr "Laranja"
 #: crates/ui
 msgid "Purple"
 msgstr "Morea"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Leiho zeharrargitsua"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Leiho zeharrargitsua"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Barrek eta alboko panelek mahaigaina ikusten uzten dute. Pyrite berriro abiaraztean du eragina, leihoak konposatzen dituen mahaigain batean"

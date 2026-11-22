@@ -384,6 +384,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("a picture of the vault becomes the window's icon (the task bar's, Alt+Tab's), saved with the vault; \"\" puts Pyrite's back")
             .example(r#"{"path": ""}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setTranslucent", "Translucent Window", "Settings › Appearance", set_translucent)
+            .note("the bars and side panels let the desktop show through (the note stays opaque); the desktop window takes it when Pyrite starts again, on a desktop that composites windows; answers `shown`, whether this window shows it now")
+            .example(r#"{"value": true}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setFormatBar", "Formatting Bar Position", "Settings › Editor", set_format_bar)
             .note("in the note's frame: above it (default), under it, or hidden")
             .example(r#"{"position": "bottom"}"#)
@@ -515,6 +519,14 @@ fn set_app_icon(s: &mut Session, v: SetAppIcon) -> CmdResult {
     };
     let icon = s.appearance.app_icon.clone();
     done(s, json!({"icon": icon}))
+}
+
+fn set_translucent(s: &mut Session, v: Toggle) -> CmdResult {
+    let a = &mut s.appearance;
+    a.translucent = v.value.unwrap_or(!a.translucent);
+    a.rebuild();
+    let (on, shown) = (a.translucent, a.translucent && a.translucent_window);
+    done(s, json!({"translucent": on, "shown": shown}))
 }
 
 fn set_frame(s: &mut Session, v: SetFrame) -> CmdResult {

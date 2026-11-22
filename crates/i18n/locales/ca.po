@@ -4764,3 +4764,15 @@ msgstr "Taronja"
 #: crates/ui
 msgid "Purple"
 msgstr "Porpra"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Finestra translúcida"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Finestra translúcida"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Les barres i els plafons laterals deixen veure l'escriptori. Té efecte quan Pyrite torna a començar, en un escriptori que compon les finestres"

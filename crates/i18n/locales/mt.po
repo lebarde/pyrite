@@ -4771,3 +4771,15 @@ msgstr "Oranġjo"
 #: crates/ui
 msgid "Purple"
 msgstr "Vjola"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Tieqa trasluċida"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Tieqa trasluċida"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Il-bars u l-pannelli tal-ġenb iħallu d-desktop jidher minnhom. Jidħol fis-seħħ meta Pyrite jerġa' jibda, fuq desktop li jikkomponi t-twieqi"

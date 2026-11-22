@@ -4762,3 +4762,15 @@ msgstr "Oranžová"
 #: crates/ui
 msgid "Purple"
 msgstr "Fialová"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Průsvitné okno"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Průsvitné okno"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Lišty a postranní panely propouštějí plochu. Projeví se po novém spuštění Pyrite na ploše, která skládá okna"

@@ -4765,3 +4765,15 @@ msgstr "Оранжевый"
 #: crates/ui
 msgid "Purple"
 msgstr "Фиолетовый"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Полупрозрачное окно"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Полупрозрачное окно"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Полосы и боковые панели пропускают рабочий стол. Действует после перезапуска Pyrite на рабочем столе с композитингом окон"

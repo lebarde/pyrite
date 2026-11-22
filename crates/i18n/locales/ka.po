@@ -4759,3 +4759,15 @@ msgstr "ნარინჯისფერი"
 #: crates/ui
 msgid "Purple"
 msgstr "იისფერი"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "ნახევრად გამჭვირვალე ფანჯარა"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "ნახევრად გამჭვირვალე ფანჯარა"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "ზოლები და გვერდითი პანელები სამუშაო მაგიდას აჩენს. ძალაში შედის Pyrite-ის ხელახალი გაშვებისას, ფანჯრების კომპოზიციის მქონე სამუშაო მაგიდაზე"

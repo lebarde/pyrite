@@ -4762,3 +4762,15 @@ msgstr "Portokalli"
 #: crates/ui
 msgid "Purple"
 msgstr "Vjollcë"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Dritare gjysmë e tejdukshme"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Dritare gjysmë e tejdukshme"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Shiritat dhe panelet anësore lënë të duket desktopi. Hyn në fuqi kur Pyrite niset sërish, në një desktop që kompozon dritaret"

@@ -4744,3 +4744,15 @@ msgstr "주황"
 #: crates/ui
 msgid "Purple"
 msgstr "보라"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "반투명 창"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "반투명 창"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "막대와 사이드 패널 뒤로 바탕 화면이 비쳐 보입니다. 창을 합성하는 데스크톱에서 Pyrite를 다시 시작하면 적용됩니다"

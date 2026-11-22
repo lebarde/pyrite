@@ -4760,3 +4760,15 @@ msgstr "Қызғылт сары"
 #: crates/ui
 msgid "Purple"
 msgstr "Күлгін"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Жартылай мөлдір терезе"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Жартылай мөлдір терезе"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Жолақтар мен бүйірлік панельдер жұмыс үстелін көрсетеді. Pyrite қайта іске қосылғанда, терезелерді біріктіретін жұмыс үстелінде күшіне енеді"

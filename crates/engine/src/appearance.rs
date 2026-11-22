@@ -280,6 +280,12 @@ pub struct Appearance {
     /// A picture of the vault the window takes as its icon instead of Pyrite's
     /// (`appearance.setAppIcon`).
     pub app_icon: Option<String>,
+    /// The side panels let the desktop show through (Settings › Appearance › Translucent
+    /// window, `appearance.setTranslucent`).
+    pub translucent: bool,
+    /// The desktop window was made able to show it (a window is made see-through when it is
+    /// created: the desktop app sets this from the choice it kept, [`crate::window`]).
+    pub translucent_window: bool,
     built: Arc<Theme>,
 }
 
@@ -303,6 +309,8 @@ impl Default for Appearance {
             ribbon_items: default_ribbon(),
             native_frame: false,
             app_icon: None,
+            translucent: false,
+            translucent_window: false,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -339,6 +347,9 @@ impl Appearance {
         let css = self.settings.css();
         if !css.is_empty() {
             sheets.push(("settings".to_string(), Arc::new(parse(&css))));
+        }
+        if self.translucent && self.translucent_window {
+            sheets.push(("translucent".to_string(), Arc::new(parse(TRANSLUCENT_CSS))));
         }
         self.built = Arc::new(Theme::new(sheets, self.scheme));
     }
@@ -464,7 +475,14 @@ pub struct Settings {
     /// The window's icon, a picture of the vault (`None`: Pyrite's).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub app_icon: Option<String>,
+    /// The side panels let the desktop show through (`None`: they don't).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub translucent: Option<bool>,
 }
+
+/// What a translucent window changes: the bars and side panels let the desktop show through
+/// (the note stays opaque).
+const TRANSLUCENT_CSS: &str = "titlebar, toolbar, sidebar, statusbar { background: color-mix(in srgb, var(--background-secondary) 72%, transparent); }";
 
 /// The ribbon's buttons, top to bottom, as they first are: each shows its command's icon and
 /// runs it. Settings › Appearance hides and orders them (`appearance.setRibbon`).
@@ -542,6 +560,7 @@ impl Appearance {
             ribbon_items: Some(self.ribbon_items.clone()).filter(|items| *items != default_ribbon()),
             native_frame: Some(self.native_frame).filter(|native| *native),
             app_icon: self.app_icon.clone(),
+            translucent: Some(self.translucent).filter(|on| *on),
         }
     }
 
@@ -616,6 +635,7 @@ impl Appearance {
         self.native_frame = settings.native_frame.unwrap_or(false);
         // A path that isn't a vault's (edited by hand) is left out.
         self.app_icon = settings.app_icon.filter(|p| pyrite_model::VaultPath::new(p).is_ok());
+        self.translucent = settings.translucent.unwrap_or(false);
         // A button Pyrite doesn't know (written by hand, or by a later version) is left out.
         self.ribbon_items = settings.ribbon_items.as_deref().map_or_else(default_ribbon, ribbon_items);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {

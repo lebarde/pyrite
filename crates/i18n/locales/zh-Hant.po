@@ -4743,3 +4743,15 @@ msgstr "橙色"
 #: crates/ui
 msgid "Purple"
 msgstr "紫色"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "半透明視窗"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "半透明視窗"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "欄和側邊面板透出桌面。在支援視窗合成的桌面上，於 Pyrite 下次啟動時生效"

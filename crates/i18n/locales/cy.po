@@ -4776,3 +4776,15 @@ msgstr "Oren"
 #: crates/ui
 msgid "Purple"
 msgstr "Porffor"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Ffenestr dryloyw"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Ffenestr dryloyw"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Mae'r bariau a'r paneli ochr yn gadael i'r bwrdd gwaith ddangos drwyddynt. Daw i rym pan fydd Pyrite yn dechrau eto, ar fwrdd gwaith sy'n cyfansoddi ffenestri"

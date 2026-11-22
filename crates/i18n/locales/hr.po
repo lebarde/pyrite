@@ -4765,3 +4765,15 @@ msgstr "Narančasta"
 #: crates/ui
 msgid "Purple"
 msgstr "Ljubičasta"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Prozirni prozor"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Prozirni prozor"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Trake i bočne ploče propuštaju radnu površinu. Djeluje kad se Pyrite ponovno pokrene, na radnoj površini koja slaže prozore"

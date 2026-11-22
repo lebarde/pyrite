@@ -4759,3 +4759,15 @@ msgstr "Turuncu"
 #: crates/ui
 msgid "Purple"
 msgstr "Mor"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Yarı saydam pencere"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Yarı saydam pencere"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Çubuklar ve yan paneller masaüstünün görünmesine izin verir. Pyrite yeniden başladığında, pencereleri birleştiren bir masaüstünde etkili olur"

@@ -4768,3 +4768,15 @@ msgstr "Πορτοκαλί"
 #: crates/ui
 msgid "Purple"
 msgstr "Μωβ"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Ημιδιαφανές παράθυρο"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Ημιδιαφανές παράθυρο"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Οι γραμμές και τα πλαϊνά πάνελ αφήνουν να φαίνεται η επιφάνεια εργασίας. Ισχύει όταν το Pyrite ξεκινήσει ξανά, σε επιφάνεια εργασίας με σύνθεση παραθύρων"

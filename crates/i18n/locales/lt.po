@@ -4765,3 +4765,15 @@ msgstr "Oranžinė"
 #: crates/ui
 msgid "Purple"
 msgstr "Violetinė"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Permatomas langas"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Permatomas langas"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Juostos ir šoniniai skydeliai praleidžia darbalaukį. Įsigalioja kitą kartą paleidus Pyrite, darbalaukyje, kuris komponuoja langus"

@@ -4864,3 +4864,15 @@ msgstr "Orange"
 #: crates/ui
 msgid "Purple"
 msgstr "Violet"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Fenêtre translucide"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Fenêtre translucide"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Les barres et les panneaux latéraux laissent voir le bureau. Prend effet au prochain démarrage de Pyrite, sur un bureau qui compose les fenêtres"

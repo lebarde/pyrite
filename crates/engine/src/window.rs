@@ -41,6 +41,9 @@ pub struct WindowState {
     /// Its inner size, in points.
     pub width: f32,
     pub height: f32,
+    /// It is made see-through, to show a translucent window (`appearance.setTranslucent`):
+    /// a window can only be made so when it is created.
+    pub translucent: bool,
 }
 
 impl WindowState {
@@ -157,6 +160,7 @@ mod tests {
             y: Some(-20.0),
             width: 1100.0,
             height: 700.0,
+            translucent: true,
         };
         write(&f, &w).unwrap();
         assert_eq!(read(&f), Some(w));

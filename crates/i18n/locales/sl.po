@@ -4766,3 +4766,15 @@ msgstr "Oranžna"
 #: crates/ui
 msgid "Purple"
 msgstr "Vijolična"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Prosojno okno"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Prosojno okno"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Vrstice in stranska podokna prepuščajo namizje. Velja ob naslednjem zagonu Pyrite, na namizju, ki sestavlja okna"

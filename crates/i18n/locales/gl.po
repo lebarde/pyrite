@@ -4761,3 +4761,15 @@ msgstr "Laranxa"
 #: crates/ui
 msgid "Purple"
 msgstr "Morado"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Xanela translúcida"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Xanela translúcida"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "As barras e os paneis laterais deixan ver o escritorio. Ten efecto cando Pyrite volve comezar, nun escritorio que compón as xanelas"

@@ -4762,3 +4762,15 @@ msgstr "Նարնջագույն"
 #: crates/ui
 msgid "Purple"
 msgstr "Մանուշակագույն"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Կիսաթափանցիկ պատուհան"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Կիսաթափանցիկ պատուհան"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Գոտիներն ու կողային վահանակները թույլ են տալիս տեսնել աշխատասեղանը։ Ուժի մեջ է մտնում Pyrite-ի հաջորդ մեկնարկին, պատուհանները կոմպոզիցիա անող աշխատասեղանին"

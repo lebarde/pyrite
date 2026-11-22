@@ -4758,3 +4758,15 @@ msgstr "Oranž"
 #: crates/ui
 msgid "Purple"
 msgstr "Lilla"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Poolläbipaistev aken"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Poolläbipaistev aken"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Ribad ja külgpaneelid lasevad töölaua läbi paista. Jõustub, kui Pyrite uuesti käivitub, aknaid komponeerival töölaual"

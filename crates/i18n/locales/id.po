@@ -4757,3 +4757,15 @@ msgstr "Oranye"
 #: crates/ui
 msgid "Purple"
 msgstr "Ungu"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Jendela tembus cahaya"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Jendela tembus cahaya"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Bilah dan panel samping memperlihatkan desktop. Berlaku saat Pyrite dimulai lagi, pada desktop yang mengomposisi jendela"

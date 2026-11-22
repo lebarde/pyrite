@@ -235,6 +235,7 @@ pub fn describe(s: &Session) -> Value {
                 {"label": "Choose a Picture", "command": "appearance.setAppIcon", "enabled": s.vault_root.is_some()},
                 {"label": "Pyrite's Icon", "command": "appearance.setAppIcon", "params": {"path": ""}, "enabled": a.app_icon.is_some()},
              ]},
+            {"id": "translucent", "label": "Translucent window", "doc": "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows", "kind": "toggle", "value": a.translucent, "command": "appearance.setTranslucent", "param": "value"},
             {"id": "ribbon", "label": "Show ribbon", "doc": "The column of buttons down the left side of the window", "kind": "toggle", "value": a.ribbon, "command": "appearance.setRibbon", "param": "visible"},
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},

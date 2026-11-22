@@ -4763,3 +4763,15 @@ msgstr "Narancssárga"
 #: crates/ui
 msgid "Purple"
 msgstr "Lila"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Áttetsző ablak"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Áttetsző ablak"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "A sávok és az oldalpanelek átengedik az asztalt. Akkor lép életbe, amikor a Pyrite újraindul, ablakokat komponáló asztalon"

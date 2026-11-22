@@ -4750,3 +4750,15 @@ msgstr "כתום"
 #: crates/ui
 msgid "Purple"
 msgstr "סגול"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "חלון שקוף למחצה"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "חלון שקוף למחצה"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "הסרגלים והחלוניות הצדדיות מאפשרים לשולחן העבודה להיראות דרכם. נכנס לתוקף כש-Pyrite מופעל מחדש, בשולחן עבודה שמרכיב חלונות"

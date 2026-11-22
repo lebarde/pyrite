@@ -4753,3 +4753,15 @@ msgstr "Cam"
 #: crates/ui
 msgid "Purple"
 msgstr "Tím"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Cửa sổ trong mờ"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Cửa sổ trong mờ"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Các thanh và bảng bên để lộ màn hình nền. Có hiệu lực khi Pyrite khởi động lại, trên màn hình nền có ghép cửa sổ"

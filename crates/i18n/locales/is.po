@@ -4762,3 +4762,15 @@ msgstr "Appelsínugulur"
 #: crates/ui
 msgid "Purple"
 msgstr "Fjólublár"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Hálfgagnsær gluggi"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Hálfgagnsær gluggi"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Stikurnar og hliðarspjöldin hleypa skjáborðinu í gegn. Tekur gildi þegar Pyrite ræsist aftur, á skjáborði sem samsetur glugga"

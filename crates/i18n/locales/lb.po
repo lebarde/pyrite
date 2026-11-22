@@ -4767,3 +4767,15 @@ msgstr "Orange"
 #: crates/ui
 msgid "Purple"
 msgstr "Mof"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Duerchsiichtegt Fënster"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Duerchsiichtegt Fënster"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "D'Leeschten an d'Säitepanele loossen den Desktop duerchschéngen. Wierkt beim nächste Start vu Pyrite, op engem Desktop, deen d'Fënstere komponéiert"

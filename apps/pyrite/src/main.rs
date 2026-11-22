@@ -57,6 +57,15 @@ impl eframe::App for Desktop {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
     }
+    /// A see-through window starts from nothing: what Pyrite paints opaque stays so, a
+    /// translucent panel lets the desktop show.
+    fn clear_color(&self, visuals: &egui::Visuals) -> [f32; 4] {
+        if self.app.session.appearance.translucent_window {
+            [0.0; 4]
+        } else {
+            visuals.panel_fill.to_normalized_gamma_f32()
+        }
+    }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
         self.app.raw_input(ctx, raw_input);
     }
@@ -64,7 +73,9 @@ impl eframe::App for Desktop {
     /// changed outside meanwhile). The window's place is remembered for the next launch.
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.app.save_on_exit();
-        let saved = self.window.and_then(WindowState::checked);
+        // The next window is made see-through if the vault wants a translucent one.
+        let translucent = self.app.session.appearance.translucent;
+        let saved = self.window.and_then(WindowState::checked).map(|w| WindowState { translucent, ..w });
         pyrite_engine::log::debug(&format!("closing; window kept: {saved:?}"));
         if let (Some(file), Some(w)) = (window::file(), saved)
             && let Err(e) = window::write(&file, &w)
@@ -275,6 +286,11 @@ fn viewport(saved: Option<&WindowState>, session: &mut Session) -> egui::Viewpor
         .with_min_inner_size([window::MIN_SIZE, window::MIN_SIZE]);
     if let Some(w) = saved {
         viewport = viewport.with_inner_size([w.width, w.height]).with_maximized(w.maximized);
+        // A translucent window is made see-through when it is created, or never.
+        if w.translucent {
+            viewport = viewport.with_transparent(true);
+            session.appearance.translucent_window = true;
+        }
         // Full screen, as it was left (F11 leaves it).
         if w.fullscreen {
             viewport = viewport.with_fullscreen(true);

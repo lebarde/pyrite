@@ -765,6 +765,7 @@ pub fn for_command(id: &str) -> &'static str {
         "slides.stop" => "x",
         "appearance.setRibbon" => "sidebar-left",
         "appearance.setFrame" => "window-maximize",
+        "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",
         "plugins.setCorePlugin" => "check-circle",
         "editor.setDefaultMode" => "read",

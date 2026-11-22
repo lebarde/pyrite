@@ -1085,3 +1085,25 @@ fn a_custom_app_icon_is_a_picture_of_the_vault() {
     assert_eq!(t.appearance.app_icon, None);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian's Translucent window: the bars and side panels let the desktop show through, in a
+/// window made see-through when it was created; saved with the vault.
+#[test]
+fn a_translucent_window_shows_through_its_panels() {
+    let (dir, mut s) = temp_vault("translucent");
+    let alpha = |s: &Session| s.appearance.inspect("sidebar").unwrap().background.a;
+    let opaque = alpha(&s);
+    let r = s.run("appearance.setTranslucent", &json!({"value": true})).unwrap();
+    assert_eq!((&r["translucent"], &r["shown"]), (&json!(true), &json!(false)));
+    assert_eq!(alpha(&s), opaque, "a window not made see-through stays as it is");
+    // The next window, made see-through.
+    let mut t = Session::new(Document::new());
+    t.appearance.translucent_window = true;
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(t.appearance.translucent);
+    assert!(alpha(&t) < opaque, "{} < {opaque}", alpha(&t));
+    assert_eq!(t.appearance.inspect("editor").unwrap().background, s.appearance.inspect("editor").unwrap().background);
+    t.run("appearance.setTranslucent", &json!({})).unwrap();
+    assert_eq!(alpha(&t), opaque);
+    let _ = std::fs::remove_dir_all(&dir);
+}

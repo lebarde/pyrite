@@ -4758,3 +4758,15 @@ msgstr "Narıncı"
 #: crates/ui
 msgid "Purple"
 msgstr "Bənövşəyi"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Yarışəffaf pəncərə"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Yarışəffaf pəncərə"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Zolaqlar və yan panellər masaüstünü göstərir. Pyrite yenidən başlayanda, pəncərələri birləşdirən masaüstündə qüvvəyə minir"

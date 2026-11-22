@@ -4762,3 +4762,15 @@ msgstr "برتقالي"
 #: crates/ui
 msgid "Purple"
 msgstr "بنفسجي"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "نافذة شفافة جزئيًا"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "نافذة شفافة جزئيًا"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "تُظهر الأشرطة واللوحات الجانبية سطح المكتب من خلالها. يسري عند تشغيل Pyrite من جديد، على سطح مكتب يركّب النوافذ"

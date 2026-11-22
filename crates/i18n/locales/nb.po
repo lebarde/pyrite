@@ -4757,3 +4757,15 @@ msgstr "Oransje"
 #: crates/ui
 msgid "Purple"
 msgstr "Lilla"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Gjennomskinnelig vindu"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Gjennomskinnelig vindu"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Linjene og sidepanelene lar skrivebordet skinne gjennom. Trer i kraft når Pyrite starter igjen, på et skrivebord som setter sammen vinduer"

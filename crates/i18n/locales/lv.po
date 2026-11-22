@@ -4764,3 +4764,15 @@ msgstr "Oranža"
 #: crates/ui
 msgid "Purple"
 msgstr "Violeta"
+
+#: label appearance.setTranslucent
+msgid "Translucent Window"
+msgstr "Caurspīdīgs logs"
+
+#: crates/ui
+msgid "Translucent window"
+msgstr "Caurspīdīgs logs"
+
+#: crates/ui
+msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
+msgstr "Joslas un sānu paneļi ļauj redzēt darbvirsmu. Stājas spēkā, kad Pyrite tiek palaists no jauna, darbvirsmā, kas komponē logus"

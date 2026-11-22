@@ -4407,3 +4407,71 @@ msgstr "Magdagdag ng hotkey"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Magdagdag ng hotkey"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopyahin ang larawan"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Tingnan ang mga larawan nang full screen"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "I-convert ang mga lumang format"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Mga backlink sa dokumento"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Lahat ng conversion sa ibaba"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Highlight (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Highlight (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Gagawin (Roam): {{[[TODO]]}}, {{[[DONE]]}} → mga gawain"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tag (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Mga backlink sa dokumento"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Nakalista sa ibaba ng tala, sa ilalim ng teksto nito, ang mga talang nagli-link dito"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Walang nakitang backlink"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopyahin ang larawan"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Tingnan nang full screen"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Nakaraang larawan"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Susunod na larawan"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Piliin kung ano ang iko-convert sa lahat ng tala…"

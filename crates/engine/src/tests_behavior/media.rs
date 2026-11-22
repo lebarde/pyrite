@@ -127,3 +127,35 @@ fn a_locked_pdf_is_unlocked_and_its_outline_shown() {
     let t = s.run("media.pdfText", &json!({"path": "notes/locked.pdf"})).unwrap();
     assert_eq!(t["pages"], 2);
 }
+
+/// A note's pictures: the caret's copied; all shown full screen from the caret's, in the
+/// note's order, without the ones the vault lacks.
+#[test]
+fn a_notes_pictures_are_copied_and_shown_full_screen() {
+    let (dir, mut s) = temp_vault("media-pictures");
+    std::fs::write(dir.join("notes/a.png"), b"png").unwrap();
+    std::fs::write(dir.join("b.jpg"), b"jpg").unwrap();
+    let note = "# Trip\n\n![[a.png]] and ![](b.jpg)\n\nNo picture here, ![[gone.png]], ![[Trip]]\n\n![[a.png|200]]\n";
+    std::fs::write(dir.join("notes/trip.md"), note).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "notes/trip.md"})).unwrap();
+    let caret = |s: &mut crate::Session, line| s.tab.sel = crate::Selection::caret(crate::model::Pos::new(line, 0));
+    caret(&mut s, 0);
+    assert!(s.run("embed.copyImage", &json!({})).is_err(), "no picture on the title's line");
+    assert_eq!(s.run("embed.copyImage", &json!({"line": 2, "nth": 1})).unwrap()["path"], "b.jpg");
+    caret(&mut s, 2);
+    assert_eq!(s.run("embed.copyImage", &json!({})).unwrap()["path"], "notes/a.png");
+    assert!(s.run("embed.copyImage", &json!({"nth": 2})).is_err());
+    caret(&mut s, 4);
+    assert!(s.run("embed.copyImage", &json!({})).is_err(), "a picture the vault lacks");
+    // Full screen: from the caret's picture; without one there, from the first.
+    let r = s.run("embed.lightbox", &json!({"line": 2, "nth": 1})).unwrap();
+    assert_eq!(r["pictures"], json!(["notes/a.png", "b.jpg", "notes/a.png"]));
+    assert_eq!(r["index"], 1);
+    caret(&mut s, 6);
+    assert_eq!(s.run("embed.lightbox", &json!({})).unwrap()["index"], 2);
+    caret(&mut s, 0);
+    assert_eq!(s.run("embed.lightbox", &json!({})).unwrap()["index"], 0);
+    s.run("file.new", &json!({})).unwrap();
+    assert!(s.run("embed.lightbox", &json!({})).is_err(), "a note without pictures");
+}

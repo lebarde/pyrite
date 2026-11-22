@@ -4405,3 +4405,71 @@ msgstr "Pridėti spartųjį klavišą"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Pridėti spartųjį klavišą"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopijuoti paveikslėlį"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Rodyti paveikslėlius visame ekrane"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Konvertuoti senesnius formatus"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Atgalinės nuorodos dokumente"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Visi toliau nurodyti konvertavimai"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Paryškinimai (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Paryškinimai (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Darbai (Roam): {{[[TODO]]}}, {{[[DONE]]}} → užduotys"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Žymos (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Atgalinės nuorodos dokumente"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Užrašai, nurodantys į užrašą, išvardyti jo apačioje, po tekstu"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Atgalinių nuorodų nerasta"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopijuoti paveikslėlį"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Rodyti visame ekrane"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Ankstesnis paveikslėlis"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Kitas paveikslėlis"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Pasirinkite, ką konvertuoti visuose užrašuose…"

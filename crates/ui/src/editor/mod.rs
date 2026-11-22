@@ -152,6 +152,8 @@ pub struct Editor {
     properties: crate::props::Editing,
     /// The height they took at the last frame.
     properties_height: f32,
+    /// The height the backlinks at the note's foot took at the last frame.
+    footer_height: f32,
     /// Bring the caret into view at the next frame.
     pub reveal: bool,
     /// The context menu opened from the keyboard, at the caret (`editor.contextMenu`).
@@ -359,9 +361,12 @@ impl Editor {
                 let bottom = at.first_top + self.heights.total();
                 self.cache.retain(|_, c| c.used);
                 self.measured.retain(|_, m| m.used);
+                // The backlinks at the note's foot take the room they took at the last frame.
+                let footer = backlinks_at_foot(s, view);
+                let footer_room = if footer.is_some() { FOOTER_GAP + self.footer_height } else { 0.0 };
                 let content = Rect::from_min_max(
                     pos2(ui.max_rect().left(), top),
-                    pos2(ui.max_rect().right(), bottom + pad.bottom + room),
+                    pos2(ui.max_rect().right(), bottom + footer_room + pad.bottom + room),
                 );
                 // On a touch screen, a finger dragged scrolls the note (the scroll area gets
                 // the drag): it doesn't select.
@@ -384,6 +389,18 @@ impl Editor {
                     if (height - self.properties_height).abs() > 0.5 {
                         self.properties_height = height;
                         ui.ctx().request_discard("the properties changed height");
+                    }
+                }
+                if let Some(sources) = footer {
+                    let room = Rect::from_min_size(pos2(left, bottom + FOOTER_GAP), vec2(wrap, f32::INFINITY));
+                    let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| footer_rows(ui, &sources));
+                    if let Some(action) = inner.inner {
+                        asked = Some(action);
+                    }
+                    let height = inner.response.rect.height();
+                    if (height - self.footer_height).abs() > 0.5 {
+                        self.footer_height = height;
+                        ui.ctx().request_discard("the backlinks at the foot changed height");
                     }
                 }
                 if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
@@ -978,9 +995,14 @@ impl Editor {
                 crate::preview::hovering(ui.ctx(), link, around, mode != Mode::Reading);
             }
             ui.ctx().set_cursor_icon(match target {
-                Some(Target::Box(_) | Target::Link(..) | Target::Fold(_) | Target::Jump(_) | Target::Note(_)) => {
-                    egui::CursorIcon::PointingHand
-                }
+                Some(
+                    Target::Box(_)
+                    | Target::Link(..)
+                    | Target::Fold(_)
+                    | Target::Jump(_)
+                    | Target::Note(_)
+                    | Target::Picture(..),
+                ) => egui::CursorIcon::PointingHand,
                 _ => egui::CursorIcon::Text,
             });
         }
@@ -1026,6 +1048,9 @@ impl Editor {
                 }
                 Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                 Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
+                Some(Target::Picture(line, nth)) => {
+                    Some(Action::Run("embed.lightbox", serde_json::json!({"line": line, "nth": nth})))
+                }
                 None if mods.alt && resp.clicked() => {
                     Some(Action::Run("select.addCursor", serde_json::json!({"at": pos})))
                 }
@@ -1326,6 +1351,42 @@ fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Li
             if resp.on_hover_text(pyrite_i18n::tr(label)).clicked() {
                 asked = Some(Action::Run(id, serde_json::json!({"block": block})));
             }
+        }
+    }
+    asked
+}
+
+/// Room between a note's last line and the backlinks at its foot.
+const FOOTER_GAP: f32 = 32.0;
+
+/// The notes linking to the one shown, by their paths in the vault, when they show at its foot
+/// (`link.setBacklinksInDocument`; never in a page preview).
+fn backlinks_at_foot(s: &Session, view: View<'_>) -> Option<Vec<String>> {
+    if view.preview || !s.options.backlinks_in_document {
+        return None;
+    }
+    let note = pyrite_engine::vault::note_path(s, view.path?)?;
+    Some(s.graph.backlinks(&note).iter().map(|p| p.as_str().to_string()).collect())
+}
+
+/// The backlinks at a note's foot: a heading, then each note linking to it (a click opens it,
+/// Mod+click in a new tab).
+fn footer_rows(ui: &mut egui::Ui, sources: &[String]) -> Option<Action> {
+    let mut asked = None;
+    ui.separator();
+    ui.horizontal(|ui| {
+        ui.strong(pyrite_i18n::tr("Linked mentions"));
+        ui.weak(sources.len().to_string());
+    });
+    if sources.is_empty() {
+        ui.weak(pyrite_i18n::tr("No backlinks found"));
+    }
+    for path in sources {
+        let name = path.strip_suffix(".md").unwrap_or(path);
+        let name = name.rsplit('/').next().unwrap_or(name);
+        let r = ui.link(name).on_hover_text(path.as_str());
+        if r.clicked() {
+            asked = Some(Action::OpenNote(path.clone(), ui.input(|i| i.modifiers.command)));
         }
     }
     asked

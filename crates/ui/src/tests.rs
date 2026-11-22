@@ -1479,6 +1479,87 @@ fn release_notes_footnotes_and_the_caret_menu_show() {
     assert!(!h.state().editor.caret_menu.is_open());
 }
 
+/// A note's pictures: full screen one at a time, the arrows going from one to the next;
+/// copied from the menu of a right click on one.
+#[test]
+fn a_notes_pictures_show_full_screen_and_are_copied() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-lightbox-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    for (name, shade) in [("a.png", 40u8), ("b.png", 200)] {
+        image::RgbaImage::from_pixel(8, 6, image::Rgba([shade, shade, shade, 255])).save(dir.join(name)).unwrap();
+    }
+    std::fs::write(dir.join("Trip.md"), "# Trip\n\n![[a.png]]\n\n![[b.png]]\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Trip.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("embed.lightbox", json!({"line": 2}));
+    h.run();
+    let caption = |h: &Harness<'static, App>| h.state().lightbox.as_ref().map(lightbox::Lightbox::caption);
+    assert_eq!(caption(&h).as_deref(), Some("a.png  1 / 2"));
+    h.key_press(Key::ArrowRight);
+    h.run();
+    assert_eq!(caption(&h).as_deref(), Some("b.png  2 / 2"));
+    h.key_press(Key::ArrowRight);
+    h.run();
+    assert_eq!(caption(&h).as_deref(), Some("b.png  2 / 2"), "the last stays");
+    h.get_by_label("‹").click();
+    h.run();
+    assert_eq!(caption(&h).as_deref(), Some("a.png  1 / 2"));
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().lightbox.is_none());
+
+    // The menu at the caret, on a picture's line: copy it.
+    h.state_mut().session.tab.sel = pyrite_engine::Selection::caret(pyrite_engine::model::Pos::new(4, 0));
+    h.state_mut().run("editor.contextMenu", json!({}));
+    h.run();
+    h.run();
+    h.get_by_label("Copy picture").click();
+    h.step();
+    let copied = h
+        .output()
+        .platform_output
+        .commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::CopyImage(i) if i.size == [8, 6] && i.pixels[0].r() == 200));
+    assert!(copied, "{:?}", h.output().platform_output.commands.len());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The backlinks at a note's foot (Settings › Editor): the notes linking to it, under its
+/// text; a click opens one.
+#[test]
+fn the_backlinks_show_at_the_notes_foot() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-foot-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("sub")).unwrap();
+    std::fs::write(dir.join("Target.md"), "the target").unwrap();
+    std::fs::write(dir.join("sub/Source.md"), "see [[Target]]").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Target.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    // The side panel's backlinks may say it too: one more says it at the foot.
+    let before = h.get_all_by_label("Linked mentions").count();
+    let sources = h.get_all_by_label("Source").count();
+    h.state_mut().run("link.setBacklinksInDocument", json!({"value": true}));
+    h.run();
+    h.run();
+    assert_eq!(h.get_all_by_label("Linked mentions").count(), before + 1);
+    assert_eq!(h.get_all_by_label("Source").count(), sources + 1);
+    h.get_all_by_label("Source").last().unwrap().click();
+    h.run();
+    let open = h.state().session.tab.path.clone().unwrap();
+    assert!(open.ends_with("sub/Source.md"), "{open:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// An on/off setting is a switch that shows when it is off too (owner's review, 2026-11-04:
 /// an unticked box drew nothing): its track has a colour of its own, the accent when on. A
 /// click on the switch or on the setting's name flips it.

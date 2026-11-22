@@ -628,7 +628,8 @@ pub fn for_command(id: &str) -> &'static str {
         "media.lastPage" => "doc-end",
         "media.find" | "media.findNext" | "media.findPrevious" => "search",
         "media.pdfText" => "terminal",
-        "media.copyText" => "copy",
+        "media.copyText" | "embed.copyImage" => "copy",
+        "embed.lightbox" => "fullscreen",
         "bases.viewCards" => "cards",
         "bases.viewList" => "bullet-list",
         "bases.viewKanban" => "kanban",
@@ -685,6 +686,7 @@ pub fn for_command(id: &str) -> &'static str {
         "app.reload" => "refresh",
         "files.showTrash" => "trash",
         "tools.pickDailyFormat" => "calendar",
+        "tools.convertFormats" => "refresh",
         "workspace.showFootnotes" => "footnotes",
         "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
@@ -813,7 +815,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.insertWikilink" | "link.suggest" | "link.completeWikilink" => "wikilink",
         "link.insertMarkdownLink" => "link",
         "link.insertEmbed" => "embed",
-        "link.showBacklinks" | "link.mentions" => "backlinks",
+        "link.showBacklinks" | "link.mentions" | "link.setBacklinksInDocument" => "backlinks",
         "link.linkMention" => "wikilink",
         "bookmark.toggleFile"
         | "bookmark.addFolder"

@@ -4403,3 +4403,71 @@ msgstr "Dodaj skrót klawiszowy"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Dodaj skrót klawiszowy"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopiuj obraz"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Pokaż obrazy na pełnym ekranie"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Konwertuj starsze formaty"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Linki zwrotne w dokumencie"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Wszystkie konwersje poniżej"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Wyróżnienia (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Wyróżnienia (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Zadania do zrobienia (Roam): {{[[TODO]]}}, {{[[DONE]]}} → zadania"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tagi (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Linki zwrotne w dokumencie"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Notatki linkujące do notatki są wymienione u jej dołu, pod tekstem"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nie znaleziono linków zwrotnych"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopiuj obraz"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Pokaż na pełnym ekranie"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Poprzedni obraz"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Następny obraz"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Wybierz, co przekonwertować we wszystkich notatkach…"

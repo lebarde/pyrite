@@ -4383,3 +4383,71 @@ msgstr "新增快捷鍵"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "新增快捷鍵"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "複製圖片"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "全螢幕檢視圖片"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "轉換舊格式"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "文件中的反向連結"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "以下所有轉換"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "醒目標示 (Roam)：^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "醒目標示 (Bear)：::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "待辦 (Roam)：{{[[TODO]]}}, {{[[DONE]]}} → 工作"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "標籤 (Roam)：#[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "文件中的反向連結"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "連結到某則筆記的筆記會列在其末尾、內文下方"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "找不到反向連結"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "複製圖片"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "全螢幕檢視"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "上一張圖片"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "下一張圖片"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "選擇要在所有筆記中轉換的內容…"

@@ -4415,3 +4415,71 @@ msgstr "Cuir aicearra leis"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Cuir aicearra leis"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Cóipeáil an pictiúr"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Féach ar na pictiúir ar an scáileán iomlán"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Tiontaigh formáidí níos sine"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Cúlnaisc sa doiciméad"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Na tiontuithe thíos ar fad"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Aibhsithe (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Aibhsithe (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tascanna le déanamh (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tascanna"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Clibeanna (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Cúlnaisc sa doiciméad"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Liostaítear na nótaí a nascann le nóta ag a bhun, faoina théacs"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Níor aimsíodh cúlnaisc"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Cóipeáil an pictiúr"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Féach ar an scáileán iomlán"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "An pictiúr roimhe"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "An chéad pictiúr eile"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Roghnaigh cad atá le tiontú i ngach nóta…"

@@ -4411,3 +4411,71 @@ msgstr "Żid hotkey"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Żid hotkey"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Ikkopja l-istampa"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Ara l-istampi fuq l-iskrin kollu"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Ikkonverti formati eqdem"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Links lura fid-dokument"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Il-konverżjonijiet kollha hawn taħt"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Enfasi (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Enfasi (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Affarijiet x’tagħmel (Roam): {{[[TODO]]}}, {{[[DONE]]}} → kompiti"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tikketti (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Links lura fid-dokument"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "In-noti li jorbtu ma’ nota huma elenkati f’qiegħha, taħt it-test"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Ma nstabu l-ebda links lura"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Ikkopja l-istampa"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Ara fuq l-iskrin kollu"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Stampa preċedenti"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Stampa li jmiss"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Agħżel x’għandu jiġi kkonvertit fin-noti kollha…"

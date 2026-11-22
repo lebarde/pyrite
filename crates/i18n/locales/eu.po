@@ -4404,3 +4404,71 @@ msgstr "Gehitu lasterbidea"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Gehitu lasterbidea"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopiatu irudia"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Ikusi irudiak pantaila osoan"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Bihurtu formatu zaharrak"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Atzera-estekak dokumentuan"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Beheko bihurketa guztiak"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Nabarmentzeak (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Nabarmentzeak (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Egitekoak (Roam): {{[[TODO]]}}, {{[[DONE]]}} → atazak"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Etiketak (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Atzera-estekak dokumentuan"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Ohar batera estekatzen duten oharrak haren oinean zerrendatzen dira, testuaren azpian"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Ez da atzera-estekarik aurkitu"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopiatu irudia"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Ikusi pantaila osoan"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Aurreko irudia"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Hurrengo irudia"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Aukeratu ohar guztietan zer bihurtu…"

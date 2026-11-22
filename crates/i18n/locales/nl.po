@@ -4404,3 +4404,71 @@ msgstr "Sneltoets toevoegen"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Sneltoets toevoegen"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Afbeelding kopiëren"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Afbeeldingen schermvullend bekijken"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Oudere formaten omzetten"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Terugverwijzingen in document"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Alle omzettingen hieronder"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Markeringen (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Markeringen (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Taken (Roam): {{[[TODO]]}}, {{[[DONE]]}} → taken"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tags (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Terugverwijzingen in document"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "De notities die naar een notitie verwijzen staan onderaan, onder de tekst"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Geen terugverwijzingen gevonden"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Afbeelding kopiëren"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Schermvullend bekijken"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Vorige afbeelding"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Volgende afbeelding"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Kies wat in alle notities moet worden omgezet…"

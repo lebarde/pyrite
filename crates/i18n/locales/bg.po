@@ -4405,3 +4405,71 @@ msgstr "Добавяне на клавишна комбинация"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Добавяне на клавишна комбинация"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Копиране на изображението"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Преглед на изображенията на цял екран"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Преобразуване на стари формати"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Обратни връзки в документа"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Всички преобразувания по-долу"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Осветявания (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Осветявания (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Задачи (Roam): {{[[TODO]]}}, {{[[DONE]]}} → задачи"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Етикети (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Обратни връзки в документа"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Бележките, които сочат към бележка, са изброени в долната ѝ част, под текста"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Няма намерени обратни връзки"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Копиране на изображението"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Преглед на цял екран"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Предишно изображение"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Следващо изображение"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Изберете какво да се преобразува във всички бележки…"

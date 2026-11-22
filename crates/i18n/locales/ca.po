@@ -4404,3 +4404,71 @@ msgstr "Afegeix una drecera"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Afegeix una drecera"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Copia la imatge"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Mostra les imatges a pantalla completa"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Converteix formats antics"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Retroenllaços al document"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Totes les conversions de sota"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Ressaltats (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Ressaltats (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tasques pendents (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tasques"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Etiquetes (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Retroenllaços al document"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Les notes que enllacen a una nota es llisten al peu, sota el text"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "No s’ha trobat cap retroenllaç"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Copia la imatge"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Mostra a pantalla completa"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Imatge anterior"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Imatge següent"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Trieu què cal convertir a totes les notes…"

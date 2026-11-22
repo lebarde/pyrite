@@ -4405,3 +4405,71 @@ msgstr "Adaugă o comandă rapidă"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Adaugă o comandă rapidă"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Copiază imaginea"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Vezi imaginile pe tot ecranul"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Convertește formatele vechi"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Legături inverse în document"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Toate conversiile de mai jos"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Evidențieri (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Evidențieri (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Sarcini de făcut (Roam): {{[[TODO]]}}, {{[[DONE]]}} → sarcini"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Etichete (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Legături inverse în document"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Notițele care trimit la o notiță sunt listate la subsolul ei, sub text"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nu s-au găsit legături inverse"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Copiază imaginea"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Vezi pe tot ecranul"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Imaginea anterioară"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Imaginea următoare"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Alegeți ce să convertiți în toate notițele…"

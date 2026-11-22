@@ -4399,3 +4399,71 @@ msgstr "Kısayol ekle"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Kısayol ekle"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Resmi kopyala"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Resimleri tam ekran görüntüle"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Eski biçimleri dönüştür"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Belgede geri bağlantılar"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Aşağıdaki tüm dönüştürmeler"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Vurgular (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Vurgular (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Yapılacaklar (Roam): {{[[TODO]]}}, {{[[DONE]]}} → görevler"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Etiketler (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Belgede geri bağlantılar"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Bir nota bağlantı veren notlar, metninin altında, notun sonunda listelenir"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Geri bağlantı bulunamadı"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Resmi kopyala"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Tam ekran görüntüle"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Önceki resim"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Sonraki resim"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Tüm notlarda neyin dönüştürüleceğini seçin…"

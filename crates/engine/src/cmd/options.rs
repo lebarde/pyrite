@@ -151,6 +151,9 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("editor.setIndentGuides", "Show Indentation Guides", |s, v| {
             toggled(s, v, "indentGuides", |o| &mut o.indent_guides)
         }),
+        editor_toggle("link.setBacklinksInDocument", "Backlinks in Document", |s, v| {
+            toggled(s, v, "backlinksInDocument", |o| &mut o.backlinks_in_document)
+        }),
         editor_toggle("editor.setConvertHtml", "Convert Pasted HTML to Markdown", |s, v| {
             toggled(s, v, "convertHtml", |o| &mut o.convert_html)
         }),

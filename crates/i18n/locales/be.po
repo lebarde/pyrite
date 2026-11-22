@@ -4403,3 +4403,71 @@ msgstr "Дадаць спалучэнне клавіш"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Дадаць спалучэнне клавіш"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Капіяваць выяву"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Глядзець выявы на ўвесь экран"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Пераўтварыць старыя фарматы"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Зваротныя спасылкі ў дакуменце"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Усе пераўтварэнні ніжэй"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Вылучэнні (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Вылучэнні (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Задачы (Roam): {{[[TODO]]}}, {{[[DONE]]}} → задачы"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Тэгі (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Зваротныя спасылкі ў дакуменце"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Нататкі, што спасылаюцца на нататку, пералічаны ўнізе, пад яе тэкстам"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Зваротных спасылак не знойдзена"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Капіяваць выяву"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Глядзець на ўвесь экран"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Папярэдняя выява"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Наступная выява"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Выберыце, што пераўтварыць ва ўсіх нататках…"

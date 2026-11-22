@@ -4393,3 +4393,71 @@ msgstr "Thêm phím tắt"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Thêm phím tắt"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Sao chép ảnh"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Xem ảnh toàn màn hình"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Chuyển đổi định dạng cũ"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Liên kết ngược trong tài liệu"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Tất cả các chuyển đổi bên dưới"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Đánh dấu (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Đánh dấu (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Việc cần làm (Roam): {{[[TODO]]}}, {{[[DONE]]}} → công việc"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Thẻ (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Liên kết ngược trong tài liệu"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Các ghi chú liên kết đến một ghi chú được liệt kê ở cuối ghi chú đó, dưới văn bản"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Không tìm thấy liên kết ngược"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Sao chép ảnh"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Xem toàn màn hình"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Ảnh trước"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Ảnh tiếp theo"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Chọn nội dung cần chuyển đổi trong mọi ghi chú…"

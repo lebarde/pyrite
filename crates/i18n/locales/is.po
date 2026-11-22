@@ -4402,3 +4402,71 @@ msgstr "Bæta við flýtilykli"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Bæta við flýtilykli"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Afrita mynd"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Skoða myndir á öllum skjánum"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Umbreyta eldri sniðum"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Bakvísanir í skjali"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Allar umbreytingar hér að neðan"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Áherslur (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Áherslur (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Verkefni (Roam): {{[[TODO]]}}, {{[[DONE]]}} → verkefni"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Merki (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Bakvísanir í skjali"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Glósur sem vísa á glósu eru taldar upp neðst, undir textanum"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Engar bakvísanir fundust"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Afrita mynd"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Skoða á öllum skjánum"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Fyrri mynd"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Næsta mynd"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Veldu hvað á að umbreyta í öllum glósum…"

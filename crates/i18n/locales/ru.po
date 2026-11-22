@@ -4405,3 +4405,71 @@ msgstr "Добавить горячую клавишу"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Добавить горячую клавишу"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Копировать изображение"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Смотреть изображения во весь экран"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Преобразовать старые форматы"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Обратные ссылки в документе"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Все преобразования ниже"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Выделения (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Выделения (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Задачи (Roam): {{[[TODO]]}}, {{[[DONE]]}} → задачи"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Теги (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Обратные ссылки в документе"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Заметки, ссылающиеся на заметку, перечислены внизу, под её текстом"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Обратные ссылки не найдены"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Копировать изображение"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Смотреть во весь экран"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Предыдущее изображение"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Следующее изображение"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Выберите, что преобразовать во всех заметках…"

@@ -4400,3 +4400,71 @@ msgstr "Жылдам перне қосу"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Жылдам перне қосу"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Суретті көшіру"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Суреттерді толық экранда көру"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Ескі пішімдерді түрлендіру"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Құжаттағы кері сілтемелер"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Төмендегі барлық түрлендірулер"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Ерекшелеулер (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Ерекшелеулер (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Тапсырмалар (Roam): {{[[TODO]]}}, {{[[DONE]]}} → тапсырмалар"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Тегтер (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Құжаттағы кері сілтемелер"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Жазбаға сілтейтін жазбалар оның төменгі жағында, мәтінінің астында тізіледі"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Кері сілтемелер табылмады"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Суретті көшіру"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Толық экранда көру"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Алдыңғы сурет"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Келесі сурет"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Барлық жазбаларда нені түрлендіру керектігін таңдаңыз…"

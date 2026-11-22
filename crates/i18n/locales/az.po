@@ -4398,3 +4398,71 @@ msgstr "Qısayol əlavə et"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Qısayol əlavə et"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Şəkli kopyala"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Şəkillərə tam ekranda bax"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Köhnə formatları çevir"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Sənəddə geri keçidlər"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Aşağıdakı bütün çevirmələr"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Vurğulamalar (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Vurğulamalar (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Görüləcək işlər (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tapşırıqlar"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Teqlər (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Sənəddə geri keçidlər"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Bir qeydə keçid verən qeydlər onun sonunda, mətnin altında sadalanır"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Geri keçid tapılmadı"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Şəkli kopyala"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Tam ekranda bax"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Əvvəlki şəkil"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Növbəti şəkil"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Bütün qeydlərdə nəyin çevriləcəyini seçin…"

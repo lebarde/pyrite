@@ -4408,3 +4408,71 @@ msgstr "Προσθήκη συντόμευσης"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Προσθήκη συντόμευσης"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Αντιγραφή εικόνας"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Προβολή εικόνων σε πλήρη οθόνη"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Μετατροπή παλαιότερων μορφών"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Αντίστροφοι σύνδεσμοι στο έγγραφο"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Όλες οι παρακάτω μετατροπές"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Επισημάνσεις (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Επισημάνσεις (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Εκκρεμότητες (Roam): {{[[TODO]]}}, {{[[DONE]]}} → εργασίες"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Ετικέτες (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Αντίστροφοι σύνδεσμοι στο έγγραφο"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Οι σημειώσεις που παραπέμπουν σε μια σημείωση εμφανίζονται στο κάτω μέρος της, κάτω από το κείμενο"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Δεν βρέθηκαν αντίστροφοι σύνδεσμοι"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Αντιγραφή εικόνας"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Προβολή σε πλήρη οθόνη"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Προηγούμενη εικόνα"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Επόμενη εικόνα"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Επιλέξτε τι θα μετατραπεί σε όλες τις σημειώσεις…"

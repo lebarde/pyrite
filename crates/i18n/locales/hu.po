@@ -4403,3 +4403,71 @@ msgstr "Billentyűparancs hozzáadása"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Billentyűparancs hozzáadása"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kép másolása"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Képek megtekintése teljes képernyőn"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Régebbi formátumok átalakítása"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Visszahivatkozások a dokumentumban"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Az összes alábbi átalakítás"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Kiemelések (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Kiemelések (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Teendők (Roam): {{[[TODO]]}}, {{[[DONE]]}} → feladatok"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Címkék (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Visszahivatkozások a dokumentumban"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "A jegyzetre hivatkozó jegyzetek az alján, a szövege alatt jelennek meg"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nincs visszahivatkozás"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kép másolása"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Megtekintés teljes képernyőn"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Előző kép"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Következő kép"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Válassza ki, mit alakítson át minden jegyzetben…"

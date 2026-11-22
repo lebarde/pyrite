@@ -4384,3 +4384,71 @@ msgstr "단축키 추가"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "단축키 추가"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "그림 복사"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "그림을 전체 화면으로 보기"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "이전 형식 변환"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "문서 내 백링크"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "아래의 모든 변환"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "강조 (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "강조 (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "할 일 (Roam): {{[[TODO]]}}, {{[[DONE]]}} → 작업"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "태그 (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "문서 내 백링크"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "노트에 링크하는 노트가 본문 아래, 노트 끝에 나열됩니다"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "백링크를 찾을 수 없습니다"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "그림 복사"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "전체 화면으로 보기"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "이전 그림"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "다음 그림"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "모든 노트에서 변환할 항목을 선택하세요…"

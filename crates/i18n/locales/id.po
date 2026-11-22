@@ -4397,3 +4397,71 @@ msgstr "Tambah pintasan"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Tambah pintasan"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Salin gambar"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Lihat gambar dalam layar penuh"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Konversi format lama"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Tautan balik dalam dokumen"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Semua konversi di bawah"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Sorotan (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Sorotan (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tugas yang harus dikerjakan (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tugas"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tag (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Tautan balik dalam dokumen"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Catatan yang menaut ke sebuah catatan dicantumkan di bagian bawahnya, di bawah teksnya"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Tidak ada tautan balik"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Salin gambar"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Lihat dalam layar penuh"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Gambar sebelumnya"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Gambar berikutnya"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Pilih apa yang dikonversi di semua catatan…"

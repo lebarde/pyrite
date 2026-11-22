@@ -21,6 +21,8 @@ pub(super) enum Target {
     Link(Pos, bool),
     /// A note listed by an embedded search.
     Note(String),
+    /// Reading view: a line's picture (its `nth`), shown full screen on a click.
+    Picture(usize, usize),
 }
 
 /// Where an icon is painted on screen: a square over its em space.
@@ -61,6 +63,12 @@ pub(super) fn target_at(
     });
     if let Some(note) = note {
         return Some(Target::Note(note.to_string()));
+    }
+    if mode == Mode::Reading {
+        let mut pictures = line.embeds.iter().filter(|(_, shown)| matches!(shown, crate::embeds::Shown::Image(..)));
+        if let Some(nth) = pictures.position(|(r, _)| r.contains(p)) {
+            return Some(Target::Picture(line.block, nth));
+        }
     }
     // A foldable callout's title: its icons, or (Reading view) the whole line.
     let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);

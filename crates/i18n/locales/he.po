@@ -4390,3 +4390,71 @@ msgstr "הוספת קיצור מקשים"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "הוספת קיצור מקשים"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "העתקת תמונה"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "הצגת התמונות במסך מלא"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "המרת תבניות ישנות"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "קישורים חוזרים במסמך"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "כל ההמרות שלהלן"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "הדגשות (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "הדגשות (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "משימות לביצוע (Roam): {{[[TODO]]}}, {{[[DONE]]}} → משימות"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "תגיות (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "קישורים חוזרים במסמך"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "הפתקים שמקשרים לפתק מופיעים בתחתיתו, מתחת לטקסט"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "לא נמצאו קישורים חוזרים"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "העתקת תמונה"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "הצגה במסך מלא"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "התמונה הקודמת"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "התמונה הבאה"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "בחרו מה להמיר בכל הפתקים…"

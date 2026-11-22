@@ -4504,3 +4504,71 @@ msgstr "Ajouter un raccourci clavier"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Ajouter un raccourci clavier"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Copier l’image"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Voir les images en plein écran"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Convertir les anciens formats"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Rétroliens dans le document"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Toutes les conversions ci-dessous"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Surlignages (Roam) : ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Surlignages (Bear) : ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tâches à faire (Roam) : {{[[TODO]]}}, {{[[DONE]]}} → tâches"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tags (Roam) : #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Rétroliens dans le document"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Les notes qui renvoient à une note sont listées à son pied, sous son texte"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Aucun rétrolien trouvé"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Copier l’image"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Voir en plein écran"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Image précédente"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Image suivante"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Choisissez ce qu’il faut convertir dans toutes les notes…"

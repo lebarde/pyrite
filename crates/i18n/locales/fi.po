@@ -4405,3 +4405,71 @@ msgstr "Lisää pikanäppäin"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Lisää pikanäppäin"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopioi kuva"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Näytä kuvat koko näytöllä"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Muunna vanhemmat muodot"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Takaisinlinkit asiakirjassa"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Kaikki alla olevat muunnokset"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Korostukset (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Korostukset (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tehtävät (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tehtävät"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tunnisteet (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Takaisinlinkit asiakirjassa"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Muistiinpanoon linkittävät muistiinpanot luetellaan sen lopussa, tekstin alla"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Takaisinlinkkejä ei löytynyt"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopioi kuva"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Näytä koko näytöllä"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Edellinen kuva"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Seuraava kuva"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Valitse, mitä muunnetaan kaikissa muistiinpanoissa…"

@@ -39,6 +39,7 @@ pub mod embeds;
 pub mod film;
 pub mod graph;
 pub mod icons;
+mod lightbox;
 mod lines;
 pub mod look;
 pub mod media;
@@ -155,6 +156,10 @@ pub struct App {
     history: Option<History>,
     /// Text a command copied, for the system clipboard at the next frame.
     copied: Option<String>,
+    /// A picture of the vault to copy to the clipboard (`embed.copyImage`).
+    copy_picture: Option<String>,
+    /// A note's pictures full screen (`embed.lightbox`).
+    lightbox: Option<lightbox::Lightbox>,
     /// The status bar's word count, counted again only for the lines that changed.
     words: std::cell::RefCell<pyrite_engine::model::WordCounter>,
     /// When the document was last changed from the window (for autosave), in egui time.
@@ -254,6 +259,8 @@ impl App {
             picking: None,
             recent: Vec::new(),
             copied: None,
+            copy_picture: None,
+            lightbox: None,
             words: Default::default(),
             agent_window: false,
             history: None,
@@ -465,6 +472,8 @@ impl App {
                     self.copied = Some(text.to_string());
                 }
             }
+            Shows::CopyPicture => self.copy_picture = answer.get("path").and_then(Value::as_str).map(String::from),
+            Shows::Lightbox => self.lightbox = lightbox::Lightbox::new(answer),
             Shows::System(key) => self.show_folder(Some(answer), key),
             // The caret is on the place reached: it comes into view.
             Shows::Reveal => self.editor.reveal = true,
@@ -508,6 +517,7 @@ impl App {
             List::Bookmarks => "Search the bookmarks…",
             List::Layouts => "Choose a layout…",
             List::Formats => "Choose a format…",
+            List::Conversions => "Choose what to convert in every note…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",
@@ -520,7 +530,9 @@ impl App {
             .and_then(Value::as_array)
             .into_iter()
             .flatten()
-            .filter_map(|t| t.as_str().map(String::from))
+            .filter_map(|t| t.as_str())
+            // The engine's conversions are named in English.
+            .map(|t| if list == List::Conversions { tr(t).to_string() } else { t.to_string() })
             .collect();
         let (items, options) = if labels.len() == items.len() && !labels.is_empty() {
             let options = labels.iter().zip(&items).map(|(l, v)| (l.clone(), json!({param: v}))).collect();

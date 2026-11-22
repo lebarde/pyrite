@@ -4416,3 +4416,71 @@ msgstr "Ychwanegu bysell frys"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Ychwanegu bysell frys"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Copïo’r llun"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Gweld y lluniau ar sgrin lawn"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Trosi hen fformatau"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Ôl-ddolenni yn y ddogfen"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Pob trosiad isod"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Amlygiadau (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Amlygiadau (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Tasgau i’w gwneud (Roam): {{[[TODO]]}}, {{[[DONE]]}} → tasgau"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tagiau (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Ôl-ddolenni yn y ddogfen"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Rhestrir y nodiadau sy’n cysylltu â nodyn ar ei waelod, o dan ei destun"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Dim ôl-ddolenni wedi’u canfod"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Copïo’r llun"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Gweld ar sgrin lawn"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Llun blaenorol"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Llun nesaf"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Dewiswch beth i’w drosi ym mhob nodyn…"

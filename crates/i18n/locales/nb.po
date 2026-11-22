@@ -4397,3 +4397,71 @@ msgstr "Legg til hurtigtast"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Legg til hurtigtast"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopier bilde"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Vis bildene i fullskjerm"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Konverter eldre formater"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Tilbakelenker i dokumentet"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Alle konverteringene nedenfor"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Uthevinger (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Uthevinger (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Gjøremål (Roam): {{[[TODO]]}}, {{[[DONE]]}} → oppgaver"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tagger (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Tilbakelenker i dokumentet"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Notatene som lenker til et notat, vises nederst, under teksten"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Ingen tilbakelenker funnet"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopier bilde"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Vis i fullskjerm"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Forrige bilde"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Neste bilde"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Velg hva som skal konverteres i alle notater…"

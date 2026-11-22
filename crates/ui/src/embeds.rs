@@ -20,7 +20,7 @@ use pyrite_engine::style::{ComputedStyle, Node};
 use crate::look::{Look, tint};
 
 /// Largest side of a decoded picture, in pixels (bigger ones are scaled down).
-const MAX_SIDE: u32 = 2048;
+pub(crate) const MAX_SIDE: u32 = 2048;
 /// Most embeds shown for one line.
 const MAX_PER_LINE: usize = 4;
 /// Most lines of an embedded note shown.
@@ -107,9 +107,10 @@ pub fn only_embeds(text: &str, links: &[LinkSpan]) -> bool {
     rest.trim().is_empty()
 }
 
-fn decode(bytes: &[u8]) -> Result<egui::ColorImage, String> {
+/// A picture's bytes decoded, its sides at most `max` pixels (scaled down past that).
+pub(crate) fn decode(bytes: &[u8], max: u32) -> Result<egui::ColorImage, String> {
     let img = image::load_from_memory(bytes).map_err(|e| e.to_string())?;
-    let img = if img.width() > MAX_SIDE || img.height() > MAX_SIDE { img.thumbnail(MAX_SIDE, MAX_SIDE) } else { img };
+    let img = if img.width() > max || img.height() > max { img.thumbnail(max, max) } else { img };
     let rgba = img.to_rgba8();
     let size = [rgba.width() as usize, rgba.height() as usize];
     Ok(egui::ColorImage::from_rgba_unmultiplied(size, rgba.as_raw()))
@@ -122,7 +123,7 @@ impl Embeds {
             let name = attachments::split_target(target).0;
             let loaded = match attachments::resolve(s, target) {
                 Some(Embedded::Image(p)) => {
-                    match attachments::read(s, &p).map_err(|e| e.to_string()).and_then(|b| decode(&b)) {
+                    match attachments::read(s, &p).map_err(|e| e.to_string()).and_then(|b| decode(&b, MAX_SIDE)) {
                         Ok(img) => {
                             Loaded::Picture(ctx.load_texture(format!("embed:{key}"), img, egui::TextureOptions::LINEAR))
                         }

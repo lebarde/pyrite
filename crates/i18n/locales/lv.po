@@ -4404,3 +4404,71 @@ msgstr "Pievienot īsinājumtaustiņu"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Pievienot īsinājumtaustiņu"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopēt attēlu"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Skatīt attēlus pilnekrānā"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Pārveidot vecākus formātus"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Atpakaļsaites dokumentā"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Visi tālāk minētie pārveidojumi"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Izcēlumi (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Izcēlumi (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Darāmie darbi (Roam): {{[[TODO]]}}, {{[[DONE]]}} → uzdevumi"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Birkas (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Atpakaļsaites dokumentā"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Piezīmes, kas saista uz piezīmi, ir uzskaitītas tās beigās, zem teksta"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Atpakaļsaites nav atrastas"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopēt attēlu"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Skatīt pilnekrānā"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Iepriekšējais attēls"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Nākamais attēls"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Izvēlieties, ko pārveidot visās piezīmēs…"

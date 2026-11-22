@@ -4402,3 +4402,71 @@ msgstr "Lägg till kortkommando"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Lägg till kortkommando"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopiera bild"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Visa bilderna i helskärm"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Konvertera äldre format"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Bakåtlänkar i dokumentet"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Alla konverteringar nedan"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Markeringar (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Markeringar (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Att göra (Roam): {{[[TODO]]}}, {{[[DONE]]}} → uppgifter"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Taggar (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Bakåtlänkar i dokumentet"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Anteckningarna som länkar till en anteckning listas längst ned, under texten"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Inga bakåtlänkar hittades"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopiera bild"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Visa i helskärm"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Föregående bild"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Nästa bild"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Välj vad som ska konverteras i alla anteckningar…"

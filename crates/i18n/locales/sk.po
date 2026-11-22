@@ -4403,3 +4403,71 @@ msgstr "Pridať klávesovú skratku"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Pridať klávesovú skratku"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopírovať obrázok"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Zobraziť obrázky na celú obrazovku"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Previesť staršie formáty"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Spätné odkazy v dokumente"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Všetky prevody nižšie"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Zvýraznenia (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Zvýraznenia (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Úlohy na vybavenie (Roam): {{[[TODO]]}}, {{[[DONE]]}} → úlohy"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Štítky (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Spätné odkazy v dokumente"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Poznámky odkazujúce na poznámku sú uvedené na jej konci, pod textom"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nenašli sa žiadne spätné odkazy"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopírovať obrázok"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Zobraziť na celú obrazovku"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Predchádzajúci obrázok"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Ďalší obrázok"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Vyberte, čo previesť vo všetkých poznámkach…"

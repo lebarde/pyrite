@@ -54,12 +54,12 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | The vault's trash shown | done (2026-11-21): the folder deleted files go to, in the system's file manager (the vault's `.trash` or the system's trash) | `files.showTrash` | done |
 | A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
 | Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |
-| Backlinks at the foot of the note | in the side panel | `link.setBacklinksInDocument` | M |
+| Backlinks at the foot of the note | done (2026-11-22): a setting (Settings › Editor) lists the notes linking to it under its text | `link.setBacklinksInDocument` | M |
 | `unique`, `choose-vault`, append under a heading (URI) | `unique`, `choose-vault` done (2026-11-21); appending under a heading declined by the owner (2026-11-21): a `pyrite://` link never changes a note, any web page can open one (`LATER`, `declined`) | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | — |
 | A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
 | Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
-| Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
+| Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | copied and full screen: done (2026-11-22; a right click on a picture, a click in Reading view, the arrows between a note's pictures); resized by dragging absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
 | Footnotes view (1.9) | done (2026-11-21): in the right panel, numbered as Reading view numbers them, a click goes to one | `workspace.showFootnotes` | done |
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
@@ -107,7 +107,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Daily notes: settings | folder, name format, template, date folders | done (2026-11-20) | `tools.setDailyNote` | done |
 | Daily notes: neighbours *(to observe)* | previous and next daily note | done (2026-11-20): the nearest that exists | `tools.previousDailyNote`, `tools.nextDailyNote` | done |
 | Templates: insert date, time | at the caret | done (2026-11-20) | `tools.insertDate`, `tools.insertTime` | done |
-| Format converter | older syntaxes rewritten across the vault | absent | `tools.convertFormats` | M |
+| Format converter | older syntaxes rewritten across the vault | done (2026-11-22): Roam's highlights, to-dos and `#[[tags]]`, Bear's highlights, code left alone | `tools.convertFormats` | M |
 | Core plugin switches | each one on or off | always on | `plugins.setCorePlugin` | M |
 | Footnotes view | list of the note's footnotes (1.9) | done (2026-11-21) | `workspace.showFootnotes` (gap #33) | done |
 

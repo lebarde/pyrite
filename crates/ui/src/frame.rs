@@ -16,7 +16,7 @@ use crate::look::{self, color};
 use crate::mirror;
 use crate::panes::PaneAsks;
 use crate::shell::{self, Ask};
-use crate::{App, TabAsk, graph, panels, tabs, titlebar};
+use crate::{App, TabAsk, graph, lightbox, panels, tabs, titlebar};
 
 /// The width a side panel opens with, and the least it can be dragged to.
 const LEFT_PANEL: f32 = 230.0;
@@ -27,6 +27,8 @@ const PANEL_MIN: f32 = 140.0;
 pub(crate) const COMPACT: f32 = 600.0;
 /// The widest a drawer opens, and its share of a narrower window (the note shows beside it,
 /// to be touched to close it).
+/// Largest side of a picture copied to the clipboard, in pixels.
+const COPIED_SIDE: u32 = 8192;
 const DRAWER: f32 = 320.0;
 const DRAWER_SHARE: f32 = 0.85;
 
@@ -110,6 +112,12 @@ impl App {
         }
         if let Some(text) = self.copied.take() {
             ctx.copy_text(text);
+        }
+        if let Some(path) = self.copy_picture.take() {
+            match lightbox::picture(&self.session, &path, COPIED_SIDE) {
+                Ok(image) => ctx.copy_image(image),
+                Err(e) => self.session.status = e,
+            }
         }
         self.look.atlas_used(&ctx);
         // Last, once every widget (egui's own included) chose the pointer's shape.
@@ -222,6 +230,7 @@ impl App {
             && self.picker.is_none()
             && self.help.is_none()
             && self.release_notes.is_none()
+            && self.lightbox.is_none()
             && !self.editor.caret_menu.is_open()
             && self.table_picker.is_none()
             && self.history.is_none()
@@ -546,6 +555,11 @@ impl App {
         self.settings_window(ctx);
         self.help_window(ctx);
         self.release_notes_window(ctx);
+        if let Some(lightbox) = self.lightbox.as_mut()
+            && !lightbox.show(ctx, &self.session)
+        {
+            self.lightbox = None;
+        }
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
         self.download_dialog(ctx);

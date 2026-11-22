@@ -4407,3 +4407,71 @@ msgstr "Tastekierzel derbäisetzen"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Tastekierzel derbäisetzen"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Bild kopéieren"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Biller am Vollbild ukucken"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Méi al Formater ëmwandelen"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Réckverweiser am Dokument"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "All Ëmwandlungen hei drënner"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Ervirhiewungen (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Ervirhiewungen (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Aufgaben (Roam): {{[[TODO]]}}, {{[[DONE]]}} → Aufgaben"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tags (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Réckverweiser am Dokument"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "D’Notizen, déi op eng Notiz verweisen, stinn um Enn, ënner hirem Text"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Keng Réckverweiser fonnt"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Bild kopéieren"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Am Vollbild ukucken"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Viregt Bild"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Nächst Bild"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Wielt, wat an allen Notizen ëmgewandelt soll ginn…"

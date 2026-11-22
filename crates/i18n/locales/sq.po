@@ -4402,3 +4402,71 @@ msgstr "Shto shkurtore"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Shto shkurtore"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopjo figurën"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Shiko figurat në ekran të plotë"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Shndërro formatet më të vjetra"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Lidhje prapa në dokument"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Të gjitha shndërrimet më poshtë"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Theksime (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Theksime (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Punë për t’u bërë (Roam): {{[[TODO]]}}, {{[[DONE]]}} → detyra"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Etiketa (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Lidhje prapa në dokument"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Shënimet që lidhen me një shënim renditen në fund të tij, nën tekst"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nuk u gjetën lidhje prapa"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopjo figurën"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Shiko në ekran të plotë"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Figura e mëparshme"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Figura tjetër"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Zgjidhni çfarë të shndërrohet në të gjitha shënimet…"

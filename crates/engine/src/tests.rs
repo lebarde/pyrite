@@ -729,6 +729,9 @@ fn every_text_the_window_shows_is_translated() {
         check(t.label(), "property type");
     }
     check(crate::properties::PropType::Tags.label(), "property type");
+    for (_, label) in crate::cmd::convert::CONVERSIONS {
+        check(label, "conversion");
+    }
     check(crate::properties::PropType::Aliases.label(), "property type");
     // Names, the same in every language: a font, an editor's.
     let mut names = vec!["Liberation Mono", "Vim"];

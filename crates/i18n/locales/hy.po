@@ -4402,3 +4402,71 @@ msgstr "Ավելացնել դյուրանցում"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Ավելացնել դյուրանցում"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Պատճենել պատկերը"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Դիտել պատկերները ամբողջ էկրանով"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Փոխարկել հին ձևաչափերը"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Հետադարձ հղումներ փաստաթղթում"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Ստորև նշված բոլոր փոխարկումները"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Ընդգծումներ (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Ընդգծումներ (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Անելիքներ (Roam): {{[[TODO]]}}, {{[[DONE]]}} → առաջադրանքներ"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Պիտակներ (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Հետադարձ հղումներ փաստաթղթում"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Գրառմանը հղվող գրառումները թվարկված են դրա ներքևում՝ տեքստի տակ"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Հետադարձ հղումներ չեն գտնվել"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Պատճենել պատկերը"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Դիտել ամբողջ էկրանով"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Նախորդ պատկերը"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Հաջորդ պատկերը"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Ընտրեք, թե ինչ փոխարկել բոլոր գրառումներում…"

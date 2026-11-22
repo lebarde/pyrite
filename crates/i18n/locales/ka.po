@@ -4399,3 +4399,71 @@ msgstr "მალსახმობის დამატება"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "მალსახმობის დამატება"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "სურათის კოპირება"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "სურათების სრულ ეკრანზე ნახვა"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "ძველი ფორმატების გარდაქმნა"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "უკუბმულები დოკუმენტში"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "ქვემოთ მოცემული ყველა გარდაქმნა"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Მონიშვნები (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Მონიშვნები (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Გასაკეთებლები (Roam): {{[[TODO]]}}, {{[[DONE]]}} → ამოცანები"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Ჭდეები (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "უკუბმულები დოკუმენტში"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "ჩანაწერზე მიმთითებელი ჩანაწერები ჩამოთვლილია მის ბოლოში, ტექსტის ქვემოთ"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "უკუბმულები ვერ მოიძებნა"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "სურათის კოპირება"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "სრულ ეკრანზე ნახვა"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "წინა სურათი"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "შემდეგი სურათი"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "აირჩიეთ, რა გარდაიქმნას ყველა ჩანაწერში…"

@@ -4507,3 +4507,71 @@ msgstr "Tastenkürzel hinzufügen"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Tastenkürzel hinzufügen"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Bild kopieren"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Bilder im Vollbild ansehen"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Ältere Formate umwandeln"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Rückverweise im Dokument"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Alle Umwandlungen unten"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Hervorhebungen (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Hervorhebungen (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Aufgaben (Roam): {{[[TODO]]}}, {{[[DONE]]}} → Aufgaben"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Tags (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Rückverweise im Dokument"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Die Notizen, die auf eine Notiz verweisen, stehen an ihrem Ende, unter ihrem Text"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Keine Rückverweise gefunden"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Bild kopieren"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Im Vollbild ansehen"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Vorheriges Bild"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Nächstes Bild"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Wählen Sie, was in allen Notizen umgewandelt werden soll…"

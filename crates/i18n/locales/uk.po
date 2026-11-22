@@ -4403,3 +4403,71 @@ msgstr "Додати гарячу клавішу"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Додати гарячу клавішу"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Копіювати зображення"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Переглянути зображення на весь екран"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Перетворити старі формати"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Зворотні посилання в документі"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Усі перетворення нижче"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Виділення (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Виділення (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Завдання (Roam): {{[[TODO]]}}, {{[[DONE]]}} → завдання"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Теги (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Зворотні посилання в документі"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Нотатки, що посилаються на нотатку, перелічено внизу, під її текстом"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Зворотних посилань не знайдено"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Копіювати зображення"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Переглянути на весь екран"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Попереднє зображення"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Наступне зображення"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Виберіть, що перетворити в усіх нотатках…"

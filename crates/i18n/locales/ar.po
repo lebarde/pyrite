@@ -4402,3 +4402,71 @@ msgstr "إضافة مفتاح اختصار"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "إضافة مفتاح اختصار"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "نسخ الصورة"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "عرض الصور بملء الشاشة"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "تحويل التنسيقات القديمة"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "الروابط الخلفية في المستند"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "كل التحويلات أدناه"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "التظليلات (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "التظليلات (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "المهام المطلوبة (Roam): {{[[TODO]]}}, {{[[DONE]]}} → مهام"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "الوسوم (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "الروابط الخلفية في المستند"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "تُدرج الملاحظات التي ترتبط بملاحظة في أسفلها، تحت نصها"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "لم يُعثر على روابط خلفية"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "نسخ الصورة"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "عرض بملء الشاشة"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "الصورة السابقة"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "الصورة التالية"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "اختر ما تريد تحويله في كل الملاحظات…"

@@ -154,6 +154,12 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
         row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));
         ui.separator();
     }
+    // A right click on a picture put the caret on its line.
+    if pyrite_engine::cmd::pictures::caret_has_picture(s) {
+        row(ui, look, "embed.copyImage", "Copy picture", json!({}));
+        row(ui, look, "embed.lightbox", "View full screen", json!({}));
+        ui.separator();
+    }
     row(ui, look, "link.copyBlockLink", "Copy link to block", json!({}));
     row(ui, look, "link.copyHeadingLink", "Copy link to heading", json!({}));
     if s.registry().get("link.renameHeading").is_some_and(|c| (c.enabled)(s).is_none()) {

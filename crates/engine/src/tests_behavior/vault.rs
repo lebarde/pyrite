@@ -927,3 +927,30 @@ fn the_daily_format_is_picked_from_examples() {
     assert_eq!((r["formats"][0].clone(), r["labels"][0].clone()), (json!("YY.MM.DD"), json!("YY.MM.DD — 26.11.21")));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The format converter: the conversions offered, then one across the vault; the open note
+/// changes in its tab, the others in their files; code stays; a note without any is untouched.
+/// (File Recovery's snapshot first: `rewrite::each_note`, tested with Replace in Vault.)
+#[test]
+fn older_formats_are_converted_across_the_vault() {
+    let (dir, mut s) = super::temp_vault("convert-formats");
+    std::fs::write(dir.join("roam.md"), "- {{[[TODO]]}} call ^^Ann^^\n\n```\n^^code^^\n```\n").unwrap();
+    std::fs::write(dir.join("notes/bear.md"), "a ::bear:: note, #[[Big Idea]]\n").unwrap();
+    std::fs::write(dir.join("plain.md"), "nothing here\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "roam.md"})).unwrap();
+    let offered = s.run("tools.convertFormats", &json!({})).unwrap();
+    assert_eq!(offered["conversions"][0], "all");
+    assert_eq!(offered["labels"].as_array().map(Vec::len), offered["conversions"].as_array().map(Vec::len));
+    assert!(s.run("tools.convertFormats", &json!({"conversion": "wiki"})).is_err());
+    let r = s.run("tools.convertFormats", &json!({"conversion": "roamHighlights"})).unwrap();
+    assert_eq!((r["notes"].as_u64(), r["changes"].as_u64()), (Some(1), Some(1)), "{r}");
+    let r = s.run("tools.convertFormats", &json!({"conversion": "all"})).unwrap();
+    assert_eq!((r["notes"].as_u64(), r["changes"].as_u64()), (Some(2), Some(3)), "{r}");
+    assert_eq!(s.tab.doc.block(0).map(|b| b.text.as_str()), Some("- [ ] call ==Ann=="));
+    assert!(s.tab.dirty, "the open note changed in its tab, to be saved");
+    assert_eq!(s.tab.doc.block(3).map(|b| b.text.as_str()), Some("^^code^^"));
+    let bear = std::fs::read_to_string(dir.join("notes/bear.md")).unwrap();
+    assert_eq!(bear, "a ==bear== note, [[Big Idea]]\n");
+    assert_eq!(std::fs::read_to_string(dir.join("plain.md")).unwrap(), "nothing here\n");
+}

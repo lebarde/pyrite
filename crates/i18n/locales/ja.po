@@ -4385,3 +4385,71 @@ msgstr "ホットキーを追加"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "ホットキーを追加"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "画像をコピー"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "画像を全画面で表示"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "古い形式を変換"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "ドキュメント内のバックリンク"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "以下のすべての変換"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "ハイライト (Roam)：^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "ハイライト (Bear)：::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "TODO (Roam)：{{[[TODO]]}}, {{[[DONE]]}} → タスク"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "タグ (Roam)：#[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "ドキュメント内のバックリンク"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "ノートにリンクしているノートが、本文の下、ノートの末尾に一覧表示されます"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "バックリンクが見つかりません"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "画像をコピー"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "全画面で表示"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "前の画像"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "次の画像"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "すべてのノートで変換する内容を選択…"

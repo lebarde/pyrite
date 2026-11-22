@@ -4405,3 +4405,71 @@ msgstr "Dodaj prečicu"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Dodaj prečicu"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopiraj sliku"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Prikaži slike preko cijelog ekrana"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Pretvori starije formate"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Povratni linkovi u dokumentu"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Sve pretvorbe ispod"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Isticanja (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Isticanja (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Zadaci (Roam): {{[[TODO]]}}, {{[[DONE]]}} → zadaci"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Oznake (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Povratni linkovi u dokumentu"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Bilješke koje vode na bilješku navedene su na njenom dnu, ispod teksta"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nisu pronađeni povratni linkovi"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopiraj sliku"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Prikaži preko cijelog ekrana"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Prethodna slika"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Sljedeća slika"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Odaberite šta pretvoriti u svim bilješkama…"

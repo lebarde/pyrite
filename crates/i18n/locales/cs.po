@@ -4402,3 +4402,71 @@ msgstr "Přidat klávesovou zkratku"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Přidat klávesovou zkratku"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopírovat obrázek"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Zobrazit obrázky na celou obrazovku"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Převést starší formáty"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Zpětné odkazy v dokumentu"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Všechny převody níže"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Zvýraznění (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Zvýraznění (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Úkoly k vyřízení (Roam): {{[[TODO]]}}, {{[[DONE]]}} → úkoly"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Štítky (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Zpětné odkazy v dokumentu"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Poznámky odkazující na poznámku jsou uvedeny na jejím konci, pod textem"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Nenalezeny žádné zpětné odkazy"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopírovat obrázek"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Zobrazit na celou obrazovku"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Předchozí obrázek"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Další obrázek"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Vyberte, co převést ve všech poznámkách…"

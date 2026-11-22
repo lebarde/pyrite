@@ -643,7 +643,7 @@ fn show_local_graph(s: &mut Session, _: NoParams) -> CmdResult {
 }
 
 /// The active tab shows a note's text (not a graph, a canvas, a base or a medium).
-fn shows_a_note(s: &Session) -> Option<&'static str> {
+pub(crate) fn shows_a_note(s: &Session) -> Option<&'static str> {
     let t = &s.tab;
     if t.graph_view.is_some() || t.canvas.is_some() || t.base.is_some() || t.media.is_some() {
         Some("the tab shows no note")

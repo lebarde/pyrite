@@ -261,6 +261,8 @@ pub struct Options {
     pub convert_html: bool,
     /// A `pyrite://` link may name an address to open when it is done (`x-success`, `x-error`).
     pub uri_callbacks: bool,
+    /// The notes that link to a note are listed at its foot, under its text.
+    pub backlinks_in_document: bool,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -348,6 +350,7 @@ impl Default for Options {
             fold_lists: true,
             convert_html: true,
             uri_callbacks: false,
+            backlinks_in_document: false,
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

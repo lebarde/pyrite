@@ -29,6 +29,10 @@ pub enum Shows {
     SearchField,
     /// The answer's `text` goes to the system clipboard.
     Clipboard,
+    /// The picture at the answer's `path` (in the vault) goes to the system clipboard.
+    CopyPicture,
+    /// The answer's `pictures` (in the vault) show full screen, from the one at `index`.
+    Lightbox,
     /// The system opens what the answer names under this key (a folder in its file manager, a
     /// file in its program).
     System(&'static str),
@@ -82,6 +86,8 @@ pub enum List {
     Layouts,
     /// Formats of a name by the date (`formats`).
     Formats,
+    /// The format converter's conversions (`conversions`), their labels translated.
+    Conversions,
 }
 
 impl List {
@@ -98,6 +104,7 @@ impl List {
             List::Bookmarks => "bookmarks",
             List::Layouts => "layouts",
             List::Formats => "formats",
+            List::Conversions => "conversions",
         }
     }
 }

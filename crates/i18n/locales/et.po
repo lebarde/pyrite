@@ -4398,3 +4398,71 @@ msgstr "Lisa kiirklahv"
 #: crates/ui
 msgid "Add a hotkey"
 msgstr "Lisa kiirklahv"
+
+#: label embed.copyImage
+msgid "Copy Picture"
+msgstr "Kopeeri pilt"
+
+#: label embed.lightbox
+msgid "View Pictures Full Screen"
+msgstr "Vaata pilte täisekraanil"
+
+#: label tools.convertFormats
+msgid "Convert Older Formats"
+msgstr "Teisenda vanemad vormingud"
+
+#: label link.setBacklinksInDocument
+msgid "Backlinks in Document"
+msgstr "Tagasilingid dokumendis"
+
+#: crates/ui
+msgid "All of the conversions below"
+msgstr "Kõik allolevad teisendused"
+
+#: crates/ui
+msgid "Roam highlights: ^^text^^ to ==text=="
+msgstr "Esiletõstud (Roam): ^^text^^ → ==text=="
+
+#: crates/ui
+msgid "Bear highlights: ::text:: to ==text=="
+msgstr "Esiletõstud (Bear): ::text:: → ==text=="
+
+#: crates/ui
+msgid "Roam to-dos: {{[[TODO]]}} and {{[[DONE]]}} to tasks"
+msgstr "Ülesanded (Roam): {{[[TODO]]}}, {{[[DONE]]}} → ülesanded"
+
+#: crates/ui
+msgid "Roam tags: #[[tag]] to [[tag]]"
+msgstr "Sildid (Roam): #[[tag]] → [[tag]]"
+
+#: crates/ui
+msgid "Backlinks in document"
+msgstr "Tagasilingid dokumendis"
+
+#: crates/ui
+msgid "The notes that link to a note are listed at its foot, under its text"
+msgstr "Märkmele viitavad märkmed on loetletud selle lõpus, teksti all"
+
+#: crates/ui
+msgid "No backlinks found"
+msgstr "Tagasilinke ei leitud"
+
+#: crates/ui
+msgid "Copy picture"
+msgstr "Kopeeri pilt"
+
+#: crates/ui
+msgid "View full screen"
+msgstr "Vaata täisekraanil"
+
+#: crates/ui
+msgid "Previous picture"
+msgstr "Eelmine pilt"
+
+#: crates/ui
+msgid "Next picture"
+msgstr "Järgmine pilt"
+
+#: crates/ui
+msgid "Choose what to convert in every note…"
+msgstr "Valige, mida kõigis märkmetes teisendada…"

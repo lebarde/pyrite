@@ -4865,3 +4865,27 @@ msgstr "Nijedna bilješka ovdje nema mjesto: dajte im svojstvo coordinates, npr.
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Karta"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Pokreni ili zaustavi snimanje"
+
+#: location
+msgid "Audio recorder"
+msgstr "Snimač zvuka"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Snimanje {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Zaustavi snimanje"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Ovaj prozor ne može snimati zvuk"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon snimljen u trezor"

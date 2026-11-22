@@ -4868,3 +4868,27 @@ msgstr "Καμία σημείωση εδώ δεν έχει τοποθεσία: �
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Χάρτης"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Έναρξη ή διακοπή εγγραφής"
+
+#: location
+msgid "Audio recorder"
+msgstr "Εγγραφή ήχου"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Εγγραφή {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Διακοπή εγγραφής"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Αυτό το παράθυρο δεν μπορεί να ηχογραφήσει"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Το μικρόφωνο ηχογραφημένο στη θυρίδα"

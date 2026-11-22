@@ -4863,3 +4863,27 @@ msgstr "Egyik jegyzetnek sincs itt helye: adjon nekik coordinates tulajdonságot
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Térkép"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Felvétel indítása vagy leállítása"
+
+#: location
+msgid "Audio recorder"
+msgstr "Hangrögzítő"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Felvétel {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Felvétel leállítása"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Ez az ablak nem tud hangot rögzíteni"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "A mikrofon rögzítve a széfbe"

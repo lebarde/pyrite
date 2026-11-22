@@ -4857,3 +4857,27 @@ msgstr "Tidak ada catatan di sini yang punya tempat: beri mereka properti coordi
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Peta"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Mulai atau hentikan perekaman"
+
+#: location
+msgid "Audio recorder"
+msgstr "Perekam audio"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Merekam {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Hentikan perekaman"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Jendela ini tidak dapat merekam suara"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon direkam ke dalam vault"

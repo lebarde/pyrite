@@ -21,6 +21,12 @@ pub const OFF: &str = "its core plugin is off (Settings › Core plugins)";
 /// The core plugins, by name.
 pub const CORE_PLUGINS: &[CorePlugin] = &[
     CorePlugin {
+        id: "audio-recorder",
+        name: "Audio recorder",
+        doc: "The microphone recorded into the vault",
+        commands: &["audio."],
+    },
+    CorePlugin {
         id: "backlinks",
         name: "Backlinks",
         doc: "The notes that link to the open note, in the side panel and at its foot",

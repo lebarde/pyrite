@@ -4853,3 +4853,27 @@ msgstr "Không ghi chú nào ở đây có vị trí: hãy thêm thuộc tính c
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Bản đồ"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Bắt đầu hoặc dừng ghi âm"
+
+#: location
+msgid "Audio recorder"
+msgstr "Trình ghi âm"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Đang ghi âm {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Dừng ghi âm"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Cửa sổ này không ghi âm được"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Micrô được ghi vào kho"

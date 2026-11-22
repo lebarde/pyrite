@@ -4856,3 +4856,27 @@ msgstr "Ingen note her har et sted: giv dem en egenskab coordinates, fx [48.85, 
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Kort"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Start eller stop optagelse"
+
+#: location
+msgid "Audio recorder"
+msgstr "Lydoptager"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Optager {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Stop optagelse"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Dette vindue kan ikke optage lyd"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofonen optaget i boksen"

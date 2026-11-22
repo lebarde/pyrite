@@ -4843,3 +4843,27 @@ msgstr "這裡沒有帶位置的筆記：請為它們加上 coordinates 屬性�
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "地圖"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "開始或停止錄音"
+
+#: location
+msgid "Audio recorder"
+msgstr "錄音機"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "正在錄音 {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "停止錄音"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "此視窗無法錄音"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "麥克風錄音存入儲存庫"

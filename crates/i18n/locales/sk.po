@@ -4863,3 +4863,27 @@ msgstr "Žiadna poznámka tu nemá miesto: dajte im vlastnosť coordinates, napr
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mapa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Spustiť alebo zastaviť nahrávanie"
+
+#: location
+msgid "Audio recorder"
+msgstr "Záznamník zvuku"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Nahrávanie {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Zastaviť nahrávanie"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Toto okno nedokáže nahrávať zvuk"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofón nahrávaný do trezoru"

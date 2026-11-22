@@ -4867,3 +4867,27 @@ msgstr "Walang tala rito na may lugar: bigyan sila ng property na coordinates, g
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mapa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Simulan o ihinto ang pagre-record"
+
+#: location
+msgid "Audio recorder"
+msgstr "Audio recorder"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Nagre-record {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Ihinto ang pagre-record"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Hindi makapag-record ng tunog ang window na ito"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Ang mikropono, nire-record sa vault"

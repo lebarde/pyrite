@@ -237,6 +237,50 @@ fn a_sound_plays_pauses_and_ends() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The audio recorder: a recording goes to the attachments folder and, stopped, is embedded at
+/// the caret of the open note, else opened in its tab; the recorder's error stops it.
+#[test]
+fn a_recording_is_embedded_in_the_note() {
+    use crate::recorder::{Captured, Request};
+    let (dir, mut s) = temp_vault("media-record");
+    std::fs::write(dir.join("notes/A.md"), "Memo: ").unwrap();
+    assert!(s.run("audio.toggleRecording", &json!({"action": "stop"})).is_err(), "nothing records");
+    s.run("files.setAttachmentFolder", &json!({"folder": "audio"})).unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let r = s.run("audio.toggleRecording", &json!({})).unwrap();
+    assert_eq!(r["recording"], true);
+    let file = s.recorder.file.clone().unwrap();
+    assert!(file.starts_with(dir.join("audio")), "{file:?}");
+    let name = file.file_name().unwrap().to_string_lossy().into_owned();
+    assert!(
+        name.starts_with("Recording ") && name.ends_with(".wav") && name.len() == "Recording 20261122153100.wav".len()
+    );
+    assert_eq!(s.take_recorder_requests(), [Request::Start { file: file.clone() }]);
+    // The window's recorder makes the file and counts.
+    std::fs::write(&file, b"RIFF").unwrap();
+    s.captured(Captured { seconds: 2.5, error: None });
+    assert_eq!(s.run("audio.toggleRecording", &json!({"action": "status"})).unwrap()["seconds"], 2.5);
+    let r = s.run("audio.toggleRecording", &json!({})).unwrap();
+    assert_eq!(r["recording"], false);
+    assert_eq!(r["embed"], json!(format!("![[{name}]]")));
+    assert_eq!(s.tab.doc.plain_text(), format!("Memo: ![[{name}]]"));
+    assert_eq!(s.take_recorder_requests(), [Request::Stop]);
+    // No note open: the recording opens in its tab.
+    s.run("file.closeTab", &json!({})).ok();
+    s.run("graph.open", &json!({"global": true})).unwrap();
+    s.run("audio.toggleRecording", &json!({})).unwrap();
+    let second = s.recorder.file.clone().unwrap();
+    std::fs::write(&second, b"RIFF").unwrap();
+    s.run("audio.toggleRecording", &json!({})).unwrap();
+    assert_eq!(s.tab.media.as_ref().map(|m| m.path.clone()), Some(second));
+    // The recorder fails: it stops.
+    s.run("audio.toggleRecording", &json!({})).unwrap();
+    s.captured(Captured { error: Some("no microphone".into()), ..Captured::default() });
+    assert_eq!((s.recorder.recording, s.recorder.error.as_deref()), (false, Some("no microphone")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Pictures from the internet load only with consent: asked first by default, for a note while
 /// the window is open, or always for the vault; never, when the setting says so.
 #[test]

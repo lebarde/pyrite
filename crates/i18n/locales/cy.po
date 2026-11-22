@@ -4876,3 +4876,27 @@ msgstr "Does gan yr un nodyn yma le: rhowch briodwedd coordinates iddynt, fel [4
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Map"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Dechrau neu stopio recordio"
+
+#: location
+msgid "Audio recorder"
+msgstr "Recordydd sain"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Yn recordio {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Stopio recordio"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Ni all y ffenestr hon recordio sain"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Y meicroffon wedi'i recordio i'r gladdgell"

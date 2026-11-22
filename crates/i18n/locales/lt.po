@@ -4865,3 +4865,27 @@ msgstr "Nė viena čia esanti pastaba neturi vietos: suteikite joms savybę coor
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Žemėlapis"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Pradėti arba sustabdyti įrašymą"
+
+#: location
+msgid "Audio recorder"
+msgstr "Garso įrašymas"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Įrašoma {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Sustabdyti įrašymą"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Šis langas negali įrašyti garso"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofonas įrašomas į saugyklą"

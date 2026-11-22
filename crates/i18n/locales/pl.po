@@ -4863,3 +4863,27 @@ msgstr "Żadna notatka tutaj nie ma miejsca: nadaj im właściwość coordinates
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mapa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Rozpocznij lub zatrzymaj nagrywanie"
+
+#: location
+msgid "Audio recorder"
+msgstr "Dyktafon"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Nagrywanie {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Zatrzymaj nagrywanie"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "To okno nie może nagrywać dźwięku"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon nagrywany do sejfu"

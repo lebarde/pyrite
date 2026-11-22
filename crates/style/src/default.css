@@ -10,7 +10,7 @@
  *     banner (.remote) > button                        a question at the top of the note
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (:focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
- *     statusbar > kbd, span.hint (shortcut hints)
+ *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
@@ -293,6 +293,7 @@ palette item.is-selected { background: var(--active); }
 palette item:disabled { color: var(--text-faint); }
 statusbar kbd { color: var(--text); font-family: var(--font-monospace); font-size: 0.85em; background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 0 4px; }
 statusbar span.hint { color: var(--text-muted); font-size: 0.9em; }
+statusbar span.recording { color: var(--text); caret-color: var(--text-error); }
 switch { background: var(--text-faint); color: var(--background); border-radius: 999px; padding: 2px; }
 switch:hover { background: var(--text-muted); }
 switch.is-enabled { background: var(--accent); }

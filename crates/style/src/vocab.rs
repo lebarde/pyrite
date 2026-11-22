@@ -255,6 +255,13 @@ pub const NODES: &[NodeDef] = &[
     node("kbd", &[], &[], &["item"], "a command's shortcut"),
     node("kbd", &[], &[], &["statusbar"], "a shortcut hint's keys, in the status bar"),
     node("span", &["hint"], &[], &["statusbar"], "what a shortcut hint's keys do"),
+    node(
+        "span",
+        &["recording"],
+        &[],
+        &["statusbar"],
+        "while the audio recorder records: its time, and a dot in `caret-color`; a click stops it",
+    ),
     node("span", &["misspelled"], &[], &["editor"], "the colour of the wavy line under a misspelled word"),
     node("span", &["line-number"], &[], &["editor"], "a line's number in the margin (Settings › Editor)"),
     node("span", &["indent-guide"], &[], &["editor"], "the colour of the vertical lines marking indent levels"),

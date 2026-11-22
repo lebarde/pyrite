@@ -42,6 +42,7 @@ pub(crate) mod pairing;
 pub mod pictures;
 pub mod preview;
 pub mod props;
+pub mod recorder;
 pub mod recovery;
 pub mod remote;
 pub mod replace;
@@ -109,6 +110,7 @@ pub fn registry() -> Registry {
     v.extend(workspace::specs());
     v.extend(windows::specs());
     v.extend(sound::specs());
+    v.extend(recorder::specs());
     v.extend(remote::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());

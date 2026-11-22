@@ -4862,3 +4862,27 @@ msgstr "Այստեղ ոչ մի նշում տեղ չունի. տվեք նրանց
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Քարտեզ"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Սկսել կամ դադարեցնել ձայնագրումը"
+
+#: location
+msgid "Audio recorder"
+msgstr "Ձայնագրիչ"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Ձայնագրում {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Դադարեցնել ձայնագրումը"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Այս պատուհանը չի կարող ձայնագրել"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Խոսափողը ձայնագրված պահոցում"

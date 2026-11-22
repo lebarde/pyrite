@@ -4850,3 +4850,27 @@ msgstr "לאף פתק כאן אין מקום: תנו להם מאפיין coordin
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "מפה"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "התחלה או עצירה של הקלטה"
+
+#: location
+msgid "Audio recorder"
+msgstr "מקליט שמע"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "מקליט {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "עצירת ההקלטה"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "חלון זה אינו יכול להקליט צליל"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "המיקרופון מוקלט לכספת"

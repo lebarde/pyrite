@@ -4862,3 +4862,27 @@ msgstr "Asnjë shënim këtu nuk ka vend: jepuni një veti coordinates, si [48.8
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Hartë"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Nis ose ndalo regjistrimin"
+
+#: location
+msgid "Audio recorder"
+msgstr "Regjistrues audio"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Duke regjistruar {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Ndalo regjistrimin"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Kjo dritare nuk mund të regjistrojë zë"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofoni i regjistruar në kasafortë"

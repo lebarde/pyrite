@@ -4865,3 +4865,27 @@ msgstr "Yhdelläkään täällä olevalla muistiinpanolla ei ole paikkaa: anna n
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Kartta"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Aloita tai lopeta nauhoitus"
+
+#: location
+msgid "Audio recorder"
+msgstr "Äänitallennin"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Nauhoitetaan {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Lopeta nauhoitus"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Tämä ikkuna ei voi nauhoittaa ääntä"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofoni nauhoitettuna holviin"

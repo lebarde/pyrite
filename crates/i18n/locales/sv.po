@@ -4862,3 +4862,27 @@ msgstr "Ingen anteckning här har en plats: ge dem en egenskap coordinates, t.ex
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Karta"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Starta eller stoppa inspelning"
+
+#: location
+msgid "Audio recorder"
+msgstr "Ljudinspelare"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Spelar in {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Stoppa inspelning"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Det här fönstret kan inte spela in ljud"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofonen inspelad i valvet"

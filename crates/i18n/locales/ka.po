@@ -4859,3 +4859,27 @@ msgstr "აქ არცერთ ჩანაწერს არ აქვს �
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "რუკა"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "ჩაწერის დაწყება ან შეწყვეტა"
+
+#: location
+msgid "Audio recorder"
+msgstr "ხმის ჩამწერი"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "ჩაწერა {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "ჩაწერის შეწყვეტა"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "ამ ფანჯარას ხმის ჩაწერა არ შეუძლია"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "მიკროფონი ჩაწერილი საცავში"

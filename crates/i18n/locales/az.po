@@ -4858,3 +4858,27 @@ msgstr "Burada heç bir qeydin yeri yoxdur: onlara coordinates xassəsi verin, m
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Xəritə"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Yazmanı başlat və ya dayandır"
+
+#: location
+msgid "Audio recorder"
+msgstr "Səs yazıcısı"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Yazılır {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Yazmanı dayandır"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Bu pəncərə səs yaza bilmir"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon anbara yazılır"

@@ -4875,3 +4875,27 @@ msgstr "Níl áit ag aon nóta anseo: tabhair airí coordinates dóibh, mar sham
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Léarscáil"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Tosaigh nó stop an taifeadadh"
+
+#: location
+msgid "Audio recorder"
+msgstr "Taifeadán fuaime"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Ag taifeadadh {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Stop an taifeadadh"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Ní féidir leis an bhfuinneog seo fuaim a thaifeadadh"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "An micreafón taifeadta sa chruinneachán"

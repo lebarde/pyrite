@@ -49,6 +49,8 @@ impl Desktop {
 ))]
 mod portal;
 #[cfg(feature = "sound")]
+mod record;
+#[cfg(feature = "sound")]
 mod sound;
 
 impl eframe::App for Desktop {
@@ -135,6 +137,7 @@ fn main() -> ExitCode {
             #[cfg(feature = "sound")]
             {
                 app.player = Some(Box::new(sound::SoundOut::default()));
+                app.recorder = Some(Box::new(record::MicIn::default()));
             }
             app.clipboard_html = Some(clipboard_html);
             app.frameless = true;

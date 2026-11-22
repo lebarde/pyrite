@@ -4864,3 +4864,27 @@ msgstr "Hemen ez dago lekua duen oharrik: eman iezaiezu coordinates propietatea,
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mapa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Hasi edo gelditu grabazioa"
+
+#: location
+msgid "Audio recorder"
+msgstr "Audio-grabagailua"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Grabatzen {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Gelditu grabazioa"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Leiho honek ezin du soinua grabatu"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofonoa biltegian grabatuta"

@@ -139,6 +139,7 @@ impl App {
         self.follow_frame_style(ctx);
         self.follow_app_icon(ctx);
         self.follow_sound(ctx);
+        self.follow_recording(ctx);
         self.follow_system_scheme(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);
@@ -341,6 +342,7 @@ impl App {
             mirror::from_right(ui, rtl, |ui| {
                 ui.horizontal(|ui| {
                     let (c, f) = (color(style.color), self.look.font(&style));
+                    self.recording_status(ui, f.clone());
                     for (i, part) in self.status_parts().into_iter().enumerate() {
                         if i > 0 {
                             ui.separator();

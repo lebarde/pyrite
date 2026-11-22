@@ -468,6 +468,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("music", "M9 18V5l11-2v13 M3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M14 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"),
     // A strip of film: a video.
     ("film", "M4 3h16v18H4z M8 3v18 M16 3v18 M4 8h4 M4 12h4 M4 16h4 M16 8h4 M16 12h4 M16 16h4"),
+    ("mic", "M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1 -6 0z M5 10v1a7 7 0 0 0 14 0v-1 M12 18v4 M8 22h8"),
     ("card-plus", "M3 5h14v10H3z M19 15v6 M16 18h6 M6 9h8 M6 12h5"),
     // An arrow out of a sheet: a new note from the selection.
     ("file-export", "M6 3h8l4 4v4 M18 17v4H6V3 M14 3v4h4 M10 14h11 M18 11l3 3-3 3"),
@@ -619,6 +620,7 @@ pub fn for_command(id: &str) -> &'static str {
         "bases.query" => "terminal",
         "media.open" | "media.info" => "image",
         "embed.audio" => "music",
+        "audio.toggleRecording" => "mic",
         "embed.externalImage" | "embed.setRemotePictures" => "globe",
         "media.zoomIn" => "zoom-in",
         "media.showOutline" => "sidebar-right",

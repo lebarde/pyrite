@@ -4866,3 +4866,27 @@ msgstr "Noben zapisek tu nima kraja: dajte jim lastnost coordinates, npr. [48.85
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Zemljevid"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Začni ali ustavi snemanje"
+
+#: location
+msgid "Audio recorder"
+msgstr "Snemalnik zvoka"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Snemanje {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Ustavi snemanje"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "To okno ne more snemati zvoka"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon posnet v trezor"

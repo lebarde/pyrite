@@ -4959,3 +4959,27 @@ msgstr "Nenhuma nota aqui tem um lugar: dê-lhes uma propriedade coordinates, co
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mapa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Iniciar ou parar a gravação"
+
+#: location
+msgid "Audio recorder"
+msgstr "Gravador de áudio"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "A gravar {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Parar a gravação"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Esta janela não consegue gravar som"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "O microfone gravado no cofre"

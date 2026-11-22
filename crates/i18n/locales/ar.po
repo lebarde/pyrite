@@ -4862,3 +4862,27 @@ msgstr "لا توجد ملاحظة هنا لها مكان: أعطها الخاص
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "خريطة"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "بدء التسجيل أو إيقافه"
+
+#: location
+msgid "Audio recorder"
+msgstr "مسجّل الصوت"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "جارٍ التسجيل {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "إيقاف التسجيل"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "لا تستطيع هذه النافذة تسجيل الصوت"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "الميكروفون مسجَّلًا في الخزنة"

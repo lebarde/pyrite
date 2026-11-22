@@ -4864,3 +4864,27 @@ msgstr "Nevienai šeit esošai piezīmei nav vietas: piešķiriet tām rekvizīt
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Karte"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Sākt vai apturēt ierakstīšanu"
+
+#: location
+msgid "Audio recorder"
+msgstr "Audio ierakstītājs"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Ieraksta {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Apturēt ierakstīšanu"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Šis logs nevar ierakstīt skaņu"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofons ierakstīts glabātavā"

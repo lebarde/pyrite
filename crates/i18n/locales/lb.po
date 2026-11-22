@@ -4867,3 +4867,27 @@ msgstr "Keng Notiz hei huet eng Plaz: gitt hinnen eng Eegenschaft coordinates, z
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Kaart"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Opnam starten oder stoppen"
+
+#: location
+msgid "Audio recorder"
+msgstr "Audiorecorder"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Opnam {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Opnam stoppen"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Dës Fënster kann keen Toun ophuelen"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "De Mikro an den Tresor opgeholl"

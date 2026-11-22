@@ -51,6 +51,7 @@ pub mod panels;
 pub mod params;
 pub mod props;
 pub mod query_block;
+pub mod record;
 mod remote;
 mod rows;
 pub mod settings;
@@ -153,6 +154,8 @@ pub struct App {
     pub pick_file: Option<FolderDialog>,
     /// What plays sounds, when the window has the system's sound output (`embed.audio`).
     pub player: Option<Box<dyn sound::Player>>,
+    /// What records the microphone, when the window has it (`audio.toggleRecording`).
+    pub recorder: Option<Box<dyn record::Recorder>>,
     /// The active note's pictures from the internet, counted for their banner.
     remote_count: remote::RemoteCount,
     /// That dialog while it is open (on its own thread): the command to run with the file
@@ -277,6 +280,7 @@ impl App {
             pick_folder: None,
             pick_file: None,
             player: None,
+            recorder: None,
             remote_count: remote::RemoteCount::default(),
             picking_file: None,
             clipboard_html: None,

@@ -4860,3 +4860,27 @@ msgstr "Мұнда орны бар жазба жоқ: оларға coordinates �
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Карта"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Жазуды бастау не тоқтату"
+
+#: location
+msgid "Audio recorder"
+msgstr "Дыбыс жазғыш"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Жазылуда {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Жазуды тоқтату"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Бұл терезе дыбыс жаза алмайды"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Микрофон қоймаға жазылады"

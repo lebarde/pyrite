@@ -4845,3 +4845,27 @@ msgstr "ここには場所のあるノートがありません。coordinates プ
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "地図"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "録音を開始または停止"
+
+#: location
+msgid "Audio recorder"
+msgstr "ボイスレコーダー"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "録音中 {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "録音を停止"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "このウィンドウでは録音できません"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "マイクの音を保管庫に録音"

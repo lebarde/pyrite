@@ -4855,3 +4855,27 @@ msgstr "Tiada nota di sini yang ada tempat: beri mereka sifat coordinates, seper
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Peta"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Mula atau henti rakaman"
+
+#: location
+msgid "Audio recorder"
+msgstr "Perakam audio"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Merakam {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Henti rakaman"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Tetingkap ini tidak boleh merakam bunyi"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon dirakam ke dalam peti besi"

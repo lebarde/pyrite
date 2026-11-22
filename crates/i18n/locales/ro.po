@@ -4865,3 +4865,27 @@ msgstr "Nicio notă de aici nu are un loc: dați-le o proprietate coordinates, d
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Hartă"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Pornește sau oprește înregistrarea"
+
+#: location
+msgid "Audio recorder"
+msgstr "Înregistrator audio"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Înregistrare {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Oprește înregistrarea"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Această fereastră nu poate înregistra sunet"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Microfonul înregistrat în seif"

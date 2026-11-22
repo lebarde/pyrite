@@ -4862,3 +4862,27 @@ msgstr "Enginn minnismiði hér hefur stað: gefðu þeim eiginleikann coordinat
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Landakort"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Hefja eða stöðva upptöku"
+
+#: location
+msgid "Audio recorder"
+msgstr "Hljóðupptaka"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Tekur upp {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Stöðva upptöku"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Þessi gluggi getur ekki tekið upp hljóð"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Hljóðneminn tekinn upp í hvelfinguna"

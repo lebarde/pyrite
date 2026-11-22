@@ -4858,3 +4858,27 @@ msgstr "Ühelgi siinsel märkmel pole kohta: andke neile omadus coordinates, nt 
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Kaart"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Alusta või lõpeta salvestamine"
+
+#: location
+msgid "Audio recorder"
+msgstr "Helisalvesti"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Salvestamine {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Lõpeta salvestamine"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "See aken ei saa heli salvestada"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Mikrofon salvestatuna hoidlasse"

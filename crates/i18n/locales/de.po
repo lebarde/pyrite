@@ -4967,3 +4967,27 @@ msgstr "Keine Notiz hier hat einen Ort: Geben Sie ihnen eine Eigenschaft coordin
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Karte"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Aufnahme starten oder beenden"
+
+#: location
+msgid "Audio recorder"
+msgstr "Audiorekorder"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Aufnahme {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Aufnahme beenden"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Dieses Fenster kann keinen Ton aufnehmen"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Das Mikrofon in den Tresor aufgenommen"

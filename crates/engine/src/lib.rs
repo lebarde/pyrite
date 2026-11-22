@@ -93,6 +93,7 @@ pub mod properties;
 pub mod query;
 pub mod raster;
 pub mod recent;
+pub mod recorder;
 pub mod recovery;
 pub mod relink;
 pub mod remote;

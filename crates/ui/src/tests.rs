@@ -5573,6 +5573,63 @@ fn tap(h: &mut Harness<'static, App>, p: egui::Pos2) {
     }
 }
 
+/// A recorder that writes a few bytes and says how long it has recorded.
+struct FakeRecorder {
+    asked: std::rc::Rc<std::cell::RefCell<Vec<String>>>,
+}
+
+impl crate::record::Recorder for FakeRecorder {
+    fn start(&mut self, file: &std::path::Path) -> Result<(), String> {
+        std::fs::write(file, b"RIFF").map_err(|e| e.to_string())?;
+        self.asked.borrow_mut().push("start".into());
+        Ok(())
+    }
+    fn stop(&mut self) -> Result<(), String> {
+        self.asked.borrow_mut().push("stop".into());
+        Ok(())
+    }
+    fn captured(&mut self) -> pyrite_engine::recorder::Captured {
+        pyrite_engine::recorder::Captured { seconds: 75.0, error: None }
+    }
+}
+
+/// The audio recorder: the status bar shows the time while it records, a click there stops it
+/// and the recording is embedded in the note. Without a recorder, the window says so.
+#[test]
+fn a_recording_shows_in_the_status_bar_and_lands_in_the_note() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-record-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Memo.md"), "Memo").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Memo.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = harness(s);
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    h.state_mut().recorder = Some(Box::new(FakeRecorder { asked: asked.clone() }));
+    h.state_mut().run("audio.toggleRecording", json!({}));
+    h.run_steps(3);
+    assert!(h.state().session.recorder.recording);
+    let label = h.get_by_label("Recording 1:15");
+    let at = label.rect().center();
+    tap(&mut h, at);
+    h.run();
+    assert!(!h.state().session.recorder.recording);
+    assert_eq!(asked.borrow().clone(), ["start", "stop"]);
+    let text = h.state().session.tab.doc.plain_text();
+    assert!(text.starts_with("Memo![[Recording ") && text.ends_with(".wav]]"), "{text}");
+    assert!(h.query_by_label("Recording 1:15").is_none(), "the status bar no longer says it");
+    // Without a recorder: why it doesn't record.
+    h.state_mut().recorder = None;
+    h.state_mut().run("audio.toggleRecording", json!({}));
+    h.run();
+    assert!(!h.state().session.recorder.recording);
+    assert_eq!(h.state().session.recorder.error.as_deref(), Some("This window can't record sound"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A sound embedded in a note shows its bar: its button plays and pauses it, a click on its
 /// track moves through it; its tab has the same bar. Without a player, the bar says so.
 #[test]

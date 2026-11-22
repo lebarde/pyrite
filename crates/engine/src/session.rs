@@ -215,6 +215,8 @@ pub struct Session {
     pub remote_cache: Option<PathBuf>,
     /// The sound playing or paused (`embed.audio`).
     pub sound: crate::sound::Sound,
+    /// The audio recorder (`audio.toggleRecording`).
+    pub recorder: crate::recorder::Recorder,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
     pub(crate) canvas_links: crate::canvas::links::CanvasLinks,
     /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
@@ -285,6 +287,7 @@ impl Session {
             files_version: 0,
             presentation: None,
             sound: crate::sound::Sound::default(),
+            recorder: crate::recorder::Recorder::default(),
             remote_shown: std::collections::BTreeSet::new(),
             remote_cache: None,
             canvas_links: crate::canvas::links::CanvasLinks::default(),

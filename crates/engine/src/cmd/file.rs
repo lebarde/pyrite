@@ -1102,19 +1102,26 @@ fn add_attachment(s: &mut Session, v: Attachment) -> CmdResult {
     }
     let copied = io::copy_file(&s.access, &source, &dest)?;
     s.files_version = s.files_version.wrapping_add(1);
-    let file_name = copied.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-    // The shortest link that finds it: its name, else its path in the vault.
-    let rel = io::vault_relative(&root, &copied).unwrap_or_else(|| file_name.clone());
+    embed_file(s, &copied, v.insert != Some(false))
+}
+
+/// Embed `file`, a file of the vault, at the caret of the open note (when `insert`), by the
+/// shortest link that finds it: its name, else its path in the vault. Answers its `path` in the
+/// vault and the `embed`.
+pub(crate) fn embed_file(s: &mut Session, file: &std::path::Path, insert: bool) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let file_name = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let rel = io::vault_relative(&root, file).unwrap_or_else(|| file_name.clone());
     let link = match crate::attachments::resolve(s, &file_name) {
         Some(
             crate::attachments::Embedded::Image(p)
             | crate::attachments::Embedded::File(p)
             | crate::attachments::Embedded::Note(p, _),
-        ) if p == copied => file_name,
+        ) if p == file => file_name,
         _ => rel.clone(),
     };
     let embed = format!("![[{link}]]");
-    if v.insert != Some(false) {
+    if insert {
         crate::cmd::text::delete_selection(s)?;
         let end = s.tab.doc.insert_text(s.tab.sel.focus, &embed)?;
         s.tab.sel = Selection::caret(end);

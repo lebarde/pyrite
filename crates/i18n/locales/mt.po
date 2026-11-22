@@ -4871,3 +4871,27 @@ msgstr "L-ebda nota hawn m'għandha post: agħtihom proprjetà coordinates, bħa
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Mappa"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Ibda jew waqqaf ir-reġistrazzjoni"
+
+#: location
+msgid "Audio recorder"
+msgstr "Reġistratur tal-awdjo"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Qed jirreġistra {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Waqqaf ir-reġistrazzjoni"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Din it-tieqa ma tistax tirreġistra l-ħoss"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Il-mikrofonu rreġistrat fil-kaxxa forti"

@@ -4863,3 +4863,27 @@ msgstr "Жодна нотатка тут не має місця: задайте 
 #: crates/engine/src/bases/base.rs Layout::label
 msgid "Map"
 msgstr "Мапа"
+
+#: label audio.toggleRecording
+msgid "Start or Stop Recording"
+msgstr "Почати або зупинити запис"
+
+#: location
+msgid "Audio recorder"
+msgstr "Диктофон"
+
+#: crates/ui
+msgid "Recording {time}"
+msgstr "Запис {time}"
+
+#: crates/ui
+msgid "Stop recording"
+msgstr "Зупинити запис"
+
+#: crates/ui
+msgid "This window can't record sound"
+msgstr "Це вікно не може записувати звук"
+
+#: crates/ui
+msgid "The microphone recorded into the vault"
+msgstr "Мікрофон, записаний у сховище"

@@ -4521,3 +4521,7 @@ msgstr "Eiti į skaidrę"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Baigti pristatymą"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Nuorodos savybėse"

@@ -4519,3 +4519,7 @@ msgstr "Prejsť na snímku"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Ukončiť prezentáciu"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Odkazy vo vlastnostiach"

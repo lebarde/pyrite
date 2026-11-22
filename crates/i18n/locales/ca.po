@@ -4520,3 +4520,7 @@ msgstr "Vés a la diapositiva"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Acaba la presentació"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Enllaços a les propietats"

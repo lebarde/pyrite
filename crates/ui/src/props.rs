@@ -507,11 +507,11 @@ fn outline(ui: &egui::Ui, resp: &egui::Response) {
     }
 }
 
-/// The note a value links to (`[[Note]]`, alone in the value).
+/// The note a value links to, `[[Note]]` or `[text](Note.md)` alone in the value, read from
+/// the open note's folder.
 fn linked_note(s: &Session, value: &str) -> Option<String> {
-    let inner = value.trim().strip_prefix("[[")?.strip_suffix("]]")?;
-    let target = inner.split(['|', '#']).next()?;
-    s.graph.resolve(target).map(|p| p.as_str().to_string())
+    let from = s.tab.path.as_ref().and_then(|p| pyrite_engine::vault::note_path(s, p));
+    pyrite_engine::properties::linked_note(s, from.as_ref(), value).map(|p| p.as_str().to_string())
 }
 
 /// One item of a list: the pill and its ×. Answers `(clicked, remove)`.

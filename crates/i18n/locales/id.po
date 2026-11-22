@@ -4513,3 +4513,7 @@ msgstr "Buka salindia"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Akhiri presentasi"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Tautan di properti"

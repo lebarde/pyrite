@@ -4521,3 +4521,7 @@ msgstr "Siirry diaan"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Lopeta esitys"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Linkit ominaisuuksissa"

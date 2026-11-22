@@ -4515,3 +4515,7 @@ msgstr "სლაიდზე გადასვლა"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "პრეზენტაციის დასრულება"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "ბმულები თვისებებში"

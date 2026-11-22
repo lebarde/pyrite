@@ -4520,3 +4520,7 @@ msgstr "Joan diapositibara"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Amaitu aurkezpena"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Propietateetako estekak"

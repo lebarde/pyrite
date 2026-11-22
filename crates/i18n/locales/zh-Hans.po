@@ -4499,3 +4499,7 @@ msgstr "转到幻灯片"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "结束演示"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "属性中的链接"

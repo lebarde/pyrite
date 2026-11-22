@@ -4520,3 +4520,7 @@ msgstr "Naar dia gaan"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Presentatie beëindigen"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Links in eigenschappen"

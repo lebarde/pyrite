@@ -86,8 +86,19 @@ params! {
     }
 }
 
+params! {
+    pub struct NoteLinks {
+        /// A note of the vault; default: the open note.
+        path: Option<String>,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("props.markdownLinks", "Links in Properties", "Properties › Metadata", links_in_properties)
+            .note("the note's property values that are links, `[[Note]]` or `[text](Note.md)` (Obsidian 1.11), each with the note it leads to (`null`: none yet); they count as backlinks and follow a rename")
+            .example(r#"{}"#)
+            .keeps_document(),
         CommandSpec::new("props.addProperty", "Add Property", "Properties › Metadata", add_property)
             .example(r#"{"key": "author", "value": "Pyrite"}"#),
         CommandSpec::new("props.editProperty", "Edit Property", "Properties › Metadata", edit_property)
@@ -429,4 +440,38 @@ fn add_tag(s: &mut Session, a: Tag) -> CmdResult {
     s.tab.doc.frontmatter.insert("tags".to_string(), PropValue::List(tags));
     s.tab.dirty = true;
     Ok(json!({"tag": tag, "tags": joined}))
+}
+
+fn links_in_properties(s: &mut Session, v: NoteLinks) -> CmdResult {
+    let open = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
+    let (note, values) = match v.path.as_deref() {
+        Some(p) if Some(p) != open.as_ref().map(|o| o.as_str()) => {
+            let note = pyrite_model::VaultPath::new(p)?;
+            let values = s
+                .graph
+                .values_of(&note)
+                .cloned()
+                .ok_or_else(|| CmdError::Params(format!("no note `{p}` in the vault")))?;
+            (Some(note), values)
+        }
+        _ => (open, s.tab.doc.frontmatter.clone()),
+    };
+    let mut links = Vec::new();
+    for (key, value) in &values {
+        let items = match value {
+            PropValue::Text(t) => vec![t.clone()],
+            other => other.items(),
+        };
+        for item in items.iter().filter(|i| is_link(i)) {
+            let to = properties::linked_note(s, note.as_ref(), item);
+            links.push(json!({"key": key, "value": item, "path": to.as_ref().map(|t| t.as_str())}));
+        }
+    }
+    Ok(json!({"links": links}))
+}
+
+/// A value written as one link, `[[…]]` or `[…](…)`.
+fn is_link(value: &str) -> bool {
+    let v = value.trim();
+    (v.starts_with("[[") && v.ends_with("]]")) || (v.starts_with('[') && v.ends_with(')') && v.contains("]("))
 }

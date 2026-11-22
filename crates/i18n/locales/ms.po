@@ -4511,3 +4511,7 @@ msgstr "Pergi ke slaid"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Tamatkan pembentangan"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Pautan dalam sifat"

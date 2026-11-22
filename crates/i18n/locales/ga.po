@@ -4531,3 +4531,7 @@ msgstr "Téigh go sleamhnán"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Críochnaigh an láithreoireacht"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Naisc sna hairíonna"

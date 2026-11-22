@@ -1122,3 +1122,35 @@ fn canvases_are_among_a_notes_backlinks() {
     assert_eq!(s.run("canvas.backlinks", &json!({"path": "Other.md"})).unwrap()["canvases"], json!([]));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian 1.11: a property's value may be a Markdown link, `[text](Note.md)`, as well as a
+/// wikilink: it counts among the note's backlinks, follows a rename, and leads to its note.
+#[test]
+fn markdown_links_in_properties_lead_to_their_notes() {
+    let (dir, mut s) = temp_vault("markdown-props");
+    std::fs::write(dir.join("notes/B.md"), "b").unwrap();
+    std::fs::write(dir.join("notes/Near.md"), "n").unwrap();
+    let a = "---\nrelated: \"[Bee](B.md)\"\nmore:\n  - \"[[Near]]\"\n  - \"[x](../Gone.md)\"\n  - \"[site](https://example.com)\"\n  - plain\n---\nbody";
+    std::fs::write(dir.join("notes/A.md"), a).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("link.showBacklinks", &json!({"path": "notes/B.md"})).unwrap();
+    assert_eq!(r["backlinks"], json!(["notes/A.md"]));
+    let links =
+        |s: &mut Session| s.run("props.markdownLinks", &json!({"path": "notes/A.md"})).unwrap()["links"].clone();
+    assert_eq!(
+        links(&mut s),
+        json!([
+            {"key": "more", "value": "[[Near]]", "path": "notes/Near.md"},
+            {"key": "more", "value": "[x](../Gone.md)", "path": null},
+            {"key": "more", "value": "[site](https://example.com)", "path": null},
+            {"key": "related", "value": "[Bee](B.md)", "path": "notes/B.md"},
+        ])
+    );
+    // The open note's, as edited; then a rename rewrites the link in the property.
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    assert_eq!(s.run("props.markdownLinks", &json!({})).unwrap()["links"].as_array().map(Vec::len), Some(4));
+    s.run("file.rename", &json!({"from": "notes/B.md", "to": "notes/C.md"})).unwrap();
+    assert!(std::fs::read_to_string(dir.join("notes/A.md")).unwrap().contains("[Bee](C.md)"));
+    assert_eq!(links(&mut s)[3]["path"], json!("notes/C.md"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

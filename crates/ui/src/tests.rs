@@ -5338,3 +5338,24 @@ fn a_presentation_turns_its_pages_and_ends() {
     h.run();
     assert_eq!(slide(&h), None);
 }
+
+/// A property's value written as a Markdown link (Obsidian 1.11) opens its note, as a
+/// wikilink does.
+#[test]
+fn a_markdown_link_in_a_property_opens_its_note() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-props-mdlink-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("B.md"), "b").unwrap();
+    std::fs::write(dir.join("A.md"), "---\nsee: \"[the other](B.md)\"\n---\nbody\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Open link").click();
+    h.run();
+    assert_eq!(h.state().session.tab.path.as_deref().and_then(|p| p.file_name()?.to_str()), Some("B.md"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

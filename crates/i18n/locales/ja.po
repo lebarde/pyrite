@@ -4501,3 +4501,7 @@ msgstr "スライドへ移動"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "プレゼンテーションを終了"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "プロパティ内のリンク"

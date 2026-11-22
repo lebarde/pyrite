@@ -4524,3 +4524,7 @@ msgstr "Μετάβαση σε διαφάνεια"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Τέλος παρουσίασης"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Σύνδεσμοι στις ιδιότητες"

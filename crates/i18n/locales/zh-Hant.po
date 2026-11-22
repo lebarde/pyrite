@@ -4499,3 +4499,7 @@ msgstr "前往投影片"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "結束簡報"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "屬性中的連結"

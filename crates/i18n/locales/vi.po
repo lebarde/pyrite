@@ -4509,3 +4509,7 @@ msgstr "Đi tới trang chiếu"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Kết thúc trình chiếu"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Liên kết trong thuộc tính"

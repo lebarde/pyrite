@@ -4518,3 +4518,7 @@ msgstr "Fara á glæru"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Ljúka kynningu"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Tenglar í eiginleikum"

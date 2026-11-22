@@ -4521,3 +4521,7 @@ msgstr "Към слайд"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Край на презентацията"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Връзки в свойствата"

@@ -4523,3 +4523,7 @@ msgstr "Pumunta sa slide"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Tapusin ang presentasyon"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Mga link sa mga property"

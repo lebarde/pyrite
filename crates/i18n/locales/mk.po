@@ -4519,3 +4519,7 @@ msgstr "Оди на слајд"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Заврши ја презентацијата"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Врски во својствата"

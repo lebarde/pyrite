@@ -4521,3 +4521,7 @@ msgstr "Mergi la diapozitiv"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Încheie prezentarea"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Legături în proprietăți"

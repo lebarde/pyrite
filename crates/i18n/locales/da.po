@@ -4512,3 +4512,7 @@ msgstr "Gå til dias"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Afslut præsentation"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Links i egenskaber"

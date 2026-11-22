@@ -4500,3 +4500,7 @@ msgstr "슬라이드로 이동"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "프레젠테이션 종료"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "속성의 링크"

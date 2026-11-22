@@ -4523,3 +4523,7 @@ msgstr "Op Folie goen"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Presentatioun ofschléissen"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Linken an den Eegenschaften"

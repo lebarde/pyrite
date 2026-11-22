@@ -4522,3 +4522,7 @@ msgstr "Pojdi na prosojnico"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Končaj predstavitev"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Povezave v lastnostih"

@@ -4527,3 +4527,7 @@ msgstr "Mur għas-slajd"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Temm il-preżentazzjoni"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Links fil-proprjetajiet"

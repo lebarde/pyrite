@@ -4514,3 +4514,7 @@ msgstr "Mine slaidile"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Lõpeta esitlus"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Lingid omadustes"

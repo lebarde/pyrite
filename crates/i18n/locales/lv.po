@@ -4520,3 +4520,7 @@ msgstr "Pāriet uz slaidu"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Beigt prezentāciju"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Saites rekvizītos"

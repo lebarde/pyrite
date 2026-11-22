@@ -4515,3 +4515,7 @@ msgstr "Slayta git"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Sunumu bitir"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Özelliklerdeki bağlantılar"

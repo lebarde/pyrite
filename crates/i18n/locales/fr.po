@@ -4620,3 +4620,7 @@ msgstr "Aller à la diapositive"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Terminer la présentation"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Liens dans les propriétés"

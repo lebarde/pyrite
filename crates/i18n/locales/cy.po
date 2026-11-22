@@ -4532,3 +4532,7 @@ msgstr "Mynd i sleid"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Gorffen y cyflwyniad"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Dolenni yn y priodweddau"

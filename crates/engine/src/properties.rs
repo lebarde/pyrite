@@ -7,7 +7,7 @@
 use std::collections::BTreeMap;
 use std::path::Path;
 
-use pyrite_model::{Document, PropValue};
+use pyrite_model::{Document, PropValue, VaultPath};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -163,6 +163,26 @@ impl Session {
             })
             .collect()
     }
+}
+
+/// The note a property's value (or a list's item) links to: `[[Note]]`, or `[text](Note.md)`
+/// as Obsidian 1.11 reads it too, alone in the value; a link in `source` is read from its
+/// folder. `None`: no link, a link to nothing, a web address or an embed.
+pub fn linked_note(s: &Session, source: Option<&VaultPath>, value: &str) -> Option<VaultPath> {
+    let value = value.trim();
+    if let Some(inner) = value.strip_prefix("[[").and_then(|v| v.strip_suffix("]]")) {
+        let target = inner.split(['|', '#']).next()?;
+        let target = source.map_or_else(|| target.to_string(), |from| s.graph.wiki_target(from, target));
+        return s.graph.resolve(&target).cloned();
+    }
+    // One Markdown link, the whole value (its range is its path's).
+    let links = pyrite_formats::markdown_link_spans(value);
+    let [link] = links.as_slice() else { return None };
+    if !(value.starts_with('[') && value.ends_with(')')) {
+        return None;
+    }
+    let path = source.map_or_else(|| link.path.clone(), |from| s.graph.markdown_target(from, &link.path).0);
+    s.graph.resolve(&path).cloned()
 }
 
 /// Read a vault's types: its own list, else the one it carries from Obsidian.

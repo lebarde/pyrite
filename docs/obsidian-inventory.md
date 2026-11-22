@@ -48,7 +48,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | The properties folded | done (2026-11-20): their heading folds them, per tab | `props.toggleFold` | done |
 | An alias added | done (2026-11-20) | `props.addAlias` | done |
 | The properties cleared | done (2026-11-20) | `props.clear` | done |
-| Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | deleted everywhere: done (a right click on its ×); Markdown links absent | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
+| Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | done: deleted everywhere (a right click on its ×); Markdown links (2026-11-22: indexed and renamed with the note already, now opened from the properties too, listed by `props.markdownLinks`) | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
 | A heading's section extracted to a note | done (the heading at or above the caret; a name taken gets a number) | `file.extractHeading` | S |
 | A file opened from outside the vault | absent | `file.openOutside` | M |
 | The vault's trash shown | done (2026-11-21): the folder deleted files go to, in the system's file manager (the vault's `.trash` or the system's trash) | `files.showTrash` | done |

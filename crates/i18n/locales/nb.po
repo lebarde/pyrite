@@ -4513,3 +4513,7 @@ msgstr "Gå til lysbilde"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Avslutt presentasjon"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Lenker i egenskaper"

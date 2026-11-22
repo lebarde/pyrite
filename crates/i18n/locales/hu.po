@@ -4519,3 +4519,7 @@ msgstr "Ugrás diára"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "Bemutató befejezése"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "Hivatkozások a tulajdonságokban"

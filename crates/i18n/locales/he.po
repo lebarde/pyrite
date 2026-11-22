@@ -4506,3 +4506,7 @@ msgstr "מעבר לשקופית"
 #: label slides.stop
 msgid "End Presentation"
 msgstr "סיום המצגת"
+
+#: label props.markdownLinks
+msgid "Links in Properties"
+msgstr "קישורים במאפיינים"

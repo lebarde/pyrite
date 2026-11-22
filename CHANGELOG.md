@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-22 | On a narrow window the command palette and the Quick Switcher sit at the bottom, as Obsidian's on a phone (#35, M14): over the keyboard, their field under the list, where the thumb is. Their rows are named for screen readers |
 | 2026-11-22 | On a touch screen, an empty tab offers what Obsidian's does on a phone (#35, M36): a new note, a new base, a new canvas, Go to file |
 | 2026-11-22 | A phone's navigation, as Obsidian's (#35, M1): a pill floating over the foot of the note with Back, Forward, the Quick Switcher, New Tab, the tabs and ≡ (the ribbon's buttons as a menu), hidden while the keyboard shows; off (Settings › Toolbars › Floating navigation, `appearance.toggleFloatingNavigation`), a bar across the bottom. Themes style it as `navbar` |
 | 2026-11-22 | The quick action, as in Obsidian on a phone (#35, M3): pulling a note down from its top runs a command, the command palette at first; Settings › Toolbars › Quick action chooses another (`appearance.setQuickAction`) |

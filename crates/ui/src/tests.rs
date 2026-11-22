@@ -5145,6 +5145,26 @@ fn a_list_of_commands_is_ordered_from_the_settings() {
 }
 
 /// On a narrow window (#32), the title bar shows the note's title and, as Obsidian on a phone,
+/// On a narrow window the palette is at the bottom, as Obsidian's on a phone (#35, M14): its
+/// field under the list, the width of the window.
+#[test]
+fn a_narrow_window_has_the_palette_at_the_bottom() {
+    let (dir, mut s) = vault("palette-bottom");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    let field = h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().rect();
+    assert!(field.bottom() > 700.0, "at the bottom: {field:?}");
+    assert!(field.width() > 300.0, "the window's width: {field:?}");
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("open graph");
+    h.run();
+    let row = h.get_all_by_label_contains("Open Graph").last().unwrap().rect();
+    assert!(row.bottom() <= field.top(), "the list above the field: {row:?} {field:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A narrow window's navigation (#35, M1), as Obsidian's on a phone: back, forward, the Quick
 /// Switcher, a new tab, the tabs and the ribbon's menu, in a pill over the foot of the note
 /// (not in the title bar); hidden while the keyboard shows; a bar at the bottom when Floating

@@ -64,6 +64,10 @@ pub(crate) const SEARCHED_ONLY: &[&str] = pyrite_engine::hotkeys::KEY_LOCATIONS;
 const WIDTH: f32 = 560.0;
 const TOP: f32 = 60.0;
 const LIST_HEIGHT: f32 = 360.0;
+/// On a narrow window: between the palette and the window's edges.
+const PHONE_MARGIN: f32 = 8.0;
+/// On a narrow window: the room the palette leaves above it, and its field takes.
+const PHONE_ROOM: f32 = 140.0;
 /// Between a row's icon and its label, and its label and where the command lives.
 const ICON_GAP: f32 = 8.0;
 const LOCATION_GAP: f32 = 12.0;
@@ -418,19 +422,37 @@ impl App {
     }
 
     /// The window: the field, then the rows. The row clicked, if any.
+    /// Under the top of the window; on a narrow one (a phone's, #35, M14), as Obsidian's: at the
+    /// bottom, over the keyboard, its field under the list, where the thumb is.
     fn palette_window(&mut self, ctx: &egui::Context, pal: &mut Palette, items: &[Item]) -> Option<usize> {
         let mut clicked = None;
+        let phone = self.compact;
+        let room = ctx.content_rect();
+        let (width, anchor) = if phone {
+            let width = (room.width() - 2.0 * PHONE_MARGIN).max(120.0);
+            (width, (Align2::CENTER_BOTTOM, egui::vec2(0.0, -PHONE_MARGIN)))
+        } else {
+            (WIDTH, (Align2::CENTER_TOP, egui::vec2(0.0, TOP)))
+        };
+        // The list takes what the window leaves it, the field and margins aside.
+        let list = if phone { LIST_HEIGHT.min(room.height() - PHONE_ROOM).max(80.0) } else { LIST_HEIGHT };
         egui::Window::new(tr("Commands"))
             .title_bar(false)
             .collapsible(false)
             .resizable(false)
-            .default_width(WIDTH)
-            .min_width(WIDTH)
-            .anchor(Align2::CENTER_TOP, [0.0, TOP])
+            .default_width(width)
+            .min_width(width)
+            .max_width(width)
+            .anchor(anchor.0, anchor.1)
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    self.palette_field(ui, pal);
-                    clicked = self.palette_rows(ui, pal, items);
+                    if phone {
+                        clicked = self.palette_rows(ui, pal, items, list);
+                        self.palette_field(ui, pal);
+                    } else {
+                        self.palette_field(ui, pal);
+                        clicked = self.palette_rows(ui, pal, items, list);
+                    }
                 })
             });
         clicked
@@ -460,10 +482,10 @@ impl App {
     /// Only the rows in view are drawn (the Quick Switcher lists every note: 20,000 rows took
     /// 90 ms a frame); the others are skipped over by the height of the rows drawn, and the
     /// selected row is always drawn so it can be scrolled to.
-    fn palette_rows(&mut self, ui: &mut egui::Ui, pal: &Palette, items: &[Item]) -> Option<usize> {
+    fn palette_rows(&mut self, ui: &mut egui::Ui, pal: &Palette, items: &[Item], height: f32) -> Option<usize> {
         let mut clicked = None;
         let mut pitch: Option<f32> = None;
-        egui::ScrollArea::vertical().max_height(LIST_HEIGHT).show_viewport(ui, |ui, view| {
+        egui::ScrollArea::vertical().max_height(height).show_viewport(ui, |ui, view| {
             let mut skipped = 0.0f32;
             let mut y = 0.0f32;
             for (idx, item) in items.iter().enumerate() {
@@ -508,6 +530,11 @@ impl App {
         let (pad, border) = (base.padding, base.border_width);
         let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
         let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), h), Sense::click());
+        // Named, for a screen reader: the row's label, selected or not.
+        let label = item.label.clone();
+        resp.widget_info(|| {
+            egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, item.enabled, selected, &label)
+        });
         let style = item_style(&mut self.look, selected, resp.hovered(), item.enabled);
         look::paint_box(ui.painter(), rect, &style);
         let inner = egui::Rect::from_min_max(

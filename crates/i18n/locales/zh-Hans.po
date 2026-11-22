@@ -5053,3 +5053,15 @@ msgstr "在手机上，从笔记顶部向下拉会运行此命令"
 #: crates/ui
 msgid "Choose another command…"
 msgstr "选择其他命令…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "切换浮动导航"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "浮动导航"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "在手机上，导航按钮浮在笔记上方；关闭时，它们位于底部栏中"

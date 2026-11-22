@@ -5079,3 +5079,15 @@ msgstr "Op engem Telefon féiert d'Notiz vun hirem Ufank erof zéien dëse Befeh
 #: crates/ui
 msgid "Choose another command…"
 msgstr "En anere Befehl wielen…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Schwiewend Navigatioun un/aus"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Schwiewend Navigatioun"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Op engem Telefon schwiewen d'Navigatiounsknäppercher iwwer der Notiz; aus, sinn se an enger Leescht ënnen"

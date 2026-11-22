@@ -53,7 +53,7 @@ fn borders(ctx: &egui::Context, r: &egui::Response, s: &ComputedStyle) {
 
 /// What panels have in common: no line of egui's own. `display: none` in the theme removes a
 /// panel: callers check `hidden` first.
-fn panel(p: egui::Panel) -> egui::Panel {
+pub(crate) fn panel(p: egui::Panel) -> egui::Panel {
     p.show_separator_line(false)
 }
 
@@ -93,6 +93,7 @@ impl App {
         if !focus {
             self.title_bar_place(ui, &ctx);
             self.status_bar(ui, &ctx);
+            self.docked_navbar(ui);
             if !self.compact {
                 self.ribbon(ui, &ctx);
                 self.side_panels(ui, &ctx);
@@ -101,6 +102,8 @@ impl App {
         let asks = self.panes(ui, &ctx, focus);
         if !focus && self.compact {
             self.drawers(&ctx);
+            let room = self.note_room.take();
+            self.floating_navbar(&ctx, room);
         }
         if let Some(rect) = self.title_rect {
             ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));

@@ -462,7 +462,12 @@ fn toolbars_section(s: &Session) -> Value {
         o.insert("single".into(), json!(true));
         o.insert("param".into(), json!("command"));
     }
-    json!({"id": "toolbars", "label": "Toolbars", "settings": [ribbon, toolbar, quick]})
+    let floating = json!({
+        "id": "floatingNavigation", "label": "Floating navigation",
+        "doc": "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom",
+        "kind": "toggle", "value": a.floating_nav, "command": "appearance.toggleFloatingNavigation", "param": "value",
+    });
+    json!({"id": "toolbars", "label": "Toolbars", "settings": [floating, ribbon, toolbar, quick]})
 }
 
 /// The commands pinned at the top of the palette.

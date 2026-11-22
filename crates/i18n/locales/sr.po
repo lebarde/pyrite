@@ -5078,3 +5078,15 @@ msgstr "На телефону повлачење белешке надоле о�
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Изабери другу команду…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Укључи/искључи плутајућу навигацију"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Плутајућа навигација"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "На телефону дугмад за навигацију лебде изнад белешке; искључено — налазе се у траци на дну"

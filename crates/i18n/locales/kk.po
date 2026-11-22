@@ -5072,3 +5072,15 @@ msgstr "Телефонда жазбаны басынан төмен тартқа
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Басқа команданы таңдау…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Қалқымалы навигацияны ауыстыру"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Қалқымалы навигация"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Телефонда навигация түймелері жазбаның үстінде қалқып тұрады; өшірулі болса, төменгі жолақта тұрады"

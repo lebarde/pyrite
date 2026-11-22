@@ -5174,3 +5174,15 @@ msgstr "Su un telefono, trascinare la nota verso il basso dal suo inizio esegue 
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Scegli un altro comando…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Attiva/disattiva navigazione mobile"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Navigazione mobile"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Su un telefono, i pulsanti di navigazione fluttuano sopra la nota; disattivato, stanno in una barra in basso"

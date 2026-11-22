@@ -5065,3 +5065,15 @@ msgstr "Pada telefon, menarik nota ke bawah dari permulaannya menjalankan arahan
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Pilih arahan lain…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Togol navigasi terapung"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Navigasi terapung"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Pada telefon, butang navigasi terapung di atas nota; jika dimatikan, butang berada dalam bar di bawah"

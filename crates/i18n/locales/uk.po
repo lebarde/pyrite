@@ -5077,3 +5077,15 @@ msgstr "На телефоні, якщо потягнути нотатку вни
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Вибрати іншу команду…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Перемкнути плаваючу навігацію"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Плаваюча навігація"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "На телефоні кнопки навігації плавають над нотаткою; якщо вимкнено, вони в панелі внизу"

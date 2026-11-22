@@ -28,6 +28,7 @@ app (:root, .theme-light | .theme-dark)
                                     item (.folder .note .action .section .is-active :hover) > span.hint
   statusbar > kbd, span.hint                                      shortcut hints: their keys, what they do
   notice                                                          a message a moment over the top (a phone's toast)
+  navbar (.floating .docked) > button (:hover :active :disabled)  a phone's navigation: a pill over the note, or a bar
   canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
                                                                   a canvas board
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)

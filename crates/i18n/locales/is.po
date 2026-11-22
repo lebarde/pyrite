@@ -5074,3 +5074,15 @@ msgstr "Í síma keyrir þessi skipun þegar minnispunkturinn er dreginn niður 
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Velja aðra skipun…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Kveikja/slökkva á fljótandi leiðsögn"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Fljótandi leiðsögn"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Í síma svífa leiðsagnarhnapparnir yfir minnispunktinum; ef slökkt eru þeir í stiku neðst"

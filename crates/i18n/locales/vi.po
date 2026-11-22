@@ -5063,3 +5063,15 @@ msgstr "Trên điện thoại, kéo ghi chú xuống từ đầu sẽ chạy l�
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Chọn lệnh khác…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Bật/tắt điều hướng nổi"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Điều hướng nổi"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Trên điện thoại, các nút điều hướng nổi trên ghi chú; khi tắt, chúng nằm trong thanh ở dưới cùng"

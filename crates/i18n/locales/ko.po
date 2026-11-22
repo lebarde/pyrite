@@ -5054,3 +5054,15 @@ msgstr "휴대폰에서 노트를 맨 위에서 아래로 당기면 이 명령�
 #: crates/ui
 msgid "Choose another command…"
 msgstr "다른 명령 선택…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "플로팅 탐색 전환"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "플로팅 탐색"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "휴대폰에서 탐색 버튼이 노트 위에 떠 있습니다. 끄면 아래쪽 막대에 놓입니다"

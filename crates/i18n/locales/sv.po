@@ -5074,3 +5074,15 @@ msgstr "På en telefon körs detta kommando när anteckningen dras ned från bö
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Välj ett annat kommando…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Växla flytande navigering"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Flytande navigering"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "På en telefon svävar navigeringsknapparna över anteckningen; av sitter de i ett fält längst ned"

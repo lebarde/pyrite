@@ -5076,3 +5076,15 @@ msgstr "Telefonoan, oharra hasieratik behera tiratzeak komando hau exekutatzen d
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Aukeratu beste komando bat…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Txandakatu nabigazio flotagarria"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Nabigazio flotagarria"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefonoan, nabigazio-botoiak oharraren gainean flotatzen dute; desaktibatuta, beheko barra batean daude"

@@ -5093,3 +5093,15 @@ msgstr "Ar fhón, ritheann an t-ordú seo nuair a tharraingítear an nóta síos
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Roghnaigh ordú eile…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Scoránaigh an nascleanúint ar snámh"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Nascleanúint ar snámh"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Ar fhón, bíonn na cnaipí nascleanúna ar snámh os cionn an nóta; múchta, bíonn siad i mbarra ag an mbun"

@@ -5074,3 +5074,15 @@ msgstr "Në telefon, tërheqja e shënimit poshtë nga fillimi i tij ekzekuton k
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Zgjidh një komandë tjetër…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Ndrysho navigimin pluskues"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Navigim pluskues"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Në telefon, butonat e navigimit pluskojnë mbi shënimin; të çaktivizuar, janë në një shirit poshtë"

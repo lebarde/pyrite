@@ -5076,3 +5076,15 @@ msgstr "En un telèfon, estirar la nota cap avall des del seu inici executa aque
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Tria una altra ordre…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Commuta la navegació flotant"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Navegació flotant"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "En un telèfon, els botons de navegació suren sobre la nota; desactivat, són en una barra a baix"

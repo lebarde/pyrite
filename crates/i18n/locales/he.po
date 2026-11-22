@@ -5064,3 +5064,15 @@ msgstr "בטלפון, משיכת הפתק למטה מתחילתו מפעילה �
 #: crates/ui
 msgid "Choose another command…"
 msgstr "בחירת פקודה אחרת…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "החלפת ניווט צף"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "ניווט צף"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "בטלפון, כפתורי הניווט צפים מעל הפתק; כשכבוי, הם בסרגל בתחתית"

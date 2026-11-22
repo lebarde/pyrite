@@ -70,6 +70,7 @@ impl App {
         ui: &mut egui::Ui,
         ctx: &egui::Context,
     ) -> (Option<graph::GraphAsk>, Option<&'static str>) {
+        self.note_room = Some(ui.available_rect_before_wrap());
         if self.session.tab.graph_view.is_some() {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }

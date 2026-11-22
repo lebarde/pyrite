@@ -68,7 +68,9 @@ impl App {
     pub(crate) fn title_room(&mut self, full: Rect) -> (f32, f32) {
         let v = self.title_ground(full);
         let b = self.title_side();
-        let lo = v.left() + self.road_left(full.height()) + 2.0 * (b + 2.0) + GAP;
+        // Back and forward, but on a narrow window (they are in the navigation bar).
+        let ways = if self.compact { 0.0 } else { 2.0 * (b + 2.0) };
+        let lo = v.left() + self.road_left(full.height()) + ways + GAP;
         let window = if self.frameless && !crate::mirror::window() { Self::window_buttons() } else { 0.0 };
         let hi = v.right() - window - (b + 4.0) - (b + 2.0) - GAP;
         if crate::mirror::window() { (v.left() + v.right() - hi, v.left() + v.right() - lo) } else { (lo, hi) }
@@ -181,9 +183,11 @@ impl App {
 
         // Back and forward through what the tab has shown (from the right, pointing right, in a
         // right-to-left window).
+        // On a narrow window they are in the navigation bar (`navbar`), as on a phone.
         let mut road = v.left() + self.road_left(h);
         let ways = if rtl { ["arrow-right", "arrow-left"] } else { ["arrow-left", "arrow-right"] };
-        for (id, icon) in [("nav.back", ways[0]), ("nav.forward", ways[1])] {
+        let ways_here = if self.compact { &[][..] } else { &[("nav.back", ways[0]), ("nav.forward", ways[1])][..] };
+        for &(id, icon) in ways_here {
             let r = flip(Rect::from_center_size(pos2(road + b / 2.0, mid), Vec2::splat(b)));
             if self.title_button(ui, r, id, Some(icon), &[]) {
                 self.run(id, json!({}));
@@ -235,7 +239,7 @@ impl App {
         let layout = self.main_panes();
         let mut asked = None;
         if self.compact {
-            asked = self.tab_list(ui, Rect::from_x_y_ranges(lo..=hi, full.y_range()));
+            self.phone_title(ui, Rect::from_x_y_ranges(lo..=hi, full.y_range()));
         }
         for (pane_id, x0, x1) in self.top_strips.clone() {
             let (x0, x1) = (x0.max(lo), x1.min(hi));
@@ -255,30 +259,37 @@ impl App {
         }
     }
 
-    /// A narrow window's tabs, in `room` of the title bar, as Obsidian's on a phone: the
-    /// active tab's title, then a button with the number of tabs (`workspace.tabs`'s label),
-    /// which lists them: a touch goes to one, its cross closes it, New Tab opens one.
-    fn tab_list(&mut self, ui: &mut egui::Ui, room: Rect) -> Option<tabs::TabAsk> {
+    /// A narrow window's title, in `room` of the title bar, as Obsidian's on a phone: the
+    /// active tab's (its tabs are listed from the navigation bar, [`Self::tabs_button`]).
+    fn phone_title(&mut self, ui: &mut egui::Ui, room: Rect) {
         let open = crate::tabs::shown_tabs(&self.session);
-        let b = self.title_side();
-        let button = Rect::from_center_size(pos2(room.right() - b / 2.0, room.center().y), Vec2::splat(b));
         let tab_style = self.look.style(&[tabs::TABBAR, Node::with("tab", &["is-active"])]);
         let title = open.iter().find(|t| t.active).map(|t| t.title.clone()).unwrap_or_default();
-        let title_rect = Rect::from_x_y_ranges(room.left()..=(button.left() - GAP), room.y_range());
-        if title_rect.width() > 0.0 {
+        if room.width() > 0.0 {
             let text = egui::RichText::new(title).font(self.look.font(&tab_style)).color(look::color(tab_style.color));
             ui.scope_builder(
-                egui::UiBuilder::new().max_rect(title_rect).layout(egui::Layout::left_to_right(egui::Align::Center)),
+                egui::UiBuilder::new().max_rect(room).layout(egui::Layout::left_to_right(egui::Align::Center)),
                 |ui| ui.add(egui::Label::new(text).truncate().selectable(false)),
             );
         }
+    }
 
+    /// A button at `button` in `bar` with the number of tabs (`workspace.tabs`'s label), as
+    /// Obsidian's on a phone, which lists them: a touch goes to one, its cross closes it, New
+    /// Tab opens one. The list is at least `width` wide.
+    pub(crate) fn tabs_button(
+        &mut self,
+        ui: &mut egui::Ui,
+        button: Rect,
+        bar: Node<'static>,
+        width: f32,
+    ) -> Option<tabs::TabAsk> {
+        let open = crate::tabs::shown_tabs(&self.session);
         let label = self.session.registry().get("workspace.tabs").map(|c| tr(c.label)).unwrap_or_default();
         let resp = ui.interact(button, ui.id().with("tab-list"), Sense::click());
-        self.title_taken.push(button);
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
         let state = if resp.hovered() { State::HOVER } else { 0 };
-        let style = self.look.style(&[TITLEBAR, Node::new("button").state(state)]);
+        let style = self.look.style(&[bar, Node::new("button").state(state)]);
         look::paint_box(ui.painter(), button, &style);
         // The count in a rounded square, as on a phone.
         let ink = look::tint(style.color, &style);
@@ -291,7 +302,7 @@ impl App {
         let row = self.look.target(BUTTON);
         let close = tr("Close");
         let new_tab = self.session.registry().get("workspace.newTab").map(|c| tr(c.label)).unwrap_or_default();
-        egui::Popup::menu(&resp).width(room.width().max(240.0)).show(|ui| {
+        egui::Popup::menu(&resp).width(width.max(240.0)).show(|ui| {
             for (i, t) in open.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let room = ui.available_width() - row - ui.spacing().item_spacing.x;

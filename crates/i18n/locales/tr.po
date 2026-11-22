@@ -5071,3 +5071,15 @@ msgstr "Telefonda notu başından aşağı çekmek bu komutu çalıştırır"
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Başka bir komut seç…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Kayan gezinmeyi aç/kapat"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Kayan gezinme"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefonda gezinme düğmeleri notun üzerinde süzülür; kapalıyken alttaki bir çubukta durur"

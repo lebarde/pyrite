@@ -88,7 +88,7 @@ pub const NODES: &[NodeDef] = &[
         "button",
         &["is-active", "close", "table-add"],
         &["hover", "active", "disabled"],
-        &["titlebar", "toolbar", "formatbar", "tabbar", "tab", "sidebar", "editor"],
+        &["titlebar", "toolbar", "formatbar", "navbar", "tabbar", "tab", "sidebar", "editor"],
         "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown), a table's `+` in the note (`.table-add`: a row under it, a column at its right)",
     ),
     node(
@@ -236,6 +236,13 @@ pub const NODES: &[NodeDef] = &[
         "a place a PDF's search found, over its page (`.is-current`: the one shown)",
     ),
     node("statusbar", &[], &[], &["app"], "the bar at the bottom: word count, view, last message"),
+    node(
+        "navbar",
+        &["floating", "docked"],
+        &[],
+        &["app"],
+        "a phone's navigation buttons: a pill over the note (`.floating`), or a bar at the bottom (`.docked`)",
+    ),
     node(
         "notice",
         &[],

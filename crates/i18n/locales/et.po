@@ -5070,3 +5070,15 @@ msgstr "Telefonis käivitab märkme algusest alla tõmbamine selle käsu"
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Vali teine käsk…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Lülita ujuv navigeerimine sisse/välja"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Ujuv navigeerimine"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefonis hõljuvad navigeerimisnupud märkme kohal; välja lülitatuna on need all ribal"

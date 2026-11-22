@@ -5082,3 +5082,15 @@ msgstr "على الهاتف، سحب الملاحظة إلى الأسفل من �
 #: crates/ui
 msgid "Choose another command…"
 msgstr "اختيار أمر آخر…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "تبديل التنقل العائم"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "التنقل العائم"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "على الهاتف، تطفو أزرار التنقل فوق الملاحظة؛ عند الإيقاف تكون في شريط بالأسفل"

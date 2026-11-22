@@ -5074,3 +5074,15 @@ msgstr "Հեռախոսում նշումը սկզբից ներքև քաշելը �
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Ընտրել այլ հրաման…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Փոխարկել լողացող նավարկումը"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Լողացող նավարկում"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Հեռախոսում նավարկման կոճակները լողում են նշման վրա․ անջատված՝ դրանք ներքևի գոտում են"

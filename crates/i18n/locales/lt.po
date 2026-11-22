@@ -5079,3 +5079,15 @@ msgstr "Telefone patraukus užrašą žemyn nuo pradžios vykdoma ši komanda"
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Pasirinkti kitą komandą…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Perjungti slankiąją naršyklę"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Slankioji naršymo juosta"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefone naršymo mygtukai plūduriuoja virš užrašo; išjungus jie yra juostoje apačioje"

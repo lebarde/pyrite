@@ -5179,3 +5179,15 @@ msgstr "Auf einem Telefon führt das Herunterziehen der Notiz von ihrem Anfang d
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Anderen Befehl wählen…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Schwebende Navigation umschalten"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Schwebende Navigation"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Auf einem Telefon schweben die Navigationsschaltflächen über der Notiz; aus, liegen sie in einer Leiste unten"

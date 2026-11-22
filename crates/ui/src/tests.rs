@@ -5144,6 +5144,47 @@ fn a_list_of_commands_is_ordered_from_the_settings() {
 }
 
 /// On a narrow window (#32), the title bar shows the note's title and, as Obsidian on a phone,
+/// A narrow window's navigation (#35, M1), as Obsidian's on a phone: back, forward, the Quick
+/// Switcher, a new tab, the tabs and the ribbon's menu, in a pill over the foot of the note
+/// (not in the title bar); hidden while the keyboard shows; a bar at the bottom when Floating
+/// navigation is off.
+#[test]
+fn a_narrow_window_has_its_navigation_at_the_bottom() {
+    let (dir, mut s) = vault("navbar");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let back = h.get_by_label("Navigate Back").rect();
+    assert!(back.center().y > 600.0, "at the bottom: {back:?}");
+    for label in ["Navigate Forward", "Open Quick Switcher", "New Tab", "List Tabs", "Ribbon"] {
+        let y = h.get_by_label(label).rect().center().y;
+        assert!((y - back.center().y).abs() < 1.0, "{label} in the same row");
+    }
+    h.get_by_label("Navigate Back").click();
+    h.run();
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("A.md")));
+    // The ribbon's menu runs its buttons.
+    h.get_by_label("Ribbon").click();
+    h.run();
+    h.get_by_label("Open Command Palette").click();
+    h.run();
+    assert!(h.state().palette.is_some());
+    h.key_press(Key::Escape);
+    h.run();
+    // The keyboard takes the room.
+    h.state_mut().soft_keyboard_shown(true);
+    h.run();
+    assert!(h.query_by_label("Navigate Back").is_none());
+    h.state_mut().soft_keyboard_shown(false);
+    // Docked: a bar across the bottom.
+    h.state_mut().session.run("appearance.toggleFloatingNavigation", &json!({"value": false})).unwrap();
+    h.run();
+    let (back, ribbon) = (h.get_by_label("Navigate Back").rect(), h.get_by_label("Ribbon").rect());
+    assert!(back.left() < 60.0 && ribbon.right() > 340.0, "across the width: {back:?} {ribbon:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// a button with the number of tabs: it lists them, to go to one, close one or open a new one.
 #[test]
 fn a_narrow_window_lists_its_tabs_from_a_button() {
@@ -5164,7 +5205,8 @@ fn a_narrow_window_lists_its_tabs_from_a_button() {
     assert!(shows(&h, "A.md"));
     h.get_by_label("List Tabs").click();
     h.run();
-    h.get_by_label("New Tab").click();
+    // The list's own, over the navigation bar's.
+    h.get_all_by_label("New Tab").last().unwrap().click();
     h.run();
     assert_eq!(h.state().session.tabs().len(), 3);
     // Back to a note: the new tab's own Close button goes.

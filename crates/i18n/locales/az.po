@@ -5070,3 +5070,15 @@ msgstr "Telefonda qeydi əvvəlindən aşağı çəkmək bu əmri işə salır"
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Başqa əmr seç…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Üzən naviqasiyanı dəyiş"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Üzən naviqasiya"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefonda naviqasiya düymələri qeydin üzərində üzür; söndürüldükdə aşağıdakı paneldə olur"

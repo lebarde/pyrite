@@ -5080,3 +5080,15 @@ msgstr "Σε τηλέφωνο, το τράβηγμα της σημείωσης �
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Επιλογή άλλης εντολής…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Εναλλαγή αιωρούμενης πλοήγησης"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Αιωρούμενη πλοήγηση"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Σε τηλέφωνο, τα κουμπιά πλοήγησης αιωρούνται πάνω από τη σημείωση· απενεργοποιημένη, βρίσκονται σε μια γραμμή κάτω"

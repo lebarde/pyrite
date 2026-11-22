@@ -5075,3 +5075,15 @@ msgstr "На телефон, влечењето на белешката надо
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Избери друга команда…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Вклучи/исклучи лебдечка навигација"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Лебдечка навигација"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "На телефон копчињата за навигација лебдат над белешката; исклучено — се во лента долу"

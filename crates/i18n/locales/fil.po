@@ -5079,3 +5079,15 @@ msgstr "Sa telepono, ang paghila pababa sa tala mula sa simula nito ay nagpapata
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Pumili ng ibang command…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "I-toggle ang lumulutang na nabigasyon"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Lumulutang na nabigasyon"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Sa telepono, lumulutang ang mga button ng nabigasyon sa ibabaw ng tala; kapag naka-off, nasa bar sa ibaba ang mga ito"

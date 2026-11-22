@@ -395,6 +395,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the phone's toolbar over the keyboard, left to right (a narrow window's formatting bar): `items`, command ids among `all`, which the answer lists (those with an icon that need nothing more, or ask for it). Without `items`, the answer only; the window opens the settings at the list")
             .example(r#"{"items": ["edit.undo", "edit.redo", "format.bold", "format.italic"]}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.toggleFloatingNavigation", "Toggle Floating Navigation", "Settings › Toolbars", toggle_floating_nav)
+            .note("on a phone, the navigation buttons (back, forward, Quick Switcher, new tab, the tabs, the ribbon's menu) float over the note, hidden while the keyboard shows; off, they sit in a bar at the bottom")
+            .example(r#"{"value": false}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setQuickAction", "Configure Quick Action", "Settings › Toolbars", set_quick_action)
             .shows(Shows::SettingsAt("quickAction"))
             .note("what pulling the note down from its top runs, on a touch screen (the command palette at first): `command`, a command the palette offers that needs nothing more, or asks for it. Without `command`, the answer only; the window opens the settings at it")
@@ -553,6 +557,11 @@ fn set_mobile_toolbar(s: &mut Session, v: SetCommands) -> CmdResult {
     let all: Vec<&str> = s.registry().all().iter().filter(|spec| fits_toolbar(spec)).map(|spec| spec.id).collect();
     let answer = json!({"items": s.appearance.toolbar_items, "all": all});
     if v.items.is_none() { Ok(answer) } else { done(s, answer) }
+}
+
+fn toggle_floating_nav(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.floating_nav = v.value.unwrap_or(!s.appearance.floating_nav);
+    done(s, json!({"floatingNavigation": s.appearance.floating_nav}))
 }
 
 /// Whether a command can be the quick action: the palette offers it, and it needs nothing

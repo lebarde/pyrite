@@ -47,6 +47,7 @@ pub mod media;
 pub mod menu;
 pub mod mermaid;
 mod mirror;
+mod navbar;
 pub mod panels;
 pub mod params;
 pub mod props;
@@ -203,6 +204,9 @@ pub struct App {
     swipe: swipe::Swipe,
     /// A message shown over the top of the window until a time (`now`), as a phone's toast.
     notice: Option<(String, f64)>,
+    /// Where the active pane showed its content at this frame: the phone's navigation floats
+    /// over its foot.
+    note_room: Option<egui::Rect>,
     /// Whether the window had the focus at the last frame (getting it back checks the vault
     /// for changes made by other programs).
     focused: bool,
@@ -318,6 +322,7 @@ impl App {
             drawers_open: (false, false),
             swipe: swipe::Swipe::default(),
             notice: None,
+            note_room: None,
             focused: true,
             control: None,
             frameless: false,

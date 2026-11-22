@@ -532,6 +532,8 @@ pub const ICONS: &[(&str, &str)] = &[
     // A speech bubble with two ticks.
     ("callout-quote", "M4 5h16v11H11l-4 4v-4H4z M9 8.5v3 M12.5 8.5v3"),
     // A callout's fold: open (down) or folded (right).
+    // A menu: three lines.
+    ("menu", "M4 6h16 M4 12h16 M4 18h16"),
     ("chevron-down", "M6 9l6 6 6-6"),
     ("chevron-right", "M9 6l6 6-6 6"),
     // Back up to a footnote's reference.
@@ -776,6 +778,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setMobileToolbar" => "settings",
         "workspace.setPinnedCommands" => "pin",
         "appearance.setQuickAction" => "chevrons-down",
+        "appearance.toggleFloatingNavigation" => "arrow-left",
         "appearance.setFrame" => "window-maximize",
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",

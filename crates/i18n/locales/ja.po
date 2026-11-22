@@ -5055,3 +5055,15 @@ msgstr "スマートフォンでノートを先頭から下に引くと、この
 #: crates/ui
 msgid "Choose another command…"
 msgstr "別のコマンドを選ぶ…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "フローティングナビゲーションの切り替え"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "フローティングナビゲーション"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "スマートフォンでナビゲーションボタンがノートの上に浮かびます。オフにすると下部のバーに並びます"

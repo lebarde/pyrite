@@ -5075,3 +5075,15 @@ msgstr "Telefonon a jegyzet elejétől lefelé húzása ezt a parancsot futtatja
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Másik parancs választása…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Lebegő navigáció be/ki"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Lebegő navigáció"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Telefonon a navigációs gombok a jegyzet fölött lebegnek; kikapcsolva egy alsó sávban vannak"

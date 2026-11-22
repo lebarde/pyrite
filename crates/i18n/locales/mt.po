@@ -5087,3 +5087,15 @@ msgstr "Fuq telefon, meta tiġbed in-nota 'l isfel mill-bidu tagħha jaħdem dan
 #: crates/ui
 msgid "Choose another command…"
 msgstr "Agħżel kmand ieħor…"
+
+#: crates/ui
+msgid "Toggle Floating Navigation"
+msgstr "Ibdel in-navigazzjoni li tgħum"
+
+#: crates/ui
+msgid "Floating navigation"
+msgstr "Navigazzjoni li tgħum"
+
+#: crates/ui
+msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
+msgstr "Fuq telefon, il-buttuni tan-navigazzjoni jgħumu fuq in-nota; mitfija, ikunu fi strixxa isfel"

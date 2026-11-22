@@ -1,6 +1,6 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-20 · **Change:** minor (the target moved to Obsidian 1.15.1) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-11-22 · **Change:** minor (the owner's request: side panels by a swipe) · **Target:** Obsidian 1.15.1
 
 **Stage: alpha** (version 0.6.0, validated by the owner on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
@@ -34,7 +34,7 @@ The parity percentage is not part of the gate: it counts features, whatever thei
 
 [`docs/gaps.md`](docs/gaps.md) is the ranked list and decides. In short (the order is the agent's proposal, not confirmed by the owner):
 
-1. The owner's bugs ([`bugs/`](bugs/)).
+1. The owner's bugs ([`bugs/`](bugs/)) and requests: the side panels opened and closed by a swipe of the finger, on Android and in the desktop app on a touch screen (2026-11-22, #35 [M42](docs/obsidian-mobile.md)).
 2. What is left of earlier work: platforms and packaging (#10), PDF export (#13), the code review (#23).
 3. Milestone P, the widened catalog: editing (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
 4. Bases (#24), which Obsidian gained after 1.8.10: done on 2026-11-10 but for the map view.

@@ -53,6 +53,7 @@ Status: open unless said.
 | M39 | Deleted files on mobile | `.trash` (default) / Delete permanently | hide "system trash" on Android | S | 3 |
 | M40 | Mobile commands | Toggle keyboard, Focus on editor, Configure quick action, Configure mobile toolbar, Share | absent | S | 2 |
 | M41 | A plugin turned on adds its ribbon button | Unique note, recorder, workspaces, random note | to check | S | 3 |
+| M42 | Side panels by a swipe (owner's request, 2026-11-22) | A finger swiped right over the note opens the left drawer, left the right one; swiped back, it closes (see *Mobile ergonomics* 3) | drawers open by their buttons only. Wanted on Android, and in the desktop app on a touch screen (its side panels, docked or drawers) | M | 1 |
 
 ## Commands seen in Obsidian 1.15.1's hotkey list and believed absent from Pyrite
 

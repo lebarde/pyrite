@@ -5089,3 +5089,15 @@ msgstr "Плаваюча навігація"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "На телефоні кнопки навігації плавають над нотаткою; якщо вимкнено, вони в панелі внизу"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Перемкнути швидке налаштування розміру шрифту"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Швидке налаштування розміру шрифту"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+коліщатко або зведення двох пальців над нотаткою змінює розмір її тексту"

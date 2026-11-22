@@ -5085,3 +5085,15 @@ msgstr "Navegación flotante"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Nun teléfono, os botóns de navegación flotan sobre a nota; desactivado, están nunha barra abaixo"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Alternar axuste rápido do tamaño da letra"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Axuste rápido do tamaño da letra"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+roda, ou beliscar con dous dedos, sobre unha nota cambia o tamaño do texto"

@@ -5091,3 +5091,15 @@ msgstr "Plutajuća navigacija"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Na telefonu gumbi za navigaciju lebde iznad bilješke; isključeno — nalaze se u traci na dnu"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Uključi/isključi brzu prilagodbu veličine fonta"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Brza prilagodba veličine fonta"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+kotačić ili stiskanje s dva prsta iznad bilješke mijenja veličinu teksta"

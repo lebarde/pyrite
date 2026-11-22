@@ -346,6 +346,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("one pixel from the size shown, within 8 to 48")
             .example(r#"{"step": "larger"}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.toggleQuickFontSize", "Toggle Quick Font Size Adjustment", "Settings › Appearance", toggle_quick_font_size)
+            .note("Ctrl+wheel, or two fingers pinched, over a note change its text's size a pixel at a time (`appearance.stepFontSize`)")
+            .example(r#"{"value": true}"#)
+            .keeps_document(),
         CommandSpec::new("app.zoomIn", "Zoom In", "Settings › Appearance", |s, _: NoParams| {
             zoom(s, zoom_step(s.appearance.zoom, true))
         })
@@ -557,6 +561,11 @@ fn set_mobile_toolbar(s: &mut Session, v: SetCommands) -> CmdResult {
     let all: Vec<&str> = s.registry().all().iter().filter(|spec| fits_toolbar(spec)).map(|spec| spec.id).collect();
     let answer = json!({"items": s.appearance.toolbar_items, "all": all});
     if v.items.is_none() { Ok(answer) } else { done(s, answer) }
+}
+
+fn toggle_quick_font_size(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.quick_font_size = v.value.unwrap_or(!s.appearance.quick_font_size);
+    done(s, json!({"quickFontSize": s.appearance.quick_font_size}))
 }
 
 fn toggle_floating_nav(s: &mut Session, v: Toggle) -> CmdResult {

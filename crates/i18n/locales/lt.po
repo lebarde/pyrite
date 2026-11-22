@@ -5091,3 +5091,15 @@ msgstr "Slankioji naršymo juosta"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Telefone naršymo mygtukai plūduriuoja virš užrašo; išjungus jie yra juostoje apačioje"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Perjungti greitą šrifto dydžio keitimą"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Greitas šrifto dydžio keitimas"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+ratukas arba suspaudimas dviem pirštais virš užrašo keičia teksto dydį"

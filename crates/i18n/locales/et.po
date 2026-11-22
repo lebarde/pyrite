@@ -5082,3 +5082,15 @@ msgstr "Ujuv navigeerimine"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Telefonis hõljuvad navigeerimisnupud märkme kohal; välja lülitatuna on need all ribal"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Lülita kiire fondisuuruse muutmine sisse/välja"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Kiire fondisuuruse muutmine"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+ratas või kahe sõrmega näpistamine märkme kohal muudab teksti suurust"

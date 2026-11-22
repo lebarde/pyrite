@@ -5088,3 +5088,15 @@ msgstr "Plovoucí navigace"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Na telefonu se navigační tlačítka vznášejí nad poznámkou; vypnuto — jsou v liště dole"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Přepnout rychlou úpravu velikosti písma"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Rychlá úprava velikosti písma"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+kolečko nebo sevření dvěma prsty nad poznámkou mění velikost textu"

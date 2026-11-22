@@ -5086,3 +5086,15 @@ msgstr "Flytande navigering"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "På en telefon svävar navigeringsknapparna över anteckningen; av sitter de i ett fält längst ned"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Växla snabb justering av textstorlek"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Snabb justering av textstorlek"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+hjul, eller nyp med två fingrar, över en anteckning ändrar textens storlek"

@@ -5086,3 +5086,15 @@ msgstr "Navigim pluskues"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Në telefon, butonat e navigimit pluskojnë mbi shënimin; të çaktivizuar, janë në një shirit poshtë"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Ndrysho rregullimin e shpejtë të madhësisë së shkronjave"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Rregullim i shpejtë i madhësisë së shkronjave"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+rrota, ose shtrëngimi me dy gishta, mbi një shënim ndryshon madhësinë e tekstit"

@@ -5092,3 +5092,15 @@ msgstr "Αιωρούμενη πλοήγηση"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Σε τηλέφωνο, τα κουμπιά πλοήγησης αιωρούνται πάνω από τη σημείωση· απενεργοποιημένη, βρίσκονται σε μια γραμμή κάτω"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Εναλλαγή γρήγορης ρύθμισης μεγέθους γραμματοσειράς"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Γρήγορη ρύθμιση μεγέθους γραμματοσειράς"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+τροχός ή τσίμπημα με δύο δάχτυλα πάνω από μια σημείωση αλλάζει το μέγεθος του κειμένου της"

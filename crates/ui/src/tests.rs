@@ -5145,6 +5145,28 @@ fn a_list_of_commands_is_ordered_from_the_settings() {
 }
 
 /// On a narrow window (#32), the title bar shows the note's title and, as Obsidian on a phone,
+/// Quick font size adjustment (#35, M28), as Obsidian's: off at first; on, a pinch or
+/// Ctrl+wheel over the note makes its text larger or smaller, a pixel at a time.
+#[test]
+fn a_pinch_over_the_note_changes_its_text_size_when_asked() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    h.hover_at(egui::pos2(500.0, 300.0));
+    h.run();
+    let size = |h: &Harness<'static, App>| h.state().session.appearance.settings.font_size;
+    let before = size(&h);
+    h.event(egui::Event::Zoom(1.3));
+    h.run();
+    assert_eq!(size(&h), before, "off at first");
+    h.state_mut().session.run("appearance.toggleQuickFontSize", &json!({"value": true})).unwrap();
+    h.event(egui::Event::Zoom(1.3));
+    h.run();
+    let larger = size(&h).expect("a size set");
+    h.event(egui::Event::Zoom(0.7));
+    h.run();
+    assert_eq!(size(&h), Some(larger - 1.0));
+}
+
 /// On a narrow window the palette is at the bottom, as Obsidian's on a phone (#35, M14): its
 /// field under the list, the width of the window.
 #[test]

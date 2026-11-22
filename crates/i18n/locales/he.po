@@ -5076,3 +5076,15 @@ msgstr "ניווט צף"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "בטלפון, כפתורי הניווט צפים מעל הפתק; כשכבוי, הם בסרגל בתחתית"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "החלפת התאמה מהירה של גודל הגופן"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "התאמה מהירה של גודל הגופן"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+גלגלת, או צביטה בשתי אצבעות, מעל פתק משנה את גודל הטקסט שלו"

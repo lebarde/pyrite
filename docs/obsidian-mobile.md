@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M3, M4, M6, M15, M36 and M42 (the owner's request) done; M2 and M14 under way (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M3, M4, M6, M15, M28, M36 and M42 (the owner's request) done; M2 and M14 under way (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -40,7 +40,7 @@ Status: open unless said.
 | M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | done (2026-11-22): the four choices (`files.setAttachmentFolder {"location": …}`), the subfolder's name or the folder in a field under the choice (`attachments` by default); saved as before (`""`, `./`, `./name`, `folder`), so old values read on | S | done |
 | M26 | Update internal links | **Off** by default (asks each time) | done (2026-11-22): off by default, the window asks once the file moved (Update focused, Escape leaves them; `linksLeft`, `vault.updateMovedLinks`); a vault saved before keeps its switch; Rename Heading always takes its links | S | done |
 | M27 | Editing status in the status bar | On: shows and changes the mode | absent | S | 3 |
-| M28 | Quick font size adjustment | Ctrl+wheel or pinch (off) | commands only | S | 3 |
+| M28 | Quick font size adjustment | Ctrl+wheel or pinch (off) | done (2026-11-22): Settings › Appearance › Quick font size adjustment, off at first (`appearance.toggleQuickFontSize`): on, Ctrl+wheel or a pinch over the note makes its text a pixel larger or smaller for each tenth gathered | S | done |
 | M29 | Fonts as ordered lists | Interface, text, monospace: a page each, the system's fonts, each name in its font | a menu | S | 3 |
 | M30 | Keychain (secrets) | Secrets (API keys) for plugins | absent (#14) | M | 3 |
 | M31 | Hotkey filters | Search, ⌨ (search by key), chips All / Assigned / Assigned by me / Unassigned | to check | S | 3 |

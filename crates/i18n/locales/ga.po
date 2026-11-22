@@ -5105,3 +5105,15 @@ msgstr "Nascleanúint ar snámh"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Ar fhón, bíonn na cnaipí nascleanúna ar snámh os cionn an nóta; múchta, bíonn siad i mbarra ag an mbun"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Scoránaigh coigeartú tapa ar mhéid an chló"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Coigeartú tapa ar mhéid an chló"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Athraíonn Ctrl+roth, nó liomóg le dhá mhéar, os cionn nóta méid a théacs"

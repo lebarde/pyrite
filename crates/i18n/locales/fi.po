@@ -5089,3 +5089,15 @@ msgstr "Kelluva navigointi"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Puhelimessa navigointipainikkeet kelluvat muistiinpanon päällä; pois päältä ne ovat palkissa alhaalla"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Nopea fonttikoon säätö päälle/pois"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Nopea fonttikoon säätö"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+rulla tai nipistys kahdella sormella muistiinpanon päällä muuttaa tekstin kokoa"

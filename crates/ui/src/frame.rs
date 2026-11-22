@@ -31,6 +31,8 @@ pub(crate) const COMPACT: f32 = 600.0;
 /// Largest side of a picture copied to the clipboard, in pixels.
 const COPIED_SIDE: u32 = 8192;
 const DRAWER: f32 = 320.0;
+/// How much pinch or Ctrl+wheel (a factor) makes the text a pixel larger (its inverse smaller).
+const FONT_PINCH_STEP: f32 = 1.1;
 /// How long a notice shows, in seconds (the time to press Back again, too).
 const NOTICE_TIME: f64 = 2.0;
 /// How far under the top of the window a notice shows, in points (under the title).
@@ -84,6 +86,7 @@ impl App {
         self.window_request(&ctx);
         self.resize_edges(&ctx);
         self.swipe(&ctx);
+        self.quick_font_size(&ctx);
 
         let focus = self.session.focus_mode();
         self.top_strips.clear();
@@ -635,6 +638,26 @@ impl App {
         if !open {
             self.drawers_open = (false, false);
         }
+    }
+
+    /// Quick font size adjustment (#35, M28), as Obsidian's: on, Ctrl+wheel or a pinch over the
+    /// note changes its text's size a pixel for each tenth gathered (`appearance.stepFontSize`).
+    fn quick_font_size(&mut self, ctx: &egui::Context) {
+        let over = ctx.input(|i| i.pointer.hover_pos()).zip(self.editor.view_rect).is_some_and(|(p, r)| r.contains(p));
+        if !self.session.appearance.quick_font_size || !over || self.dialog_open() {
+            self.font_pinch = 1.0;
+            return;
+        }
+        self.font_pinch *= ctx.input(|i| i.zoom_delta());
+        let step = if self.font_pinch >= FONT_PINCH_STEP {
+            "larger"
+        } else if self.font_pinch <= 1.0 / FONT_PINCH_STEP {
+            "smaller"
+        } else {
+            return;
+        };
+        self.font_pinch = 1.0;
+        self.run("appearance.stepFontSize", json!({"step": step}));
     }
 
     /// The note, the graph or the board, in their panes; in Focus Mode only the note, no tabs.

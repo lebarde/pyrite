@@ -176,7 +176,7 @@ pub struct Editor {
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
     /// Where the note's view is on screen, at the last frame.
-    view_rect: Option<Rect>,
+    pub(crate) view_rect: Option<Rect>,
     /// The height of all the text, at the last frame.
     content_h: f32,
     /// Layouts by block address (see [`Cached`]).

@@ -5091,3 +5091,15 @@ msgstr "Schwiewend Navigatioun"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Op engem Telefon schwiewen d'Navigatiounsknäppercher iwwer der Notiz; aus, sinn se an enger Leescht ënnen"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Séier Schrëftgréisst-Upassung un/aus"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Séier Schrëftgréisst-Upassung"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+Maisrad oder mat zwee Fanger zesummezéien iwwer enger Notiz ännert d'Textgréisst"

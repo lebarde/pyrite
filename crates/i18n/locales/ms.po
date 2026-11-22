@@ -5077,3 +5077,15 @@ msgstr "Navigasi terapung"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Pada telefon, butang navigasi terapung di atas nota; jika dimatikan, butang berada dalam bar di bawah"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Togol pelarasan pantas saiz fon"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Pelarasan pantas saiz fon"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+roda, atau cubit dengan dua jari, di atas nota menukar saiz teksnya"

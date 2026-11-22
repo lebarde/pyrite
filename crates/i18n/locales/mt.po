@@ -5099,3 +5099,15 @@ msgstr "Navigazzjoni li tgħum"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Fuq telefon, il-buttuni tan-navigazzjoni jgħumu fuq in-nota; mitfija, ikunu fi strixxa isfel"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Ibdel l-aġġustament rapidu tad-daqs tat-tipa"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Aġġustament rapidu tad-daqs tat-tipa"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+rota, jew qrusa b'żewġ swaba', fuq nota jibdlu d-daqs tat-test tagħha"

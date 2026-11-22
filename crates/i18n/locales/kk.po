@@ -5084,3 +5084,15 @@ msgstr "Қалқымалы навигация"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Телефонда навигация түймелері жазбаның үстінде қалқып тұрады; өшірулі болса, төменгі жолақта тұрады"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Қаріп өлшемін жылдам баптауды ауыстыру"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Қаріп өлшемін жылдам баптау"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+дөңгелек немесе жазбаның үстінде екі саусақпен қысу мәтін өлшемін өзгертеді"

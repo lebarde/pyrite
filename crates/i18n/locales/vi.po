@@ -5075,3 +5075,15 @@ msgstr "Điều hướng nổi"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Trên điện thoại, các nút điều hướng nổi trên ghi chú; khi tắt, chúng nằm trong thanh ở dưới cùng"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Bật/tắt điều chỉnh nhanh cỡ chữ"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Điều chỉnh nhanh cỡ chữ"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+con lăn, hoặc chụm hai ngón tay, trên ghi chú sẽ đổi cỡ chữ của nó"

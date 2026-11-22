@@ -779,6 +779,7 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.setPinnedCommands" => "pin",
         "appearance.setQuickAction" => "chevrons-down",
         "appearance.toggleFloatingNavigation" => "arrow-left",
+        "appearance.toggleQuickFontSize" => "text-size",
         "appearance.setFrame" => "window-maximize",
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",

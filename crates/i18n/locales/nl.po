@@ -5088,3 +5088,15 @@ msgstr "Zwevende navigatie"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Op een telefoon zweven de navigatieknoppen boven de notitie; uit, staan ze in een balk onderaan"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Snelle tekstgrootte-aanpassing aan/uit"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Snelle tekstgrootte-aanpassing"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+scrollwiel, of knijpen met twee vingers, boven een notitie verandert de tekstgrootte"

@@ -5080,3 +5080,15 @@ msgstr "Svævende navigation"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "På en telefon svæver navigationsknapperne over noten; slået fra sidder de i en bjælke nederst"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Slå hurtig justering af skriftstørrelse til/fra"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Hurtig justering af skriftstørrelse"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+hjul eller knib med to fingre over en note ændrer tekstens størrelse"

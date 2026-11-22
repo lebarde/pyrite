@@ -5108,3 +5108,15 @@ msgstr "Llywio arnofiol"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Ar ffôn, mae'r botymau llywio'n arnofio dros y nodyn; wedi'i ddiffodd, maen nhw mewn bar ar y gwaelod"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Toglo addasu maint ffont yn gyflym"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Addasu maint ffont yn gyflym"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Mae Ctrl+olwyn, neu binsio â dau fys, dros nodyn yn newid maint ei destun"

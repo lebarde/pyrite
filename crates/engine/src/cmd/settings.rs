@@ -272,6 +272,7 @@ pub fn describe(s: &Session) -> Value {
             choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
             choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
+            {"id": "quickFontSize", "label": "Quick font size adjustment", "doc": "Ctrl+wheel, or two fingers pinched, over a note change its text's size", "kind": "toggle", "value": a.quick_font_size, "command": "appearance.toggleQuickFontSize", "param": "value"},
         ]},
     ]});
     // The attachments' folder, under the choice that needs one: a subfolder's name, or a folder.

@@ -5186,3 +5186,15 @@ msgstr "Navigazione mobile"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Su un telefono, i pulsanti di navigazione fluttuano sopra la nota; disattivato, stanno in una barra in basso"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Attiva/disattiva regolazione rapida della dimensione del carattere"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Regolazione rapida della dimensione del carattere"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+rotellina, o pizzicare con due dita, su una nota cambia la dimensione del testo"

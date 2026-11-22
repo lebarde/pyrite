@@ -286,6 +286,9 @@ pub struct Appearance {
     /// On a phone, the navigation buttons float over the note (Settings › Toolbars, as
     /// Obsidian's Floating navigation); off, they sit in a bar at the bottom.
     pub floating_nav: bool,
+    /// Ctrl+wheel or a pinch over a note changes the text's size (Settings › Appearance, as
+    /// Obsidian's Quick font size adjustment, off by default).
+    pub quick_font_size: bool,
     /// The desktop window takes the system's frame and title bar rather than Pyrite's own
     /// (Settings › Appearance › Window frame style, `appearance.setFrame`).
     pub native_frame: bool,
@@ -323,6 +326,7 @@ impl Default for Appearance {
             pinned_commands: Vec::new(),
             quick_action: QUICK_ACTION.to_string(),
             floating_nav: true,
+            quick_font_size: false,
             native_frame: false,
             app_icon: None,
             translucent: false,
@@ -497,6 +501,9 @@ pub struct Settings {
     /// Whether the phone's navigation floats (`None`: it does).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub floating_nav: Option<bool>,
+    /// Whether Ctrl+wheel and a pinch change the text's size (`None`: they don't).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub quick_font_size: Option<bool>,
     /// The system's window frame (`None`: Pyrite's own).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub native_frame: Option<bool>,
@@ -632,6 +639,7 @@ impl Appearance {
             pinned_commands: Some(self.pinned_commands.clone()).filter(|pinned| !pinned.is_empty()),
             quick_action: Some(self.quick_action.clone()).filter(|id| id != QUICK_ACTION),
             floating_nav: Some(self.floating_nav).filter(|floats| !floats),
+            quick_font_size: Some(self.quick_font_size).filter(|on| *on),
             native_frame: Some(self.native_frame).filter(|native| *native),
             app_icon: self.app_icon.clone(),
             translucent: Some(self.translucent).filter(|on| *on),
@@ -717,6 +725,7 @@ impl Appearance {
         self.pinned_commands = settings.pinned_commands.as_deref().map(distinct).unwrap_or_default();
         self.quick_action = settings.quick_action.clone().unwrap_or_else(|| QUICK_ACTION.to_string());
         self.floating_nav = settings.floating_nav.unwrap_or(true);
+        self.quick_font_size = settings.quick_font_size.unwrap_or(false);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

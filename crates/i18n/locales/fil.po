@@ -5091,3 +5091,15 @@ msgstr "Lumulutang na nabigasyon"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Sa telepono, lumulutang ang mga button ng nabigasyon sa ibabaw ng tala; kapag naka-off, nasa bar sa ibaba ang mga ito"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "I-toggle ang mabilis na pag-adjust ng laki ng font"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Mabilis na pag-adjust ng laki ng font"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ang Ctrl+wheel, o pag-pinch gamit ang dalawang daliri, sa ibabaw ng tala ay nagbabago ng laki ng teksto nito"

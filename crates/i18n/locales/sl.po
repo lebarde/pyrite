@@ -5094,3 +5094,15 @@ msgstr "Plavajoča navigacija"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "Na telefonu navigacijski gumbi lebdijo nad zapiskom; izklopljeno — so v vrstici spodaj"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "Preklopi hitro prilagajanje velikosti pisave"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "Hitro prilagajanje velikosti pisave"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "Ctrl+kolesce ali uščip z dvema prstoma nad zapiskom spremeni velikost besedila"

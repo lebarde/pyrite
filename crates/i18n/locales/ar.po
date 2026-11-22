@@ -5094,3 +5094,15 @@ msgstr "التنقل العائم"
 #: crates/ui
 msgid "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom"
 msgstr "على الهاتف، تطفو أزرار التنقل فوق الملاحظة؛ عند الإيقاف تكون في شريط بالأسفل"
+
+#: crates/ui
+msgid "Toggle Quick Font Size Adjustment"
+msgstr "تبديل الضبط السريع لحجم الخط"
+
+#: crates/ui
+msgid "Quick font size adjustment"
+msgstr "الضبط السريع لحجم الخط"
+
+#: crates/ui
+msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
+msgstr "‏Ctrl+العجلة، أو القرص بإصبعين، فوق ملاحظة يغيّر حجم نصها"

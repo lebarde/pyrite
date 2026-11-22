@@ -1,0 +1,94 @@
+# Obsidian on a phone: what Pyrite lacks or does otherwise
+
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** new (gap #35) · **Target:** Obsidian 1.15.1
+
+Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
+Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
+own ("Pyrite observation", app storage, no Sync, every core plugin on but Publish). Labels below
+are English glosses of the French ones, not always Obsidian's exact English words.
+
+Size: S (hours), M (a day or two), L (days). Priority: 1 = a mainstream user notices soon.
+Status: open unless said.
+
+## Gaps
+
+| # | Item | Obsidian (observed) | Pyrite | Size | Prio |
+|---|---|---|---|---|---|
+| M1 | Floating navigation bar | A floating pill at the bottom: Back, Forward, quick switcher, new tab, tab switcher (count), ribbon menu (≡). Setting Interface › *Floating navigation* (on; off: a docked bar). Hidden while the keyboard is open | title and tab count at the top, ribbon in the drawer | M | 1 |
+| M2 | Ribbon as a bottom-sheet menu | ≡ lists the ribbon's commands; Interface › *Ribbon*: reorder (handle), remove (×), *quick access item* (default "open the menu"; a long press opens the menu) | `appearance.setRibbon` (shown, chosen; order by agents only) | M | 1 |
+| M3 | Pull-down quick action | Pulling the note down when already at its top runs a configurable command (default: the command palette) | absent | S | 1 |
+| M4 | Configurable mobile toolbar | Ordered list (drag, ×, "+ Add command…", about 60 suggestions). Default: Undo, Redo, Internal link, Embed, Tag, Attachment, Toggle heading, Bold, Italic, Strikethrough, Highlight, Code, Quote, Comment, Insert link, Bullets, Numbers, Checkbox, Indent, Unindent, Configure. A scrolling pill above the keyboard | a fixed bar | M | 1 |
+| M5 | Full screen while reading | Interface › *Full screen* (on): the top and bottom bars hide when scrolling down | absent on mobile | S | 2 |
+| M6 | Back twice to quit | A toast "Press Back again to exit" | quits at once | S | 1 |
+| M7 | Drawers with a view switcher | Left: one view at a time picked in a pill at the bottom (Files, Search, Tags, All properties, Bookmarks); its foot: vault ▾ (Manage vaults…), "N files, M folders", ⚙. Right: Backlinks, Outgoing links, Outline, Footnotes; its foot: the note's name, "67 words, 389 characters", Sync. About 84 % of the width | drawers without switcher or foot | M | 2 |
+| M8 | Tab switcher as a grid | Rendered thumbnails with ×, + at the bottom, "N tabs ▾" (New tab, Reopen closed tab), Done | a list | M | 2 |
+| M9 | Menus as bottom sheets | Grouped cards, the destructive item last in red, sub-menus that slide in with ‹. A note's ⋮: Close · Backlinks in document, Reading view, Source mode · Pin, Rename, Move file to…, Bookmark…, Merge entire file with…, Add file property, Export to PDF · Find…, Replace… · Copy path › (Obsidian URL / from vault folder) · Version history, Start presentation, Open linked view › (local graph) · Share · Delete file | desktop-style context menus | M | 1 |
+| M10 | Share (Android share sheet) | A command, and in the note and file menus | absent (intents need JNI) | M | 2 |
+| M11 | Long press on a file | Header: name, "Last modified / Created"; then New tab · Duplicate, Move, Bookmark, Merge · Copy path › · History, Presentation · Share · Rename, Delete | file menu, no dates | S | 2 |
+| M12 | Long press on a link | Selects the word; a sheet: the link's title, "Create this file", "Edit link" | the note's menu | S | 2 |
+| M13 | System selection handles and text bar | Android's handles; in Reading view the system's bar: Copy, Share, Select all, ⋮, Translate | no handles | L | 1 |
+| M14 | Input at the bottom | Palette and quick switcher: field at the bottom, results above, fuzzy matches in bold, recent first; the switcher has a "create" button | at the top | S | 2 |
+| M15 | Pinned commands in the palette | Settings › Command palette: Pinned commands, + Add | absent | S | 2 |
+| M16 | Quick switcher options | Show existing only (off), Show attachments (on) | absent | S | 3 |
+| M17 | Page preview, per source | "Require Ctrl…"; one switch per source (Search/Backlinks/Outgoing ✓, Preview ✗, Editor ✓, Tab header ✓, Files ✓, Properties ✓, Bookmarks ✓, Outline ✓, Bases ✓, Graph ✓) | left aside (#19) | S | 3 |
+| M18 | Canvas settings | Default folder, wheel = pan, Ctrl+drag = menu, card labels = always, snap ×2, zoom threshold 100 % | snapping only | S | 3 |
+| M19 | Canvas by touch | A help card when empty ("drag, pinch, tap and hold"); right column: ⚙ ⟳ fit − undo redo; long press: Add card / note / media / web page, Create group, Align, Read-only; a chosen card: floating bar (delete, colour, zoom, edit) | to check by touch | M | 2 |
+| M20 | Bases on mobile | "View ▾", ⚙, 🔍, +; ⚙ opens a "Display" sheet: Filter ›, Sort ›, Group ›, Properties (n) ›, Results (n) › | the desktop bar | M | 2 |
+| M21 | Live table while typing | A typed header row + Enter becomes a table editor (handles, +); in source mode, columns aligned with spaces | to check | M | 2 |
+| M23 | Delete attachments: three choices | **Ask every time** / Always / Never | a switch, off | S | 2 |
+| M24 | Default file to open: four choices | **Last opened** / New note / Specific file / Today's daily note | a text field | S | 2 |
+| M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | a text field | S | 2 |
+| M26 | Update internal links | **Off** by default (asks each time) | always rewrites (`files.setUpdateLinks`) | S | 2 |
+| M27 | Editing status in the status bar | On: shows and changes the mode | absent | S | 3 |
+| M28 | Quick font size adjustment | Ctrl+wheel or pinch (off) | commands only | S | 3 |
+| M29 | Fonts as ordered lists | Interface, text, monospace: a page each, the system's fonts, each name in its font | a menu | S | 3 |
+| M30 | Keychain (secrets) | Secrets (API keys) for plugins | absent (#14) | M | 3 |
+| M31 | Hotkey filters | Search, ⌨ (search by key), chips All / Assigned / Assigned by me / Unassigned | to check | S | 3 |
+| M33 | File recovery | 5 min / 7 days, [View], Clear history | check "clear" | S | 3 |
+| M34 | Note composer template | `{{content}}`, `{{fromTitle}}`, `{{newTitle}}`, `{{date:…}}`; Confirm merge ✓ | template not done | S | 3 |
+| M35 | Manage vaults | Create: name + *Device storage* (recommended, seen by other apps) or *App storage*; open a folder as vault; set up Sync | one fixed vault | M | 1 |
+| M36 | Empty tab | New note, New base, New canvas, "Go to file" | shortcuts hidden by touch | S | 2 |
+| M37 | Graph time-lapse | Obsidian has it: a command and an *Animate* button | the inventory called it beyond Obsidian: corrected | S (doc) | done |
+| M38 | Slow startup alert | General › Advanced (off) | absent | S | 3 |
+| M39 | Deleted files on mobile | `.trash` (default) / Delete permanently | hide "system trash" on Android | S | 3 |
+| M40 | Mobile commands | Toggle keyboard, Focus on editor, Configure quick action, Configure mobile toolbar, Share | absent | S | 2 |
+| M41 | A plugin turned on adds its ribbon button | Unique note, recorder, workspaces, random note | to check | S | 3 |
+
+## Commands seen in Obsidian 1.15.1's hotkey list and believed absent from Pyrite
+
+Matched by meaning, by hand: Show formatting (meaning to confirm), Toggle line numbers, Toggle
+readable line length, Toggle keyboard, Toggle default mode for new tabs, Change theme…, Configure
+quick action, Configure mobile toolbar, Create note in current tab, Workspaces: save and load
+another workspace, Close all other tabs, Focus on editor, Edit file title (F2), Share, Reload app
+without saving, Remove heading.
+
+Default hotkeys to note: `Ctrl+;` (add property), `Ctrl+L` (checkbox), `Ctrl+D` (delete
+paragraph), `Ctrl+E` (editing ↔ reading), `Alt+Enter` (follow link), `Ctrl+Enter` (link in a new
+tab), `F2` (file title), `Ctrl+Shift+N` (note to the right), `Ctrl+Shift+T` (reopen tab),
+`Ctrl+9` (last tab).
+
+## Settings defaults of a new vault (Obsidian 1.15.1, Android)
+
+- **General**: language; Advanced › Notify if startup takes longer than expected: off. No automatic updates on mobile.
+- **Appearance**: base theme Adapt to system / Light / Dark; accent colour; themes; CSS snippets; interface, text and monospace fonts (a page each); font size 16; quick font size adjustment off.
+- **Interface**: Full screen on; Floating navigation on; Ribbon (quick access item: open the menu; ordered list); Mobile › Configure quick action (default: open the command palette); Configure mobile toolbar.
+- **Editor**: default mode for new tabs Editing / Reading; default editing mode Live Preview / Source; editing status on; inline title on; readable line length on; strict line breaks off; properties in document Visible / Hidden / Source; fold heading on; fold indent on; line numbers off; indentation guides on; right to left off; spellcheck on; auto-pair brackets on; auto-pair Markdown on; smart lists on; use tabs on, tab size 4; convert pasted HTML on; Vim off (per device on mobile).
+- **Files and links**: default file to open Last opened; always focus new tabs on; new notes Vault root / Same folder / Specified folder; attachments Vault root / Same folder / Subfolder / Specified folder; new link format Shortest / Relative / Absolute; always update internal links off; use wikilinks on; detect all file extensions off; confirm deletion on; delete attachments Ask every time; deleted files `.trash` / permanently; excluded files; config folder `.obsidian`; allow URI callbacks off; rebuild cache.
+- **Core plugins** (29): Web viewer ✗, Page preview ✓, Bases ✓, Canvas ✓, Slash commands ✗, Note composer ✓, Unique note ✗, Slides ✗, Audio recorder ✗, Workspaces ✗, Files ✓, Outgoing links ✓, Templates ✓, Word count ✓, Random note ✗, Daily notes ✓, Command palette ✓, Outline ✓, Publish ✗, Search ✓, File recovery ✓, Backlinks ✓, Quick switcher ✓, Bookmarks ✓, Sync ✓, Tags ✓, Footnotes view ✗, Properties view ✓, Graph ✓.
+- **Plugin settings**: Web viewer (external links in Obsidian ✓, home page, DuckDuckGo); Canvas (see M18); Note composer (text after extraction: link to new file, template, confirm merge ✓); Unique note (prefix `YYYYMMDDHHmm`); Templates (`YYYY-MM-DD`, `HH:mm`); Daily notes (`YYYY-MM-DD`, folder, template; opening it at start is *Default file to open › Today's daily note*); Command palette (pinned commands); File recovery (5 min, 7 days); Backlinks (in document off); Quick switcher (M16).
+
+## Mobile ergonomics, for Pyrite's Android version
+
+1. The interface floats over the note: the drawer button at the top left, a pill at the top right (reading/editing, ⋮); the inline title is the title; with *Full screen* the bars hide while scrolling down.
+2. When the keyboard opens the bottom bar hides and the toolbar floats above the keyboard. A new note selects its "Untitled" title; Enter goes to the body.
+3. Gestures: swipe right opens the left drawer, left the right one; tapping the grey area closes. Pull down at the top: the quick action. Pull a settings sheet down: it closes. Back closes what is on top, then goes back in history, then asks a second press to exit.
+4. Bottom sheets everywhere: grouped cards, destructive item last and red, sub-menus with ‹, a grab handle.
+5. Fields at the bottom (palette, switcher, "/"), recent commands first.
+6. Tabs: a thumbnail grid, no tab bar.
+7. Text: a long press selects with native handles; in Reading view, the system's text bar. A checkbox ticks by touch in both views.
+8. Tables become a table editor once the header row is typed.
+9. Canvas: everything through long press; a help card when empty.
+10. The drawers' feet stand in for a status bar: words, characters and Sync on the right; the vault and its counts on the left.
+11. Targets: menu rows about 45 dp, round buttons about 48 dp (Pyrite's 44-point minimum agrees).
+12. Toasts: a dark pill at the top.
+13. An Obsidian defect seen in passing, not to copy: Back to an empty tab shows "Cannot open file """.

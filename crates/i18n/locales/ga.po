@@ -4959,3 +4959,27 @@ msgstr "Comhad le hoscailt"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Úsáidtear é nuair is comhad ar leith an rogha thuas"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "I bhfofhillteán faoin bhfillteán reatha"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Cá dtéann comhaid a scaoiltear, a ghreamaítear nó a thaifeadtar"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Ainm an fhofhillteáin"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "An fillteán a chruthaítear faoi fhillteán an nóta oscailte"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Conair fhillteán na gceangaltán"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Fillteán den chruinneachán"

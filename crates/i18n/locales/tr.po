@@ -4943,3 +4943,27 @@ msgstr "Açılacak dosya"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Yukarıdaki seçim belirli bir dosya olduğunda kullanılır"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Geçerli klasörün alt klasöründe"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Bırakılan, yapıştırılan veya kaydedilen dosyaların gittiği yer"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Alt klasör adı"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Açık notun klasöründe oluşturulan klasör"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Ek klasörü yolu"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Kasanın bir klasörü"

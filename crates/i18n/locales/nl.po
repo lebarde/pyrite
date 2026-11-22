@@ -4948,3 +4948,27 @@ msgstr "Te openen bestand"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Gebruikt wanneer hierboven een specifiek bestand is gekozen"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "In een submap van de huidige map"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Waar neergezette, geplakte of opgenomen bestanden komen"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Naam van de submap"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "De map die in de map van de open notitie wordt gemaakt"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Pad van de bijlagenmap"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Een map van de kluis"

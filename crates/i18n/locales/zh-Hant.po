@@ -4927,3 +4927,27 @@ msgstr "要開啟的檔案"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "當上方選擇「指定檔案」時使用"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "目前資料夾下的子資料夾中"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "拖放、貼上或錄製的檔案存放的位置"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "子資料夾名稱"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "在開啟的筆記所在資料夾下建立的資料夾"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "附件資料夾路徑"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "儲存庫中的資料夾"

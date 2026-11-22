@@ -5048,3 +5048,27 @@ msgstr "Fichier à ouvrir"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Utilisé quand le choix ci-dessus est un fichier précis"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Dans un sous-dossier du dossier actuel"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Où vont les fichiers déposés, collés ou enregistrés"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Nom du sous-dossier"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Le dossier créé dans le dossier de la note ouverte"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Chemin du dossier des pièces jointes"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Un dossier du coffre"

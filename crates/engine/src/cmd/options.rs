@@ -40,8 +40,12 @@ params! {
 
 params! {
     pub struct AttachmentFolder {
-        /// A vault folder, "" for its root, "./" or "./sub" under the open note's folder.
-        /// Without it: the vault's folders, to choose.
+        /// Where they go; with `subfolder`, `folder` is the subfolder's name (default: the
+        /// one chosen before, else "attachments"); with `folder`, a folder of the vault
+        /// (without it: the vault's folders, to choose).
+        location: Option<crate::options::AttachmentLocation>,
+        /// Without `location`: a vault folder, "" for its root, "./" or "./sub" under the open
+        /// note's folder. Without either: the vault's folders, to choose.
         folder: Option<String>,
     }
 }
@@ -213,7 +217,8 @@ pub fn specs() -> Vec<CommandSpec> {
             set_attachment_folder,
         )
         .shows(crate::shows::Shows::Picks("folder", crate::shows::List::Folders))
-        .example(r#"{"folder": "attachments"}"#)
+        .note("`root` (the vault's root), `current` (the open note's folder), `subfolder` (a subfolder of it, by its name) or `folder` (a folder of the vault); answers `location` and `folder`")
+        .example(r#"{"location": "subfolder", "folder": "attachments"}"#)
         .keeps_document(),
         CommandSpec::new(
             "templates.setFolder",
@@ -349,16 +354,35 @@ fn set_new_note_folder(s: &mut Session, v: Folder) -> CmdResult {
 }
 
 fn set_attachment_folder(s: &mut Session, v: AttachmentFolder) -> CmdResult {
-    let Some(raw) = v.folder.as_deref() else { return folders(s) };
-    let raw = raw.trim();
-    let folder = if raw == "." || raw.starts_with("./") {
-        let rest = raw.get(1..).unwrap_or("").trim_matches('/');
-        if rest.is_empty() { "./".to_string() } else { format!("./{}", VaultPath::new(rest)?.as_str()) }
-    } else {
-        folder(raw)?
+    use crate::options::{ATTACHMENT_SUBFOLDER, AttachmentLocation};
+    let under_note = |name: &str| -> Result<String, CmdError> {
+        let name = name.trim().trim_matches('/');
+        Ok(if name.is_empty() { "./".to_string() } else { format!("./{}", VaultPath::new(name)?.as_str()) })
     };
-    s.options.attachment_folder = folder;
-    done(s, json!({"folder": s.options.attachment_folder}))
+    let saved = match (v.location, v.folder.as_deref()) {
+        (None, None) | (Some(AttachmentLocation::Folder), None) => return folders(s),
+        (Some(AttachmentLocation::Root), _) => String::new(),
+        (Some(AttachmentLocation::Current), _) => "./".to_string(),
+        (Some(AttachmentLocation::Subfolder), name) => {
+            let before = match s.options.attachment_location() {
+                (AttachmentLocation::Subfolder, before) => before.to_string(),
+                _ => ATTACHMENT_SUBFOLDER.to_string(),
+            };
+            let name = name.map(str::trim).filter(|n| !n.trim_matches('/').is_empty()).unwrap_or(&before);
+            under_note(name)?
+        }
+        (Some(AttachmentLocation::Folder), Some(raw)) => folder(raw)?,
+        (None, Some(raw)) => match raw.trim().strip_prefix('.') {
+            Some(rest) if rest.is_empty() || rest.starts_with('/') => under_note(rest)?,
+            _ => folder(raw)?,
+        },
+    };
+    if saved.len() > MAX_SETTING {
+        return Err(CmdError::Params(format!("`folder` is at most {MAX_SETTING} bytes")));
+    }
+    s.options.attachment_folder = saved;
+    let (location, name) = s.options.attachment_location();
+    done(s, json!({"location": location.as_str(), "folder": name}))
 }
 
 fn set_strict_line_breaks(s: &mut Session, v: Toggle) -> CmdResult {

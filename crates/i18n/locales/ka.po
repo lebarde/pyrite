@@ -4943,3 +4943,27 @@ msgstr "გასახსნელი ფაილი"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "გამოიყენება, როცა ზემოთ არჩეულია კონკრეტული ფაილი"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "მიმდინარე საქაღალდის ქვესაქაღალდეში"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "სად ხვდება ჩაგდებული, ჩასმული ან ჩაწერილი ფაილები"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "ქვესაქაღალდის სახელი"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "ღია ჩანაწერის საქაღალდეში შექმნილი საქაღალდე"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "დანართების საქაღალდის მისამართი"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "საცავის საქაღალდე"

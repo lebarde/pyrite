@@ -1770,6 +1770,30 @@ fn a_text_setting_runs_its_command_on_enter() {
     assert_eq!(h.state().session.options.new_note_location, pyrite_engine::options::NewNoteLocation::Folder);
 }
 
+/// Attachments in a subfolder (Obsidian 1.15.1's choice): the subfolder's name shows under the
+/// choice, and typing another keeps the choice.
+#[test]
+fn the_attachments_subfolder_is_named_under_its_choice() {
+    let mut h = harness(no_properties());
+    h.run();
+    h.state_mut().run("files.setAttachmentFolder", json!({"location": "subfolder"}));
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_by_label("Files and links").click();
+    h.run();
+    h.get_by_label("Subfolder name");
+    // After the settings' search, the folder and the name of new notes: the subfolder's name.
+    let field = 3;
+    h.get_all_by_role(egui::accesskit::Role::TextInput).nth(field).unwrap().click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+    h.get_all_by_role(egui::accesskit::Role::TextInput).nth(field).unwrap().type_text("pics");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert_eq!(h.state().session.options.attachment_folder, "./pics");
+}
+
 /// Mod+O: the Quick Switcher finds a note by name, Enter opens it.
 #[test]
 fn the_quick_switcher_opens_a_note() {

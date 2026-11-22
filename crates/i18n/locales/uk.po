@@ -4947,3 +4947,27 @@ msgstr "Файл для відкриття"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Використовується, коли вище вибрано певний файл"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "У підтеці поточної теки"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Куди потрапляють перетягнуті, вставлені чи записані файли"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Назва підтеки"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Тека, що створюється в теці відкритої нотатки"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Шлях до теки вкладень"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Тека сховища"

@@ -4946,3 +4946,27 @@ msgstr "Բացվող ֆայլը"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Օգտագործվում է, երբ վերևի ընտրությունը որոշակի ֆայլ է"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Ընթացիկ թղթապանակի ենթաթղթապանակում"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Ուր են գնում քաշված, տեղադրված կամ ձայնագրված ֆայլերը"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Ենթաթղթապանակի անունը"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Բաց նշման թղթապանակում ստեղծվող թղթապանակը"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Կցորդների թղթապանակի ուղին"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Պահոցի թղթապանակ"

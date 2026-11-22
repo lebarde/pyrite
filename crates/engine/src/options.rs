@@ -146,6 +146,25 @@ crate::choice! {
 }
 
 crate::choice! {
+    /// Where new attachments go (Obsidian's "Default location for new attachments"). Saved as
+    /// Obsidian writes it, in [`Options::attachment_folder`]: `""`, `./`, `./name`, `folder`.
+    pub enum AttachmentLocation default Root {
+        /// the vault's root folder
+        Root = "root",
+        /// the open note's folder
+        Current = "current",
+        /// a subfolder of the open note's folder, by its name
+        Subfolder = "subfolder",
+        /// a folder of the vault
+        Folder = "folder",
+    }
+}
+
+/// The subfolder for attachments, under the note's folder, until the user names one
+/// (Obsidian's).
+pub const ATTACHMENT_SUBFOLDER: &str = "attachments";
+
+crate::choice! {
     /// What the vault opens on (Obsidian's "Default file to open").
     pub enum StartupFile default Last {
         /// the tabs left open (with Reopen tabs at startup)
@@ -256,7 +275,7 @@ pub struct Options {
     /// The name New Note gives (then `… 1`, `… 2` when taken).
     pub new_note_name: String,
     /// Where new attachments go: a vault folder (`""`: the root), or `./…` under the open
-    /// note's folder.
+    /// note's folder; read through [`Options::attachment_location`].
     pub attachment_folder: String,
     /// The folder of templates (vault path; `""`: none chosen).
     pub templates_folder: String,
@@ -456,6 +475,20 @@ impl Options {
         })
     }
 
+    /// Where new attachments go, and the folder's name for a subfolder or a folder (`""`
+    /// otherwise).
+    pub fn attachment_location(&self) -> (AttachmentLocation, &str) {
+        let f = self.attachment_folder.trim();
+        match f.strip_prefix('.') {
+            Some(rest) if rest.is_empty() || rest.starts_with('/') => match rest.trim_matches('/') {
+                "" => (AttachmentLocation::Current, ""),
+                name => (AttachmentLocation::Subfolder, name),
+            },
+            _ if f.trim_matches('/').is_empty() => (AttachmentLocation::Root, ""),
+            _ => (AttachmentLocation::Folder, f.trim_matches('/')),
+        }
+    }
+
     /// Save into the vault's settings folder ([`crate::Session::settings_dir`]). Best effort:
     /// the change is made either way; the report says whether it was saved.
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
@@ -566,6 +599,23 @@ mod tests {
         let o = o.clamped();
         assert_eq!(o.more_hotkeys.get("a.b"), Some(&vec!["Alt+J".to_string()]));
         assert_eq!(o.more_hotkeys.get("c.d"), None);
+    }
+
+    /// The attachments' folder, as Obsidian writes it, read as a location.
+    #[test]
+    fn the_attachment_folder_is_read_as_a_location() {
+        let read = |f: &str| {
+            let o = Options { attachment_folder: f.into(), ..Options::default() };
+            let (location, name) = o.attachment_location();
+            (location, name.to_string())
+        };
+        assert_eq!(read(""), (AttachmentLocation::Root, String::new()));
+        assert_eq!(read("/"), (AttachmentLocation::Root, String::new()));
+        assert_eq!(read("./"), (AttachmentLocation::Current, String::new()));
+        assert_eq!(read("."), (AttachmentLocation::Current, String::new()));
+        assert_eq!(read("./img"), (AttachmentLocation::Subfolder, "img".into()));
+        assert_eq!(read("assets/pics"), (AttachmentLocation::Folder, "assets/pics".into()));
+        assert_eq!(read(".hidden"), (AttachmentLocation::Folder, ".hidden".into()));
     }
 
     /// Default file to open was a path alone: one given reads as a specific file.

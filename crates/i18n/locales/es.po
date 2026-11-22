@@ -5045,3 +5045,27 @@ msgstr "Archivo que abrir"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Se usa cuando la opción de arriba es un archivo concreto"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "En una subcarpeta de la carpeta actual"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Adónde van los archivos soltados, pegados o grabados"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Nombre de la subcarpeta"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "La carpeta que se crea en la carpeta de la nota abierta"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Ruta de la carpeta de adjuntos"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Una carpeta de la bóveda"

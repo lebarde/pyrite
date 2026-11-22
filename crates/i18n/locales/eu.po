@@ -4948,3 +4948,27 @@ msgstr "Ireki beharreko fitxategia"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Goiko aukera fitxategi zehatz bat denean erabiltzen da"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Uneko karpetaren azpikarpeta batean"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Nora doazen jaregindako, itsatsitako edo grabatutako fitxategiak"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Azpikarpetaren izena"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Irekitako oharraren karpetan sortzen den karpeta"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Eranskinen karpetaren bidea"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Kutxa gotorraren karpeta bat"

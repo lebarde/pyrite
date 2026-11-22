@@ -4949,3 +4949,27 @@ msgstr "Atveriamas failas"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Naudojama, kai aukščiau pasirinktas konkretus failas"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Dabartinio aplanko poaplankyje"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Kur keliauja numesti, įklijuoti ar įrašyti failai"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Poaplankio pavadinimas"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Atverto užrašo aplanke kuriamas aplankas"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Priedų aplanko kelias"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Saugyklos aplankas"

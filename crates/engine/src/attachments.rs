@@ -138,17 +138,16 @@ pub fn read(s: &Session, p: &std::path::Path) -> Result<Vec<u8>, CmdError> {
 /// The folder new attachments go to (the setting; `""`: the vault's root; `./`: the open
 /// note's folder).
 pub fn folder(s: &Session) -> Option<PathBuf> {
+    use crate::options::AttachmentLocation;
     let root = s.vault_root.as_ref()?;
-    let f = s.options.attachment_folder.trim();
-    if f == "." || f.starts_with("./") {
-        let base = s
-            .tab
-            .path
-            .as_ref()
-            .and_then(|p| p.parent().map(std::path::Path::to_path_buf))
-            .unwrap_or_else(|| root.clone());
-        let rest = f.trim_start_matches('.').trim_matches('/');
-        return Some(if rest.is_empty() { base } else { base.join(rest) });
-    }
-    Some(if f.is_empty() { root.clone() } else { root.join(f.trim_matches('/')) })
+    // The open note's folder (the root for a note without a file).
+    let base = || {
+        s.tab.path.as_ref().and_then(|p| p.parent().map(std::path::Path::to_path_buf)).unwrap_or_else(|| root.clone())
+    };
+    Some(match s.options.attachment_location() {
+        (AttachmentLocation::Root, _) => root.clone(),
+        (AttachmentLocation::Current, _) => base(),
+        (AttachmentLocation::Subfolder, name) => base().join(name),
+        (AttachmentLocation::Folder, folder) => root.join(folder),
+    })
 }

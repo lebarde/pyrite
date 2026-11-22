@@ -4929,3 +4929,27 @@ msgstr "開くファイル"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "上の選択が特定のファイルのときに使われます"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "現在のフォルダー内のサブフォルダー"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "ドロップ、貼り付け、録音したファイルの保存先"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "サブフォルダー名"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "開いているノートのフォルダー内に作られるフォルダー"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "添付ファイルフォルダーのパス"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "保管庫内のフォルダー"

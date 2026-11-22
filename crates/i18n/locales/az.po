@@ -4942,3 +4942,27 @@ msgstr "Açılacaq fayl"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Yuxarıdakı seçim müəyyən fayl olduqda istifadə olunur"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Cari qovluğun alt qovluğunda"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Atılan, yapışdırılan və ya yazılan faylların yeri"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Alt qovluğun adı"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Açıq qeydin qovluğunda yaradılan qovluq"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Qoşmalar qovluğunun yolu"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Anbarın qovluğu"

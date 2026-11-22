@@ -4946,3 +4946,27 @@ msgstr "Fil att öppna"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Används när valet ovan är en specifik fil"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "I en undermapp till den aktuella mappen"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Vart släppta, inklistrade eller inspelade filer hamnar"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Undermappens namn"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Mappen som skapas i den öppna anteckningens mapp"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Sökväg till bilagemappen"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "En mapp i valvet"

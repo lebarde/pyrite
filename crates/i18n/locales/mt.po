@@ -4955,3 +4955,27 @@ msgstr "Fajl biex jinfetaħ"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Jintuża meta l-għażla ta' fuq hija fajl speċifiku"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "F'sottofolder tal-folder attwali"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Fejn imorru l-fajls imwaddba, imwaħħla jew irreġistrati"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Isem is-sottofolder"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Il-folder magħmul taħt il-folder tan-nota miftuħa"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Triq il-folder tal-annessi"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Folder tal-kaxxaforti"

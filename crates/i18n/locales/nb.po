@@ -4941,3 +4941,27 @@ msgstr "Fil som skal åpnes"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Brukes når valget over er en bestemt fil"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "I en undermappe av gjeldende mappe"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Hvor filer som slippes, limes inn eller tas opp havner"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Navn på undermappen"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Mappen som lages i mappen til det åpne notatet"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Sti til vedleggsmappen"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "En mappe i hvelvet"

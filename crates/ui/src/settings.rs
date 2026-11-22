@@ -273,7 +273,7 @@ fn setting(
                 if resp.lost_focus() {
                     dialog.editing = None;
                     if Some(text.as_str()) != value.as_str() {
-                        runs.push((command, json!({ param: text })));
+                        runs.push((command, set_to(json!(text))));
                     }
                 } else if resp.has_focus() {
                     dialog.editing = Some((id, text));

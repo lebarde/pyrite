@@ -4949,3 +4949,27 @@ msgstr "Datoteka za otvaranje"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Koristi se kada je odabir iznad određena datoteka"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "U podmapi trenutačne mape"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Kamo idu ispuštene, zalijepljene ili snimljene datoteke"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Naziv podmape"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Mapa koja se stvara u mapi otvorene bilješke"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Putanja mape za privitke"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Mapa trezora"

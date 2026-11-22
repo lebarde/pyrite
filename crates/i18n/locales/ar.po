@@ -4946,3 +4946,27 @@ msgstr "الملف المراد فتحه"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "يُستخدم عندما يكون الخيار أعلاه ملفًا محددًا"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "في مجلد فرعي داخل المجلد الحالي"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "مكان الملفات المسحوبة أو الملصقة أو المسجلة"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "اسم المجلد الفرعي"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "المجلد الذي يُنشأ داخل مجلد الملاحظة المفتوحة"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "مسار مجلد المرفقات"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "مجلد في الخزنة"

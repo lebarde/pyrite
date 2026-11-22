@@ -4952,3 +4952,27 @@ msgstr "Αρχείο για άνοιγμα"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Χρησιμοποιείται όταν η επιλογή παραπάνω είναι συγκεκριμένο αρχείο"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Σε υποφάκελο του τρέχοντος φακέλου"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Πού πηγαίνουν τα αρχεία που αποτίθενται, επικολλώνται ή ηχογραφούνται"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Όνομα υποφακέλου"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Ο φάκελος που δημιουργείται μέσα στον φάκελο της ανοιχτής σημείωσης"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Διαδρομή φακέλου συνημμένων"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Ένας φάκελος του θησαυροφυλακίου"

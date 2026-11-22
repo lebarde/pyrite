@@ -529,6 +529,26 @@ fn attachments_are_added_and_embeds_resolve() {
         json!("missing")
     );
     assert!(s.run("files.setAttachmentFolder", &json!({"folder": "../out"})).is_err());
+    // Obsidian 1.15.1's four choices: the subfolder keeps its name, Obsidian's by default.
+    let mut place = |params: serde_json::Value| {
+        let r = s.run("files.setAttachmentFolder", &params).unwrap();
+        s.run("file.addAttachment", &json!({"source": src, "insert": false})).unwrap();
+        (r, s.options.attachment_folder.clone())
+    };
+    let (r, saved) = place(json!({"location": "subfolder"}));
+    assert_eq!((r["location"].clone(), r["folder"].clone(), saved), (json!("subfolder"), json!("img"), "./img".into()));
+    place(json!({"location": "root"}));
+    assert!(dir.join("Photo one.png").exists());
+    place(json!({"location": "current"}));
+    assert!(dir.join("notes/Photo one.png").exists());
+    let (_, saved) = place(json!({"location": "subfolder"}));
+    assert_eq!(saved, "./attachments");
+    assert!(dir.join("notes/attachments/Photo one.png").exists());
+    let (_, saved) = place(json!({"location": "folder", "folder": "media/"}));
+    assert_eq!(saved, "media");
+    assert!(dir.join("media/Photo one.png").exists());
+    let r = s.run("files.setAttachmentFolder", &json!({"location": "folder"})).unwrap();
+    assert!(r["folders"].is_array(), "which folder? {r}");
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::remove_dir_all(&outside);
 }

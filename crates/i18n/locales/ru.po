@@ -4949,3 +4949,27 @@ msgstr "Открываемый файл"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Используется, когда выше выбран определённый файл"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "В подпапке текущей папки"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Куда попадают перетащенные, вставленные или записанные файлы"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Имя подпапки"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Папка, создаваемая в папке открытой заметки"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Путь к папке вложений"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Папка хранилища"

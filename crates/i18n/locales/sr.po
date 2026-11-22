@@ -4948,3 +4948,27 @@ msgstr "Датотека за отварање"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Користи се када је избор изнад одређена датотека"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "У потфасцикли тренутне фасцикле"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Где иду превучене, налепљене или снимљене датотеке"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Назив потфасцикле"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Фасцикла која се прави у фасцикли отворене белешке"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Путања фасцикле прилога"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Фасцикла трезора"

@@ -37,7 +37,7 @@ Status: open unless said.
 | M21 | Live table while typing | A typed header row + Enter becomes a table editor (handles, +); in source mode, columns aligned with spaces | to check | M | 2 |
 | M23 | Delete attachments: three choices | **Ask every time** / Always / Never | done (2026-11-22): the three choices, ask by default (the old switch on reads as Always, off as Ask); the note goes, then the window asks whether its own attachments go too (`attachmentsLeft`) | S | done |
 | M24 | Default file to open: four choices | **Last opened** / New note / Specific file / Today's daily note | done (2026-11-22): the four choices (`files.setDefaultFile {"open": …}`; Specific file lets the user pick the note); the chosen note opens after the tabs that come back, in a tab of its own; an old path alone reads as Specific file | S | done |
-| M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | a text field | S | 2 |
+| M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | done (2026-11-22): the four choices (`files.setAttachmentFolder {"location": …}`), the subfolder's name or the folder in a field under the choice (`attachments` by default); saved as before (`""`, `./`, `./name`, `folder`), so old values read on | S | done |
 | M26 | Update internal links | **Off** by default (asks each time) | always rewrites (`files.setUpdateLinks`) | S | 2 |
 | M27 | Editing status in the status bar | On: shows and changes the mode | absent | S | 3 |
 | M28 | Quick font size adjustment | Ctrl+wheel or pinch (off) | commands only | S | 3 |

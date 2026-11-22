@@ -4951,3 +4951,27 @@ msgstr "File na bubuksan"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Ginagamit kapag ang pinili sa itaas ay partikular na file"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Sa subfolder sa ilalim ng kasalukuyang folder"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Kung saan napupunta ang mga file na inihulog, idinikit o nirekord"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Pangalan ng subfolder"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Ang folder na ginagawa sa folder ng bukas na tala"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Path ng folder ng mga attachment"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Isang folder ng vault"

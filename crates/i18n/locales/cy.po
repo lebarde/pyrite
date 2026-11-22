@@ -4960,3 +4960,27 @@ msgstr "Ffeil i'w hagor"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "Yn cael ei ddefnyddio pan fo'r dewis uchod yn ffeil benodol"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "Mewn is-ffolder o dan y ffolder gyfredol"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "Lle mae ffeiliau wedi'u gollwng, eu gludo neu eu recordio yn mynd"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Enw'r is-ffolder"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "Y ffolder a wneir o dan ffolder y nodyn agored"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Llwybr ffolder yr atodiadau"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Ffolder yn y coffr"

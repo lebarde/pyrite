@@ -4948,3 +4948,27 @@ msgstr "Fitxer per obrir"
 #: setting defaultFile
 msgid "Used when the choice above is a specific file"
 msgstr "S'usa quan l'opció de dalt és un fitxer concret"
+
+#: option attachmentLocation
+msgid "In subfolder under current folder"
+msgstr "En una subcarpeta de la carpeta actual"
+
+#: setting attachmentLocation
+msgid "Where dropped, pasted or recorded files go"
+msgstr "On van els fitxers deixats anar, enganxats o enregistrats"
+
+#: setting attachmentFolder
+msgid "Subfolder name"
+msgstr "Nom de la subcarpeta"
+
+#: setting attachmentFolder
+msgid "The folder made under the open note's folder"
+msgstr "La carpeta que es crea dins la carpeta de la nota oberta"
+
+#: setting attachmentFolder
+msgid "Attachment folder path"
+msgstr "Camí de la carpeta d'adjunts"
+
+#: setting attachmentFolder
+msgid "A folder of the vault"
+msgstr "Una carpeta de la caixa forta"

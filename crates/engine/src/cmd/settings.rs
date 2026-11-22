@@ -7,6 +7,7 @@ use crate::shows::Shows;
 use serde_json::{Value, json};
 
 use crate::appearance::{FONT_SIZES, Sheet};
+use crate::options::AttachmentLocation;
 use crate::params::NoParams;
 use crate::{CmdResult, CommandSpec, Session};
 use pyrite_style::Scheme;
@@ -135,6 +136,16 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"open": v})))
     .collect();
+    let (attachment_location, attachment_name) = o.attachment_location();
+    let attachment_locations = [
+        ("root", "Vault folder"),
+        ("current", "Same folder as current file"),
+        ("subfolder", "In subfolder under current folder"),
+        ("folder", "In the folder specified below"),
+    ]
+    .into_iter()
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
+    .collect();
     let attachment_deletions = [("ask", "Ask every time"), ("always", "Always"), ("never", "Never")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
@@ -202,7 +213,7 @@ pub fn describe(s: &Session) -> Value {
             choice("newNoteLocation", "Default location for new notes", "Where New Note and links to missing notes create notes", o.new_note_location.as_str(), "files.setNewNoteLocation", locations),
             text("newNoteFolder", "Folder to create new notes in", "Used when the location above is a folder", &o.new_note_folder, "files.setNewNoteFolder", "folder", "Vault folder"),
             text("newNoteName", "Name of new notes", "New Note names its file so (then adds 1, 2… when taken)", &o.new_note_name, "files.setNewNoteName", "name", "Untitled"),
-            text("attachmentFolder", "Default location for new attachments", "Where dropped or added files go: a folder of the vault, or ./ for the open note's folder", &o.attachment_folder, "files.setAttachmentFolder", "folder", "Vault folder"),
+            choice("attachmentLocation", "Default location for new attachments", "Where dropped, pasted or recorded files go", attachment_location.as_str(), "files.setAttachmentFolder", attachment_locations),
             choice("newLinkFormat", "New link format", "How a link written for you names its note", o.new_link_format.as_str(), "files.setNewLinkFormat", link_formats),
             {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},
             choice("remotePictures", "Pictures from the internet", "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them", o.remote_pictures.as_str(), "embed.setRemotePictures", remote_choices),
@@ -263,6 +274,33 @@ pub fn describe(s: &Session) -> Value {
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
         ]},
     ]});
+    // The attachments' folder, under the choice that needs one: a subfolder's name, or a folder.
+    let attachment_row = match attachment_location {
+        AttachmentLocation::Subfolder => Some((
+            "Subfolder name",
+            "The folder made under the open note's folder",
+            crate::options::ATTACHMENT_SUBFOLDER,
+        )),
+        AttachmentLocation::Folder => {
+            Some(("Attachment folder path", "A folder of the vault", crate::options::ATTACHMENT_SUBFOLDER))
+        }
+        AttachmentLocation::Root | AttachmentLocation::Current => None,
+    };
+    if let Some((label, doc, placeholder)) = attachment_row
+        && let Some(files) = description
+            .pointer_mut("/sections")
+            .and_then(Value::as_array_mut)
+            .and_then(|s| s.iter_mut().find(|sec| sec["id"] == "files"))
+        && let Some(settings) = files.get_mut("settings").and_then(Value::as_array_mut)
+        && let Some(at) = settings.iter().position(|set| set["id"] == "attachmentLocation")
+    {
+        let mut row =
+            text("attachmentFolder", label, doc, attachment_name, "files.setAttachmentFolder", "folder", placeholder);
+        if let Some(o) = row.as_object_mut() {
+            o.insert("params".into(), json!({"location": attachment_location.as_str()}));
+        }
+        settings.insert(at.saturating_add(1), row);
+    }
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
         sections.push(ribbon_section(s));
         sections.push(plugins_section(s));

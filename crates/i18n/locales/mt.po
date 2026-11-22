@@ -5019,3 +5019,55 @@ msgstr "Taġġornax"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Agħfas Lura għal darb'oħra biex toħroġ"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Settings › Strixxi tal-għodod"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Settings › Paletta tal-kmandi"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Ikkonfigura l-istrixxa tal-għodod mobbli"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Strixxi tal-għodod"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paletta tal-kmandi"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Strixxa tal-għodod mobbli"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Kmandi mwaħħla"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Kmandi mwaħħla"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Jidhru l-ewwel fil-paletta tal-kmandi, qabel l-aħħar użati"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Fuq telefon, il-buttuni fuq it-tastiera, mix-xellug għal-lemin"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Il-buttuni tul il-ġenb tax-xellug tat-tieqa, minn fuq għal isfel"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Sib kmand…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Żid kmand…"

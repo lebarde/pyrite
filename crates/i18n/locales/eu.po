@@ -5008,3 +5008,55 @@ msgstr "Ez eguneratu"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Sakatu Atzera berriro irteteko"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Ezarpenak › Tresna-barrak"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Ezarpenak › Komando-paleta"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfiguratu mugikorreko tresna-barra"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Tresna-barrak"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Komando-paleta"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mugikorreko tresna-barra"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Ainguratutako komandoak"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Ainguratutako komandoak"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Komando-paletan lehenik zerrendatuak, azkenen aurretik"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefonoan, teklatuaren gaineko botoiak, ezkerretik eskuinera"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Leihoaren ezkerreko aldeko botoiak, goitik behera"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Bilatu komando bat…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Gehitu komandoa…"

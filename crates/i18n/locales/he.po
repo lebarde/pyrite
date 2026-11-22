@@ -4996,3 +4996,55 @@ msgstr "לא לעדכן"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "לחצו שוב על חזרה כדי לצאת"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "הגדרות › סרגלי כלים"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "הגדרות › לוח הפקודות"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "הגדרת סרגל הכלים לנייד"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "סרגלי כלים"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "לוח הפקודות"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "סרגל כלים לנייד"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "פקודות מוצמדות"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "פקודות מוצמדות"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "מוצגות ראשונות בלוח הפקודות, לפני האחרונות"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "בטלפון, הכפתורים מעל המקלדת, משמאל לימין"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "הכפתורים לאורך הצד השמאלי של החלון, מלמעלה למטה"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "חיפוש פקודה…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ הוספת פקודה…"

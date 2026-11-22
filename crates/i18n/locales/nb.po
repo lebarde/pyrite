@@ -5001,3 +5001,55 @@ msgstr "Ikke oppdater"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Trykk på Tilbake igjen for å avslutte"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Innstillinger › Verktøylinjer"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Innstillinger › Kommandopalett"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfigurer mobil verktøylinje"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Verktøylinjer"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Kommandopalett"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobil verktøylinje"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Festede kommandoer"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Festede kommandoer"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Vises først i kommandopaletten, før de nylige"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "På en telefon knappene over tastaturet, fra venstre mot høyre"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Knappene langs vinduets venstre side, ovenfra og ned"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Finn en kommando…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Legg til kommando…"

@@ -5008,3 +5008,55 @@ msgstr "Neaktualizovat"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Pro ukončení stiskněte Zpět znovu"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Nastavení › Panely nástrojů"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Nastavení › Paleta příkazů"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Nastavit mobilní panel nástrojů"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Panely nástrojů"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta příkazů"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilní panel nástrojů"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Připnuté příkazy"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Připnuté příkazy"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Zobrazeny jako první v paletě příkazů, před nedávnými"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Na telefonu tlačítka nad klávesnicí, zleva doprava"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Tlačítka podél levé strany okna, shora dolů"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Najít příkaz…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Přidat příkaz…"

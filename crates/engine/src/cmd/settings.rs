@@ -302,7 +302,8 @@ pub fn describe(s: &Session) -> Value {
         settings.insert(at.saturating_add(1), row);
     }
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
-        sections.push(ribbon_section(s));
+        sections.push(toolbars_section(s));
+        sections.push(palette_section(s));
         sections.push(plugins_section(s));
         sections.push(snippets_section(s));
         sections.push(json!({"id": "hotkeys", "label": "Hotkeys", "settings": [
@@ -407,23 +408,60 @@ fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(describe(s))
 }
 
-/// The snippets section: what can be done with the folder, then a switch for each snippet.
-/// A snippet's name is a file's, shown as it is.
-/// The ribbon's buttons: a switch each, as the ribbon first is.
-fn ribbon_section(s: &Session) -> Value {
-    let a = &s.appearance;
-    let switches: Vec<Value> = crate::appearance::RIBBON
-        .iter()
-        .filter_map(|id| s.registry().get(id))
-        .map(|spec| {
-            json!({
-                "id": format!("ribbon:{}", spec.id), "label": spec.label, "doc": "", "kind": "toggle",
-                "value": a.ribbon_items.iter().any(|i| i == spec.id),
-                "command": "appearance.setRibbon", "param": "shown", "params": {"button": spec.id},
-            })
-        })
+/// An ordered list of commands (`kind: "commands"`): `value`, its command ids; `items`, each
+/// with its label; `choices`, those that can be added. The window shows a row each, to move or
+/// remove, and adds from the choices; each change runs `command` with the whole list.
+fn command_list<'a>(
+    s: &Session,
+    (id, label, doc): (&str, &str, &str),
+    value: &[String],
+    command: &str,
+    choices: impl Iterator<Item = &'a crate::CommandSpec>,
+) -> Value {
+    let entry = |spec: &crate::CommandSpec| json!({"id": spec.id, "label": spec.label});
+    let items: Vec<Value> = value.iter().filter_map(|id| s.registry().get(id)).map(entry).collect();
+    // Not those listed already, nor those of a core plugin turned off.
+    let choices: Vec<Value> = choices
+        .filter(|spec| !value.iter().any(|v| v == spec.id) && !crate::plugins::turned_off(s, spec.id))
+        .map(entry)
         .collect();
-    json!({"id": "ribbonButtons", "label": "Ribbon", "settings": switches})
+    json!({
+        "id": id, "label": label, "doc": doc, "kind": "commands", "value": value,
+        "items": items, "choices": choices, "command": command, "param": "items",
+    })
+}
+
+/// The ribbon's buttons and the phone's toolbar, as ordered lists.
+fn toolbars_section(s: &Session) -> Value {
+    let a = &s.appearance;
+    let reg = s.registry();
+    let ribbon = command_list(
+        s,
+        ("ribbonButtons", "Ribbon", "The buttons down the left side of the window, top to bottom"),
+        &a.ribbon_items,
+        "appearance.setRibbon",
+        crate::appearance::RIBBON.iter().filter_map(|id| reg.get(id)),
+    );
+    let toolbar = command_list(
+        s,
+        ("mobileToolbar", "Mobile toolbar", "On a phone, the buttons over the keyboard, left to right"),
+        &a.toolbar_items,
+        "appearance.setMobileToolbar",
+        reg.all().iter().filter(|spec| crate::cmd::appearance::fits_toolbar(spec)),
+    );
+    json!({"id": "toolbars", "label": "Toolbars", "settings": [ribbon, toolbar]})
+}
+
+/// The commands pinned at the top of the palette.
+fn palette_section(s: &Session) -> Value {
+    let pinned = command_list(
+        s,
+        ("pinnedCommands", "Pinned commands", "Listed first in the command palette, before the recent ones"),
+        &s.appearance.pinned_commands,
+        "workspace.setPinnedCommands",
+        s.registry().all().iter().filter(|spec| spec.palette),
+    );
+    json!({"id": "palette", "label": "Command palette", "settings": [pinned]})
 }
 
 /// The core plugins: a switch each.
@@ -441,6 +479,8 @@ fn plugins_section(s: &Session) -> Value {
     json!({"id": "corePlugins", "label": "Core plugins", "settings": switches})
 }
 
+/// The snippets section: what can be done with the folder, then a switch for each snippet.
+/// A snippet's name is a file's, shown as it is.
 fn snippets_section(s: &Session) -> Value {
     let vault = s.settings_dir().is_some();
     let folder = json!({

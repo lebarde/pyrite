@@ -520,6 +520,12 @@ impl App {
             Shows::Palette => self.palette = Some(Palette::default()),
             Shows::QuickSwitcher => self.open_switcher(),
             Shows::Settings => self.settings = Some(settings::Dialog::default()),
+            Shows::SettingsAt(setting) => {
+                // Run to change the list (from the settings), it leaves the window as it is.
+                if params.get("items").is_none() {
+                    self.settings = Some(settings::Dialog::at(&self.session, setting));
+                }
+            }
             Shows::SettingsSearch => {
                 let query = params.get("query").and_then(Value::as_str).unwrap_or_default();
                 self.settings = Some(settings::Dialog::searching(query));

@@ -5004,3 +5004,55 @@ msgstr "Жаңартпау"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Шығу үшін «Артқа» түймесін қайта басыңыз"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Баптаулар › Құралдар тақталары"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Баптаулар › Командалар палитрасы"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Мобильді құралдар тақтасын баптау"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Құралдар тақталары"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Командалар палитрасы"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Мобильді құралдар тақтасы"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Бекітілген командалар"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Бекітілген командалар"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Командалар палитрасында алдымен, соңғылардан бұрын көрсетіледі"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Телефонда пернетақтаның үстіндегі түймелер, солдан оңға"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Терезенің сол жағындағы түймелер, жоғарыдан төмен"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Команданы табу…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Команда қосу…"

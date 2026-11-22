@@ -5010,3 +5010,55 @@ msgstr "Neatjaunināt"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Lai izietu, vēlreiz nospiediet Atpakaļ"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Iestatījumi › Rīkjoslas"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Iestatījumi › Komandu palete"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfigurēt mobilo rīkjoslu"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Rīkjoslas"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Komandu palete"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilā rīkjosla"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Piespraustās komandas"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Piespraustās komandas"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Komandu paletē pirmās, pirms nesenajām"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Tālrunī pogas virs tastatūras no kreisās uz labo"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Pogas gar loga kreiso malu no augšas uz leju"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Atrast komandu…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Pievienot komandu…"

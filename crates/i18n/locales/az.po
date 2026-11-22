@@ -5002,3 +5002,55 @@ msgstr "Yeniləmə"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Çıxmaq üçün Geri düyməsini yenidən basın"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Parametrlər › Alətlər panelləri"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Parametrlər › Əmrlər palitrası"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobil alətlər panelini tənzimlə"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Alətlər panelləri"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Əmrlər palitrası"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobil alətlər paneli"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Sancaqlanmış əmrlər"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Sancaqlanmış əmrlər"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Əmrlər palitrasında birinci, sonuncu istifadə olunanlardan əvvəl göstərilir"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefonda klaviaturanın üstündəki düymələr, soldan sağa"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Pəncərənin sol tərəfi boyunca düymələr, yuxarıdan aşağı"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Əmr tap…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Əmr əlavə et…"

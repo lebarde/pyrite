@@ -5028,3 +5028,55 @@ msgstr "Peidio â diweddaru"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Pwyswch Yn ôl eto i adael"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Gosodiadau › Barrau offer"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Gosodiadau › Palet gorchmynion"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Ffurfweddu'r bar offer symudol"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Barrau offer"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Palet gorchmynion"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Bar offer symudol"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Gorchmynion wedi'u pinio"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Gorchmynion wedi'u pinio"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Wedi'u rhestru gyntaf yn y palet gorchmynion, cyn y rhai diweddar"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Ar ffôn, y botymau uwchben y bysellfwrdd, o'r chwith i'r dde"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Y botymau ar hyd ochr chwith y ffenestr, o'r brig i'r gwaelod"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Dod o hyd i orchymyn…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Ychwanegu gorchymyn…"

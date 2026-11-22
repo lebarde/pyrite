@@ -4987,3 +4987,55 @@ msgstr "更新しない"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "もう一度「戻る」を押すと終了します"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "設定 › ツールバー"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "設定 › コマンドパレット"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "モバイルツールバーを設定"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "ツールバー"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "コマンドパレット"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "モバイルツールバー"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "固定したコマンド"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "固定したコマンド"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "コマンドパレットで最近のものより先に表示されます"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "スマートフォンでキーボードの上に並ぶボタン（左から右）"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "ウィンドウ左側に並ぶボタン（上から下）"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "コマンドを検索…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ コマンドを追加…"

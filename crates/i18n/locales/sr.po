@@ -5010,3 +5010,55 @@ msgstr "Не ажурирај"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Притисните Назад поново за излаз"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Подешавања › Траке алатки"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Подешавања › Палета команди"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Подеси мобилну траку алатки"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Траке алатки"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Палета команди"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Мобилна трака алатки"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Закачене команде"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Закачене команде"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Приказане прве у палети команди, пре недавних"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "На телефону дугмад изнад тастатуре, слева надесно"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Дугмад дуж леве стране прозора, одозго надоле"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Пронађи команду…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Додај команду…"

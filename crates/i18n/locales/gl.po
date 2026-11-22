@@ -5005,3 +5005,55 @@ msgstr "Non actualizar"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Preme Atrás outra vez para saír"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Configuración › Barras de ferramentas"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Configuración › Paleta de ordes"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Configurar a barra de ferramentas móbil"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Barras de ferramentas"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta de ordes"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Barra de ferramentas móbil"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Ordes fixadas"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Ordes fixadas"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Amósanse primeiro na paleta de ordes, antes das recentes"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Nun teléfono, os botóns sobre o teclado, de esquerda a dereita"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Os botóns ao longo do lado esquerdo da xanela, de arriba abaixo"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Atopar unha orde…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Engadir orde…"

@@ -4985,3 +4985,55 @@ msgstr "不更新"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "再按一次返回键退出"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "设置 › 工具栏"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "设置 › 命令面板"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "配置移动工具栏"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "工具栏"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "命令面板"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "移动工具栏"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "固定的命令"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "固定的命令"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "在命令面板中最先列出，排在最近使用的之前"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "在手机上，键盘上方的按钮，从左到右"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "窗口左侧的按钮，从上到下"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "查找命令…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ 添加命令…"

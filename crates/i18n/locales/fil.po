@@ -5011,3 +5011,55 @@ msgstr "Huwag i-update"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Pindutin muli ang Bumalik para lumabas"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Mga setting › Mga toolbar"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Mga setting › Command palette"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "I-configure ang mobile toolbar"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Mga toolbar"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Command palette"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobile toolbar"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Mga naka-pin na command"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Mga naka-pin na command"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Unang nakalista sa command palette, bago ang mga kamakailan"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Sa telepono, ang mga button sa itaas ng keyboard, mula kaliwa pakanan"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Ang mga button sa kaliwang gilid ng window, mula itaas pababa"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Maghanap ng command…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Magdagdag ng command…"

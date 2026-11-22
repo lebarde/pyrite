@@ -317,8 +317,8 @@ impl App {
     }
 
     /// The palette's commands for query `q` (lowercase): the best fuzzy match of the label in
-    /// the user's language, the English one or the id first. Nothing typed: the commands last
-    /// run from the palette first, then the others but those made for keys and agents (Move
+    /// the user's language, the English one or the id first. Nothing typed: the pinned
+    /// commands first, then those last run from the palette, then the others but those made for keys and agents (Move
     /// Left, Delete Backward, Set Selection…), which a search still finds.
     pub(crate) fn palette_commands(&self, q: &str) -> Vec<&pyrite_engine::CommandSpec> {
         let mut ranked: Vec<(i32, &pyrite_engine::CommandSpec)> = self
@@ -336,9 +336,16 @@ impl App {
             })
             .collect();
         if q.is_empty() {
-            let recent = &self.session.recent_commands;
-            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || recent.iter().any(|r| r == spec.id));
-            ranked.sort_by_key(|(_, spec)| recent.iter().position(|r| r == spec.id).unwrap_or(usize::MAX));
+            // The pinned commands first (Settings › Command palette), in their order, then the
+            // recent ones.
+            let (pinned, recent) = (&self.session.appearance.pinned_commands, &self.session.recent_commands);
+            let listed = |id: &str| pinned.iter().chain(recent).any(|r| r == id);
+            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || listed(spec.id));
+            let place = |id: &str| match pinned.iter().position(|p| p == id) {
+                Some(p) => (0, p),
+                None => (1, recent.iter().position(|r| r == id).unwrap_or(usize::MAX)),
+            };
+            ranked.sort_by_key(|(_, spec)| place(spec.id));
         } else {
             ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
         }

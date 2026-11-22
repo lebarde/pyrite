@@ -5014,3 +5014,55 @@ msgstr "عدم التحديث"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "اضغط على رجوع مرة أخرى للخروج"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "الإعدادات › أشرطة الأدوات"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "الإعدادات › لوحة الأوامر"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "تهيئة شريط أدوات الجوال"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "أشرطة الأدوات"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "لوحة الأوامر"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "شريط أدوات الجوال"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "الأوامر المثبتة"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "الأوامر المثبتة"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "تظهر أولاً في لوحة الأوامر، قبل الأخيرة"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "على الهاتف، الأزرار فوق لوحة المفاتيح، من اليسار إلى اليمين"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "الأزرار على طول الجانب الأيسر من النافذة، من الأعلى إلى الأسفل"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "البحث عن أمر…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ إضافة أمر…"

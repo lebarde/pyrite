@@ -25,12 +25,23 @@ pub struct Dialog {
     query: String,
     /// The search field takes the keyboard on the next frame.
     focus_query: bool,
+    /// A list of commands being added to: its setting and what the filter field holds.
+    adding: Option<(String, String)>,
 }
 
 impl Dialog {
     /// The settings opened on their search field, holding `query`.
     pub(crate) fn searching(query: &str) -> Dialog {
         Dialog { query: query.to_string(), focus_query: true, ..Dialog::default() }
+    }
+
+    /// The settings opened at the section holding the setting `id`.
+    pub(crate) fn at(s: &pyrite_engine::Session, id: &str) -> Dialog {
+        let desc = pyrite_engine::cmd::settings::describe(s);
+        let holds =
+            |sec: &Value| at(sec, "settings").as_array().is_some_and(|set| set.iter().any(|x| at(x, "id") == id));
+        let section = at(&desc, "sections").as_array().and_then(|secs| secs.iter().position(holds)).unwrap_or(0);
+        Dialog { section, ..Dialog::default() }
     }
 }
 
@@ -326,4 +337,108 @@ fn setting(
             _ => {}
         });
     });
+    if at(set, "kind").as_str() == Some("commands") {
+        commands(ui, look, set, dialog, runs);
+    }
+}
+
+/// The most choices listed under a list's filter field.
+const CHOICES_SHOWN: usize = 12;
+
+/// An ordered list of commands (`kind: "commands"`): a row each, moved up or down or removed;
+/// under it, a command to add, found by its name. Each change runs the setting's command with
+/// the whole list.
+fn commands(
+    ui: &mut egui::Ui,
+    look: &mut crate::look::Look,
+    set: &Value,
+    dialog: &mut Dialog,
+    runs: &mut Vec<(String, Value)>,
+) {
+    let id = at(set, "id").as_str().unwrap_or("").to_string();
+    let command = at(set, "command").as_str().unwrap_or("").to_string();
+    let param = at(set, "param").as_str().unwrap_or("items").to_string();
+    let list: Vec<String> =
+        at(set, "value").as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect();
+    let label_of = |entry: &Value| tr(at(entry, "label").as_str().unwrap_or("")).to_string();
+    let items: Vec<(String, String)> = at(set, "items")
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|e| (at(e, "id").as_str().unwrap_or("").to_string(), label_of(e)))
+        .collect();
+    let mut changed: Option<Vec<String>> = None;
+    let side = look.target(22.0);
+    let context = pyrite_engine::style::Node::new("toolbar");
+    for (i, (cmd, label)) in items.iter().enumerate() {
+        ui.horizontal(|ui| {
+            ui.add_space(8.0);
+            let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(16.0), egui::Sense::hover());
+            crate::icons::paint(pyrite_engine::icons::for_command(cmd), ui.painter(), rect, ui.visuals().text_color());
+            ui.label(label);
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
+                let button = |icon, tip| crate::button::IconButton::new(context, icon, tip, side);
+                let at_list = list.iter().position(|l| l == cmd);
+                if button("x", tr("Remove")).show(ui, look).clicked() {
+                    changed = Some(list.iter().filter(|l| *l != cmd).cloned().collect());
+                }
+                let last = i + 1 == items.len();
+                if button("arrow-down", tr("Move down")).enabled(!last).show(ui, look).clicked()
+                    && let Some(p) = at_list.filter(|p| p + 1 < list.len())
+                {
+                    let mut l = list.clone();
+                    l.swap(p, p + 1);
+                    changed = Some(l);
+                }
+                if button("arrow-up", tr("Move up")).enabled(i > 0).show(ui, look).clicked()
+                    && let Some(p) = at_list.filter(|p| *p > 0)
+                {
+                    let mut l = list.clone();
+                    l.swap(p - 1, p);
+                    changed = Some(l);
+                }
+            });
+        });
+    }
+    match &mut dialog.adding {
+        Some((adding, filter)) if *adding == id => {
+            let field = ui.add(
+                crate::mirror::field(egui::TextEdit::singleline(filter))
+                    .hint_text(tr("Find a command…"))
+                    .desired_width(240.0),
+            );
+            field.request_focus();
+            let wanted = pyrite_engine::query::loose(filter.trim());
+            let choices = at(set, "choices").as_array().cloned().unwrap_or_default();
+            let found = choices
+                .iter()
+                .map(|c| (at(c, "id").as_str().unwrap_or("").to_string(), label_of(c)))
+                .filter(|(_, label)| pyrite_engine::query::loose(label).contains(&wanted))
+                .take(CHOICES_SHOWN);
+            let mut picked = None;
+            for (cmd, label) in found {
+                if ui.selectable_label(false, label).clicked() {
+                    picked = Some(cmd);
+                }
+            }
+            if let Some(cmd) = picked {
+                let mut l = list.clone();
+                l.push(cmd);
+                changed = Some(l);
+                dialog.adding = None;
+            } else if ui.button(tr("Cancel")).clicked() {
+                dialog.adding = None;
+            }
+        }
+        // Nothing left to add (the ribbon, all its buttons shown): no button.
+        _ if at(set, "choices").as_array().is_none_or(Vec::is_empty) => {}
+        _ => {
+            if ui.button(tr("+ Add command…")).clicked() {
+                dialog.adding = Some((id, String::new()));
+            }
+        }
+    }
+    if let Some(list) = changed {
+        runs.push((command, json!({ param: list })));
+    }
 }

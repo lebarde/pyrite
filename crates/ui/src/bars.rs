@@ -36,10 +36,6 @@ pub const FORMATBAR: &[&[&str]] = &[
     &["link.insertWikilink"],
 ];
 
-/// A phone's toolbar has these too, before and after the formatting bar's buttons.
-const PHONE_FIRST: &[&str] = &["edit.undo", "edit.redo"];
-const PHONE_LAST: &[&str] = &["edit.indent", "edit.unindent"];
-
 /// The heading button's menu: `format.heading` levels.
 pub(crate) const HEADINGS: &[(&str, u64)] = &[
     ("Heading 1", 1),
@@ -160,14 +156,30 @@ impl App {
             None
         };
         if self.compact {
-            // A phone's toolbar, as Obsidian's: one row the finger slides sideways, the note's
-            // undo first and the list's indent last.
+            // A phone's toolbar, as Obsidian's: one row the finger slides sideways, the buttons
+            // chosen in Settings › Toolbars, then the button that opens them there.
+            let registry = self.session.registry();
+            let chosen: Vec<&'static str> = self
+                .session
+                .appearance
+                .toolbar_items
+                .iter()
+                .filter_map(|id| registry.get(id))
+                .map(|spec| spec.id)
+                .collect();
             egui::ScrollArea::horizontal()
                 .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
                 .show(ui, |ui| {
                     ui.horizontal(|ui| {
-                        let groups = [PHONE_FIRST].into_iter().chain(FORMATBAR.iter().copied()).chain([PHONE_LAST]);
-                        self.formatbar_groups(ui, groups, off);
+                        self.formatbar_groups(ui, [chosen.as_slice()].into_iter(), off);
+                        ui.separator();
+                        let configure = "appearance.setMobileToolbar";
+                        if let Some((resp, on)) = self.button(ui, "formatbar", configure, Some("settings"), None)
+                            && resp.clicked()
+                            && on
+                        {
+                            self.run(configure, json!({}));
+                        }
                     });
                 });
             return;

@@ -773,6 +773,8 @@ pub fn for_command(id: &str) -> &'static str {
         "slides.goTo" => "chevrons-right",
         "slides.stop" => "x",
         "appearance.setRibbon" => "sidebar-left",
+        "appearance.setMobileToolbar" => "settings",
+        "workspace.setPinnedCommands" => "pin",
         "appearance.setFrame" => "window-maximize",
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",

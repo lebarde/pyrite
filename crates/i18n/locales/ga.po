@@ -5025,3 +5025,55 @@ msgstr "Ná nuashonraigh"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Brúigh Siar arís chun scoir"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Socruithe › Barraí uirlisí"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Socruithe › Pailéad orduithe"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Cumraigh an barra uirlisí soghluaiste"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Barraí uirlisí"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Pailéad orduithe"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Barra uirlisí soghluaiste"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Orduithe pionnáilte"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Orduithe pionnáilte"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Liostaithe ar dtús sa phailéad orduithe, roimh na cinn le déanaí"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Ar fhón, na cnaipí os cionn an mhéarchláir, ó chlé go deas"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Na cnaipí feadh thaobh clé na fuinneoige, ó bharr go bun"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Aimsigh ordú…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Cuir ordú leis…"

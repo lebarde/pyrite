@@ -5011,3 +5011,55 @@ msgstr "Net aktualiséieren"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Dréckt nach eng Kéier op Zréck fir eraus ze goen"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Astellungen › Geschiirleeschten"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Astellungen › Befehlspalett"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobil Geschiirleescht astellen"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Geschiirleeschten"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Befehlspalett"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobil Geschiirleescht"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Ugepinnt Befehler"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Ugepinnt Befehler"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Als éischt an der Befehlspalett, virun de rezenten"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Op engem Telefon d'Knäppercher iwwer der Tastatur, vu lénks no riets"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "D'Knäppercher laanscht déi lénks Säit vun der Fënster, vun uewen no ënnen"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "E Befehl sichen…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Befehl dobäisetzen…"

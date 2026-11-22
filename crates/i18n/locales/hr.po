@@ -5011,3 +5011,55 @@ msgstr "Ne ažuriraj"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Pritisnite Natrag ponovno za izlaz"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Postavke › Alatne trake"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Postavke › Paleta naredbi"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfiguriraj mobilnu alatnu traku"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Alatne trake"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta naredbi"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilna alatna traka"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Prikvačene naredbe"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Prikvačene naredbe"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Prikazane prve u paleti naredbi, prije nedavnih"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Na telefonu gumbi iznad tipkovnice, slijeva nadesno"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Gumbi uz lijevi rub prozora, odozgo prema dolje"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Pronađi naredbu…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Dodaj naredbu…"

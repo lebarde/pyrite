@@ -4986,3 +4986,55 @@ msgstr "업데이트 안 함"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "종료하려면 뒤로를 한 번 더 누르세요"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "설정 › 도구 모음"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "설정 › 명령 팔레트"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "모바일 도구 모음 설정"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "도구 모음"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "명령 팔레트"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "모바일 도구 모음"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "고정된 명령"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "고정된 명령"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "명령 팔레트에서 최근 명령보다 먼저 표시됩니다"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "휴대폰에서 키보드 위의 버튼, 왼쪽에서 오른쪽으로"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "창 왼쪽을 따라 있는 버튼, 위에서 아래로"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "명령 찾기…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ 명령 추가…"

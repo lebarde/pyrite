@@ -5011,3 +5011,55 @@ msgstr "Nu actualiza"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Apăsați din nou Înapoi pentru a ieși"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Setări › Bare de instrumente"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Setări › Paleta de comenzi"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Configurează bara de instrumente mobilă"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Bare de instrumente"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta de comenzi"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Bara de instrumente mobilă"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Comenzi fixate"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Comenzi fixate"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Afișate primele în paleta de comenzi, înaintea celor recente"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Pe un telefon, butoanele de deasupra tastaturii, de la stânga la dreapta"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Butoanele de-a lungul marginii stângi a ferestrei, de sus în jos"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Găsește o comandă…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Adaugă o comandă…"

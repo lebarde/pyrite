@@ -4995,3 +4995,55 @@ msgstr "Không cập nhật"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Nhấn Quay lại lần nữa để thoát"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Cài đặt › Thanh công cụ"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Cài đặt › Bảng lệnh"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Cấu hình thanh công cụ di động"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Thanh công cụ"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Bảng lệnh"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Thanh công cụ di động"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Lệnh đã ghim"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Lệnh đã ghim"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Hiển thị đầu tiên trong bảng lệnh, trước các lệnh gần đây"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Trên điện thoại, các nút phía trên bàn phím, từ trái sang phải"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Các nút dọc cạnh trái cửa sổ, từ trên xuống dưới"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Tìm lệnh…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Thêm lệnh…"

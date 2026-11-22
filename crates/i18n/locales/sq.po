@@ -5006,3 +5006,55 @@ msgstr "Mos përditëso"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Shtypni përsëri Prapa për të dalë"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Rregullime › Shiritat e veglave"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Rregullime › Paleta e komandave"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfiguro shiritin e veglave për celular"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Shiritat e veglave"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta e komandave"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Shiriti i veglave për celular"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Komandat e fiksuara"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Komandat e fiksuara"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Shfaqen të parat në paletën e komandave, para të fundit"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Në telefon, butonat mbi tastierë, nga e majta në të djathtë"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Butonat përgjatë anës së majtë të dritares, nga lart poshtë"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Gjej një komandë…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Shto komandë…"

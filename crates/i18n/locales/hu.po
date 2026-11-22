@@ -5007,3 +5007,55 @@ msgstr "Nincs frissítés"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "A kilépéshez nyomja meg újra a Vissza gombot"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Beállítások › Eszköztárak"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Beállítások › Parancspaletta"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobil eszköztár beállítása"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Eszköztárak"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Parancspaletta"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobil eszköztár"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Kitűzött parancsok"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Kitűzött parancsok"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Elsőként jelennek meg a parancspalettán, a legutóbbiak előtt"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefonon a billentyűzet feletti gombok, balról jobbra"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Az ablak bal oldalán lévő gombok, fentről lefelé"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Parancs keresése…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Parancs hozzáadása…"

@@ -5003,3 +5003,55 @@ msgstr "Güncelleme"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Çıkmak için Geri'ye tekrar basın"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Ayarlar › Araç çubukları"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Ayarlar › Komut paleti"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobil araç çubuğunu yapılandır"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Araç çubukları"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Komut paleti"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobil araç çubuğu"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Sabitlenmiş komutlar"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Sabitlenmiş komutlar"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Komut paletinde en başta, son kullanılanlardan önce listelenir"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefonda klavyenin üstündeki düğmeler, soldan sağa"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Pencerenin sol kenarındaki düğmeler, yukarıdan aşağıya"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Komut bul…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Komut ekle…"

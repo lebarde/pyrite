@@ -5014,3 +5014,55 @@ msgstr "Ne posodobi"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Za izhod znova pritisnite Nazaj"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Nastavitve › Orodne vrstice"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Nastavitve › Paleta ukazov"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Nastavi mobilno orodno vrstico"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Orodne vrstice"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta ukazov"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilna orodna vrstica"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Pripeti ukazi"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Pripeti ukazi"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Prikazani prvi v paleti ukazov, pred nedavnimi"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Na telefonu gumbi nad tipkovnico, od leve proti desni"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Gumbi ob levem robu okna, od zgoraj navzdol"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Poišči ukaz…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Dodaj ukaz…"

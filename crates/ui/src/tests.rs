@@ -1645,6 +1645,10 @@ fn the_palette_lists_recent_commands_first() {
     h.run();
     let ids: Vec<_> = h.state().palette_commands("").iter().take(2).map(|c| c.id).collect();
     assert_eq!(ids, ["format.italic", "format.bold"]);
+    // Pinned commands come before them, in their order (#35, M15).
+    h.state_mut().session.run("workspace.setPinnedCommands", &json!({"items": ["graph.open", "file.new"]})).unwrap();
+    let ids: Vec<_> = h.state().palette_commands("").iter().take(3).map(|c| c.id).collect();
+    assert_eq!(ids, ["graph.open", "file.new", "format.italic"]);
 }
 
 /// The palette's recent commands outlast the session (#5); a command that no longer exists
@@ -5055,13 +5059,51 @@ fn a_narrow_window_has_the_toolbar_under_the_note() {
         assert!((y - row).abs() < 1.0, "{label} on the same row: {y} {row}");
     }
     let before = h.state().session.tab.doc.plain_text();
-    h.get_by_label("Bulleted List").click();
+    h.get_by_label("Bold").click();
     h.run();
     assert_ne!(h.state().session.tab.doc.plain_text(), before);
     h.get_by_label("Undo").click();
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), before);
+    // Its buttons are the user's (#35, M4), and its last one opens them in the settings.
+    h.state_mut()
+        .session
+        .run("appearance.setMobileToolbar", &json!({"items": ["format.italic", "edit.undo"]}))
+        .unwrap();
+    h.run();
+    assert!(h.query_by_label("Bold").is_none());
+    let (italic, undo) = (h.get_by_label("Italic").rect().center().x, h.get_by_label("Undo").rect().center().x);
+    assert!(italic < undo, "in their order");
+    h.get_by_label("Configure Mobile Toolbar").click();
+    h.run();
+    assert!(h.query_by_label("Mobile toolbar").is_some(), "the settings, at the list");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A list of commands in the settings (#35, M2, M4, M15): a row each, moved or removed; a
+/// command added, found by its name.
+#[test]
+fn a_list_of_commands_is_ordered_from_the_settings() {
+    let mut s = Session::new(sample_document());
+    s.run("workspace.setPinnedCommands", &json!({"items": ["file.new", "graph.open"]})).unwrap();
+    let mut h = harness(s);
+    h.state_mut().run("workspace.setPinnedCommands", json!({}));
+    h.run();
+    let pinned = |h: &Harness<'static, App>| h.state().session.appearance.pinned_commands.clone();
+    h.get_all_by_label("Move up").last().unwrap().click();
+    h.run();
+    assert_eq!(pinned(&h), ["graph.open", "file.new"]);
+    h.get_all_by_label("Remove").next().unwrap().click();
+    h.run();
+    assert_eq!(pinned(&h), ["file.new"]);
+    h.get_by_label("+ Add command…").click();
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().type_text("open graph");
+    h.run();
+    // The ribbon has its button too: the settings' row is drawn over it.
+    h.get_all_by_label("Open Graph").last().unwrap().click();
+    h.run();
+    assert_eq!(pinned(&h), ["file.new", "graph.open"]);
 }
 
 /// On a narrow window (#32), the title bar shows the note's title and, as Obsidian on a phone,

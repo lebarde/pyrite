@@ -5006,3 +5006,55 @@ msgstr "Uppdatera inte"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Tryck på Tillbaka igen för att avsluta"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Inställningar › Verktygsfält"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Inställningar › Kommandopalett"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfigurera mobilt verktygsfält"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Verktygsfält"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Kommandopalett"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilt verktygsfält"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Fästa kommandon"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Fästa kommandon"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Listas först i kommandopaletten, före de senaste"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "På en telefon knapparna ovanför tangentbordet, från vänster till höger"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Knapparna längs fönstrets vänstra sida, uppifrån och ned"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Hitta ett kommando…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Lägg till kommando…"

@@ -5011,3 +5011,55 @@ msgstr "Не обновлять"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Нажмите «Назад» ещё раз, чтобы выйти"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Настройки › Панели инструментов"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Настройки › Палитра команд"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Настроить мобильную панель инструментов"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Панели инструментов"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Палитра команд"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Мобильная панель инструментов"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Закреплённые команды"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Закреплённые команды"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Показываются первыми в палитре команд, перед недавними"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "На телефоне кнопки над клавиатурой, слева направо"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Кнопки вдоль левого края окна, сверху вниз"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Найти команду…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Добавить команду…"

@@ -346,6 +346,17 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 }
                 "text" => vec![json!({ param: "Notes/Sub" }), json!({ param: "" })],
                 "lines" => vec![json!({ param: ["Archive/", "/\\.tmp$/"] }), json!({ param: [] })],
+                // A list of commands takes one of its choices more, then what it was.
+                // A list of commands takes one of its choices more (or one less, full), then
+                // what it was.
+                "commands" => {
+                    let mut other = set["value"].as_array().unwrap().clone();
+                    match set["choices"].as_array().unwrap().first() {
+                        Some(choice) => other.push(choice["id"].clone()),
+                        None => drop(other.pop()),
+                    }
+                    vec![json!({ param: other }), json!({ param: set["value"] })]
+                }
                 k => panic!("unknown kind {k}"),
             };
             for t in tries {
@@ -1043,10 +1054,41 @@ fn the_ribbon_is_shown_hidden_and_its_buttons_chosen() {
     assert!(!t.appearance.ribbon);
     assert_eq!(t.appearance.ribbon_items, ["graph.open", "file.new"]);
     let desc = t.run("workspace.openSettings", &json!({})).unwrap();
-    let section = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "ribbonButtons").unwrap();
-    let switches = section["settings"].as_array().unwrap();
-    assert_eq!(switches.len(), crate::appearance::RIBBON.len());
-    assert_eq!(switches.iter().filter(|s| s["value"] == json!(true)).count(), 2);
+    // An ordered list, the others to add.
+    let section = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "toolbars").unwrap();
+    let list = section["settings"].as_array().unwrap().iter().find(|s| s["id"] == "ribbonButtons").unwrap();
+    assert_eq!(list["kind"], json!("commands"));
+    assert_eq!(list["value"], json!(["graph.open", "file.new"]));
+    assert_eq!(list["items"][0]["label"], json!("Open Graph"));
+    assert_eq!(list["choices"].as_array().unwrap().len(), crate::appearance::RIBBON.len() - 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The phone's toolbar and the palette's pinned commands (#35, M4, M15), as Obsidian's: ordered
+/// lists of commands, saved with the vault; the toolbar takes the commands a tap runs.
+#[test]
+fn the_mobile_toolbar_and_the_pinned_commands_are_lists_of_commands() {
+    let (dir, mut s) = temp_vault("command-lists");
+    let r = s.run("appearance.setMobileToolbar", &json!({})).unwrap();
+    assert_eq!(r["items"], json!(crate::appearance::MOBILE_TOOLBAR));
+    let all = r["all"].as_array().unwrap();
+    let misfits: Vec<_> = crate::appearance::MOBILE_TOOLBAR.iter().filter(|id| !all.contains(&json!(id))).collect();
+    assert!(misfits.is_empty(), "the first ones fit: {misfits:?}");
+    // A command the palette doesn't offer (one reached through another).
+    let hidden = s.registry().all().iter().find(|c| !c.palette).unwrap().id;
+    assert!(!all.contains(&json!(hidden)));
+    let r =
+        s.run("appearance.setMobileToolbar", &json!({"items": ["format.bold", "edit.undo", "format.bold"]})).unwrap();
+    assert_eq!(r["items"], json!(["format.bold", "edit.undo"]));
+    assert!(s.run("appearance.setMobileToolbar", &json!({"items": ["nope"]})).is_err());
+    assert!(s.run("appearance.setMobileToolbar", &json!({"items": [hidden]})).is_err());
+    assert_eq!(s.run("workspace.setPinnedCommands", &json!({})).unwrap()["items"], json!([]));
+    s.run("workspace.setPinnedCommands", &json!({"items": ["graph.open", "file.new"]})).unwrap();
+    assert!(s.run("workspace.setPinnedCommands", &json!({"items": [hidden]})).is_err());
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.toolbar_items, ["format.bold", "edit.undo"]);
+    assert_eq!(t.appearance.pinned_commands, ["graph.open", "file.new"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
 

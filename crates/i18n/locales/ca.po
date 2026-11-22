@@ -5008,3 +5008,55 @@ msgstr "No actualitzis"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Premeu Enrere de nou per sortir"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Configuració › Barres d'eines"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Configuració › Paleta d'ordres"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Configura la barra d'eines mòbil"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Barres d'eines"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Paleta d'ordres"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Barra d'eines mòbil"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Ordres fixades"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Ordres fixades"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Es mostren primer a la paleta d'ordres, abans de les recents"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "En un telèfon, els botons sobre el teclat, d'esquerra a dreta"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Els botons al llarg del costat esquerre de la finestra, de dalt a baix"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Cerca una ordre…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Afegeix una ordre…"

@@ -5012,3 +5012,55 @@ msgstr "Χωρίς ενημέρωση"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Πατήστε ξανά Πίσω για έξοδο"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Ρυθμίσεις › Γραμμές εργαλείων"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Ρυθμίσεις › Παλέτα εντολών"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Ρύθμιση γραμμής εργαλείων κινητού"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Γραμμές εργαλείων"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Παλέτα εντολών"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Γραμμή εργαλείων κινητού"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Καρφιτσωμένες εντολές"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Καρφιτσωμένες εντολές"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Εμφανίζονται πρώτες στην παλέτα εντολών, πριν από τις πρόσφατες"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Σε τηλέφωνο, τα κουμπιά πάνω από το πληκτρολόγιο, από αριστερά προς τα δεξιά"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Τα κουμπιά κατά μήκος της αριστερής πλευράς του παραθύρου, από πάνω προς τα κάτω"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Εύρεση εντολής…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Προσθήκη εντολής…"

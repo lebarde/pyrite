@@ -5106,3 +5106,55 @@ msgstr "Non aggiornare"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Premi di nuovo Indietro per uscire"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Impostazioni › Barre degli strumenti"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Impostazioni › Tavolozza dei comandi"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Configura la barra degli strumenti mobile"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Barre degli strumenti"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Tavolozza dei comandi"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Barra degli strumenti mobile"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Comandi fissati"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Comandi fissati"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Elencati per primi nella tavolozza dei comandi, prima dei recenti"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Su un telefono, i pulsanti sopra la tastiera, da sinistra a destra"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "I pulsanti lungo il lato sinistro della finestra, dall'alto in basso"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Trova un comando…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Aggiungi comando…"

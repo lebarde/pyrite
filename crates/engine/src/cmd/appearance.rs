@@ -32,6 +32,14 @@ params! {
 }
 
 params! {
+    pub struct SetCommands {
+        /// The commands, in order; default: the list as it is (the window opens the settings
+        /// at it).
+        items: Option<Vec<String>>,
+    }
+}
+
+params! {
     pub struct SetScheme {
         scheme: SchemeMode,
     }
@@ -375,6 +383,16 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("`visible`: whether the ribbon shows down the left side; `items`: its buttons, top to bottom, those left out hidden (command ids among `all`, which the answer lists)")
             .example(r#"{"visible": true, "items": ["file.new", "graph.open", "workspace.commandPalette"]}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setMobileToolbar", "Configure Mobile Toolbar", "Settings › Toolbars", set_mobile_toolbar)
+            .shows(Shows::SettingsAt("mobileToolbar"))
+            .note("the phone's toolbar over the keyboard, left to right (a narrow window's formatting bar): `items`, command ids among `all`, which the answer lists (those with an icon that need nothing more, or ask for it). Without `items`, the answer only; the window opens the settings at the list")
+            .example(r#"{"items": ["edit.undo", "edit.redo", "format.bold", "format.italic"]}"#)
+            .keeps_document(),
+        CommandSpec::new("workspace.setPinnedCommands", "Pinned Commands", "Settings › Command palette", set_pinned_commands)
+            .shows(Shows::SettingsAt("pinnedCommands"))
+            .note("the commands the palette lists first, in order, before the recent ones: `items`, command ids the palette offers. Without `items`, the answer only; the window opens the settings at the list")
+            .example(r#"{"items": ["file.new", "graph.open"]}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setFrame", "Window Frame Style", "Settings › Appearance", set_frame)
             .note("the desktop window's frame: Pyrite's own title bar (`pyrite`, the default), or the system's (`native`)")
             .example(r#"{"style": "native"}"#)
@@ -493,6 +511,45 @@ fn set_ribbon(s: &mut Session, v: SetRibbon) -> CmdResult {
     let a = &s.appearance;
     let answer = json!({"visible": a.ribbon, "items": a.ribbon_items, "all": RIBBON});
     done(s, answer)
+}
+
+/// The buttons that open a menu of their choices in the toolbar (the window draws it), though
+/// the command alone needs one.
+const TOOLBAR_MENUS: &[&str] = &["format.heading", "diagram.insert", "table.insert"];
+
+/// Whether a command can be a toolbar button: the palette offers it, it has an icon, and a
+/// tap is enough (it needs no parameter, or asks for them, or its button has a menu).
+pub fn fits_toolbar(spec: &CommandSpec) -> bool {
+    spec.palette
+        && !spec.icon.is_empty()
+        && ((spec.check)(&json!({})).is_ok() || spec.shows.is_some() || TOOLBAR_MENUS.contains(&spec.id))
+}
+
+/// The commands of `items` that `fits` refuses, the first one as an error.
+fn check_commands(s: &Session, items: &[String], fits: impl Fn(&CommandSpec) -> bool) -> Result<(), CmdError> {
+    match items.iter().find(|id| !s.registry().get(id).is_some_and(&fits)) {
+        Some(id) => Err(CmdError::Params(format!("“{id}” can't go in this list"))),
+        None => Ok(()),
+    }
+}
+
+fn set_mobile_toolbar(s: &mut Session, v: SetCommands) -> CmdResult {
+    if let Some(items) = &v.items {
+        check_commands(s, items, fits_toolbar)?;
+        s.appearance.toolbar_items = crate::appearance::distinct(items);
+    }
+    let all: Vec<&str> = s.registry().all().iter().filter(|spec| fits_toolbar(spec)).map(|spec| spec.id).collect();
+    let answer = json!({"items": s.appearance.toolbar_items, "all": all});
+    if v.items.is_none() { Ok(answer) } else { done(s, answer) }
+}
+
+fn set_pinned_commands(s: &mut Session, v: SetCommands) -> CmdResult {
+    if let Some(items) = &v.items {
+        check_commands(s, items, |spec| spec.palette)?;
+        s.appearance.pinned_commands = crate::appearance::distinct(items);
+    }
+    let answer = json!({"items": s.appearance.pinned_commands});
+    if v.items.is_none() { Ok(answer) } else { done(s, answer) }
 }
 
 fn set_app_icon(s: &mut Session, v: SetAppIcon) -> CmdResult {

@@ -274,6 +274,12 @@ pub struct Appearance {
     pub ribbon: bool,
     /// Its buttons, top to bottom: commands of [`RIBBON`], those hidden left out.
     pub ribbon_items: Vec<String>,
+    /// The phone's toolbar, over the keyboard, left to right: commands, as Obsidian's mobile
+    /// toolbar (Settings › Toolbars, `appearance.setMobileToolbar`).
+    pub toolbar_items: Vec<String>,
+    /// The commands the palette shows first, in order (Settings › Command palette,
+    /// `workspace.setPinnedCommands`).
+    pub pinned_commands: Vec<String>,
     /// The desktop window takes the system's frame and title bar rather than Pyrite's own
     /// (Settings › Appearance › Window frame style, `appearance.setFrame`).
     pub native_frame: bool,
@@ -307,6 +313,8 @@ impl Default for Appearance {
             zoom: 1.0,
             ribbon: true,
             ribbon_items: default_ribbon(),
+            toolbar_items: default_toolbar(),
+            pinned_commands: Vec::new(),
             native_frame: false,
             app_icon: None,
             translucent: false,
@@ -469,6 +477,12 @@ pub struct Settings {
     /// The ribbon's buttons in order (`None`: all of [`RIBBON`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ribbon_items: Option<Vec<String>>,
+    /// The phone's toolbar, in order (`None`: [`MOBILE_TOOLBAR`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub toolbar_items: Option<Vec<String>>,
+    /// The commands pinned at the top of the palette (`None`: none).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pinned_commands: Option<Vec<String>>,
     /// The system's window frame (`None`: Pyrite's own).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub native_frame: Option<bool>,
@@ -506,6 +520,45 @@ pub fn ribbon_items<S: AsRef<str>>(items: &[S]) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     for id in items.iter().map(AsRef::as_ref) {
         if RIBBON.contains(&id) && !out.iter().any(|o| o == id) {
+            out.push(id.to_string());
+        }
+    }
+    out
+}
+
+/// The phone's toolbar as it first is: Obsidian's mobile toolbar (1.15.1), but for Tag
+/// (Pyrite has no command that writes a `#`) and Attachment (Add Attachment takes a file of
+/// the computer, which the window can't pick yet); the heading's button opens its levels.
+pub const MOBILE_TOOLBAR: &[&str] = &[
+    "edit.undo",
+    "edit.redo",
+    "link.insertWikilink",
+    "link.insertEmbed",
+    "format.heading",
+    "format.bold",
+    "format.italic",
+    "format.strikethrough",
+    "format.highlight",
+    "format.code",
+    "format.blockquote",
+    "format.toggleComment",
+    "link.insertMarkdownLink",
+    "format.bulletList",
+    "format.numberedList",
+    "format.taskList",
+    "edit.indent",
+    "edit.unindent",
+];
+
+fn default_toolbar() -> Vec<String> {
+    MOBILE_TOOLBAR.iter().map(|id| (*id).to_string()).collect()
+}
+
+/// `items`, each once, in their order.
+pub fn distinct<S: AsRef<str>>(items: &[S]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for id in items.iter().map(AsRef::as_ref) {
+        if !out.iter().any(|o| o == id) {
             out.push(id.to_string());
         }
     }
@@ -558,6 +611,8 @@ impl Appearance {
             zoom: Some(self.zoom).filter(|z| *z != 1.0),
             ribbon: Some(self.ribbon).filter(|shown| !shown),
             ribbon_items: Some(self.ribbon_items.clone()).filter(|items| *items != default_ribbon()),
+            toolbar_items: Some(self.toolbar_items.clone()).filter(|items| *items != default_toolbar()),
+            pinned_commands: Some(self.pinned_commands.clone()).filter(|pinned| !pinned.is_empty()),
             native_frame: Some(self.native_frame).filter(|native| *native),
             app_icon: self.app_icon.clone(),
             translucent: Some(self.translucent).filter(|on| *on),
@@ -638,6 +693,9 @@ impl Appearance {
         self.translucent = settings.translucent.unwrap_or(false);
         // A button Pyrite doesn't know (written by hand, or by a later version) is left out.
         self.ribbon_items = settings.ribbon_items.as_deref().map_or_else(default_ribbon, ribbon_items);
+        // Commands are checked where they are drawn (the registry knows them, not this).
+        self.toolbar_items = settings.toolbar_items.as_deref().map_or_else(default_toolbar, distinct);
+        self.pinned_commands = settings.pinned_commands.as_deref().map(distinct).unwrap_or_default();
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

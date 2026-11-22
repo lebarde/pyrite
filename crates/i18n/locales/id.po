@@ -4999,3 +4999,55 @@ msgstr "Jangan perbarui"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Tekan Kembali sekali lagi untuk keluar"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Pengaturan › Bilah alat"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Pengaturan › Palet perintah"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Atur bilah alat seluler"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Bilah alat"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Palet perintah"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Bilah alat seluler"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Perintah yang disematkan"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Perintah yang disematkan"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Ditampilkan pertama di palet perintah, sebelum yang terbaru"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Di ponsel, tombol di atas keyboard, dari kiri ke kanan"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Tombol di sepanjang sisi kiri jendela, dari atas ke bawah"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Cari perintah…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Tambah perintah…"

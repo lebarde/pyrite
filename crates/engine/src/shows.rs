@@ -15,6 +15,8 @@ pub enum Shows {
     Settings,
     /// The settings open on their search field (with the `query` parameter in it).
     SettingsSearch,
+    /// Run without parameters, the settings open at this setting (its section).
+    SettingsAt(&'static str),
     /// The answer opens as the help page.
     Help,
     /// The answer's `notes` open as the release notes.

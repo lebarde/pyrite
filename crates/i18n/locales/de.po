@@ -5111,3 +5111,55 @@ msgstr "Nicht aktualisieren"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Zum Beenden erneut Zurück drücken"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Einstellungen › Werkzeugleisten"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Einstellungen › Befehlspalette"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobile Werkzeugleiste konfigurieren"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Werkzeugleisten"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Befehlspalette"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobile Werkzeugleiste"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Angeheftete Befehle"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Angeheftete Befehle"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Zuerst in der Befehlspalette aufgeführt, vor den zuletzt verwendeten"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Auf einem Telefon die Schaltflächen über der Tastatur, von links nach rechts"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Die Schaltflächen am linken Fensterrand, von oben nach unten"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Befehl suchen…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Befehl hinzufügen…"

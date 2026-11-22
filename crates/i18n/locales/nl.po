@@ -5008,3 +5008,55 @@ msgstr "Niet bijwerken"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Druk nogmaals op Terug om af te sluiten"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Instellingen › Werkbalken"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Instellingen › Opdrachtpalet"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Mobiele werkbalk instellen"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Werkbalken"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Opdrachtpalet"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobiele werkbalk"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Vastgezette opdrachten"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Vastgezette opdrachten"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Als eerste in het opdrachtpalet, vóór de recente"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Op een telefoon de knoppen boven het toetsenbord, van links naar rechts"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "De knoppen langs de linkerkant van het venster, van boven naar beneden"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Een opdracht zoeken…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Opdracht toevoegen…"

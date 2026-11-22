@@ -5002,3 +5002,55 @@ msgstr "Ära uuenda"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Väljumiseks vajutage uuesti Tagasi"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Sätted › Tööriistaribad"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Sätted › Käsupalett"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Seadista mobiili tööriistariba"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Tööriistaribad"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Käsupalett"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobiili tööriistariba"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Kinnitatud käsud"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Kinnitatud käsud"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Käsupaletis esimesena, enne hiljutisi"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefonis klaviatuuri kohal olevad nupud vasakult paremale"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Akna vasakul serval olevad nupud ülevalt alla"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Leia käsk…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Lisa käsk…"

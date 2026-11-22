@@ -5011,3 +5011,55 @@ msgstr "Neatnaujinti"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Norėdami išeiti, dar kartą paspauskite Atgal"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Nustatymai › Įrankių juostos"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Nustatymai › Komandų paletė"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Konfigūruoti mobiliąją įrankių juostą"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Įrankių juostos"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Komandų paletė"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Mobilioji įrankių juosta"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Prisegtos komandos"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Prisegtos komandos"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Komandų paletėje pirmos, prieš naujausias"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Telefone mygtukai virš klaviatūros, iš kairės į dešinę"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Mygtukai palei kairį lango kraštą, iš viršaus į apačią"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Rasti komandą…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Pridėti komandą…"

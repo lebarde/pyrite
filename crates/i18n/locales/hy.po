@@ -5006,3 +5006,55 @@ msgstr "Չթարմացնել"
 #: crates/ui
 msgid "Press Back again to exit"
 msgstr "Սեղմեք «Հետ» կրկին՝ դուրս գալու համար"
+
+#: location
+msgid "Settings › Toolbars"
+msgstr "Կարգավորումներ › Գործիքագոտիներ"
+
+#: location
+msgid "Settings › Command palette"
+msgstr "Կարգավորումներ › Հրամանների պալիտրա"
+
+#: crates/ui
+msgid "Configure Mobile Toolbar"
+msgstr "Կարգավորել բջջային գործիքագոտին"
+
+#: crates/ui
+msgid "Toolbars"
+msgstr "Գործիքագոտիներ"
+
+#: crates/ui
+msgid "Command palette"
+msgstr "Հրամանների պալիտրա"
+
+#: crates/ui
+msgid "Mobile toolbar"
+msgstr "Բջջային գործիքագոտի"
+
+#: crates/ui
+msgid "Pinned commands"
+msgstr "Ամրացված հրամաններ"
+
+#: crates/ui
+msgid "Pinned Commands"
+msgstr "Ամրացված հրամաններ"
+
+#: crates/ui
+msgid "Listed first in the command palette, before the recent ones"
+msgstr "Հրամանների պալիտրայում առաջինը՝ վերջիններից առաջ"
+
+#: crates/ui
+msgid "On a phone, the buttons over the keyboard, left to right"
+msgstr "Հեռախոսում ստեղնաշարի վերևի կոճակները՝ ձախից աջ"
+
+#: crates/ui
+msgid "The buttons down the left side of the window, top to bottom"
+msgstr "Պատուհանի ձախ կողմի կոճակները՝ վերևից ներքև"
+
+#: crates/ui
+msgid "Find a command…"
+msgstr "Գտնել հրաման…"
+
+#: crates/ui
+msgid "+ Add command…"
+msgstr "+ Ավելացնել հրաման…"

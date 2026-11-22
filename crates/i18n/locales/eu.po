@@ -4572,3 +4572,147 @@ msgstr "Aukeratu irudi bat"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyriteren ikonoa"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Laster-markak"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Oin-oharren ikuspegia"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formatu-bihurgailua"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Orriaren aurrebista"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Propietateen ikuspegia"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Ohar ausazkoa"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diapositibak"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Etiketen ikuspegia"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Hitz-kopurua"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Laneguneak"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Oinarrizko pluginen etengailuak"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Ezarpenak › Oinarrizko pluginak"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Oinarrizko pluginak"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "bere oinarrizko plugina desaktibatuta dago (Ezarpenak › Oinarrizko pluginak)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Aktibatu edo desaktibatu oinarrizko plugin bat…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Ireki den oharrera estekatzen duten oharrak, alboko panelean eta haren oinean"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Oharren taulak, txartelak eta zerrendak haien propietateetatik"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Oharrak, goiburuak, bilaketak eta karpetak eskura"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Geziz lotutako txartel-taulak"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Egun bakoitzeko ohar bat, bere dataren izena duena"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Oharren argazkiak gordetzen diren heinean"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Oharraren oin-oharrak alboko panelean"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Beste aplikazioetarako idatzitako Markdown hau aplikaziorako berridatzita"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Oharrak eta haien estekak, marraztuta"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Oharrak batzea eta ohar baten zatiak berrietara ateratzea"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Ireki den oharraren estekak, alboko panelean"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Ireki den oharraren goiburuak, alboko panelean"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Esteka baten oharra laster-leiho batean"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Kutxa gotorraren propietateak, alboko panelean"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Kutxa gotorreko ohar bat, ausaz"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Diapositibaz diapositiba aurkeztutako oharra"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Kutxa gotorraren etiketak, alboko panelean"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Txantiloi gisa txertatutako oharrak"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Data eta orduaren izena duten ohar berriak"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Oharraren hitzak eta karaktereak"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Izen batekin gordetako fitxa eta panelen diseinuak"

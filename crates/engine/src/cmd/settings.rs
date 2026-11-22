@@ -240,10 +240,18 @@ pub fn describe(s: &Session) -> Value {
     ]});
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
         sections.push(ribbon_section(s));
+        sections.push(plugins_section(s));
         sections.push(snippets_section(s));
         sections.push(json!({"id": "hotkeys", "label": "Hotkeys", "settings": [
             {"id": "hotkeys", "label": "Hotkeys", "doc": "Click a command's keys to change them. Hotkeys are saved with the vault", "kind": "hotkeys"},
         ]}));
+        // A core plugin turned off takes its settings with it (a section left empty goes too).
+        for section in sections.iter_mut() {
+            if let Some(settings) = section.get_mut("settings").and_then(Value::as_array_mut) {
+                settings.retain(|set| !set["command"].as_str().is_some_and(|c| crate::plugins::turned_off(s, c)));
+            }
+        }
+        sections.retain(|section| section["settings"].as_array().is_some_and(|set| !set.is_empty()));
     }
     description
 }
@@ -353,6 +361,21 @@ fn ribbon_section(s: &Session) -> Value {
         })
         .collect();
     json!({"id": "ribbonButtons", "label": "Ribbon", "settings": switches})
+}
+
+/// The core plugins: a switch each.
+fn plugins_section(s: &Session) -> Value {
+    let switches: Vec<Value> = crate::plugins::CORE_PLUGINS
+        .iter()
+        .map(|p| {
+            json!({
+                "id": format!("plugin:{}", p.id), "label": p.name, "doc": p.doc, "kind": "toggle",
+                "value": crate::plugins::is_on(s, p.id),
+                "command": "plugins.setCorePlugin", "param": "on", "params": {"plugin": p.id},
+            })
+        })
+        .collect();
+    json!({"id": "corePlugins", "label": "Core plugins", "settings": switches})
 }
 
 fn snippets_section(s: &Session) -> Value {

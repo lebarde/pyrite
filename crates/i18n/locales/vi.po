@@ -4561,3 +4561,147 @@ msgstr "Chọn ảnh"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Biểu tượng Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Dấu trang"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Chế độ xem chú thích"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Trình chuyển định dạng"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Xem trước trang"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Chế độ xem thuộc tính"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Ghi chú ngẫu nhiên"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Trang chiếu"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Chế độ xem thẻ"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Số từ"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Không gian làm việc"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Bật tắt plugin lõi"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Cài đặt › Plugin lõi"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Plugin lõi"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "plugin lõi của nó đang tắt (Cài đặt › Plugin lõi)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Bật hoặc tắt một plugin lõi…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Các ghi chú liên kết đến ghi chú đang mở, ở bảng bên và cuối ghi chú"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Bảng, thẻ và danh sách ghi chú từ thuộc tính của chúng"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Ghi chú, đề mục, tìm kiếm và thư mục trong tầm tay"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Bảng thẻ nối với nhau bằng mũi tên"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Một ghi chú cho mỗi ngày, đặt tên theo ngày"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Ảnh chụp ghi chú mỗi lần lưu"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Chú thích của ghi chú trong bảng bên"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown viết cho ứng dụng khác được viết lại cho ứng dụng này"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Các ghi chú và liên kết của chúng, được vẽ ra"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Gộp ghi chú và tách các phần của ghi chú sang ghi chú mới"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Các liên kết của ghi chú đang mở, trong bảng bên"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Các đề mục của ghi chú đang mở, trong bảng bên"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Ghi chú của liên kết hiện trong cửa sổ bật lên"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Các thuộc tính của kho, trong bảng bên"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Một ghi chú ngẫu nhiên trong kho"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Một ghi chú được trình chiếu từng trang"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Các thẻ của kho, trong bảng bên"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Ghi chú được chèn làm mẫu"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Ghi chú mới đặt tên theo ngày giờ"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Số từ và ký tự của ghi chú"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Bố cục thẻ và bảng được lưu dưới một tên"

@@ -4553,3 +4553,147 @@ msgstr "画像を選択"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite のアイコン"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "ブックマーク"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "脚注ビュー"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "形式コンバーター"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "ページプレビュー"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "プロパティビュー"
+
+#: crates/ui
+msgid "Random note"
+msgstr "ランダムノート"
+
+#: crates/ui
+msgid "Slides"
+msgstr "スライド"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "タグビュー"
+
+#: crates/ui
+msgid "Word count"
+msgstr "単語数"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "ワークスペース"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "コアプラグインのオン・オフ"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "設定 › コアプラグイン"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "コアプラグイン"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "そのコアプラグインがオフです（設定 › コアプラグイン）"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "コアプラグインをオン・オフ…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "開いているノートにリンクするノート（サイドパネルとノートの末尾）"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "プロパティから作るノートの表・カード・リスト"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "手元に置いておくノート・見出し・検索・フォルダー"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "矢印でつないだカードのボード"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "日付で名付けた、毎日のノート"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "保存時のノートのスナップショット"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "サイドパネルに並ぶノートの脚注"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "他のアプリ向けの Markdown をこのアプリ向けに書き換え"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "ノートとそのリンクを描いたもの"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "ノートの結合と、ノートの一部の新しいノートへの切り出し"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "開いているノートのリンク（サイドパネル）"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "開いているノートの見出し（サイドパネル）"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "リンク先のノートをポップオーバーで表示"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "保管庫のプロパティ（サイドパネル）"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "保管庫のノートをランダムに"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "ノートをスライド1枚ずつ発表"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "保管庫のタグ（サイドパネル）"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "テンプレートとして挿入するノート"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "日付と時刻で名付ける新しいノート"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "ノートの単語数と文字数"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "名前を付けて保存するタブとパネルの配置"

@@ -4584,3 +4584,147 @@ msgstr "Dewis llun"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Eicon Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Nodau tudalen"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Golwg troednodiadau"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Trosiwr fformatau"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Rhagolwg tudalen"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Golwg priodweddau"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nodyn ar hap"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Sleidiau"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Golwg tagiau"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Cyfrif geiriau"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Gweithleoedd"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Switshis yr ategion craidd"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Gosodiadau › Ategion craidd"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Ategion craidd"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "mae ei ategyn craidd wedi'i ddiffodd (Gosodiadau › Ategion craidd)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Trowch ategyn craidd ymlaen neu i ffwrdd…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Y nodiadau sy'n cysylltu â'r nodyn agored, yn y panel ochr ac wrth ei droed"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tablau, cardiau a rhestrau o nodiadau o'u priodweddau"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Nodiadau, penawdau, chwiliadau a ffolderi wrth law"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Byrddau o gardiau wedi'u cysylltu â saethau"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Nodyn ar gyfer pob diwrnod, wedi'i enwi wrth ei ddyddiad"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Cipluniau o'r nodiadau wrth eu cadw"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Troednodiadau'r nodyn yn y panel ochr"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown a ysgrifennwyd ar gyfer apiau eraill wedi'i ailysgrifennu ar gyfer hwn"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Y nodiadau a'u dolenni, wedi'u darlunio"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Uno nodiadau, a thynnu rhannau o nodyn i rai newydd"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Dolenni'r nodyn agored, yn y panel ochr"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Penawdau'r nodyn agored, yn y panel ochr"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Nodyn dolen wedi'i ddangos mewn naidlen"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Priodweddau'r coffr, yn y panel ochr"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Nodyn o'r coffr, ar hap"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Nodyn wedi'i gyflwyno un sleid ar y tro"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Tagiau'r coffr, yn y panel ochr"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Nodiadau wedi'u mewnosod fel templedi"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nodiadau newydd wedi'u henwi wrth y dyddiad a'r amser"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Geiriau a nodau'r nodyn"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Cynlluniau o dabiau a phaneli wedi'u cadw dan enw"

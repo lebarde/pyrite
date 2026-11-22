@@ -4571,3 +4571,147 @@ msgstr "Вибрати зображення"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Значок Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Вигляд виносок"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Конвертер форматів"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Попередній перегляд сторінки"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Вигляд властивостей"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Випадкова нотатка"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Слайди"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Вигляд тегів"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Кількість слів"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Робочі простори"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Перемикачі вбудованих плагінів"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Налаштування › Вбудовані плагіни"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Вбудовані плагіни"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "її вбудований плагін вимкнено (Налаштування › Вбудовані плагіни)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Увімкніть або вимкніть вбудований плагін…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Нотатки, що посилаються на відкриту, на бічній панелі та внизу неї"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Таблиці, картки та списки нотаток за їхніми властивостями"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Нотатки, заголовки, пошуки та теки під рукою"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Дошки карток, з'єднаних стрілками"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Нотатка на кожен день, названа його датою"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Знімки нотаток під час збереження"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Виноски нотатки на бічній панелі"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown, написаний для інших застосунків, переписаний для цього"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Нотатки та їхні посилання, намальовані"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Об'єднання нотаток і винесення частин нотатки в нові"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Посилання відкритої нотатки на бічній панелі"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Заголовки відкритої нотатки на бічній панелі"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Нотатка посилання у спливному вікні"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Властивості сховища на бічній панелі"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Випадкова нотатка зі сховища"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Нотатка, показана по одному слайду"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Теги сховища на бічній панелі"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Нотатки, вставлені як шаблони"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Нові нотатки, названі датою й часом"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Слова та символи нотатки"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Розкладки вкладок і панелей під назвою"

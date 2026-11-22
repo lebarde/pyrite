@@ -68,7 +68,7 @@ impl App {
     ) -> Option<(egui::Response, bool)> {
         let spec = self.session.registry().get(id)?;
         let icon = icon.unwrap_or(spec.icon);
-        let why = (spec.enabled)(&self.session).or(off);
+        let why = self.session.why_off(spec).or(off);
         let (label, shortcut) = (tr(spec.label), self.session.shortcut(spec).to_string());
         let why = why.map(tr);
         let side = self.look.target(BUTTON);

@@ -378,13 +378,22 @@ impl Session {
         self.tab.history.iter().rev().map(|s| s.label).collect()
     }
 
+    /// Why `spec` can't run now: its core plugin is off, or what the command itself says
+    /// (`None`: it can). Everything that offers a command asks this.
+    pub fn why_off(&self, spec: &crate::CommandSpec) -> Option<&'static str> {
+        if crate::plugins::turned_off(self, spec.id) {
+            return Some(crate::plugins::OFF);
+        }
+        (spec.enabled)(self)
+    }
+
     /// Run a command by id with JSON params: the single entry point for the UI, the CLI, the
     /// control channel and MCP. A failed command leaves everything as it was; a panic inside a
     /// command becomes an error and the document is restored.
     pub fn run(&mut self, id: &str, params: &Value) -> CmdResult {
         let reg = Arc::clone(&self.registry);
         let Some(spec) = reg.get(id) else { return Err(CmdError::Unknown(id.chars().take(80).collect())) };
-        if let Some(why) = (spec.enabled)(self) {
+        if let Some(why) = self.why_off(spec) {
             let e = CmdError::Disabled(format!("{id}: {why}"));
             self.status = e.to_string();
             return Err(e);

@@ -4567,3 +4567,147 @@ msgstr "Resim seç"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite simgesi"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Yer imleri"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Dipnot görünümü"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Biçim dönüştürücü"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Sayfa önizlemesi"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Özellikler görünümü"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Rastgele not"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Slaytlar"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Etiket görünümü"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Kelime sayısı"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Çalışma alanları"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Çekirdek eklenti anahtarları"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Ayarlar › Çekirdek eklentiler"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Çekirdek eklentiler"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "çekirdek eklentisi kapalı (Ayarlar › Çekirdek eklentiler)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Bir çekirdek eklentiyi aç veya kapat…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Açık nota bağlantı veren notlar, yan panelde ve notun sonunda"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Notların özelliklerinden tablolar, kartlar ve listeler"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "El altında tutulan notlar, başlıklar, aramalar ve klasörler"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Oklarla bağlanmış kart panoları"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Her gün için tarihiyle adlandırılmış bir not"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Notların kaydedildikleri andaki anlık görüntüleri"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Notun dipnotları yan panelde"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Diğer uygulamalar için yazılmış Markdown bu uygulama için yeniden yazılır"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Notlar ve bağlantıları, çizilmiş"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notları birleştirme ve bir notun parçalarını yenilerine çıkarma"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Açık notun bağlantıları, yan panelde"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Açık notun başlıkları, yan panelde"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Bir bağlantının notu açılır pencerede"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Kasanın özellikleri, yan panelde"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Kasadan rastgele bir not"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Slayt slayt sunulan bir not"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Kasanın etiketleri, yan panelde"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Şablon olarak eklenen notlar"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Tarih ve saatle adlandırılan yeni notlar"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Notun kelimeleri ve karakterleri"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Bir ad altında saklanan sekme ve panel düzenleri"

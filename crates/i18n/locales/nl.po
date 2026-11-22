@@ -4572,3 +4572,147 @@ msgstr "Afbeelding kiezen"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pictogram van Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Bladwijzers"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Voetnotenweergave"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formaatconverter"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Paginavoorbeeld"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Eigenschappenweergave"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Willekeurige notitie"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Dia's"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Tagweergave"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Aantal woorden"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Werkruimten"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Schakelaars voor kernplug-ins"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Instellingen › Kernplug-ins"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Kernplug-ins"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "de kernplug-in ervan staat uit (Instellingen › Kernplug-ins)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Een kernplug-in aan- of uitzetten…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "De notities die naar de open notitie verwijzen, in het zijpaneel en onderaan"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabellen, kaarten en lijsten van notities op basis van hun eigenschappen"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Notities, koppen, zoekopdrachten en mappen bij de hand"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Borden met kaarten verbonden door pijlen"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Een notitie voor elke dag, genoemd naar de datum"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Momentopnamen van de notities terwijl ze worden opgeslagen"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "De voetnoten van de notitie in het zijpaneel"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown geschreven voor andere apps herschreven voor deze"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "De notities en hun links, getekend"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notities samengevoegd en delen van een notitie uitgehaald naar nieuwe"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "De links van de open notitie, in het zijpaneel"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "De koppen van de open notitie, in het zijpaneel"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "De notitie van een link in een pop-up"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "De eigenschappen van de kluis, in het zijpaneel"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Een notitie uit de kluis, willekeurig"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Een notitie dia voor dia gepresenteerd"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "De tags van de kluis, in het zijpaneel"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Notities ingevoegd als sjablonen"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nieuwe notities genoemd naar datum en tijd"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "De woorden en tekens van de notitie"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Indelingen van tabbladen en panelen onder een naam bewaard"

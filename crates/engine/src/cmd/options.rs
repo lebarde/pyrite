@@ -90,8 +90,22 @@ params! {
     }
 }
 
+params! {
+    pub struct CorePluginSwitch {
+        /// A core plugin's id (`daily-notes`); without it, the plugins to choose from.
+        plugin: Option<String>,
+        /// On or off; default: the other way.
+        on: Option<bool>,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("plugins.setCorePlugin", "Core Plugin Switches", "Settings › Core plugins", set_core_plugin)
+            .shows(crate::shows::Shows::Picks("plugin", crate::shows::List::Plugins))
+            .note("a core plugin turned on or off, kept with the vault; off, its commands can't run and its panels' buttons are off; without `plugin`, answers `plugins` (ids), `labels` (names) and `on`")
+            .example(r#"{"plugin": "slides", "on": false}"#)
+            .keeps_document(),
         CommandSpec::new("files.setSort", "Sort Files", "Settings › Files and links", set_sort)
             .example(r#"{"order": "modifiedNew"}"#)
             .keeps_document(),
@@ -372,4 +386,24 @@ fn set_date_format(s: &mut Session, v: DateFormat) -> CmdResult {
 fn set_time_format(s: &mut Session, v: TimeFormat) -> CmdResult {
     s.options.time_format = format(&v.format)?;
     done(s, json!({"format": s.options.time_format}))
+}
+
+fn set_core_plugin(s: &mut Session, v: CorePluginSwitch) -> CmdResult {
+    use crate::plugins::{CORE_PLUGINS, by_id, is_on};
+    let Some(id) = v.plugin else {
+        let ids: Vec<&str> = CORE_PLUGINS.iter().map(|p| p.id).collect();
+        let labels: Vec<&str> = CORE_PLUGINS.iter().map(|p| p.name).collect();
+        let on: Vec<bool> = CORE_PLUGINS.iter().map(|p| is_on(s, p.id)).collect();
+        return Ok(json!({"plugins": ids, "labels": labels, "on": on}));
+    };
+    let plugin = by_id(&id)
+        .ok_or_else(|| CmdError::Params(format!("no core plugin `{}`", id.chars().take(60).collect::<String>())))?;
+    let on = v.on.unwrap_or(!is_on(s, plugin.id));
+    let off = &mut s.options.disabled_plugins;
+    off.retain(|d| d != plugin.id);
+    if !on {
+        off.push(plugin.id.to_string());
+        off.sort();
+    }
+    done(s, json!({"plugin": plugin.id, "on": on}))
 }

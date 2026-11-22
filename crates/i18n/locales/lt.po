@@ -4573,3 +4573,147 @@ msgstr "Pasirinkti paveikslėlį"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite piktograma"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Žymės"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Išnašų rodinys"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formatų keitiklis"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Puslapio peržiūra"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Savybių rodinys"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Atsitiktinė pastaba"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Skaidrės"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Žymų rodinys"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Žodžių skaičius"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Darbo sritys"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Pagrindinių papildinių jungikliai"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Nustatymai › Pagrindiniai papildiniai"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Pagrindiniai papildiniai"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "jos pagrindinis papildinys išjungtas (Nustatymai › Pagrindiniai papildiniai)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Įjunkite arba išjunkite pagrindinį papildinį…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Pastabos, kurios nurodo į atvertą, šoniniame skydelyje ir jos apačioje"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Pastabų lentelės, kortelės ir sąrašai pagal jų savybes"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Pastabos, antraštės, paieškos ir aplankai po ranka"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Rodyklėmis sujungtų kortelių lentos"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Pastaba kiekvienai dienai, pavadinta jos data"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Pastabų momentinės kopijos jas įrašant"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Pastabos išnašos šoniniame skydelyje"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Kitoms programoms parašytas Markdown perrašytas šiai"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Pastabos ir jų nuorodos, nupieštos"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Pastabų suliejimas ir pastabos dalių iškėlimas į naujas"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Atvertos pastabos nuorodos šoniniame skydelyje"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Atvertos pastabos antraštės šoniniame skydelyje"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Nuorodos pastaba iškylančiame lange"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Saugyklos savybės šoniniame skydelyje"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Atsitiktinė saugyklos pastaba"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Pastaba, pristatoma po vieną skaidrę"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Saugyklos žymos šoniniame skydelyje"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Pastabos, įterpiamos kaip šablonai"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Naujos pastabos, pavadintos data ir laiku"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Pastabos žodžiai ir simboliai"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Kortelių ir skydelių išdėstymai, išsaugoti pavadinimu"

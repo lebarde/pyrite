@@ -4574,3 +4574,147 @@ msgstr "Izberi sliko"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Ikona Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Zaznamki"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Pogled sprotnih opomb"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Pretvornik oblik"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Predogled strani"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Pogled lastnosti"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Naključni zapisek"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Prosojnice"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Pogled oznak"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Število besed"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Delovni prostori"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Stikala osnovnih vtičnikov"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Nastavitve › Osnovni vtičniki"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Osnovni vtičniki"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "njen osnovni vtičnik je izklopljen (Nastavitve › Osnovni vtičniki)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Vklopite ali izklopite osnovni vtičnik…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Zapiski, ki vodijo do odprtega, v stranskem podoknu in na njegovem dnu"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabele, kartice in seznami zapiskov po njihovih lastnostih"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Zapiski, naslovi, iskanja in mape pri roki"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Table kartic, povezanih s puščicami"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Zapisek za vsak dan, poimenovan po datumu"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Posnetki zapiskov ob shranjevanju"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Sprotne opombe zapiska v stranskem podoknu"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown, napisan za druge aplikacije, prepisan za to"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Zapiski in njihove povezave, narisani"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Združevanje zapiskov in izločanje delov v nove"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Povezave odprtega zapiska v stranskem podoknu"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Naslovi odprtega zapiska v stranskem podoknu"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Zapisek povezave v pojavnem oknu"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Lastnosti trezorja v stranskem podoknu"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Naključni zapisek iz trezorja"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Zapisek, predstavljen prosojnico za prosojnico"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Oznake trezorja v stranskem podoknu"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Zapiski, vstavljeni kot predloge"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Novi zapiski, poimenovani po datumu in času"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Besede in znaki zapiska"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Postavitve zavihkov in podoken, shranjene pod imenom"

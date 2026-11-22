@@ -404,7 +404,7 @@ impl App {
                 shortcut: self.session.key_shown(spec).to_string(),
                 example: spec.example,
                 params: params::needs_params(spec.shape.as_ref()),
-                enabled: (spec.enabled)(&self.session).is_none(),
+                enabled: self.session.why_off(spec).is_none(),
                 ..Item::new(spec.icon, Pick::Command(spec.id))
             })
             .collect()

@@ -552,6 +552,7 @@ impl App {
             List::Layouts => "Choose a layout…",
             List::Formats => "Choose a format…",
             List::Conversions => "Choose what to convert in every note…",
+            List::Plugins => "Turn a core plugin on or off…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",
@@ -565,8 +566,8 @@ impl App {
             .into_iter()
             .flatten()
             .filter_map(|t| t.as_str())
-            // The engine's conversions are named in English.
-            .map(|t| if list == List::Conversions { tr(t).to_string() } else { t.to_string() })
+            // The engine's conversions and plugins are named in English.
+            .map(|t| if matches!(list, List::Conversions | List::Plugins) { tr(t).to_string() } else { t.to_string() })
             .collect();
         let (items, options) = if labels.len() == items.len() && !labels.is_empty() {
             let options = labels.iter().zip(&items).map(|(l, v)| (l.clone(), json!({param: v}))).collect();

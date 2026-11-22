@@ -108,7 +108,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Daily notes: neighbours *(to observe)* | previous and next daily note | done (2026-11-20): the nearest that exists | `tools.previousDailyNote`, `tools.nextDailyNote` | done |
 | Templates: insert date, time | at the caret | done (2026-11-20) | `tools.insertDate`, `tools.insertTime` | done |
 | Format converter | older syntaxes rewritten across the vault | done (2026-11-22): Roam's highlights, to-dos and `#[[tags]]`, Bear's highlights, code left alone | `tools.convertFormats` | M |
-| Core plugin switches | each one on or off | always on | `plugins.setCorePlugin` | M |
+| Core plugin switches | each one on or off | done (2026-11-22): 21 of them; off, their commands and settings go, their buttons are off (a panel already open stays until another is chosen) | `plugins.setCorePlugin` | done |
 | Footnotes view | list of the note's footnotes (1.9) | done (2026-11-21) | `workspace.showFootnotes` (gap #33) | done |
 
 ## Editing (gap #26)

@@ -4570,3 +4570,147 @@ msgstr "Vybrat obrázek"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Ikona Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Záložky"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Zobrazení poznámek pod čarou"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Převodník formátů"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Náhled stránky"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Zobrazení vlastností"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Náhodná poznámka"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Snímky"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Zobrazení štítků"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Počet slov"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Pracovní prostory"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Přepínače základních doplňků"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Nastavení › Základní doplňky"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Základní doplňky"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "její základní doplněk je vypnutý (Nastavení › Základní doplňky)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Zapněte nebo vypněte základní doplněk…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Poznámky odkazující na otevřenou, v postranním panelu a na jejím konci"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabulky, karty a seznamy poznámek podle jejich vlastností"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Poznámky, nadpisy, hledání a složky po ruce"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Tabule karet spojených šipkami"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Poznámka pro každý den, pojmenovaná jeho datem"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Snímky poznámek při ukládání"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Poznámky pod čarou v postranním panelu"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown psaný pro jiné aplikace přepsaný pro tuto"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Poznámky a jejich odkazy, nakreslené"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Slučování poznámek a vyjímání částí poznámky do nových"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Odkazy otevřené poznámky v postranním panelu"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Nadpisy otevřené poznámky v postranním panelu"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Poznámka odkazu zobrazená v bublině"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Vlastnosti trezoru v postranním panelu"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Náhodná poznámka z trezoru"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Poznámka promítaná snímek po snímku"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Štítky trezoru v postranním panelu"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Poznámky vkládané jako šablony"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nové poznámky pojmenované datem a časem"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Slova a znaky poznámky"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Rozvržení karet a panelů uložená pod názvem"

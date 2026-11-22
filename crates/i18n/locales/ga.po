@@ -4583,3 +4583,147 @@ msgstr "Roghnaigh pictiúr"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Deilbhín Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Leabharmharcanna"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Amharc fonótaí"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Tiontaire formáidí"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Réamhamharc leathanaigh"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Amharc airíonna"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nóta randamach"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Sleamhnáin"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Amharc clibeanna"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Líon focal"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Spásanna oibre"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Lasca na mbreiseán lárnacha"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Socruithe › Breiseáin lárnacha"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Breiseáin lárnacha"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "tá a bhreiseán lárnach múchta (Socruithe › Breiseáin lárnacha)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Cas breiseán lárnach air nó as…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Na nótaí a nascann leis an nóta oscailte, sa phainéal taoibh agus ag a bhun"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Táblaí, cártaí agus liostaí nótaí óna n-airíonna"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Nótaí, ceannteidil, cuardaigh agus fillteáin faoi láimh"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Cláir chártaí nasctha le saigheada"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Nóta do gach lá, ainmnithe as a dháta"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Gearrthóga de na nótaí agus iad á sábháil"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Fonótaí an nóta sa phainéal taoibh"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown scríofa d'aipeanna eile athscríofa don cheann seo"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Na nótaí agus a naisc, tarraingthe"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Nótaí cumasctha, agus codanna de nóta bainte amach go nótaí nua"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Naisc an nóta oscailte, sa phainéal taoibh"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Ceannteidil an nóta oscailte, sa phainéal taoibh"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Nóta naisc taispeánta i bpreabfhuinneog"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Airíonna an chruinneacháin, sa phainéal taoibh"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Nóta den chruinneachán, go randamach"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Nóta curtha i láthair sleamhnán ar shleamhnán"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Clibeanna an chruinneacháin, sa phainéal taoibh"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Nótaí curtha isteach mar theimpléid"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nótaí nua ainmnithe as an dáta agus an t-am"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Focail agus carachtair an nóta"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Leagain amach cluaisíní agus painéal coinnithe faoi ainm"

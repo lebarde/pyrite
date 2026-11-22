@@ -58,7 +58,7 @@ impl App {
 
     fn walk_the_road(&mut self, back: bool) {
         let id = if back { "nav.back" } else { "nav.forward" };
-        if self.session.registry().get(id).is_some_and(|spec| (spec.enabled)(&self.session).is_none()) {
+        if self.session.registry().get(id).is_some_and(|spec| self.session.why_off(spec).is_none()) {
             self.run(id, json!({}));
             self.editor.reveal = true;
         }
@@ -87,7 +87,7 @@ impl App {
             _ => return None,
         };
         let spec = s.registry().get(id)?;
-        (spec.enabled)(s).is_none().then_some((id, params))
+        s.why_off(spec).is_none().then_some((id, params))
     }
 
     /// Whether the note takes what is typed: Reading view shows it (switch back with Mod+E),

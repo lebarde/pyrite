@@ -4568,3 +4568,147 @@ msgstr "Сурет таңдау"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite белгішесі"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Бетбелгілер"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Сілтемелер көрінісі"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Пішім түрлендіргіш"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Бетті алдын ала қарау"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Қасиеттер көрінісі"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Кездейсоқ жазба"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Слайдтар"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Тегтер көрінісі"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Сөз саны"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Жұмыс кеңістіктері"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Негізгі плагиндер ауыстырғыштары"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Баптаулар › Негізгі плагиндер"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Негізгі плагиндер"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "оның негізгі плагині өшірулі (Баптаулар › Негізгі плагиндер)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Негізгі плагинді қосыңыз не өшіріңіз…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Ашық жазбаға сілтейтін жазбалар, бүйірлік панельде және оның соңында"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Жазбалардың қасиеттерінен кестелер, карталар мен тізімдер"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Қол астындағы жазбалар, тақырыптар, іздеулер мен қалталар"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Көрсеткілермен қосылған карталар тақтасы"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Әр күнге оның күнімен аталған жазба"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Жазбалар сақталған кездегі суреттері"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Жазбаның сілтемелері бүйірлік панельде"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Басқа қолданбаларға жазылған Markdown осы қолданбаға қайта жазылады"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Жазбалар мен олардың сілтемелері, сызылған"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Жазбаларды біріктіру және бөліктерін жаңа жазбаларға шығару"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Ашық жазбаның сілтемелері, бүйірлік панельде"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Ашық жазбаның тақырыптары, бүйірлік панельде"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Сілтеме жазбасы қалқымалы терезеде"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Қойма қасиеттері, бүйірлік панельде"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Қоймадағы кездейсоқ жазба"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Жазба бір-бір слайдпен көрсетіледі"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Қойма тегтері, бүйірлік панельде"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Үлгі ретінде кірістірілген жазбалар"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Күні мен уақытымен аталған жаңа жазбалар"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Жазбаның сөздері мен таңбалары"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Атпен сақталған қойындылар мен панельдер орналасуы"

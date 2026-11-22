@@ -4573,3 +4573,147 @@ msgstr "Alege o imagine"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pictograma Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Marcaje"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Vizualizarea notelor de subsol"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Convertor de formate"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Previzualizare pagină"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Vizualizarea proprietăților"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Notă aleatorie"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diapozitive"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Vizualizarea etichetelor"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Număr de cuvinte"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Spații de lucru"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Comutatoare pentru pluginurile de bază"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Setări › Pluginuri de bază"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Pluginuri de bază"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "pluginul său de bază este oprit (Setări › Pluginuri de bază)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Porniți sau opriți un plugin de bază…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Notele care trimit la nota deschisă, în panoul lateral și la finalul ei"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabele, carduri și liste de note după proprietățile lor"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Note, titluri, căutări și dosare la îndemână"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Table de carduri unite prin săgeți"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "O notă pentru fiecare zi, numită după data ei"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Instantanee ale notelor la salvare"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Notele de subsol ale notei în panoul lateral"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown scris pentru alte aplicații, rescris pentru aceasta"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Notele și legăturile lor, desenate"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Note îmbinate și părți dintr-o notă extrase în altele noi"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Legăturile notei deschise, în panoul lateral"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Titlurile notei deschise, în panoul lateral"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Nota unei legături afișată într-o fereastră pop-up"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Proprietățile seifului, în panoul lateral"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "O notă din seif, la întâmplare"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "O notă prezentată diapozitiv cu diapozitiv"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Etichetele seifului, în panoul lateral"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Note inserate ca șabloane"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Note noi numite după dată și oră"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Cuvintele și caracterele notei"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Aranjamente de file și panouri păstrate sub un nume"

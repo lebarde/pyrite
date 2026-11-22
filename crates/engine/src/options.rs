@@ -263,6 +263,8 @@ pub struct Options {
     pub uri_callbacks: bool,
     /// The notes that link to a note are listed at its foot, under its text.
     pub backlinks_in_document: bool,
+    /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
+    pub disabled_plugins: Vec<String>,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -351,6 +353,7 @@ impl Default for Options {
             convert_html: true,
             uri_callbacks: false,
             backlinks_in_document: false,
+            disabled_plugins: Vec::new(),
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

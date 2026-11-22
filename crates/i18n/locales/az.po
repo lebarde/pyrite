@@ -4566,3 +4566,147 @@ msgstr "Şəkil seç"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite nişanı"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Əlfəcinlər"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Haşiyələr görünüşü"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Format çevirici"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Səhifə önizləməsi"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Xüsusiyyətlər görünüşü"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Təsadüfi qeyd"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Slaydlar"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Etiketlər görünüşü"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Söz sayı"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "İş sahələri"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Əsas plaginlərin açarları"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Ayarlar › Əsas plaginlər"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Əsas plaginlər"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "onun əsas plagini söndürülüb (Ayarlar › Əsas plaginlər)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Əsas plagini aç və ya söndür…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Açıq qeydə keçid verən qeydlər, yan paneldə və onun sonunda"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Qeydlərin xüsusiyyətlərindən cədvəllər, kartlar və siyahılar"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Əl altında saxlanılan qeydlər, başlıqlar, axtarışlar və qovluqlar"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Oxlarla birləşdirilmiş kart lövhələri"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Hər gün üçün tarixi ilə adlandırılmış qeyd"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Qeydlər saxlanarkən onların surətləri"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Qeydin haşiyələri yan paneldə"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Başqa tətbiqlər üçün yazılmış Markdown bu tətbiq üçün yenidən yazılır"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Qeydlər və onların keçidləri, çəkilmiş"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Qeydlərin birləşdirilməsi və qeydin hissələrinin yenilərinə çıxarılması"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Açıq qeydin keçidləri, yan paneldə"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Açıq qeydin başlıqları, yan paneldə"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Keçidin qeydi açılan pəncərədə göstərilir"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Anbarın xüsusiyyətləri, yan paneldə"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Anbardan təsadüfi bir qeyd"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Bir-bir slaydla təqdim olunan qeyd"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Anbarın etiketləri, yan paneldə"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Şablon kimi daxil edilən qeydlər"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Tarix və vaxtla adlandırılan yeni qeydlər"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Qeydin sözləri və simvolları"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Ad altında saxlanılan vərəq və panel düzülüşləri"

@@ -97,7 +97,7 @@ impl App {
         self.palette_commands(query)
             .into_iter()
             .filter(|spec| {
-                let enabled = (spec.enabled)(&self.session).is_none();
+                let enabled = self.session.why_off(spec).is_none();
                 let key = crate::palette::SEARCHED_ONLY.contains(&spec.location) || spec.id.starts_with("edit.");
                 spec.edits_note() && enabled && !key
             })

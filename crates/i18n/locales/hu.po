@@ -4571,3 +4571,147 @@ msgstr "Kép választása"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "A Pyrite ikonja"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Könyvjelzők"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Lábjegyzetnézet"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formátumátalakító"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Oldalelőnézet"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Tulajdonságnézet"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Véletlen jegyzet"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diák"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Címkenézet"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Szószám"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Munkaterületek"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Alapbővítmények kapcsolói"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Beállítások › Alapbővítmények"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Alapbővítmények"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "az alapbővítménye ki van kapcsolva (Beállítások › Alapbővítmények)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Kapcsoljon be vagy ki egy alapbővítményt…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Azok a jegyzetek, amelyek a megnyitottra hivatkoznak, az oldalpanelen és az alján"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Jegyzetek táblázatai, kártyái és listái a tulajdonságaik alapján"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Kéznél tartott jegyzetek, címsorok, keresések és mappák"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Nyilakkal összekötött kártyák táblái"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Minden napra egy jegyzet, a dátumáról elnevezve"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Pillanatképek a jegyzetekről mentéskor"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "A jegyzet lábjegyzetei az oldalpanelen"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Más alkalmazásokhoz írt Markdown átírva ehhez"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "A jegyzetek és hivatkozásaik, megrajzolva"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Jegyzetek egyesítése és egy jegyzet részeinek kiemelése újakba"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "A megnyitott jegyzet hivatkozásai az oldalpanelen"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "A megnyitott jegyzet címsorai az oldalpanelen"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Egy hivatkozás jegyzete felugró ablakban"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "A széf tulajdonságai az oldalpanelen"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Egy jegyzet a széfből, véletlenszerűen"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Egy jegyzet diánként bemutatva"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "A széf címkéi az oldalpanelen"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Sablonként beszúrt jegyzetek"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Új jegyzetek a dátumról és időről elnevezve"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "A jegyzet szavai és karakterei"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Név alatt tárolt lap- és panelelrendezések"

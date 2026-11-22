@@ -4569,3 +4569,147 @@ msgstr "Escoller unha imaxe"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Icona de Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Marcadores"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Vista de notas ao pé"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Conversor de formatos"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Vista previa da páxina"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Vista de propiedades"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nota ao chou"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diapositivas"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Vista de etiquetas"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Reconto de palabras"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Espazos de traballo"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Interruptores dos complementos básicos"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Axustes › Complementos básicos"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Complementos básicos"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "o seu complemento básico está desactivado (Axustes › Complementos básicos)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Activa ou desactiva un complemento básico…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "As notas que ligan á nota aberta, no panel lateral e ao seu pé"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Táboas, tarxetas e listas de notas a partir das súas propiedades"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Notas, encabezados, buscas e cartafoles á man"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Taboleiros de tarxetas unidas por frechas"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Unha nota para cada día, co nome da súa data"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Instantáneas das notas ao gardalas"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "As notas ao pé da nota no panel lateral"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown escrito para outras aplicacións, reescrito para esta"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "As notas e as súas ligazóns, debuxadas"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notas fusionadas e partes dunha nota extraídas a outras novas"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "As ligazóns da nota aberta, no panel lateral"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Os encabezados da nota aberta, no panel lateral"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "A nota dunha ligazón amosada nunha xanela emerxente"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "As propiedades da caixa forte, no panel lateral"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Unha nota da caixa forte, ao chou"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Unha nota presentada diapositiva a diapositiva"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "As etiquetas da caixa forte, no panel lateral"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Notas inseridas como modelos"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Notas novas co nome da data e da hora"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "As palabras e os caracteres da nota"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Disposicións de lapelas e paneis gardadas cun nome"

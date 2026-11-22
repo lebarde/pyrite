@@ -4579,3 +4579,147 @@ msgstr "Agħżel stampa"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "L-ikona ta' Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Bookmarks"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Veduta tan-noti ta' qiegħ il-paġna"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Konvertitur tal-formati"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Previżjoni tal-paġna"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Veduta tal-proprjetajiet"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nota każwali"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Slajds"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Veduta tat-tags"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Għadd tal-kliem"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Spazji tax-xogħol"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Swiċċijiet tal-plugins ewlenin"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Settings › Plugins ewlenin"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Plugins ewlenin"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "il-plugin ewlieni tiegħu mitfi (Settings › Plugins ewlenin)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Ixgħel jew itfi plugin ewlieni…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "In-noti li jorbtu man-nota miftuħa, fil-pannell tal-ġenb u f'qiegħha"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabelli, kards u listi ta' noti mill-proprjetajiet tagħhom"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Noti, intestaturi, tfittxijiet u folders fil-qrib"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Twavel ta' kards magħquda bi vleġeġ"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Nota għal kull jum, imsemmija bid-data tiegħu"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Snapshots tan-noti hekk kif jiġu ssejvjati"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "In-noti ta' qiegħ il-paġna tan-nota fil-pannell tal-ġenb"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown miktub għal apps oħra miktub mill-ġdid għal din"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "In-noti u l-links tagħhom, imfassla"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Noti magħquda, u partijiet ta' nota estratti għal oħrajn ġodda"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Il-links tan-nota miftuħa, fil-pannell tal-ġenb"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "L-intestaturi tan-nota miftuħa, fil-pannell tal-ġenb"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "In-nota ta' link murija f'popover"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Il-proprjetajiet tal-kaxxaforti, fil-pannell tal-ġenb"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Nota mill-kaxxaforti, b'mod każwali"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Nota ppreżentata slajd wara l-ieħor"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "It-tags tal-kaxxaforti, fil-pannell tal-ġenb"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Noti mdaħħla bħala mudelli"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Noti ġodda msemmija bid-data u l-ħin"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Il-kliem u l-karattri tan-nota"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Arranġamenti ta' tabs u pannelli miżmuma taħt isem"

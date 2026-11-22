@@ -106,7 +106,7 @@ impl App {
     ) -> bool {
         let Some(spec) = self.session.registry().get(id) else { return false };
         let (label, shortcut, why) =
-            (tr(spec.label), self.session.shortcut(spec).to_string(), (spec.enabled)(&self.session).map(tr));
+            (tr(spec.label), self.session.shortcut(spec).to_string(), self.session.why_off(spec).map(tr));
         let icon = icon.unwrap_or(spec.icon);
         let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
         self.title_taken.push(rect);

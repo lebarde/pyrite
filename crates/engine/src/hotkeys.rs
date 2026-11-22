@@ -144,7 +144,7 @@ impl Session {
                 .bindings
                 .iter()
                 .find(|b| same_key(b.key, key) && b.when.is_none_or(|when| when(self).is_none()))?;
-            (spec.enabled)(self).is_none().then(|| (spec.id, serde_json::from_str(binding.params).unwrap_or_default()))
+            self.why_off(spec).is_none().then(|| (spec.id, serde_json::from_str(binding.params).unwrap_or_default()))
         })
     }
 

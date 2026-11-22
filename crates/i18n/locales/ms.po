@@ -4563,3 +4563,147 @@ msgstr "Pilih gambar"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Ikon Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Penanda buku"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Paparan nota kaki"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Penukar format"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Pratonton halaman"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Paparan sifat"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nota rawak"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Slaid"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Paparan tag"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Kiraan perkataan"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Ruang kerja"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Suis pemalam teras"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Tetapan › Pemalam teras"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Pemalam teras"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "pemalam terasnya dimatikan (Tetapan › Pemalam teras)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Hidupkan atau matikan pemalam teras…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Nota yang memaut ke nota terbuka, dalam panel sisi dan di kakinya"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Jadual, kad dan senarai nota daripada sifatnya"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Nota, tajuk, carian dan folder di hujung jari"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Papan kad yang disambung dengan anak panah"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Satu nota untuk setiap hari, dinamakan mengikut tarikhnya"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Petikan nota semasa disimpan"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Nota kaki nota dalam panel sisi"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown yang ditulis untuk aplikasi lain ditulis semula untuk yang ini"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Nota dan pautannya, dilukis"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Gabung nota, dan ekstrak bahagian nota ke nota baharu"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Pautan nota terbuka, dalam panel sisi"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Tajuk nota terbuka, dalam panel sisi"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Nota pautan ditunjukkan dalam popover"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Sifat brankas, dalam panel sisi"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Satu nota daripada brankas, secara rawak"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Nota dibentangkan satu slaid demi satu"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Tag brankas, dalam panel sisi"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Nota yang disisipkan sebagai templat"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nota baharu dinamakan mengikut tarikh dan masa"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Perkataan dan aksara nota"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Susun atur tab dan panel disimpan dengan nama"

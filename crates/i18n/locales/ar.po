@@ -4570,3 +4570,147 @@ msgstr "اختيار صورة"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "أيقونة Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "الإشارات المرجعية"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "عرض الحواشي"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "محوّل الصيغ"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "معاينة الصفحة"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "عرض الخصائص"
+
+#: crates/ui
+msgid "Random note"
+msgstr "ملاحظة عشوائية"
+
+#: crates/ui
+msgid "Slides"
+msgstr "الشرائح"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "عرض الوسوم"
+
+#: crates/ui
+msgid "Word count"
+msgstr "عدد الكلمات"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "مساحات العمل"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "مفاتيح الإضافات الأساسية"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "الإعدادات › الإضافات الأساسية"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "الإضافات الأساسية"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "إضافتها الأساسية معطّلة (الإعدادات › الإضافات الأساسية)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "شغّل إضافة أساسية أو أوقفها…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "الملاحظات التي ترتبط بالملاحظة المفتوحة، في اللوحة الجانبية وفي أسفلها"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "جداول وبطاقات وقوائم للملاحظات من خصائصها"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "ملاحظات وعناوين وعمليات بحث ومجلدات في متناول اليد"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "لوحات من البطاقات تربطها أسهم"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "ملاحظة لكل يوم، مسمّاة بتاريخه"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "لقطات من الملاحظات عند حفظها"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "حواشي الملاحظة في اللوحة الجانبية"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown المكتوب لتطبيقات أخرى معاد كتابته لهذا التطبيق"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "الملاحظات وروابطها، مرسومة"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "دمج الملاحظات واستخراج أجزاء من ملاحظة إلى ملاحظات جديدة"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "روابط الملاحظة المفتوحة، في اللوحة الجانبية"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "عناوين الملاحظة المفتوحة، في اللوحة الجانبية"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "ملاحظة الرابط معروضة في نافذة منبثقة"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "خصائص الخزنة، في اللوحة الجانبية"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "ملاحظة من الخزنة، بالصدفة"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "ملاحظة تُعرض شريحة تلو الأخرى"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "وسوم الخزنة، في اللوحة الجانبية"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "ملاحظات تُدرج كقوالب"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "ملاحظات جديدة مسمّاة بالتاريخ والوقت"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "كلمات الملاحظة وأحرفها"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "تخطيطات الألسنة واللوحات محفوظة باسم"

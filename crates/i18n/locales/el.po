@@ -4576,3 +4576,147 @@ msgstr "Επιλογή εικόνας"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Εικονίδιο του Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Σελιδοδείκτες"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Προβολή υποσημειώσεων"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Μετατροπέας μορφών"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Προεπισκόπηση σελίδας"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Προβολή ιδιοτήτων"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Τυχαία σημείωση"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Διαφάνειες"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Προβολή ετικετών"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Καταμέτρηση λέξεων"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Χώροι εργασίας"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Διακόπτες βασικών προσθέτων"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Ρυθμίσεις › Βασικά πρόσθετα"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Βασικά πρόσθετα"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "το βασικό της πρόσθετο είναι απενεργοποιημένο (Ρυθμίσεις › Βασικά πρόσθετα)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Ενεργοποιήστε ή απενεργοποιήστε ένα βασικό πρόσθετο…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Οι σημειώσεις που συνδέουν στην ανοιχτή, στο πλαϊνό πάνελ και στο τέλος της"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Πίνακες, κάρτες και λίστες σημειώσεων από τις ιδιότητές τους"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Σημειώσεις, επικεφαλίδες, αναζητήσεις και φάκελοι πρόχειροι"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Πίνακες καρτών ενωμένων με βέλη"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Μια σημείωση για κάθε μέρα, με όνομα την ημερομηνία της"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Στιγμιότυπα των σημειώσεων καθώς αποθηκεύονται"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Οι υποσημειώσεις της σημείωσης στο πλαϊνό πάνελ"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown γραμμένο για άλλες εφαρμογές ξαναγραμμένο για αυτή"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Οι σημειώσεις και οι σύνδεσμοί τους, σχεδιασμένοι"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Συγχώνευση σημειώσεων και εξαγωγή τμημάτων σε νέες"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Οι σύνδεσμοι της ανοιχτής σημείωσης, στο πλαϊνό πάνελ"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Οι επικεφαλίδες της ανοιχτής σημείωσης, στο πλαϊνό πάνελ"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Η σημείωση ενός συνδέσμου σε αναδυόμενο πλαίσιο"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Οι ιδιότητες του θησαυροφυλακίου, στο πλαϊνό πάνελ"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Μια σημείωση του θησαυροφυλακίου, στην τύχη"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Μια σημείωση που παρουσιάζεται διαφάνεια προς διαφάνεια"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Οι ετικέτες του θησαυροφυλακίου, στο πλαϊνό πάνελ"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Σημειώσεις που εισάγονται ως πρότυπα"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Νέες σημειώσεις με όνομα την ημερομηνία και ώρα"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Οι λέξεις και οι χαρακτήρες της σημείωσης"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Διατάξεις καρτελών και πάνελ αποθηκευμένες με όνομα"

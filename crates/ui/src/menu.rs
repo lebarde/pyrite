@@ -113,7 +113,7 @@ pub fn command_with(
     if !offered(s, spec) {
         return false;
     }
-    let why = (spec.enabled)(s);
+    let why = s.why_off(spec);
     // A command's row: its label (or the caller's) in the user's language.
     let key = s.key_shown(spec);
     let keys = if key.is_empty() { String::new() } else { crate::bars::key_label(key) };

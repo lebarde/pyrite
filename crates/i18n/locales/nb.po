@@ -4565,3 +4565,147 @@ msgstr "Velg et bilde"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrites ikon"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Bokmerker"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Fotnotevisning"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formatkonverterer"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Forhåndsvisning av side"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Egenskapsvisning"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Tilfeldig notat"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Lysbilder"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Taggvisning"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Ordtelling"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Arbeidsområder"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Brytere for kjernetillegg"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Innstillinger › Kjernetillegg"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Kjernetillegg"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "kjernetillegget er slått av (Innstillinger › Kjernetillegg)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Slå et kjernetillegg av eller på…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Notatene som lenker til det åpne notatet, i sidepanelet og nederst i det"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabeller, kort og lister over notater ut fra egenskapene deres"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Notater, overskrifter, søk og mapper for hånden"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Tavler med kort bundet sammen med piler"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Et notat for hver dag, oppkalt etter datoen"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Øyeblikksbilder av notatene når de lagres"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Notatets fotnoter i sidepanelet"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown skrevet for andre apper skrevet om for denne"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Notatene og lenkene deres, tegnet"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notater slått sammen, og deler av et notat trukket ut i nye"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Lenkene i det åpne notatet, i sidepanelet"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Overskriftene i det åpne notatet, i sidepanelet"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Et lenkes notat vist i et sprettvindu"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Hvelvets egenskaper, i sidepanelet"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Et tilfeldig notat fra hvelvet"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Et notat presentert ett lysbilde om gangen"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Hvelvets tagger, i sidepanelet"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Notater satt inn som maler"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nye notater oppkalt etter dato og klokkeslett"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Notatets ord og tegn"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Oppsett av faner og paneler lagret under et navn"

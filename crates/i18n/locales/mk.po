@@ -4571,3 +4571,147 @@ msgstr "Избери слика"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Иконата на Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Обележувачи"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Приказ на фусноти"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Конвертор на формати"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Преглед на страница"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Приказ на својства"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Случајна белешка"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Слајдови"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Приказ на ознаки"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Број на зборови"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Работни простори"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Прекинувачи на основните приклучоци"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Поставки › Основни приклучоци"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Основни приклучоци"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "нејзиниот основен приклучок е исклучен (Поставки › Основни приклучоци)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Вклучете или исклучете основен приклучок…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Белешките што водат до отворената, во страничниот панел и на нејзиното дно"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Табели, картички и листи од белешки според нивните својства"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Белешки, наслови, пребарувања и папки при рака"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Табли од картички поврзани со стрелки"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Белешка за секој ден, именувана по датумот"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Снимки на белешките при зачувување"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Фуснотите на белешката во страничниот панел"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown пишуван за други апликации, препишан за оваа"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Белешките и нивните врски, нацртани"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Спојување белешки и издвојување делови во нови"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Врските на отворената белешка, во страничниот панел"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Насловите на отворената белешка, во страничниот панел"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Белешката на врската прикажана во скокачки прозорец"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Својствата на трезорот, во страничниот панел"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Белешка од трезорот, по случаен избор"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Белешка претставена слајд по слајд"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Ознаките на трезорот, во страничниот панел"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Белешки вметнати како шаблони"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Нови белешки именувани по датумот и времето"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Зборовите и знаците на белешката"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Распореди на јазичиња и панели зачувани под име"

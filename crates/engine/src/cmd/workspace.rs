@@ -281,7 +281,7 @@ fn command_palette(s: &mut Session, v: Query) -> CmdResult {
                 "location": spec.location,
                 "shortcut": s.shortcut(spec),
                 "icon": spec.icon,
-                "enabled": (spec.enabled)(s).is_none(),
+                "enabled": s.why_off(spec).is_none(),
             })
         })
         .collect();

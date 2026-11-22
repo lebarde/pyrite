@@ -4573,3 +4573,147 @@ msgstr "Valitse kuva"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyriten kuvake"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Kirjanmerkit"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Alaviitenäkymä"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Muotomuunnin"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Sivun esikatselu"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Ominaisuusnäkymä"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Satunnainen muistiinpano"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diat"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Tunnistenäkymä"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Sanamäärä"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Työtilat"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Ydinliitännäisten kytkimet"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Asetukset › Ydinliitännäiset"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Ydinliitännäiset"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "sen ydinliitännäinen on pois päältä (Asetukset › Ydinliitännäiset)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Ota ydinliitännäinen käyttöön tai pois…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Avoimeen muistiinpanoon linkittävät muistiinpanot sivupaneelissa ja sen lopussa"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Muistiinpanojen taulukot, kortit ja luettelot niiden ominaisuuksista"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Muistiinpanot, otsikot, haut ja kansiot käden ulottuvilla"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Nuolilla yhdistettyjen korttien taulut"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Muistiinpano jokaiselle päivälle, nimetty päivämäärän mukaan"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Tilannevedokset muistiinpanoista tallennettaessa"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Muistiinpanon alaviitteet sivupaneelissa"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Muille sovelluksille kirjoitettu Markdown kirjoitettuna uudelleen tälle"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Muistiinpanot ja niiden linkit piirrettyinä"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Muistiinpanojen yhdistäminen ja osien siirtäminen uusiin"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Avoimen muistiinpanon linkit sivupaneelissa"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Avoimen muistiinpanon otsikot sivupaneelissa"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Linkin muistiinpano ponnahdusikkunassa"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Holvin ominaisuudet sivupaneelissa"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Satunnainen muistiinpano holvista"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Muistiinpano esitettynä dia kerrallaan"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Holvin tunnisteet sivupaneelissa"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Mallipohjina lisätyt muistiinpanot"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Uudet muistiinpanot nimettyinä päivämäärän ja ajan mukaan"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Muistiinpanon sanat ja merkit"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Välilehtien ja paneelien asettelut nimellä tallennettuina"

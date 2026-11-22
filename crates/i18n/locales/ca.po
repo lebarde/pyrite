@@ -4572,3 +4572,147 @@ msgstr "Tria una imatge"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "La icona de Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Adreces d'interès"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Vista de notes al peu"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Convertidor de formats"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Previsualització de la pàgina"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Vista de propietats"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nota aleatòria"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diapositives"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Vista d'etiquetes"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Recompte de paraules"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Espais de treball"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Interruptors dels connectors bàsics"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Configuració › Connectors bàsics"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Connectors bàsics"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "el seu connector bàsic està desactivat (Configuració › Connectors bàsics)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Activeu o desactiveu un connector bàsic…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Les notes que enllacen a la nota oberta, al plafó lateral i al seu peu"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Taules, targetes i llistes de notes a partir de les seves propietats"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Notes, encapçalaments, cerques i carpetes a mà"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Taulers de targetes unides per fletxes"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Una nota per a cada dia, amb la seva data com a nom"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Instantànies de les notes a mesura que es desen"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Les notes al peu de la nota al plafó lateral"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown escrit per a altres aplicacions, reescrit per a aquesta"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Les notes i els seus enllaços, dibuixats"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notes fusionades i parts d'una nota extretes a notes noves"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Els enllaços de la nota oberta, al plafó lateral"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Els encapçalaments de la nota oberta, al plafó lateral"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "La nota d'un enllaç mostrada en una finestra emergent"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Les propietats de la caixa forta, al plafó lateral"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Una nota de la caixa forta, a l'atzar"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Una nota presentada diapositiva a diapositiva"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Les etiquetes de la caixa forta, al plafó lateral"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Notes inserides com a plantilles"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Notes noves amb la data i l'hora com a nom"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Les paraules i els caràcters de la nota"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Disposicions de pestanyes i plafons desades amb un nom"

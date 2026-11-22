@@ -88,6 +88,7 @@ pub mod panes;
 pub mod parallel;
 pub mod params;
 pub mod pdf;
+pub mod plugins;
 pub mod properties;
 pub mod query;
 pub mod raster;

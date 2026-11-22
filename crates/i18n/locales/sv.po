@@ -4570,3 +4570,147 @@ msgstr "Välj en bild"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrites ikon"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Bokmärken"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Fotnotsvy"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formatkonverterare"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Förhandsvisning av sida"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Egenskapsvy"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Slumpmässig anteckning"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Bilder"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Taggvy"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Ordräkning"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Arbetsytor"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Växlar för kärntillägg"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Inställningar › Kärntillägg"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Kärntillägg"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "dess kärntillägg är avstängt (Inställningar › Kärntillägg)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Slå på eller av ett kärntillägg…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Anteckningarna som länkar till den öppna, i sidopanelen och längst ned i den"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabeller, kort och listor över anteckningar utifrån deras egenskaper"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Anteckningar, rubriker, sökningar och mappar till hands"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Tavlor med kort förbundna med pilar"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "En anteckning för varje dag, namngiven efter datumet"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Ögonblicksbilder av anteckningarna när de sparas"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Anteckningens fotnoter i sidopanelen"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown skriven för andra appar omskriven för den här"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Anteckningarna och deras länkar, ritade"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Anteckningar sammanfogade och delar av en anteckning utbrutna till nya"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Den öppna anteckningens länkar, i sidopanelen"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Den öppna anteckningens rubriker, i sidopanelen"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "En länks anteckning visad i en popover"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Valvets egenskaper, i sidopanelen"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "En slumpmässig anteckning ur valvet"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "En anteckning visad en bild i taget"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Valvets taggar, i sidopanelen"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Anteckningar infogade som mallar"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nya anteckningar namngivna efter datum och tid"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Anteckningens ord och tecken"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Layouter av flikar och paneler sparade under ett namn"

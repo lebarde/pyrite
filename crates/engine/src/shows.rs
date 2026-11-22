@@ -90,6 +90,8 @@ pub enum List {
     Formats,
     /// The format converter's conversions (`conversions`), their labels translated.
     Conversions,
+    /// The core plugins (`plugins`), their names translated.
+    Plugins,
 }
 
 impl List {
@@ -107,6 +109,7 @@ impl List {
             List::Layouts => "layouts",
             List::Formats => "formats",
             List::Conversions => "conversions",
+            List::Plugins => "plugins",
         }
     }
 }

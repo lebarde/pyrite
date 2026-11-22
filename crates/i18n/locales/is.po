@@ -4570,3 +4570,147 @@ msgstr "Velja mynd"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Tákn Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Bókamerki"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Neðanmálsgreinasýn"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Sniðbreytir"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Forskoðun síðu"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Eiginleikasýn"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Handahófskenndur minnispunktur"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Glærur"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Merkjasýn"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Orðafjöldi"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Vinnusvæði"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Rofar kjarnaviðbóta"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Stillingar › Kjarnaviðbætur"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Kjarnaviðbætur"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "kjarnaviðbót hennar er óvirk (Stillingar › Kjarnaviðbætur)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Kveiktu eða slökktu á kjarnaviðbót…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Minnispunktarnir sem vísa á opna minnispunktinn, í hliðarspjaldi og neðst í honum"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Töflur, spjöld og listar minnispunkta eftir eiginleikum þeirra"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Minnispunktar, fyrirsagnir, leitir og möppur við höndina"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Töflur af spjöldum tengdum með örvum"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Minnispunktur fyrir hvern dag, nefndur eftir dagsetningu"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Skyndimyndir af minnispunktum þegar þeir eru vistaðir"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Neðanmálsgreinar minnispunktsins í hliðarspjaldi"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown skrifað fyrir önnur forrit endurskrifað fyrir þetta"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Minnispunktarnir og tenglar þeirra, teiknaðir"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Minnispunktar sameinaðir og hlutar minnispunkts færðir í nýja"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Tenglar opna minnispunktsins, í hliðarspjaldi"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Fyrirsagnir opna minnispunktsins, í hliðarspjaldi"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Minnispunktur tengils sýndur í sprettiglugga"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Eiginleikar hvelfingarinnar, í hliðarspjaldi"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Minnispunktur úr hvelfingunni, af handahófi"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Minnispunktur kynntur glæru fyrir glæru"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Merki hvelfingarinnar, í hliðarspjaldi"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Minnispunktar settir inn sem sniðmát"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nýir minnispunktar nefndir eftir dagsetningu og tíma"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Orð og stafir minnispunktsins"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Útlit flipa og spjalda geymt undir nafni"

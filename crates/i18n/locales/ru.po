@@ -4573,3 +4573,147 @@ msgstr "Выбрать изображение"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Значок Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Закладки"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Вид сносок"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Конвертер форматов"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Предпросмотр страницы"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Вид свойств"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Случайная заметка"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Слайды"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Вид тегов"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Количество слов"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Рабочие пространства"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Переключатели встроенных плагинов"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Настройки › Встроенные плагины"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Встроенные плагины"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "её встроенный плагин выключен (Настройки › Встроенные плагины)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Включите или выключите встроенный плагин…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Заметки, ссылающиеся на открытую, на боковой панели и внизу неё"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Таблицы, карточки и списки заметок по их свойствам"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Заметки, заголовки, поиски и папки под рукой"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Доски карточек, соединённых стрелками"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Заметка на каждый день, названная его датой"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Снимки заметок при сохранении"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Сноски заметки на боковой панели"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown, написанный для других приложений, переписанный для этого"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Заметки и их ссылки, нарисованные"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Слияние заметок и вынос частей заметки в новые"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Ссылки открытой заметки на боковой панели"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Заголовки открытой заметки на боковой панели"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Заметка ссылки во всплывающем окне"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Свойства хранилища на боковой панели"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Случайная заметка из хранилища"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Заметка, показанная по одному слайду"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Теги хранилища на боковой панели"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Заметки, вставляемые как шаблоны"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Новые заметки, названные датой и временем"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Слова и символы заметки"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Раскладки вкладок и панелей под именем"

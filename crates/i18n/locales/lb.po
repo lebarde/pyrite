@@ -4575,3 +4575,147 @@ msgstr "E Bild auswielen"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite-Symbol"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Lieszeechen"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Foussnoten-Usiicht"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formatkonverter"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Säitevirschau"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Eegenschaften-Usiicht"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Zoufälleg Notiz"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Folien"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Tags-Usiicht"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Wierderzuel"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Aarbechtsberäicher"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Schalter vun de Kär-Plugins"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Astellungen › Kär-Plugins"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Kär-Plugins"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "säi Kär-Plugin ass ausgeschalt (Astellungen › Kär-Plugins)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "E Kär-Plugin an- oder ausschalten…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "D'Notizen, déi op déi oppen verweisen, an der Säitepanel an ënnen drun"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabellen, Kaarten a Lëschte vun Notizen no hiren Eegenschaften"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Notizen, Iwwerschrëften, Sich a Classeuren bei der Hand"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Tafele vu Kaarten, mat Pfeiler verbonnen"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Eng Notiz fir all Dag, no sengem Datum benannt"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Momentopnamen vun den Notizen beim Späicheren"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "D'Foussnote vun der Notiz an der Säitepanel"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown, fir aner Appe geschriwwen, fir dës nei geschriwwen"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "D'Notizen an hir Linken, gezeechent"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Notizen zesummegeluecht an Deeler vun enger Notiz an nei verluecht"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "D'Linke vun der oppener Notiz, an der Säitepanel"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "D'Iwwerschrëfte vun der oppener Notiz, an der Säitepanel"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "D'Notiz vun engem Link an engem Popup"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "D'Eegenschafte vum Tresor, an der Säitepanel"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Eng Notiz vum Tresor, zoufälleg"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Eng Notiz, Folie fir Folie presentéiert"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "D'Tags vum Tresor, an der Säitepanel"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Notizen als Schablounen agesat"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Nei Notizen, no Datum an Zäit benannt"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "D'Wierder an d'Zeeche vun der Notiz"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Arrangementer vun Tabs a Panelen ënner engem Numm"

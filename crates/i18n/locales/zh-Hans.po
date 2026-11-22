@@ -4551,3 +4551,147 @@ msgstr "选择图片"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite 图标"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "书签"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "脚注视图"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "格式转换器"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "页面预览"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "属性视图"
+
+#: crates/ui
+msgid "Random note"
+msgstr "随机笔记"
+
+#: crates/ui
+msgid "Slides"
+msgstr "幻灯片"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "标签视图"
+
+#: crates/ui
+msgid "Word count"
+msgstr "字数统计"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "工作区"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "核心插件开关"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "设置 › 核心插件"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "核心插件"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "其核心插件已关闭（设置 › 核心插件）"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "打开或关闭一个核心插件…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "链接到当前笔记的笔记，显示在侧边栏和笔记末尾"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "根据属性生成的笔记表格、卡片和列表"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "随手可用的笔记、标题、搜索和文件夹"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "用箭头连接卡片的白板"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "每天一篇以日期命名的笔记"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "笔记保存时的快照"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "侧边栏中的笔记脚注"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "为其他应用编写的 Markdown 改写为本应用的写法"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "笔记及其链接的图示"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "合并笔记，并把笔记的一部分提取为新笔记"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "侧边栏中当前笔记的链接"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "侧边栏中当前笔记的标题"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "在弹出框中显示链接的笔记"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "侧边栏中的仓库属性"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "随机打开仓库中的一篇笔记"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "逐张幻灯片演示一篇笔记"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "侧边栏中的仓库标签"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "作为模板插入的笔记"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "以日期和时间命名的新笔记"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "笔记的字数和字符数"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "以名称保存的标签页和面板布局"

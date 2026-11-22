@@ -5471,3 +5471,24 @@ fn the_window_takes_the_custom_icon() {
     assert_eq!(h.state().icon_shown, Some(None));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A core plugin turned off: its ribbon button is off and does nothing; on again, it works.
+#[test]
+fn a_core_plugin_turned_off_turns_its_buttons_off() {
+    let (dir, mut s) = vault("core-plugin-off");
+    s.run("plugins.setCorePlugin", &json!({"plugin": "canvas", "on": false})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let click = |h: &mut Harness<'static, App>| {
+        h.get_all_by_label("New Canvas").find(|n| n.rect().left() < 60.0).expect("the ribbon's button").click();
+    };
+    click(&mut h);
+    h.run();
+    assert!(h.state().session.tab.canvas.is_none(), "off: nothing happens");
+    h.state_mut().session.run("plugins.setCorePlugin", &json!({"plugin": "canvas"})).unwrap();
+    h.run();
+    click(&mut h);
+    h.run();
+    assert!(h.state().session.tab.canvas.is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}

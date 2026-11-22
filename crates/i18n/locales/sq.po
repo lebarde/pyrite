@@ -4570,3 +4570,147 @@ msgstr "Zgjidh një figurë"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Ikona e Pyrite"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Faqerojtës"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Pamja e fusnotave"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Konvertuesi i formateve"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Parapamje e faqes"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Pamja e vetive"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Shënim i rastësishëm"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Diapozitivat"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Pamja e etiketave"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Numri i fjalëve"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Hapësira pune"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Çelësat e shtojcave bazë"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Cilësimet › Shtojcat bazë"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Shtojcat bazë"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "shtojca e saj bazë është fikur (Cilësimet › Shtojcat bazë)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Ndizni ose fikni një shtojcë bazë…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Shënimet që lidhen me shënimin e hapur, në panelin anësor dhe në fund të tij"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Tabela, karta dhe lista shënimesh nga vetitë e tyre"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Shënime, tituj, kërkime dhe dosje në dorë"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Tabela kartash të lidhura me shigjeta"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Një shënim për çdo ditë, i emërtuar sipas datës"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Pamje të çastit të shënimeve kur ruhen"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Fusnotat e shënimit në panelin anësor"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Markdown i shkruar për aplikacione të tjera, i rishkruar për këtë"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Shënimet dhe lidhjet e tyre, të vizatuara"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Shënime të bashkuara dhe pjesë të një shënimi të nxjerra në të reja"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Lidhjet e shënimit të hapur, në panelin anësor"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Titujt e shënimit të hapur, në panelin anësor"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Shënimi i një lidhjeje i shfaqur në një dritare kërcyese"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Vetitë e kasafortës, në panelin anësor"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Një shënim i kasafortës, rastësisht"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Një shënim i paraqitur një diapozitiv në një kohë"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Etiketat e kasafortës, në panelin anësor"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Shënime të futura si shabllone"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Shënime të reja të emërtuara sipas datës dhe orës"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Fjalët dhe shkronjat e shënimit"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Paraqitje skedash dhe panelesh të ruajtura me një emër"

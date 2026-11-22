@@ -4572,3 +4572,147 @@ msgstr "Izvēlēties attēlu"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite ikona"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "Grāmatzīmes"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "Vēres skats"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "Formātu pārveidotājs"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "Lapas priekšskatījums"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "Rekvizītu skats"
+
+#: crates/ui
+msgid "Random note"
+msgstr "Nejauša piezīme"
+
+#: crates/ui
+msgid "Slides"
+msgstr "Slaidi"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "Birku skats"
+
+#: crates/ui
+msgid "Word count"
+msgstr "Vārdu skaits"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "Darbvietas"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "Pamatspraudņu slēdži"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "Iestatījumi › Pamatspraudņi"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "Pamatspraudņi"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "tās pamatspraudnis ir izslēgts (Iestatījumi › Pamatspraudņi)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "Ieslēdziet vai izslēdziet pamatspraudni…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "Piezīmes, kas saista uz atvērto, sānu panelī un tās beigās"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "Piezīmju tabulas, kartītes un saraksti pēc to rekvizītiem"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "Piezīmes, virsraksti, meklējumi un mapes pa rokai"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "Ar bultām savienotu kartīšu dēļi"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "Piezīme katrai dienai, nosaukta tās datumā"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "Piezīmju momentuzņēmumi, kad tās tiek saglabātas"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "Piezīmes vēres sānu panelī"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "Citām lietotnēm rakstīts Markdown, pārrakstīts šai"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "Piezīmes un to saites, uzzīmētas"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "Piezīmju apvienošana un daļu izvilkšana jaunās piezīmēs"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "Atvērtās piezīmes saites sānu panelī"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "Atvērtās piezīmes virsraksti sānu panelī"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "Saites piezīme uznirstošajā logā"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "Glabātuves rekvizīti sānu panelī"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "Nejauša glabātuves piezīme"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "Piezīme, rādīta pa vienam slaidam"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "Glabātuves birkas sānu panelī"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "Piezīmes, ievietotas kā veidnes"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "Jaunas piezīmes, nosauktas datumā un laikā"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "Piezīmes vārdi un rakstzīmes"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "Ciļņu un paneļu izkārtojumi, saglabāti ar nosaukumu"

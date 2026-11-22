@@ -4567,3 +4567,147 @@ msgstr "სურათის არჩევა"
 #: crates/ui
 msgid "Pyrite's Icon"
 msgstr "Pyrite-ის ხატულა"
+
+#: crates/ui
+msgid "Bookmarks"
+msgstr "სანიშნეები"
+
+#: crates/ui
+msgid "Footnotes view"
+msgstr "სქოლიოების ხედი"
+
+#: crates/ui
+msgid "Format converter"
+msgstr "ფორმატის გარდამქმნელი"
+
+#: crates/ui
+msgid "Page preview"
+msgstr "გვერდის გადახედვა"
+
+#: crates/ui
+msgid "Properties view"
+msgstr "თვისებების ხედი"
+
+#: crates/ui
+msgid "Random note"
+msgstr "შემთხვევითი ჩანაწერი"
+
+#: crates/ui
+msgid "Slides"
+msgstr "სლაიდები"
+
+#: crates/ui
+msgid "Tags view"
+msgstr "ტეგების ხედი"
+
+#: crates/ui
+msgid "Word count"
+msgstr "სიტყვების რაოდენობა"
+
+#: crates/ui
+msgid "Workspaces"
+msgstr "სამუშაო სივრცეები"
+
+#: label plugins.setCorePlugin
+msgid "Core Plugin Switches"
+msgstr "ძირითადი მოდულების გადამრთველები"
+
+#: location plugins.setCorePlugin
+msgid "Settings › Core plugins"
+msgstr "პარამეტრები › ძირითადი მოდულები"
+
+#: crates/ui
+msgid "Core plugins"
+msgstr "ძირითადი მოდულები"
+
+#: crates/ui
+msgid "its core plugin is off (Settings › Core plugins)"
+msgstr "მისი ძირითადი მოდული გამორთულია (პარამეტრები › ძირითადი მოდულები)"
+
+#: crates/ui
+msgid "Turn a core plugin on or off…"
+msgstr "ჩართეთ ან გამორთეთ ძირითადი მოდული…"
+
+#: crates/ui
+msgid "The notes that link to the open note, in the side panel and at its foot"
+msgstr "ჩანაწერები, რომლებიც ღია ჩანაწერს უკავშირდება, გვერდით პანელში და მის ბოლოში"
+
+#: crates/ui
+msgid "Tables, cards and lists of notes from their properties"
+msgstr "ჩანაწერების ცხრილები, ბარათები და სიები მათი თვისებებიდან"
+
+#: crates/ui
+msgid "Notes, headings, searches and folders kept at hand"
+msgstr "ჩანაწერები, სათაურები, ძიებები და საქაღალდეები ხელთ"
+
+#: crates/ui
+msgid "Boards of cards joined by arrows"
+msgstr "ისრებით დაკავშირებული ბარათების დაფები"
+
+#: crates/ui
+msgid "A note for each day, named by its date"
+msgstr "ჩანაწერი ყოველი დღისთვის, მისი თარიღით დასახელებული"
+
+#: crates/ui
+msgid "Snapshots of the notes as they are saved"
+msgstr "ჩანაწერების ასლები შენახვისას"
+
+#: crates/ui
+msgid "The note's footnotes in the side panel"
+msgstr "ჩანაწერის სქოლიოები გვერდით პანელში"
+
+#: crates/ui
+msgid "Markdown written for other apps rewritten for this one"
+msgstr "სხვა აპებისთვის დაწერილი Markdown ამისთვის გადაწერილი"
+
+#: crates/ui
+msgid "The notes and their links, drawn"
+msgstr "ჩანაწერები და მათი ბმულები, დახატული"
+
+#: crates/ui
+msgid "Notes merged, and parts of a note extracted to new ones"
+msgstr "ჩანაწერების გაერთიანება და ნაწილების ახალში გატანა"
+
+#: crates/ui
+msgid "The links of the open note, in the side panel"
+msgstr "ღია ჩანაწერის ბმულები გვერდით პანელში"
+
+#: crates/ui
+msgid "The open note's headings, in the side panel"
+msgstr "ღია ჩანაწერის სათაურები გვერდით პანელში"
+
+#: crates/ui
+msgid "A link's note shown in a popover"
+msgstr "ბმულის ჩანაწერი ამომხტარ ფანჯარაში"
+
+#: crates/ui
+msgid "The vault's properties, in the side panel"
+msgstr "საცავის თვისებები გვერდით პანელში"
+
+#: crates/ui
+msgid "A note of the vault, by chance"
+msgstr "საცავის ჩანაწერი, შემთხვევით"
+
+#: crates/ui
+msgid "A note presented one slide at a time"
+msgstr "ჩანაწერი, წარმოდგენილი სლაიდ-სლაიდ"
+
+#: crates/ui
+msgid "The vault's tags, in the side panel"
+msgstr "საცავის ტეგები გვერდით პანელში"
+
+#: crates/ui
+msgid "Notes inserted as templates"
+msgstr "შაბლონად ჩასმული ჩანაწერები"
+
+#: crates/ui
+msgid "New notes named by the date and time"
+msgstr "თარიღითა და დროით დასახელებული ახალი ჩანაწერები"
+
+#: crates/ui
+msgid "The note's words and characters"
+msgstr "ჩანაწერის სიტყვები და სიმბოლოები"
+
+#: crates/ui
+msgid "Layouts of tabs and panels kept under a name"
+msgstr "სახელით შენახული ჩანართებისა და პანელების განლაგებები"

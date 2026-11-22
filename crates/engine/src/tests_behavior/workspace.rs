@@ -1027,3 +1027,29 @@ fn the_footnotes_are_listed_and_the_menu_opens_at_the_caret() {
     s.run("graph.open", &json!({})).unwrap();
     assert!(s.run("editor.contextMenu", &json!({})).is_err(), "the graph has no caret");
 }
+
+/// Obsidian's Settings › Core plugins: a plugin turned off takes its commands (they can't run,
+/// and say why) and its settings with it; kept with the vault; on again, all comes back.
+#[test]
+fn a_core_plugin_turned_off_takes_its_commands() {
+    let (dir, mut s) = temp_vault("core-plugins");
+    let r = s.run("plugins.setCorePlugin", &json!({})).unwrap();
+    assert!(r["plugins"].as_array().unwrap().contains(&json!("daily-notes")));
+    assert!(r["on"].as_array().unwrap().iter().all(|on| on == &json!(true)));
+    assert_eq!(s.run("plugins.setCorePlugin", &json!({"plugin": "daily-notes"})).unwrap()["on"], json!(false));
+    let e = s.run("tools.openDailyNote", &json!({})).unwrap_err().to_string();
+    assert!(e.contains(crate::plugins::OFF), "{e}");
+    s.run("plugins.setCorePlugin", &json!({"plugin": "graph", "on": false})).unwrap();
+    assert!(s.run("graph.openGlobal", &json!({})).is_err());
+    let desc = s.run("workspace.openSettings", &json!({})).unwrap().to_string();
+    assert!(!desc.contains("tools.setDailyNote"), "its settings went with it");
+    assert!(s.run("plugins.setCorePlugin", &json!({"plugin": "nope"})).is_err());
+    // Kept with the vault.
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(t.run("tools.openDailyNote", &json!({})).is_err());
+    t.run("plugins.setCorePlugin", &json!({"plugin": "daily-notes", "on": true})).unwrap();
+    t.run("tools.openDailyNote", &json!({})).unwrap();
+    assert!(t.run("graph.openGlobal", &json!({})).is_err(), "the other stays off");
+    let _ = std::fs::remove_dir_all(&dir);
+}

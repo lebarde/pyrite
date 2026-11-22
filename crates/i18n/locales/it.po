@@ -5070,3 +5070,35 @@ msgstr "Percorso della cartella degli allegati"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Una cartella della cassaforte"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Aggiorna i link ai file spostati"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Rinominare o spostare una nota riscrive i link verso di essa; disattivato, Pyrite chiede ogni volta"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Aggiorna link"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Aggiornare {n} link alla nuova posizione?"
+msgstr[1] "Aggiornare {n} link alla nuova posizione?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "In {n} nota."
+msgstr[1] "In {n} note."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aggiorna"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Non aggiornare"

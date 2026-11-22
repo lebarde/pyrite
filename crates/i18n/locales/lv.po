@@ -4972,3 +4972,37 @@ msgstr "Pielikumu mapes ceļš"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Glabātuves mape"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Atjaunināt saites uz pārvietotajiem failiem"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Piezīmes pārdēvēšana vai pārvietošana pārraksta saites uz to; izslēgts — Pyrite jautā katru reizi"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Atjaunināt saites"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Atjaunināt {n} saiti uz jauno vietu?"
+msgstr[1] "Atjaunināt {n} saiti uz jauno vietu?"
+msgstr[2] "Atjaunināt {n} saites uz jauno vietu?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} piezīmē."
+msgstr[1] "{n} piezīmē."
+msgstr[2] "{n} piezīmēs."
+
+#: crates/ui
+msgid "Update"
+msgstr "Atjaunināt"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Neatjaunināt"

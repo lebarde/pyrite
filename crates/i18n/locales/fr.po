@@ -5072,3 +5072,35 @@ msgstr "Chemin du dossier des pièces jointes"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Un dossier du coffre"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Mettre à jour les liens vers les fichiers déplacés"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Renommer ou déplacer une note récrit les liens vers elle ; désactivé, Pyrite demande à chaque fois"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Mettre à jour les liens"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Mettre à jour {n} lien vers le nouvel emplacement ?"
+msgstr[1] "Mettre à jour {n} liens vers le nouvel emplacement ?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Dans {n} note."
+msgstr[1] "Dans {n} notes."
+
+#: crates/ui
+msgid "Update"
+msgstr "Mettre à jour"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ne pas mettre à jour"

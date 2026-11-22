@@ -4979,3 +4979,39 @@ msgstr "Triq il-folder tal-annessi"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Folder tal-kaxxaforti"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Aġġorna l-links għall-fajls imċaqalqa"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Meta tibdel l-isem jew iċċaqlaq nota, il-links lejha jinkitbu mill-ġdid; mitfi, Pyrite jistaqsi kull darba"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Aġġorna l-links"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Taġġorna {n} link għall-post il-ġdid?"
+msgstr[1] "Taġġorna {n} links għall-post il-ġdid?"
+msgstr[2] "Taġġorna {n} link għall-post il-ġdid?"
+msgstr[3] "Taġġorna {n} link għall-post il-ġdid?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "F'{n} nota."
+msgstr[1] "F'{n} noti."
+msgstr[2] "F'{n} nota."
+msgstr[3] "F'{n} nota."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aġġorna"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Taġġornax"

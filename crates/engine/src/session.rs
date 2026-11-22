@@ -232,6 +232,9 @@ pub struct Session {
     /// Whether this session saves the vault's open tabs and reopens them with the vault
     /// ([`Session::remember_workspace`]).
     pub keep_tabs: bool,
+    /// The last moves, and the links they left for the user to decide (Automatically update
+    /// internal links off), until `vault.updateMovedLinks` or the next move.
+    pub(crate) links_left: Vec<crate::relink::Moved>,
     /// The tabs last saved, and in which vault (saved again only when they change).
     pub(crate) saved_tabs: Option<(PathBuf, crate::tabs::saved::SavedTabs)>,
     /// Set by a command that loaded a document (open, new): it is no edit, and starts a fresh
@@ -269,6 +272,7 @@ impl Session {
             spell: crate::spell::Spell::default(),
             bookmarks: crate::bookmarks::Bookmarks::default(),
             pending_url: None,
+            links_left: Vec::new(),
             choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
             recent_vaults: None,

@@ -4958,3 +4958,37 @@ msgstr "נתיב תיקיית הקבצים המצורפים"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "תיקייה בכספת"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "עדכון קישורים לקבצים שהועברו"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "שינוי שם או העברה של פתק כותבים מחדש את הקישורים אליו; כשכבוי, Pyrite שואל בכל פעם"
+
+#: crates/ui
+msgid "Update links"
+msgstr "עדכון קישורים"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "לעדכן קישור {n} למקום החדש?"
+msgstr[1] "לעדכן {n} קישורים למקום החדש?"
+msgstr[2] "לעדכן {n} קישורים למקום החדש?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "בפתק {n}."
+msgstr[1] "ב־{n} פתקים."
+msgstr[2] "ב־{n} פתקים."
+
+#: crates/ui
+msgid "Update"
+msgstr "עדכון"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "לא לעדכן"

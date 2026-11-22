@@ -73,8 +73,16 @@ params! {
         to: FilePath,
         /// Default: the open note.
         from: Option<FilePath>,
-        /// Default: the setting, on.
+        /// Rewrite the links to it. Default: the setting (off: they stay, answered as
+        /// `linksLeft` for `vault.updateMovedLinks`).
         update_links: Option<bool>,
+    }
+}
+
+params! {
+    pub struct UpdateMoved {
+        /// Rewrite them (the default), or forget them.
+        update: Option<bool>,
     }
 }
 
@@ -195,7 +203,8 @@ params! {
         to: Option<FilePath>,
         /// Instead of `to`: into this folder of the vault, "" for its root.
         folder: Option<String>,
-        /// Default: the setting, on.
+        /// Rewrite the links to it. Default: the setting (off: they stay, answered as
+        /// `linksLeft` for `vault.updateMovedLinks`).
         update_links: Option<bool>,
     }
 }
@@ -234,7 +243,13 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Asks(&["to"], Dialog::Rename))
             .files()
             .key("F2")
+            .note("the links to it follow when `updateLinks` or Settings › Files and links › Automatically update internal links says so; otherwise they stay and are answered as `linksLeft` (`links`, `notes`) for `vault.updateMovedLinks`")
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
+        CommandSpec::new("vault.updateMovedLinks", "Update Links to Moved Files", "File › Operations", update_moved_links)
+            .files()
+            .note("the links the last rename or move left (`linksLeft`, Automatically update internal links off) are rewritten to where the files went; `update: false` forgets them. The next rename or move forgets them too")
+            .example(r#"{"update": true}"#)
+            .when(|s| if crate::relink::any_left(&s.links_left) { None } else { Some("no rename or move left links to update") }),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
             .note("a vault's file goes where Settings › Files and links › Deleted files says: its .trash folder, the system's trash, or nowhere. A note's attachments that no other note names follow Delete attachments with the note: with `ask`, they stay and are answered as `attachmentsLeft` (vault paths, for `paths`)")
             .example(r#"{"path": "old.md"}"#),
@@ -580,7 +595,7 @@ fn rename(s: &mut Session, v: Rename) -> CmdResult {
         }
     };
 
-    let relink = update_links(s, v.update_links).then(|| crate::relink::before(s, &from)).flatten();
+    let relink = plan_relink(s, &from, v.update_links);
     let new_path = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &new_path);
     crate::recovery::moved(s, &from, &new_path);
@@ -590,8 +605,9 @@ fn rename(s: &mut Session, v: Rename) -> CmdResult {
         s.tab.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
     }
     follow_move(s, &from, &new_path);
-    let links = relink.map(|b| crate::relink::after(s, b, &new_path));
-    Ok(json!({"from": from, "to": new_path, "linksUpdated": links}))
+    let mut answer = json!({"from": from, "to": new_path});
+    finish_relink(s, &from, relink, &new_path, &mut answer);
+    Ok(answer)
 }
 
 fn delete(s: &mut Session, v: Delete) -> CmdResult {
@@ -1083,19 +1099,60 @@ fn vault_move_file(s: &mut Session, v: Move) -> CmdResult {
         return Err(CmdError::Params("the file is already there".into()));
     }
 
-    let relink = update_links(s, v.update_links).then(|| crate::relink::before(s, &from)).flatten();
+    let relink = plan_relink(s, &from, v.update_links);
     let moved = io::rename_file(&s.access, &from, &to)?;
     crate::vault::moved(s, &from, &moved);
     crate::recovery::moved(s, &from, &moved);
     follow_move(s, &from, &moved);
-    let links = relink.map(|b| crate::relink::after(s, b, &moved));
-    Ok(json!({"from": from, "to": moved, "linksUpdated": links}))
+    let mut answer = json!({"from": from, "to": moved});
+    finish_relink(s, &from, relink, &moved, &mut answer);
+    Ok(answer)
 }
 
-/// Whether a rename or move rewrites the links to what moved: `updateLinks`, else the
-/// "Automatically update internal links" setting.
-fn update_links(s: &Session, v: Option<bool>) -> bool {
-    v.unwrap_or(s.options.update_links)
+fn update_moved_links(s: &mut Session, v: UpdateMoved) -> CmdResult {
+    if !crate::relink::any_left(&s.links_left) {
+        return Err(CmdError::Failed("no rename or move left links to update".into()));
+    }
+    Ok(crate::relink::update_left(s, v.update != Some(false)))
+}
+
+/// What a rename or move of `from` will do with the links to it, found before it moves (the
+/// index still knows the old paths): rewrite them (`true`) or leave them for the user to decide
+/// (`false`). `updateLinks` decides, else the "Always update internal links" setting, whose off
+/// asks, as in Obsidian. `None`: nothing links to it, or `updateLinks` is false.
+fn plan_relink(s: &mut Session, from: &std::path::Path, update: Option<bool>) -> Option<(crate::relink::Before, bool)> {
+    if update == Some(false) {
+        return None;
+    }
+    let plan = crate::relink::before(s, from)?;
+    Some((plan, update.unwrap_or(s.options.update_links)))
+}
+
+/// Once the file is at `to`: rewrite the links (`linksUpdated`), or keep the plan and answer
+/// what it would rewrite (`linksLeft`: the window asks; `vault.updateMovedLinks` does it). A
+/// move with nothing to decide forgets the plans of the moves before it.
+fn finish_relink(
+    s: &mut Session,
+    from: &std::path::Path,
+    plan: Option<(crate::relink::Before, bool)>,
+    to: &std::path::Path,
+    answer: &mut Value,
+) {
+    let (key, value) = match plan {
+        Some((plan, true)) => {
+            s.links_left.clear();
+            ("linksUpdated", crate::relink::after(s, plan, to))
+        }
+        Some((plan, false)) => ("linksLeft", crate::relink::leave(s, from, Some(plan), to)),
+        None => {
+            // Noted all the same: moved with others, it carries their plans along.
+            crate::relink::leave(s, from, None, to);
+            ("linksUpdated", Value::Null)
+        }
+    };
+    if let Some(o) = answer.as_object_mut() {
+        o.insert(key.into(), value);
+    }
 }
 
 /// The open notes follow a file or folder that moved: the active one and the other tabs'.

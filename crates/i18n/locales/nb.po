@@ -4965,3 +4965,35 @@ msgstr "Sti til vedleggsmappen"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "En mappe i hvelvet"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Oppdater lenker til flyttede filer"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Å gi nytt navn til eller flytte et notat skriver om lenkene til det; av spør Pyrite hver gang"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Oppdater lenker"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Oppdatere {n} lenke til det nye stedet?"
+msgstr[1] "Oppdatere {n} lenker til det nye stedet?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "I {n} notat."
+msgstr[1] "I {n} notater."
+
+#: crates/ui
+msgid "Update"
+msgstr "Oppdater"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ikke oppdater"

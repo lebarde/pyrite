@@ -4975,3 +4975,35 @@ msgstr "Pad vum Unhängdossier"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "En Dossier vum Tresor"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Linken op geréckelt Dateien aktualiséieren"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "E Notiz ëmbenennen oder réckelen schreift d'Linken drop ëm; aus, freet Pyrite all Kéier"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Linken aktualiséieren"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} Link op déi nei Plaz aktualiséieren?"
+msgstr[1] "{n} Linken op déi nei Plaz aktualiséieren?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "An {n} Notiz."
+msgstr[1] "An {n} Notizen."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aktualiséieren"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Net aktualiséieren"

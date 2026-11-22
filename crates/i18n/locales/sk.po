@@ -4971,3 +4971,37 @@ msgstr "Cesta k priečinku príloh"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Priečinok trezoru"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Aktualizovať odkazy na presunuté súbory"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Premenovanie alebo presunutie poznámky prepíše odkazy na ňu; vypnuté — Pyrite sa zakaždým spýta"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Aktualizovať odkazy"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Aktualizovať {n} odkaz na nové miesto?"
+msgstr[1] "Aktualizovať {n} odkazy na nové miesto?"
+msgstr[2] "Aktualizovať {n} odkazov na nové miesto?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "V {n} poznámke."
+msgstr[1] "V {n} poznámkach."
+msgstr[2] "V {n} poznámkach."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aktualizovať"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Neaktualizovať"

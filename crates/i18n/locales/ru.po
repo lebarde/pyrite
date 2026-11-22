@@ -4973,3 +4973,37 @@ msgstr "Путь к папке вложений"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Папка хранилища"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Обновить ссылки на перемещённые файлы"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Переименование или перемещение заметки переписывает ссылки на неё; если выключено, Pyrite каждый раз спрашивает"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Обновить ссылки"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Обновить {n} ссылку на новое место?"
+msgstr[1] "Обновить {n} ссылки на новое место?"
+msgstr[2] "Обновить {n} ссылок на новое место?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "В {n} заметке."
+msgstr[1] "В {n} заметках."
+msgstr[2] "В {n} заметках."
+
+#: crates/ui
+msgid "Update"
+msgstr "Обновить"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Не обновлять"

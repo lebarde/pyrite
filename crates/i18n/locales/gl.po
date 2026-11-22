@@ -4969,3 +4969,35 @@ msgstr "Ruta do cartafol de anexos"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Un cartafol da caixa forte"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Actualizar ligazóns a ficheiros movidos"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Renomear ou mover unha nota reescribe as ligazóns a ela; desactivado, Pyrite pregunta cada vez"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Actualizar ligazóns"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Actualizar {n} ligazón á nova localización?"
+msgstr[1] "Actualizar {n} ligazóns á nova localización?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "En {n} nota."
+msgstr[1] "En {n} notas."
+
+#: crates/ui
+msgid "Update"
+msgstr "Actualizar"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Non actualizar"

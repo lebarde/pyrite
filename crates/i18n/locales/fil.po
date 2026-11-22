@@ -4975,3 +4975,35 @@ msgstr "Path ng folder ng mga attachment"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Isang folder ng vault"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "I-update ang mga link sa mga inilipat na file"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Ang pagpapalit ng pangalan o paglipat ng tala ay muling sumusulat sa mga link papunta rito; kapag naka-off, nagtatanong ang Pyrite tuwing"
+
+#: crates/ui
+msgid "Update links"
+msgstr "I-update ang mga link"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "I-update ang {n} link sa bagong lugar?"
+msgstr[1] "I-update ang {n} link sa bagong lugar?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Sa {n} tala."
+msgstr[1] "Sa {n} tala."
+
+#: crates/ui
+msgid "Update"
+msgstr "I-update"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Huwag i-update"

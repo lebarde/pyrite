@@ -4971,3 +4971,35 @@ msgstr "A mellékletek mappájának útvonala"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "A széf egy mappája"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Áthelyezett fájlokra mutató hivatkozások frissítése"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Egy jegyzet átnevezése vagy áthelyezése átírja a rá mutató hivatkozásokat; kikapcsolva a Pyrite minden alkalommal rákérdez"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Hivatkozások frissítése"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Frissíti a(z) {n} hivatkozást az új helyre?"
+msgstr[1] "Frissíti a(z) {n} hivatkozást az új helyre?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} jegyzetben."
+msgstr[1] "{n} jegyzetben."
+
+#: crates/ui
+msgid "Update"
+msgstr "Frissítés"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Nincs frissítés"

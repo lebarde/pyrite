@@ -4972,3 +4972,37 @@ msgstr "Путања фасцикле прилога"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Фасцикла трезора"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Ажурирај везе ка премештеним датотекама"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Преименовање или премештање белешке преписује везе ка њој; искључено — Pyrite пита сваки пут"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Ажурирај везе"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Ажурирати {n} везу на ново место?"
+msgstr[1] "Ажурирати {n} везе на ново место?"
+msgstr[2] "Ажурирати {n} веза на ново место?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "У {n} белешци."
+msgstr[1] "У {n} белешке."
+msgstr[2] "У {n} белешки."
+
+#: crates/ui
+msgid "Update"
+msgstr "Ажурирај"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Не ажурирај"

@@ -4972,3 +4972,35 @@ msgstr "Eranskinen karpetaren bidea"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Kutxa gotorraren karpeta bat"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Eguneratu lekuz aldatutako fitxategietarako estekak"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Ohar bat berrizendatzeak edo mugitzeak hartarako estekak berridazten ditu; desaktibatuta, Pyritek aldiro galdetzen du"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Eguneratu estekak"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} esteka kokaleku berrira eguneratu?"
+msgstr[1] "{n} esteka kokaleku berrira eguneratu?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} oharretan."
+msgstr[1] "{n} oharretan."
+
+#: crates/ui
+msgid "Update"
+msgstr "Eguneratu"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ez eguneratu"

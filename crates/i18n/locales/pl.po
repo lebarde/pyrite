@@ -4971,3 +4971,37 @@ msgstr "Ścieżka folderu załączników"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Folder sejfu"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Aktualizuj linki do przeniesionych plików"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Zmiana nazwy lub przeniesienie notatki przepisuje linki do niej; wyłączone — Pyrite pyta za każdym razem"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Aktualizuj linki"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Zaktualizować {n} link do nowego miejsca?"
+msgstr[1] "Zaktualizować {n} linki do nowego miejsca?"
+msgstr[2] "Zaktualizować {n} linków do nowego miejsca?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "W {n} notatce."
+msgstr[1] "W {n} notatkach."
+msgstr[2] "W {n} notatkach."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aktualizuj"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Nie aktualizuj"

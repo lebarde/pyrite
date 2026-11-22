@@ -129,6 +129,7 @@ pub fn specs() -> Vec<CommandSpec> {
             "Settings › Files and links",
             set_update_links,
         )
+        .note("on, renaming or moving a note rewrites the links to it; off (the default), they stay and Rename File and Move File answer them as `linksLeft`: the window asks, `vault.updateMovedLinks` rewrites them")
         .example(r#"{"value": true}"#)
         .keeps_document(),
         CommandSpec::new(

@@ -4967,3 +4967,35 @@ msgstr "Ek klasörü yolu"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Kasanın bir klasörü"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Taşınan dosyalara bağlantıları güncelle"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Bir notu yeniden adlandırmak veya taşımak ona giden bağlantıları yeniden yazar; kapalıyken Pyrite her seferinde sorar"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Bağlantıları güncelle"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} bağlantı yeni yere güncellensin mi?"
+msgstr[1] "{n} bağlantı yeni yere güncellensin mi?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} notta."
+msgstr[1] "{n} notta."
+
+#: crates/ui
+msgid "Update"
+msgstr "Güncelle"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Güncelleme"

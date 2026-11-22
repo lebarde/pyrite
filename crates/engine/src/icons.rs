@@ -786,6 +786,7 @@ pub fn for_command(id: &str) -> &'static str {
         "vault.newFolder" => "folder-plus",
         "vault.moveFile" => "folder-move",
         "files.setUpdateLinks" => "link",
+        "vault.updateMovedLinks" => "link",
         "files.setNewNoteLocation" | "files.setNewNoteFolder" => "folder",
         "files.setNewNoteName" => "new",
         "templates.setFolder" => "template",

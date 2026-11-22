@@ -120,6 +120,7 @@ fn renaming_a_note_updates_the_links_to_it() {
     std::fs::write(dir.join("B.md"), "see [[A]], [[ A#Sec | alias ]] and ![[A]]\r\nnot [[Other]]\r\n").unwrap();
     std::fs::write(dir.join("notes/C.md"), "---\nup: \"[[A]]\"\n---\n[[A.md]]\n").unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
     s.run("file.open", &json!({"path": "B.md"})).unwrap();
     s.run("file.open", &json!({"path": "notes/C.md", "newTab": true})).unwrap();
     s.run("file.open", &json!({"path": "A.md", "newTab": true})).unwrap();
@@ -142,6 +143,32 @@ fn renaming_a_note_updates_the_links_to_it() {
     s.run("file.rename", &json!({"from": "Renamed.md", "to": "Again.md"})).unwrap();
     assert!(std::fs::read_to_string(dir.join("B.md")).unwrap().contains("[[Renamed]]"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Automatically update internal links off (Obsidian 1.15.1's default): a rename leaves the
+/// links and counts them for the window's question; Update Links to Moved Files rewrites them,
+/// or forgets them; `updateLinks: false` decides at once, and the next move forgets them.
+#[test]
+fn a_rename_asks_before_its_links_follow() {
+    let (dir, mut s) = vault_of("relink-ask", &[("A.md", "a"), ("B.md", "[[A]] [[A#x]]"), ("C.md", "[a](A.md)")]);
+    assert!(!s.options.update_links, "off by default");
+    let r = s.run("file.rename", &json!({"from": "A.md", "to": "N.md"})).unwrap();
+    assert_eq!(r["linksLeft"], json!({"links": 3, "notes": 2}), "{r}");
+    assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "[[A]] [[A#x]]", "nothing yet");
+    let u = s.run("vault.updateMovedLinks", &json!({})).unwrap();
+    assert_eq!((u["links"].as_u64(), u["notes"].as_u64()), (Some(3), Some(2)), "{u}");
+    assert_eq!(std::fs::read_to_string(dir.join("B.md")).unwrap(), "[[N]] [[N#x]]");
+    assert_eq!(std::fs::read_to_string(dir.join("C.md")).unwrap(), "[a](N.md)");
+    // Forgotten when asked to, or by the next move.
+    s.run("file.rename", &json!({"from": "N.md", "to": "O.md"})).unwrap();
+    s.run("vault.updateMovedLinks", &json!({"update": false})).unwrap();
+    assert!(s.run("vault.updateMovedLinks", &json!({})).is_err());
+    s.run("file.rename", &json!({"from": "O.md", "to": "P.md"})).unwrap();
+    s.run("file.rename", &json!({"from": "C.md", "to": "D.md"})).unwrap();
+    assert!(s.run("vault.updateMovedLinks", &json!({})).is_err(), "the next move forgot them");
+    // Decided by the call.
+    let r = s.run("file.rename", &json!({"from": "B.md", "to": "E.md", "updateLinks": false})).unwrap();
+    assert!(r.get("linksLeft").is_none(), "{r}");
 }
 
 /// Add link with nothing selected writes `[[]]` with the caret inside (the suggestions open
@@ -171,6 +198,7 @@ fn moving_a_folder_updates_the_links_into_it() {
     std::fs::write(dir.join("notes/Plan.md"), "# Plan\n").unwrap();
     std::fs::write(dir.join("index.md"), "[[notes/D]] [[D]] [[Plan]]\n").unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
     let r = s.run("vault.moveFile", &json!({"from": "notes", "to": "archive/notes"})).unwrap();
     assert_eq!(r["linksUpdated"]["links"], json!(1), "{r}");
     assert_eq!(std::fs::read_to_string(dir.join("index.md")).unwrap(), "[[archive/notes/D]] [[D]] [[Plan]]\n");
@@ -202,6 +230,7 @@ fn markdown_links_follow_renames_and_moves() {
     )
     .unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
     let back = s.run("link.showBacklinks", &json!({"path": "notes/Target note.md"})).unwrap();
     assert_eq!(back["backlinks"].as_array().map(Vec::len), Some(2), "{back}");
 
@@ -759,6 +788,7 @@ fn a_relative_wikilink_leads_to_its_note_and_counts_as_a_backlink() {
 #[test]
 fn a_renamed_note_keeps_its_relative_links_leading_to_it() {
     let (dir, mut s) = vault_of("relative-rename", &[("d/e/Here.md", "[[../Up]]"), ("d/Up.md", "u")]);
+    s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
     s.run("file.save", &json!({})).ok();
     s.run("file.open", &json!({"path": "d/Up.md"})).unwrap();
     s.run("file.rename", &json!({"to": "d/Upper.md"})).unwrap();
@@ -808,13 +838,15 @@ fn renaming_a_heading_takes_the_links_with_it() {
     assert!(s.tab.doc.plain_text().starts_with("# Old one\nsee [[#Old one]]"), "the note's part is one undo step");
 }
 
+/// Rename Heading is the way to rename a heading with its links: they follow even when
+/// Automatically update internal links is off (its default).
 #[test]
-fn renaming_a_heading_leaves_other_notes_when_the_setting_is_off() {
+fn renaming_a_heading_takes_the_links_whatever_the_setting() {
     let (dir, mut s) = vault_of("rename-heading-off", &[("N.md", "# Old"), ("A.md", "[[N#Old]]")]);
     s.run("files.setUpdateLinks", &json!({"value": false})).unwrap();
     s.run("link.renameHeading", &json!({"to": "New"})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "# New");
-    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "[[N#Old]]");
+    assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "[[N#New]]");
 }
 
 #[test]
@@ -1133,6 +1165,7 @@ fn markdown_links_in_properties_lead_to_their_notes() {
     let a = "---\nrelated: \"[Bee](B.md)\"\nmore:\n  - \"[[Near]]\"\n  - \"[x](../Gone.md)\"\n  - \"[site](https://example.com)\"\n  - plain\n---\nbody";
     std::fs::write(dir.join("notes/A.md"), a).unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
     let r = s.run("link.showBacklinks", &json!({"path": "notes/B.md"})).unwrap();
     assert_eq!(r["backlinks"], json!(["notes/A.md"]));
     let links =

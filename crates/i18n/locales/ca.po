@@ -4972,3 +4972,35 @@ msgstr "Camí de la carpeta d'adjunts"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Una carpeta de la caixa forta"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Actualitza els enllaços als fitxers moguts"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Canviar el nom o moure una nota reescriu els enllaços cap a ella; desactivat, Pyrite ho pregunta cada vegada"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Actualitza els enllaços"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Voleu actualitzar {n} enllaç a la nova ubicació?"
+msgstr[1] "Voleu actualitzar {n} enllaços a la nova ubicació?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "En {n} nota."
+msgstr[1] "En {n} notes."
+
+#: crates/ui
+msgid "Update"
+msgstr "Actualitza"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "No actualitzis"

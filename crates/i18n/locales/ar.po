@@ -4970,3 +4970,43 @@ msgstr "مسار مجلد المرفقات"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "مجلد في الخزنة"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "تحديث الروابط إلى الملفات المنقولة"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "إعادة تسمية ملاحظة أو نقلها تعيد كتابة الروابط إليها؛ عند الإيقاف يسأل Pyrite في كل مرة"
+
+#: crates/ui
+msgid "Update links"
+msgstr "تحديث الروابط"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "تحديث {n} رابط إلى المكان الجديد؟"
+msgstr[1] "تحديث {n} رابط إلى المكان الجديد؟"
+msgstr[2] "تحديث {n} رابطين إلى المكان الجديد؟"
+msgstr[3] "تحديث {n} روابط إلى المكان الجديد؟"
+msgstr[4] "تحديث {n} رابطًا إلى المكان الجديد؟"
+msgstr[5] "تحديث {n} رابط إلى المكان الجديد؟"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "في {n} ملاحظة."
+msgstr[1] "في {n} ملاحظة."
+msgstr[2] "في {n} ملاحظتين."
+msgstr[3] "في {n} ملاحظات."
+msgstr[4] "في {n} ملاحظة."
+msgstr[5] "في {n} ملاحظة."
+
+#: crates/ui
+msgid "Update"
+msgstr "تحديث"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "عدم التحديث"

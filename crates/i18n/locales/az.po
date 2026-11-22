@@ -4966,3 +4966,35 @@ msgstr "Qoşmalar qovluğunun yolu"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Anbarın qovluğu"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Köçürülmüş fayllara keçidləri yenilə"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Qeydin adını dəyişmək və ya onu köçürmək ona gedən keçidləri yenidən yazır; söndürüldükdə Pyrite hər dəfə soruşur"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Keçidləri yenilə"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} keçid yeni yerə yenilənsin?"
+msgstr[1] "{n} keçid yeni yerə yenilənsin?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} qeyddə."
+msgstr[1] "{n} qeyddə."
+
+#: crates/ui
+msgid "Update"
+msgstr "Yenilə"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Yeniləmə"

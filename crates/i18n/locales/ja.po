@@ -4953,3 +4953,33 @@ msgstr "添付ファイルフォルダーのパス"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "保管庫内のフォルダー"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "移動したファイルへのリンクを更新"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "ノートの名前変更や移動でそのノートへのリンクを書き換えます。オフの場合は毎回確認します"
+
+#: crates/ui
+msgid "Update links"
+msgstr "リンクを更新"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} 件のリンクを新しい場所に更新しますか？"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} 件のノート内。"
+
+#: crates/ui
+msgid "Update"
+msgstr "更新"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "更新しない"

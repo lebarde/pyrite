@@ -4971,3 +4971,37 @@ msgstr "Шлях до теки вкладень"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Тека сховища"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Оновити посилання на переміщені файли"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Перейменування або переміщення нотатки переписує посилання на неї; якщо вимкнено, Pyrite щоразу питає"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Оновити посилання"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Оновити {n} посилання на нове місце?"
+msgstr[1] "Оновити {n} посилання на нове місце?"
+msgstr[2] "Оновити {n} посилань на нове місце?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "У {n} нотатці."
+msgstr[1] "У {n} нотатках."
+msgstr[2] "У {n} нотатках."
+
+#: crates/ui
+msgid "Update"
+msgstr "Оновити"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Не оновлювати"

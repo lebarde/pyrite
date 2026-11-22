@@ -4970,3 +4970,35 @@ msgstr "Slóð viðhengjamöppu"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Mappa í hvelfingunni"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Uppfæra tengla á færðar skrár"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Að endurnefna eða færa minnispunkt endurskrifar tenglana á hann; ef slökkt spyr Pyrite í hvert sinn"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Uppfæra tengla"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Uppfæra {n} tengil á nýja staðinn?"
+msgstr[1] "Uppfæra {n} tengla á nýja staðinn?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Í {n} minnispunkti."
+msgstr[1] "Í {n} minnispunktum."
+
+#: crates/ui
+msgid "Update"
+msgstr "Uppfæra"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ekki uppfæra"

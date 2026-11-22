@@ -4961,3 +4961,33 @@ msgstr "Đường dẫn thư mục đính kèm"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Một thư mục của kho"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Cập nhật liên kết tới tệp đã di chuyển"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Đổi tên hoặc di chuyển một ghi chú sẽ viết lại các liên kết tới nó; khi tắt, Pyrite hỏi mỗi lần"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Cập nhật liên kết"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Cập nhật {n} liên kết tới vị trí mới?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Trong {n} ghi chú."
+
+#: crates/ui
+msgid "Update"
+msgstr "Cập nhật"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Không cập nhật"

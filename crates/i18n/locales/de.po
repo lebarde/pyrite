@@ -5075,3 +5075,35 @@ msgstr "Pfad des Anhangsordners"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Ein Ordner des Tresors"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Links zu verschobenen Dateien aktualisieren"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Umbenennen oder Verschieben einer Notiz schreibt die Links darauf um; aus, fragt Pyrite jedes Mal"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Links aktualisieren"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} Link auf den neuen Ort aktualisieren?"
+msgstr[1] "{n} Links auf den neuen Ort aktualisieren?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "In {n} Notiz."
+msgstr[1] "In {n} Notizen."
+
+#: crates/ui
+msgid "Update"
+msgstr "Aktualisieren"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Nicht aktualisieren"

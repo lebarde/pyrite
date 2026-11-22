@@ -4973,3 +4973,35 @@ msgstr "Liitekansion polku"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Holvin kansio"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Päivitä linkit siirrettyihin tiedostoihin"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Muistiinpanon nimeäminen uudelleen tai siirtäminen kirjoittaa siihen johtavat linkit uudelleen; pois päältä Pyrite kysyy joka kerta"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Päivitä linkit"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Päivitetäänkö {n} linkki uuteen paikkaan?"
+msgstr[1] "Päivitetäänkö {n} linkkiä uuteen paikkaan?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} muistiinpanossa."
+msgstr[1] "{n} muistiinpanossa."
+
+#: crates/ui
+msgid "Update"
+msgstr "Päivitä"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Älä päivitä"

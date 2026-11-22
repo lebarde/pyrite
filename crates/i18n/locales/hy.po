@@ -4970,3 +4970,35 @@ msgstr "Կցորդների թղթապանակի ուղին"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Պահոցի թղթապանակ"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Թարմացնել տեղափոխված ֆայլերի հղումները"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Նշումը վերանվանելը կամ տեղափոխելը վերագրում է դրան տանող հղումները. անջատված լինելու դեպքում Pyrite-ը ամեն անգամ հարցնում է"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Թարմացնել հղումները"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Թարմացնե՞լ {n} հղումը նոր տեղով"
+msgstr[1] "Թարմացնե՞լ {n} հղումները նոր տեղով"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} նշումում։"
+msgstr[1] "{n} նշումներում։"
+
+#: crates/ui
+msgid "Update"
+msgstr "Թարմացնել"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Չթարմացնել"

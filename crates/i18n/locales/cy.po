@@ -4984,3 +4984,43 @@ msgstr "Llwybr ffolder yr atodiadau"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Ffolder yn y coffr"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Diweddaru dolenni i ffeiliau a symudwyd"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Mae ailenwi neu symud nodyn yn ailysgrifennu'r dolenni ato; i ffwrdd, mae Pyrite yn gofyn bob tro"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Diweddaru dolenni"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Diweddaru {n} dolen i'r lle newydd?"
+msgstr[1] "Diweddaru {n} dolen i'r lle newydd?"
+msgstr[2] "Diweddaru {n} dolen i'r lle newydd?"
+msgstr[3] "Diweddaru {n} dolen i'r lle newydd?"
+msgstr[4] "Diweddaru {n} dolen i'r lle newydd?"
+msgstr[5] "Diweddaru {n} dolen i'r lle newydd?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Mewn {n} nodyn."
+msgstr[1] "Mewn {n} nodyn."
+msgstr[2] "Mewn {n} nodyn."
+msgstr[3] "Mewn {n} nodyn."
+msgstr[4] "Mewn {n} nodyn."
+msgstr[5] "Mewn {n} nodyn."
+
+#: crates/ui
+msgid "Update"
+msgstr "Diweddaru"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Peidio â diweddaru"

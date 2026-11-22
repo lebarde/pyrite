@@ -4972,3 +4972,35 @@ msgstr "Pad van de bijlagenmap"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Een map van de kluis"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Links naar verplaatste bestanden bijwerken"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Een notitie hernoemen of verplaatsen herschrijft de links ernaar; uit, vraagt Pyrite het elke keer"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Links bijwerken"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "{n} link naar de nieuwe plek bijwerken?"
+msgstr[1] "{n} links naar de nieuwe plek bijwerken?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "In {n} notitie."
+msgstr[1] "In {n} notities."
+
+#: crates/ui
+msgid "Update"
+msgstr "Bijwerken"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Niet bijwerken"

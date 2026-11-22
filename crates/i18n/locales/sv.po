@@ -4970,3 +4970,35 @@ msgstr "Sökväg till bilagemappen"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "En mapp i valvet"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Uppdatera länkar till flyttade filer"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Att byta namn på eller flytta en anteckning skriver om länkarna till den; av frågar Pyrite varje gång"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Uppdatera länkar"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Uppdatera {n} länk till den nya platsen?"
+msgstr[1] "Uppdatera {n} länkar till den nya platsen?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "I {n} anteckning."
+msgstr[1] "I {n} anteckningar."
+
+#: crates/ui
+msgid "Update"
+msgstr "Uppdatera"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Uppdatera inte"

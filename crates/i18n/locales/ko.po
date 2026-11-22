@@ -4952,3 +4952,33 @@ msgstr "첨부 파일 폴더 경로"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "보관함의 폴더"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "이동한 파일에 대한 링크 업데이트"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "노트의 이름을 바꾸거나 옮기면 그 노트로 가는 링크를 다시 씁니다. 끄면 Pyrite가 매번 묻습니다"
+
+#: crates/ui
+msgid "Update links"
+msgstr "링크 업데이트"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "링크 {n}개를 새 위치로 업데이트할까요?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "노트 {n}개에 있습니다."
+
+#: crates/ui
+msgid "Update"
+msgstr "업데이트"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "업데이트 안 함"

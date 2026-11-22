@@ -4971,3 +4971,37 @@ msgstr "Шлях да папкі далучэнняў"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Папка сховішча"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Абнавіць спасылкі на перамешчаныя файлы"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Перайменаванне або перамяшчэнне нататкі перапісвае спасылкі на яе; калі выключана, Pyrite пытаецца кожны раз"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Абнавіць спасылкі"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Абнавіць {n} спасылку на новае месца?"
+msgstr[1] "Абнавіць {n} спасылкі на новае месца?"
+msgstr[2] "Абнавіць {n} спасылак на новае месца?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "У {n} нататцы."
+msgstr[1] "У {n} нататках."
+msgstr[2] "У {n} нататках."
+
+#: crates/ui
+msgid "Update"
+msgstr "Абнавіць"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Не абнаўляць"

@@ -2683,6 +2683,30 @@ fn deleting_a_note_asks_about_its_attachments() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Automatically update internal links is off (Obsidian 1.15.1's default): a rename asks
+/// whether the links follow, with Update focused; Escape leaves them.
+#[test]
+fn a_rename_asks_whether_the_links_follow() {
+    let (dir, s) = vault("asklinks");
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.rename", json!({"from": "A.md", "to": "N.md"}));
+    h.run();
+    assert_eq!(h.state().question, Some(crate::dialogs::Question::UpdateLinks { links: 1, notes: 1 }));
+    h.get_by_label("Update 1 link to the new place?");
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().question.is_none());
+    assert_eq!(std::fs::read_to_string(dir.join("sub/B.md")).unwrap(), "see [[N]]\n");
+    h.state_mut().run("file.rename", json!({"from": "N.md", "to": "O.md"}));
+    h.run();
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().question.is_none());
+    assert_eq!(std::fs::read_to_string(dir.join("sub/B.md")).unwrap(), "see [[N]]\n", "Escape leaves them");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Owner's bug (2026-11-03): the side panels' edges needed aiming. The pointer catches the
 /// left panel's edge across 12 points.
 #[test]

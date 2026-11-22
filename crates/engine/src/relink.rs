@@ -29,6 +29,9 @@ pub struct Before {
     /// Each note with Markdown links to rewrite: each link's path as written, the note it
     /// leads to, and how it was written.
     markdown: BTreeMap<VaultPath, Vec<MdLink>>,
+    /// How many wikilinks and embeds it rewrites (`sources` also holds the Markdown links,
+    /// which the index counts as links too).
+    wikilinks: usize,
 }
 
 /// How a Markdown link spelled its path.
@@ -80,10 +83,19 @@ pub fn before(s: &mut Session, from: &Path) -> Option<Before> {
     // The files are read and rewritten on disk: the open note's unsaved changes go there first.
     let _ = crate::cmd::workspace::leave(s);
     let mut markdown: BTreeMap<VaultPath, Vec<MdLink>> = BTreeMap::new();
+    let mut wikilinks = 0usize;
     for source in candidates {
         let Ok(text) = io::read_text(&s.access, &root.join(source.as_str()), pyrite_model::MAX_DOC_BYTES) else {
             continue;
         };
+        if let Some(targets) = sources.get(&source) {
+            let to_moved = |old: &str| targets.iter().any(|(written, _)| *written == s.graph.wiki_target(&source, old));
+            let n = pyrite_formats::wikilink_spans(&text)
+                .iter()
+                .filter(|(r, _)| text.get(r.clone()).is_some_and(to_moved))
+                .count();
+            wikilinks = wikilinks.saturating_add(n);
+        }
         for l in pyrite_formats::markdown_link_spans(&text) {
             let (target, relative) = s.graph.markdown_target(&source, &l.path);
             let Some(target) = s.graph.resolve(&target).cloned() else { continue };
@@ -111,7 +123,7 @@ pub fn before(s: &mut Session, from: &Path) -> Option<Before> {
     if sources.is_empty() && markdown.is_empty() {
         return None;
     }
-    Some(Before { from: rel, sources, markdown })
+    Some(Before { from: rel, sources, markdown, wikilinks })
 }
 
 /// The path from folder `from` (a vault path, `""` for the root) to `to`.
@@ -204,31 +216,126 @@ pub fn rewrite(text: &str, new_target: impl Fn(&str) -> Option<String>) -> (Opti
 
 /// Rewrite the links once `from` moved to `to` (the index already knows the new paths).
 pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
-    let Some(root) = s.vault_root.clone() else { return json!({"notes": 0, "links": 0}) };
-    let Some(to_rel) = io::vault_relative(&root, to) else { return json!({"notes": 0, "links": 0}) };
+    let Some(to_rel) = s.vault_root.as_deref().and_then(|root| io::vault_relative(root, to)) else {
+        return json!({"notes": 0, "links": 0});
+    };
+    let (notes, links, failed) = apply(s, &b, &to_rel, &[]);
+    json!({"notes": notes, "links": links, "failed": failed})
+}
+
+impl Before {
+    /// How many links it would rewrite.
+    fn links(&self) -> usize {
+        let md: usize = self.markdown.values().map(Vec::len).sum();
+        self.wikilinks.saturating_add(md)
+    }
+
+    /// The notes it would rewrite, by their paths before the move.
+    fn notes(&self) -> impl Iterator<Item = &VaultPath> {
+        self.sources.keys().chain(self.markdown.keys())
+    }
+}
+
+/// A move made while "Automatically update internal links" is off (Obsidian asks), with the
+/// links it left as they were, if any. Its plan was made before the move, when the index still
+/// knew the old paths; [`update_left`] carries it out, or the next move forgets it. A move that
+/// left nothing is kept too, when several move at once: the plans before it follow it.
+pub struct Moved {
+    /// The vault it happened in: a plan never touches another vault's files.
+    root: std::path::PathBuf,
+    /// Where it was and where it went (vault paths).
+    from: String,
+    to: String,
+    plan: Option<Before>,
+}
+
+/// Note the move of `from` to `to` (done), and the links `plan` would rewrite, for the user to
+/// decide: it replaces the moves noted before. What the plans would rewrite.
+pub fn leave(s: &mut Session, from: &Path, plan: Option<Before>, to: &Path) -> Value {
+    s.links_left.clear();
+    if let Some(root) = s.vault_root.clone()
+        && let (Some(from), Some(to)) = (io::vault_relative(&root, from), io::vault_relative(&root, to))
+    {
+        s.links_left.push(Moved { root, from, to, plan });
+    }
+    left_counts(&s.links_left)
+}
+
+/// Whether any of `moves` left links to update.
+pub fn any_left(moves: &[Moved]) -> bool {
+    moves.iter().any(|m| m.plan.is_some())
+}
+
+/// What `moves` would rewrite: `{"links": n, "notes": n}` (each note counted once).
+pub fn left_counts(moves: &[Moved]) -> Value {
+    let links = moves.iter().filter_map(|m| m.plan.as_ref()).fold(0usize, |n, p| n.saturating_add(p.links()));
+    let notes: std::collections::BTreeSet<VaultPath> = moves
+        .iter()
+        .enumerate()
+        .flat_map(|(i, m)| {
+            let later = later_moves(moves, i);
+            m.plan
+                .iter()
+                .flat_map(Before::notes)
+                .map(|n| through(&moved(n, &m.from, &m.to), &later))
+                .collect::<Vec<_>>()
+        })
+        .collect();
+    json!({"links": links, "notes": notes.len()})
+}
+
+/// Rewrite the links the last moves left (`update`), or forget them.
+pub fn update_left(s: &mut Session, update: bool) -> Value {
+    let moves = std::mem::take(&mut s.links_left);
+    if !update {
+        return json!({"notes": 0, "links": 0, "forgotten": left_counts(&moves)});
+    }
+    let (mut notes, mut links, mut failed) = (0usize, 0usize, Vec::new());
+    for i in 0..moves.len() {
+        let later = later_moves(&moves, i);
+        let Some(m) = moves.get(i) else { continue };
+        if s.vault_root.as_deref() != Some(m.root.as_path()) {
+            continue;
+        }
+        let Some(plan) = &m.plan else { continue };
+        let (n, k, f) = apply(s, plan, &m.to, &later);
+        notes = notes.saturating_add(n);
+        links = links.saturating_add(k);
+        failed.extend(f);
+    }
+    json!({"notes": notes, "links": links, "failed": failed})
+}
+
+/// The moves made after the `i`-th of `moves`.
+fn later_moves(moves: &[Moved], i: usize) -> Vec<(String, String)> {
+    moves.iter().skip(i.saturating_add(1)).map(|m| (m.from.clone(), m.to.clone())).collect()
+}
+
+/// Where a note is after the moves `later`, in their order.
+fn through(n: &VaultPath, later: &[(String, String)]) -> VaultPath {
+    later.iter().fold(n.clone(), |n, (from, to)| moved(&n, from, to))
+}
+
+/// Carry out `b`, whose move went to `to_rel`, the moves `later` made since: the notes and
+/// links rewritten, and the notes that couldn't be.
+fn apply(s: &mut Session, b: &Before, to_rel: &str, later: &[(String, String)]) -> (usize, usize, Vec<String>) {
+    let Some(root) = s.vault_root.clone() else { return (0, 0, Vec::new()) };
     let (mut notes, mut links) = (0usize, 0usize);
     let mut failed: Vec<String> = Vec::new();
-    let Before { from, mut sources, mut markdown } = b;
-    let all: std::collections::BTreeSet<VaultPath> = sources.keys().chain(markdown.keys()).cloned().collect();
-    for old_source in all {
-        let targets = sources.remove(&old_source).unwrap_or_default();
-        let md = markdown.remove(&old_source).unwrap_or_default();
-        let source = moved(&old_source, &from, &to_rel);
+    let now = |n: &VaultPath| through(&moved(n, &b.from, to_rel), later);
+    for old_source in b.notes().collect::<std::collections::BTreeSet<_>>() {
+        let targets = b.sources.get(old_source).map(Vec::as_slice).unwrap_or_default();
+        let md = b.markdown.get(old_source).map(Vec::as_slice).unwrap_or_default();
+        let source = now(old_source);
         let map: BTreeMap<String, String> = targets
-            .into_iter()
-            .map(|(written, old)| {
-                let new = moved(&old, &from, &to_rel);
-                let t = target_for(s, &new, written.contains('/'));
-                (written, t)
-            })
-            .collect();
-        let md_map: BTreeMap<String, String> = md
             .iter()
-            .map(|l| (l.written.clone(), markdown_path(s, &source, &moved(&l.target, &from, &to_rel), l)))
+            .map(|(written, old)| (written.clone(), target_for(s, &now(old), written.contains('/'))))
             .collect();
+        let md_map: BTreeMap<String, String> =
+            md.iter().map(|l| (l.written.clone(), markdown_path(s, &source, &now(&l.target), l))).collect();
         let file = root.join(source.as_str());
         let result = io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES).and_then(|text| {
-            let (wiki, n) = rewrite(&text, |old| map.get(&s.graph.wiki_target(&old_source, old)).cloned());
+            let (wiki, n) = rewrite(&text, |old| map.get(&s.graph.wiki_target(old_source, old)).cloned());
             let wiki_text = wiki.as_deref().unwrap_or(&text);
             let (mdt, m) = rewrite_markdown(wiki_text, |old| md_map.get(old).cloned());
             match mdt.or(wiki) {
@@ -248,7 +355,7 @@ pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
             Err(e) => failed.push(format!("{}: {e}", source.as_str())),
         }
     }
-    json!({"notes": notes, "links": links, "failed": failed})
+    (notes, links, failed)
 }
 
 /// A note whose file was rewritten shows its new text, in whichever tab has it.

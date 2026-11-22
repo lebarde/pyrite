@@ -3,7 +3,7 @@
 //! its field of [`App`] is set and runs commands; none holds document logic.
 
 use egui::{Align2, Key, Modifiers};
-use pyrite_i18n::{fill, tr};
+use pyrite_i18n::{fill, tr, trn};
 use serde_json::{Value, json};
 
 use crate::App;
@@ -85,6 +85,9 @@ pub(crate) enum Question {
     /// A deleted note's own attachments (Delete File's `attachmentsLeft`, when Delete
     /// attachments with the note asks): delete them too?
     DeleteAttachments(Vec<String>),
+    /// The links to what a rename or move took elsewhere (its `linksLeft`, when Automatically
+    /// update internal links is off): rewrite them?
+    UpdateLinks { links: u64, notes: u64 },
 }
 
 /// The most attachments named in the question; more are counted.
@@ -93,6 +96,11 @@ const MAX_NAMED: usize = 8;
 impl Question {
     /// The question `answer` leaves, if any.
     pub(crate) fn of(answer: &Value) -> Option<Question> {
+        if let Some(links) = answer.get("linksLeft") {
+            let count = |key: &str| links.get(key).and_then(Value::as_u64).unwrap_or(0);
+            let (links, notes) = (count("links"), count("notes"));
+            return (links > 0).then_some(Question::UpdateLinks { links, notes });
+        }
         let left: Vec<String> =
             answer.get("attachmentsLeft")?.as_array()?.iter().filter_map(|p| p.as_str().map(String::from)).collect();
         (!left.is_empty()).then_some(Question::DeleteAttachments(left))
@@ -517,7 +525,13 @@ impl App {
     pub(crate) fn question(&mut self, ctx: &egui::Context) {
         let Some(question) = self.question.clone() else { return };
         let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        let Question::DeleteAttachments(paths) = &question;
+        let paths = match question {
+            Question::DeleteAttachments(paths) => paths,
+            Question::UpdateLinks { links, notes } => {
+                self.ask_update_links(ctx, links, notes, done);
+                return;
+            }
+        };
         egui::Window::new(tr("Delete attachments"))
             .id(egui::Id::new("question"))
             .collapsible(false)
@@ -548,6 +562,42 @@ impl App {
                 })
             });
         if done {
+            self.dialog_focus.closed("question");
+            self.question = None;
+        }
+    }
+
+    /// Ask whether the links a rename or move left follow it ([`Question::UpdateLinks`]):
+    /// Update is focused; Escape (`escaped`) or Don't update forgets them.
+    fn ask_update_links(&mut self, ctx: &egui::Context, links: u64, notes: u64, escaped: bool) {
+        let mut answer = escaped.then_some(false);
+        egui::Window::new(tr("Update links"))
+            .id(egui::Id::new("question"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    let n = links.to_string();
+                    let question =
+                        trn("Update {n} link to the new place?", "Update {n} links to the new place?", links);
+                    ui.label(fill(question, &[("n", &n)]));
+                    let m = notes.to_string();
+                    ui.label(fill(trn("In {n} note.", "In {n} notes.", notes), &[("n", &m)]));
+                    ui.horizontal(|ui| {
+                        let update = ui.button(tr("Update"));
+                        self.dialog_focus.default_button("question", &update);
+                        if update.clicked() {
+                            answer = Some(true);
+                        }
+                        if ui.button(tr("Don't update")).clicked() {
+                            answer = Some(false);
+                        }
+                    });
+                })
+            });
+        if let Some(update) = answer {
+            self.run("vault.updateMovedLinks", json!({"update": update}));
             self.dialog_focus.closed("question");
             self.question = None;
         }

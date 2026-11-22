@@ -4966,3 +4966,35 @@ msgstr "Manuste kausta tee"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Hoidla kaust"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Uuenda teisaldatud failide linke"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Märkme ümbernimetamine või teisaldamine kirjutab sellele viitavad lingid ümber; välja lülitatuna küsib Pyrite iga kord"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Uuenda linke"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Kas uuendada {n} link uude kohta?"
+msgstr[1] "Kas uuendada {n} linki uude kohta?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} märkmes."
+msgstr[1] "{n} märkmes."
+
+#: crates/ui
+msgid "Update"
+msgstr "Uuenda"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ära uuenda"

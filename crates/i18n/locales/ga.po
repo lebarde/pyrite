@@ -4983,3 +4983,41 @@ msgstr "Conair fhillteán na gceangaltán"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Fillteán den chruinneachán"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Nuashonraigh naisc chuig comhaid a bogadh"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Má athainmnítear nó má bhogtar nóta, athscríobhtar na naisc chuige; múchta, fiafraíonn Pyrite gach uair"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Nuashonraigh naisc"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Nasc {n} a nuashonrú chuig an áit nua?"
+msgstr[1] "{n} nasc a nuashonrú chuig an áit nua?"
+msgstr[2] "{n} nasc a nuashonrú chuig an áit nua?"
+msgstr[3] "{n} nasc a nuashonrú chuig an áit nua?"
+msgstr[4] "{n} nasc a nuashonrú chuig an áit nua?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "In {n} nóta."
+msgstr[1] "In {n} nóta."
+msgstr[2] "In {n} nóta."
+msgstr[3] "In {n} nóta."
+msgstr[4] "In {n} nóta."
+
+#: crates/ui
+msgid "Update"
+msgstr "Nuashonraigh"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ná nuashonraigh"

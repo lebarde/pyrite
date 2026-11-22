@@ -4976,3 +4976,35 @@ msgstr "Διαδρομή φακέλου συνημμένων"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Ένας φάκελος του θησαυροφυλακίου"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Ενημέρωση συνδέσμων προς μετακινημένα αρχεία"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Η μετονομασία ή μετακίνηση μιας σημείωσης ξαναγράφει τους συνδέσμους προς αυτήν· όταν είναι ανενεργό, το Pyrite ρωτά κάθε φορά"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Ενημέρωση συνδέσμων"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Ενημέρωση {n} συνδέσμου στη νέα θέση;"
+msgstr[1] "Ενημέρωση {n} συνδέσμων στη νέα θέση;"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Σε {n} σημείωση."
+msgstr[1] "Σε {n} σημειώσεις."
+
+#: crates/ui
+msgid "Update"
+msgstr "Ενημέρωση"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Χωρίς ενημέρωση"

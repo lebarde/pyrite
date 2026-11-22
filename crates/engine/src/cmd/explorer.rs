@@ -59,7 +59,8 @@ params! {
         paths: Option<Vec<String>>,
         /// Into this folder of the vault, "" for its root.
         folder: String,
-        /// Default: the setting, on.
+        /// Rewrite the links to them. Default: the setting (off: they stay, answered as
+        /// `linksLeft` for `vault.updateMovedLinks`).
         update_links: Option<bool>,
     }
 }
@@ -304,6 +305,8 @@ fn move_dragged(s: &mut Session, v: MoveMany) -> CmdResult {
         return Err(CmdError::Params("nothing to move: give `paths` or select files first".into()));
     }
     let (mut moved, mut failed, mut links) = (Vec::new(), Vec::new(), 0u64);
+    // Each move forgets the moves before it: they are gathered here for one question.
+    let mut left = Vec::new();
     let count = |r: &Value| r.get("linksUpdated").and_then(|l| l.get("links")).and_then(Value::as_u64).unwrap_or(0);
     for path in outermost(wanted) {
         let parent = pyrite_model::split_folder(&path).0;
@@ -318,6 +321,7 @@ fn move_dragged(s: &mut Session, v: MoveMany) -> CmdResult {
         match s.run("vault.moveFile", &params) {
             Ok(r) => {
                 links = links.saturating_add(count(&r));
+                left.append(&mut s.links_left);
                 let to = r
                     .get("to")
                     .and_then(Value::as_str)
@@ -332,7 +336,12 @@ fn move_dragged(s: &mut Session, v: MoveMany) -> CmdResult {
         return Err(CmdError::Failed(format!("nothing moved: {first}")));
     }
     s.explorer.selected.clear();
-    Ok(json!({"moved": moved, "failed": failed, "linksUpdated": links}))
+    s.links_left = if crate::relink::any_left(&left) { left } else { Vec::new() };
+    let mut answer = json!({"moved": moved, "failed": failed, "linksUpdated": links});
+    if let (true, Some(o)) = (crate::relink::any_left(&s.links_left), answer.as_object_mut()) {
+        o.insert("linksLeft".into(), crate::relink::left_counts(&s.links_left));
+    }
+    Ok(answer)
 }
 
 /// A path as the file commands read it: in the vault when relative.

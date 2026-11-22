@@ -4970,3 +4970,35 @@ msgstr "Shtegu i dosjes së bashkëngjitjeve"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Një dosje e kasafortës"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Përditëso lidhjet drejt skedarëve të zhvendosur"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Riemërtimi ose zhvendosja e një shënimi rishkruan lidhjet drejt tij; i çaktivizuar, Pyrite pyet çdo herë"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Përditëso lidhjet"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Të përditësohet {n} lidhje drejt vendit të ri?"
+msgstr[1] "Të përditësohen {n} lidhje drejt vendit të ri?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Në {n} shënim."
+msgstr[1] "Në {n} shënime."
+
+#: crates/ui
+msgid "Update"
+msgstr "Përditëso"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Mos përditëso"

@@ -4974,3 +4974,39 @@ msgstr "Pot do mape s prilogami"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Mapa trezorja"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Posodobi povezave na premaknjene datoteke"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Preimenovanje ali premik zapiska prepiše povezave nanj; izklopljeno — Pyrite vpraša vsakič"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Posodobi povezave"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Posodobim {n} povezavo na novo mesto?"
+msgstr[1] "Posodobim {n} povezavi na novo mesto?"
+msgstr[2] "Posodobim {n} povezave na novo mesto?"
+msgstr[3] "Posodobim {n} povezav na novo mesto?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "V {n} zapisku."
+msgstr[1] "V {n} zapiskih."
+msgstr[2] "V {n} zapiskih."
+msgstr[3] "V {n} zapiskih."
+
+#: crates/ui
+msgid "Update"
+msgstr "Posodobi"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ne posodobi"

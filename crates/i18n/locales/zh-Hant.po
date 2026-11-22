@@ -4951,3 +4951,33 @@ msgstr "附件資料夾路徑"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "儲存庫中的資料夾"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "更新指向已移動檔案的連結"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "重新命名或移動筆記時改寫指向它的連結；關閉時 Pyrite 每次都會詢問"
+
+#: crates/ui
+msgid "Update links"
+msgstr "更新連結"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "將 {n} 個連結更新到新位置？"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "位於 {n} 篇筆記中。"
+
+#: crates/ui
+msgid "Update"
+msgstr "更新"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "不更新"

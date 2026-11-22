@@ -4963,3 +4963,33 @@ msgstr "Laluan folder lampiran"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Folder dalam brankas"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Kemas kini pautan ke fail yang dialihkan"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Menamakan semula atau mengalihkan nota menulis semula pautan kepadanya; jika dimatikan, Pyrite bertanya setiap kali"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Kemas kini pautan"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Kemas kini {n} pautan ke tempat baharu?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Dalam {n} nota."
+
+#: crates/ui
+msgid "Update"
+msgstr "Kemas kini"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Jangan kemas kini"

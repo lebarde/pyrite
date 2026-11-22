@@ -168,9 +168,8 @@ fn rename(s: &mut Session, v: RenameHeading) -> CmdResult {
     s.tab.doc.delete_range(Pos::new(line, prefix), Pos::new(line, block.text.len()))?;
     s.tab.doc.insert_text(Pos::new(line, prefix), to)?;
     s.clamp_selection();
-    if !s.options.update_links {
-        return Ok(json!({"notes": 0, "links": 0}));
-    }
+    // The links always follow, whatever "Automatically update internal links" says: a heading
+    // renamed without them is an edit of its line, which needs no command.
     let note = s.tab.path.as_deref().and_then(|p| crate::vault::note_path(s, p));
     let lines = rewrite_open_note(s, note.as_ref(), &old, &new)?;
     let (notes, failed) = note.map_or((0, Vec::new()), |n| rewrite_backlinks(s, &n, &old, &new));

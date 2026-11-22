@@ -33,9 +33,14 @@ fn several_files_selected_move_into_a_folder_with_their_links() {
     assert_eq!(r["moved"].as_array().unwrap().len(), 2, "{r}");
     assert!(dir.join("Archive/a.md").exists() && dir.join("Archive/Old/c.md").exists());
     assert!(dir.join("b.md").exists());
-    // The link written with its folder follows it.
+    // Automatically update internal links is off (the default): the link stays, counted for
+    // the question; once asked, it follows its note, written in the note that moved with it.
+    assert_eq!(r["linksLeft"], json!({"links": 1, "notes": 1}), "{r}");
+    assert_eq!(std::fs::read_to_string(dir.join("Archive/a.md")).unwrap(), "see [[Old/c]]");
+    let u = s.run("vault.updateMovedLinks", &json!({})).unwrap();
+    assert_eq!((u["links"].as_u64(), u["notes"].as_u64()), (Some(1), Some(1)), "{u}");
     assert_eq!(std::fs::read_to_string(dir.join("Archive/a.md")).unwrap(), "see [[Archive/Old/c]]");
-    assert_eq!(r["linksUpdated"], json!(1));
+    assert!(s.run("vault.updateMovedLinks", &json!({})).is_err(), "done once");
     assert!(s.explorer.selected.is_empty());
 
     // A folder can't go inside itself; a file already there stays.

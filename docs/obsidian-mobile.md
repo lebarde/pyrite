@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -38,7 +38,7 @@ Status: open unless said.
 | M23 | Delete attachments: three choices | **Ask every time** / Always / Never | done (2026-11-22): the three choices, ask by default (the old switch on reads as Always, off as Ask); the note goes, then the window asks whether its own attachments go too (`attachmentsLeft`) | S | done |
 | M24 | Default file to open: four choices | **Last opened** / New note / Specific file / Today's daily note | done (2026-11-22): the four choices (`files.setDefaultFile {"open": …}`; Specific file lets the user pick the note); the chosen note opens after the tabs that come back, in a tab of its own; an old path alone reads as Specific file | S | done |
 | M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | done (2026-11-22): the four choices (`files.setAttachmentFolder {"location": …}`), the subfolder's name or the folder in a field under the choice (`attachments` by default); saved as before (`""`, `./`, `./name`, `folder`), so old values read on | S | done |
-| M26 | Update internal links | **Off** by default (asks each time) | always rewrites (`files.setUpdateLinks`) | S | 2 |
+| M26 | Update internal links | **Off** by default (asks each time) | done (2026-11-22): off by default, the window asks once the file moved (Update focused, Escape leaves them; `linksLeft`, `vault.updateMovedLinks`); a vault saved before keeps its switch; Rename Heading always takes its links | S | done |
 | M27 | Editing status in the status bar | On: shows and changes the mode | absent | S | 3 |
 | M28 | Quick font size adjustment | Ctrl+wheel or pinch (off) | commands only | S | 3 |
 | M29 | Fonts as ordered lists | Interface, text, monospace: a page each, the system's fonts, each name in its font | a menu | S | 3 |

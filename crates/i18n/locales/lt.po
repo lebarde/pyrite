@@ -4973,3 +4973,37 @@ msgstr "Priedų aplanko kelias"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Saugyklos aplankas"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Atnaujinti nuorodas į perkeltus failus"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Pervadinus ar perkėlus užrašą perrašomos nuorodos į jį; išjungus Pyrite kaskart klausia"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Atnaujinti nuorodas"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Atnaujinti {n} nuorodą į naują vietą?"
+msgstr[1] "Atnaujinti {n} nuorodas į naują vietą?"
+msgstr[2] "Atnaujinti {n} nuorodų į naują vietą?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "{n} užraše."
+msgstr[1] "{n} užrašuose."
+msgstr[2] "{n} užrašų."
+
+#: crates/ui
+msgid "Update"
+msgstr "Atnaujinti"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Neatnaujinti"

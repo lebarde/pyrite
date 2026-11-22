@@ -5069,3 +5069,35 @@ msgstr "Ruta de la carpeta de adjuntos"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Una carpeta de la bóveda"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Actualizar enlaces a archivos movidos"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Renombrar o mover una nota reescribe los enlaces a ella; desactivado, Pyrite pregunta cada vez"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Actualizar enlaces"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "¿Actualizar {n} enlace a la nueva ubicación?"
+msgstr[1] "¿Actualizar {n} enlaces a la nueva ubicación?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "En {n} nota."
+msgstr[1] "En {n} notas."
+
+#: crates/ui
+msgid "Update"
+msgstr "Actualizar"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "No actualizar"

@@ -267,7 +267,8 @@ impl SearchOptions {
 pub struct Options {
     /// The order of the file explorer.
     pub file_sort: FileSort,
-    /// Renaming or moving a note rewrites the links to it.
+    /// Renaming or moving a note rewrites the links to it; off, the window asks each time
+    /// (Obsidian's default).
     pub update_links: bool,
     pub new_note_location: NewNoteLocation,
     /// The folder for new notes when the location is [`NewNoteLocation::Folder`] (vault path).
@@ -399,7 +400,9 @@ impl Default for Options {
     fn default() -> Self {
         Options {
             file_sort: FileSort::NameAsc,
-            update_links: true,
+            // Off, as in Obsidian 1.15.1: the links follow when the user says so. A vault's saved
+            // options keep what they had (every option is written).
+            update_links: false,
             new_note_location: NewNoteLocation::Root,
             new_note_folder: String::new(),
             new_note_name: DEFAULT_NOTE_NAME.into(),

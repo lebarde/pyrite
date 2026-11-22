@@ -5067,3 +5067,35 @@ msgstr "Caminho da pasta de anexos"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Uma pasta do cofre"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Atualizar links para arquivos movidos"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Renomear ou mover uma nota reescreve os links para ela; desativado, o Pyrite pergunta sempre"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Atualizar links"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Atualizar {n} link para o novo local?"
+msgstr[1] "Atualizar {n} links para o novo local?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Em {n} nota."
+msgstr[1] "Em {n} notas."
+
+#: crates/ui
+msgid "Update"
+msgstr "Atualizar"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Não atualizar"

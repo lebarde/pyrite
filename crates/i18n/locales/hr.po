@@ -4973,3 +4973,37 @@ msgstr "Putanja mape za privitke"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Mapa trezora"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Ažuriraj poveznice na premještene datoteke"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Preimenovanje ili premještanje bilješke prepisuje poveznice na nju; isključeno — Pyrite pita svaki put"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Ažuriraj poveznice"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Ažurirati {n} poveznicu na novo mjesto?"
+msgstr[1] "Ažurirati {n} poveznice na novo mjesto?"
+msgstr[2] "Ažurirati {n} poveznica na novo mjesto?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "U {n} bilješci."
+msgstr[1] "U {n} bilješke."
+msgstr[2] "U {n} bilježaka."
+
+#: crates/ui
+msgid "Update"
+msgstr "Ažuriraj"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Ne ažuriraj"

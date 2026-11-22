@@ -4971,3 +4971,35 @@ msgstr "Патека до папката со прилози"
 #: setting attachmentFolder
 msgid "A folder of the vault"
 msgstr "Папка од трезорот"
+
+#: label vault.updateMovedLinks
+msgid "Update Links to Moved Files"
+msgstr "Ажурирај ги врските до преместените датотеки"
+
+#: setting updateLinks
+msgid "Renaming or moving a note rewrites the links to it; off, Pyrite asks each time"
+msgstr "Преименувањето или преместувањето на белешка ги препишува врските до неа; исклучено — Pyrite прашува секој пат"
+
+#: crates/ui
+msgid "Update links"
+msgstr "Ажурирај врски"
+
+#: crates/ui
+msgid "Update {n} link to the new place?"
+msgid_plural "Update {n} links to the new place?"
+msgstr[0] "Да се ажурира {n} врска до новото место?"
+msgstr[1] "Да се ажурираат {n} врски до новото место?"
+
+#: crates/ui
+msgid "In {n} note."
+msgid_plural "In {n} notes."
+msgstr[0] "Во {n} белешка."
+msgstr[1] "Во {n} белешки."
+
+#: crates/ui
+msgid "Update"
+msgstr "Ажурирај"
+
+#: crates/ui
+msgid "Don't update"
+msgstr "Не ажурирај"

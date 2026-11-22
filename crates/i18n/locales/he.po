@@ -4910,3 +4910,27 @@ msgstr "לשאול בכל פעם"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "התמונות והקבצים שפתק שנמחק מטמיע, אלא אם פתק אחר מזכיר אותם"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "הקבצים שנפתחו לאחרונה"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "קובץ מסוים"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "הפתק היומי של היום"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "מה הכספת פותחת, אחרי הלשוניות שחוזרות"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "הקובץ לפתיחה"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "בשימוש כשהבחירה למעלה היא קובץ מסוים"

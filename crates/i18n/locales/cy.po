@@ -4936,3 +4936,27 @@ msgstr "Gofyn bob tro"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Y lluniau a'r ffeiliau y mae nodyn wedi'i ddileu yn eu mewnosod, oni bai bod nodyn arall yn eu henwi"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Ffeiliau a agorwyd ddiwethaf"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Ffeil benodol"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Nodyn dyddiol heddiw"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Beth mae'r coffr yn ei agor, ar ôl y tabiau sy'n dod yn ôl"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Ffeil i'w hagor"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Yn cael ei ddefnyddio pan fo'r dewis uchod yn ffeil benodol"

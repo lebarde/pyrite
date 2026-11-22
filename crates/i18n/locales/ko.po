@@ -4904,3 +4904,27 @@ msgstr "매번 묻기"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "삭제된 노트가 삽입한 그림과 파일(다른 노트가 언급하지 않는 경우)"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "마지막으로 연 파일"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "특정 파일"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "오늘의 일일 노트"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "보관함을 열 때 돌아오는 탭 다음에 여는 것"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "열 파일"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "위에서 특정 파일을 선택했을 때 사용됩니다"

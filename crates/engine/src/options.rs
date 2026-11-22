@@ -146,6 +146,20 @@ crate::choice! {
 }
 
 crate::choice! {
+    /// What the vault opens on (Obsidian's "Default file to open").
+    pub enum StartupFile default Last {
+        /// the tabs left open (with Reopen tabs at startup)
+        Last = "last",
+        /// a new note
+        NewNote = "new",
+        /// the note chosen (`default_file`)
+        File = "file",
+        /// today's daily note
+        Daily = "daily",
+    }
+}
+
+crate::choice! {
     /// What deleting a note does with the pictures and files only it embeds (Obsidian's
     /// "Delete attachments with the note"; its default asks).
     pub enum AttachmentDeletion default Ask {
@@ -265,9 +279,12 @@ pub struct Options {
     pub graph: crate::graph_view::settings::GraphSettings,
     /// Opening the vault reopens the tabs that were open when it was left.
     pub restore_tabs: bool,
-    /// The note opened with the vault when no tab comes back (Obsidian's Default file to
-    /// open), by vault path; "" for none.
+    /// The note the vault opens on when [`Options::startup`] says so, by vault path; "" for none.
     pub default_file: String,
+    /// What the vault opens on, as chosen; read through [`Options::startup`]. Unset in files
+    /// saved before 2026-11-22, when a default file was a path alone.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default_file_type: Option<StartupFile>,
     /// How notes show their properties.
     pub properties_display: PropertiesDisplay,
     /// Note Composer: where a merged note's text goes, what an extraction leaves.
@@ -381,6 +398,7 @@ impl Default for Options {
             graph: Default::default(),
             restore_tabs: true,
             default_file: String::new(),
+            default_file_type: None,
             properties_display: PropertiesDisplay::Visible,
             merge_at: MergePlace::End,
             extract_leaves: ExtractLeaves::Link,
@@ -428,6 +446,16 @@ impl Default for Options {
 }
 
 impl Options {
+    /// What the vault opens on: the choice, else (a file saved before it existed) the default
+    /// file when one was given.
+    pub fn startup(&self) -> StartupFile {
+        self.default_file_type.unwrap_or(if self.default_file.is_empty() {
+            StartupFile::Last
+        } else {
+            StartupFile::File
+        })
+    }
+
     /// Save into the vault's settings folder ([`crate::Session::settings_dir`]). Best effort:
     /// the change is made either way; the report says whether it was saved.
     pub fn save(&self, access: &FileAccess, settings: Option<&Path>) -> Value {
@@ -538,6 +566,15 @@ mod tests {
         let o = o.clamped();
         assert_eq!(o.more_hotkeys.get("a.b"), Some(&vec!["Alt+J".to_string()]));
         assert_eq!(o.more_hotkeys.get("c.d"), None);
+    }
+
+    /// Default file to open was a path alone: one given reads as a specific file.
+    #[test]
+    fn an_old_default_file_reads_as_a_specific_file() {
+        let read = |json: &str| serde_json::from_str::<Options>(json).unwrap().startup();
+        assert_eq!(read(r#"{"defaultFile": "Home.md"}"#), StartupFile::File);
+        assert_eq!(read(r#"{"defaultFile": ""}"#), StartupFile::Last);
+        assert_eq!(read(r#"{"defaultFile": "Home.md", "defaultFileType": "daily"}"#), StartupFile::Daily);
     }
 
     /// Delete attachments was a switch: on reads as always, off as the default (ask).

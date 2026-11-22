@@ -4925,3 +4925,27 @@ msgstr "Спрашивать каждый раз"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Изображения и файлы, встроенные в удалённую заметку, если их не упоминает другая заметка"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Последние открытые файлы"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Определённый файл"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Заметка на сегодня"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Что открывает хранилище после возвращающихся вкладок"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Открываемый файл"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Используется, когда выше выбран определённый файл"

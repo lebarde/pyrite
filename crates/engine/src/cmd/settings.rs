@@ -126,6 +126,15 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
         .collect();
+    let startup_files = [
+        ("last", "Last opened files"),
+        ("new", "New note"),
+        ("file", "Specific file"),
+        ("daily", "Today's daily note"),
+    ]
+    .into_iter()
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"open": v})))
+    .collect();
     let attachment_deletions = [("ask", "Ask every time"), ("always", "Always"), ("never", "Never")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
@@ -158,7 +167,8 @@ pub fn describe(s: &Session) -> Value {
             choice("language", "Language", "The language of the menus, settings and messages. Automatic: the system's", &s.language_choice, "app.setLanguage", languages),
             {"id": "hints", "label": "Show shortcut hints", "doc": "The status bar shows the keys useful where you are: Pyrite teaches itself as you use it", "kind": "toggle", "value": a.hints, "command": "appearance.toggleHints", "param": "value"},
             {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
-            text("defaultFile", "Default file to open", "The note opened with the vault when no tab comes back; empty: none", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
+            choice("defaultFileType", "Default file to open", "What the vault opens on, after the tabs that come back", o.startup().as_str(), "files.setDefaultFile", startup_files),
+            text("defaultFile", "File to open", "Used when the choice above is a specific file", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
         ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("newTabMode", "Default view for new tabs", "How a new tab shows its note; each tab keeps its own view", o.new_tab_mode.as_str(), "editor.setDefaultMode", tab_modes),

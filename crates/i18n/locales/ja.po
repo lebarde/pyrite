@@ -4905,3 +4905,27 @@ msgstr "毎回確認"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "削除したノートが埋め込んでいる画像やファイル（ほかのノートが参照していない場合）"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "最後に開いたファイル"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "特定のファイル"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "今日のデイリーノート"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "保管庫を開いたとき、戻ってくるタブの後に開くもの"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "開くファイル"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "上の選択が特定のファイルのときに使われます"

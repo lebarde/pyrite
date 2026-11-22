@@ -4928,3 +4928,27 @@ msgstr "Ερώτηση κάθε φορά"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Οι εικόνες και τα αρχεία που ενσωματώνει μια διαγραμμένη σημείωση, εκτός αν τα αναφέρει άλλη σημείωση"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Τελευταία ανοιγμένα αρχεία"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Συγκεκριμένο αρχείο"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Η σημερινή ημερήσια σημείωση"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Τι ανοίγει το θησαυροφυλάκιο, μετά τις καρτέλες που επιστρέφουν"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Αρχείο για άνοιγμα"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Χρησιμοποιείται όταν η επιλογή παραπάνω είναι συγκεκριμένο αρχείο"

@@ -4931,3 +4931,27 @@ msgstr "Staqsi kull darba"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "L-istampi u l-fajls li tinkorpora nota mħassra, sakemm nota oħra ma ssemmihomx"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "L-aħħar fajls miftuħa"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Fajl speċifiku"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "In-nota tal-lum"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "X'jiftaħ il-kaxxaforti, wara t-tabs li jerġgħu lura"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Fajl biex jinfetaħ"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Jintuża meta l-għażla ta' fuq hija fajl speċifiku"

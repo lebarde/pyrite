@@ -4922,3 +4922,27 @@ msgstr "Spyrja í hvert sinn"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Myndir og skrár sem eyddur minnispunktur ívefur, nema annar minnispunktur nefni þær"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Síðast opnuðu skrárnar"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Tiltekin skrá"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Dagbókarfærsla dagsins"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Hvað hvelfingin opnar, á eftir flipunum sem koma aftur"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Skrá til að opna"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Notað þegar valið hér að ofan er tiltekin skrá"

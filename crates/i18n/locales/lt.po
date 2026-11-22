@@ -4925,3 +4925,27 @@ msgstr "Klausti kiekvieną kartą"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Ištrinto užrašo įterpti paveikslėliai ir failai, jei jų neįvardija kitas užrašas"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Paskutiniai atverti failai"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Konkretus failas"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Šiandienos dienos pastaba"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Ką saugykla atveria po grįžtančių kortelių"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Atveriamas failas"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Naudojama, kai aukščiau pasirinktas konkretus failas"

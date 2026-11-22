@@ -4926,3 +4926,27 @@ msgstr "Vprašaj vsakič"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Slike in datoteke, ki jih vdela izbrisani zapisek, razen če jih omenja drug zapisek"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Nazadnje odprte datoteke"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Določena datoteka"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Današnji dnevni zapisek"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Kaj odpre trezor, po zavihkih, ki se vrnejo"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Datoteka za odpiranje"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Uporabi se, ko je zgoraj izbrana določena datoteka"

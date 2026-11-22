@@ -4917,3 +4917,27 @@ msgstr "Tanya setiap kali"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Gambar dan berkas yang disematkan catatan yang dihapus, kecuali catatan lain menyebutnya"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Berkas yang terakhir dibuka"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Berkas tertentu"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Catatan harian hari ini"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Apa yang dibuka brankas, setelah tab yang kembali"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Berkas yang dibuka"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Digunakan saat pilihan di atas adalah berkas tertentu"

@@ -563,8 +563,10 @@ impl App {
         params: &Value,
         answer: &Value,
     ) {
-        let found = answer.get(list.key()).and_then(Value::as_array);
-        let items: Vec<String> = found.into_iter().flatten().filter_map(|t| t.as_str().map(String::from)).collect();
+        // An answer without its list chose nothing to pick from (`files.setDefaultFile` with
+        // `{"open": "daily"}`).
+        let Some(found) = answer.get(list.key()).and_then(Value::as_array) else { return };
+        let items: Vec<String> = found.iter().filter_map(|t| t.as_str().map(String::from)).collect();
         let hint = match list {
             List::Templates => "Type a template name…",
             List::Pictures => "Choose a picture of the vault…",

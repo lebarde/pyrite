@@ -863,19 +863,31 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
             s.loaded = true;
         }
     }
-    // No tab came back: the default note, in that same empty window (best effort: it may be
-    // gone).
-    let mut opened = Value::Null;
-    if s.keep_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty {
-        let file = s.options.default_file.clone();
-        if !file.is_empty() && s.run("file.open", &json!({"path": file})).is_ok() {
-            s.loaded = true;
-            opened = json!(file);
-        }
-    }
+    let opened = if s.keep_tabs { open_at_startup(s) } else { Value::Null };
     Ok(
         json!({"vault": resolved, "defaultFile": opened, "temporary": temporary, "tree": tree, "index": index, "appearance": settings.get("appearance"), "options": settings.get("options"), "remembered": remembered, "tabs": tabs}),
     )
+}
+
+/// What Default file to open names, after the tabs that came back, in a tab of its own (best
+/// effort: the note may be gone): the note opened, or null.
+fn open_at_startup(s: &mut Session) -> Value {
+    use crate::options::StartupFile;
+    let new_tab = !s.tab_is_empty();
+    let answer = match s.options.startup() {
+        StartupFile::Last => return Value::Null,
+        StartupFile::NewNote => s.run("file.new", &json!({"newTab": new_tab})),
+        StartupFile::File => s.run("file.open", &json!({"path": s.options.default_file, "newTab": new_tab})),
+        StartupFile::Daily => s.run("tools.openDailyNote", &json!({"newTab": new_tab})),
+    };
+    if answer.is_err() {
+        return Value::Null;
+    }
+    // Opened, not edited: no undo step, not modified.
+    s.loaded = true;
+    let root = s.vault_root.clone();
+    let path = s.tab.path.clone();
+    json!(root.zip(path).and_then(|(root, p)| io::vault_relative(&root, &p)))
 }
 
 /// Read the vault's settings from its settings folder: the appearance (themes, snippets), the

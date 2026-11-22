@@ -4927,3 +4927,27 @@ msgstr "Magtanong sa bawat pagkakataon"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Ang mga larawan at file na naka-embed sa natanggal na tala, maliban kung binabanggit ng ibang tala"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Mga huling binuksang file"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Partikular na file"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Ang pang-araw-araw na tala ngayon"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Ano ang binubuksan ng vault, pagkatapos ng mga tab na bumabalik"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "File na bubuksan"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Ginagamit kapag ang pinili sa itaas ay partikular na file"

@@ -4918,3 +4918,27 @@ msgstr "Hər dəfə soruş"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Silinmiş qeydin yerləşdirdiyi şəkillər və fayllar, başqa qeyd onları adlandırmırsa"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Son açılan fayllar"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Müəyyən fayl"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Bugünkü gündəlik qeyd"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Anbar açılanda nə açır, geri gələn vərəqlərdən sonra"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Açılacaq fayl"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Yuxarıdakı seçim müəyyən fayl olduqda istifadə olunur"

@@ -2612,6 +2612,23 @@ fn confirmations_have_their_default_button_focused() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Default file to open: choosing a specific file lets the user pick the note; the other
+/// choices pick nothing.
+#[test]
+fn a_specific_default_file_is_picked() {
+    let (dir, s) = vault("startupfile");
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("files.setDefaultFile", json!({"open": "daily"}));
+    h.run();
+    assert!(h.state().palette.is_none(), "nothing to pick");
+    h.state_mut().run("files.setDefaultFile", json!({"open": "file"}));
+    h.run();
+    let items = h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone());
+    assert_eq!(items, Some(vec!["sub/B.md".to_string(), "A.md".to_string()]));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Delete attachments with the note asks (Obsidian 1.15.1's default): once the note is deleted,
 /// the window asks whether the attachments only it used go too; Enter deletes them, Escape
 /// keeps them.

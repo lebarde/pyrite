@@ -4916,3 +4916,27 @@ msgstr "Spørg hver gang"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Billeder og filer, som en slettet note indlejrer, medmindre en anden note nævner dem"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Senest åbnede filer"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Bestemt fil"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Dagens dagsnote"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Hvad boksen åbner med, efter de faner der kommer tilbage"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Fil der skal åbnes"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Bruges, når valget ovenfor er en bestemt fil"

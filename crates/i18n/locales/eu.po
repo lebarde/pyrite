@@ -4924,3 +4924,27 @@ msgstr "Galdetu aldiro"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Ezabatutako ohar batek txertatzen dituen irudiak eta fitxategiak, beste ohar batek aipatzen ez baditu"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Azken aldiz irekitako fitxategiak"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Fitxategi zehatz bat"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Gaurko eguneroko oharra"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Zer irekitzen duen kutxa gotorrak, itzultzen diren fitxen ondoren"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Ireki beharreko fitxategia"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Goiko aukera fitxategi zehatz bat denean erabiltzen da"

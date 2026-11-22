@@ -4922,3 +4922,27 @@ msgstr "Pyet çdo herë"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Imazhet dhe skedarët që ngulit një shënim i fshirë, përveç nëse i përmend një shënim tjetër"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Skedarët e hapur së fundi"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Skedar i caktuar"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Shënimi ditor i sotëm"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Çfarë hap kasaforta, pas skedave që kthehen"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Skedari për t'u hapur"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Përdoret kur zgjedhja më sipër është një skedar i caktuar"

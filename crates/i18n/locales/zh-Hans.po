@@ -4903,3 +4903,27 @@ msgstr "每次询问"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "已删除笔记嵌入的图片和文件（除非另有笔记提到它们）"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "上次打开的文件"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "指定文件"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "今天的日记"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "仓库打开时，在恢复的标签页之后打开的内容"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "要打开的文件"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "当上方选择“指定文件”时使用"

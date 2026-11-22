@@ -16,6 +16,8 @@ params! {
     pub struct Daily {
         /// "YYYY-MM-DD" (default: today, local time).
         date: Option<String>,
+        /// In a new tab (a note open in another tab: that tab becomes active).
+        new_tab: Option<bool>,
     }
 }
 
@@ -218,7 +220,13 @@ fn create(s: &mut Session, path: &std::path::Path, text: &str) -> Result<(), Cmd
 }
 
 /// Open the note of `kind` at `rel`, made first from its template if it isn't there.
-fn open_dated(s: &mut Session, kind: Kind, rel: &VaultPath, t: &DateTime) -> Result<bool, CmdError> {
+fn open_dated(
+    s: &mut Session,
+    kind: Kind,
+    rel: &VaultPath,
+    t: &DateTime,
+    new_tab: Option<bool>,
+) -> Result<bool, CmdError> {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     let path = root.join(rel.as_str());
     let created = !io::exists(&s.access, &path);
@@ -226,7 +234,7 @@ fn open_dated(s: &mut Session, kind: Kind, rel: &VaultPath, t: &DateTime) -> Res
         let text = first_text(s, kind, rel.note_name(), t)?;
         create(s, &path, &text)?;
     }
-    s.run("file.open", &json!({"path": path}))?;
+    s.run("file.open", &json!({"path": path, "newTab": new_tab}))?;
     s.loaded = true;
     Ok(created)
 }
@@ -239,7 +247,7 @@ fn daily_note(s: &mut Session, v: Daily) -> CmdResult {
         None => clock::now(),
     };
     let rel = dated_path(s, Kind::Daily, &t)?;
-    let created = open_dated(s, Kind::Daily, &rel, &t)?;
+    let created = open_dated(s, Kind::Daily, &rel, &t, v.new_tab)?;
     Ok(json!({"note": rel.as_str(), "created": created}))
 }
 

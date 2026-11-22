@@ -95,8 +95,11 @@ params! {
 
 params! {
     pub struct DefaultFile {
-        /// A note of the vault, "" for none; default: the notes to choose from.
+        /// A note of the vault (`open` becomes `file`), "" for none; default: the notes to
+        /// choose from.
         path: Option<String>,
+        /// What the vault opens on; `file` without `path`: the notes to choose from.
+        open: Option<crate::options::StartupFile>,
     }
 }
 
@@ -162,8 +165,8 @@ pub fn specs() -> Vec<CommandSpec> {
             .loads(),
         CommandSpec::new("files.setDefaultFile", "Default File to Open", "Settings › Files and links", set_default_file)
             .shows(Shows::Picks("path", crate::shows::List::Files))
-            .note("the note opened with the vault when no tab comes back from the last time")
-            .example(r#"{"path": "Home.md"}"#)
+            .note("what the vault opens on in the window: `last` (the tabs left open, with Reopen tabs at startup), `new` (a new note), `file` (the note at `path`) or `daily` (today's daily note); after the tabs that come back, in a tab of its own")
+            .example(r#"{"open": "daily"}"#)
             .keeps_document(),
         CommandSpec::new("files.setShowAllTypes", "Show All File Types", "Settings › Files and links", set_show_all)
             .example(r#"{"value": false}"#)
@@ -383,11 +386,25 @@ fn open_outside(s: &mut Session, v: Outside) -> CmdResult {
     Ok(answer)
 }
 
+/// The choice of what the vault opens on, and the note for `file`.
 fn set_default_file(s: &mut Session, v: DefaultFile) -> CmdResult {
-    let Some(raw) = v.path else { return super::file::files_to_choose(s, |p| p.ends_with(".md")) };
-    s.options.default_file = if raw.trim().is_empty() { String::new() } else { vault_path(&raw)? };
+    use crate::options::StartupFile;
+    let open = match (v.path, v.open) {
+        (Some(raw), open) if raw.trim().is_empty() => {
+            s.options.default_file = String::new();
+            // No note left to open: back to the tabs.
+            open.filter(|o| *o != StartupFile::File).unwrap_or(StartupFile::Last)
+        }
+        (Some(raw), _) => {
+            s.options.default_file = vault_path(&raw)?;
+            StartupFile::File
+        }
+        (None, None | Some(StartupFile::File)) => return super::file::files_to_choose(s, |p| p.ends_with(".md")),
+        (None, Some(open)) => open,
+    };
+    s.options.default_file_type = Some(open);
     let file = s.options.default_file.clone();
-    done(s, json!({ "defaultFile": file }))
+    done(s, json!({ "open": open.as_str(), "defaultFile": file }))
 }
 
 fn toggled(s: &mut Session, v: Toggle, name: &str, field: fn(&mut crate::options::Options) -> &mut bool) -> CmdResult {

@@ -4922,3 +4922,27 @@ msgstr "Pokaždé se zeptat"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Obrázky a soubory vložené do smazané poznámky, pokud je nezmiňuje jiná poznámka"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Naposledy otevřené soubory"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Konkrétní soubor"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Dnešní denní poznámka"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Co trezor otevře, po kartách, které se vrátí"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Soubor k otevření"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Použije se, když je výše zvolen konkrétní soubor"

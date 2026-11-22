@@ -203,23 +203,40 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     // Off: the vault opens on an empty tab.
     s.run("workspace.setRestoreTabs", &json!({"value": false})).unwrap();
     assert!(reopen().tab_is_empty());
-    // Obsidian's Default file to open: when no tab comes back, that note opens, unedited.
+    // Obsidian's Default file to open: that note opens, unedited.
     let r = s.run("files.setDefaultFile", &json!({})).unwrap();
     assert_eq!(r["files"], json!(["notes/B.md"]));
+    let r = s.run("files.setDefaultFile", &json!({"open": "file"})).unwrap();
+    assert_eq!(r["files"], json!(["notes/B.md"]), "a specific file: which one?");
     std::fs::write(dir.join("C.md"), "gamma").unwrap();
     s.run("files.setDefaultFile", &json!({"path": "/C.md"})).unwrap();
+    assert_eq!(s.options.startup(), crate::options::StartupFile::File);
     let t = reopen();
     assert_eq!(tab_titles(&t), ["C"]);
     assert!(!t.tab.dirty && !t.can_undo());
-    // Tabs coming back win (the last window's: C); a note that is gone, or none, leaves the
-    // empty tab.
+    // After the tabs that come back, in a tab of its own (the last window's: C, then B).
     s.run("files.setDefaultFile", &json!({"path": "notes/B.md"})).unwrap();
     s.run("workspace.setRestoreTabs", &json!({"value": true})).unwrap();
-    assert_eq!(tab_titles(&reopen()), ["C"]);
+    let t = reopen();
+    assert_eq!((tab_titles(&t), t.active_tab()), (vec!["C".to_string(), "B".to_string()], 1));
+    // Last opened files: the tabs alone (those the last window left).
+    s.run("files.setDefaultFile", &json!({"open": "last"})).unwrap();
+    assert_eq!(tab_titles(&reopen()), ["C", "B"]);
+    // A new note; today's daily note.
     s.run("workspace.setRestoreTabs", &json!({"value": false})).unwrap();
+    s.run("files.setDefaultFile", &json!({"open": "new"})).unwrap();
+    assert_eq!(tab_titles(&reopen()), ["Untitled"]);
+    assert!(dir.join("Untitled.md").exists());
+    s.run("files.setDefaultFile", &json!({"open": "daily"})).unwrap();
+    let t = reopen();
+    let today = crate::clock::now();
+    let daily = format!("{}-{:02}-{:02}", today.year, today.month, today.day);
+    assert_eq!(tab_titles(&t), [daily]);
+    // A note that is gone, or none, leaves the empty tab.
     s.run("files.setDefaultFile", &json!({"path": "Gone.md"})).unwrap();
     assert!(reopen().tab_is_empty());
     s.run("files.setDefaultFile", &json!({"path": ""})).unwrap();
+    assert_eq!(s.options.startup(), crate::options::StartupFile::Last);
     assert!(reopen().tab_is_empty());
     assert!(s.run("files.setDefaultFile", &json!({"path": "../out.md"})).is_err());
     let _ = std::fs::remove_dir_all(&dir);

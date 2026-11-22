@@ -4935,3 +4935,27 @@ msgstr "Fiafraigh gach uair"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Na pictiúir agus na comhaid a leabaíonn nóta scriosta, mura n-ainmníonn nóta eile iad"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Na comhaid a osclaíodh go deireanach"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Comhad ar leith"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Nóta laethúil an lae inniu"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Cad a osclaíonn an cruinneachán, tar éis na gcluaisíní a thagann ar ais"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Comhad le hoscailt"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Úsáidtear é nuair is comhad ar leith an rogha thuas"

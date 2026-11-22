@@ -4923,3 +4923,27 @@ msgstr "Прашај секој пат"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Сликите и датотеките што ги вградува избришана белешка, освен ако друга белешка не ги именува"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Последно отворени датотеки"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "Одредена датотека"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "Денешната дневна белешка"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Што отвора трезорот, по картичките што се враќаат"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "Датотека за отворање"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Се користи кога изборот погоре е одредена датотека"

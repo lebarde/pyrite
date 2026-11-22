@@ -5022,3 +5022,27 @@ msgstr "Chiedi ogni volta"
 #: setting deleteAttachments
 msgid "The pictures and files a deleted note embeds, unless another note names them"
 msgstr "Le immagini e i file incorporati da una nota eliminata, salvo che un'altra nota li citi"
+
+#: option defaultFileType
+msgid "Last opened files"
+msgstr "Ultimi file aperti"
+
+#: option defaultFileType
+msgid "Specific file"
+msgstr "File specifico"
+
+#: option defaultFileType
+msgid "Today's daily note"
+msgstr "La nota del giorno"
+
+#: setting defaultFileType
+msgid "What the vault opens on, after the tabs that come back"
+msgstr "Cosa apre la cassaforte, dopo le schede che tornano"
+
+#: setting defaultFile
+msgid "File to open"
+msgstr "File da aprire"
+
+#: setting defaultFile
+msgid "Used when the choice above is a specific file"
+msgstr "Usato quando la scelta sopra è un file specifico"

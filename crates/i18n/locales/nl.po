@@ -4716,3 +4716,19 @@ msgstr "De woorden en tekens van de notitie"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Indelingen van tabbladen en panelen onder een naam bewaard"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Standaardweergave voor nieuwe tabbladen"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Standaardweergave voor nieuwe tabbladen"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Hoe een nieuw tabblad zijn notitie toont; elk tabblad houdt zijn eigen weergave"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Bewerkweergave"

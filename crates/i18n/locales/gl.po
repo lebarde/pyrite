@@ -4713,3 +4713,19 @@ msgstr "As palabras e os caracteres da nota"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Disposicións de lapelas e paneis gardadas cun nome"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Vista predeterminada das lapelas novas"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Vista predeterminada das lapelas novas"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Como amosa a súa nota unha lapela nova; cada lapela conserva a súa vista"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Vista de edición"

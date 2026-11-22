@@ -4715,3 +4715,19 @@ msgstr "A jegyzet szavai és karakterei"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Név alatt tárolt lap- és panelelrendezések"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Új lapok alapértelmezett nézete"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Új lapok alapértelmezett nézete"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Hogyan mutatja egy új lap a jegyzetét; minden lap megtartja a saját nézetét"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Szerkesztőnézet"

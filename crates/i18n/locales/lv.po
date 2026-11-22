@@ -4716,3 +4716,19 @@ msgstr "Piezīmes vārdi un rakstzīmes"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Ciļņu un paneļu izkārtojumi, saglabāti ar nosaukumu"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Jaunu ciļņu noklusējuma skats"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Jaunu ciļņu noklusējuma skats"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Kā jauna cilne rāda savu piezīmi; katra cilne patur savu skatu"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Rediģēšanas skats"

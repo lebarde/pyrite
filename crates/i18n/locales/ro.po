@@ -4717,3 +4717,19 @@ msgstr "Cuvintele și caracterele notei"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Aranjamente de file și panouri păstrate sub un nume"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Vizualizare implicită pentru file noi"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Vizualizare implicită pentru file noi"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Cum își arată nota o filă nouă; fiecare filă își păstrează vizualizarea"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Vizualizare de editare"

@@ -4697,3 +4697,19 @@ msgstr "ノートの単語数と文字数"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "名前を付けて保存するタブとパネルの配置"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "新しいタブの既定の表示"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "新しいタブの既定の表示"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "新しいタブでのノートの表示方法。タブごとに表示を保ちます"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "編集ビュー"

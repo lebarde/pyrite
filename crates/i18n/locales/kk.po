@@ -4712,3 +4712,19 @@ msgstr "Жазбаның сөздері мен таңбалары"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Атпен сақталған қойындылар мен панельдер орналасуы"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Жаңа қойындылардың әдепкі көрінісі"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Жаңа қойындылардың әдепкі көрінісі"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Жаңа қойынды жазбаны қалай көрсетеді; әр қойынды өз көрінісін сақтайды"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Өңдеу көрінісі"

@@ -4723,3 +4723,19 @@ msgstr "Il-kliem u l-karattri tan-nota"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Arranġamenti ta' tabs u pannelli miżmuma taħt isem"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Veduta awtomatika għal tabs ġodda"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Veduta awtomatika għal tabs ġodda"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Kif tab ġdida turi n-nota tagħha; kull tab iżżomm il-veduta tagħha"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Veduta tal-editjar"

@@ -767,6 +767,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setFrame" => "window-maximize",
         "appearance.setAppIcon" => "image",
         "plugins.setCorePlugin" => "check-circle",
+        "editor.setDefaultMode" => "read",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
         "vault.newFolder" => "folder-plus",

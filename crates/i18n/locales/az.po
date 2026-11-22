@@ -4710,3 +4710,19 @@ msgstr "Qeydin sözləri və simvolları"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Ad altında saxlanılan vərəq və panel düzülüşləri"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Yeni vərəqlər üçün standart görünüş"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Yeni vərəqlər üçün standart görünüş"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Yeni vərəq qeydini necə göstərir; hər vərəq öz görünüşünü saxlayır"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Redaktə görünüşü"

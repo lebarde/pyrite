@@ -4695,3 +4695,19 @@ msgstr "笔记的字数和字符数"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "以名称保存的标签页和面板布局"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "新标签页的默认视图"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "新标签页的默认视图"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "新标签页显示笔记的方式；每个标签页保留自己的视图"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "编辑视图"

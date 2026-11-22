@@ -4711,3 +4711,19 @@ msgstr "ჩანაწერის სიტყვები და სიმბ
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "სახელით შენახული ჩანართებისა და პანელების განლაგებები"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "ახალი ჩანართების ნაგულისხმევი ხედი"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "ახალი ჩანართების ნაგულისხმევი ხედი"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "როგორ აჩვენებს ახალი ჩანართი ჩანაწერს; ყოველი ჩანართი თავის ხედს ინარჩუნებს"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "რედაქტირების ხედი"

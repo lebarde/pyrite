@@ -4716,3 +4716,19 @@ msgstr "Oharraren hitzak eta karaktereak"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Izen batekin gordetako fitxa eta panelen diseinuak"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Fitxa berrien ikuspegi lehenetsia"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Fitxa berrien ikuspegi lehenetsia"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Fitxa berri batek nola erakusten duen bere oharra; fitxa bakoitzak bere ikuspegia gordetzen du"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Edizio-ikuspegia"

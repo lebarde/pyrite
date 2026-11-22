@@ -4714,3 +4714,19 @@ msgstr "Fjalët dhe shkronjat e shënimit"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Paraqitje skedash dhe panelesh të ruajtura me një emër"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Pamja e parazgjedhur për skeda të reja"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Pamja e parazgjedhur për skeda të reja"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Si e shfaq shënimin një skedë e re; çdo skedë ruan pamjen e vet"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Pamja e redaktimit"

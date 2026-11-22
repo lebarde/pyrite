@@ -4715,3 +4715,19 @@ msgstr "Зборовите и знаците на белешката"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Распореди на јазичиња и панели зачувани под име"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Стандарден приказ за нови јазичиња"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Стандарден приказ за нови јазичиња"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Како новото јазиче ја прикажува својата белешка; секое јазиче го чува својот приказ"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Приказ за уредување"

@@ -4705,3 +4705,19 @@ msgstr "Số từ và ký tự của ghi chú"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Bố cục thẻ và bảng được lưu dưới một tên"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Chế độ xem mặc định cho thẻ mới"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Chế độ xem mặc định cho thẻ mới"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Cách thẻ mới hiển thị ghi chú; mỗi thẻ giữ chế độ xem riêng"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Chế độ chỉnh sửa"

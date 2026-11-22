@@ -91,6 +91,12 @@ params! {
 }
 
 params! {
+    pub struct DefaultMode {
+        mode: crate::options::NewTabMode,
+    }
+}
+
+params! {
     pub struct CorePluginSwitch {
         /// A core plugin's id (`daily-notes`); without it, the plugins to choose from.
         plugin: Option<String>,
@@ -101,6 +107,10 @@ params! {
 
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new("editor.setDefaultMode", "Default View for New Tabs", "Settings › Editor", set_default_mode)
+            .note("how a new tab shows its note: `editing` (the editing view the window has) or `reading`; each tab keeps its own view")
+            .example(r#"{"mode": "reading"}"#)
+            .keeps_document(),
         CommandSpec::new("plugins.setCorePlugin", "Core Plugin Switches", "Settings › Core plugins", set_core_plugin)
             .shows(crate::shows::Shows::Picks("plugin", crate::shows::List::Plugins))
             .note("a core plugin turned on or off, kept with the vault; off, its commands can't run and its panels' buttons are off; without `plugin`, answers `plugins` (ids), `labels` (names) and `on`")
@@ -406,4 +416,9 @@ fn set_core_plugin(s: &mut Session, v: CorePluginSwitch) -> CmdResult {
         off.sort();
     }
     done(s, json!({"plugin": plugin.id, "on": on}))
+}
+
+fn set_default_mode(s: &mut Session, v: DefaultMode) -> CmdResult {
+    s.options.new_tab_mode = v.mode;
+    done(s, json!({"mode": v.mode.as_str()}))
 }

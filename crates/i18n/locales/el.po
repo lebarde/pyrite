@@ -4720,3 +4720,19 @@ msgstr "Οι λέξεις και οι χαρακτήρες της σημείωσ
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Διατάξεις καρτελών και πάνελ αποθηκευμένες με όνομα"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Προεπιλεγμένη προβολή για νέες καρτέλες"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Προεπιλεγμένη προβολή για νέες καρτέλες"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Πώς δείχνει μια νέα καρτέλα τη σημείωσή της· κάθε καρτέλα κρατά τη δική της προβολή"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Προβολή επεξεργασίας"

@@ -55,6 +55,9 @@ pub struct Tab {
     pub base: Option<crate::bases::BaseView>,
     /// The picture, PDF, sound or video it shows (`media.*`).
     pub media: Option<crate::media::MediaView>,
+    /// How it shows its note, kept while it isn't the active tab (the active one's is
+    /// `appearance.mode`); `None` for a tab never shown: it takes the new tabs' view.
+    pub(crate) mode: Option<pyrite_render::Mode>,
 }
 
 impl Tab {
@@ -238,13 +241,27 @@ impl Session {
 
     /// Take the active tab out of the session, leaving an empty one in its place.
     fn park(&mut self) -> Tab {
-        std::mem::take(&mut self.tab)
+        let mut parked = std::mem::take(&mut self.tab);
+        parked.mode = Some(self.appearance.mode);
+        parked
     }
 
     fn unpark(&mut self, t: Tab) {
+        self.appearance.mode = t.mode.unwrap_or_else(|| self.new_tab_mode());
         self.tab = t;
         self.tab.doc.ensure_nonempty();
         self.clamp_selection();
+    }
+
+    /// How a new tab shows its note (Settings › Editor › Default view for new tabs): in Reading
+    /// view, or in the editing view the window has (Live Preview when it shows Reading view).
+    pub fn new_tab_mode(&self) -> pyrite_render::Mode {
+        use pyrite_render::Mode;
+        match (self.options.new_tab_mode, self.appearance.mode) {
+            (crate::options::NewTabMode::Reading, _) => Mode::Reading,
+            (_, Mode::Reading) => Mode::LivePreview,
+            (_, editing) => editing,
+        }
     }
 
     /// Take the parked tab `id` out of the others.

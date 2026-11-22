@@ -4717,3 +4717,19 @@ msgstr "Muistiinpanon sanat ja merkit"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Välilehtien ja paneelien asettelut nimellä tallennettuina"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Uusien välilehtien oletusnäkymä"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Uusien välilehtien oletusnäkymä"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Miten uusi välilehti näyttää muistiinpanonsa; jokainen välilehti pitää oman näkymänsä"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Muokkausnäkymä"

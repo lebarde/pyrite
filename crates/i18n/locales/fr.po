@@ -4816,3 +4816,19 @@ msgstr "Les mots et les caractères de la note"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Des dispositions d’onglets et de panneaux gardées sous un nom"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Vue par défaut des nouveaux onglets"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Vue par défaut des nouveaux onglets"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Comment un nouvel onglet montre sa note ; chaque onglet garde sa propre vue"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Vue d’édition"

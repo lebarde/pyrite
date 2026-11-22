@@ -4717,3 +4717,19 @@ msgstr "Думите и знаците на бележката"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Подредби на раздели и панели, запазени под име"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Изглед по подразбиране за нови раздели"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Изглед по подразбиране за нови раздели"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Как новият раздел показва бележката си; всеки раздел пази своя изглед"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Изглед за редактиране"

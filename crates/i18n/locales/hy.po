@@ -4714,3 +4714,19 @@ msgstr "Նշման բառերն ու նիշերը"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Անունով պահվող ներդիրների և վահանակների դասավորություններ"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Նոր ներդիրների լռելյայն տեսքը"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Նոր ներդիրների լռելյայն տեսքը"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Ինչպես է նոր ներդիրը ցույց տալիս իր նշումը, յուրաքանչյուր ներդիր պահում է իր տեսքը"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Խմբագրման տեսք"

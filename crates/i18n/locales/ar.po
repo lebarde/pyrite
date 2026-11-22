@@ -4714,3 +4714,19 @@ msgstr "كلمات الملاحظة وأحرفها"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "تخطيطات الألسنة واللوحات محفوظة باسم"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "العرض الافتراضي للألسنة الجديدة"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "العرض الافتراضي للألسنة الجديدة"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "كيف يعرض اللسان الجديد ملاحظته؛ ويحتفظ كل لسان بعرضه"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "عرض التحرير"

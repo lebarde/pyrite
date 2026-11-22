@@ -4710,3 +4710,19 @@ msgstr "Märkme sõnad ja märgid"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Sakkide ja paneelide paigutused nime all"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Uute sakkide vaikevaade"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Uute sakkide vaikevaade"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Kuidas uus sakk oma märget näitab; iga sakk hoiab oma vaadet"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Muutmisvaade"

@@ -64,7 +64,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
 | The window kept on top | done | `window.toggleAlwaysOnTop` | S |
-| Default mode for new tabs (editing or reading) | editing | `editor.setDefaultMode` | S |
+| Default mode for new tabs (editing or reading) | done (2026-11-22): each tab keeps its view; a split's other pane is painted in the active tab's view until it is focused | `editor.setDefaultMode` | done |
 | A search in the settings (1.13), font size commands (1.14) | done (font size 2026-11-20; the settings' search 2026-11-21: every section's settings that match, translated, case and accents aside) | `workspace.searchSettings`, `appearance.stepFontSize` | — |
 | Release notes, debug information, reload | done (2026-11-21): debug information copied as text, no note named; release notes from the changelog (in English, as Obsidian's); reload reads the vault, its settings and open notes again, the tabs kept | `app.releaseNotes`, `app.debugInfo`, `app.reload` | done |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |

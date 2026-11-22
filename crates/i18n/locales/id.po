@@ -4709,3 +4709,19 @@ msgstr "Kata dan karakter catatan"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Tata letak tab dan panel yang disimpan dengan nama"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Tampilan bawaan untuk tab baru"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Tampilan bawaan untuk tab baru"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Cara tab baru menampilkan catatannya; setiap tab menyimpan tampilannya sendiri"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Tampilan penyuntingan"

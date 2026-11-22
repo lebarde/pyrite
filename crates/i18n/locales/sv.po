@@ -4714,3 +4714,19 @@ msgstr "Anteckningens ord och tecken"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Layouter av flikar och paneler sparade under ett namn"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Standardvy för nya flikar"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Standardvy för nya flikar"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Hur en ny flik visar sin anteckning; varje flik behåller sin egen vy"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Redigeringsvy"

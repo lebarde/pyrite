@@ -34,6 +34,16 @@ crate::choice! {
 }
 
 crate::choice! {
+    /// How a new tab shows its note (Obsidian's "Default view for new tabs").
+    pub enum NewTabMode default Editing {
+        /// in the editing view the window has (Live Preview or Source)
+        Editing = "editing",
+        /// in Reading view
+        Reading = "reading",
+    }
+}
+
+crate::choice! {
     /// How a new link names its note (Obsidian's "New link format").
     pub enum LinkFormat default Shortest {
         /// the note's name, or its path when the name leads elsewhere
@@ -265,6 +275,8 @@ pub struct Options {
     pub backlinks_in_document: bool,
     /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
     pub disabled_plugins: Vec<String>,
+    /// How a new tab shows its note.
+    pub new_tab_mode: NewTabMode,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -354,6 +366,7 @@ impl Default for Options {
             uri_callbacks: false,
             backlinks_in_document: false,
             disabled_plugins: Vec::new(),
+            new_tab_mode: NewTabMode::Editing,
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

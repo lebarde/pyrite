@@ -4709,3 +4709,19 @@ msgstr "Notatets ord og tegn"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Oppsett av faner og paneler lagret under et navn"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Standardvisning for nye faner"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Standardvisning for nye faner"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Hvordan en ny fane viser notatet sitt; hver fane beholder sin egen visning"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Redigeringsvisning"

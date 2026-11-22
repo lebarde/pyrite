@@ -4719,3 +4719,19 @@ msgstr "D'Wierder an d'Zeeche vun der Notiz"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Arrangementer vun Tabs a Panelen ënner engem Numm"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Standardusiicht fir nei Tabs"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Standardusiicht fir nei Tabs"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Wéi en neien Tab seng Notiz weist; all Tab behält seng eegen Usiicht"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Beaarbechtungsusiicht"

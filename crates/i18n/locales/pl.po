@@ -4715,3 +4715,19 @@ msgstr "Słowa i znaki notatki"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Układy kart i paneli zapisane pod nazwą"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Domyślny widok nowych kart"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Domyślny widok nowych kart"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Jak nowa karta pokazuje notatkę; każda karta zachowuje własny widok"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Widok edycji"

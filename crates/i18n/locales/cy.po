@@ -4728,3 +4728,19 @@ msgstr "Geiriau a nodau'r nodyn"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Cynlluniau o dabiau a phaneli wedi'u cadw dan enw"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Golwg rhagosodedig ar gyfer tabiau newydd"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Golwg rhagosodedig ar gyfer tabiau newydd"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Sut mae tab newydd yn dangos ei nodyn; mae pob tab yn cadw ei olwg ei hun"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Golwg golygu"

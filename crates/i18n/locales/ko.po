@@ -4696,3 +4696,19 @@ msgstr "노트의 단어와 문자 수"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "이름으로 저장하는 탭과 패널 배치"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "새 탭의 기본 보기"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "새 탭의 기본 보기"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "새 탭이 노트를 보여 주는 방식. 탭마다 자체 보기를 유지합니다"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "편집 보기"

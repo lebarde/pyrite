@@ -4716,3 +4716,19 @@ msgstr "Les paraules i els caràcters de la nota"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Disposicions de pestanyes i plafons desades amb un nom"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Vista per defecte de les pestanyes noves"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Vista per defecte de les pestanyes noves"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Com mostra la nota una pestanya nova; cada pestanya conserva la seva vista"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Vista d'edició"

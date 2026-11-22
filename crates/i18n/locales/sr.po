@@ -4716,3 +4716,19 @@ msgstr "Речи и знакови белешке"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Распореди картица и панела сачувани под именом"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Подразумевани приказ за нове картице"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Подразумевани приказ за нове картице"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Како нова картица приказује белешку; свака картица чува свој приказ"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Приказ за уређивање"

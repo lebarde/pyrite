@@ -4811,3 +4811,19 @@ msgstr "As palavras e os caracteres da nota"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Disposições de separadores e painéis guardadas com um nome"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Vista predefinida para separadores novos"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Vista predefinida para separadores novos"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Como um separador novo mostra a sua nota; cada separador mantém a sua vista"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Vista de edição"

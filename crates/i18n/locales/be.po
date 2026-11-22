@@ -4715,3 +4715,19 @@ msgstr "Словы і знакі нататкі"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Раскладкі ўкладак і панэляў пад назвай"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Прадвызначаны выгляд новых укладак"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Прадвызначаны выгляд новых укладак"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Як новая ўкладка паказвае нататку; кожная ўкладка захоўвае свой выгляд"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Выгляд рэдагавання"

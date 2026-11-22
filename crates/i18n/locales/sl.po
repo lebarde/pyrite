@@ -4718,3 +4718,19 @@ msgstr "Besede in znaki zapiska"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Postavitve zavihkov in podoken, shranjene pod imenom"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Privzeti pogled za nove zavihke"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Privzeti pogled za nove zavihke"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Kako nov zavihek prikaže zapisek; vsak zavihek ohrani svoj pogled"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Pogled za urejanje"

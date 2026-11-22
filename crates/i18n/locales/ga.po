@@ -4727,3 +4727,19 @@ msgstr "Focail agus carachtair an nóta"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Leagain amach cluaisíní agus painéal coinnithe faoi ainm"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Amharc réamhshocraithe do chluaisíní nua"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Amharc réamhshocraithe do chluaisíní nua"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Conas a thaispeánann cluaisín nua a nóta; coinníonn gach cluaisín a amharc féin"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Amharc eagarthóireachta"

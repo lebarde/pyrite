@@ -4711,3 +4711,19 @@ msgstr "Notun kelimeleri ve karakterleri"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Bir ad altında saklanan sekme ve panel düzenleri"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Yeni sekmeler için varsayılan görünüm"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Yeni sekmeler için varsayılan görünüm"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Yeni bir sekmenin notunu nasıl gösterdiği; her sekme kendi görünümünü korur"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Düzenleme görünümü"

@@ -4719,3 +4719,19 @@ msgstr "Ang mga salita at character ng tala"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Mga layout ng tab at panel na naka-save sa isang pangalan"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Default na view para sa mga bagong tab"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Default na view para sa mga bagong tab"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Paano ipinapakita ng bagong tab ang tala nito; pinapanatili ng bawat tab ang sarili nitong view"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "View ng pag-edit"

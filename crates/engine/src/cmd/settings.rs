@@ -122,6 +122,10 @@ pub fn describe(s: &Session) -> Value {
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"afterExtract": v})))
         .collect();
     let config_folder = s.config_folder.clone().unwrap_or_default();
+    let tab_modes = [("editing", "Editing view"), ("reading", "Reading view")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
+        .collect();
     let frames = [("pyrite", "Pyrite's title bar"), ("native", "The system's frame")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"style": v})))
@@ -149,6 +153,7 @@ pub fn describe(s: &Session) -> Value {
             text("defaultFile", "Default file to open", "The note opened with the vault when no tab comes back; empty: none", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
         ]},
         {"id": "editor", "label": "Editor", "settings": [
+            choice("newTabMode", "Default view for new tabs", "How a new tab shows its note; each tab keeps its own view", o.new_tab_mode.as_str(), "editor.setDefaultMode", tab_modes),
             choice("view", "Default view", "How notes show when they open: Live Preview hides the Markdown syntax except where the caret is", mode, "workspace.setViewMode", views),
             {"id": "strictLineBreaks", "label": "Strict line breaks", "doc": "Off: each line break shows, as typed. On: Reading view and the exports join a paragraph's lines, as Markdown does: a blank line starts a paragraph, two spaces at a line's end break it", "kind": "toggle", "value": o.strict_line_breaks, "command": "editor.setStrictLineBreaks", "param": "value"},
             choice("formatBar", "Formatting bar", "The bar of Markdown buttons, in the note's frame", crate::cmd::appearance::format_bar_place(a), "appearance.setFormatBar", bar_places),

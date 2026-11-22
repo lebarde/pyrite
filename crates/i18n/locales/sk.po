@@ -4715,3 +4715,19 @@ msgstr "Slová a znaky poznámky"
 #: crates/ui
 msgid "Layouts of tabs and panels kept under a name"
 msgstr "Rozloženia kariet a panelov uložené pod názvom"
+
+#: label editor.setDefaultMode
+msgid "Default View for New Tabs"
+msgstr "Predvolené zobrazenie nových kariet"
+
+#: crates/ui
+msgid "Default view for new tabs"
+msgstr "Predvolené zobrazenie nových kariet"
+
+#: crates/ui
+msgid "How a new tab shows its note; each tab keeps its own view"
+msgstr "Ako nová karta zobrazí poznámku; každá karta si drží svoje zobrazenie"
+
+#: crates/ui
+msgid "Editing view"
+msgstr "Zobrazenie úprav"

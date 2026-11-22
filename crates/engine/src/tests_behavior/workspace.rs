@@ -1053,3 +1053,28 @@ fn a_core_plugin_turned_off_takes_its_commands() {
     assert!(t.run("graph.openGlobal", &json!({})).is_err(), "the other stays off");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian's Default view for new tabs, and each tab's own view: a tab keeps Reading view or
+/// Source mode while another is shown; a new one opens in the editing view, or in Reading
+/// view when the setting says so.
+#[test]
+fn each_tab_keeps_its_view_and_new_ones_take_the_default() {
+    use crate::render::Mode;
+    let mut s = Session::new(Document::new());
+    s.run("workspace.setViewMode", &json!({"mode": "reading"})).unwrap();
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::LivePreview, "a new tab: the editing view");
+    s.run("workspace.setViewMode", &json!({"mode": "source"})).unwrap();
+    s.run("workspace.prevTab", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::Reading, "the first tab kept its view");
+    s.run("workspace.nextTab", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::Source);
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::Source, "the editing view the window has");
+    s.run("editor.setDefaultMode", &json!({"mode": "reading"})).unwrap();
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::Reading);
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    assert_eq!(s.appearance.mode, Mode::Reading, "a split's new tab too");
+    assert!(s.run("editor.setDefaultMode", &json!({"mode": "nope"})).is_err());
+}

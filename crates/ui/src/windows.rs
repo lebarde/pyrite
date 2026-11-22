@@ -19,7 +19,8 @@ const SIZE: [f32; 2] = [820.0, 620.0];
 /// The title of window `window`: the tab its focused pane shows.
 fn title(s: &Session, window: u64) -> String {
     let shown = s.window_panes(window).and_then(|l| l.focused()).map(|p| p.shown);
-    let name = s.tabs().into_iter().find(|t| Some(t.id) == shown).map(|t| t.title).unwrap_or_default();
+    let name =
+        crate::tabs::shown_tabs(s).into_iter().find(|t| Some(t.id) == shown).map(|t| t.title).unwrap_or_default();
     if name.is_empty() { "Pyrite".to_string() } else { format!("{name} — Pyrite") }
 }
 

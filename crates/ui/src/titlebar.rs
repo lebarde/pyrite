@@ -259,7 +259,7 @@ impl App {
     /// active tab's title, then a button with the number of tabs (`workspace.tabs`'s label),
     /// which lists them: a touch goes to one, its cross closes it, New Tab opens one.
     fn tab_list(&mut self, ui: &mut egui::Ui, room: Rect) -> Option<tabs::TabAsk> {
-        let open = self.session.tabs();
+        let open = crate::tabs::shown_tabs(&self.session);
         let b = self.title_side();
         let button = Rect::from_center_size(pos2(room.right() - b / 2.0, room.center().y), Vec2::splat(b));
         let tab_style = self.look.style(&[tabs::TABBAR, Node::with("tab", &["is-active"])]);

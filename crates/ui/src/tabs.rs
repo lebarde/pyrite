@@ -146,7 +146,7 @@ pub fn strip(
     shown: bool,
     drops: &mut Drops,
 ) -> Option<TabAsk> {
-    let tabs = s.tabs();
+    let tabs = shown_tabs(s);
     let i = tabs.iter().position(|t| t.id == id)?;
     let t = tabs.get(i)?;
     let resp = ui.interact(rect, ui.id().with(("strip", id)), Sense::click_and_drag());
@@ -248,7 +248,7 @@ pub fn bar(
 
     // A stack's tabs are its strips: its bar only keeps New Tab.
     let tabs: Vec<(usize, pyrite_engine::TabInfo)> =
-        s.tabs().into_iter().enumerate().filter(|(_, t)| !pane.stacked && pane.tabs.contains(&t.id)).collect();
+        shown_tabs(s).into_iter().enumerate().filter(|(_, t)| !pane.stacked && pane.tabs.contains(&t.id)).collect();
     let n = tabs.len().max(1) as f32;
     let room = (right - left - tab_h - GAP * n).max(0.0);
     let w = (room / n).min(base.max_width.unwrap_or(200.0)).max(MIN_TAB);
@@ -346,4 +346,16 @@ pub fn bar(
         ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));
     }
     (ask, Some(flip(Rect::from_x_y_ranges(left..=plus_ltr.right(), full.y_range()))))
+}
+
+/// The open tabs as the window shows them: the engine's own titles (an empty tab's, the
+/// vault's graph's) in the user's language; a note's is its name.
+pub(crate) fn shown_tabs(s: &Session) -> Vec<pyrite_engine::TabInfo> {
+    let mut tabs = s.tabs();
+    for t in &mut tabs {
+        if t.title == "New tab" || t.title == "Graph view" {
+            t.title = tr(&t.title).to_string();
+        }
+    }
+    tabs
 }

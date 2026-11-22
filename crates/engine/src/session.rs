@@ -172,6 +172,9 @@ pub struct Session {
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
+    /// The sandbox vault's folder (`sandbox/` in the user's cache folder,
+    /// `vault.openSandbox`), when this session keeps one. `None` (the default): none.
+    pub sandbox: Option<PathBuf>,
     /// The commands run lately from the palette, most recent first.
     pub recent_commands: Vec<String>,
     /// Their file (`commands.json` in the user's cache folder), when this session keeps them.
@@ -202,6 +205,8 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// The vault's canvases and the notes they point to (backlinks from canvases).
+    pub(crate) canvas_links: crate::canvas::links::CanvasLinks,
     /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
     /// noticed, never overwritten ([`crate::disk`]).
     pub disk: crate::disk::Disk,
@@ -255,6 +260,7 @@ impl Session {
             choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
             recent_vaults: None,
+            sandbox: None,
             recent_commands: Vec::new(),
             commands_file: None,
             language_file: None,
@@ -267,6 +273,7 @@ impl Session {
             config_folder: None,
             config_folders_file: None,
             files_version: 0,
+            canvas_links: crate::canvas::links::CanvasLinks::default(),
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
             workspace: Workspace::default(),
@@ -297,6 +304,7 @@ impl Session {
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
+        self.sandbox = crate::io::cache_dir().map(|d| d.join(crate::cmd::about::SANDBOX_DIR));
         self.config_folders_file = crate::io::cache_dir().map(|d| d.join(crate::recent::CONFIG_FOLDERS_FILE));
     }
 

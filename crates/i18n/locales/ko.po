@@ -4452,3 +4452,27 @@ msgstr "다음 그림"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "모든 노트에서 변환할 항목을 선택하세요…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "샌드박스 보관함 열기"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "리본 표시 또는 구성"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "리본 표시"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "창 왼쪽을 따라 놓인 버튼 열"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "리본"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "캔버스의 백링크"

@@ -270,6 +270,10 @@ pub struct Appearance {
     pub hints: bool,
     /// The whole window's zoom, one of [`ZOOMS`] (`app.zoomIn`).
     pub zoom: f32,
+    /// The ribbon shows down the left side (Settings › Appearance, `appearance.setRibbon`).
+    pub ribbon: bool,
+    /// Its buttons, top to bottom: commands of [`RIBBON`], those hidden left out.
+    pub ribbon_items: Vec<String>,
     built: Arc<Theme>,
 }
 
@@ -289,6 +293,8 @@ impl Default for Appearance {
             inline_title: true,
             hints: true,
             zoom: 1.0,
+            ribbon: true,
+            ribbon_items: default_ribbon(),
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -438,6 +444,40 @@ pub struct Settings {
     /// The interface's zoom (`None`: 1, none).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub zoom: Option<f32>,
+    /// Whether the ribbon shows (`None`: it does).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ribbon: Option<bool>,
+    /// The ribbon's buttons in order (`None`: all of [`RIBBON`]).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ribbon_items: Option<Vec<String>>,
+}
+
+/// The ribbon's buttons, top to bottom, as they first are: each shows its command's icon and
+/// runs it. Settings › Appearance hides and orders them (`appearance.setRibbon`).
+pub const RIBBON: &[&str] = &[
+    "file.new",
+    "edit.undo",
+    "edit.redo",
+    "graph.open",
+    "nav.quickSwitcher",
+    "tools.openDailyNote",
+    "canvas.new",
+    "workspace.commandPalette",
+];
+
+fn default_ribbon() -> Vec<String> {
+    RIBBON.iter().map(|id| (*id).to_string()).collect()
+}
+
+/// The buttons of `items` that are ribbon buttons, each once, in their order.
+pub fn ribbon_items<S: AsRef<str>>(items: &[S]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for id in items.iter().map(AsRef::as_ref) {
+        if RIBBON.contains(&id) && !out.iter().any(|o| o == id) {
+            out.push(id.to_string());
+        }
+    }
+    out
 }
 
 /// The folder of the CSS snippets, in the vault's settings folder.
@@ -484,6 +524,8 @@ impl Appearance {
             inline_title: Some(self.inline_title),
             hints: Some(self.hints),
             zoom: Some(self.zoom).filter(|z| *z != 1.0),
+            ribbon: Some(self.ribbon).filter(|shown| !shown),
+            ribbon_items: Some(self.ribbon_items.clone()).filter(|items| *items != default_ribbon()),
         }
     }
 
@@ -554,6 +596,9 @@ impl Appearance {
         self.hints = settings.hints.unwrap_or(true);
         // A zoom that isn't a level (edited by hand) goes back to none rather than to a guess.
         self.zoom = settings.zoom.filter(|z| ZOOMS.contains(z)).unwrap_or(1.0);
+        self.ribbon = settings.ribbon.unwrap_or(true);
+        // A button Pyrite doesn't know (written by hand, or by a later version) is left out.
+        self.ribbon_items = settings.ribbon_items.as_deref().map_or_else(default_ribbon, ribbon_items);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

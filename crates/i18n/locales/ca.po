@@ -4472,3 +4472,27 @@ msgstr "Imatge següent"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Trieu què cal convertir a totes les notes…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Obre la caixa forta de proves"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Mostra o configura la cinta"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Mostra la cinta"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "La columna de botons al llarg del costat esquerre de la finestra"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Cinta"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Retroenllaços des dels llenços"

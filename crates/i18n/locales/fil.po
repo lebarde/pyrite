@@ -4475,3 +4475,27 @@ msgstr "Susunod na larawan"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Piliin kung ano ang iko-convert sa lahat ng tala…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Buksan ang sandbox na vault"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Ipakita o i-configure ang ribbon"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Ipakita ang ribbon"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Ang hanay ng mga button sa kaliwang gilid ng window"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Ribbon"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Mga backlink mula sa mga canvas"

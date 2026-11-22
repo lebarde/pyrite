@@ -4476,3 +4476,27 @@ msgstr "Επόμενη εικόνα"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Επιλέξτε τι θα μετατραπεί σε όλες τις σημειώσεις…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Άνοιγμα δοκιμαστικού θησαυροφυλακίου"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Εμφάνιση ή ρύθμιση της κορδέλας"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Εμφάνιση κορδέλας"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Η στήλη κουμπιών στην αριστερή πλευρά του παραθύρου"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Κορδέλα"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Αντίστροφοι σύνδεσμοι από καμβάδες"

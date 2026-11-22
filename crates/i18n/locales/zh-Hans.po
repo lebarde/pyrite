@@ -4451,3 +4451,27 @@ msgstr "下一张图片"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "选择要在所有笔记中转换的内容…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "打开沙盒仓库"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "显示或配置功能区"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "显示功能区"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "窗口左侧的一列按钮"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "功能区"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "来自画布的反向链接"

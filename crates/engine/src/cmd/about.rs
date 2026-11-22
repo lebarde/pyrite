@@ -13,6 +13,19 @@ const CHANGELOG: &str = include_str!("../../../../CHANGELOG.md");
 const NOTES: usize = 30;
 const MAX_NOTES: usize = 500;
 
+/// The sandbox vault's folder, in the user's cache folder.
+pub const SANDBOX_DIR: &str = "sandbox";
+
+params! {
+    pub struct Sandbox {
+        /// Write its notes again as they first were, even those that are there (default: only
+        /// the missing ones; the files you added stay either way).
+        reset: Option<bool>,
+        /// Give up new notes with unsaved changes and no file (another vault's notes close).
+        discard: Option<bool>,
+    }
+}
+
 params! {
     pub struct ReleaseNotes {
         /// How many of the latest rows (default 30, at most 500).
@@ -37,7 +50,34 @@ pub fn specs() -> Vec<CommandSpec> {
                 if s.vault_root.is_some() { None } else { Some("no vault is open") }
             })
             .loads(),
+        CommandSpec::new("vault.openSandbox", "Open the Sandbox Vault", "File › Vault", open_sandbox)
+            .note("a vault of sample notes in the user's cache folder, to try Pyrite without touching one's own: opened as a temporary vault (no settings written, not in the recent vaults); its notes written again when missing, or all with `reset`")
+            .example(r#"{"reset": true}"#)
+            .when(|s| if s.sandbox.is_some() { None } else { Some("this session keeps no sandbox vault") })
+            .files(),
     ]
+}
+
+/// Write the sandbox's notes (the missing ones, or all), then open it as a temporary vault.
+fn open_sandbox(s: &mut Session, v: Sandbox) -> CmdResult {
+    let dir = s.sandbox.clone().ok_or_else(|| CmdError::Disabled("this session keeps no sandbox vault".into()))?;
+    let reset = v.reset == Some(true);
+    let mut written = Vec::new();
+    for (path, text) in crate::sample::SANDBOX {
+        let file = dir.join(path);
+        if reset || !crate::io::exists(&s.access, &file) {
+            crate::io::write_text(&s.access, &file, text)?;
+            written.push(*path);
+        }
+    }
+    let mut answer = s.run(
+        "vault.open",
+        &json!({"path": dir.display().to_string(), "temporary": true, "discard": v.discard == Some(true)}),
+    )?;
+    if let Some(o) = answer.as_object_mut() {
+        o.insert("written".into(), json!(written));
+    }
+    Ok(answer)
 }
 
 fn release_notes(_: &mut Session, v: ReleaseNotes) -> CmdResult {

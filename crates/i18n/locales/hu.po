@@ -4471,3 +4471,27 @@ msgstr "Következő kép"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Válassza ki, mit alakítson át minden jegyzetben…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "A homokozó széf megnyitása"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "A szalag megjelenítése vagy beállítása"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Szalag megjelenítése"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Az ablak bal oldalán végigfutó gombsor"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Szalag"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Visszahivatkozások vásznakról"

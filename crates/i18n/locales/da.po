@@ -4464,3 +4464,27 @@ msgstr "Næste billede"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Vælg, hvad der skal konverteres i alle noter…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Åbn sandkasseboksen"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Vis eller indstil båndet"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Vis båndet"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Kolonnen af knapper ned langs vinduets venstre side"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Bånd"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Tilbagelinks fra lærreder"

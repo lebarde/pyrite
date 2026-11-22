@@ -4453,3 +4453,27 @@ msgstr "次の画像"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "すべてのノートで変換する内容を選択…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "サンドボックス保管庫を開く"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "リボンを表示・設定"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "リボンを表示"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "ウィンドウの左端に並ぶボタンの列"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "リボン"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "キャンバスからのバックリンク"

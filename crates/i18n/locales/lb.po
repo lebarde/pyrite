@@ -4475,3 +4475,27 @@ msgstr "Nächst Bild"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Wielt, wat an allen Notizen ëmgewandelt soll ginn…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "De Sandkëschte-Tresor opmaachen"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "D'Bändchen weisen oder astellen"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "D'Bändchen weisen"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "D'Kolonn vu Knäppercher laanscht déi lénks Säit vun der Fënster"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Bändchen"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Réckverweiser vu Leinwänn"

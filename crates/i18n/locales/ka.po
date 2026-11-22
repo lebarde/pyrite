@@ -4467,3 +4467,27 @@ msgstr "შემდეგი სურათი"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "აირჩიეთ, რა გარდაიქმნას ყველა ჩანაწერში…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "საცდელი საცავის გახსნა"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "ლენტის ჩვენება ან მორგება"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "ლენტის ჩვენება"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "ფანჯრის მარცხენა მხარეს ჩამწკრივებული ღილაკები"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "ლენტი"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "უკუბმულები ტილოებიდან"

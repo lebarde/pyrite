@@ -635,7 +635,9 @@ fn mention_list(s: &mut Session, path: &str, unlinked: bool, key: &str) -> Vec<s
 
 fn split_name(path: &str) -> (String, String) {
     let (folder, name) = pyrite_engine::model::split_folder(path);
-    (folder.to_string(), name.strip_suffix(".md").unwrap_or(name).to_string())
+    // A note's name, or a canvas's (among the backlinks).
+    let name = name.strip_suffix(".md").or_else(|| name.strip_suffix(".canvas")).unwrap_or(name);
+    (folder.to_string(), name.to_string())
 }
 
 impl Backlinks {

@@ -4473,3 +4473,27 @@ msgstr "Kitas paveikslėlis"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Pasirinkite, ką konvertuoti visuose užrašuose…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Atverti bandomąją saugyklą"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Rodyti ar nustatyti juostelę"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Rodyti juostelę"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Mygtukų stulpelis kairiajame lango krašte"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Juostelė"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Atgalinės nuorodos iš drobių"

@@ -12,6 +12,7 @@ use serde_json::{Map, Value};
 use crate::{CmdError, FileAccess, io};
 
 pub mod layout;
+pub mod links;
 pub mod png;
 
 /// Largest canvas file read.

@@ -4572,3 +4572,27 @@ msgstr "Image suivante"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Choisissez ce qu’il faut convertir dans toutes les notes…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Ouvrir le coffre bac à sable"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Afficher ou configurer le ruban"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Afficher le ruban"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "La colonne de boutons le long du bord gauche de la fenêtre"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Ruban"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Rétroliens depuis les canevas"

@@ -13,10 +13,23 @@ use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
 use crate::appearance::{
-    Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, SchemeMode, Sheet, file_name, font_name, zoom_step,
+    Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, RIBBON, SchemeMode, Sheet, file_name, font_name, zoom_step,
 };
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
+
+params! {
+    pub struct SetRibbon {
+        /// Whether it shows; default: as it is.
+        visible: Option<bool>,
+        /// The buttons shown, top to bottom; default: as they are.
+        items: Option<Vec<String>>,
+        /// One button to show or hide, with `shown` (a button shown again takes its first
+        /// place among the others).
+        button: Option<String>,
+        shown: Option<bool>,
+    }
+}
 
 params! {
     pub struct SetScheme {
@@ -330,6 +343,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the status bar shows the shortcuts useful where you are")
             .example(r#"{"value": false}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setRibbon", "Show or Configure the Ribbon", "Settings › Appearance", set_ribbon)
+            .note("`visible`: whether the ribbon shows down the left side; `items`: its buttons, top to bottom, those left out hidden (command ids among `all`, which the answer lists)")
+            .example(r#"{"visible": true, "items": ["file.new", "graph.open", "workspace.commandPalette"]}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setFormatBar", "Formatting Bar Position", "Settings › Editor", set_format_bar)
             .note("in the note's frame: above it (default), under it, or hidden")
             .example(r#"{"position": "bottom"}"#)
@@ -409,6 +426,32 @@ fn set_system_scheme(s: &mut Session, v: SetSystemScheme) -> CmdResult {
 fn toggle_hints(s: &mut Session, v: Toggle) -> CmdResult {
     s.appearance.hints = v.value.unwrap_or(!s.appearance.hints);
     done(s, json!({"hints": s.appearance.hints}))
+}
+
+fn set_ribbon(s: &mut Session, v: SetRibbon) -> CmdResult {
+    let named = v.items.iter().flatten().chain(&v.button);
+    if let Some(unknown) = named.into_iter().find(|id| !RIBBON.contains(&id.as_str())) {
+        return Err(CmdError::Params(format!("“{unknown}” isn't a ribbon button")));
+    }
+    if let Some(items) = &v.items {
+        s.appearance.ribbon_items = crate::appearance::ribbon_items(items);
+    }
+    if let Some(button) = &v.button {
+        let items = &mut s.appearance.ribbon_items;
+        items.retain(|id| id != button);
+        if v.shown != Some(false) {
+            // Before the first button that comes after it in the ribbon as it first is.
+            let first = |id: &str| RIBBON.iter().position(|r| *r == id).unwrap_or(RIBBON.len());
+            let place = items.iter().position(|id| first(id) > first(button)).unwrap_or(items.len());
+            items.insert(place, button.clone());
+        }
+    }
+    if let Some(visible) = v.visible {
+        s.appearance.ribbon = visible;
+    }
+    let a = &s.appearance;
+    let answer = json!({"visible": a.ribbon, "items": a.ribbon_items, "all": RIBBON});
+    done(s, answer)
 }
 
 fn toggle_inline_title(s: &mut Session, v: Toggle) -> CmdResult {

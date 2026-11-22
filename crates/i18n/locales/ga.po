@@ -4483,3 +4483,27 @@ msgstr "An chéad pictiúr eile"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Roghnaigh cad atá le tiontú i ngach nóta…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Oscail an cruinneachán trialach"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Taispeáin nó cumraigh an ribín"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Taispeáin an ribín"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "An colún cnaipí síos taobh clé na fuinneoige"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Ribín"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Aisnascanna ó chanbhásanna"

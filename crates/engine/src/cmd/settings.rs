@@ -219,6 +219,7 @@ pub fn describe(s: &Session) -> Value {
             choice("scheme", "Base color scheme", "Light, dark, or as the system is", a.scheme_mode.as_str(), "appearance.setScheme", schemes),
             choice("lightTheme", "Light theme", "The theme of the light scheme", &light_theme, "appearance.setTheme", light_themes),
             choice("darkTheme", "Dark theme", "The theme of the dark scheme", &dark_theme, "appearance.setTheme", dark_themes),
+            {"id": "ribbon", "label": "Show ribbon", "doc": "The column of buttons down the left side of the window", "kind": "toggle", "value": a.ribbon, "command": "appearance.setRibbon", "param": "visible"},
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
             choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
@@ -227,6 +228,7 @@ pub fn describe(s: &Session) -> Value {
         ]},
     ]});
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
+        sections.push(ribbon_section(s));
         sections.push(snippets_section(s));
         sections.push(json!({"id": "hotkeys", "label": "Hotkeys", "settings": [
             {"id": "hotkeys", "label": "Hotkeys", "doc": "Click a command's keys to change them. Hotkeys are saved with the vault", "kind": "hotkeys"},
@@ -325,6 +327,23 @@ fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {
 
 /// The snippets section: what can be done with the folder, then a switch for each snippet.
 /// A snippet's name is a file's, shown as it is.
+/// The ribbon's buttons: a switch each, as the ribbon first is.
+fn ribbon_section(s: &Session) -> Value {
+    let a = &s.appearance;
+    let switches: Vec<Value> = crate::appearance::RIBBON
+        .iter()
+        .filter_map(|id| s.registry().get(id))
+        .map(|spec| {
+            json!({
+                "id": format!("ribbon:{}", spec.id), "label": spec.label, "doc": "", "kind": "toggle",
+                "value": a.ribbon_items.iter().any(|i| i == spec.id),
+                "command": "appearance.setRibbon", "param": "shown", "params": {"button": spec.id},
+            })
+        })
+        .collect();
+    json!({"id": "ribbonButtons", "label": "Ribbon", "settings": switches})
+}
+
 fn snippets_section(s: &Session) -> Value {
     let vault = s.settings_dir().is_some();
     let folder = json!({

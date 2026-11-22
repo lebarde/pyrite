@@ -754,7 +754,8 @@ pub fn for_command(id: &str) -> &'static str {
         "file.copySystemPath" => "terminal",
         "vault.tree" => "folder-tree",
         "vault.browse" | "vault.folders" | "vault.completeFolder" | "appearance.snippetsFolder" => "folder",
-        "vault.open" => "vault",
+        "vault.open" | "vault.openSandbox" => "vault",
+        "appearance.setRibbon" => "sidebar-left",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
         "vault.newFolder" => "folder-plus",
@@ -815,7 +816,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.insertWikilink" | "link.suggest" | "link.completeWikilink" => "wikilink",
         "link.insertMarkdownLink" => "link",
         "link.insertEmbed" => "embed",
-        "link.showBacklinks" | "link.mentions" | "link.setBacklinksInDocument" => "backlinks",
+        "link.showBacklinks" | "link.mentions" | "link.setBacklinksInDocument" | "canvas.backlinks" => "backlinks",
         "link.linkMention" => "wikilink",
         "bookmark.toggleFile"
         | "bookmark.addFolder"

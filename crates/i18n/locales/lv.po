@@ -4472,3 +4472,27 @@ msgstr "Nākamais attēls"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Izvēlieties, ko pārveidot visās piezīmēs…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Atvērt smilškastes glabātuvi"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Rādīt vai iestatīt lenti"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Rādīt lenti"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Pogu kolonna gar loga kreiso malu"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Lente"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Atpakaļsaites no audekliem"

@@ -4479,3 +4479,27 @@ msgstr "Stampa li jmiss"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Agħżel x’għandu jiġi kkonvertit fin-noti kollha…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Iftaħ il-kaxxaforti tal-prova"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Uri jew issettja r-ribbon"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Uri r-ribbon"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Il-kolonna ta' buttuni fuq in-naħa tax-xellug tat-tieqa"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Ribbon"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Links lura minn kanvas"

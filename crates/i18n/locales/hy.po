@@ -4470,3 +4470,27 @@ msgstr "Հաջորդ պատկերը"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Ընտրեք, թե ինչ փոխարկել բոլոր գրառումներում…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Բացել փորձարկման պահոցը"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Ցույց տալ կամ կարգավորել ժապավենը"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Ցույց տալ ժապավենը"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Պատուհանի ձախ կողմով ձգվող կոճակների սյունը"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Ժապավեն"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Հետադարձ հղումներ կտավներից"

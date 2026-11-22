@@ -316,7 +316,7 @@ impl App {
     /// The ribbon, under the left panel's toggle; it stays when the panel is collapsed.
     fn ribbon(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let style = self.look.style(&[Node::new("toolbar")]);
-        if style.hidden {
+        if style.hidden || !self.session.appearance.ribbon {
             return;
         }
         let r = panel(mirror::side("toolbar", true))
@@ -479,7 +479,7 @@ impl App {
             ui.set_max_size(inside);
             if left {
                 let ribbon = self.look.style(&[Node::new("toolbar")]);
-                if !ribbon.hidden {
+                if !ribbon.hidden && self.session.appearance.ribbon {
                     panel(egui::Panel::left("drawer-ribbon"))
                         .resizable(false)
                         .exact_size(self.ribbon_width())

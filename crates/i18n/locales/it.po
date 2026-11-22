@@ -4570,3 +4570,27 @@ msgstr "Immagine successiva"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Scegli cosa convertire in tutte le note…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Apri la cassaforte di prova"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Mostra o configura la barra multifunzione"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Mostra la barra multifunzione"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "La colonna di pulsanti lungo il lato sinistro della finestra"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Barra multifunzione"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Collegamenti in entrata dalle tele"

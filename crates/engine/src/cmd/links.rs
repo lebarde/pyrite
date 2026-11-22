@@ -437,7 +437,9 @@ fn show_backlinks(s: &mut Session, v: NotePath) -> CmdResult {
 
     let list = s.graph.backlinks(&target_path);
     let paths: Vec<String> = list.iter().map(|p| p.as_str().to_string()).collect();
-    Ok(json!({"target": target_path.as_str(), "backlinks": paths}))
+    let canvases = crate::canvas::links::linking(s, &target_path).unwrap_or_default();
+    let canvases: Vec<&str> = canvases.iter().map(|(p, _)| p.as_str()).collect();
+    Ok(json!({"target": target_path.as_str(), "backlinks": paths, "canvases": canvases}))
 }
 
 /// The link at a position of the document (any kind: wikilink, embed, Markdown link, URL),

@@ -1078,3 +1078,47 @@ fn a_note_is_merged_into_another() {
     assert!(text.starts_with("---\ntitle: Into\nstatus: draft\n---\nfirst\n\n# Into"), "{text}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian 1.12's backlinks from canvases: a canvas whose note card shows a note, or whose
+/// text card links to it, is among the note's backlinks, after the notes; it follows the
+/// board's changes on the disk.
+#[test]
+fn canvases_are_among_a_notes_backlinks() {
+    let (dir, mut s) = temp_vault("canvas-backlinks");
+    std::fs::write(dir.join("Target.md"), "# Target").unwrap();
+    std::fs::write(dir.join("Other.md"), "see [[Target]]").unwrap();
+    let board = |cards: &str| format!(r#"{{"nodes": [{cards}], "edges": []}}"#);
+    let file_card = r#"{"id": "f1", "type": "file", "file": "Target.md", "x": 0, "y": 0, "width": 10, "height": 10}"#;
+    let text_card =
+        r#"{"id": "t1", "type": "text", "text": "about [[Target|it]]", "x": 0, "y": 0, "width": 10, "height": 10}"#;
+    std::fs::write(dir.join("Board.canvas"), board(file_card)).unwrap();
+    std::fs::create_dir_all(dir.join("notes/deep")).unwrap();
+    std::fs::write(dir.join("notes/deep/Plan.canvas"), board(text_card)).unwrap();
+    std::fs::write(dir.join("Empty.canvas"), board("")).unwrap();
+    std::fs::write(dir.join("Broken.canvas"), "{not json").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let r = s.run("canvas.backlinks", &json!({"path": "Target.md"})).unwrap();
+    assert_eq!(
+        r["canvases"],
+        json!([{"path": "Board.canvas", "cards": ["f1"]}, {"path": "notes/deep/Plan.canvas", "cards": ["t1"]}])
+    );
+    let r = s.run("link.showBacklinks", &json!({"path": "Target.md"})).unwrap();
+    assert_eq!(
+        (&r["backlinks"], &r["canvases"]),
+        (&json!(["Other.md"]), &json!(["Board.canvas", "notes/deep/Plan.canvas"]))
+    );
+    let m = s.run("link.mentions", &json!({"path": "Target.md", "unlinked": false})).unwrap();
+    let linked: Vec<&str> = m["linked"].as_array().unwrap().iter().map(|l| l["path"].as_str().unwrap()).collect();
+    assert_eq!(linked, ["Other.md", "Board.canvas", "notes/deep/Plan.canvas"]);
+    assert_eq!(m["linked"][1]["canvas"], json!(true));
+    // The board changed on the disk (another size: the stamp tells): read again.
+    std::fs::write(dir.join("Board.canvas"), board(&file_card.replace("Target.md", "Other.md"))).unwrap();
+    let r = s.run("canvas.backlinks", &json!({"path": "Target.md"})).unwrap();
+    assert_eq!(r["canvases"].as_array().map(Vec::len), Some(1));
+    let r = s.run("canvas.backlinks", &json!({"path": "Other.md"})).unwrap();
+    assert_eq!(r["canvases"][0]["path"], json!("Board.canvas"));
+    // A board deleted from the window goes from the list.
+    s.run("file.delete", &json!({"path": "Board.canvas", "permanent": true})).unwrap();
+    assert_eq!(s.run("canvas.backlinks", &json!({"path": "Other.md"})).unwrap()["canvases"], json!([]));
+    let _ = std::fs::remove_dir_all(&dir);
+}

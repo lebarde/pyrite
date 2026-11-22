@@ -4472,3 +4472,27 @@ msgstr "Hurrengo irudia"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Aukeratu ohar guztietan zer bihurtu…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Ireki probetako kutxa gotorra"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Erakutsi edo konfiguratu zinta"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Erakutsi zinta"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Leihoaren ezkerraldean behera doan botoi-zutabea"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Zinta"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Mihiseetatik datozen atzerako estekak"

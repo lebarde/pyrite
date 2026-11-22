@@ -4470,3 +4470,27 @@ msgstr "الصورة التالية"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "اختر ما تريد تحويله في كل الملاحظات…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "فتح خزنة التجربة"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "إظهار الشريط أو ضبطه"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "إظهار الشريط"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "عمود الأزرار على الجانب الأيسر من النافذة"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "الشريط"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "الروابط الخلفية من اللوحات"

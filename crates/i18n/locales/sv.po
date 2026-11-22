@@ -4470,3 +4470,27 @@ msgstr "Nästa bild"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Välj vad som ska konverteras i alla anteckningar…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Öppna sandlådevalvet"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Visa eller ställ in menyfliksområdet"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Visa menyfliksområdet"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Kolumnen med knappar längs fönstrets vänstra sida"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Menyfliksområde"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Bakåtlänkar från kanvaser"

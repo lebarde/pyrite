@@ -4470,3 +4470,27 @@ msgstr "Næsta mynd"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Veldu hvað á að umbreyta í öllum glósum…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Opna sandkassahvelfinguna"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Sýna eða stilla borðann"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Sýna borðann"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Hnappadálkurinn niður vinstri hlið gluggans"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Borði"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Bakvísanir úr strigum"

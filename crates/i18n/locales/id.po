@@ -4465,3 +4465,27 @@ msgstr "Gambar berikutnya"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Pilih apa yang dikonversi di semua catatan…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Buka brankas uji coba"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Tampilkan atau atur pita"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Tampilkan pita"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Kolom tombol di sepanjang sisi kiri jendela"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Pita"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Tautan balik dari kanvas"

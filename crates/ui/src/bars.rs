@@ -1,5 +1,6 @@
-//! The two bars of buttons: the toolbar down the left side, the ribbon (notes, history, the
-//! graph, the Quick Switcher, the daily note, a canvas, the palette), and the formatting bar
+//! The two bars of buttons: the ribbon down the left side (notes, history, the graph, the Quick
+//! Switcher, the daily note, a canvas, the palette: `appearance::RIBBON`, as the user keeps
+//! them), and the formatting bar
 //! in the note's frame (Markdown structure, a table of the size chosen on a grid; placed or
 //! hidden from Settings › Editor). Buttons are command ids,
 //! never closures: everything they do, an agent can do. Their boxes are styled by
@@ -15,19 +16,6 @@ use crate::App;
 use crate::icons;
 use crate::look;
 use crate::look::{color, paint_box};
-
-/// The ribbon's buttons, top to bottom (each shows its command's icon), under the left panel's
-/// toggle in the title bar.
-pub const TOOLBAR: &[&str] = &[
-    "file.new",
-    "edit.undo",
-    "edit.redo",
-    "graph.open",
-    "nav.quickSwitcher",
-    "tools.openDailyNote",
-    "canvas.new",
-    "workspace.commandPalette",
-];
 
 /// At the ribbon's foot while the left panel is collapsed (its footer has them otherwise).
 pub const TOOLBAR_FOOT: &[&str] = &["workspace.openSettings", "workspace.openHelp"];
@@ -111,8 +99,13 @@ impl App {
     /// The ribbon: a column of buttons; at its foot, while the left panel is collapsed,
     /// Settings and Help.
     pub(crate) fn toolbar(&mut self, ui: &mut egui::Ui) {
+        // The buttons the user keeps (`appearance.setRibbon`); the registry gives each its
+        // `'static` id.
+        let registry = self.session.registry();
+        let ids: Vec<&'static str> =
+            self.session.appearance.ribbon_items.iter().filter_map(|id| registry.get(id)).map(|spec| spec.id).collect();
         ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
-            for id in TOOLBAR {
+            for id in &ids {
                 if *id == "graph.open" {
                     self.graph_button(ui);
                     continue;

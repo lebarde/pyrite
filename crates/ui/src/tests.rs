@@ -5269,3 +5269,47 @@ fn the_suggestions_wait_for_typing() {
     h.run();
     assert!(h.state().suggest.is_open(), "Backspace keeps it while the slash stays");
 }
+
+/// The ribbon shows the buttons the user keeps, and none when it is hidden.
+#[test]
+fn the_ribbon_shows_the_buttons_kept() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    let count = |h: &Harness<'static, App>, label: &str| {
+        h.query_all_by_label(label).filter(|n| n.rect().left() < 60.0 && n.rect().top() > 30.0).count()
+    };
+    assert_eq!(count(&h, "Open Command Palette"), 1);
+    h.state_mut()
+        .session
+        .run("appearance.setRibbon", &json!({"button": "workspace.commandPalette", "shown": false}))
+        .unwrap();
+    h.run();
+    assert_eq!(count(&h, "Open Command Palette"), 0);
+    assert_eq!(count(&h, "Redo"), 1);
+    h.state_mut().session.run("appearance.setRibbon", &json!({"visible": false})).unwrap();
+    h.run();
+    assert_eq!(count(&h, "Redo"), 0);
+}
+
+/// A canvas showing the note is among its backlinks, by its name; a click opens the board.
+#[test]
+fn a_canvas_is_among_the_backlinks() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-canvas-backlinks-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Target.md"), "the target").unwrap();
+    let card = r#"{"id": "f1", "type": "file", "file": "Target.md", "x": 0, "y": 0, "width": 100, "height": 60}"#;
+    std::fs::write(dir.join("Board.canvas"), format!(r#"{{"nodes": [{card}], "edges": []}}"#)).unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Target.md"})).unwrap();
+    s.run("link.setBacklinksInDocument", &json!({"value": true})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    h.get_all_by_label("Board").last().expect("the board's row").click();
+    h.run();
+    assert!(h.state().session.tab.canvas.is_some(), "the board opened");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -4472,3 +4472,27 @@ msgstr "Следећа слика"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Изаберите шта претворити у свим белешкама…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Отвори пробни трезор"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Прикажи или подеси траку"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Прикажи траку"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Колона дугмади дуж леве стране прозора"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Трака"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Повратне везе са платна"

@@ -4471,3 +4471,27 @@ msgstr "Ďalší obrázok"
 #: crates/ui
 msgid "Choose what to convert in every note…"
 msgstr "Vyberte, čo previesť vo všetkých poznámkach…"
+
+#: label vault.openSandbox
+msgid "Open the Sandbox Vault"
+msgstr "Otvoriť skúšobný trezor"
+
+#: label appearance.setRibbon
+msgid "Show or Configure the Ribbon"
+msgstr "Zobraziť alebo nastaviť pás"
+
+#: crates/ui
+msgid "Show ribbon"
+msgstr "Zobraziť pás"
+
+#: crates/ui
+msgid "The column of buttons down the left side of the window"
+msgstr "Stĺpec tlačidiel pozdĺž ľavého okraja okna"
+
+#: crates/ui
+msgid "Ribbon"
+msgstr "Pás"
+
+#: label canvas.backlinks
+msgid "Backlinks from Canvases"
+msgstr "Spätné odkazy z plátien"

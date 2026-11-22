@@ -954,3 +954,70 @@ fn older_formats_are_converted_across_the_vault() {
     assert_eq!(bear, "a ==bear== note, [[Big Idea]]\n");
     assert_eq!(std::fs::read_to_string(dir.join("plain.md")).unwrap(), "nothing here\n");
 }
+
+/// Obsidian's Open Sandbox Vault: a vault of sample notes to try things in. Pyrite's lives in
+/// the user's cache folder and opens as a temporary vault; its notes come back when missing,
+/// all of them with `reset`, and what the user added stays.
+#[test]
+fn the_sandbox_vault_opens_with_its_sample_notes() {
+    let cache = std::env::temp_dir().join(format!("pyrite-behavior-sandbox-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&cache);
+    let dir = cache.join("sandbox");
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    assert!(s.run("vault.openSandbox", &json!({})).is_err(), "a session without a cache folder has none");
+    s.sandbox = Some(dir.clone());
+    s.recent_vaults = Some(cache.join("vaults.json"));
+    let r = s.run("vault.openSandbox", &json!({})).unwrap();
+    assert_eq!(r["temporary"], json!(true));
+    assert_eq!(r["written"].as_array().map(Vec::len), Some(crate::sample::SANDBOX.len()));
+    assert!(!cache.join("vaults.json").exists(), "not among the recent vaults");
+    assert!(!dir.join(".pyrite").exists(), "no settings written");
+    // Its notes link to each other.
+    let b = s.run("link.showBacklinks", &json!({"path": "Writing.md"})).unwrap();
+    assert!(b.to_string().contains("Start here"), "{b}");
+    // Edited, deleted, added: a note that is missing comes back, the others stay as they are.
+    std::fs::write(dir.join("Tasks.md"), "mine").unwrap();
+    std::fs::remove_file(dir.join("Writing.md")).unwrap();
+    std::fs::write(dir.join("Mine.md"), "kept").unwrap();
+    let r = s.run("vault.openSandbox", &json!({})).unwrap();
+    assert_eq!(r["written"], json!(["Writing.md"]));
+    assert_eq!(std::fs::read_to_string(dir.join("Tasks.md")).unwrap(), "mine");
+    // Reset: every sample note as it first was; the user's own files stay.
+    s.run("vault.openSandbox", &json!({"reset": true})).unwrap();
+    assert!(std::fs::read_to_string(dir.join("Tasks.md")).unwrap().starts_with("- [x] Open the sandbox"));
+    assert_eq!(std::fs::read_to_string(dir.join("Mine.md")).unwrap(), "kept");
+    let _ = std::fs::remove_dir_all(&cache);
+}
+
+/// Obsidian's Settings › Appearance › Show ribbon, and its menu of buttons: hidden, a button
+/// left out and put back at its place, the order chosen; saved with the vault.
+#[test]
+fn the_ribbon_is_shown_hidden_and_its_buttons_chosen() {
+    let (dir, mut s) = temp_vault("ribbon");
+    let r = s.run("appearance.setRibbon", &json!({})).unwrap();
+    assert_eq!((&r["visible"], &r["items"]), (&json!(true), &r["all"]));
+    s.run("appearance.setRibbon", &json!({"button": "edit.undo", "shown": false})).unwrap();
+    s.run("appearance.setRibbon", &json!({"button": "file.new", "shown": false})).unwrap();
+    assert_eq!(s.appearance.ribbon_items.first().map(String::as_str), Some("edit.redo"));
+    // Shown again: back before the buttons that came after it.
+    s.run("appearance.setRibbon", &json!({"button": "edit.undo", "shown": true})).unwrap();
+    assert_eq!(s.appearance.ribbon_items[..2], ["edit.undo", "edit.redo"]);
+    // An order of one's own; a button named twice counts once; an unknown one is refused.
+    let r = s.run("appearance.setRibbon", &json!({"items": ["graph.open", "file.new", "graph.open"]})).unwrap();
+    assert_eq!(r["items"], json!(["graph.open", "file.new"]));
+    assert!(s.run("appearance.setRibbon", &json!({"items": ["file.delete"]})).is_err());
+    assert!(s.run("appearance.setRibbon", &json!({"button": "nope"})).is_err());
+    s.run("appearance.setRibbon", &json!({"visible": false})).unwrap();
+    // Saved with the vault, and in the settings window.
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(!t.appearance.ribbon);
+    assert_eq!(t.appearance.ribbon_items, ["graph.open", "file.new"]);
+    let desc = t.run("workspace.openSettings", &json!({})).unwrap();
+    let section = desc["sections"].as_array().unwrap().iter().find(|s| s["id"] == "ribbonButtons").unwrap();
+    let switches = section["settings"].as_array().unwrap();
+    assert_eq!(switches.len(), crate::appearance::RIBBON.len());
+    assert_eq!(switches.iter().filter(|s| s["value"] == json!(true)).count(), 2);
+    let _ = std::fs::remove_dir_all(&dir);
+}

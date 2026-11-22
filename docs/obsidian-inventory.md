@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** major (the target moved to Obsidian 1.15.1; its commands observed; mobile apps: Android runs, drawers on a narrow window, the Back button, the toolbar over the keyboard) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-22 · **Change:** minor (#33: the sandbox vault, the ribbon, backlinks from canvases) · **Target:** Obsidian 1.15.1
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -52,12 +52,12 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A heading's section extracted to a note | done (the heading at or above the caret; a name taken gets a number) | `file.extractHeading` | S |
 | A file opened from outside the vault | absent | `file.openOutside` | M |
 | The vault's trash shown | done (2026-11-21): the folder deleted files go to, in the system's file manager (the vault's `.trash` or the system's trash) | `files.showTrash` | done |
-| A sandbox vault to try things | `--sample` on the command line | `vault.openSandbox` | S |
+| A sandbox vault to try things | done (2026-11-22): Pyrite's own sample notes (English) in the user's cache folder, opened as a temporary vault; a missing note written again, all of them with `reset`, the user's own files kept | `vault.openSandbox` | done |
 | Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |
 | Backlinks at the foot of the note | done (2026-11-22): a setting (Settings › Editor) lists the notes linking to it under its text | `link.setBacklinksInDocument` | M |
 | `unique`, `choose-vault`, append under a heading (URI) | `unique`, `choose-vault` done (2026-11-21); appending under a heading declined by the owner (2026-11-21): a `pyrite://` link never changes a note, any web page can open one (`LATER`, `declined`) | `uri.unique`, `uri.chooseVault`, `uri.appendHeading` | — |
 | A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
-| Backlinks from canvases (1.12) | notes only | `canvas.backlinks` | M |
+| Backlinks from canvases (1.12) | done (2026-11-22): a note card showing the note, a text card linking to it; listed after the notes in the backlinks panel (a row per board, no card's text) | `canvas.backlinks` | done |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | copied and full screen: done (2026-11-22; a right click on a picture, a click in Reading view, the arrows between a note's pictures); resized by dragging absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
 | Footnotes view (1.9) | done (2026-11-21): in the right panel, numbered as Reading view numbers them, a click goes to one | `workspace.showFootnotes` | done |
@@ -171,7 +171,7 @@ To observe in Obsidian 1.8.10: whether `#height=` counts screen pixels of the em
 
 ## Window and appearance
 
-Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`: done, 2026-11-21); the ribbon configured (`appearance.setRibbon`, S); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`: done, 2026-11-21, a `+` in Settings › Hotkeys, four more at most). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
+Windows of their own (`workspace.openInWindow`, L, already "left out" in gap #9); application zoom (`app.zoomIn`, `app.zoomOut`, `app.zoomReset`: done, 2026-11-21); the ribbon shown or hidden and its buttons chosen (`appearance.setRibbon`: done, 2026-11-22, Settings › Appearance and its Ribbon section; the order is set by agents, `items`, not yet by dragging a button); window frame style, translucent window, custom icon (`appearance.setFrame`, `appearance.setTranslucent`, `appearance.setAppIcon`, S to M); several keys for a command (`hotkeys.add`: done, 2026-11-21, a `+` in Settings › Hotkeys, four more at most). After 1.8.10: a search in the settings (1.13), font size commands (1.14), a search in the bookmarks (1.13).
 
 ## Services and ecosystem (gaps #14, #32)
 

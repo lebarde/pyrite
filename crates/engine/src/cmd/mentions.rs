@@ -50,8 +50,13 @@ const MENTION_BATCH: usize = 1024;
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
-            .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\", \"links\": [[start, end]]}]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
+            .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\", \"links\": [[start, end]]}]}, then the canvases pointing to it: {\"path\", \"canvas\": true, \"cards\": [id]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")
             .example(r#"{"path": "My Note.md"}"#)
+            .keeps_document(),
+        CommandSpec::new("canvas.backlinks", "Backlinks from Canvases", "Links › Navigation", canvas_backlinks)
+            .note("the canvases whose note cards show the note, or whose text cards link to it, each with those cards' ids; the backlinks panel lists them after the notes")
+            .example(r#"{"path": "My Note.md"}"#)
+            .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
             .keeps_document(),
         CommandSpec::new("link.linkMention", "Link Mention", "Links › Creation", link_mention)
             .not_in_palette()
@@ -204,6 +209,13 @@ fn links_to(s: &Session, source: &VaultPath, text: &str, target: &VaultPath) -> 
     out
 }
 
+fn canvas_backlinks(s: &mut Session, v: Outgoing) -> CmdResult {
+    let target = note_param(s, v.path.as_deref(), "path")?;
+    let boards = crate::canvas::links::linking(s, &target)?;
+    let boards: Vec<_> = boards.iter().map(|(p, cards)| json!({"path": p.as_str(), "cards": cards})).collect();
+    Ok(json!({"target": target.as_str(), "canvases": boards}))
+}
+
 fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
     let target = note_param(s, v.path.as_deref(), "path")?;
     let mut linked = Vec::new();
@@ -220,6 +232,11 @@ fn mentions(s: &mut Session, v: Mentions) -> CmdResult {
             .take(MAX_LINES)
             .collect();
         linked.push(json!({"path": source.as_str(), "lines": lines}));
+    }
+    // The canvases whose cards show the note or link to it (Obsidian 1.12), after the notes.
+    let room = MAX_MENTION_NOTES.saturating_sub(linked.len());
+    for (board, cards) in crate::canvas::links::linking(s, &target).unwrap_or_default().into_iter().take(room) {
+        linked.push(json!({"path": board.as_str(), "canvas": true, "cards": cards, "lines": []}));
     }
     let mut unlinked = Vec::new();
     let mut truncated = false;

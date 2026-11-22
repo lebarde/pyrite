@@ -77,6 +77,28 @@ impl History {
         }
     }
 }
+/// A question a command's answer leaves to the window: the command did what it could without
+/// asking (programmatic calls never open a dialog), and named what is left to decide. An agent
+/// reads the same answer and decides for itself.
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) enum Question {
+    /// A deleted note's own attachments (Delete File's `attachmentsLeft`, when Delete
+    /// attachments with the note asks): delete them too?
+    DeleteAttachments(Vec<String>),
+}
+
+/// The most attachments named in the question; more are counted.
+const MAX_NAMED: usize = 8;
+
+impl Question {
+    /// The question `answer` leaves, if any.
+    pub(crate) fn of(answer: &Value) -> Option<Question> {
+        let left: Vec<String> =
+            answer.get("attachmentsLeft")?.as_array()?.iter().filter_map(|p| p.as_str().map(String::from)).collect();
+        (!left.is_empty()).then_some(Question::DeleteAttachments(left))
+    }
+}
+
 /// The dialog whose default button was given the focus when it opened (once: Tab may move
 /// it after). Pyrite can be used with the keyboard alone (owner's rule, 2026-11-03).
 #[derive(Default)]
@@ -488,6 +510,46 @@ impl App {
         if done {
             self.dialog_focus.closed("delete");
             self.confirm_delete = None;
+        }
+    }
+
+    /// Ask what a command's answer left to decide ([`Question`]).
+    pub(crate) fn question(&mut self, ctx: &egui::Context) {
+        let Some(question) = self.question.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let Question::DeleteAttachments(paths) = &question;
+        egui::Window::new(tr("Delete attachments"))
+            .id(egui::Id::new("question"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.label(tr("Also delete the attachments that only this note used?"));
+                    for path in paths.iter().take(MAX_NAMED) {
+                        ui.label(format!("• {path}"));
+                    }
+                    if paths.len() > MAX_NAMED {
+                        let more = (paths.len() - MAX_NAMED).to_string();
+                        ui.label(fill(tr("and {n} more"), &[("n", &more)]));
+                    }
+                    ui.label(tr(where_deleted(&self.session)));
+                    ui.horizontal(|ui| {
+                        let delete = ui.button(tr("Delete"));
+                        self.dialog_focus.default_button("question", &delete);
+                        if delete.clicked() {
+                            self.run("file.delete", json!({"paths": paths}));
+                            done = true;
+                        }
+                        if ui.button(tr("Keep")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
+            });
+        if done {
+            self.dialog_focus.closed("question");
+            self.question = None;
         }
     }
 

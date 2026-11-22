@@ -4879,3 +4879,27 @@ msgstr "播放影片需要 FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "無法讀取此影片"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "刪除附件"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "同時刪除僅此筆記使用的附件？"
+
+#: crates/ui
+msgid "Keep"
+msgstr "保留"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "以及另外 {n} 個"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "每次詢問"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "已刪除筆記嵌入的圖片和檔案（除非另有筆記提及它們）"

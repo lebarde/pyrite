@@ -4901,3 +4901,27 @@ msgstr "Redarea videoclipurilor necesită FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Acest videoclip nu poate fi citit"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Șterge atașamentele"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Ștergi și atașamentele folosite doar de această notiță?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Păstrează"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "și încă {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Întreabă de fiecare dată"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Imaginile și fișierele încorporate de o notiță ștearsă, dacă nu le numește altă notiță"

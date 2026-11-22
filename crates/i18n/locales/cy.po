@@ -4912,3 +4912,27 @@ msgstr "Mae angen FFmpeg i chwarae fideos"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Ni ellir darllen y fideo hwn"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Dileu atodiadau"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Dileu hefyd yr atodiadau yr oedd y nodyn hwn yn unig yn eu defnyddio?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Cadw"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "a {n} arall"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Gofyn bob tro"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Y lluniau a'r ffeiliau y mae nodyn wedi'i ddileu yn eu mewnosod, oni bai bod nodyn arall yn eu henwi"

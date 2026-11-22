@@ -2612,6 +2612,36 @@ fn confirmations_have_their_default_button_focused() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Delete attachments with the note asks (Obsidian 1.15.1's default): once the note is deleted,
+/// the window asks whether the attachments only it used go too; Enter deletes them, Escape
+/// keeps them.
+#[test]
+fn deleting_a_note_asks_about_its_attachments() {
+    let (dir, mut s) = vault("askattach");
+    for f in ["a.png", "b.png"] {
+        std::fs::write(dir.join(f), b"png").unwrap();
+    }
+    std::fs::write(dir.join("C.md"), "![[a.png]]").unwrap();
+    std::fs::write(dir.join("D.md"), "![[b.png]]").unwrap();
+    s.run("vault.rebuildCache", &json!({})).unwrap();
+    s.run("files.setConfirmDelete", &json!({"value": false})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.delete", json!({"path": "C.md"}));
+    h.run();
+    assert_eq!(h.state().question, Some(crate::dialogs::Question::DeleteAttachments(vec!["a.png".into()])));
+    h.get_by_label("Also delete the attachments that only this note used?");
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().question.is_none() && !dir.join("a.png").exists() && dir.join(".trash/a.png").exists());
+    h.state_mut().run("file.delete", json!({"path": "D.md"}));
+    h.run();
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().question.is_none() && dir.join("b.png").exists(), "Escape keeps them");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Owner's bug (2026-11-03): the side panels' edges needed aiming. The pointer catches the
 /// left panel's edge across 12 points.
 #[test]

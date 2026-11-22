@@ -4904,3 +4904,27 @@ msgstr "Η αναπαραγωγή βίντεο χρειάζεται FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Αυτό το βίντεο δεν μπορεί να διαβαστεί"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Διαγραφή συνημμένων"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Διαγραφή και των συνημμένων που χρησιμοποιούσε μόνο αυτή η σημείωση;"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Διατήρηση"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "και {n} ακόμη"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Ερώτηση κάθε φορά"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Οι εικόνες και τα αρχεία που ενσωματώνει μια διαγραμμένη σημείωση, εκτός αν τα αναφέρει άλλη σημείωση"

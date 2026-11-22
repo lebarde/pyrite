@@ -4900,3 +4900,27 @@ msgstr "За видео је потребан FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Овај видео се не може прочитати"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Брисање прилога"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Да ли да се избришу и прилози које је користила само ова белешка?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Задржи"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "и још {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Питај сваки пут"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Слике и датотеке које уграђује избрисана белешка, осим ако их друга белешка не помиње"

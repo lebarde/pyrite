@@ -268,6 +268,7 @@ impl App {
             && self.settings.is_none()
             && self.confirm_delete.is_none()
             && self.confirm_replace.is_none()
+            && self.question.is_none()
             && self.download.is_none()
             && self.rename.is_none()
             && self.session.disk.conflict.is_none()
@@ -652,6 +653,7 @@ impl App {
         self.file_dialog_answer(ctx);
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
+        self.question(ctx);
         self.download_dialog(ctx);
         self.rename_dialog(ctx);
         self.conflict(ctx);

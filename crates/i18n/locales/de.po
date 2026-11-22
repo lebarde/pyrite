@@ -5003,3 +5003,27 @@ msgstr "Für Videos wird FFmpeg benötigt"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Dieses Video kann nicht gelesen werden"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Anhänge löschen"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Auch die Anhänge löschen, die nur diese Notiz verwendet hat?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Behalten"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "und {n} weitere"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Jedes Mal fragen"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Die Bilder und Dateien, die eine gelöschte Notiz einbettet, sofern keine andere Notiz sie nennt"

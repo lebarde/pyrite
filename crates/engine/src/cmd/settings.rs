@@ -126,6 +126,10 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
         .collect();
+    let attachment_deletions = [("ask", "Ask every time"), ("always", "Always"), ("never", "Never")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
+        .collect();
     let tab_modes = [("editing", "Editing view"), ("reading", "Reading view")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
@@ -195,7 +199,7 @@ pub fn describe(s: &Session) -> Value {
             {"id": "uriCallbacks", "label": "Allow callbacks from pyrite:// links", "doc": "A link may name an address for Pyrite to open when it is done (x-success, x-error)", "kind": "toggle", "value": o.uri_callbacks, "command": "uri.setCallbacks", "param": "value"},
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
             {"id": "confirmDelete", "label": "Confirm file deletion", "doc": "Deleting a file asks first", "kind": "toggle", "value": o.confirm_delete, "command": "files.setConfirmDelete", "param": "value"},
-            {"id": "deleteAttachments", "label": "Delete attachments with the note", "doc": "The pictures and files a deleted note embeds go with it, unless another note names them", "kind": "toggle", "value": o.delete_attachments, "command": "files.setDeleteAttachments", "param": "value"},
+            choice("deleteAttachments", "Delete attachments with the note", "The pictures and files a deleted note embeds, unless another note names them", o.delete_attachments.as_str(), "files.setDeleteAttachments", attachment_deletions),
             choice("deletedLocation", "Deleted files", "Where a deleted file goes", o.deleted_location.as_str(), "files.setDeletedLocation", deleted_places),
             {"id": "autoReveal", "label": "Auto-reveal current file", "doc": "The file explorer opens the folders of the note you open and scrolls to it", "kind": "toggle", "value": o.auto_reveal, "command": "files.setAutoReveal", "param": "value"},
             {"id": "showAllTypes", "label": "Show all file types", "doc": "The file explorer lists every file; off, only notes, canvases, pictures and media", "kind": "toggle", "value": o.show_all_types, "command": "files.setShowAllTypes", "param": "value"},

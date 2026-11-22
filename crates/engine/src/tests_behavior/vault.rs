@@ -886,26 +886,34 @@ fn a_property_is_deleted_from_every_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Delete Attachments with the Note: the pictures a deleted note embeds go with it, unless
-/// another note names them; off (the default), they stay.
+/// Delete attachments with the note (Obsidian 1.15.1: ask every time, always, never): the
+/// pictures a deleted note embeds go with it, unless another note names them. Asking is the
+/// window's: the note goes, its attachments are answered for the question.
 #[test]
 fn a_notes_own_attachments_go_with_it() {
     let (dir, mut s) = temp_vault("ownattach");
     std::fs::create_dir_all(dir.join("img")).unwrap();
-    for f in ["img/mine.png", "img/shared.png", "img/kept.png"] {
+    for f in ["img/mine.png", "img/shared.png", "img/kept.png", "img/never.png"] {
         std::fs::write(dir.join(f), b"png").unwrap();
     }
     std::fs::write(dir.join("Note.md"), "![[mine.png]] ![[shared.png]]").unwrap();
     std::fs::write(dir.join("Other.md"), "![[shared.png]]").unwrap();
     std::fs::write(dir.join("Third.md"), "![[kept.png]]").unwrap();
+    std::fs::write(dir.join("Fourth.md"), "![[never.png]]").unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
-    s.run("file.delete", &json!({"path": "Third.md"})).unwrap();
-    assert!(dir.join("img/kept.png").exists(), "off by default");
-    s.run("files.setDeleteAttachments", &json!({"value": true})).unwrap();
+    // Ask (the default): the note goes, its attachment stays, named.
+    let r = s.run("file.delete", &json!({"path": "Third.md"})).unwrap();
+    assert_eq!(r["attachmentsLeft"], json!(["img/kept.png"]), "{r}");
+    assert!(dir.join("img/kept.png").exists(), "asking deletes nothing");
+    s.run("files.setDeleteAttachments", &json!({"value": "never"})).unwrap();
+    let r = s.run("file.delete", &json!({"path": "Fourth.md"})).unwrap();
+    assert!(r.get("attachmentsLeft").is_none() && dir.join("img/never.png").exists(), "{r}");
+    s.run("files.setDeleteAttachments", &json!({"value": "always"})).unwrap();
     let r = s.run("file.delete", &json!({"path": "Note.md"})).unwrap();
     assert_eq!(r["attachments"].as_array().map(Vec::len), Some(1), "{r}");
     assert!(!dir.join("img/mine.png").exists() && dir.join(".trash/mine.png").exists(), "to the trash");
     assert!(dir.join("img/shared.png").exists(), "another note names it");
+    assert!(s.run("files.setDeleteAttachments", &json!({"value": true})).is_err(), "a choice, not a switch");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -4881,3 +4881,27 @@ msgstr "動画の再生には FFmpeg が必要です"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "この動画は読み込めません"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "添付ファイルを削除"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "このノートだけが使っていた添付ファイルも削除しますか？"
+
+#: crates/ui
+msgid "Keep"
+msgstr "残す"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "ほか {n} 件"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "毎回確認"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "削除したノートが埋め込んでいる画像やファイル（ほかのノートが参照していない場合）"

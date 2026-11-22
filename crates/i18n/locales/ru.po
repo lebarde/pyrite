@@ -4901,3 +4901,27 @@ msgstr "Для воспроизведения видео нужен FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Это видео невозможно прочитать"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Удалить вложения"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Удалить также вложения, которые использовала только эта заметка?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Оставить"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "и ещё {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Спрашивать каждый раз"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Изображения и файлы, встроенные в удалённую заметку, если их не упоминает другая заметка"

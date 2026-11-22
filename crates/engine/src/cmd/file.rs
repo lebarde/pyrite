@@ -236,7 +236,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .key("F2")
             .example(r#"{"from": "old.md", "to": "renamed.md"}"#),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
-            .note("a vault's file goes where Settings › Files and links › Deleted files says: its .trash folder, the system's trash, or nowhere")
+            .note("a vault's file goes where Settings › Files and links › Deleted files says: its .trash folder, the system's trash, or nowhere. A note's attachments that no other note names follow Delete attachments with the note: with `ask`, they stay and are answered as `attachmentsLeft` (vault paths, for `paths`)")
             .example(r#"{"path": "old.md"}"#),
         CommandSpec::new("file.revealInNavigation", "Reveal in Navigation", "File › Operations", reveal_in_navigation)
             .example(r#"{"path": "example.md"}"#)
@@ -615,9 +615,18 @@ fn delete(s: &mut Session, v: Delete) -> CmdResult {
             s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no document is open".into()))?
         }
     };
-    let attachments = if s.options.delete_attachments { own_attachments(s, &target) } else { Vec::new() };
+    use crate::options::AttachmentDeletion;
+    let deletion = s.options.delete_attachments;
+    let attachments = if deletion == AttachmentDeletion::Never { Vec::new() } else { own_attachments(s, &target) };
     let mut answer = delete_one(s, &target, permanent)?;
-    if !attachments.is_empty() {
+    // Asking is the window's: the note goes, its attachments are named for the question.
+    if deletion == AttachmentDeletion::Ask {
+        let root = s.vault_root.clone();
+        let left: Vec<String> = attachments.iter().filter_map(|a| io::vault_relative(root.as_deref()?, a)).collect();
+        if let (false, Some(o)) = (left.is_empty(), answer.as_object_mut()) {
+            o.insert("attachmentsLeft".into(), json!(left));
+        }
+    } else if !attachments.is_empty() {
         let gone: Vec<Value> = attachments
             .iter()
             .filter_map(|a| delete_one(s, a, permanent).ok())

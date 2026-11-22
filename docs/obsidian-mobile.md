@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** new (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -35,7 +35,7 @@ Status: open unless said.
 | M19 | Canvas by touch | A help card when empty ("drag, pinch, tap and hold"); right column: ⚙ ⟳ fit − undo redo; long press: Add card / note / media / web page, Create group, Align, Read-only; a chosen card: floating bar (delete, colour, zoom, edit) | to check by touch | M | 2 |
 | M20 | Bases on mobile | "View ▾", ⚙, 🔍, +; ⚙ opens a "Display" sheet: Filter ›, Sort ›, Group ›, Properties (n) ›, Results (n) › | the desktop bar | M | 2 |
 | M21 | Live table while typing | A typed header row + Enter becomes a table editor (handles, +); in source mode, columns aligned with spaces | to check | M | 2 |
-| M23 | Delete attachments: three choices | **Ask every time** / Always / Never | a switch, off | S | 2 |
+| M23 | Delete attachments: three choices | **Ask every time** / Always / Never | done (2026-11-22): the three choices, ask by default (the old switch on reads as Always, off as Ask); the note goes, then the window asks whether its own attachments go too (`attachmentsLeft`) | S | done |
 | M24 | Default file to open: four choices | **Last opened** / New note / Specific file / Today's daily note | a text field | S | 2 |
 | M25 | Attachment location: four choices | **Vault root** / Same folder / Subfolder under current folder / Specified folder | a text field | S | 2 |
 | M26 | Update internal links | **Off** by default (asks each time) | always rewrites (`files.setUpdateLinks`) | S | 2 |

@@ -40,6 +40,12 @@ crate::choice! {
 }
 
 params! {
+    pub struct SetAttachmentDeletion {
+        value: crate::options::AttachmentDeletion,
+    }
+}
+
+params! {
     pub struct Select {
         /// Files or folders of the vault.
         paths: Option<Vec<String>>,
@@ -144,11 +150,9 @@ pub fn specs() -> Vec<CommandSpec> {
         })
         .example(r#"{"value": false}"#)
         .keeps_document(),
-        CommandSpec::new("files.setDeleteAttachments", "Delete Attachments with the Note", "Settings › Files and links", |s, v: Toggle| {
-            toggled(s, v, "deleteAttachments", |o| &mut o.delete_attachments)
-        })
-        .note("the pictures and files a deleted note embeds go with it, unless another note names them")
-        .example(r#"{"value": true}"#)
+        CommandSpec::new("files.setDeleteAttachments", "Delete Attachments with the Note", "Settings › Files and links", set_delete_attachments)
+        .note("what deleting a note does with the pictures and files it embeds that no other note names: `ask` (the note goes and Delete File answers them as `attachmentsLeft`: the window asks whether they go too), `always` or `never`")
+        .example(r#"{"value": "always"}"#)
         .keeps_document(),
         CommandSpec::new("file.openOutside", "Open a File from Outside the Vault", "File", open_outside)
             .shows(Shows::Asks(&["path"], crate::shows::Dialog::OpenFile))
@@ -399,6 +403,11 @@ fn done(s: &Session, mut v: Value) -> CmdResult {
         o.insert("settings".into(), report);
     }
     Ok(v)
+}
+
+fn set_delete_attachments(s: &mut Session, v: SetAttachmentDeletion) -> CmdResult {
+    s.options.delete_attachments = v.value;
+    done(s, json!({"deleteAttachments": v.value.as_str()}))
 }
 
 fn set_show_all(s: &mut Session, v: Toggle) -> CmdResult {

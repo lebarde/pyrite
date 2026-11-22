@@ -4901,3 +4901,27 @@ msgstr "Videoiden toistoon tarvitaan FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Tätä videota ei voi lukea"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Poista liitteet"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Poistetaanko myös liitteet, joita vain tämä muistiinpano käytti?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Säilytä"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "ja {n} muuta"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Kysy joka kerta"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Poistetun muistiinpanon upottamat kuvat ja tiedostot, ellei jokin toinen muistiinpano mainitse niitä"

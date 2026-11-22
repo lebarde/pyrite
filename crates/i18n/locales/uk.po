@@ -4899,3 +4899,27 @@ msgstr "Для відтворення відео потрібен FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Це відео неможливо прочитати"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Видалити вкладення"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Видалити також вкладення, які використовувала лише ця нотатка?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Залишити"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "і ще {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Питати щоразу"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Зображення й файли, вбудовані у видалену нотатку, якщо їх не згадує інша нотатка"

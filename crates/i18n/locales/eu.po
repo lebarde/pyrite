@@ -4900,3 +4900,27 @@ msgstr "Bideoak erreproduzitzeko FFmpeg behar da"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Bideo hau ezin da irakurri"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Ezabatu eranskinak"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Ohar honek bakarrik erabiltzen zituen eranskinak ere ezabatu?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Mantendu"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "eta beste {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Galdetu aldiro"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Ezabatutako ohar batek txertatzen dituen irudiak eta fitxategiak, beste ohar batek aipatzen ez baditu"

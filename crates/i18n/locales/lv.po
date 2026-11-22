@@ -4900,3 +4900,27 @@ msgstr "Video atskaņošanai vajag FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Šo video nevar nolasīt"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Dzēst pielikumus"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Dzēst arī pielikumus, kurus izmantoja tikai šī piezīme?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Paturēt"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "un vēl {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Jautāt katru reizi"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Dzēstas piezīmes iegultie attēli un faili, ja vien tos nenosauc cita piezīme"

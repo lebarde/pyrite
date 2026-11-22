@@ -145,6 +145,36 @@ crate::choice! {
     }
 }
 
+crate::choice! {
+    /// What deleting a note does with the pictures and files only it embeds (Obsidian's
+    /// "Delete attachments with the note"; its default asks).
+    pub enum AttachmentDeletion default Ask {
+        /// the note goes; the window then asks whether they go too
+        Ask = "ask",
+        /// they go with the note
+        Always = "always",
+        /// they stay
+        Never = "never",
+    }
+}
+
+/// [`Options::delete_attachments`] as saved: a choice, or the switch it was until 2026-11-22.
+/// The switch was saved off whether or not it was chosen (every option is written), so off
+/// reads as the default, which deletes nothing without asking.
+fn attachment_deletion<'de, D: serde::Deserializer<'de>>(d: D) -> Result<AttachmentDeletion, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Saved {
+        Choice(AttachmentDeletion),
+        Switch(bool),
+    }
+    Ok(match Saved::deserialize(d)? {
+        Saved::Choice(c) => c,
+        Saved::Switch(true) => AttachmentDeletion::Always,
+        Saved::Switch(false) => AttachmentDeletion::Ask,
+    })
+}
+
 /// The most entries of the excluded files.
 pub const MAX_EXCLUDED: usize = 100;
 
@@ -306,9 +336,10 @@ pub struct Options {
     pub auto_reveal: bool,
     /// Deleting a file asks first.
     pub confirm_delete: bool,
-    /// Deleting a note deletes the files it embeds that no other note names
+    /// What deleting a note does with the files it embeds that no other note names
     /// (`files.setDeleteAttachments`).
-    pub delete_attachments: bool,
+    #[serde(deserialize_with = "attachment_deletion")]
+    pub delete_attachments: AttachmentDeletion,
     /// The file explorer lists every file (off: only those Pyrite opens or shows).
     pub show_all_types: bool,
     /// Where a deleted file goes.
@@ -383,7 +414,7 @@ impl Default for Options {
             more_hotkeys: BTreeMap::new(),
             auto_reveal: true,
             confirm_delete: true,
-            delete_attachments: false,
+            delete_attachments: AttachmentDeletion::Ask,
             // Pyrite listed every file before the setting existed (Obsidian's default is off).
             show_all_types: true,
             deleted_location: DeletedLocation::Vault,
@@ -507,5 +538,15 @@ mod tests {
         let o = o.clamped();
         assert_eq!(o.more_hotkeys.get("a.b"), Some(&vec!["Alt+J".to_string()]));
         assert_eq!(o.more_hotkeys.get("c.d"), None);
+    }
+
+    /// Delete attachments was a switch: on reads as always, off as the default (ask).
+    #[test]
+    fn the_old_delete_attachments_switch_is_read() {
+        let read = |json: &str| serde_json::from_str::<Options>(json).unwrap().delete_attachments;
+        assert_eq!(read(r#"{"deleteAttachments": true}"#), AttachmentDeletion::Always);
+        assert_eq!(read(r#"{"deleteAttachments": false}"#), AttachmentDeletion::Ask);
+        assert_eq!(read(r#"{"deleteAttachments": "never"}"#), AttachmentDeletion::Never);
+        assert_eq!(read("{}"), AttachmentDeletion::Ask);
     }
 }

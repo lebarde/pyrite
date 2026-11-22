@@ -4900,3 +4900,27 @@ msgstr "Per reproduir vídeos cal FFmpeg"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Aquest vídeo no es pot llegir"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Suprimeix els adjunts"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Voleu suprimir també els adjunts que només feia servir aquesta nota?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Conserva"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "i {n} més"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Pregunta-ho cada vegada"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Les imatges i els fitxers que incrusta una nota suprimida, tret que una altra nota els esmenti"

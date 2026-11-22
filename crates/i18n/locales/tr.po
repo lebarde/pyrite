@@ -4895,3 +4895,27 @@ msgstr "Video oynatmak için FFmpeg gerekir"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Bu video okunamıyor"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Ekleri sil"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Yalnızca bu notun kullandığı ekler de silinsin mi?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Koru"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "ve {n} tane daha"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Her seferinde sor"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Silinen bir notun yerleştirdiği resimler ve dosyalar, başka bir not onları anmıyorsa"

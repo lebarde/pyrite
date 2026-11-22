@@ -4880,3 +4880,27 @@ msgstr "동영상을 재생하려면 FFmpeg가 필요합니다"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "이 동영상을 읽을 수 없습니다"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "첨부 파일 삭제"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "이 노트만 사용하던 첨부 파일도 삭제할까요?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "유지"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "외 {n}개"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "매번 묻기"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "삭제된 노트가 삽입한 그림과 파일(다른 노트가 언급하지 않는 경우)"

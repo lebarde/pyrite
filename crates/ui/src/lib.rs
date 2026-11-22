@@ -140,6 +140,8 @@ pub struct App {
     confirm_delete: Option<Vec<String>>,
     /// A replace across the vault waiting for the user to confirm it.
     confirm_replace: Option<dialogs::ReplacePlan>,
+    /// What a command's answer left to decide, being asked.
+    question: Option<dialogs::Question>,
     /// The Rename dialog, while it is open.
     rename: Option<Rename>,
     /// The vault picker, while it is open.
@@ -289,6 +291,7 @@ impl App {
             clipboard_html: None,
             confirm_delete: None,
             confirm_replace: None,
+            question: None,
             rename: None,
             picker: None,
             picking: None,
@@ -457,6 +460,9 @@ impl App {
         }
         if let Some(shows) = shows {
             self.show(id, shows, &params, answer);
+        }
+        if let Some(q) = dialogs::Question::of(answer) {
+            self.question = Some(q);
         }
         result
     }

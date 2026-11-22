@@ -4896,3 +4896,27 @@ msgstr "Бейне ойнату үшін FFmpeg қажет"
 #: crates/ui
 msgid "This video can't be read"
 msgstr "Бұл бейнені оқу мүмкін емес"
+
+#: crates/ui
+msgid "Delete attachments"
+msgstr "Тіркемелерді жою"
+
+#: crates/ui
+msgid "Also delete the attachments that only this note used?"
+msgstr "Тек осы жазба қолданған тіркемелер де жойылсын ба?"
+
+#: crates/ui
+msgid "Keep"
+msgstr "Қалдыру"
+
+#: crates/ui
+msgid "and {n} more"
+msgstr "және тағы {n}"
+
+#: option deleteAttachments
+msgid "Ask every time"
+msgstr "Әр жолы сұрау"
+
+#: setting deleteAttachments
+msgid "The pictures and files a deleted note embeds, unless another note names them"
+msgstr "Жойылған жазба ендірген суреттер мен файлдар, егер оларды басқа жазба атамаса"

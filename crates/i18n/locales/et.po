@@ -4518,3 +4518,7 @@ msgstr "Lõpeta esitlus"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Lingid omadustes"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Muuda pildi suurust"

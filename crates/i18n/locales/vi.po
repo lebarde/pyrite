@@ -4513,3 +4513,7 @@ msgstr "Kết thúc trình chiếu"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Liên kết trong thuộc tính"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Đổi kích thước ảnh"

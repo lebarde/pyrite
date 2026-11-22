@@ -4525,3 +4525,7 @@ msgstr "Завершить презентацию"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Ссылки в свойствах"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Изменить размер изображения"

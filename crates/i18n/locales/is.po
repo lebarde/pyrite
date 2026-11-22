@@ -4522,3 +4522,7 @@ msgstr "Ljúka kynningu"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Tenglar í eiginleikum"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Breyta stærð myndar"

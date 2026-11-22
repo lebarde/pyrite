@@ -4510,3 +4510,7 @@ msgstr "סיום המצגת"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "קישורים במאפיינים"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "שינוי גודל התמונה"

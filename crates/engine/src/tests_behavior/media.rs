@@ -159,3 +159,32 @@ fn a_notes_pictures_are_copied_and_shown_full_screen() {
     s.run("file.new", &json!({})).unwrap();
     assert!(s.run("embed.lightbox", &json!({})).is_err(), "a note without pictures");
 }
+
+/// Obsidian 1.12: a picture made wider or narrower writes its width in the embed, as its
+/// `|300`: a size it has is replaced; a Markdown image takes it after its alt text. One undo
+/// step; a width out of bounds is brought within them.
+#[test]
+fn a_picture_is_resized_in_its_embed() {
+    let (dir, mut s) = temp_vault("media-resize");
+    std::fs::write(dir.join("a.png"), b"png").unwrap();
+    let note = "![[a.png]] then ![alt](a.png)\n![[a.png|Caption|100x80]]\n`![[a.png]]` ![[a.png#x]]\n";
+    std::fs::write(dir.join("p.md"), note).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "p.md"})).unwrap();
+    let line = |s: &crate::Session, n: usize| s.tab.doc.block(n).unwrap().text.clone();
+    let r = s.run("embed.resizeImage", &json!({"line": 0, "width": 300})).unwrap();
+    assert_eq!(r["embed"], json!("![[a.png|300]]"));
+    s.run("embed.resizeImage", &json!({"line": 0, "nth": 1, "width": 250})).unwrap();
+    assert_eq!(line(&s, 0), "![[a.png|300]] then ![alt|250](a.png)");
+    s.run("embed.resizeImage", &json!({"line": 0, "nth": 1, "width": 9})).unwrap();
+    assert_eq!(line(&s, 0), "![[a.png|300]] then ![alt|16](a.png)", "at least 16 pixels");
+    s.run("embed.resizeImage", &json!({"line": 1, "width": 120})).unwrap();
+    assert_eq!(line(&s, 1), "![[a.png|Caption|120]]");
+    // In code there is no picture; a heading's part keeps its `#`.
+    s.run("embed.resizeImage", &json!({"line": 2, "width": 50})).unwrap();
+    assert_eq!(line(&s, 2), "`![[a.png]]` ![[a.png#x|50]]");
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(line(&s, 2), "`![[a.png]]` ![[a.png#x]]");
+    assert!(s.run("embed.resizeImage", &json!({"line": 1, "nth": 1, "width": 50})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

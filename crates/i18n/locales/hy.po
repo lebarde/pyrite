@@ -4522,3 +4522,7 @@ msgstr "Ավարտել ներկայացումը"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Հղումներ հատկություններում"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Փոխել պատկերի չափը"

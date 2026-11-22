@@ -4517,3 +4517,7 @@ msgstr "Akhiri presentasi"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Tautan di properti"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Ubah ukuran gambar"

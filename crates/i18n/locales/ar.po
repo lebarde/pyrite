@@ -4522,3 +4522,7 @@ msgstr "إنهاء العرض التقديمي"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "الروابط في الخصائص"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "تغيير حجم الصورة"

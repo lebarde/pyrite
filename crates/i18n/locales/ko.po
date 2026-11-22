@@ -4504,3 +4504,7 @@ msgstr "프레젠테이션 종료"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "속성의 링크"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "그림 크기 조정"

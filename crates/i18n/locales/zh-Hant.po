@@ -4503,3 +4503,7 @@ msgstr "結束簡報"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "屬性中的連結"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "調整圖片大小"

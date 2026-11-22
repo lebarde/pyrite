@@ -4522,3 +4522,7 @@ msgstr "Avsluta presentation"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Länkar i egenskaper"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Ändra bildstorlek"

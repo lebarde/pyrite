@@ -4516,3 +4516,7 @@ msgstr "Afslut præsentation"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Links i egenskaber"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Tilpas billedets størrelse"

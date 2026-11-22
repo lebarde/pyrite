@@ -4528,3 +4528,7 @@ msgstr "Τέλος παρουσίασης"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Σύνδεσμοι στις ιδιότητες"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Αλλαγή μεγέθους εικόνας"

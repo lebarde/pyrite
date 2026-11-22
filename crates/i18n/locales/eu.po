@@ -4524,3 +4524,7 @@ msgstr "Amaitu aurkezpena"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Propietateetako estekak"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Aldatu irudiaren tamaina"

@@ -4531,3 +4531,7 @@ msgstr "Temm il-preżentazzjoni"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Links fil-proprjetajiet"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Ibdel id-daqs tal-istampa"

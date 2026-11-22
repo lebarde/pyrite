@@ -757,6 +757,7 @@ pub fn for_command(id: &str) -> &'static str {
         "vault.open" | "vault.openSandbox" => "vault",
         "slides.start" => "play",
         "props.markdownLinks" => "link",
+        "embed.resizeImage" => "image",
         "slides.next" => "arrow-right",
         "slides.previous" => "arrow-left",
         "slides.goTo" => "chevrons-right",

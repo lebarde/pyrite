@@ -4525,3 +4525,7 @@ msgstr "Baigti pristatymą"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Nuorodos savybėse"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Keisti paveikslėlio dydį"

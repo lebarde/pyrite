@@ -82,10 +82,14 @@ pub fn of_line(text: &str, links: &[LinkSpan]) -> Vec<(std::ops::Range<usize>, S
         .take(MAX_PER_LINE)
         .map(|l| {
             let raw = text.get(l.range.clone()).unwrap_or("");
-            let target = raw
-                .strip_prefix("![[")
-                .and_then(|r| r.strip_suffix("]]"))
-                .map_or_else(|| l.target.clone(), str::to_string);
+            let target = match raw.strip_prefix("![[").and_then(|r| r.strip_suffix("]]")) {
+                Some(inner) => inner.to_string(),
+                // A Markdown image takes its size from its alt text, `![alt|300](x.png)`.
+                None => match pyrite_engine::cmd::pictures::markdown_size(raw) {
+                    Some(size) => format!("{}|{size}", l.target),
+                    None => l.target.clone(),
+                },
+            };
             (l.range.clone(), target)
         })
         .collect()

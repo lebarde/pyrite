@@ -4523,3 +4523,7 @@ msgstr "Bemutató befejezése"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Hivatkozások a tulajdonságokban"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Kép átméretezése"

@@ -10,6 +10,7 @@ mod heights;
 mod hit;
 mod layout;
 mod paint;
+mod resize;
 mod spelling;
 mod structure;
 mod ways;
@@ -408,6 +409,11 @@ impl Editor {
                 }
                 let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
                 self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled));
+                // A picture's corner, over the text's area (it gets its drag first) and over the
+                // picture.
+                if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
+                    asked = Some(action);
+                }
                 if s.options.indent_guides && mode != Mode::Reading {
                     let guide = look.style(&[EDITOR, Node::with("span", &["indent-guide"])]);
                     paint::paint_indent_guides(ui, &lines, view.doc, s.options.indent_width, tint(guide.color, &guide));

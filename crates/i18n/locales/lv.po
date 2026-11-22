@@ -4524,3 +4524,7 @@ msgstr "Beigt prezentāciju"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Saites rekvizītos"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Mainīt attēla izmēru"

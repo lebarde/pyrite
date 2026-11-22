@@ -59,7 +59,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | A heading, a block, all tabs bookmarked; the bookmarks searched (1.13) | done (2026-11-20, the search 2026-11-21: the ones that open, after their groups' titles) | `bookmark.addHeading`, `bookmark.addBlock`, `bookmark.addTabs`, `bookmark.search` | — |
 | Backlinks from canvases (1.12) | done (2026-11-22): a note card showing the note, a text card linking to it; listed after the notes in the backlinks panel (a row per board, no card's text) | `canvas.backlinks` | done |
 | Search by relevance, ignoring accents (1.15.1) | done (2026-11-20, 2026-11-21) | `search.setSort` (`relevance`), `search.setIgnoreAccents` | done |
-| Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | copied and full screen: done (2026-11-22; a right click on a picture, a click in Reading view, the arrows between a note's pictures); resized by dragging absent | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | M, S, M |
+| Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | done (2026-11-22): copied (a right click on a picture), full screen (a click in Reading view, the arrows between a note's pictures), resized by its corner while editing (the width written in the embed; the height follows, a `WxH` size becomes a width) | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | done |
 | Footnotes view (1.9) | done (2026-11-21): in the right panel, numbered as Reading view numbers them, a click goes to one | `workspace.showFootnotes` | done |
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
 | A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |

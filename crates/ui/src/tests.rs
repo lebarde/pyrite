@@ -4601,6 +4601,8 @@ const PALETTE_PROMPTS: &[&str] = &[
     "graph.setLocalDepth",
     "graph.addGroup",
     "media.goToPage",
+    // The caret's picture, a width typed (its corner is dragged otherwise).
+    "embed.resizeImage",
     "media.unlock",
     "media.find",
     "canvas.addLink",
@@ -5357,5 +5359,43 @@ fn a_markdown_link_in_a_property_opens_its_note() {
     h.get_by_label("Open link").click();
     h.run();
     assert_eq!(h.state().session.tab.path.as_deref().and_then(|p| p.file_name()?.to_str()), Some("B.md"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A picture's corner dragged in a note being edited makes it wider: the width goes into the
+/// embed when the button is let go.
+#[test]
+fn a_pictures_corner_dragged_resizes_it() {
+    let (dir, mut s) = vault("resize-picture");
+    let img = image::RgbaImage::from_pixel(200, 100, image::Rgba([30, 120, 200, 255]));
+    img.save(dir.join("blue.png")).unwrap();
+    std::fs::write(dir.join("Host.md"), "top\n![[blue.png]]\nend").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Host.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let picture = h.state().editor.embed_rect(1).expect("the picture");
+    let from = picture.right_bottom() - egui::vec2(4.0, 4.0);
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    h.event(egui::Event::PointerMoved(from));
+    h.run();
+    h.event(button(from, true));
+    h.run();
+    let to = from + egui::vec2(-80.0, 0.0);
+    for i in 1..=4 {
+        h.event(egui::Event::PointerMoved(from + (to - from) * (i as f32 / 4.0)));
+        h.run();
+    }
+    h.event(button(to, false));
+    h.run();
+    h.run();
+    let text = h.state().session.tab.doc.block(1).map(|b| b.text.clone());
+    assert_eq!(text.as_deref(), Some("![[blue.png|120]]"));
+    assert_eq!(h.state().editor.embed_rect(1).map(|r| r.width().round()), Some(120.0));
     let _ = std::fs::remove_dir_all(&dir);
 }

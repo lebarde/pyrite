@@ -4520,3 +4520,7 @@ msgstr "Таныстырылымды аяқтау"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Қасиеттердегі сілтемелер"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Сурет өлшемін өзгерту"

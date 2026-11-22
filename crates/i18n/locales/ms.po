@@ -4515,3 +4515,7 @@ msgstr "Tamatkan pembentangan"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Pautan dalam sifat"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Ubah saiz gambar"

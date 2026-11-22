@@ -4525,3 +4525,7 @@ msgstr "Încheie prezentarea"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Legături în proprietăți"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Redimensionează imaginea"

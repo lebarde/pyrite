@@ -34,6 +34,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Lightbox)
             .when(|s| if note_has_picture(s) { None } else { Some("the note embeds no picture") })
             .keeps_document(),
+        CommandSpec::new("embed.resizeImage", "Resize Picture", "Media", resize)
+            .note("the picture embedded on the line given (the caret's by default) made `width` pixels wide: `![[x.png|300]]`, `![alt|300](x.png)`; dragging a picture's corner does it")
+            .example(r#"{"line": 4, "width": 300}"#)
+            .when(|s| if note_has_picture(s) { None } else { Some("the note embeds no picture") }),
     ]
 }
 
@@ -118,4 +122,79 @@ fn view(s: &mut Session, v: Picture) -> CmdResult {
     }
     let index = index.min(pictures.len() - 1);
     Ok(json!({"pictures": pictures, "index": index}))
+}
+
+/// Most pixels a picture is made wide.
+pub const MAX_WIDTH: u32 = 4096;
+/// Fewest: still a picture one can see and grab.
+pub const MIN_WIDTH: u32 = 16;
+
+params! {
+    pub struct Resize {
+        /// The line (from 0) whose picture it is; default: the caret's.
+        line: Option<usize>,
+        /// Which of that line's pictures, from 0 (default: the first).
+        nth: Option<usize>,
+        /// Its new width in pixels, 16 to 4096 (its height follows).
+        width: u32,
+    }
+}
+
+/// Whether a part of an embed (after a `|`) is a size, `300` or `300x200`.
+fn is_size(part: &str) -> bool {
+    let mut sides = part.trim().split('x');
+    let digits = |s: Option<&str>| s.is_some_and(|s| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit()));
+    let width = sides.next();
+    digits(width) && sides.next().is_none_or(|h| digits(Some(h))) && sides.next().is_none()
+}
+
+/// The embed `raw` (`![[x.png…]]` or `![alt](x.png)`) written `width` pixels wide: a size it
+/// has is replaced, else one is added, after a `|` (in a Markdown image, its alt text's).
+pub fn with_width(raw: &str, width: u32) -> Option<String> {
+    let sized = |inside: &str| match inside.rsplit_once('|') {
+        Some((rest, last)) if is_size(last) => format!("{rest}|{width}"),
+        _ => format!("{inside}|{width}"),
+    };
+    if let Some(inner) = raw.strip_prefix("![[").and_then(|r| r.strip_suffix("]]")) {
+        return Some(format!("![[{}]]", sized(inner)));
+    }
+    let (alt, rest) = raw.strip_prefix("![")?.split_once("](")?;
+    Some(format!("![{}]({rest}", sized(alt)))
+}
+
+/// The size a Markdown image's alt text ends with (`![alt|300](x.png)`), as an embed's
+/// `|300` gives it.
+pub fn markdown_size(raw: &str) -> Option<&str> {
+    let alt = raw.strip_prefix("![")?.split_once("](")?.0;
+    alt.rsplit_once('|').map(|(_, size)| size).filter(|size| is_size(size))
+}
+
+/// Make the picture on a line `width` pixels wide (Obsidian 1.12's drag on its corner).
+fn resize(s: &mut Session, v: Resize) -> CmdResult {
+    let (line, nth) = asked(s, &Picture { line: v.line, nth: v.nth })?;
+    let width = v.width.clamp(MIN_WIDTH, MAX_WIDTH);
+    let block = s.tab.doc.block(line).ok_or_else(|| CmdError::Params(format!("the note has no line {line}")))?;
+    let range = picture_ranges(block)
+        .into_iter()
+        .nth(nth)
+        .ok_or_else(|| CmdError::Disabled(format!("no picture {nth} on line {line}")))?;
+    let raw = block.text.get(range.clone()).unwrap_or_default();
+    let new = with_width(raw, width).ok_or_else(|| CmdError::Failed("this embed can't take a size".into()))?;
+    if new != raw {
+        let (a, b) =
+            (pyrite_model::Pos { block: line, off: range.start }, pyrite_model::Pos { block: line, off: range.end });
+        let at = s.tab.doc.delete_range(a, b)?;
+        s.tab.doc.insert_text(at, &new)?;
+    }
+    Ok(json!({"line": line, "nth": nth, "width": width, "embed": new}))
+}
+
+/// The source ranges of the pictures a line embeds, in order.
+fn picture_ranges(b: &pyrite_model::Block) -> Vec<std::ops::Range<usize>> {
+    if b.kind == pyrite_model::BlockKind::CodeBlock {
+        return Vec::new();
+    }
+    let found = pyrite_render::inline::parse(&b.text, b.content_start()..b.text.len());
+    let embeds = found.links.into_iter().filter(|l| l.kind == pyrite_render::inline::Kind::Embed);
+    embeds.filter(|l| is_picture(&l.target)).map(|l| l.range).collect()
 }

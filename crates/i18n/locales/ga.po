@@ -4535,3 +4535,7 @@ msgstr "Críochnaigh an láithreoireacht"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Naisc sna hairíonna"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Athraigh méid an phictiúir"

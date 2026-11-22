@@ -4519,3 +4519,7 @@ msgstr "Sunumu bitir"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Özelliklerdeki bağlantılar"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Resmi yeniden boyutlandır"

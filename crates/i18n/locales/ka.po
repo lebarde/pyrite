@@ -4519,3 +4519,7 @@ msgstr "პრეზენტაციის დასრულება"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "ბმულები თვისებებში"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "სურათის ზომის შეცვლა"

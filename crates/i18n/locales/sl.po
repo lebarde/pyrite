@@ -4526,3 +4526,7 @@ msgstr "Končaj predstavitev"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Povezave v lastnostih"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Spremeni velikost slike"

@@ -4524,3 +4524,7 @@ msgstr "Acaba la presentació"
 #: label props.markdownLinks
 msgid "Links in Properties"
 msgstr "Enllaços a les propietats"
+
+#: label embed.resizeImage
+msgid "Resize Picture"
+msgstr "Redimensiona la imatge"

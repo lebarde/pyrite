@@ -5080,3 +5080,19 @@ msgstr "Dod o hyd i orchymyn…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Ychwanegu gorchymyn…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Ffurfweddu'r weithred gyflym"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Gweithred gyflym"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Ar ffôn, mae tynnu'r nodyn i lawr o'i ddechrau yn rhedeg y gorchymyn hwn"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Dewis gorchymyn arall…"

@@ -5058,3 +5058,19 @@ msgstr "Գտնել հրաման…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Ավելացնել հրաման…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Կարգավորել արագ գործողությունը"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Արագ գործողություն"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Հեռախոսում նշումը սկզբից ներքև քաշելը գործարկում է այս հրամանը"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Ընտրել այլ հրաման…"

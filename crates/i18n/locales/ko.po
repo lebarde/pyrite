@@ -5038,3 +5038,19 @@ msgstr "명령 찾기…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ 명령 추가…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "빠른 작업 설정"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "빠른 작업"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "휴대폰에서 노트를 맨 위에서 아래로 당기면 이 명령이 실행됩니다"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "다른 명령 선택…"

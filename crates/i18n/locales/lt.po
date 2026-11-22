@@ -5063,3 +5063,19 @@ msgstr "Rasti komandą…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Pridėti komandą…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfigūruoti greitąjį veiksmą"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Greitasis veiksmas"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Telefone patraukus užrašą žemyn nuo pradžios vykdoma ši komanda"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Pasirinkti kitą komandą…"

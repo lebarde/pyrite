@@ -410,7 +410,8 @@ fn open_settings(s: &mut Session, _: NoParams) -> CmdResult {
 
 /// An ordered list of commands (`kind: "commands"`): `value`, its command ids; `items`, each
 /// with its label; `choices`, those that can be added. The window shows a row each, to move or
-/// remove, and adds from the choices; each change runs `command` with the whole list.
+/// remove, and adds from the choices; each change runs `command` with the whole list. With
+/// `single`, one command, chosen again: `command` runs with its id.
 fn command_list<'a>(
     s: &Session,
     (id, label, doc): (&str, &str, &str),
@@ -449,7 +450,19 @@ fn toolbars_section(s: &Session) -> Value {
         "appearance.setMobileToolbar",
         reg.all().iter().filter(|spec| crate::cmd::appearance::fits_toolbar(spec)),
     );
-    json!({"id": "toolbars", "label": "Toolbars", "settings": [ribbon, toolbar]})
+    let mut quick = command_list(
+        s,
+        ("quickAction", "Quick action", "On a phone, pulling the note down from its top runs this command"),
+        std::slice::from_ref(&a.quick_action),
+        "appearance.setQuickAction",
+        reg.all().iter().filter(|spec| crate::cmd::appearance::fits_quick_action(spec)),
+    );
+    // One command, chosen again rather than added to.
+    if let Some(o) = quick.as_object_mut() {
+        o.insert("single".into(), json!(true));
+        o.insert("param".into(), json!("command"));
+    }
+    json!({"id": "toolbars", "label": "Toolbars", "settings": [ribbon, toolbar, quick]})
 }
 
 /// The commands pinned at the top of the palette.

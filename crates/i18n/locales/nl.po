@@ -5060,3 +5060,19 @@ msgstr "Een opdracht zoeken…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Opdracht toevoegen…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Snelle actie instellen"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Snelle actie"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Op een telefoon voert het omlaag trekken van de notitie vanaf het begin deze opdracht uit"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Een andere opdracht kiezen…"

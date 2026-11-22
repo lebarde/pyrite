@@ -5064,3 +5064,19 @@ msgstr "Εύρεση εντολής…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Προσθήκη εντολής…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Ρύθμιση γρήγορης ενέργειας"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Γρήγορη ενέργεια"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Σε τηλέφωνο, το τράβηγμα της σημείωσης προς τα κάτω από την αρχή της εκτελεί αυτή την εντολή"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Επιλογή άλλης εντολής…"

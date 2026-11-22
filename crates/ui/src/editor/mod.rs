@@ -171,6 +171,8 @@ pub struct Editor {
     dragging_text: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
+    /// The note shows from its top (not scrolled): pulled down there, it runs the quick action.
+    pub at_top: bool,
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
     /// Where the note's view is on screen, at the last frame.
@@ -443,6 +445,7 @@ impl Editor {
         );
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
+        self.at_top = scroll.state.offset.y <= 0.5;
         self.view_rect = Some(scroll.inner_rect);
         self.content_h = scroll.content_size.y;
         if asked.is_some() {

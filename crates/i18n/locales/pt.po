@@ -5155,3 +5155,19 @@ msgstr "Encontrar um comando…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Adicionar comando…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Configurar a ação rápida"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Ação rápida"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Num telemóvel, puxar a nota para baixo a partir do início executa este comando"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Escolher outro comando…"

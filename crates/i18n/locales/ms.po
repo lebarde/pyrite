@@ -5049,3 +5049,19 @@ msgstr "Cari arahan…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Tambah arahan…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfigurasikan tindakan pantas"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Tindakan pantas"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Pada telefon, menarik nota ke bawah dari permulaannya menjalankan arahan ini"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Pilih arahan lain…"

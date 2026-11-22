@@ -5063,3 +5063,19 @@ msgstr "E Befehl sichen…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Befehl dobäisetzen…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Séier Aktioun astellen"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Séier Aktioun"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Op engem Telefon féiert d'Notiz vun hirem Ufank erof zéien dëse Befehl aus"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "En anere Befehl wielen…"

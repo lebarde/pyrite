@@ -5060,3 +5060,19 @@ msgstr "Bilatu komando bat…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Gehitu komandoa…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfiguratu ekintza azkarra"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Ekintza azkarra"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Telefonoan, oharra hasieratik behera tiratzeak komando hau exekutatzen du"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Aukeratu beste komando bat…"

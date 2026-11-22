@@ -96,8 +96,12 @@ impl App {
         if self.shows_empty_tab() {
             return (None, self.empty_tab(ui));
         }
+        let room = ui.max_rect();
         if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
             self.act(ctx, action);
+        }
+        if self.editor.at_top {
+            self.swipe.pull_room = Some(room);
         }
         (None, None)
     }

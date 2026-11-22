@@ -5058,3 +5058,19 @@ msgstr "Finna skipun…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Bæta við skipun…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Stilla flýtiaðgerð"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Flýtiaðgerð"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Í síma keyrir þessi skipun þegar minnispunkturinn er dreginn niður frá byrjun"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Velja aðra skipun…"

@@ -5061,3 +5061,19 @@ msgstr "Nájsť príkaz…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Pridať príkaz…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Nastaviť rýchlu akciu"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Rýchla akcia"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Na telefóne stiahnutie poznámky nadol od jej začiatku spustí tento príkaz"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Zvoliť iný príkaz…"

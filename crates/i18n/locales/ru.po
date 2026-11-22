@@ -5063,3 +5063,19 @@ msgstr "Найти команду…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Добавить команду…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Настроить быстрое действие"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Быстрое действие"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "На телефоне, если потянуть заметку вниз от её начала, выполняется эта команда"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Выбрать другую команду…"

@@ -5058,3 +5058,19 @@ msgstr "Gjej një komandë…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Shto komandë…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfiguro veprimin e shpejtë"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Veprim i shpejtë"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Në telefon, tërheqja e shënimit poshtë nga fillimi i tij ekzekuton këtë komandë"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Zgjidh një komandë tjetër…"

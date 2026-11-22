@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-22 | The quick action, as in Obsidian on a phone (#35, M3): pulling a note down from its top runs a command, the command palette at first; Settings › Toolbars › Quick action chooses another (`appearance.setQuickAction`) |
 | 2026-11-22 | Lists of commands in the settings, as in Obsidian (#35, M2, M4, M15): the phone's toolbar is the user's (Settings › Toolbars › Mobile toolbar, Obsidian's buttons at first, its last button opens the list: `appearance.setMobileToolbar`), the ribbon's buttons are ordered there too, and pinned commands come first in the palette (Settings › Command palette: `workspace.setPinnedCommands`). Each list: a row per command to move up or down or remove, and "+ Add command…" found by its name |
 | 2026-11-22 | On a phone, Back leaves the app once pressed twice, as in Obsidian (#35, M6): the first press says "Press Back again to exit" in a notice over the top of the window (themes style it as `notice`) |
 | 2026-11-22 | The side panels open and close by a swipe of the finger, the owner's request (#35, M42), as in Obsidian on a phone: swiped right over a note, the left panel comes out (or the right one goes away); swiped left, the other way round; a drawer closes swiped back. On Android and on a computer's touch screen, where a finger dragged over the note now scrolls it rather than selecting |

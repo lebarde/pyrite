@@ -5061,3 +5061,19 @@ msgstr "Намиране на команда…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Добавяне на команда…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Настройка на бързото действие"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Бързо действие"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "На телефон издърпването на бележката надолу от началото ѝ изпълнява тази команда"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Избор на друга команда…"

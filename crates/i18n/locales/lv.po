@@ -5062,3 +5062,19 @@ msgstr "Atrast komandu…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Pievienot komandu…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfigurēt ātro darbību"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Ātrā darbība"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Tālrunī, pavelkot piezīmi uz leju no tās sākuma, tiek izpildīta šī komanda"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Izvēlēties citu komandu…"

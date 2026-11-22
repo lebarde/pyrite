@@ -5047,3 +5047,19 @@ msgstr "Tìm lệnh…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Thêm lệnh…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Cấu hình thao tác nhanh"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Thao tác nhanh"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Trên điện thoại, kéo ghi chú xuống từ đầu sẽ chạy lệnh này"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Chọn lệnh khác…"

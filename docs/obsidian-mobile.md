@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M6, M4, M15 and M42 (the owner's request) done, M2 under way (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M3, M4, M6, M15 and M42 (the owner's request) done, M2 under way (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -16,7 +16,7 @@ Status: open unless said.
 |---|---|---|---|---|---|
 | M1 | Floating navigation bar | A floating pill at the bottom: Back, Forward, quick switcher, new tab, tab switcher (count), ribbon menu (≡). Setting Interface › *Floating navigation* (on; off: a docked bar). Hidden while the keyboard is open | title and tab count at the top, ribbon in the drawer | M | 1 |
 | M2 | Ribbon as a bottom-sheet menu | ≡ lists the ribbon's commands; Interface › *Ribbon*: reorder (handle), remove (×), *quick access item* (default "open the menu"; a long press opens the menu) | under way (2026-11-22): its buttons ordered, removed and added in Settings › Toolbars (a row each: ↑ ↓ ×, "+ Add command…"); left: ≡ as a bottom-sheet menu on a phone, the quick access item | M | 1 |
-| M3 | Pull-down quick action | Pulling the note down when already at its top runs a configurable command (default: the command palette) | absent | S | 1 |
+| M3 | Pull-down quick action | Pulling the note down when already at its top runs a configurable command (default: the command palette) | done (2026-11-22): a finger pulling a note shown from its top down 80 points runs the quick action, the command palette at first (Settings › Toolbars › Quick action, `appearance.setQuickAction`: a command the palette offers that needs nothing more); on Android and on a computer's touch screen | S | done |
 | M4 | Configurable mobile toolbar | Ordered list (drag, ×, "+ Add command…", about 60 suggestions). Default: Undo, Redo, Internal link, Embed, Tag, Attachment, Toggle heading, Bold, Italic, Strikethrough, Highlight, Code, Quote, Comment, Insert link, Bullets, Numbers, Checkbox, Indent, Unindent, Configure. A scrolling pill above the keyboard | done (2026-11-22): Settings › Toolbars › Mobile toolbar, an ordered list (↑ ↓ ×, "+ Add command…" among the commands with an icon that a tap runs), Obsidian's list at first but for Tag and Attachment (no command writes a `#`; Add Attachment needs the computer's file dialog); the bar's last button opens the list (`appearance.setMobileToolbar`). Rows moved by buttons, not dragged | M | done |
 | M5 | Full screen while reading | Interface › *Full screen* (on): the top and bottom bars hide when scrolling down | absent on mobile | S | 2 |
 | M6 | Back twice to quit | A toast "Press Back again to exit" | done (2026-11-22): the first press shows the notice (a pill over the top, the style tree's `notice`), a second within 2 seconds quits | S | done |
@@ -51,7 +51,7 @@ Status: open unless said.
 | M37 | Graph time-lapse | Obsidian has it: a command and an *Animate* button | the inventory called it beyond Obsidian: corrected | S (doc) | done |
 | M38 | Slow startup alert | General › Advanced (off) | absent | S | 3 |
 | M39 | Deleted files on mobile | `.trash` (default) / Delete permanently | hide "system trash" on Android | S | 3 |
-| M40 | Mobile commands | Toggle keyboard, Focus on editor, Configure quick action, Configure mobile toolbar, Share | Configure mobile toolbar done (2026-11-22: `appearance.setMobileToolbar` without items opens the list); the others absent | S | 2 |
+| M40 | Mobile commands | Toggle keyboard, Focus on editor, Configure quick action, Configure mobile toolbar, Share | Configure mobile toolbar and Configure quick action done (2026-11-22: `appearance.setMobileToolbar` and `appearance.setQuickAction` without parameters open their setting); the others absent | S | 2 |
 | M41 | A plugin turned on adds its ribbon button | Unique note, recorder, workspaces, random note | to check | S | 3 |
 | M42 | Side panels by a swipe (owner's request, 2026-11-22) | A finger swiped right over the note opens the left drawer, left the right one; swiped back, it closes (see *Mobile ergonomics* 3) | done (2026-11-22): a finger swiped 60 points sideways over a note (or an empty tab) pulls the panel on the side it comes from, or pushes away the one on the side it goes to; an open drawer closes swiped back, over it or beside it. On Android and on a computer's touch screen (the docked panels; not swiped from a docked panel, whose files a finger drags into a note). Up or down first, it scrolls; two fingers, it is a pinch; not over a canvas or a graph, which pan. A finger on a computer's touch screen now scrolls the note instead of selecting, as on a phone | M | done |
 

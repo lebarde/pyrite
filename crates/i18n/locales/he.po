@@ -5048,3 +5048,19 @@ msgstr "חיפוש פקודה…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ הוספת פקודה…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "הגדרת פעולה מהירה"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "פעולה מהירה"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "בטלפון, משיכת הפתק למטה מתחילתו מפעילה פקודה זו"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "בחירת פקודה אחרת…"

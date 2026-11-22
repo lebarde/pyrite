@@ -5055,3 +5055,19 @@ msgstr "ბრძანების პოვნა…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ ბრძანების დამატება…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "სწრაფი მოქმედების მორგება"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "სწრაფი მოქმედება"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "ტელეფონზე ჩანაწერის დასაწყისიდან ქვემოთ ჩამოწევა ამ ბრძანებას უშვებს"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "სხვა ბრძანების არჩევა…"

@@ -5052,3 +5052,19 @@ msgstr "Find en kommando…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Tilføj kommando…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfigurer hurtighandling"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Hurtighandling"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "På en telefon kører denne kommando, når noten trækkes ned fra toppen"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Vælg en anden kommando…"

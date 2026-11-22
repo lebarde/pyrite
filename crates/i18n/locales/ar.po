@@ -5066,3 +5066,19 @@ msgstr "البحث عن أمر…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ إضافة أمر…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "تهيئة الإجراء السريع"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "إجراء سريع"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "على الهاتف، سحب الملاحظة إلى الأسفل من بدايتها يشغّل هذا الأمر"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "اختيار أمر آخر…"

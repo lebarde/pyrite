@@ -600,16 +600,24 @@ impl App {
     }
 
     /// A finger swiped sideways (#35, M42): toward the right it pushes the right side panel
-    /// away, else pulls the left one out; toward the left, the other way round. Read before
+    /// away, else pulls the left one out; toward the left, the other way round. Pulled down
+    /// over a note at its top, it runs the quick action (M3). Read before
     /// anything is drawn, where it started at the last frame (`Swipe::rooms`, filled again
     /// while drawing: notes, and an open drawer; not a docked panel, whose files a finger drags
     /// sideways into a note). Not in Focus Mode, or over a dialog.
     fn swipe(&mut self, ctx: &egui::Context) {
         let toward = ctx.input(|i| self.swipe.read(&i.events));
         self.swipe.rooms.clear();
+        self.swipe.pull_room = None;
         self.editor.finger_down = self.swipe.finger_down();
         let Some(toward) = toward else { return };
         if self.session.focus_mode() || self.dialog_open() {
+            return;
+        }
+        if toward == crate::swipe::Toward::Down {
+            // The quick action (#35, M3): what the user chose, the palette at first.
+            let id = self.session.appearance.quick_action.clone();
+            self.run(&id, json!({}));
             return;
         }
         // A drawer's file row the finger started to drag, sideways: it was a swipe.

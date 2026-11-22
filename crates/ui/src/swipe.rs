@@ -2,6 +2,8 @@
 //! it pulls the left side panel out; swiped left, the right one; swiped back, it pushes the
 //! open one away. On a phone the panels are drawers; on a computer's touch screen, docked.
 //!
+//! Pulled down over a note shown from its top, it runs the quick action (#35, M3), as Obsidian's.
+//!
 //! Only a finger counts (egui's touch events, which a mouse never sends), and only one: two are
 //! a pinch. A finger that goes up or down first scrolls, and the swipe is off until it lifts.
 
@@ -11,22 +13,29 @@ use egui::{Event, Pos2, Rect, TouchId, TouchPhase};
 const DISTANCE: f32 = 60.0;
 /// How far it may stray up or down before that: farther, it scrolls.
 const DRIFT: f32 = 30.0;
+/// How far a finger pulls a note down before the quick action runs, in points.
+const PULL: f32 = 80.0;
 
 /// Which way the finger went, on the screen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Toward {
     Left,
     Right,
+    /// Pulled down over a note at its top.
+    Down,
 }
 
 /// The fingers on the screen, and the one that may still be a swipe.
 #[derive(Default)]
 pub(crate) struct Swipe {
     down: Vec<TouchId>,
-    track: Option<(TouchId, Pos2)>,
+    /// The finger, where it started, and whether it may pull the note down.
+    track: Option<(TouchId, Pos2, bool)>,
     /// Where a swipe may start (a note, a side panel; not a canvas or a graph, which a finger
     /// pans): drawn at a frame, read at the next one's touches.
     pub rooms: Vec<Rect>,
+    /// Where a pull down may start: the note, when it shows from its top (last frame's).
+    pub pull_room: Option<Rect>,
 }
 
 impl Swipe {
@@ -40,15 +49,21 @@ impl Swipe {
                     self.down.retain(|d| *d != id);
                     self.down.push(id);
                     let alone = self.down.len() == 1;
-                    self.track = (alone && self.rooms.iter().any(|r| r.contains(pos))).then_some((id, pos));
+                    let pulls = self.pull_room.is_some_and(|r| r.contains(pos));
+                    self.track = (alone && self.rooms.iter().any(|r| r.contains(pos))).then_some((id, pos, pulls));
                 }
                 TouchPhase::Move => {
-                    let Some((tracked, from)) = self.track else { continue };
+                    let Some((tracked, from, pulls)) = self.track else { continue };
                     if tracked != id {
                         continue;
                     }
                     let d = pos - from;
-                    if d.y.abs() > DRIFT {
+                    if pulls && d.y > DRIFT && d.x.abs() <= DRIFT {
+                        if d.y >= PULL {
+                            self.track = None;
+                            swiped = Some(Toward::Down);
+                        }
+                    } else if d.y.abs() > DRIFT {
                         self.track = None;
                     } else if d.x.abs() >= DISTANCE {
                         self.track = None;
@@ -57,7 +72,7 @@ impl Swipe {
                 }
                 TouchPhase::End | TouchPhase::Cancel => {
                     self.down.retain(|d| *d != id);
-                    if self.track.is_some_and(|(t, _)| t == id) {
+                    if self.track.is_some_and(|(t, _, _)| t == id) {
                         self.track = None;
                     }
                 }
@@ -81,6 +96,7 @@ pub(crate) fn panels(toward: Toward, (left, right): (bool, bool)) -> Option<(boo
     let (ahead, behind, ahead_is_left) = match toward {
         Toward::Right => (right, left, false),
         Toward::Left => (left, right, true),
+        Toward::Down => return None,
     };
     if ahead {
         Some((ahead_is_left, false))
@@ -129,6 +145,22 @@ mod tests {
         s.read(&[touch(1, TouchPhase::End, 0.0, 0.0), touch(2, TouchPhase::End, 0.0, 0.0)]);
         s.read(&[touch(3, TouchPhase::Start, 500.0, 300.0)]);
         assert_eq!(s.read(&[touch(3, TouchPhase::Move, 600.0, 300.0)]), None, "outside the rooms");
+    }
+
+    #[test]
+    fn a_note_at_its_top_is_pulled_down() {
+        let mut s = swipe();
+        s.pull_room = Some(Rect::from_min_max(pos2(0.0, 100.0), pos2(400.0, 800.0)));
+        s.read(&[touch(1, TouchPhase::Start, 200.0, 200.0), touch(1, TouchPhase::Move, 205.0, 250.0)]);
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 210.0, 290.0)]), Some(Toward::Down));
+        s.read(&[touch(1, TouchPhase::End, 210.0, 290.0)]);
+        // Sideways on the way, it is neither.
+        s.read(&[touch(2, TouchPhase::Start, 200.0, 200.0), touch(2, TouchPhase::Move, 205.0, 250.0)]);
+        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 260.0, 300.0)]), None);
+        s.read(&[touch(2, TouchPhase::End, 0.0, 0.0)]);
+        // Scrolled down (no pull room there), it scrolls.
+        s.read(&[touch(3, TouchPhase::Start, 200.0, 50.0)]);
+        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 200.0, 150.0)]), None);
     }
 
     #[test]

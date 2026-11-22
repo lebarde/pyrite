@@ -5077,3 +5077,19 @@ msgstr "Aimsigh ordú…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Cuir ordú leis…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Cumraigh an gníomh tapa"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Gníomh tapa"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Ar fhón, ritheann an t-ordú seo nuair a tharraingítear an nóta síos óna thús"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Roghnaigh ordú eile…"

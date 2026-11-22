@@ -5059,3 +5059,19 @@ msgstr "Parancs keresése…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Parancs hozzáadása…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Gyorsművelet beállítása"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Gyorsművelet"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Telefonon a jegyzet elejétől lefelé húzása ezt a parancsot futtatja"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Másik parancs választása…"

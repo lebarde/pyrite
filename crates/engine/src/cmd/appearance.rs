@@ -40,6 +40,13 @@ params! {
 }
 
 params! {
+    pub struct SetQuickAction {
+        /// The command; default: as it is (the window opens the settings at it).
+        command: Option<String>,
+    }
+}
+
+params! {
     pub struct SetScheme {
         scheme: SchemeMode,
     }
@@ -388,6 +395,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the phone's toolbar over the keyboard, left to right (a narrow window's formatting bar): `items`, command ids among `all`, which the answer lists (those with an icon that need nothing more, or ask for it). Without `items`, the answer only; the window opens the settings at the list")
             .example(r#"{"items": ["edit.undo", "edit.redo", "format.bold", "format.italic"]}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setQuickAction", "Configure Quick Action", "Settings › Toolbars", set_quick_action)
+            .shows(Shows::SettingsAt("quickAction"))
+            .note("what pulling the note down from its top runs, on a touch screen (the command palette at first): `command`, a command the palette offers that needs nothing more, or asks for it. Without `command`, the answer only; the window opens the settings at it")
+            .example(r#"{"command": "nav.quickSwitcher"}"#)
+            .keeps_document(),
         CommandSpec::new("workspace.setPinnedCommands", "Pinned Commands", "Settings › Command palette", set_pinned_commands)
             .shows(Shows::SettingsAt("pinnedCommands"))
             .note("the commands the palette lists first, in order, before the recent ones: `items`, command ids the palette offers. Without `items`, the answer only; the window opens the settings at the list")
@@ -541,6 +553,19 @@ fn set_mobile_toolbar(s: &mut Session, v: SetCommands) -> CmdResult {
     let all: Vec<&str> = s.registry().all().iter().filter(|spec| fits_toolbar(spec)).map(|spec| spec.id).collect();
     let answer = json!({"items": s.appearance.toolbar_items, "all": all});
     if v.items.is_none() { Ok(answer) } else { done(s, answer) }
+}
+
+/// Whether a command can be the quick action: the palette offers it, and it needs nothing
+/// more (or asks for it).
+pub fn fits_quick_action(spec: &CommandSpec) -> bool {
+    spec.palette && ((spec.check)(&json!({})).is_ok() || spec.shows.is_some())
+}
+
+fn set_quick_action(s: &mut Session, v: SetQuickAction) -> CmdResult {
+    let Some(id) = &v.command else { return Ok(json!({"command": s.appearance.quick_action})) };
+    check_commands(s, std::slice::from_ref(id), fits_quick_action)?;
+    s.appearance.quick_action = id.clone();
+    done(s, json!({"command": id}))
 }
 
 fn set_pinned_commands(s: &mut Session, v: SetCommands) -> CmdResult {

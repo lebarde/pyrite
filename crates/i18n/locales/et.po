@@ -5054,3 +5054,19 @@ msgstr "Leia käsk…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Lisa käsk…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Seadista kiirtoiming"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Kiirtoiming"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Telefonis käivitab märkme algusest alla tõmbamine selle käsu"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Vali teine käsk…"

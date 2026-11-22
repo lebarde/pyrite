@@ -5063,3 +5063,19 @@ msgstr "Găsește o comandă…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Adaugă o comandă…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Configurează acțiunea rapidă"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Acțiune rapidă"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Pe un telefon, tragerea notei în jos de la începutul ei rulează această comandă"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Alege altă comandă…"

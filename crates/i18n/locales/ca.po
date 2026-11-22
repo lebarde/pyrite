@@ -5060,3 +5060,19 @@ msgstr "Cerca una ordre…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Afegeix una ordre…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Configura l'acció ràpida"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Acció ràpida"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "En un telèfon, estirar la nota cap avall des del seu inici executa aquesta ordre"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Tria una altra ordre…"

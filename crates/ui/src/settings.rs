@@ -346,7 +346,7 @@ fn setting(
 const CHOICES_SHOWN: usize = 12;
 
 /// An ordered list of commands (`kind: "commands"`): a row each, moved up or down or removed;
-/// under it, a command to add, found by its name. Each change runs the setting's command with
+/// under it, a command to add, found by its name. `single`: one command, chosen again. Each change runs the setting's command with
 /// the whole list.
 fn commands(
     ui: &mut egui::Ui,
@@ -367,6 +367,8 @@ fn commands(
         .flatten()
         .map(|e| (at(e, "id").as_str().unwrap_or("").to_string(), label_of(e)))
         .collect();
+    // One command, chosen again (the quick action): no arrows, no ×.
+    let single = at(set, "single").as_bool() == Some(true);
     let mut changed: Option<Vec<String>> = None;
     let side = look.target(22.0);
     let context = pyrite_engine::style::Node::new("toolbar");
@@ -376,6 +378,9 @@ fn commands(
             let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(16.0), egui::Sense::hover());
             crate::icons::paint(pyrite_engine::icons::for_command(cmd), ui.painter(), rect, ui.visuals().text_color());
             ui.label(label);
+            if single {
+                return;
+            }
             ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 let button = |icon, tip| crate::button::IconButton::new(context, icon, tip, side);
                 let at_list = list.iter().position(|l| l == cmd);
@@ -422,7 +427,7 @@ fn commands(
                 }
             }
             if let Some(cmd) = picked {
-                let mut l = list.clone();
+                let mut l = if single { Vec::new() } else { list.clone() };
                 l.push(cmd);
                 changed = Some(l);
                 dialog.adding = None;
@@ -433,12 +438,15 @@ fn commands(
         // Nothing left to add (the ribbon, all its buttons shown): no button.
         _ if at(set, "choices").as_array().is_none_or(Vec::is_empty) => {}
         _ => {
-            if ui.button(tr("+ Add command…")).clicked() {
+            let add = if single { tr("Choose another command…") } else { tr("+ Add command…") };
+            if ui.button(add).clicked() {
                 dialog.adding = Some((id, String::new()));
             }
         }
     }
-    if let Some(list) = changed {
-        runs.push((command, json!({ param: list })));
+    match changed {
+        Some(list) if single => runs.push((command, json!({ param: list.first() }))),
+        Some(list) => runs.push((command, json!({ param: list }))),
+        None => {}
     }
 }

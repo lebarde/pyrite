@@ -5066,3 +5066,19 @@ msgstr "Poišči ukaz…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Dodaj ukaz…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Nastavi hitro dejanje"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Hitro dejanje"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Na telefonu poteg zapiska navzdol z njegovega začetka zažene ta ukaz"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Izberi drug ukaz…"

@@ -775,6 +775,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setRibbon" => "sidebar-left",
         "appearance.setMobileToolbar" => "settings",
         "workspace.setPinnedCommands" => "pin",
+        "appearance.setQuickAction" => "chevrons-down",
         "appearance.setFrame" => "window-maximize",
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",

@@ -5063,3 +5063,19 @@ msgstr "Maghanap ng command…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Magdagdag ng command…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "I-configure ang mabilis na aksyon"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Mabilis na aksyon"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Sa telepono, ang paghila pababa sa tala mula sa simula nito ay nagpapatakbo ng command na ito"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Pumili ng ibang command…"

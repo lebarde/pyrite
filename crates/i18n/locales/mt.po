@@ -5071,3 +5071,19 @@ msgstr "Sib kmand…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Żid kmand…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Ikkonfigura l-azzjoni rapida"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Azzjoni rapida"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Fuq telefon, meta tiġbed in-nota 'l isfel mill-bidu tagħha jaħdem dan il-kmand"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Agħżel kmand ieħor…"

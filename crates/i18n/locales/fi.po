@@ -5061,3 +5061,19 @@ msgstr "Etsi komento…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Lisää komento…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Määritä pikatoiminto"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Pikatoiminto"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Puhelimessa muistiinpanon vetäminen alas alusta suorittaa tämän komennon"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Valitse toinen komento…"

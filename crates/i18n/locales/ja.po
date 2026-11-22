@@ -5039,3 +5039,19 @@ msgstr "コマンドを検索…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ コマンドを追加…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "クイックアクションを設定"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "クイックアクション"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "スマートフォンでノートを先頭から下に引くと、このコマンドが実行されます"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "別のコマンドを選ぶ…"

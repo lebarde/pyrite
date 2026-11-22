@@ -4978,6 +4978,43 @@ fn a_swipe_opens_and_closes_the_side_panels() {
     let _ = std::fs::remove_dir_all(&dir2);
 }
 
+/// A finger dragged from `from` by `dy` down, in steps.
+fn pull(h: &mut Harness<'static, App>, from: egui::Pos2, dy: f32) {
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(0),
+        id: egui::TouchId(8),
+        phase,
+        pos,
+        force: None,
+    };
+    h.event(touch(egui::TouchPhase::Start, from));
+    h.run();
+    for step in 1..=4 {
+        h.event(touch(egui::TouchPhase::Move, from + egui::vec2(0.0, dy * step as f32 / 4.0)));
+        h.run();
+    }
+    h.event(touch(egui::TouchPhase::End, from + egui::vec2(0.0, dy)));
+    h.run();
+}
+
+/// A note pulled down from its top runs the quick action (#35, M3), as in Obsidian on a phone:
+/// the command palette at first, else the command chosen.
+#[test]
+fn a_note_pulled_down_runs_the_quick_action() {
+    let (dir, mut s) = vault("pull");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    pull(&mut h, egui::pos2(200.0, 300.0), 120.0);
+    assert!(h.state().palette.as_ref().is_some_and(|p| !p.notes), "the palette");
+    h.key_press(Key::Escape);
+    h.run();
+    h.state_mut().session.run("appearance.setQuickAction", &json!({"command": "nav.quickSwitcher"})).unwrap();
+    pull(&mut h, egui::pos2(200.0, 300.0), 120.0);
+    assert!(h.state().palette.as_ref().is_some_and(|p| p.notes), "the Quick Switcher");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The system's Back button (a phone's, #32), as Obsidian's: it closes what is open over the
 /// note (a drawer, the palette), else goes back in the tab, else leaves the app once pressed
 /// twice (#35, M6: the first press says so in a notice).

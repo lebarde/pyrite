@@ -5057,3 +5057,19 @@ msgstr "Atopar unha orde…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Engadir orde…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Configurar a acción rápida"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Acción rápida"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Nun teléfono, tirar da nota cara abaixo desde o seu inicio executa esta orde"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Escoller outra orde…"

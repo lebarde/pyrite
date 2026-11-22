@@ -5063,3 +5063,19 @@ msgstr "Pronađi naredbu…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Dodaj naredbu…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Konfiguriraj brzu radnju"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Brza radnja"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Na telefonu povlačenje bilješke prema dolje s njezina početka pokreće ovu naredbu"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Odaberi drugu naredbu…"

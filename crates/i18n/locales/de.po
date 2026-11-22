@@ -5163,3 +5163,19 @@ msgstr "Befehl suchen…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Befehl hinzufügen…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Schnellaktion konfigurieren"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Schnellaktion"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Auf einem Telefon führt das Herunterziehen der Notiz von ihrem Anfang diesen Befehl aus"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Anderen Befehl wählen…"

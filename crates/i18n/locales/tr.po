@@ -5055,3 +5055,19 @@ msgstr "Komut bul…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Komut ekle…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Hızlı eylemi yapılandır"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Hızlı eylem"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Telefonda notu başından aşağı çekmek bu komutu çalıştırır"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Başka bir komut seç…"

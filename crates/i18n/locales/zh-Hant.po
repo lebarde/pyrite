@@ -5037,3 +5037,19 @@ msgstr "尋找命令…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ 新增命令…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "設定快速動作"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "快速動作"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "在手機上，從筆記頂端向下拉會執行此命令"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "選擇其他命令…"

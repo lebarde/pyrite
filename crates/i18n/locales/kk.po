@@ -5056,3 +5056,19 @@ msgstr "Команданы табу…"
 #: crates/ui
 msgid "+ Add command…"
 msgstr "+ Команда қосу…"
+
+#: crates/ui
+msgid "Configure Quick Action"
+msgstr "Жылдам әрекетті баптау"
+
+#: crates/ui
+msgid "Quick action"
+msgstr "Жылдам әрекет"
+
+#: crates/ui
+msgid "On a phone, pulling the note down from its top runs this command"
+msgstr "Телефонда жазбаны басынан төмен тартқанда осы команда орындалады"
+
+#: crates/ui
+msgid "Choose another command…"
+msgstr "Басқа команданы таңдау…"

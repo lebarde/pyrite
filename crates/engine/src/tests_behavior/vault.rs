@@ -349,6 +349,10 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 // A list of commands takes one of its choices more, then what it was.
                 // A list of commands takes one of its choices more (or one less, full), then
                 // what it was.
+                // One command (the quick action): another, then the one it was.
+                "commands" if set["single"] == json!(true) => {
+                    vec![json!({ param: set["choices"][0]["id"] }), json!({ param: set["value"][0] })]
+                }
                 "commands" => {
                     let mut other = set["value"].as_array().unwrap().clone();
                     match set["choices"].as_array().unwrap().first() {
@@ -1065,9 +1069,10 @@ fn the_ribbon_is_shown_hidden_and_its_buttons_chosen() {
 }
 
 /// The phone's toolbar and the palette's pinned commands (#35, M4, M15), as Obsidian's: ordered
-/// lists of commands, saved with the vault; the toolbar takes the commands a tap runs.
+/// lists of commands, saved with the vault; the toolbar takes the commands a tap runs. The quick
+/// action (M3) is one command.
 #[test]
-fn the_mobile_toolbar_and_the_pinned_commands_are_lists_of_commands() {
+fn the_mobile_toolbar_pinned_commands_and_quick_action_are_commands_to_choose() {
     let (dir, mut s) = temp_vault("command-lists");
     let r = s.run("appearance.setMobileToolbar", &json!({})).unwrap();
     assert_eq!(r["items"], json!(crate::appearance::MOBILE_TOOLBAR));
@@ -1085,8 +1090,13 @@ fn the_mobile_toolbar_and_the_pinned_commands_are_lists_of_commands() {
     assert_eq!(s.run("workspace.setPinnedCommands", &json!({})).unwrap()["items"], json!([]));
     s.run("workspace.setPinnedCommands", &json!({"items": ["graph.open", "file.new"]})).unwrap();
     assert!(s.run("workspace.setPinnedCommands", &json!({"items": [hidden]})).is_err());
+    // The quick action: the palette at first, any command a tap runs.
+    assert_eq!(s.run("appearance.setQuickAction", &json!({})).unwrap()["command"], json!("workspace.commandPalette"));
+    s.run("appearance.setQuickAction", &json!({"command": "nav.quickSwitcher"})).unwrap();
+    assert!(s.run("appearance.setQuickAction", &json!({"command": hidden})).is_err());
     let mut t = Session::new(Document::new());
     t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.quick_action, "nav.quickSwitcher");
     assert_eq!(t.appearance.toolbar_items, ["format.bold", "edit.undo"]);
     assert_eq!(t.appearance.pinned_commands, ["graph.open", "file.new"]);
     let _ = std::fs::remove_dir_all(&dir);

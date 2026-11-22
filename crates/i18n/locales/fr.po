@@ -4876,3 +4876,15 @@ msgstr "Fenêtre translucide"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Les barres et les panneaux latéraux laissent voir le bureau. Prend effet au prochain démarrage de Pyrite, sur un bureau qui compose les fenêtres"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Déplacer l’onglet dans une nouvelle fenêtre"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Ouvrir dans une nouvelle fenêtre"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Fenêtres"

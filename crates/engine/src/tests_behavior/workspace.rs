@@ -1078,3 +1078,55 @@ fn each_tab_keeps_its_view_and_new_ones_take_the_default() {
     assert_eq!(s.appearance.mode, Mode::Reading, "a split's new tab too");
     assert!(s.run("editor.setDefaultMode", &json!({"mode": "nope"})).is_err());
 }
+
+/// Obsidian's windows of their own: a tab moved to a new window, a note opened in one; going
+/// from window to window by the tabs; the last tab of a window closed, the window goes; a
+/// window closed, its tabs come back to the main one. Every tab stays listed.
+#[test]
+fn tabs_go_to_windows_of_their_own_and_come_back() {
+    let (dir, mut s) = temp_vault("windows");
+    for n in ["A", "B", "C"] {
+        std::fs::write(dir.join(format!("{n}.md")), n).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    assert!(s.run("workspace.closeWindow", &json!({})).is_err(), "no other window");
+    let w = s.run("workspace.moveToWindow", &json!({})).unwrap()["window"].as_u64().unwrap();
+    assert_ne!(w, crate::windows::MAIN);
+    assert_eq!(s.active_window(), w);
+    assert_eq!(tab_titles(&s), ["A", "B"], "every tab stays listed");
+    assert_eq!(s.window_panes(crate::windows::MAIN).unwrap().order().len(), 1);
+    // A note opened in another window: three windows.
+    let r = s.run("workspace.openInWindow", &json!({"path": "C.md"})).unwrap();
+    let w2 = r["window"].as_u64().unwrap();
+    assert_eq!(s.other_windows(), [w, w2]);
+    assert_eq!(s.tab.doc.title, "C");
+    // Going to a tab of the main window makes it the active window; edits go to that tab.
+    s.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    assert_eq!((s.active_window(), s.tab.doc.title.as_str()), (crate::windows::MAIN, "A"));
+    s.run("workspace.goToTab", &json!({"index": 1})).unwrap();
+    assert_eq!((s.active_window(), s.tab.doc.title.as_str()), (w, "B"));
+    // A new tab opens in the active window.
+    s.run("workspace.newTab", &json!({})).unwrap();
+    assert_eq!(s.window_panes(w).unwrap().order().len(), 2);
+    // Its last tab closed, a window goes; the main window takes the focus.
+    s.run("workspace.goToTab", &json!({"index": 3})).unwrap();
+    assert_eq!(s.active_window(), w2);
+    s.run("workspace.closeTab", &json!({})).unwrap();
+    assert_eq!(s.other_windows(), [w]);
+    assert_eq!(s.active_window(), crate::windows::MAIN);
+    // A window closed: its tabs come back to the main one, nothing lost.
+    s.run("workspace.closeWindow", &json!({"window": w})).unwrap();
+    assert!(s.other_windows().is_empty());
+    assert_eq!(s.tab_count(), 3);
+    assert_eq!(s.window_panes(crate::windows::MAIN).unwrap().order().len(), 3);
+    assert!(s.run("workspace.closeWindow", &json!({"window": 0})).is_err());
+    // The main window's only tab moved: it gets a new, empty one.
+    s.run("workspace.closeOtherTabs", &json!({})).unwrap();
+    s.run("workspace.moveToWindow", &json!({})).unwrap();
+    assert_eq!(s.tab_count(), 2);
+    let r = s.run("workspace.windows", &json!({})).unwrap();
+    assert_eq!(r["windows"].as_array().map(Vec::len), Some(2));
+    let _ = std::fs::remove_dir_all(&dir);
+}

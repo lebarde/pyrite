@@ -4770,3 +4770,15 @@ msgstr "Yarışəffaf pəncərə"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Zolaqlar və yan panellər masaüstünü göstərir. Pyrite yenidən başlayanda, pəncərələri birləşdirən masaüstündə qüvvəyə minir"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Cari vərəqi yeni pəncərəyə köçür"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Yeni pəncərədə aç"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Pəncərələr"

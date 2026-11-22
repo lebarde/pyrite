@@ -5492,3 +5492,38 @@ fn a_core_plugin_turned_off_turns_its_buttons_off() {
     assert!(h.state().session.tab.canvas.is_some());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A tab moved to a window of its own: the window shows it with its tab bar, the main window
+/// keeps the others; going to a tab of either window makes it active, a click too; the
+/// window closed, its tab comes back to the main window.
+#[test]
+fn a_tab_goes_to_a_window_of_its_own() {
+    let (dir, s) = open_tabs("windows", &["WinA", "WinB"]);
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().session.run("workspace.moveToWindow", &json!({})).unwrap();
+    h.run();
+    h.run();
+    let window = h.state().session.active_window();
+    assert_ne!(window, pyrite_engine::windows::MAIN);
+    let main = h.state().main_panes().order();
+    let win_b = h.state().session.tab_id();
+    assert!(!main.contains(&win_b), "WinB left the main window");
+    // Each window paints its tab: WinA in the main title bar, WinB in its own window's bar.
+    assert!(h.query_by_label("Close WinA").is_some());
+    assert!(h.query_by_label("Close WinB").is_some());
+    // (Drawn inside the main window here, the other window covers its title bar.)
+    h.state_mut().session.run("workspace.goToTab", &json!({"index": 0})).unwrap();
+    h.run();
+    assert_eq!(h.state().session.active_window(), pyrite_engine::windows::MAIN);
+    assert_ne!(h.state().session.tab_id(), win_b);
+    top_most(&h, "WinB").click();
+    h.run();
+    assert_eq!((h.state().session.active_window(), h.state().session.tab_id()), (window, win_b));
+    h.state_mut().session.run("workspace.closeWindow", &json!({})).unwrap();
+    h.run();
+    assert!(h.state().session.other_windows().is_empty());
+    assert_eq!(h.state().main_panes().order().len(), 2);
+    assert_eq!(h.state().session.tab_id(), win_b, "the active tab stays active");
+    let _ = std::fs::remove_dir_all(&dir);
+}

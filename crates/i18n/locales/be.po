@@ -4775,3 +4775,15 @@ msgstr "Паўпразрыстае акно"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Панэлі і бакавыя панэлі прапускаюць працоўны стол. Дзейнічае пасля перазапуску Pyrite на працоўным стале з кампазітарам"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Перанесці ўкладку ў новае акно"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Адкрыць у новым акне"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Вокны"

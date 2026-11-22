@@ -4774,3 +4774,15 @@ msgstr "Hálfgagnsær gluggi"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Stikurnar og hliðarspjöldin hleypa skjáborðinu í gegn. Tekur gildi þegar Pyrite ræsist aftur, á skjáborði sem samsetur glugga"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Færa núverandi flipa í nýjan glugga"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Opna í nýjum glugga"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Gluggar"

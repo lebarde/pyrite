@@ -4775,3 +4775,15 @@ msgstr "Напівпрозоре вікно"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Смуги та бічні панелі пропускають робочий стіл. Діє після перезапуску Pyrite на робочому столі з композитингом вікон"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Перемістити вкладку в нове вікно"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Відкрити в новому вікні"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Вікна"

@@ -68,6 +68,7 @@ mod palette;
 mod panes;
 mod preview;
 pub mod table_picker;
+mod windows;
 
 use dialogs::{History, Rename};
 pub use keys::shortcut_name;
@@ -828,7 +829,7 @@ impl App {
     fn tab_drop(&mut self, ctx: &egui::Context) {
         let Some((id, title)) = self.drops.dragging.clone() else { return };
         let Some(pos) = ctx.pointer_latest_pos() else { return };
-        let from = self.session.panes().pane_of(id).cloned();
+        let from = self.main_panes().pane_of(id).cloned();
         let alone = |pane: u64| from.as_ref().is_some_and(|p| p.id == pane && p.tabs.len() == 1);
         // Beside itself, a pane's only tab has nowhere to go.
         let target = self.drops.target(pos).filter(|(at, _)| !matches!(at, tabs::DropAt::Beside(p, _) if alone(*p)));

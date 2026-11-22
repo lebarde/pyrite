@@ -4774,3 +4774,15 @@ msgstr "نافذة شفافة جزئيًا"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "تُظهر الأشرطة واللوحات الجانبية سطح المكتب من خلالها. يسري عند تشغيل Pyrite من جديد، على سطح مكتب يركّب النوافذ"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "نقل اللسان الحالي إلى نافذة جديدة"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "فتح في نافذة جديدة"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "النوافذ"

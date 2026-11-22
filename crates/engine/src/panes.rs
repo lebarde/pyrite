@@ -374,6 +374,13 @@ impl Layout {
         self.root.forget_sizes();
     }
 
+    /// One pane holding `tab`, its pane ids counted from `first` (another window's panes
+    /// never take the ids of the main window's).
+    pub fn numbered_from(tab: u64, first: u64) -> Layout {
+        let pane = Pane { id: first, tabs: vec![tab], shown: tab, stacked: false };
+        Layout { root: PaneNode::Pane(pane), focus: first, next_pane: first }
+    }
+
     /// One pane holding `tab`.
     pub fn new(tab: u64) -> Layout {
         let pane = Pane { id: 1, tabs: vec![tab], shown: tab, stacked: false };

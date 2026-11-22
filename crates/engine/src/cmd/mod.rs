@@ -54,6 +54,7 @@ pub mod table;
 pub mod text;
 pub mod tools;
 pub mod uri;
+pub mod windows;
 pub mod workspace;
 
 use crate::{Registry, Session};
@@ -104,6 +105,7 @@ pub fn registry() -> Registry {
     v.extend(about::specs());
     v.extend(dated::specs());
     v.extend(workspace::specs());
+    v.extend(windows::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());
     v.extend(hotkeys::specs());

@@ -4767,3 +4767,15 @@ msgstr "Tetingkap lut cahaya"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Bar dan panel sisi memperlihatkan desktop. Berkuat kuasa apabila Pyrite dimulakan semula, pada desktop yang menggubah tetingkap"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Alihkan tab semasa ke tetingkap baharu"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Buka dalam tetingkap baharu"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Tetingkap"

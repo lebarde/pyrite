@@ -4775,3 +4775,15 @@ msgstr "Priesvitné okno"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Lišty a bočné panely prepúšťajú plochu. Prejaví sa po novom spustení Pyrite na ploche, ktorá skladá okná"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Presunúť aktuálnu kartu do nového okna"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Otvoriť v novom okne"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Okná"

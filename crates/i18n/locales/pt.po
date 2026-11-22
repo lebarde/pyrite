@@ -4871,3 +4871,15 @@ msgstr "Janela translúcida"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "As barras e os painéis laterais deixam ver o ambiente de trabalho. Tem efeito quando o Pyrite voltar a iniciar, num ambiente que compõe as janelas"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Mover o separador atual para uma nova janela"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Abrir numa nova janela"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Janelas"

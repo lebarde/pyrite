@@ -4775,3 +4775,15 @@ msgstr "Áttetsző ablak"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "A sávok és az oldalpanelek átengedik az asztalt. Akkor lép életbe, amikor a Pyrite újraindul, ablakokat komponáló asztalon"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Aktuális lap áthelyezése új ablakba"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Megnyitás új ablakban"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Ablakok"

@@ -4777,3 +4777,15 @@ msgstr "Permatomas langas"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Juostos ir šoniniai skydeliai praleidžia darbalaukį. Įsigalioja kitą kartą paleidus Pyrite, darbalaukyje, kuris komponuoja langus"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Perkelti dabartinę kortelę į naują langą"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Atverti naujame lange"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Langai"

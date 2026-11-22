@@ -107,6 +107,7 @@ impl App {
             self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
         }
         self.windows(&ctx);
+        self.separate_windows(&ctx);
         if std::mem::take(&mut self.session.choose_vault) {
             self.browse(None);
         }
@@ -563,12 +564,24 @@ impl App {
                 (asks.graph, asks.empty) = self.active_pane(ui, ctx);
                 return;
             }
-            let layout = self.session.panes().clone();
+            let layout = self.main_panes();
             let mut pane = PaneAsks::default();
             self.pane_node(ui, ctx, &layout, &layout.root, &[], true, &mut pane);
-            self.pane_editors.retain(|id, _| layout.panes().iter().any(|p| p.id == *id && p.id != layout.focus));
+            // A pane's own editor, while it shows a tab that is not the active one (in any window).
+            let active = self.session.tab_id();
+            let kept: Vec<u64> = self
+                .session
+                .window_layouts()
+                .iter()
+                .flat_map(|(_, l)| l.panes())
+                .filter(|p| p.shown != active)
+                .map(|p| p.id)
+                .collect();
+            self.pane_editors.retain(|id, _| kept.contains(id));
             (asks.tab, asks.graph, asks.empty) = (pane.tab, pane.graph, pane.empty);
-            if let Some((split, sizes)) = pane.resize {
+            if let Some((split, sizes)) = pane.resize
+                && self.session.active_window() == pyrite_engine::windows::MAIN
+            {
                 self.run("workspace.resizeSplit", json!({"split": split, "sizes": sizes}));
             }
             if let Some(i) = pane.focus.and_then(|tab| self.session.tab_index(tab)) {

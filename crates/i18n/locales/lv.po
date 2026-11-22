@@ -4776,3 +4776,15 @@ msgstr "Caurspīdīgs logs"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Joslas un sānu paneļi ļauj redzēt darbvirsmu. Stājas spēkā, kad Pyrite tiek palaists no jauna, darbvirsmā, kas komponē logus"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Pārvietot pašreizējo cilni uz jaunu logu"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Atvērt jaunā logā"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Logi"

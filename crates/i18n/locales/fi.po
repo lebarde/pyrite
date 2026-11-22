@@ -4777,3 +4777,15 @@ msgstr "Läpikuultava ikkuna"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Palkit ja sivupaneelit päästävät työpöydän näkymään läpi. Tulee voimaan, kun Pyrite käynnistyy uudelleen, työpöydällä, joka koostaa ikkunat"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Siirrä nykyinen välilehti uuteen ikkunaan"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Avaa uudessa ikkunassa"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Ikkunat"

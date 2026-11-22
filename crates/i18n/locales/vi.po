@@ -4765,3 +4765,15 @@ msgstr "Cửa sổ trong mờ"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Các thanh và bảng bên để lộ màn hình nền. Có hiệu lực khi Pyrite khởi động lại, trên màn hình nền có ghép cửa sổ"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Chuyển thẻ hiện tại sang cửa sổ mới"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Mở trong cửa sổ mới"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Cửa sổ"

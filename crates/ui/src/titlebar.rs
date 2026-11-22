@@ -232,7 +232,7 @@ impl App {
         // The middle: the tabs of the panes along the top, each over its pane; on a narrow
         // window, the note's title and the list of tabs.
         let (lo, hi) = self.title_room(full);
-        let layout = self.session.panes().clone();
+        let layout = self.main_panes();
         let mut asked = None;
         if self.compact {
             asked = self.tab_list(ui, Rect::from_x_y_ranges(lo..=hi, full.y_range()));

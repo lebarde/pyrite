@@ -4755,3 +4755,15 @@ msgstr "半透明視窗"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "欄和側邊面板透出桌面。在支援視窗合成的桌面上，於 Pyrite 下次啟動時生效"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "將目前分頁移至新視窗"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "在新視窗中開啟"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "視窗"

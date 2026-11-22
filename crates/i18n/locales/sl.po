@@ -4778,3 +4778,15 @@ msgstr "Prosojno okno"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Vrstice in stranska podokna prepuščajo namizje. Velja ob naslednjem zagonu Pyrite, na namizju, ki sestavlja okna"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Premakni trenutni zavihek v novo okno"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Odpri v novem oknu"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Okna"

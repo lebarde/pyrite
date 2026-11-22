@@ -4777,3 +4777,15 @@ msgstr "Полупрозрачен прозорец"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Лентите и страничните панели пропускат работния плот. Влиза в сила при следващото стартиране на Pyrite, на работен плот с композиране на прозорците"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Преместване на текущия раздел в нов прозорец"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Отваряне в нов прозорец"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Прозорци"

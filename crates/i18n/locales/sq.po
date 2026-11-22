@@ -4774,3 +4774,15 @@ msgstr "Dritare gjysmë e tejdukshme"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Shiritat dhe panelet anësore lënë të duket desktopi. Hyn në fuqi kur Pyrite niset sërish, në një desktop që kompozon dritaret"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Zhvendos skedën aktuale në një dritare të re"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Hape në një dritare të re"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Dritare"

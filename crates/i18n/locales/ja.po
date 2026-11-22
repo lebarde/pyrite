@@ -4757,3 +4757,15 @@ msgstr "半透明ウィンドウ"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "バーとサイドパネルからデスクトップが透けて見えます。Pyrite の次回起動時に、ウィンドウを合成するデスクトップで有効になります"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "現在のタブを新しいウィンドウへ移動"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "新しいウィンドウで開く"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "ウィンドウ"

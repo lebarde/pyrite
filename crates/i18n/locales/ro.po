@@ -4777,3 +4777,15 @@ msgstr "Fereastră translucidă"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Barele și panourile laterale lasă desktopul să se vadă. Are efect când Pyrite pornește din nou, pe un desktop care compune ferestrele"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Mută fila curentă într-o fereastră nouă"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Deschide într-o fereastră nouă"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Ferestre"

@@ -4776,3 +4776,15 @@ msgstr "Leiho zeharrargitsua"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Barrek eta alboko panelek mahaigaina ikusten uzten dute. Pyrite berriro abiaraztean du eragina, leihoak konposatzen dituen mahaigain batean"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Eraman uneko fitxa leiho berrira"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Ireki leiho berrian"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Leihoak"

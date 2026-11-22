@@ -4756,3 +4756,15 @@ msgstr "반투명 창"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "막대와 사이드 패널 뒤로 바탕 화면이 비쳐 보입니다. 창을 합성하는 데스크톱에서 Pyrite를 다시 시작하면 적용됩니다"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "현재 탭을 새 창으로 이동"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "새 창에서 열기"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "창"

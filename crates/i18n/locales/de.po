@@ -4879,3 +4879,15 @@ msgstr "Durchscheinendes Fenster"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Leisten und Seitenleisten lassen den Desktop durchscheinen. Wirkt beim nächsten Start von Pyrite, auf einem Desktop, der Fenster zusammensetzt"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Aktuellen Tab in neues Fenster verschieben"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "In neuem Fenster öffnen"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Fenster"

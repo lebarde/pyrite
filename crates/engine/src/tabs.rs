@@ -102,7 +102,13 @@ impl Tab {
 #[derive(Default)]
 pub struct Tabs {
     others: Vec<Tab>,
-    layout: crate::panes::Layout,
+    /// The panes of the window holding the active tab ([`Tabs::window`]).
+    pub(crate) layout: crate::panes::Layout,
+    /// The other windows' panes, by window ([`crate::windows`]).
+    pub(crate) windows: Vec<(u64, crate::panes::Layout)>,
+    /// The window [`Tabs::layout`] is (0: the main one).
+    pub(crate) window: u64,
+    pub(crate) next_window: u64,
     next_id: u64,
     /// The files of closed tabs, most recent last.
     closed: Vec<PathBuf>,
@@ -180,7 +186,7 @@ impl Session {
     /// The tab ids in [`Session::tabs`]' order (a tab the panes lost, which never happens, at
     /// the end rather than nowhere).
     fn tab_order(&self) -> Vec<u64> {
-        let mut order = self.tabs.layout.order();
+        let mut order: Vec<u64> = self.window_layouts().into_iter().flat_map(|(_, l)| l.order()).collect();
         for id in std::iter::once(self.tab.id).chain(self.tabs.others.iter().map(|t| t.id)) {
             if !order.contains(&id) {
                 order.push(id);
@@ -234,6 +240,16 @@ impl Session {
         self.tabs().iter().position(|t| t.path.as_deref() == Some(path))
     }
 
+    /// A new tab's id ([`crate::windows`]).
+    pub(crate) fn fresh_tab_id(&mut self) -> u64 {
+        self.fresh_id()
+    }
+
+    /// A new, empty tab `id`, parked (a window left with no tab gets one).
+    pub(crate) fn park_new_tab(&mut self, id: u64) {
+        self.tabs.others.push(Tab::with_id(id));
+    }
+
     fn fresh_id(&mut self) -> u64 {
         self.tabs.next_id = self.tabs.next_id.wrapping_add(1);
         self.tabs.next_id
@@ -280,6 +296,7 @@ impl Session {
         let Some(next) = self.take_parked(id) else { return false };
         let live = self.park();
         self.tabs.others.push(live);
+        self.enter_window_of(id);
         self.tabs.layout.show(id);
         self.unpark(next);
         true
@@ -342,6 +359,7 @@ impl Session {
 
     /// One pane again, with every tab; the active tab stays.
     pub(crate) fn merge_panes(&mut self) {
+        self.gather_windows();
         self.tabs.layout.merge();
     }
 
@@ -350,8 +368,12 @@ impl Session {
     /// tab becomes a new, empty one. The caller saved or gave up the note first.
     pub(crate) fn drop_active_tab(&mut self) {
         let closed = self.park();
-        let next = self.tabs.layout.remove(closed.id);
+        let mut next = self.tabs.layout.remove(closed.id);
         self.remember_closed(closed.path);
+        // The last tab of another window: the window goes, the main one takes the focus.
+        if next.is_none() && self.tabs.window != crate::windows::MAIN {
+            next = self.leave_empty_window();
+        }
         match next.and_then(|id| self.take_parked(id)) {
             Some(t) => self.unpark(t),
             None => {
@@ -367,7 +389,7 @@ impl Session {
     pub(crate) fn drop_parked_tab(&mut self, index: usize) -> bool {
         let Some(id) = self.tab_order().get(index).copied().filter(|id| *id != self.tab.id) else { return false };
         let Some(p) = self.take_parked(id) else { return false };
-        self.tabs.layout.remove(id);
+        self.remove_from_windows(id);
         self.remember_closed(p.path);
         true
     }
@@ -380,6 +402,7 @@ impl Session {
     /// Close every parked tab but the pinned ones: with none, one pane again with the active
     /// tab.
     pub(crate) fn drop_parked_tabs(&mut self) {
+        self.gather_windows();
         let (kept, closed): (Vec<Tab>, Vec<Tab>) =
             std::mem::take(&mut self.tabs.others).into_iter().partition(|p| p.pinned);
         self.tabs.others = kept;
@@ -394,6 +417,7 @@ impl Session {
     /// Put the panes a vault saved in place, with the tabs that opened (`ids`, by place in the
     /// saved list); open tabs it doesn't name join the focused pane. The active tab stays.
     pub(crate) fn set_saved_panes(&mut self, saved: &crate::panes::SavedPanes, ids: &[Option<u64>]) {
+        self.gather_windows();
         let Some(mut layout) = crate::panes::Layout::from_saved(saved, ids) else { return };
         let open: Vec<u64> = std::iter::once(self.tab.id).chain(self.tabs.others.iter().map(|t| t.id)).collect();
         let named = layout.order();
@@ -412,6 +436,8 @@ impl Session {
     pub(crate) fn close_all_tabs(&mut self) {
         self.tabs.others.clear();
         let id = self.fresh_id();
+        self.tabs.windows.clear();
+        self.tabs.window = crate::windows::MAIN;
         self.tabs.layout = crate::panes::Layout::default();
         self.tabs.layout.open(id);
         self.tabs.closed.clear();
@@ -542,7 +568,7 @@ impl Session {
         let ids: Vec<u64> = self.tabs.others.iter().filter(|p| hit(p)).map(|p| p.id).collect();
         for id in ids {
             self.take_parked(id);
-            self.tabs.layout.remove(id);
+            self.remove_from_windows(id);
         }
         // The active tab's pane keeps the focus (it may only have lost other tabs).
         self.tabs.layout.show(self.tab.id);
@@ -610,7 +636,7 @@ pub mod saved {
             places.push(t.id);
             out.tabs.push(SavedTab { path, graph, caret, pinned: t.pinned });
         }
-        let mut layout = s.panes().clone();
+        let mut layout = s.window_panes(crate::windows::MAIN).cloned().unwrap_or_default();
         if !detail {
             layout.forget_sizes();
         }

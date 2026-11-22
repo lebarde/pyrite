@@ -4775,3 +4775,15 @@ msgstr "Проѕирен прозорец"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Лентите и страничните панели ја пропуштаат работната површина. Важи кога Pyrite ќе се стартува повторно, на работна површина што ги составува прозорците"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Премести го тековното јазиче во нов прозорец"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Отвори во нов прозорец"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Прозорци"

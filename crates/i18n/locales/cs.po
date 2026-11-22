@@ -4774,3 +4774,15 @@ msgstr "Průsvitné okno"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Lišty a postranní panely propouštějí plochu. Projeví se po novém spuštění Pyrite na ploše, která skládá okna"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Přesunout aktuální kartu do nového okna"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Otevřít v novém okně"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Okna"

@@ -4779,3 +4779,15 @@ msgstr "Duerchsiichtegt Fënster"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "D'Leeschten an d'Säitepanele loossen den Desktop duerchschéngen. Wierkt beim nächste Start vu Pyrite, op engem Desktop, deen d'Fënstere komponéiert"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Aktuellen Tab an eng nei Fënster réckelen"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "An enger neier Fënster opmaachen"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Fënsteren"

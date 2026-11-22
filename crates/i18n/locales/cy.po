@@ -4788,3 +4788,15 @@ msgstr "Ffenestr dryloyw"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Mae'r bariau a'r paneli ochr yn gadael i'r bwrdd gwaith ddangos drwyddynt. Daw i rym pan fydd Pyrite yn dechrau eto, ar fwrdd gwaith sy'n cyfansoddi ffenestri"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Symud y tab cyfredol i ffenestr newydd"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Agor mewn ffenestr newydd"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Ffenestri"

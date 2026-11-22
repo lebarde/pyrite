@@ -4771,3 +4771,15 @@ msgstr "Yarı saydam pencere"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Çubuklar ve yan paneller masaüstünün görünmesine izin verir. Pyrite yeniden başladığında, pencereleri birleştiren bir masaüstünde etkili olur"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Geçerli sekmeyi yeni pencereye taşı"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Yeni pencerede aç"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Pencereler"

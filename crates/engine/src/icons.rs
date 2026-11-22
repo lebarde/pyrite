@@ -770,6 +770,8 @@ pub fn for_command(id: &str) -> &'static str {
         "plugins.setCorePlugin" => "check-circle",
         "editor.setDefaultMode" => "read",
         "format.highlightColor" => "highlight",
+        "workspace.moveToWindow" | "workspace.openInWindow" | "workspace.windows" => "external",
+        "workspace.closeWindow" => "x",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
         "vault.newFolder" => "folder-plus",

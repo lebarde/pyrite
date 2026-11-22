@@ -4770,3 +4770,15 @@ msgstr "Poolläbipaistev aken"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Ribad ja külgpaneelid lasevad töölaua läbi paista. Jõustub, kui Pyrite uuesti käivitub, aknaid komponeerival töölaual"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Teisalda praegune sakk uude aknasse"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Ava uues aknas"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Aknad"

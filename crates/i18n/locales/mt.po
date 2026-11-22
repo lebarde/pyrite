@@ -4783,3 +4783,15 @@ msgstr "Tieqa trasluċida"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Il-bars u l-pannelli tal-ġenb iħallu d-desktop jidher minnhom. Jidħol fis-seħħ meta Pyrite jerġa' jibda, fuq desktop li jikkomponi t-twieqi"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Mexxi t-tab kurrenti għal tieqa ġdida"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Iftaħ f'tieqa ġdida"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Twieqi"

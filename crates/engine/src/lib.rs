@@ -106,6 +106,7 @@ pub mod system_trash;
 pub mod tabs;
 pub mod vault;
 pub mod window;
+pub mod windows;
 
 use std::collections::HashMap;
 use std::sync::Arc;

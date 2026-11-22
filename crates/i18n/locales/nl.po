@@ -4776,3 +4776,15 @@ msgstr "Doorschijnend venster"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "De balken en zijpanelen laten het bureaublad doorschijnen. Werkt bij de volgende start van Pyrite, op een bureaublad dat vensters samenstelt"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Huidig tabblad naar nieuw venster verplaatsen"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Openen in nieuw venster"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Vensters"

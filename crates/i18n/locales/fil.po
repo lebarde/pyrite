@@ -4779,3 +4779,15 @@ msgstr "Translucent na window"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Hinahayaan ng mga bar at side panel na makita ang desktop. Magkakabisa kapag nagsimula muli ang Pyrite, sa desktop na nagko-composite ng mga window"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Ilipat ang kasalukuyang tab sa bagong window"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Buksan sa bagong window"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Mga window"

@@ -4768,3 +4768,15 @@ msgstr "Gennemskinneligt vindue"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Linjer og sidepaneler lader skrivebordet skinne igennem. Træder i kraft, når Pyrite starter igen, på et skrivebord, der sammensætter vinduer"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Flyt aktuel fane til nyt vindue"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Åbn i nyt vindue"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Vinduer"

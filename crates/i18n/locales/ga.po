@@ -4787,3 +4787,15 @@ msgstr "Fuinneog thrélárnach"
 #: crates/ui
 msgid "The bars and side panels let the desktop show through. Takes effect when Pyrite starts again, on a desktop that composites windows"
 msgstr "Ligeann na barraí agus na painéil taoibh don deasc taispeáint tríd. Beidh feidhm leis nuair a thosóidh Pyrite arís, ar dheasc a chumann fuinneoga"
+
+#: label workspace.moveToWindow
+msgid "Move Current Tab to New Window"
+msgstr "Bog an cluaisín reatha go fuinneog nua"
+
+#: label workspace.openInWindow
+msgid "Open in New Window"
+msgstr "Oscail i bhfuinneog nua"
+
+#: label workspace.windows
+msgid "Windows"
+msgstr "Fuinneoga"

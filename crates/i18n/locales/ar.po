@@ -4798,3 +4798,51 @@ msgstr "لا تستطيع هذه النافذة تشغيل الأصوات"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "لا يشغّل Pyrite مقاطع الفيديو بعد: افتحه في برنامج النظام."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "عرض الصور من الإنترنت"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "الصور من الإنترنت"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "الصور من الإنترنت"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "تحميل صورة من الإنترنت يُعلِم خادمها بعنوانك وبوقت قراءتك للملاحظة. اسأل أولًا: يعرض شريط أعلى الملاحظة إظهارها"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "اسأل أولًا"
+
+#: option remotePictures
+msgid "Always"
+msgstr "دائمًا"
+
+#: option remotePictures
+msgid "Never"
+msgstr "أبدًا"
+
+#: crates/ui
+msgid "Show them"
+msgstr "إظهارها"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "دائمًا لهذه الخزنة"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "جارٍ تحميل {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "تعرض هذه الملاحظة صورة من الإنترنت. تحميلها يُعلِم خادمها بعنوانك."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "صور من الإنترنت في هذه الملاحظة: {count}. تحميلها يُعلِم خوادمها بعنوانك."

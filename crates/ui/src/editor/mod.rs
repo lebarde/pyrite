@@ -775,7 +775,7 @@ impl Editor {
             ey += size.y + 6.0;
         }
         for (_, target) in &found {
-            if let Some(shown) = self.embeds.show(ui, look, s, target, inner_w) {
+            if let Some(shown) = self.embeds.show_in(ui, look, s, target, inner_w, view.path) {
                 let size = shown.size();
                 placed.push((Rect::from_min_size(pos2(origin.x, ey), size), shown));
                 ey += size.y + 6.0;

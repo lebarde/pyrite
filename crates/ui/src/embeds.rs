@@ -14,6 +14,7 @@ use egui::{Galley, Vec2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::attachments::{self, Embedded};
 use pyrite_engine::media::MediaKind;
+use pyrite_engine::remote;
 use pyrite_engine::render::inline::{Kind, LinkSpan};
 use pyrite_engine::style::{ComputedStyle, Node};
 
@@ -43,6 +44,8 @@ pub enum Shown {
     Query(Arc<crate::query_block::Results>, f32),
     /// A sound's bar, within this width.
     Sound(Arc<crate::sound::Bar>, f32),
+    /// A picture from the internet not loaded (yet, or not allowed): its address, in its frame.
+    Remote(Arc<Galley>, Arc<ComputedStyle>),
 }
 
 impl Shown {
@@ -50,7 +53,7 @@ impl Shown {
     pub fn size(&self) -> Vec2 {
         match self {
             Shown::Image(_, s) => *s,
-            Shown::Note(g, st) | Shown::Missing(g, st) => {
+            Shown::Note(g, st) | Shown::Missing(g, st) | Shown::Remote(g, st) => {
                 g.size() + vec2(st.padding.left + st.padding.right, st.padding.top + st.padding.bottom)
             }
             Shown::Diagram(d, width) => d.size(*width),
@@ -70,10 +73,22 @@ enum Loaded {
     Sound(std::path::PathBuf),
 }
 
+/// A picture from the internet: being fetched (on another thread), shown, or why not.
+enum Remote {
+    Waiting(std::sync::mpsc::Receiver<Result<egui::ColorImage, String>>),
+    Ready(egui::TextureHandle),
+    Failed(String),
+}
+
+/// Most pictures from the internet kept (fetched or being fetched) at once.
+const MAX_REMOTE: usize = 64;
+
 /// Decoded pictures and read notes, by target, for one version of the vault's files.
 #[derive(Default)]
 pub struct Embeds {
     cache: HashMap<String, Loaded>,
+    /// Pictures from the internet, by address (kept when the vault's files change).
+    remote: HashMap<String, Remote>,
     /// Embedded bases' rows.
     bases: crate::query_block::Queries,
     version: Option<(u64, u64)>,
@@ -178,9 +193,26 @@ impl Embeds {
         self.cache.get(&key)
     }
 
-    /// What `target` shows within `width`; `None` without a vault.
+    /// What `target` shows within `width`, in the active note; `None` without a vault.
     pub fn show(&mut self, ui: &egui::Ui, look: &mut Look, s: &Session, target: &str, width: f32) -> Option<Shown> {
+        self.show_in(ui, look, s, target, width, s.tab.path.as_deref())
+    }
+
+    /// What `target` shows within `width` in the note at `note` (whose consent its pictures
+    /// from the internet need); `None` without a vault.
+    pub fn show_in(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        target: &str,
+        width: f32,
+        note: Option<&std::path::Path>,
+    ) -> Option<Shown> {
         s.vault_root.as_ref()?;
+        if remote::is_remote(target) {
+            return Some(self.remote(ui, look, s, s.remote_allowed(note), target, width));
+        }
         let version = (s.files_version, s.graph.version());
         if self.version != Some(version) {
             self.version = Some(version);
@@ -231,6 +263,91 @@ impl Embeds {
             }
         })
     }
+}
+
+impl Embeds {
+    /// A picture from the internet: its address until it may load and has loaded.
+    fn remote(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        allowed: bool,
+        target: &str,
+        width: f32,
+    ) -> Shown {
+        let url = remote::address(target).to_string();
+        let frame = |look: &mut Look, text: String| {
+            let st = look.style(&[crate::editor::EDITOR, Node::with("figure", &["remote"])]);
+            let mut job = LayoutJob::single_section(
+                text,
+                egui::TextFormat { font_id: look.font(&st), color: tint(st.color, &st), ..Default::default() },
+            );
+            job.wrap = TextWrapping {
+                max_width: (width.max(40.0) - st.padding.left - st.padding.right).max(20.0),
+                ..Default::default()
+            };
+            Shown::Remote(ui.fonts_mut(|f| f.layout_job(job)), st)
+        };
+        if !allowed {
+            return frame(look, format!("🌐 {url}"));
+        }
+        if !self.remote.contains_key(&url) && self.remote.len() >= MAX_REMOTE {
+            return frame(look, format!("🌐 {url}"));
+        }
+        let ctx = ui.ctx().clone();
+        let entry = self
+            .remote
+            .entry(url.clone())
+            .or_insert_with(|| Remote::Waiting(fetch(&ctx, &url, s.remote_cache.clone())));
+        if let Remote::Waiting(rx) = entry {
+            match rx.try_recv() {
+                Ok(Ok(img)) => {
+                    *entry =
+                        Remote::Ready(ctx.load_texture(format!("remote:{url}"), img, egui::TextureOptions::LINEAR));
+                }
+                Ok(Err(e)) => *entry = Remote::Failed(e),
+                Err(std::sync::mpsc::TryRecvError::Empty) => {}
+                Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                    *entry = Remote::Failed("the download stopped".into());
+                }
+            }
+        }
+        match entry {
+            Remote::Ready(tex) => {
+                let [w, h] = tex.size();
+                let (w, h) = (w as f32, h as f32);
+                let goal = attachments::split_target(target).2.unwrap_or(w).min(width.max(40.0));
+                let scale = if w > 0.0 { goal / w } else { 1.0 };
+                Shown::Image(tex.id(), vec2(goal, h * scale))
+            }
+            Remote::Waiting(_) => frame(look, pyrite_i18n::fill(tr("Loading {url}…"), &[("url", &url)])),
+            Remote::Failed(e) => {
+                let e = e.clone();
+                frame(look, format!("🌐 {e}"))
+            }
+        }
+    }
+}
+
+/// Fetch and decode a picture from the internet on another thread; the window draws again
+/// when it is there.
+fn fetch(
+    ctx: &egui::Context,
+    url: &str,
+    cache: Option<std::path::PathBuf>,
+) -> std::sync::mpsc::Receiver<Result<egui::ColorImage, String>> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    let (ctx, url) = (ctx.clone(), url.to_string());
+    let work = move || {
+        let _ = tx.send(remote::fetch(&url, cache.as_deref()).and_then(|b| decode(&b, MAX_SIDE)));
+        ctx.request_repaint();
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    std::thread::spawn(work);
+    #[cfg(target_arch = "wasm32")]
+    work();
+    rx
 }
 
 /// An embedded PDF's page (`#page=3`, from 1; the first by default), cut to `#height=` points.

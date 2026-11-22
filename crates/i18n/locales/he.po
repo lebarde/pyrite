@@ -4786,3 +4786,51 @@ msgstr "חלון זה אינו יכול לנגן צלילים"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite עדיין אינו מנגן סרטונים: פתחו אותו בתוכנה של המערכת."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "הצגת תמונות מהאינטרנט"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "תמונות מהאינטרנט"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "תמונות מהאינטרנט"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "טעינת תמונה מהאינטרנט מגלה לשרת שלה את הכתובת שלכם ומתי אתם קוראים את הפתק. לשאול קודם: פס בראש הפתק מציע להציג אותן"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "לשאול קודם"
+
+#: option remotePictures
+msgid "Always"
+msgstr "תמיד"
+
+#: option remotePictures
+msgid "Never"
+msgstr "אף פעם"
+
+#: crates/ui
+msgid "Show them"
+msgstr "הצגה"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "תמיד עבור כספת זו"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "טוען את {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "פתק זה מציג תמונה מהאינטרנט. טעינתה מגלה לשרת שלה את הכתובת שלכם."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "תמונות מהאינטרנט בפתק זה: {count}. טעינתן מגלה לשרתים שלהן את הכתובת שלכם."

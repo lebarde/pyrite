@@ -4800,3 +4800,51 @@ msgstr "Šis logs nevar atskaņot skaņas"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite vēl neatskaņo video: atveriet to sistēmas programmā."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Rādīt attēlus no interneta"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Attēli no interneta"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Attēli no interneta"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Ielādējot attēlu no interneta, tā serveris uzzina jūsu adresi un to, kad lasāt piezīmi. Vispirms jautāt: josla piezīmes augšā piedāvā tos parādīt"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Vispirms jautāt"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Vienmēr"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nekad"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Rādīt"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Vienmēr šai glabātuvei"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Ielādē {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Šī piezīme rāda attēlu no interneta. To ielādējot, serveris uzzina jūsu adresi."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Attēli no interneta šajā piezīmē: {count}. Tos ielādējot, serveri uzzina jūsu adresi."

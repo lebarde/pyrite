@@ -7,6 +7,7 @@
  *     titlebar > button (.is-active .close :hover :active :disabled)
  *     toolbar > button (:hover :active :disabled)
  *     formatbar (.top .bottom) > button (:hover :active :disabled)
+ *     banner (.remote) > button                        a question at the top of the note
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (:focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
  *     statusbar > kbd, span.hint (shortcut hints)
@@ -30,7 +31,7 @@
  *         span (.code-keyword .code-string .code-comment .code-number .code-literal
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
- *       figure (.image .note .missing .audio)       an embed under its line
+ *       figure (.image .note .missing .audio .remote) an embed under its line
  *       div.mermaid (.error) > shape (.node .cluster .actor .note .frame .tab .label
  *                              .slice-1….slice-6 .terminal .done .crit .band), edge (.dotted .thick .lifeline)
  *                                                   a diagram in place of its code block
@@ -168,6 +169,7 @@ titlebar button.is-active { color: var(--text); }
 titlebar button.close:hover { background: #c42b1c; color: #ffffff; }
 toolbar { padding: 6px 4px; border-right: 1px solid var(--border); }
 formatbar { padding: 2px 8px; }
+banner { background: var(--background-secondary); color: var(--text-muted); padding: 6px 12px; border-bottom: 1px solid var(--border); }
 formatbar.top { border-bottom: 1px solid var(--border); }
 formatbar.bottom { border-top: 1px solid var(--border); }
 statusbar { color: var(--text-muted); padding: 3px 8px; border-top: 1px solid var(--border); }
@@ -317,6 +319,7 @@ figure.audio {
   padding: 4px 12px;
   font-size: 0.85em;
 }
+figure.remote { color: var(--text-faint); background: var(--background-code); border: 1px dashed var(--border); border-radius: var(--radius); padding: 12px; }
 figure.missing { color: var(--text-faint); background: var(--background-code); border-radius: var(--radius); padding: 4px 8px; }
 
 h1, h2, h3, h4, h5, h6 {

@@ -4794,3 +4794,51 @@ msgstr "See aken ei saa helisid esitada"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite ei esita veel videoid: avage see süsteemi programmis."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Näita pilte internetist"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Pildid internetist"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Pildid internetist"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Pildi laadimine internetist annab selle serverile teada teie aadressi ja millal märget loete. Küsi enne: märkme ülaosas olev riba pakub nende näitamist"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Küsi enne"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Alati"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Mitte kunagi"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Näita"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Alati selle hoidla jaoks"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Laadimine: {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "See märge näitab pilti internetist. Selle laadimine annab serverile teada teie aadressi."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "See märge näitab {count} pilti internetist. Nende laadimine annab serveritele teada teie aadressi."

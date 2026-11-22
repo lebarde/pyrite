@@ -4801,3 +4801,51 @@ msgstr "Această fereastră nu poate reda sunete"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite nu redă încă videoclipuri: deschideți-l în programul sistemului."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Afișează imaginile de pe internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Imagini de pe internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Imagini de pe internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Încărcarea unei imagini de pe internet îi spune serverului ei adresa dumneavoastră și când citiți nota. Întreabă întâi: o bandă în partea de sus a notei propune afișarea lor"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Întreabă întâi"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Întotdeauna"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Niciodată"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Afișează-le"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Întotdeauna pentru acest seif"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Se încarcă {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Această notă arată o imagine de pe internet. Încărcarea ei îi spune serverului adresa dumneavoastră."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Imagini de pe internet în această notă: {count}. Încărcarea lor le spune serverelor adresa dumneavoastră."

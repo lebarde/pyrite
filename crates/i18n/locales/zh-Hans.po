@@ -4779,3 +4779,51 @@ msgstr "此窗口无法播放声音"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite 暂不播放视频：请用系统的程序打开。"
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "显示来自互联网的图片"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "来自互联网的图片"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "来自互联网的图片"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "从互联网加载图片会让其服务器知道你的地址以及你阅读笔记的时间。先询问：笔记顶部的横幅会提议显示它们"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "先询问"
+
+#: option remotePictures
+msgid "Always"
+msgstr "总是"
+
+#: option remotePictures
+msgid "Never"
+msgstr "从不"
+
+#: crates/ui
+msgid "Show them"
+msgstr "显示"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "此仓库始终显示"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "正在加载 {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "此笔记包含一张来自互联网的图片。加载它会让其服务器知道你的地址。"
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "此笔记包含 {count} 张来自互联网的图片。加载它们会让其服务器知道你的地址。"

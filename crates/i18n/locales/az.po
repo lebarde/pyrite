@@ -4794,3 +4794,51 @@ msgstr "Bu pəncərə səsləri oynada bilmir"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite hələ video oynatmır: onu sistemin proqramında açın."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "İnternetdən şəkilləri göstər"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "İnternetdən şəkillər"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "İnternetdən şəkillər"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "İnternetdən şəkil yükləmək onun serverinə ünvanınızı və qeydi nə vaxt oxuduğunuzu bildirir. Əvvəlcə soruş: qeydin yuxarısındakı zolaq onları göstərməyi təklif edir"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Əvvəlcə soruş"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Həmişə"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Heç vaxt"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Göstər"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Bu anbar üçün həmişə"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} yüklənir…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Bu qeyd internetdən bir şəkil göstərir. Onu yükləmək serverinə ünvanınızı bildirir."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Bu qeyd internetdən {count} şəkil göstərir. Onları yükləmək serverlərinə ünvanınızı bildirir."

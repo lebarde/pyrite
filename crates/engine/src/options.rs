@@ -277,6 +277,8 @@ pub struct Options {
     pub disabled_plugins: Vec<String>,
     /// How a new tab shows its note.
     pub new_tab_mode: NewTabMode,
+    /// Whether pictures from the internet load.
+    pub remote_pictures: crate::remote::RemotePictures,
     /// Typing an opening bracket or quote writes its closing one.
     pub auto_pair_brackets: bool,
     /// Typing a Markdown mark over a selection wraps it; `**` and `` ` `` close themselves.
@@ -367,6 +369,7 @@ impl Default for Options {
             backlinks_in_document: false,
             disabled_plugins: Vec::new(),
             new_tab_mode: NewTabMode::Editing,
+            remote_pictures: crate::remote::RemotePictures::Ask,
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,

@@ -4779,3 +4779,51 @@ msgstr "此視窗無法播放聲音"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite 暫不播放影片：請用系統的程式開啟。"
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "顯示來自網際網路的圖片"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "來自網際網路的圖片"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "來自網際網路的圖片"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "從網際網路載入圖片會讓其伺服器知道你的位址以及你閱讀筆記的時間。先詢問：筆記頂端的橫幅會提議顯示它們"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "先詢問"
+
+#: option remotePictures
+msgid "Always"
+msgstr "總是"
+
+#: option remotePictures
+msgid "Never"
+msgstr "從不"
+
+#: crates/ui
+msgid "Show them"
+msgstr "顯示"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "此儲存庫一律顯示"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "正在載入 {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "此筆記包含一張來自網際網路的圖片。載入它會讓其伺服器知道你的位址。"
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "此筆記包含 {count} 張來自網際網路的圖片。載入它們會讓其伺服器知道你的位址。"

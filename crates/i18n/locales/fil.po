@@ -4803,3 +4803,51 @@ msgstr "Hindi makapag-play ng tunog ang window na ito"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Hindi pa nagpe-play ng video ang Pyrite: buksan ito sa program ng system."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Ipakita ang mga larawan mula sa internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Mga larawan mula sa internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Mga larawan mula sa internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Ang pag-load ng larawan mula sa internet ay nagsasabi sa server nito ng iyong address at kung kailan mo binabasa ang tala. Magtanong muna: may banner sa itaas ng tala na nag-aalok na ipakita ang mga ito"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Magtanong muna"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Palagi"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Hindi kailanman"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Ipakita"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Palagi para sa vault na ito"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Nilo-load ang {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Nagpapakita ang talang ito ng larawan mula sa internet. Ang pag-load nito ay nagsasabi sa server ng iyong address."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Nagpapakita ang talang ito ng {count} larawan mula sa internet. Ang pag-load ng mga ito ay nagsasabi sa mga server ng iyong address."

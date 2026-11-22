@@ -238,7 +238,7 @@ pub(super) fn paint_embed(
             let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
             painter.image(*tex, r, uv, egui::Color32::WHITE);
         }
-        Shown::Note(g, st) | Shown::Missing(g, st) => {
+        Shown::Note(g, st) | Shown::Missing(g, st) | Shown::Remote(g, st) => {
             paint_box(painter, r, st);
             painter.galley(r.min + vec2(st.padding.left, st.padding.top), Arc::clone(g), color(st.color));
         }

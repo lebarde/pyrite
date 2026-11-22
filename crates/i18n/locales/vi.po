@@ -4789,3 +4789,51 @@ msgstr "Cửa sổ này không phát được âm thanh"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite chưa phát video: hãy mở bằng chương trình của hệ thống."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Hiện ảnh từ internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Ảnh từ internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Ảnh từ internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Tải một ảnh từ internet sẽ cho máy chủ của nó biết địa chỉ của bạn và lúc bạn đọc ghi chú. Hỏi trước: một dải ở đầu ghi chú đề nghị hiện chúng"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Hỏi trước"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Luôn luôn"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Không bao giờ"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Hiện"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Luôn luôn cho kho này"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Đang tải {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ghi chú này có một ảnh từ internet. Tải ảnh sẽ cho máy chủ biết địa chỉ của bạn."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Ghi chú này có {count} ảnh từ internet. Tải các ảnh sẽ cho máy chủ biết địa chỉ của bạn."

@@ -48,8 +48,20 @@ pub fn load_pictures(s: &crate::Session, doc: &Document) -> std::collections::Ha
         if out.contains_key(&target) {
             continue;
         }
-        let Some(crate::attachments::Embedded::Image(path)) = crate::attachments::resolve(s, &target) else { continue };
-        let Ok(bytes) = crate::attachments::read(s, &path) else { continue };
+        // A picture from the internet as the window shows it: only with consent.
+        let bytes = if crate::remote::is_remote(&target) {
+            if !s.remote_allowed(doc_path(s, doc).as_deref()) {
+                continue;
+            }
+            let Ok(bytes) = crate::remote::fetch(&target, s.remote_cache.as_deref()) else { continue };
+            bytes
+        } else {
+            let Some(crate::attachments::Embedded::Image(path)) = crate::attachments::resolve(s, &target) else {
+                continue;
+            };
+            let Ok(bytes) = crate::attachments::read(s, &path) else { continue };
+            bytes
+        };
         let Ok(img) = image::load_from_memory(&bytes) else { continue };
         let img = if img.width().max(img.height()) > MAX_PICTURE_SIDE {
             img.thumbnail(MAX_PICTURE_SIDE, MAX_PICTURE_SIDE)
@@ -69,4 +81,13 @@ pub fn load_pictures(s: &crate::Session, doc: &Document) -> std::collections::Ha
         out.insert(target, Picture { width, height, rgb, alpha });
     }
     out
+}
+
+/// The note's file, for the consent its pictures from the internet need: the active note's
+/// when `doc` is the open one.
+fn doc_path(s: &crate::Session, doc: &Document) -> Option<std::path::PathBuf> {
+    match (&doc.path, s.vault_root.as_ref()) {
+        (Some(p), Some(root)) if doc.path != s.tab.doc.path => Some(root.join(p.as_str())),
+        _ => s.tab.path.clone(),
+    }
 }

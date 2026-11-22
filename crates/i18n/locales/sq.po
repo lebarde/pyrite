@@ -4798,3 +4798,51 @@ msgstr "Kjo dritare nuk mund të luajë tinguj"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite nuk luan ende video: hapeni në programin e sistemit."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Shfaq figurat nga interneti"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Figura nga interneti"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Figura nga interneti"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Ngarkimi i një figure nga interneti i tregon serverit të saj adresën tuaj dhe kur e lexoni shënimin. Pyet fillimisht: një shirit në krye të shënimit ofron t'i shfaqë"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Pyet fillimisht"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Gjithmonë"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Kurrë"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Shfaqi"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Gjithmonë për këtë kasafortë"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Po ngarkohet {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ky shënim shfaq një figurë nga interneti. Ngarkimi i saj i tregon serverit adresën tuaj."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Ky shënim shfaq {count} figura nga interneti. Ngarkimi i tyre u tregon serverëve adresën tuaj."

@@ -207,6 +207,12 @@ pub struct Session {
     pub files_version: u64,
     /// The note being presented, one slide at a time (`slides.*`).
     pub presentation: Option<crate::cmd::slides::Presentation>,
+    /// The notes whose pictures from the internet may load while the window is open
+    /// (`embed.externalImage`).
+    pub remote_shown: std::collections::BTreeSet<PathBuf>,
+    /// Where pictures from the internet are kept once fetched, when this session keeps them
+    /// ([`Session::remember_vaults`]).
+    pub remote_cache: Option<PathBuf>,
     /// The sound playing or paused (`embed.audio`).
     pub sound: crate::sound::Sound,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
@@ -279,6 +285,8 @@ impl Session {
             files_version: 0,
             presentation: None,
             sound: crate::sound::Sound::default(),
+            remote_shown: std::collections::BTreeSet::new(),
+            remote_cache: None,
             canvas_links: crate::canvas::links::CanvasLinks::default(),
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),
@@ -312,6 +320,7 @@ impl Session {
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
         self.sandbox = crate::io::cache_dir().map(|d| d.join(crate::cmd::about::SANDBOX_DIR));
         self.config_folders_file = crate::io::cache_dir().map(|d| d.join(crate::recent::CONFIG_FOLDERS_FILE));
+        self.remote_cache = crate::io::cache_dir().map(|d| d.join(crate::remote::CACHE));
     }
 
     /// Keep the commands run lately from the palette between sessions (the desktop app does).

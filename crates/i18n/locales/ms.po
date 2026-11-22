@@ -4791,3 +4791,51 @@ msgstr "Tetingkap ini tidak boleh memainkan bunyi"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite belum memainkan video: buka dalam program sistem."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Tunjukkan gambar dari internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Gambar dari internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Gambar dari internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Memuatkan gambar dari internet memberitahu pelayannya alamat anda dan bila anda membaca nota. Tanya dahulu: sepanduk di atas nota menawarkan untuk menunjukkannya"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Tanya dahulu"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Sentiasa"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Tidak sekali-kali"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Tunjukkan"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Sentiasa untuk brankas ini"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Memuatkan {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Nota ini menunjukkan gambar dari internet. Memuatkannya memberitahu pelayan alamat anda."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Nota ini menunjukkan {count} gambar dari internet. Memuatkannya memberitahu pelayannya alamat anda."

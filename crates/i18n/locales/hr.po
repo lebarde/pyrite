@@ -4801,3 +4801,51 @@ msgstr "Ovaj prozor ne može reproducirati zvukove"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite još ne reproducira videozapise: otvorite ga u programu sustava."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Prikaži slike s interneta"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Slike s interneta"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Slike s interneta"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Učitavanje slike s interneta otkriva njezinu poslužitelju vašu adresu i kada čitate bilješku. Prvo pitaj: traka na vrhu bilješke nudi da ih prikaže"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Prvo pitaj"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Uvijek"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nikad"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Prikaži ih"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Uvijek za ovaj trezor"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Učitavanje {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ova bilješka prikazuje sliku s interneta. Njezino učitavanje otkriva poslužitelju vašu adresu."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Slika s interneta u ovoj bilješci: {count}. Njihovo učitavanje otkriva poslužiteljima vašu adresu."

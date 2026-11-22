@@ -50,6 +50,7 @@ pub mod panels;
 pub mod params;
 pub mod props;
 pub mod query_block;
+mod remote;
 mod rows;
 pub mod settings;
 pub mod shell;
@@ -151,6 +152,8 @@ pub struct App {
     pub pick_file: Option<FolderDialog>,
     /// What plays sounds, when the window has the system's sound output (`embed.audio`).
     pub player: Option<Box<dyn sound::Player>>,
+    /// The active note's pictures from the internet, counted for their banner.
+    remote_count: remote::RemoteCount,
     /// That dialog while it is open (on its own thread): the command to run with the file
     /// chosen, and where the file comes back.
     picking_file: Option<(&'static str, std::sync::mpsc::Receiver<Option<std::path::PathBuf>>)>,
@@ -273,6 +276,7 @@ impl App {
             pick_folder: None,
             pick_file: None,
             player: None,
+            remote_count: remote::RemoteCount::default(),
             picking_file: None,
             clipboard_html: None,
             confirm_delete: None,

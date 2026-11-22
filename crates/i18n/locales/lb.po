@@ -4803,3 +4803,51 @@ msgstr "Dës Fënster kann keng Téin ofspillen"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite spillt nach keng Videoen of: maacht et am Programm vum System op."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Biller vum Internet weisen"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Biller vum Internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Biller vum Internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "E Bild vum Internet ze lueden, verréit sengem Server Är Adress a wéini Dir d'Notiz liest. Fir d'éischt froen: e Banner uewen an der Notiz bitt un, se ze weisen"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Fir d'éischt froen"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Ëmmer"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Ni"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Weisen"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Ëmmer fir dësen Tresor"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} gëtt gelueden…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Dës Notiz weist e Bild vum Internet. Et ze lueden, verréit sengem Server Är Adress."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Dës Notiz weist {count} Biller vum Internet. Se ze lueden, verréit hire Serveren Är Adress."

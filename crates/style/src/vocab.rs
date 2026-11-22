@@ -98,6 +98,13 @@ pub const NODES: &[NodeDef] = &[
         &["app"],
         "the bar of Markdown formatting buttons, in the note's frame (`.top`: above the note, `.bottom`: under it)",
     ),
+    node(
+        "banner",
+        &["remote"],
+        &[],
+        &["app"],
+        "a question at the top of the note (`.remote`: whether to show its pictures from the internet)",
+    ),
     node("tabbar", &[], &[], &["app"], "the tabs above the note"),
     node("tab", &["is-active"], &["hover"], &["tabbar"], "a tab: its note's name (`.is-active`: the note shown)"),
     node(
@@ -282,10 +289,10 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "figure",
-        &["image", "note", "missing", "audio"],
+        &["image", "note", "missing", "audio", "remote"],
         &[],
         &["editor"],
-        "an embed under its line: a picture (`.image`), an embedded note's text (`.note`), a name the vault doesn't have (`.missing`), a sound's bar (`.audio`: its button and time in its colour, what has played in its `caret-color`; also in the sound's tab)",
+        "an embed under its line: a picture (`.image`), an embedded note's text (`.note`), a name the vault doesn't have (`.missing`), a sound's bar (`.audio`: its button and time in its colour, what has played in its `caret-color`; also in the sound's tab), a picture from the internet not loaded (`.remote`: its address, in its place)",
     ),
     node(
         "div",

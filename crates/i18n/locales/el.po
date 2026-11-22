@@ -4804,3 +4804,51 @@ msgstr "Αυτό το παράθυρο δεν μπορεί να αναπαράγ
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Το Pyrite δεν αναπαράγει ακόμη βίντεο: ανοίξτε το στο πρόγραμμα του συστήματος."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Εμφάνιση εικόνων από το διαδίκτυο"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Εικόνες από το διαδίκτυο"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Εικόνες από το διαδίκτυο"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Η φόρτωση μιας εικόνας από το διαδίκτυο λέει στον διακομιστή της τη διεύθυνσή σας και πότε διαβάζετε τη σημείωση. Πρώτα ερώτηση: μια λωρίδα στην κορυφή της σημείωσης προτείνει να εμφανιστούν"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Πρώτα ερώτηση"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Πάντα"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Ποτέ"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Εμφάνιση"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Πάντα για αυτό το θησαυροφυλάκιο"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Φόρτωση {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Αυτή η σημείωση δείχνει μια εικόνα από το διαδίκτυο. Η φόρτωσή της λέει στον διακομιστή τη διεύθυνσή σας."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Αυτή η σημείωση δείχνει {count} εικόνες από το διαδίκτυο. Η φόρτωσή τους λέει στους διακομιστές τη διεύθυνσή σας."

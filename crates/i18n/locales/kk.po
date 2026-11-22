@@ -4796,3 +4796,51 @@ msgstr "Бұл терезе дыбыстарды ойната алмайды"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite әзірге бейнені ойнатпайды: оны жүйе бағдарламасында ашыңыз."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Интернеттегі суреттерді көрсету"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Интернеттегі суреттер"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Интернеттегі суреттер"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Интернеттен суретті жүктеу оның серверіне мекенжайыңызды және жазбаны қашан оқитыныңызды хабарлайды. Алдымен сұрау: жазбаның жоғарғы жағындағы жолақ оларды көрсетуді ұсынады"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Алдымен сұрау"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Әрқашан"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Ешқашан"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Көрсету"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Бұл қойма үшін әрқашан"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} жүктелуде…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Бұл жазба интернеттегі суретті көрсетеді. Оны жүктеу серверге мекенжайыңызды хабарлайды."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Бұл жазбадағы интернет суреттері: {count}. Оларды жүктеу серверлерге мекенжайыңызды хабарлайды."

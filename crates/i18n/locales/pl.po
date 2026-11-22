@@ -4799,3 +4799,51 @@ msgstr "To okno nie może odtwarzać dźwięków"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite nie odtwarza jeszcze filmów: otwórz go w programie systemu."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Pokaż obrazy z internetu"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Obrazy z internetu"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Obrazy z internetu"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Wczytanie obrazu z internetu zdradza jego serwerowi Twój adres i to, kiedy czytasz notatkę. Najpierw pytaj: pasek u góry notatki proponuje ich pokazanie"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Najpierw pytaj"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Zawsze"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nigdy"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Pokaż"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Zawsze dla tego sejfu"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Wczytywanie {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ta notatka pokazuje obraz z internetu. Jego wczytanie zdradza serwerowi Twój adres."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Obrazy z internetu w tej notatce: {count}. Ich wczytanie zdradza serwerom Twój adres."

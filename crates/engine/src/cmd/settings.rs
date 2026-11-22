@@ -122,6 +122,10 @@ pub fn describe(s: &Session) -> Value {
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"afterExtract": v})))
         .collect();
     let config_folder = s.config_folder.clone().unwrap_or_default();
+    let remote_choices = [("ask", "Ask first"), ("always", "Always"), ("never", "Never")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
+        .collect();
     let tab_modes = [("editing", "Editing view"), ("reading", "Reading view")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
@@ -187,6 +191,7 @@ pub fn describe(s: &Session) -> Value {
             text("attachmentFolder", "Default location for new attachments", "Where dropped or added files go: a folder of the vault, or ./ for the open note's folder", &o.attachment_folder, "files.setAttachmentFolder", "folder", "Vault folder"),
             choice("newLinkFormat", "New link format", "How a link written for you names its note", o.new_link_format.as_str(), "files.setNewLinkFormat", link_formats),
             {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},
+            choice("remotePictures", "Pictures from the internet", "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them", o.remote_pictures.as_str(), "embed.setRemotePictures", remote_choices),
             {"id": "uriCallbacks", "label": "Allow callbacks from pyrite:// links", "doc": "A link may name an address for Pyrite to open when it is done (x-success, x-error)", "kind": "toggle", "value": o.uri_callbacks, "command": "uri.setCallbacks", "param": "value"},
             {"id": "updateLinks", "label": "Automatically update internal links", "doc": "Renaming or moving a note rewrites the links to it", "kind": "toggle", "value": o.update_links, "command": "files.setUpdateLinks", "param": "value"},
             {"id": "confirmDelete", "label": "Confirm file deletion", "doc": "Deleting a file asks first", "kind": "toggle", "value": o.confirm_delete, "command": "files.setConfirmDelete", "param": "value"},

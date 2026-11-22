@@ -4800,3 +4800,51 @@ msgstr "Aquesta finestra no pot reproduir sons"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite encara no reprodueix vídeos: obriu-lo amb el programa del sistema."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Mostra les imatges d'internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Imatges d'internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Imatges d'internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Carregar una imatge d'internet indica al seu servidor la vostra adreça i quan llegiu la nota. Demana primer: una franja a dalt de la nota ofereix mostrar-les"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Demana primer"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Sempre"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Mai"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Mostra-les"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Sempre per a aquesta caixa forta"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "S'està carregant {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Aquesta nota mostra una imatge d'internet. Carregar-la indica al seu servidor la vostra adreça."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Aquesta nota mostra {count} imatges d'internet. Carregar-les indica als seus servidors la vostra adreça."

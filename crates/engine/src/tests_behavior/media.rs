@@ -236,3 +236,30 @@ fn a_sound_plays_pauses_and_ends() {
     assert_eq!(s.take_sound_requests().last(), Some(&Request::Stop));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Pictures from the internet load only with consent: asked first by default, for a note while
+/// the window is open, or always for the vault; never, when the setting says so.
+#[test]
+fn pictures_from_the_internet_wait_for_consent() {
+    use crate::remote::RemotePictures;
+    let (dir, mut s) = temp_vault("media-remote");
+    std::fs::write(dir.join("notes/web.md"), "# Web\n\n![](https://example.org/a.png)\n").unwrap();
+    std::fs::write(dir.join("notes/other.md"), "# Other\n").unwrap();
+    assert_eq!(s.options.remote_pictures, RemotePictures::Ask);
+    s.run("file.open", &json!({"path": "notes/web.md"})).unwrap();
+    assert!(!s.remote_allowed_here());
+    let r = s.run("embed.externalImage", &json!({})).unwrap();
+    assert_eq!(r["pictures"], 1);
+    assert!(s.remote_allowed_here(), "this note, while the window is open");
+    s.run("file.open", &json!({"path": "notes/other.md"})).unwrap();
+    assert!(!s.remote_allowed_here(), "not another note");
+    s.run("embed.setRemotePictures", &json!({"value": "never"})).unwrap();
+    assert!(s.run("embed.externalImage", &json!({})).is_err());
+    s.run("embed.externalImage", &json!({"always": true})).unwrap();
+    assert_eq!(s.options.remote_pictures, RemotePictures::Always);
+    assert!(s.remote_allowed_here());
+    // Kept with the vault.
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(s.options.remote_pictures, RemotePictures::Always);
+    let _ = std::fs::remove_dir_all(&dir);
+}

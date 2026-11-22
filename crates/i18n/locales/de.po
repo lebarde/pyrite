@@ -4903,3 +4903,51 @@ msgstr "Dieses Fenster kann keine Töne abspielen"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite spielt noch keine Videos ab: Öffnen Sie es im Programm des Systems."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Bilder aus dem Internet anzeigen"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Bilder aus dem Internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Bilder aus dem Internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Ein Bild aus dem Internet zu laden, verrät seinem Server Ihre Adresse und wann Sie die Notiz lesen. Zuerst fragen: ein Banner oben in der Notiz bietet an, sie anzuzeigen"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Zuerst fragen"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Immer"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nie"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Anzeigen"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Immer für diesen Tresor"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} wird geladen…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Diese Notiz zeigt ein Bild aus dem Internet. Es zu laden, verrät seinem Server Ihre Adresse."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Diese Notiz zeigt {count} Bilder aus dem Internet. Sie zu laden, verrät ihren Servern Ihre Adresse."

@@ -4795,3 +4795,51 @@ msgstr "ამ ფანჯარას ხმების დაკვრა �
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite ჯერ ვიდეოს ვერ უკრავს: გახსენით სისტემის პროგრამაში."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "ინტერნეტიდან სურათების ჩვენება"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "სურათები ინტერნეტიდან"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "სურათები ინტერნეტიდან"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "ინტერნეტიდან სურათის ჩატვირთვა მის სერვერს ატყობინებს თქვენს მისამართს და როდის კითხულობთ ჩანაწერს. ჯერ იკითხე: ჩანაწერის თავში ზოლი მათ ჩვენებას გთავაზობთ"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "ჯერ იკითხე"
+
+#: option remotePictures
+msgid "Always"
+msgstr "ყოველთვის"
+
+#: option remotePictures
+msgid "Never"
+msgstr "არასოდეს"
+
+#: crates/ui
+msgid "Show them"
+msgstr "ჩვენება"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "ყოველთვის ამ საცავისთვის"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "იტვირთება {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "ეს ჩანაწერი ინტერნეტიდან სურათს აჩვენებს. მისი ჩატვირთვა სერვერს თქვენს მისამართს ატყობინებს."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "ინტერნეტიდან სურათები ამ ჩანაწერში: {count}. მათი ჩატვირთვა სერვერებს თქვენს მისამართს ატყობინებს."

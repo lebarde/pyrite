@@ -43,6 +43,7 @@ pub mod pictures;
 pub mod preview;
 pub mod props;
 pub mod recovery;
+pub mod remote;
 pub mod replace;
 pub mod search;
 pub mod search_options;
@@ -108,6 +109,7 @@ pub fn registry() -> Registry {
     v.extend(workspace::specs());
     v.extend(windows::specs());
     v.extend(sound::specs());
+    v.extend(remote::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());
     v.extend(hotkeys::specs());

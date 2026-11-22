@@ -254,6 +254,7 @@ impl App {
     ) {
         // The active tab's pane (the focused pane of another window shows a tab of its own).
         if pane.id == layout.focus && pane.shown == self.session.tab_id() {
+            self.remote_banner(ui, pane.id);
             self.pane_formatbar(ui, pane.id);
             let (g, e) = self.active_pane(ui, ctx);
             if g.is_some() {

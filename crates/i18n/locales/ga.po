@@ -4811,3 +4811,51 @@ msgstr "Ní féidir leis an bhfuinneog seo fuaimeanna a sheinm"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Ní sheinneann Pyrite físeáin fós: oscail é i gclár an chórais."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Taispeáin pictiúir ón idirlíon"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Pictiúir ón idirlíon"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Pictiúir ón idirlíon"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Insíonn lódáil pictiúir ón idirlíon do sheoladh agus cathain a léann tú an nóta dá fhreastalaí. Fiafraigh ar dtús: tairgeann meirge ag barr an nóta iad a thaispeáint"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Fiafraigh ar dtús"
+
+#: option remotePictures
+msgid "Always"
+msgstr "I gcónaí"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Riamh"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Taispeáin iad"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "I gcónaí don chruinneachán seo"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} á lódáil…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Taispeánann an nóta seo pictiúr ón idirlíon. Insíonn é a lódáil do sheoladh dá fhreastalaí."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Pictiúir ón idirlíon sa nóta seo: {count}. Insíonn iad a lódáil do sheoladh dá bhfreastalaithe."

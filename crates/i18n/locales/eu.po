@@ -4800,3 +4800,51 @@ msgstr "Leiho honek ezin ditu soinuak erreproduzitu"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyritek oraindik ez ditu bideoak erreproduzitzen: ireki sistemaren programan."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Erakutsi Interneteko irudiak"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Interneteko irudiak"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Interneteko irudiak"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Interneteko irudi bat kargatzeak zure helbidea eta oharra noiz irakurtzen duzun esaten dio bere zerbitzariari. Galdetu lehenik: oharraren goiko banda batek erakustea proposatzen du"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Galdetu lehenik"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Beti"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Inoiz ez"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Erakutsi"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Beti kutxa gotor honetarako"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} kargatzen…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ohar honek Interneteko irudi bat erakusten du. Kargatzeak zure helbidea esaten dio zerbitzariari."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Ohar honek Interneteko {count} irudi erakusten ditu. Kargatzeak zure helbidea esaten die zerbitzariei."

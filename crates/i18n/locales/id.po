@@ -4793,3 +4793,51 @@ msgstr "Jendela ini tidak dapat memutar suara"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite belum memutar video: buka di program sistem."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Tampilkan gambar dari internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Gambar dari internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Gambar dari internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Memuat gambar dari internet memberi tahu servernya alamat Anda dan kapan Anda membaca catatan. Tanya dulu: spanduk di atas catatan menawarkan untuk menampilkannya"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Tanya dulu"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Selalu"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Tidak pernah"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Tampilkan"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Selalu untuk brankas ini"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Memuat {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Catatan ini menampilkan gambar dari internet. Memuatnya memberi tahu servernya alamat Anda."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Catatan ini menampilkan {count} gambar dari internet. Memuatnya memberi tahu servernya alamat Anda."

@@ -4798,3 +4798,51 @@ msgstr "Toto okno neumí přehrávat zvuky"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite zatím nepřehrává videa: otevřete ho v programu systému."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Zobrazit obrázky z internetu"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Obrázky z internetu"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Obrázky z internetu"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Načtení obrázku z internetu prozradí jeho serveru vaši adresu a kdy poznámku čtete. Nejdřív se zeptat: pruh nahoře v poznámce nabídne jejich zobrazení"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Nejdřív se zeptat"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Vždy"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nikdy"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Zobrazit"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Vždy pro tento trezor"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Načítání {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Tato poznámka ukazuje obrázek z internetu. Jeho načtení prozradí serveru vaši adresu."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Obrázky z internetu v této poznámce: {count}. Jejich načtení prozradí serverům vaši adresu."

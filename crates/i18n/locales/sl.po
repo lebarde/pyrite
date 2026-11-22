@@ -4802,3 +4802,51 @@ msgstr "To okno ne more predvajati zvokov"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite še ne predvaja videoposnetkov: odprite ga v programu sistema."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Prikaži slike z interneta"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Slike z interneta"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Slike z interneta"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Nalaganje slike z interneta njenemu strežniku pove vaš naslov in kdaj berete zapisek. Najprej vprašaj: pasica na vrhu zapiska ponudi njihov prikaz"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Najprej vprašaj"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Vedno"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nikoli"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Prikaži"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Vedno za ta trezor"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Nalaganje {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ta zapisek prikazuje sliko z interneta. Njeno nalaganje strežniku pove vaš naslov."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Slike z interneta v tem zapisku: {count}. Njihovo nalaganje strežnikom pove vaš naslov."

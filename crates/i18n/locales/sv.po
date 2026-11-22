@@ -4798,3 +4798,51 @@ msgstr "Det här fönstret kan inte spela upp ljud"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite spelar ännu inte upp videor: öppna den i systemets program."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Visa bilder från internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Bilder från internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Bilder från internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Att läsa in en bild från internet berättar för dess server din adress och när du läser anteckningen. Fråga först: en banderoll överst i anteckningen erbjuder att visa dem"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Fråga först"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Alltid"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Aldrig"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Visa dem"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Alltid för det här valvet"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Läser in {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Den här anteckningen visar en bild från internet. Att läsa in den berättar din adress för servern."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Den här anteckningen visar {count} bilder från internet. Att läsa in dem berättar din adress för deras servrar."

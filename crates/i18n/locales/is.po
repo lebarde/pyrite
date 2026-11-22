@@ -4798,3 +4798,51 @@ msgstr "Þessi gluggi getur ekki spilað hljóð"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite spilar ekki enn myndskeið: opnaðu það í forriti kerfisins."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Sýna myndir af netinu"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Myndir af netinu"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Myndir af netinu"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Að hlaða mynd af netinu segir þjóni hennar vistfang þitt og hvenær þú lest minnismiðann. Spyrja fyrst: borði efst í minnismiðanum býðst til að sýna þær"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Spyrja fyrst"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Alltaf"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Aldrei"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Sýna þær"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Alltaf fyrir þessa hvelfingu"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Hleð {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Þessi minnismiði sýnir mynd af netinu. Að hlaða henni segir þjóninum vistfang þitt."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Myndir af netinu í þessum minnismiða: {count}. Að hlaða þeim segir þjónum þeirra vistfang þitt."

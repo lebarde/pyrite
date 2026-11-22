@@ -4781,3 +4781,51 @@ msgstr "このウィンドウではサウンドを再生できません"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite はまだ動画を再生できません。システムのプログラムで開いてください。"
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "インターネットの画像を表示"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "インターネットの画像"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "インターネットの画像"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "インターネットの画像を読み込むと、そのサーバーにあなたのアドレスとノートを読んだ時刻が伝わります。先に確認：ノート上部のバナーが表示を提案します"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "先に確認"
+
+#: option remotePictures
+msgid "Always"
+msgstr "常に"
+
+#: option remotePictures
+msgid "Never"
+msgstr "しない"
+
+#: crates/ui
+msgid "Show them"
+msgstr "表示する"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "この保管庫では常に"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} を読み込み中…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "このノートにはインターネットの画像があります。読み込むとそのサーバーにあなたのアドレスが伝わります。"
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "このノートにはインターネットの画像が {count} 枚あります。読み込むとそのサーバーにあなたのアドレスが伝わります。"

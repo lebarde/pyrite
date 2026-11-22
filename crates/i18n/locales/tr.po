@@ -4795,3 +4795,51 @@ msgstr "Bu pencere ses çalamaz"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite henüz video oynatmıyor: sistemin programında açın."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "İnternetteki resimleri göster"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "İnternetteki resimler"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "İnternetteki resimler"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "İnternetten bir resim yüklemek, sunucusuna adresinizi ve notu ne zaman okuduğunuzu bildirir. Önce sor: notun üstündeki şerit onları göstermeyi önerir"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Önce sor"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Her zaman"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Asla"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Göster"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Bu kasa için her zaman"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} yükleniyor…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Bu not internetten bir resim gösteriyor. Onu yüklemek sunucusuna adresinizi bildirir."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Bu not internetten {count} resim gösteriyor. Onları yüklemek sunucularına adresinizi bildirir."

@@ -4798,3 +4798,51 @@ msgstr "Այս պատուհանը չի կարող ձայներ նվագարկե�
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite-ը դեռ տեսանյութեր չի նվագարկում. բացեք այն համակարգի ծրագրում։"
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Ցույց տալ համացանցի պատկերները"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Համացանցի պատկերներ"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Համացանցի պատկերներ"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Համացանցից պատկեր բեռնելը նրա սերվերին հայտնում է ձեր հասցեն և երբ եք կարդում նշումը։ Նախ հարցնել. նշման վերևի գոտին առաջարկում է ցույց տալ դրանք"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Նախ հարցնել"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Միշտ"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Երբեք"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Ցույց տալ"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Միշտ այս պահոցի համար"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url}-ը բեռնվում է…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Այս նշումը ցույց է տալիս պատկեր համացանցից։ Այն բեռնելը սերվերին հայտնում է ձեր հասցեն։"
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Այս նշումը ցույց է տալիս {count} պատկեր համացանցից։ Դրանք բեռնելը սերվերներին հայտնում է ձեր հասցեն։"

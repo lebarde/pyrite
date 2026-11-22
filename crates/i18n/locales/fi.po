@@ -4801,3 +4801,51 @@ msgstr "Tämä ikkuna ei voi toistaa ääniä"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite ei vielä toista videoita: avaa se järjestelmän ohjelmassa."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Näytä kuvat internetistä"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Kuvat internetistä"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Kuvat internetistä"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Kuvan lataaminen internetistä kertoo sen palvelimelle osoitteesi ja milloin luet muistiinpanoa. Kysy ensin: muistiinpanon yläreunan palkki tarjoaa niiden näyttämistä"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Kysy ensin"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Aina"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Ei koskaan"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Näytä ne"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Aina tälle holville"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Ladataan {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Tämä muistiinpano näyttää kuvan internetistä. Sen lataaminen kertoo palvelimelle osoitteesi."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Tämä muistiinpano näyttää {count} kuvaa internetistä. Niiden lataaminen kertoo palvelimille osoitteesi."

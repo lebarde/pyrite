@@ -5621,3 +5621,72 @@ fn a_sound_in_a_note_plays_from_its_bar() {
     assert_eq!(h.state().session.sound.error.as_deref(), Some("This window can't play sounds"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A server on this machine answering every request with `body` (a PNG): what the internet
+/// would serve, without leaving it. Its address.
+fn picture_server(body: Vec<u8>) -> String {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let addr = listener.local_addr().unwrap();
+    std::thread::spawn(move || {
+        for stream in listener.incoming().take(4) {
+            let Ok(mut stream) = stream else { continue };
+            let mut buf = [0u8; 2048];
+            let _ = stream.read(&mut buf);
+            let head = format!(
+                "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                body.len()
+            );
+            let _ = stream.write_all(head.as_bytes());
+            let _ = stream.write_all(&body);
+        }
+    });
+    format!("http://{addr}")
+}
+
+/// A note with a picture from the internet: its address in its place and a banner asking
+/// first; Show them loads it (from a server on this machine); the setting's Never keeps it out.
+#[test]
+fn a_picture_from_the_internet_loads_after_the_banner() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-remote-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut png = Vec::new();
+    image::RgbaImage::from_pixel(40, 20, image::Rgba([10, 120, 200, 255]))
+        .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+        .unwrap();
+    let server = picture_server(png);
+    std::fs::write(dir.join("Web.md"), format!("# Web\n\n![]({server}/blue.png)\n\nafter\n")).unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Web.md"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert_eq!(h.state().editor.embeds_of(2).0.first().map(|x| x.0), Some("remote"), "its address, not loaded");
+    h.get_by_label("Show them").click();
+    h.run();
+    assert!(h.query_by_label("Show them").is_none(), "the banner goes");
+    // Fetched on another thread.
+    for _ in 0..200 {
+        if h.state().editor.embeds_of(2).0.first().map(|x| x.0) == Some("image") {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+        h.step();
+    }
+    assert_eq!(h.state().editor.embeds_of(2).0.first().map(|x| x.0), Some("image"));
+    // Never: not even the banner.
+    h.state_mut().run("embed.setRemotePictures", json!({"value": "never"}));
+    h.run();
+    assert_eq!(h.state().editor.embeds_of(2).0.first().map(|x| x.0), Some("remote"));
+    assert!(h.query_by_label("Show them").is_none());
+    h.state_mut().run("embed.setRemotePictures", json!({"value": "ask"}));
+    h.state_mut().session.remote_shown.clear();
+    h.run();
+    h.get_by_label("Always for this vault").click();
+    h.run();
+    assert_eq!(h.state().session.options.remote_pictures, pyrite_engine::remote::RemotePictures::Always);
+    let _ = std::fs::remove_dir_all(&dir);
+}

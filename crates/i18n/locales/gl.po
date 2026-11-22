@@ -4797,3 +4797,51 @@ msgstr "Esta xanela non pode reproducir sons"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite aínda non reproduce vídeos: ábreo no programa do sistema."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Amosar as imaxes de internet"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Imaxes de internet"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Imaxes de internet"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Cargar unha imaxe de internet indícalle ao seu servidor o teu enderezo e cando les a nota. Preguntar primeiro: unha faixa enriba da nota ofrece amosalas"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Preguntar primeiro"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Sempre"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Nunca"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Amosalas"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Sempre para esta caixa forte"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Cargando {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Esta nota amosa unha imaxe de internet. Cargala indícalle ao servidor o teu enderezo."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Esta nota amosa {count} imaxes de internet. Cargalas indícalle aos servidores o teu enderezo."

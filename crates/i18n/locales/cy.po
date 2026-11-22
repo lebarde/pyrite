@@ -4812,3 +4812,51 @@ msgstr "Ni all y ffenestr hon chwarae seiniau"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Nid yw Pyrite yn chwarae fideos eto: agorwch ef yn rhaglen y system."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Dangos lluniau o'r rhyngrwyd"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Lluniau o'r rhyngrwyd"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Lluniau o'r rhyngrwyd"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Mae llwytho llun o'r rhyngrwyd yn dweud wrth ei weinydd eich cyfeiriad a phryd rydych yn darllen y nodyn. Gofyn yn gyntaf: mae baner ar frig y nodyn yn cynnig eu dangos"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Gofyn yn gyntaf"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Bob amser"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Byth"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Dangos nhw"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Bob amser i'r coffr hwn"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Yn llwytho {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Mae'r nodyn hwn yn dangos llun o'r rhyngrwyd. Mae ei lwytho yn dweud wrth ei weinydd eich cyfeiriad."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Lluniau o'r rhyngrwyd yn y nodyn hwn: {count}. Mae eu llwytho yn dweud wrth eu gweinyddion eich cyfeiriad."

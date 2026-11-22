@@ -4801,3 +4801,51 @@ msgstr "Šis langas negali groti garsų"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite kol kas negroja vaizdo įrašų: atverkite jį sistemos programoje."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Rodyti paveikslėlius iš interneto"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Paveikslėliai iš interneto"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Paveikslėliai iš interneto"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Įkeliant paveikslėlį iš interneto, jo serveris sužino jūsų adresą ir kada skaitote pastabą. Pirma klausti: juosta pastabos viršuje siūlo juos parodyti"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Pirma klausti"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Visada"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Niekada"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Rodyti"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Visada šiai saugyklai"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Įkeliama {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ši pastaba rodo paveikslėlį iš interneto. Jį įkėlus, serveris sužinos jūsų adresą."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Paveikslėliai iš interneto šioje pastaboje: {count}. Juos įkėlus, serveriai sužinos jūsų adresą."

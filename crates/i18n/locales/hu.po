@@ -4799,3 +4799,51 @@ msgstr "Ez az ablak nem tud hangot lejátszani"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "A Pyrite még nem játszik le videókat: nyissa meg a rendszer programjában."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Internetes képek megjelenítése"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Internetes képek"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Internetes képek"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Egy internetes kép betöltése elárulja a kiszolgálójának a címét és azt, hogy mikor olvassa a jegyzetet. Előbb kérdezzen: a jegyzet tetején egy sáv felajánlja a megjelenítésüket"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Előbb kérdezzen"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Mindig"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Soha"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Megjelenítés"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Mindig ennél a széfnél"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "{url} betöltése…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ez a jegyzet egy internetes képet mutat. Betöltése elárulja a kiszolgálónak a címét."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Ez a jegyzet {count} internetes képet mutat. Betöltésük elárulja a kiszolgálóknak a címét."

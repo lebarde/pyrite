@@ -4799,3 +4799,51 @@ msgstr "Це вікно не може відтворювати звуки"
 #: crates/ui
 msgid "Pyrite doesn't play videos yet: open it in the system's program."
 msgstr "Pyrite поки не відтворює відео: відкрийте його в програмі системи."
+
+#: label embed.externalImage
+msgid "Show Pictures from the Internet"
+msgstr "Показати зображення з інтернету"
+
+#: label embed.setRemotePictures
+msgid "Pictures from the Internet"
+msgstr "Зображення з інтернету"
+
+#: setting remotePictures
+msgid "Pictures from the internet"
+msgstr "Зображення з інтернету"
+
+#: setting remotePictures
+msgid "Loading a picture from the internet tells its server your address and when you read the note. Ask first: a banner at the top of the note offers to show them"
+msgstr "Завантаження зображення з інтернету повідомляє його серверу вашу адресу й час, коли ви читаєте нотатку. Спершу питати: смуга вгорі нотатки пропонує показати їх"
+
+#: option remotePictures
+msgid "Ask first"
+msgstr "Спершу питати"
+
+#: option remotePictures
+msgid "Always"
+msgstr "Завжди"
+
+#: option remotePictures
+msgid "Never"
+msgstr "Ніколи"
+
+#: crates/ui
+msgid "Show them"
+msgstr "Показати"
+
+#: crates/ui
+msgid "Always for this vault"
+msgstr "Завжди для цього сховища"
+
+#: crates/ui
+msgid "Loading {url}…"
+msgstr "Завантаження {url}…"
+
+#: crates/ui
+msgid "This note shows a picture from the internet. Loading it tells its server your address."
+msgstr "Ця нотатка показує зображення з інтернету. Його завантаження повідомляє серверу вашу адресу."
+
+#: crates/ui
+msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
+msgstr "Зображень з інтернету в цій нотатці: {count}. Їх завантаження повідомляє серверам вашу адресу."

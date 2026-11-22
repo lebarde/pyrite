@@ -4530,3 +4530,43 @@ msgstr "Ändra bildstorlek"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Öppna en fil utanför valvet"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stil för fönsterram"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stil för fönsterram"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Fönsterramen: Pyrites namnlist håller flikarna; systemets ram lägger till sin egen ovanför dem"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrites namnlist"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Systemets ram"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Egen appikon"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Egen appikon"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Fönstrets ikon: Pyrites eller en bild ur valvet"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Välj en bild"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrites ikon"

@@ -5435,3 +5435,39 @@ fn a_file_from_outside_opens_through_the_system_dialog() {
     let _ = std::fs::remove_file(&path);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Window Frame Style: the system's frame takes the window's buttons out of the title bar
+/// and asks the window for its decorations; Pyrite's title bar puts them back.
+#[test]
+fn the_window_frame_follows_the_setting() {
+    let mut h = harness(Session::new(sample_document()));
+    h.state_mut().own_frame = true;
+    h.state_mut().frameless = true;
+    h.run();
+    assert!(h.query_by_label("Minimize Window").is_some());
+    h.state_mut().session.run("appearance.setFrame", &json!({"style": "native"})).unwrap();
+    h.run();
+    assert!(!h.state().frameless);
+    assert!(h.query_by_label("Minimize Window").is_none(), "the system's frame has them");
+    h.state_mut().session.run("appearance.setFrame", &json!({})).unwrap();
+    h.run();
+    assert!(h.state().frameless && h.query_by_label("Minimize Window").is_some());
+}
+
+/// Custom app icon: the desktop window takes the vault's picture chosen, then Pyrite's again.
+#[test]
+fn the_window_takes_the_custom_icon() {
+    let (dir, s) = vault("app-icon");
+    image::RgbaImage::from_pixel(32, 32, image::Rgba([10, 200, 90, 255])).save(dir.join("logo.png")).unwrap();
+    let mut h = harness(s);
+    h.state_mut().own_frame = true;
+    h.run();
+    assert_eq!(h.state().icon_shown, Some(None));
+    h.state_mut().session.run("appearance.setAppIcon", &json!({"path": "logo.png"})).unwrap();
+    h.run();
+    assert_eq!(h.state().icon_shown, Some(Some("logo.png".to_string())));
+    h.state_mut().session.run("appearance.setAppIcon", &json!({"path": ""})).unwrap();
+    h.run();
+    assert_eq!(h.state().icon_shown, Some(None));
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -4511,3 +4511,43 @@ msgstr "調整圖片大小"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "開啟儲存庫外的檔案"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "視窗邊框樣式"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "視窗邊框樣式"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "視窗邊框：Pyrite 的標題列放置分頁；系統邊框會在其上方再加一條自己的標題列"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite 標題列"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "系統邊框"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "自訂應用程式圖示"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "自訂應用程式圖示"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "視窗圖示：Pyrite 的，或儲存庫中的一張圖片"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "選擇圖片"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite 圖示"

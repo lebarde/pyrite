@@ -4526,3 +4526,43 @@ msgstr "Muuda pildi suurust"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Ava fail väljastpoolt hoidlat"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Akna raami stiil"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Akna raami stiil"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Akna raam: Pyrite'i tiitliriba hoiab sakke; süsteemi raam lisab nende kohale omaenda"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite'i tiitliriba"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Süsteemi raam"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Kohandatud rakenduse ikoon"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Kohandatud rakenduse ikoon"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Akna ikoon: Pyrite'i oma või pilt hoidlast"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Vali pilt"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite'i ikoon"

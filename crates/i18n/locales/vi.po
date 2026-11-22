@@ -4521,3 +4521,43 @@ msgstr "Đổi kích thước ảnh"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Mở tệp ngoài kho"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Kiểu khung cửa sổ"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Kiểu khung cửa sổ"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Khung cửa sổ: thanh tiêu đề của Pyrite chứa các thẻ; khung của hệ thống thêm thanh riêng phía trên"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Thanh tiêu đề của Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Khung của hệ thống"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Biểu tượng ứng dụng tùy chỉnh"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Biểu tượng ứng dụng tùy chỉnh"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Biểu tượng cửa sổ: của Pyrite, hoặc một ảnh trong kho"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Chọn ảnh"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Biểu tượng Pyrite"

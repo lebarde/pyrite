@@ -4532,3 +4532,43 @@ msgstr "Промени величину слике"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Отвори датотеку ван трезора"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Стил оквира прозора"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Стил оквира прозора"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Оквир прозора: насловна трака Pyrite-а носи картице; оквир система додаје своју изнад њих"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Насловна трака Pyrite-а"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Оквир система"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Прилагођена икона апликације"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Прилагођена икона апликације"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Икона прозора: Pyrite-ова или слика из трезора"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Изабери слику"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Икона Pyrite-а"

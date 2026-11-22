@@ -4533,3 +4533,43 @@ msgstr "Keisti paveikslėlio dydį"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Atverti failą už saugyklos ribų"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Lango rėmelio stilius"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Lango rėmelio stilius"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Lango rėmelis: Pyrite antraštės juostoje yra kortelės; sistemos rėmelis virš jų prideda savo"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite antraštės juosta"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Sistemos rėmelis"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Pasirinktinė programos piktograma"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Pasirinktinė programos piktograma"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Lango piktograma: Pyrite arba paveikslėlis iš saugyklos"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Pasirinkti paveikslėlį"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite piktograma"

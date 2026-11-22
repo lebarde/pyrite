@@ -4529,3 +4529,43 @@ msgstr "Cambiar o tamaño da imaxe"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Abrir un ficheiro de fóra da caixa forte"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Estilo do marco da xanela"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Estilo do marco da xanela"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "O marco da xanela: a barra de título de Pyrite leva as lapelas; o marco do sistema engade a súa enriba"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "A barra de título de Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "O marco do sistema"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Icona personalizada da aplicación"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Icona personalizada da aplicación"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "A icona da xanela: a de Pyrite ou unha imaxe da caixa forte"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Escoller unha imaxe"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Icona de Pyrite"

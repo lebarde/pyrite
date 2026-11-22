@@ -4531,3 +4531,43 @@ msgstr "Zmień rozmiar obrazu"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Otwórz plik spoza sejfu"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Styl ramki okna"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Styl ramki okna"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Ramka okna: pasek tytułu Pyrite mieści karty; ramka systemu dodaje nad nimi własny"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pasek tytułu Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Ramka systemu"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Własna ikona aplikacji"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Własna ikona aplikacji"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Ikona okna: ikona Pyrite lub obraz z sejfu"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Wybierz obraz"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Ikona Pyrite"

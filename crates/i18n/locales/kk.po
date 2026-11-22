@@ -4528,3 +4528,43 @@ msgstr "Сурет өлшемін өзгерту"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Қоймадан тыс файлды ашу"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Терезе жақтауының мәнері"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Терезе жақтауының мәнері"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Терезе жақтауы: Pyrite тақырып жолағында қойындылар бар; жүйе жақтауы олардың үстіне өзінікін қосады"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite тақырып жолағы"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Жүйе жақтауы"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Қолданбаның жеке белгішесі"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Қолданбаның жеке белгішесі"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Терезе белгішесі: Pyrite белгішесі не қоймадағы сурет"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Сурет таңдау"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite белгішесі"

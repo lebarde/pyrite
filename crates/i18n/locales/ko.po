@@ -4512,3 +4512,43 @@ msgstr "그림 크기 조정"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "보관함 밖의 파일 열기"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "창 테두리 스타일"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "창 테두리 스타일"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "창 테두리: Pyrite의 제목 표시줄에 탭이 있고, 시스템 테두리는 그 위에 자체 표시줄을 더합니다"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite 제목 표시줄"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "시스템 테두리"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "사용자 지정 앱 아이콘"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "사용자 지정 앱 아이콘"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "창 아이콘: Pyrite의 아이콘 또는 보관함의 그림"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "그림 선택"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite 아이콘"

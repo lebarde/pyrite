@@ -121,6 +121,9 @@ fn main() -> ExitCode {
             app.pick_file = Some(pick_file);
             app.clipboard_html = Some(clipboard_html);
             app.frameless = true;
+            app.own_frame = true;
+            let (rgba, side) = pyrite_icon::rgba(256);
+            app.default_icon = Some(Arc::new(egui::IconData { rgba, width: side, height: side }));
             if let Some(port) = control {
                 let (tx, rx) = mpsc::channel::<ControlRequest>();
                 app = app.with_control(rx, pyrite_agent::protocol::handle);

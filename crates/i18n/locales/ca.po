@@ -4532,3 +4532,43 @@ msgstr "Redimensiona la imatge"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Obre un fitxer de fora de la caixa forta"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Estil del marc de la finestra"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Estil del marc de la finestra"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "El marc de la finestra: la barra de títol de Pyrite conté les pestanyes; el marc del sistema n'hi afegeix una de pròpia a sobre"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "La barra de títol de Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "El marc del sistema"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Icona personalitzada de l'aplicació"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Icona personalitzada de l'aplicació"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "La icona de la finestra: la de Pyrite o una imatge de la caixa forta"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Tria una imatge"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "La icona de Pyrite"

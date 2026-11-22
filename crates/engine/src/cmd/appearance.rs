@@ -60,6 +60,34 @@ params! {
     }
 }
 
+/// Most pictures listed to choose an icon from.
+const MAX_PICTURES_LISTED: usize = 10_000;
+
+params! {
+    pub struct SetAppIcon {
+        /// A picture of the vault; "" for Pyrite's own; without it, the vault's pictures to
+        /// choose from.
+        path: Option<String>,
+    }
+}
+
+crate::choice! {
+    /// The desktop window's frame.
+    pub enum FrameStyle {
+        /// Pyrite's own title bar, its tabs in it
+        Pyrite = "pyrite",
+        /// the system's frame and title bar
+        Native = "native",
+    }
+}
+
+params! {
+    pub struct SetFrame {
+        /// Default: the other one.
+        style: Option<FrameStyle>,
+    }
+}
+
 crate::choice! {
     pub enum BarPlace {
         /// above the note
@@ -347,6 +375,15 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("`visible`: whether the ribbon shows down the left side; `items`: its buttons, top to bottom, those left out hidden (command ids among `all`, which the answer lists)")
             .example(r#"{"visible": true, "items": ["file.new", "graph.open", "workspace.commandPalette"]}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setFrame", "Window Frame Style", "Settings › Appearance", set_frame)
+            .note("the desktop window's frame: Pyrite's own title bar (`pyrite`, the default), or the system's (`native`)")
+            .example(r#"{"style": "native"}"#)
+            .keeps_document(),
+        CommandSpec::new("appearance.setAppIcon", "Custom App Icon", "Settings › Appearance", set_app_icon)
+            .shows(Shows::Picks("path", crate::shows::List::Pictures))
+            .note("a picture of the vault becomes the window's icon (the task bar's, Alt+Tab's), saved with the vault; \"\" puts Pyrite's back")
+            .example(r#"{"path": ""}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setFormatBar", "Formatting Bar Position", "Settings › Editor", set_format_bar)
             .note("in the note's frame: above it (default), under it, or hidden")
             .example(r#"{"position": "bottom"}"#)
@@ -452,6 +489,38 @@ fn set_ribbon(s: &mut Session, v: SetRibbon) -> CmdResult {
     let a = &s.appearance;
     let answer = json!({"visible": a.ribbon, "items": a.ribbon_items, "all": RIBBON});
     done(s, answer)
+}
+
+fn set_app_icon(s: &mut Session, v: SetAppIcon) -> CmdResult {
+    let is_picture = |p: &str| {
+        let ext = pyrite_model::split_extension(p).1.to_ascii_lowercase();
+        crate::attachments::IMAGES.contains(&ext.as_str())
+    };
+    let Some(path) = v.path else {
+        let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+        let tree = io::scan_vault(&s.access, &root)?;
+        let mut pictures = crate::attachments::media(&tree, MAX_PICTURES_LISTED);
+        pictures.retain(|p| is_picture(p));
+        return Ok(json!({"pictures": pictures}));
+    };
+    s.appearance.app_icon = if path.trim().is_empty() {
+        None
+    } else {
+        let note = pyrite_model::VaultPath::new(path.trim().trim_start_matches('/'))?;
+        let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+        if !is_picture(note.as_str()) || !io::exists(&s.access, &root.join(note.as_str())) {
+            return Err(CmdError::Params(format!("“{}” isn't a picture of the vault", note.as_str())));
+        }
+        Some(note.as_str().to_string())
+    };
+    let icon = s.appearance.app_icon.clone();
+    done(s, json!({"icon": icon}))
+}
+
+fn set_frame(s: &mut Session, v: SetFrame) -> CmdResult {
+    let native = v.style.map_or(!s.appearance.native_frame, |style| style == FrameStyle::Native);
+    s.appearance.native_frame = native;
+    done(s, json!({"style": if native { "native" } else { "pyrite" }}))
 }
 
 fn toggle_inline_title(s: &mut Session, v: Toggle) -> CmdResult {

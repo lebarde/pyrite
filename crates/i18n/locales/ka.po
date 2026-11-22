@@ -4527,3 +4527,43 @@ msgstr "სურათის ზომის შეცვლა"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "საცავის გარეთ არსებული ფაილის გახსნა"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "ფანჯრის ჩარჩოს სტილი"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "ფანჯრის ჩარჩოს სტილი"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "ფანჯრის ჩარჩო: Pyrite-ის სათაურის ზოლი ჩანართებს შეიცავს; სისტემის ჩარჩო მათ ზემოთ საკუთარს ამატებს"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite-ის სათაურის ზოლი"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "სისტემის ჩარჩო"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "აპის საკუთარი ხატულა"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "აპის საკუთარი ხატულა"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "ფანჯრის ხატულა: Pyrite-ისა ან საცავის სურათი"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "სურათის არჩევა"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite-ის ხატულა"

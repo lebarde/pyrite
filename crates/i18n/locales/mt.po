@@ -4539,3 +4539,43 @@ msgstr "Ibdel id-daqs tal-istampa"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Iftaħ fajl minn barra l-kaxxaforti"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stil tal-qafas tat-tieqa"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stil tal-qafas tat-tieqa"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Il-qafas tat-tieqa: il-bar tat-titlu ta' Pyrite iżomm it-tabs; il-qafas tas-sistema jżid tiegħu fuqhom"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Il-bar tat-titlu ta' Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Il-qafas tas-sistema"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Ikona personalizzata tal-app"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Ikona personalizzata tal-app"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "L-ikona tat-tieqa: dik ta' Pyrite, jew stampa mill-kaxxaforti"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Agħżel stampa"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "L-ikona ta' Pyrite"

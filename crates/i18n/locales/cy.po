@@ -4544,3 +4544,43 @@ msgstr "Newid maint y llun"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Agor ffeil o'r tu allan i'r coffr"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Arddull ffrâm y ffenestr"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Arddull ffrâm y ffenestr"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Ffrâm y ffenestr: mae bar teitl Pyrite yn dal y tabiau; mae ffrâm y system yn ychwanegu ei un ei hun uwch eu pennau"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Bar teitl Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Ffrâm y system"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Eicon ap bersonol"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Eicon ap bersonol"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Eicon y ffenestr: un Pyrite, neu lun o'r coffr"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Dewis llun"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Eicon Pyrite"

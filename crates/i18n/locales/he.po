@@ -4518,3 +4518,43 @@ msgstr "שינוי גודל התמונה"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "פתיחת קובץ מחוץ לכספת"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "סגנון מסגרת החלון"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "סגנון מסגרת החלון"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "מסגרת החלון: שורת הכותרת של Pyrite מחזיקה את הלשוניות; מסגרת המערכת מוסיפה משלה מעליהן"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "שורת הכותרת של Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "מסגרת המערכת"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "סמל יישום מותאם אישית"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "סמל יישום מותאם אישית"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "סמל החלון: של Pyrite, או תמונה מהכספת"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "בחירת תמונה"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "הסמל של Pyrite"

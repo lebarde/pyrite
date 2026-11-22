@@ -4532,3 +4532,43 @@ msgstr "Mainīt attēla izmēru"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Atvērt failu ārpus glabātuves"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Loga rāmja stils"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Loga rāmja stils"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Loga rāmis: Pyrite virsrakstjoslā ir cilnes; sistēmas rāmis virs tām pievieno savu"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite virsrakstjosla"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Sistēmas rāmis"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Pielāgota lietotnes ikona"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Pielāgota lietotnes ikona"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Loga ikona: Pyrite vai attēls no glabātuves"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Izvēlēties attēlu"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite ikona"

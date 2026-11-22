@@ -4532,3 +4532,43 @@ msgstr "Afbeeldingsgrootte wijzigen"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Bestand van buiten de kluis openen"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stijl van het vensterkader"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stijl van het vensterkader"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Het vensterkader: de titelbalk van Pyrite draagt de tabbladen; het kader van het systeem voegt er zijn eigen boven toe"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "De titelbalk van Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Het kader van het systeem"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Aangepast app-pictogram"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Aangepast app-pictogram"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Het pictogram van het venster: dat van Pyrite of een afbeelding uit de kluis"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Afbeelding kiezen"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pictogram van Pyrite"

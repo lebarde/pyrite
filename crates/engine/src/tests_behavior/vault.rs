@@ -1048,3 +1048,40 @@ fn a_file_from_outside_the_vault_opens_in_a_tab() {
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::remove_dir_all(&elsewhere);
 }
+
+/// Obsidian's Window frame style: Pyrite's title bar or the system's frame, saved with the
+/// vault; without a style, the other one.
+#[test]
+fn the_window_frame_style_is_kept_with_the_vault() {
+    let (dir, mut s) = temp_vault("frame");
+    assert!(!s.appearance.native_frame);
+    assert_eq!(s.run("appearance.setFrame", &json!({})).unwrap()["style"], json!("native"));
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(t.appearance.native_frame);
+    assert_eq!(t.run("appearance.setFrame", &json!({"style": "pyrite"})).unwrap()["style"], json!("pyrite"));
+    assert!(!t.appearance.native_frame);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Obsidian's Custom app icon: a picture of the vault, chosen among them, saved with the
+/// vault; "" puts Pyrite's back; what isn't a picture of the vault is refused.
+#[test]
+fn a_custom_app_icon_is_a_picture_of_the_vault() {
+    let (dir, mut s) = temp_vault("app-icon");
+    std::fs::write(dir.join("notes/logo.png"), b"png").unwrap();
+    let r = s.run("appearance.setAppIcon", &json!({})).unwrap();
+    assert_eq!(r["pictures"], json!(["notes/logo.png"]));
+    assert_eq!(
+        s.run("appearance.setAppIcon", &json!({"path": "notes/logo.png"})).unwrap()["icon"],
+        json!("notes/logo.png")
+    );
+    assert!(s.run("appearance.setAppIcon", &json!({"path": "notes/gone.png"})).is_err());
+    assert!(s.run("appearance.setAppIcon", &json!({"path": "../x.png"})).is_err());
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.app_icon.as_deref(), Some("notes/logo.png"));
+    t.run("appearance.setAppIcon", &json!({"path": ""})).unwrap();
+    assert_eq!(t.appearance.app_icon, None);
+    let _ = std::fs::remove_dir_all(&dir);
+}

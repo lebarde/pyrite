@@ -4531,3 +4531,43 @@ msgstr "Змяніць памер выявы"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Адкрыць файл па-за сховішчам"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Стыль рамкі акна"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Стыль рамкі акна"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Рамка акна: загаловак Pyrite змяшчае ўкладкі; рамка сістэмы дадае над імі свой"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Загаловак Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Рамка сістэмы"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Уласны значок праграмы"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Уласны значок праграмы"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Значок акна: значок Pyrite або выява са сховішча"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Выбраць выяву"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Значок Pyrite"

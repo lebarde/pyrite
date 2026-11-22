@@ -190,6 +190,13 @@ pub struct App {
     /// The window has no system frame (the desktop app): the title bar draws the window's
     /// buttons, moves the window, and its edges resize it.
     pub frameless: bool,
+    /// The window can do without the system's frame (the desktop app): [`Self::frameless`]
+    /// then follows the setting (`appearance.setFrame`).
+    pub own_frame: bool,
+    /// Pyrite's own icon, to put back when a custom one is dropped (the desktop app sets it).
+    pub default_icon: Option<std::sync::Arc<egui::IconData>>,
+    /// The custom icon the window was last given (`None`: none yet).
+    icon_shown: Option<Option<String>>,
     /// The window was handed to the window manager to move or resize it, with the button
     /// down: the release won't come (GNOME never sends it), so [`App::raw_input`] makes it.
     grabbed: bool,
@@ -287,6 +294,9 @@ impl App {
             focused: true,
             control: None,
             frameless: false,
+            own_frame: false,
+            default_icon: None,
+            icon_shown: None,
             grabbed: false,
             dialog_focus: dialogs::DialogFocus::default(),
             title_taken: Vec::new(),

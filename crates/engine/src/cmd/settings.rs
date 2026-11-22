@@ -122,6 +122,10 @@ pub fn describe(s: &Session) -> Value {
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"afterExtract": v})))
         .collect();
     let config_folder = s.config_folder.clone().unwrap_or_default();
+    let frames = [("pyrite", "Pyrite's title bar"), ("native", "The system's frame")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"style": v})))
+        .collect();
     let bar_places = [("top", "Above the note"), ("bottom", "Under the note"), ("hidden", "Hidden")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"position": v})))
@@ -219,6 +223,13 @@ pub fn describe(s: &Session) -> Value {
             choice("scheme", "Base color scheme", "Light, dark, or as the system is", a.scheme_mode.as_str(), "appearance.setScheme", schemes),
             choice("lightTheme", "Light theme", "The theme of the light scheme", &light_theme, "appearance.setTheme", light_themes),
             choice("darkTheme", "Dark theme", "The theme of the dark scheme", &dark_theme, "appearance.setTheme", dark_themes),
+            choice("frame", "Window frame style", "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them", if a.native_frame { "native" } else { "pyrite" }, "appearance.setFrame", frames),
+            {"id": "appIcon", "label": "Custom app icon", "kind": "actions",
+             "doc": "The window's icon: Pyrite's, or a picture of the vault",
+             "actions": [
+                {"label": "Choose a Picture", "command": "appearance.setAppIcon", "enabled": s.vault_root.is_some()},
+                {"label": "Pyrite's Icon", "command": "appearance.setAppIcon", "params": {"path": ""}, "enabled": a.app_icon.is_some()},
+             ]},
             {"id": "ribbon", "label": "Show ribbon", "doc": "The column of buttons down the left side of the window", "kind": "toggle", "value": a.ribbon, "command": "appearance.setRibbon", "param": "visible"},
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},

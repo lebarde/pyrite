@@ -4632,3 +4632,43 @@ msgstr "Redimensionner l’image"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Ouvrir un fichier hors du coffre"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Style du cadre de la fenêtre"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Style du cadre de la fenêtre"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Le cadre de la fenêtre : la barre de titre de Pyrite porte les onglets ; le cadre du système ajoute la sienne au-dessus"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "La barre de titre de Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Le cadre du système"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Icône d’application personnalisée"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Icône d’application personnalisée"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "L’icône de la fenêtre : celle de Pyrite, ou une image du coffre"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Choisir une image"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Icône de Pyrite"

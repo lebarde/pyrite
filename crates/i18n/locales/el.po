@@ -4536,3 +4536,43 @@ msgstr "Αλλαγή μεγέθους εικόνας"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Άνοιγμα αρχείου εκτός θησαυροφυλακίου"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Στυλ πλαισίου παραθύρου"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Στυλ πλαισίου παραθύρου"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Το πλαίσιο του παραθύρου: η γραμμή τίτλου του Pyrite κρατά τις καρτέλες· το πλαίσιο του συστήματος προσθέτει τη δική του από πάνω"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Γραμμή τίτλου του Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Το πλαίσιο του συστήματος"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Προσαρμοσμένο εικονίδιο εφαρμογής"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Προσαρμοσμένο εικονίδιο εφαρμογής"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Το εικονίδιο του παραθύρου: του Pyrite ή μια εικόνα του θησαυροφυλακίου"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Επιλογή εικόνας"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Εικονίδιο του Pyrite"

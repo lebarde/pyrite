@@ -4527,3 +4527,43 @@ msgstr "Resmi yeniden boyutlandır"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Kasa dışından bir dosya aç"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Pencere çerçevesi stili"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Pencere çerçevesi stili"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Pencere çerçevesi: Pyrite'ın başlık çubuğu sekmeleri taşır; sistemin çerçevesi üstlerine kendininkini ekler"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite başlık çubuğu"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Sistemin çerçevesi"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Özel uygulama simgesi"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Özel uygulama simgesi"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Pencerenin simgesi: Pyrite'ınki ya da kasadan bir resim"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Resim seç"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite simgesi"

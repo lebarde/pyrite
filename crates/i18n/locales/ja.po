@@ -4513,3 +4513,43 @@ msgstr "画像のサイズを変更"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "保管庫の外のファイルを開く"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "ウィンドウ枠のスタイル"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "ウィンドウ枠のスタイル"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "ウィンドウの枠：Pyrite のタイトルバーにタブが並び、システムの枠はその上に独自のバーを加えます"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrite のタイトルバー"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "システムの枠"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "カスタムアプリアイコン"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "カスタムアプリアイコン"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "ウィンドウのアイコン：Pyrite のもの、または保管庫の画像"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "画像を選択"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite のアイコン"

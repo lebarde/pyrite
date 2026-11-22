@@ -4523,3 +4523,43 @@ msgstr "Ubah saiz gambar"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Buka fail dari luar brankas"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Gaya bingkai tetingkap"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Gaya bingkai tetingkap"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Bingkai tetingkap: bar tajuk Pyrite memuatkan tab; bingkai sistem menambah miliknya di atasnya"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Bar tajuk Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Bingkai sistem"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Ikon aplikasi tersuai"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Ikon aplikasi tersuai"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Ikon tetingkap: milik Pyrite, atau gambar dari brankas"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Pilih gambar"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Ikon Pyrite"

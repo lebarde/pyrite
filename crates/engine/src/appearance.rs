@@ -274,6 +274,12 @@ pub struct Appearance {
     pub ribbon: bool,
     /// Its buttons, top to bottom: commands of [`RIBBON`], those hidden left out.
     pub ribbon_items: Vec<String>,
+    /// The desktop window takes the system's frame and title bar rather than Pyrite's own
+    /// (Settings › Appearance › Window frame style, `appearance.setFrame`).
+    pub native_frame: bool,
+    /// A picture of the vault the window takes as its icon instead of Pyrite's
+    /// (`appearance.setAppIcon`).
+    pub app_icon: Option<String>,
     built: Arc<Theme>,
 }
 
@@ -295,6 +301,8 @@ impl Default for Appearance {
             zoom: 1.0,
             ribbon: true,
             ribbon_items: default_ribbon(),
+            native_frame: false,
+            app_icon: None,
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -450,6 +458,12 @@ pub struct Settings {
     /// The ribbon's buttons in order (`None`: all of [`RIBBON`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ribbon_items: Option<Vec<String>>,
+    /// The system's window frame (`None`: Pyrite's own).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub native_frame: Option<bool>,
+    /// The window's icon, a picture of the vault (`None`: Pyrite's).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub app_icon: Option<String>,
 }
 
 /// The ribbon's buttons, top to bottom, as they first are: each shows its command's icon and
@@ -526,6 +540,8 @@ impl Appearance {
             zoom: Some(self.zoom).filter(|z| *z != 1.0),
             ribbon: Some(self.ribbon).filter(|shown| !shown),
             ribbon_items: Some(self.ribbon_items.clone()).filter(|items| *items != default_ribbon()),
+            native_frame: Some(self.native_frame).filter(|native| *native),
+            app_icon: self.app_icon.clone(),
         }
     }
 
@@ -597,6 +613,9 @@ impl Appearance {
         // A zoom that isn't a level (edited by hand) goes back to none rather than to a guess.
         self.zoom = settings.zoom.filter(|z| ZOOMS.contains(z)).unwrap_or(1.0);
         self.ribbon = settings.ribbon.unwrap_or(true);
+        self.native_frame = settings.native_frame.unwrap_or(false);
+        // A path that isn't a vault's (edited by hand) is left out.
+        self.app_icon = settings.app_icon.filter(|p| pyrite_model::VaultPath::new(p).is_ok());
         // A button Pyrite doesn't know (written by hand, or by a later version) is left out.
         self.ribbon_items = settings.ribbon_items.as_deref().map_or_else(default_ribbon, ribbon_items);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {

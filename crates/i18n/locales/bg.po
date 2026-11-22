@@ -4533,3 +4533,43 @@ msgstr "Преоразмеряване на изображението"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Отваряне на файл извън хранилището"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Стил на рамката на прозореца"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Стил на рамката на прозореца"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Рамката на прозореца: заглавната лента на Pyrite съдържа разделите; рамката на системата добавя своя над тях"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Заглавната лента на Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Рамката на системата"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Собствена икона на приложението"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Собствена икона на приложението"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Иконата на прозореца: тази на Pyrite или изображение от хранилището"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Избор на изображение"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Иконата на Pyrite"

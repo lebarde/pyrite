@@ -4543,3 +4543,43 @@ msgstr "Athraigh méid an phictiúir"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Oscail comhad ó lasmuigh den chruinneachán"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stíl fhráma na fuinneoige"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stíl fhráma na fuinneoige"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Fráma na fuinneoige: coinníonn barra teidil Pyrite na cluaisíní; cuireann fráma an chórais a cheann féin os a gcionn"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Barra teidil Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Fráma an chórais"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Deilbhín saincheaptha don aip"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Deilbhín saincheaptha don aip"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Deilbhín na fuinneoige: ceann Pyrite, nó pictiúr ón gcruinneachán"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Roghnaigh pictiúr"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Deilbhín Pyrite"

@@ -4535,3 +4535,43 @@ msgstr "Gréisst vum Bild änneren"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "E Fichier vu baussent dem Tresor opmaachen"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stil vum Fënsterrumm"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stil vum Fënsterrumm"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "De Fënsterrumm: dem Pyrite seng Titelleescht dréit d'Tabs; de Rumm vum System setzt seng eege driwwer"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Dem Pyrite seng Titelleescht"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "De Rumm vum System"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Eegent App-Symbol"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Eegent App-Symbol"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "D'Symbol vun der Fënster: dat vu Pyrite oder e Bild aus dem Tresor"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "E Bild auswielen"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite-Symbol"

@@ -52,6 +52,9 @@ fn panel(p: egui::Panel) -> egui::Panel {
     p.show_separator_line(false)
 }
 
+/// The largest side of a custom app icon, in pixels.
+const ICON_SIDE: u32 = 256;
+
 impl App {
     /// Draw the whole window, in the room the system leaves it (a phone's status and
     /// navigation bars take some: egui's `content_rect`; the whole window on a computer).
@@ -132,6 +135,8 @@ impl App {
         self.check_outside_changes(ctx);
         self.autosave(ctx);
         self.attach_dropped_files(ctx);
+        self.follow_frame_style(ctx);
+        self.follow_app_icon(ctx);
         self.follow_system_scheme(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);
@@ -197,6 +202,42 @@ impl App {
             self.look.sync_fonts(ctx, &wanted);
         }
         self.look.watch_atlas(ctx);
+    }
+
+    /// The window's frame follows Settings › Appearance › Window frame style: Pyrite's own
+    /// title bar where the window can do without the system's (the desktop app), else the
+    /// system's.
+    fn follow_frame_style(&mut self, ctx: &egui::Context) {
+        if !self.own_frame {
+            return;
+        }
+        let frameless = !self.session.appearance.native_frame;
+        if frameless != self.frameless {
+            self.frameless = frameless;
+            ctx.send_viewport_cmd(egui::ViewportCommand::Decorations(!frameless));
+        }
+    }
+
+    /// The window's icon follows Settings › Appearance › Custom app icon: the vault's picture
+    /// chosen, else Pyrite's (the desktop app's windows only).
+    fn follow_app_icon(&mut self, ctx: &egui::Context) {
+        if !self.own_frame {
+            return;
+        }
+        let wanted = self.session.appearance.app_icon.clone();
+        if self.icon_shown.as_ref() == Some(&wanted) {
+            return;
+        }
+        self.icon_shown = Some(wanted.clone());
+        let picture = wanted.and_then(|path| lightbox::picture(&self.session, &path, ICON_SIDE).ok());
+        let icon = picture.map(|img| {
+            let rgba = img.pixels.iter().flat_map(|c| c.to_srgba_unmultiplied()).collect();
+            let [width, height] = img.size.map(|side| u32::try_from(side).unwrap_or(0));
+            std::sync::Arc::new(egui::IconData { rgba, width, height })
+        });
+        if let Some(icon) = icon.or_else(|| self.default_icon.clone()) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Icon(Some(icon)));
+        }
     }
 
     /// Files dropped on the window become attachments, embedded at the caret.

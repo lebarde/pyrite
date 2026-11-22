@@ -4635,3 +4635,43 @@ msgstr "Bildgröße ändern"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Datei außerhalb des Tresors öffnen"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stil des Fensterrahmens"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stil des Fensterrahmens"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Der Fensterrahmen: Pyrites Titelleiste trägt die Tabs; der Rahmen des Systems fügt seine eigene darüber hinzu"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyrites Titelleiste"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Der Rahmen des Systems"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Eigenes App-Symbol"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Eigenes App-Symbol"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Das Fenstersymbol: das von Pyrite oder ein Bild aus dem Tresor"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Bild wählen"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyrite-Symbol"

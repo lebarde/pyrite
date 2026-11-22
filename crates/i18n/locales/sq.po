@@ -4530,3 +4530,43 @@ msgstr "Ndrysho madhësinë e figurës"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Hap një skedar jashtë kasafortës"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stili i kornizës së dritares"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stili i kornizës së dritares"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Korniza e dritares: shiriti i titullit i Pyrite mban skedat; korniza e sistemit shton të vetën sipër tyre"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Shiriti i titullit i Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Korniza e sistemit"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Ikonë e personalizuar e aplikacionit"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Ikonë e personalizuar e aplikacionit"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Ikona e dritares: ajo e Pyrite ose një figurë nga kasaforta"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Zgjidh një figurë"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Ikona e Pyrite"

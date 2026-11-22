@@ -223,7 +223,8 @@ fn setting(
                     let button = egui::Button::new(tr(at(action, "label").as_str().unwrap_or("")))
                         .stroke(ui.visuals().widgets.noninteractive.bg_stroke);
                     if ui.add_enabled(enabled, button).clicked() {
-                        runs.push((at(action, "command").as_str().unwrap_or("").to_string(), json!({})));
+                        let params = at(action, "params").as_object().map_or_else(|| json!({}), |p| json!(p));
+                        runs.push((at(action, "command").as_str().unwrap_or("").to_string(), params));
                     }
                 }
             }

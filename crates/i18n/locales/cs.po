@@ -4530,3 +4530,43 @@ msgstr "Změnit velikost obrázku"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Otevřít soubor mimo trezor"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Styl rámečku okna"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Styl rámečku okna"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Rámeček okna: titulní pruh Pyrite nese karty; rámeček systému nad ně přidá vlastní"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Titulní pruh Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Rámeček systému"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Vlastní ikona aplikace"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Vlastní ikona aplikace"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Ikona okna: ikona Pyrite, nebo obrázek z trezoru"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Vybrat obrázek"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Ikona Pyrite"

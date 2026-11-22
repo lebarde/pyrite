@@ -4533,3 +4533,43 @@ msgstr "Redimensionează imaginea"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Deschide un fișier din afara seifului"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Stilul cadrului ferestrei"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Stilul cadrului ferestrei"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Cadrul ferestrei: bara de titlu a Pyrite ține filele; cadrul sistemului își adaugă propria bară deasupra lor"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Bara de titlu a Pyrite"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Cadrul sistemului"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Pictogramă personalizată a aplicației"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Pictogramă personalizată a aplicației"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Pictograma ferestrei: cea a Pyrite sau o imagine din seif"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Alege o imagine"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pictograma Pyrite"

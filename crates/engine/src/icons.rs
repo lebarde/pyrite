@@ -764,6 +764,8 @@ pub fn for_command(id: &str) -> &'static str {
         "slides.goTo" => "chevrons-right",
         "slides.stop" => "x",
         "appearance.setRibbon" => "sidebar-left",
+        "appearance.setFrame" => "window-maximize",
+        "appearance.setAppIcon" => "image",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
         "vault.newFolder" => "folder-plus",

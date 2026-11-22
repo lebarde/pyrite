@@ -4533,3 +4533,43 @@ msgstr "Muuta kuvan kokoa"
 #: label file.openOutside
 msgid "Open a File from Outside the Vault"
 msgstr "Avaa tiedosto holvin ulkopuolelta"
+
+#: label appearance.setFrame
+msgid "Window Frame Style"
+msgstr "Ikkunan kehyksen tyyli"
+
+#: crates/ui
+msgid "Window frame style"
+msgstr "Ikkunan kehyksen tyyli"
+
+#: crates/ui
+msgid "The desktop window's frame: Pyrite's title bar holds the tabs; the system's frame adds its own above them"
+msgstr "Ikkunan kehys: Pyriten otsikkopalkissa ovat välilehdet; järjestelmän kehys lisää omansa niiden yläpuolelle"
+
+#: crates/ui
+msgid "Pyrite's title bar"
+msgstr "Pyriten otsikkopalkki"
+
+#: crates/ui
+msgid "The system's frame"
+msgstr "Järjestelmän kehys"
+
+#: label appearance.setAppIcon
+msgid "Custom App Icon"
+msgstr "Oma sovelluskuvake"
+
+#: crates/ui
+msgid "Custom app icon"
+msgstr "Oma sovelluskuvake"
+
+#: crates/ui
+msgid "The window's icon: Pyrite's, or a picture of the vault"
+msgstr "Ikkunan kuvake: Pyriten oma tai kuva holvista"
+
+#: crates/ui
+msgid "Choose a Picture"
+msgstr "Valitse kuva"
+
+#: crates/ui
+msgid "Pyrite's Icon"
+msgstr "Pyriten kuvake"

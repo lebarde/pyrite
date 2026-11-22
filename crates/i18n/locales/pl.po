@@ -5113,3 +5113,75 @@ msgstr "Pełny ekran podczas przewijania"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Na telefonie paski chowają się, gdy notatka przewija się w dół, i wracają, gdy przewija się w górę"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Utwórz kopię"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Utwórz kopię"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Ostatnio zmieniono {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Utworzono {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Skonfiguruj element szybkiego dostępu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Element szybkiego dostępu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Na telefonie: co uruchamia stuknięcie ≡; długie naciśnięcie otwiera menu wstążki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Otwórz menu"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Przenieś plik do…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Dodaj zakładkę"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Otwórz historię lokalną"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Usuń plik"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Tekst podstawowy"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Usuń wiersz"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Usuń kolumnę"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Usuń tabelę"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabela…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Szablon…"

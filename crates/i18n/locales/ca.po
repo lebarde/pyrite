@@ -5112,3 +5112,75 @@ msgstr "Pantalla completa en desplaçar"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "En un telèfon, les barres s'amaguen quan la nota es desplaça cap avall i tornen quan es desplaça cap amunt"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Fes una còpia"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Fes una còpia"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Modificat el {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Creat el {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Configura l'element d'accés ràpid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Element d'accés ràpid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "En un telèfon, el que executa un toc a ≡; una pulsació llarga obre el menú de la cinta"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Obre el menú"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Mou el fitxer a…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Afegeix un marcador"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Obre l'historial local"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Suprimeix el fitxer"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Cos del text"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Suprimeix la fila"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Suprimeix la columna"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Suprimeix la taula"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Taula…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Plantilla…"

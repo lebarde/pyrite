@@ -5100,3 +5100,75 @@ msgstr "מסך מלא בגלילה"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "בטלפון, הסרגלים נעלמים כשהפתק נגלל למטה, וחוזרים כשהוא נגלל למעלה"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "יצירת עותק"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "יצירת עותק"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "שונה לאחרונה ב־{date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "נוצר ב־{date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "הגדרת פריט גישה מהירה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "פריט גישה מהירה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "בטלפון: מה שהקשה על ≡ מפעילה; לחיצה ארוכה פותחת את תפריט הסרט"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "פתיחת התפריט"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "העברת הקובץ אל…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "הוספת סימנייה"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "פתיחת ההיסטוריה המקומית"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "מחיקת הקובץ"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "גוף הטקסט"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "מחיקת שורה"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "מחיקת עמודה"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "מחיקת טבלה"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "טבלה…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "תבנית…"

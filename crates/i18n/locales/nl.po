@@ -5112,3 +5112,75 @@ msgstr "Volledig scherm bij scrollen"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Op een telefoon verdwijnen de balken als de notitie omlaag scrolt, en komen terug als ze omhoog scrolt"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Kopie maken"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Kopie maken"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Laatst gewijzigd op {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Gemaakt op {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Snelkoppelingsitem instellen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Snelkoppelingsitem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Op een telefoon: wat een tik op ≡ uitvoert; lang drukken opent het menu van het lint"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Menu openen"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Bestand verplaatsen naar…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Bladwijzer toevoegen"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Lokale geschiedenis openen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Bestand verwijderen"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Platte tekst"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Rij verwijderen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Kolom verwijderen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Tabel verwijderen"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabel…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Sjabloon…"

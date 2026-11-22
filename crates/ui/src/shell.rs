@@ -63,6 +63,7 @@ impl Ask {
             NoteAsk::OpenToRight => Ask::Run("file.openToRight", json!({"path": path})),
             NoteAsk::DefaultApp => Ask::Run("file.openInDefaultApp", json!({"path": path})),
             NoteAsk::SystemExplorer => Ask::Run("file.showInSystemExplorer", json!({"path": path})),
+            NoteAsk::Duplicate => Ask::Run("file.duplicate", json!({"path": path})),
         }
     }
 }
@@ -299,7 +300,7 @@ impl Explorer {
                 }
                 let button = crate::panels::icon_button(ui, look, EXPLORER, "sort", tr("Sort Files"), "", None);
                 let current = s.options.file_sort.as_str();
-                egui::Popup::menu(&button).show(|ui| {
+                crate::menu::show(egui::Popup::menu(&button), |ui| {
                     for (label, order) in SORTS {
                         if ui.selectable_label(*order == current, tr(label)).clicked() {
                             sort = Some(*order);
@@ -521,7 +522,7 @@ impl Explorer {
         let many = selected && s.explorer.selected.len() > 1;
         match item {
             VaultItem::Folder { name, .. } => {
-                resp.context_menu(|ui| {
+                crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
                     if many {
                         Self::selection_menu(ui, look, s, ask);
                         return;
@@ -567,10 +568,10 @@ impl Explorer {
                 }
             }
             VaultItem::Note { .. } => {
-                resp.context_menu(|ui| {
+                crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
                     if many {
                         Self::selection_menu(ui, look, s, ask);
-                    } else if let Some(a) = crate::menu::note(ui, look, s, label) {
+                    } else if let Some(a) = crate::menu::note(ui, look, s, label, Some(&key)) {
                         *ask = Some(Ask::from_note(a, key.clone()));
                     }
                 });

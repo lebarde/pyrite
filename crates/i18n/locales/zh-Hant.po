@@ -5089,3 +5089,75 @@ msgstr "捲動時全螢幕"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "在手機上，筆記向下捲動時各列隱藏，向上捲動時重新出現"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "建立副本"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "建立副本"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "最後修改於 {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "建立於 {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "設定快速存取項目"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "快速存取項目"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "在手機上，輕點 ≡ 執行的命令；長按開啟功能區選單"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "開啟選單"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "將檔案移動到…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "加入書籤"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "開啟本機歷史"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "刪除檔案"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "內文"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "刪除列"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "刪除欄"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "刪除表格"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "表格…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "範本…"

@@ -87,6 +87,13 @@ params! {
 }
 
 params! {
+    pub struct Duplicate {
+        /// A file of the vault; default: the open note.
+        path: Option<FilePath>,
+    }
+}
+
+params! {
     pub struct Delete {
         /// Default: the open note.
         path: Option<FilePath>,
@@ -250,6 +257,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the links the last rename or move left (`linksLeft`, Automatically update internal links off) are rewritten to where the files went; `update: false` forgets them. The next rename or move forgets them too")
             .example(r#"{"update": true}"#)
             .when(|s| if crate::relink::any_left(&s.links_left) { None } else { Some("no rename or move left links to update") }),
+        CommandSpec::new("file.duplicate", "Make a Copy", "File › Operations", duplicate).files()
+            .note("beside it, named after it with a number (`Plan 1.md`), as Obsidian's; the open note's unsaved text goes along. Answers the copy's `path` in the vault")
+            .example(r#"{"path": "Plan.md"}"#)
+            .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
+            .keeps_document(),
         CommandSpec::new("file.delete", "Delete File", "File › Operations", delete).files()
             .note("a vault's file goes where Settings › Files and links › Deleted files says: its .trash folder, the system's trash, or nowhere. A note's attachments that no other note names follow Delete attachments with the note: with `ask`, they stay and are answered as `attachmentsLeft` (vault paths, for `paths`)")
             .example(r#"{"path": "old.md"}"#),
@@ -608,6 +620,39 @@ fn rename(s: &mut Session, v: Rename) -> CmdResult {
     let mut answer = json!({"from": from, "to": new_path});
     finish_relink(s, &from, relink, &new_path, &mut answer);
     Ok(answer)
+}
+
+fn duplicate(s: &mut Session, v: Duplicate) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let source = match v.path.as_deref() {
+        Some(p) => resolve_path(s, p),
+        None => s.tab.path.clone().ok_or_else(|| CmdError::Params("`path` is required when no file is open".into()))?,
+    };
+    if s.tab.dirty && s.tab.path.as_deref() == Some(source.as_path()) {
+        save(s, Save { path: None })?;
+    }
+    let name = source.file_name().and_then(|n| n.to_str()).ok_or_else(|| CmdError::Params("no file name".into()))?;
+    let (stem, ext) = pyrite_model::split_extension(name);
+    let dir = source.parent().ok_or_else(|| CmdError::Params("no folder".into()))?;
+    let dest = io::free_name(dir, stem, ext);
+    let rel = io::vault_relative(&root, &dest).ok_or_else(|| CmdError::Params("not a file of the vault".into()))?;
+    let copied = io::copy_file(&s.access, &source, &dest)?;
+    s.files_version = s.files_version.wrapping_add(1);
+    if let Some(note) = crate::vault::note_path(s, &copied) {
+        let text = io::read_text(&s.access, &copied, pyrite_model::MAX_DOC_BYTES)?;
+        s.graph.index_note(&note, &text);
+        crate::disk::indexed(s, &note, &copied);
+    }
+    Ok(json!({"path": rel}))
+}
+
+/// When the file at `path` (in the vault when relative) was last changed and made, in seconds
+/// since 1970 (UTC), as a file's menu shows them.
+pub fn dates(s: &Session, path: &str) -> Option<(i64, i64)> {
+    let file = resolve_path(s, path);
+    let modified = io::stamp(&s.access, &file)?.modified?.duration_since(std::time::UNIX_EPOCH).ok()?.as_secs();
+    let modified = i64::try_from(modified).ok()?;
+    Some((modified, io::file_birth(&s.access, &file).unwrap_or(modified)))
 }
 
 fn delete(s: &mut Session, v: Delete) -> CmdResult {

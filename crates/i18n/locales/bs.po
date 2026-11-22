@@ -5115,3 +5115,75 @@ msgstr "Cijeli ekran pri pomjeranju"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Na telefonu se trake skrivaju kad se bilješka pomjera prema dolje i vraćaju kad se pomjera prema gore"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Napravi kopiju"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Napravi kopiju"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Zadnja izmjena {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Kreirano {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfiguriši stavku brzog pristupa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Stavka brzog pristupa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Na telefonu: šta pokreće dodir na ≡; dugi pritisak otvara meni trake"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Otvori meni"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Premjesti datoteku u…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Dodaj zabilješku"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Otvori lokalnu historiju"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Izbriši datoteku"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Osnovni tekst"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Izbriši red"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Izbriši kolonu"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Izbriši tabelu"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabela…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Šablon…"

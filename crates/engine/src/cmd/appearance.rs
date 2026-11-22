@@ -412,6 +412,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("what pulling the note down from its top runs, on a touch screen (the command palette at first): `command`, a command the palette offers that needs nothing more, or asks for it. Without `command`, the answer only; the window opens the settings at it")
             .example(r#"{"command": "nav.quickSwitcher"}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.setRibbonQuickAccess", "Configure Quick Access Item", "Settings › Toolbars", set_ribbon_quick_access)
+            .shows(Shows::SettingsAt("quickAccess"))
+            .note("what a tap on the phone's ≡ (the ribbon's menu) runs: `command`, one of the ribbon's commands, or `\"\"`: the menu opens (as at first; a long press always opens it). Without `command`, the answer only; the window opens the settings at it")
+            .example(r#"{"command": "graph.open"}"#)
+            .keeps_document(),
         CommandSpec::new("workspace.setPinnedCommands", "Pinned Commands", "Settings › Command palette", set_pinned_commands)
             .shows(Shows::SettingsAt("pinnedCommands"))
             .note("the commands the palette lists first, in order, before the recent ones: `items`, command ids the palette offers. Without `items`, the answer only; the window opens the settings at the list")
@@ -592,6 +597,20 @@ fn set_quick_action(s: &mut Session, v: SetQuickAction) -> CmdResult {
     let Some(id) = &v.command else { return Ok(json!({"command": s.appearance.quick_action})) };
     check_commands(s, std::slice::from_ref(id), fits_quick_action)?;
     s.appearance.quick_action = id.clone();
+    done(s, json!({"command": id}))
+}
+
+/// Whether a command can be ≡'s quick access item: one of those the ribbon may show.
+pub fn fits_quick_access(spec: &CommandSpec) -> bool {
+    crate::appearance::RIBBON.contains(&spec.id)
+}
+
+fn set_ribbon_quick_access(s: &mut Session, v: SetQuickAction) -> CmdResult {
+    let Some(id) = &v.command else { return Ok(json!({"command": s.appearance.ribbon_quick_access})) };
+    if !id.is_empty() {
+        check_commands(s, std::slice::from_ref(id), fits_quick_access)?;
+    }
+    s.appearance.ribbon_quick_access = id.clone();
     done(s, json!({"command": id}))
 }
 

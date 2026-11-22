@@ -5110,3 +5110,75 @@ msgstr "Ekran i plotë gjatë lëvizjes"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Në telefon, shiritat fshihen kur shënimi lëviz poshtë dhe kthehen kur lëviz lart"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Bëj një kopje"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Bëj një kopje"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Ndryshuar së fundi më {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Krijuar më {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfiguro elementin e qasjes së shpejtë"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Element i qasjes së shpejtë"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Në telefon: çfarë ekzekuton një prekje te ≡; një shtypje e gjatë hap menunë e shiritit"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Hap menunë"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Zhvendose skedarin te…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Shto faqeshënues"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Hap historikun vendor"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Fshi skedarin"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Trupi i tekstit"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Fshi rreshtin"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Fshi kolonën"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Fshi tabelën"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabelë…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Shabllon…"

@@ -5114,3 +5114,75 @@ msgstr "Pilnekrāns ritinot"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Tālrunī joslas paslēpjas, kad piezīme ritina uz leju, un atgriežas, kad tā ritina uz augšu"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Izveidot kopiju"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Izveidot kopiju"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Pēdējoreiz mainīts {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Izveidots {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfigurēt ātrās piekļuves vienumu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Ātrās piekļuves vienums"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Tālrunī: ko palaiž pieskāriens ≡; ilgs spiediens atver lentes izvēlni"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Atvērt izvēlni"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Pārvietot failu uz…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Pievienot grāmatzīmi"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Atvērt lokālo vēsturi"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Dzēst failu"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Pamatteksts"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Dzēst rindu"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Dzēst kolonnu"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Dzēst tabulu"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabula…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Veidne…"

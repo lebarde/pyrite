@@ -283,6 +283,10 @@ pub struct Appearance {
     /// What pulling the note down from its top runs on a phone, as Obsidian's quick action
     /// (Settings › Toolbars, `appearance.setQuickAction`).
     pub quick_action: String,
+    /// What a tap on the phone's ≡ runs, as Obsidian's quick access item: one of the ribbon's
+    /// commands, or `""`: it opens the ribbon's menu (a long press always does; Settings ›
+    /// Toolbars, `appearance.setRibbonQuickAccess`).
+    pub ribbon_quick_access: String,
     /// On a phone, the navigation buttons float over the note (Settings › Toolbars, as
     /// Obsidian's Floating navigation); off, they sit in a bar at the bottom.
     pub floating_nav: bool,
@@ -328,6 +332,7 @@ impl Default for Appearance {
             toolbar_items: default_toolbar(),
             pinned_commands: Vec::new(),
             quick_action: QUICK_ACTION.to_string(),
+            ribbon_quick_access: String::new(),
             floating_nav: true,
             quick_font_size: false,
             hide_bars_on_scroll: true,
@@ -502,6 +507,9 @@ pub struct Settings {
     /// The quick action's command (`None`: [`QUICK_ACTION`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quick_action: Option<String>,
+    /// The ≡ button's quick access command (`None`: it opens the menu).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ribbon_quick_access: Option<String>,
     /// Whether the phone's navigation floats (`None`: it does).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub floating_nav: Option<bool>,
@@ -645,6 +653,7 @@ impl Appearance {
             toolbar_items: Some(self.toolbar_items.clone()).filter(|items| *items != default_toolbar()),
             pinned_commands: Some(self.pinned_commands.clone()).filter(|pinned| !pinned.is_empty()),
             quick_action: Some(self.quick_action.clone()).filter(|id| id != QUICK_ACTION),
+            ribbon_quick_access: Some(self.ribbon_quick_access.clone()).filter(|id| !id.is_empty()),
             floating_nav: Some(self.floating_nav).filter(|floats| !floats),
             quick_font_size: Some(self.quick_font_size).filter(|on| *on),
             hide_bars_on_scroll: Some(self.hide_bars_on_scroll).filter(|on| !on),
@@ -732,6 +741,7 @@ impl Appearance {
         self.toolbar_items = settings.toolbar_items.as_deref().map_or_else(default_toolbar, distinct);
         self.pinned_commands = settings.pinned_commands.as_deref().map(distinct).unwrap_or_default();
         self.quick_action = settings.quick_action.clone().unwrap_or_else(|| QUICK_ACTION.to_string());
+        self.ribbon_quick_access = settings.ribbon_quick_access.clone().unwrap_or_default();
         self.floating_nav = settings.floating_nav.unwrap_or(true);
         self.quick_font_size = settings.quick_font_size.unwrap_or(false);
         self.hide_bars_on_scroll = settings.hide_bars_on_scroll.unwrap_or(true);

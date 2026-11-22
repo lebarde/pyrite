@@ -5110,3 +5110,75 @@ msgstr "Heilskjár við skrun"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Í síma hverfa stikurnar þegar minnispunkturinn skrunast niður og koma aftur þegar hann skrunast upp"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Búa til afrit"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Búa til afrit"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Síðast breytt {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Búið til {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Stilla flýtiaðgangsatriði"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Flýtiaðgangsatriði"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Í síma: það sem ýting á ≡ keyrir; löng ýting opnar valmynd borðans"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Opna valmyndina"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Færa skrá í…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Bæta við bókamerki"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Opna staðbundinn feril"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Eyða skrá"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Meginmál"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Eyða röð"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Eyða dálki"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Eyða töflu"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tafla…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Sniðmát…"

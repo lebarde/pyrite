@@ -5112,3 +5112,75 @@ msgstr "Pantaila osoa korritzean"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Telefonoan, barrak ezkutatu egiten dira oharra behera korritzean, eta itzuli gora korritzean"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Egin kopia bat"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Egin kopia bat"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Azken aldaketa: {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Sortua: {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfiguratu sarbide azkarreko elementua"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Sarbide azkarreko elementua"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Telefonoan, ≡ sakatzeak exekutatzen duena; sakatze luze batek zintaren menua irekitzen du"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Ireki menua"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Eraman fitxategia hona…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Gehitu laster-marka"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Ireki tokiko historia"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Ezabatu fitxategia"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Gorputza"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Ezabatu errenkada"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Ezabatu zutabea"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Ezabatu taula"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Taula…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Txantiloia…"

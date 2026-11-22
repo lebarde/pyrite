@@ -5259,6 +5259,140 @@ fn a_narrow_window_has_its_navigation_at_the_bottom() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Every label the code gives a menu's command row (`menu::command(…, Some("…"))`) is in every
+/// catalog: the engine's test sees the commands' own labels, not these (#35, M11: "Move file
+/// to…", "Delete file" were left in English).
+#[test]
+fn every_menu_rows_label_is_translated() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+    let mut sources = Vec::new();
+    let mut dirs = vec![root.join("src")];
+    while let Some(dir) = dirs.pop() {
+        for entry in std::fs::read_dir(dir).unwrap().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|e| e == "rs") && !path.ends_with("tests.rs") {
+                sources.push(std::fs::read_to_string(path).unwrap());
+            }
+        }
+    }
+    let mut labels = std::collections::BTreeSet::new();
+    for text in &sources {
+        for call in text.split("command(ui, look, s, ").chain(text.split("command_with(ui, look, s, ")).skip(1) {
+            let call: String = call.chars().take(200).collect();
+            let Some(rest) = call.split_once("Some(").map(|(_, r)| r.trim_start_matches("tr(")) else { continue };
+            if let Some(label) = rest.strip_prefix('"').and_then(|r| r.split_once('"')).map(|(l, _)| l) {
+                labels.insert(label.to_string());
+            }
+        }
+    }
+    assert!(labels.contains("Delete file"), "{labels:?}");
+    let locales = root.join("../i18n/locales");
+    for entry in std::fs::read_dir(locales).unwrap().flatten() {
+        let po = std::fs::read_to_string(entry.path()).unwrap();
+        let missing: Vec<_> = labels.iter().filter(|l| !po.contains(&format!("\nmsgid \"{l}\"\n"))).collect();
+        assert!(missing.is_empty(), "{:?}: {missing:?}", entry.path().file_name());
+    }
+}
+
+/// A secondary click (a long press, on a touch screen) at `p`.
+fn secondary_at(h: &mut Harness<'static, App>, p: egui::Pos2) {
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+}
+
+/// #35, M9: on a narrow window a menu is a sheet, as Obsidian's on a phone: across the window
+/// at its foot; a submenu takes its place, its name on top leading back; a command chosen, or
+/// a tap outside, puts it away.
+#[test]
+fn a_narrow_windows_menus_rise_from_its_foot_as_sheets() {
+    let (dir, mut s) = vault("sheets");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("select.text", &json!({"text": "alpha"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let line = h.state().editor.lines.iter().find(|l| l.block == 1).map(|l| l.screen_rect()).expect("alpha");
+    let at = egui::pos2(line.left() + 12.0, line.center().y);
+    secondary_at(&mut h, at);
+    let format = h.get_by_label("Format").rect();
+    assert!(format.width() > 340.0, "across the window: {format:?}");
+    assert!(h.get_by_label("Paste").rect().bottom() > 700.0, "at its foot");
+    h.get_by_label("Format").click();
+    h.run();
+    assert!(h.query_by_label("Paste").is_none(), "the submenu in its place");
+    // Its name on top leads back.
+    h.get_by_label("Format").click();
+    h.run();
+    h.get_by_label("Paste");
+    h.get_by_label("Format").click();
+    h.run();
+    h.get_all_by_label("Bold").max_by(|a, b| a.rect().width().total_cmp(&b.rect().width())).unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\n**alpha**");
+    assert!(h.query_by_label("Paste").is_none(), "put away");
+    // A tap outside puts it away, and does nothing else.
+    secondary_at(&mut h, at);
+    h.get_by_label("Paste");
+    click(&mut h, egui::pos2(200.0, 60.0));
+    h.run();
+    assert!(h.query_by_label("Paste").is_none());
+    assert_eq!(h.state().session.tab.doc.plain_text(), "# A\n**alpha**");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// #35, M2: ≡'s quick access item, as Obsidian's: a tap runs it (≡ shows its icon), a long
+/// press opens the ribbon's menu.
+#[test]
+fn the_ribbon_menus_quick_access_item_runs_on_a_tap() {
+    let (dir, mut s) = vault("quick-access");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("appearance.setRibbonQuickAccess", &json!({"command": "workspace.commandPalette"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    assert!(h.query_by_label("Ribbon").is_none());
+    h.get_by_label("Open Command Palette").click();
+    h.run();
+    assert!(h.state().palette.is_some());
+    h.key_press(Key::Escape);
+    h.run();
+    let quick = h.get_by_label("Open Command Palette").rect().center();
+    secondary_at(&mut h, quick);
+    h.get_by_label("Open Settings").click();
+    h.run();
+    assert!(h.state().settings.is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// #35, M11: a file's menu (a long press in the file explorer), as Obsidian's: its name, when
+/// it was changed and made, and Make a copy among the rest.
+#[test]
+fn a_files_menu_shows_its_dates_and_makes_a_copy() {
+    let (dir, s) = vault("file-menu");
+    let mut h = harness(s);
+    h.run();
+    let row = top_most(&h, "A").rect().center();
+    secondary_at(&mut h, row);
+    for prefix in ["Last modified at ", "Created at "] {
+        let by = egui_kittest::kittest::by().label_contains(prefix);
+        assert!(h.query_all(by).next().is_some(), "{prefix}");
+    }
+    h.get_by_label("Make a copy").click();
+    h.run();
+    assert!(dir.join("A 1.md").is_file());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// a button with the number of tabs: it lists them, to go to one, close one or open a new one.
 #[test]
 fn a_narrow_window_lists_its_tabs_from_a_button() {
@@ -5279,8 +5413,8 @@ fn a_narrow_window_lists_its_tabs_from_a_button() {
     assert!(shows(&h, "A.md"));
     h.get_by_label("List Tabs").click();
     h.run();
-    // The list's own, over the navigation bar's.
-    h.get_all_by_label("New Tab").last().unwrap().click();
+    // The list's own (a sheet, across the window), not the navigation bar's.
+    h.get_all_by_label("New Tab").max_by(|a, b| a.rect().width().total_cmp(&b.rect().width())).unwrap().click();
     h.run();
     assert_eq!(h.state().session.tabs().len(), 3);
     // Back to a note: the new tab's own Close button goes.

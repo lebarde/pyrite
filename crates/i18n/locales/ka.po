@@ -5107,3 +5107,75 @@ msgstr "სრული ეკრანი გადახვევისას"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "ტელეფონზე ზოლები იმალება, როცა ჩანაწერი ქვემოთ გადაიხვევა, და ბრუნდება, როცა ზემოთ"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "ასლის შექმნა"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "ასლის შექმნა"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "ბოლოს შეიცვალა {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "შეიქმნა {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "სწრაფი წვდომის ელემენტის მორგება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "სწრაფი წვდომის ელემენტი"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "ტელეფონზე: რას უშვებს ≡-ზე შეხება; ხანგრძლივი დაჭერა ხსნის ლენტის მენიუს"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "მენიუს გახსნა"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "ფაილის გადატანა…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "სანიშნის დამატება"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "ლოკალური ისტორიის გახსნა"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "ფაილის წაშლა"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "ძირითადი ტექსტი"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "მწკრივის წაშლა"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "სვეტის წაშლა"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "ცხრილის წაშლა"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "ცხრილი…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "შაბლონი…"

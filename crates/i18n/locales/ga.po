@@ -5129,3 +5129,75 @@ msgstr "Lánscáileán ag scrolláil"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Ar fhón, téann na barraí i bhfolach nuair a scrollaíonn an nóta síos, agus filleann siad nuair a scrollaíonn sé suas"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Déan cóip"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Déan cóip"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Athraithe go deireanach {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Cruthaithe {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Cumraigh an mhír rochtana tapa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Mír rochtana tapa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Ar fhón: an rud a ritheann tapáil ar ≡; osclaíonn brú fada roghchlár an ribín"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Oscail an roghchlár"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Bog an comhad go…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Cuir leabharmharc leis"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Oscail an stair áitiúil"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Scrios an comhad"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Corp"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Scrios an tsraith"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Scrios an colún"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Scrios an tábla"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tábla…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Teimpléad…"

@@ -166,7 +166,7 @@ impl BookmarksPane {
             let target = format!("{}{}", r.field("path"), r.field("subpath"));
             crate::preview::hovering(ui.ctx(), target, resp.rect, true);
         }
-        resp.context_menu(|ui| {
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
             ask = menu(ui, look, s, r, count).or(ask.take());
             if ask.is_some() {
                 ui.close();

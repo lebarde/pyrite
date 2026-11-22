@@ -502,7 +502,7 @@ impl GraphPane {
             self.menu = self.hover;
         }
         let mut menu_ask = None;
-        resp.context_menu(|ui| menu_ask = self.context_menu(ui, look, s));
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| menu_ask = self.context_menu(ui, look, s));
         if resp.double_clicked() && self.hover.is_none() {
             self.follow = true;
         } else if resp.clicked()
@@ -609,7 +609,7 @@ impl GraphPane {
         let node = self.menu.and_then(|i| self.data.nodes.get(i));
         match node {
             Some(n) if n.kind == NodeKind::Note => {
-                crate::menu::note(ui, look, s, &n.label).map(|a| GraphAsk::Note(a, n.id.clone()))
+                crate::menu::note(ui, look, s, &n.label, Some(&n.id)).map(|a| GraphAsk::Note(a, n.id.clone()))
             }
             Some(n) => {
                 let icon = if n.kind == NodeKind::Tag { "hash" } else { "file-text" };

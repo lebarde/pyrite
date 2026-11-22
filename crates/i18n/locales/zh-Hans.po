@@ -5089,3 +5089,75 @@ msgstr "滚动时全屏"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "在手机上，笔记向下滚动时各栏隐藏，向上滚动时重新出现"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "创建副本"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "创建副本"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "最后修改于 {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "创建于 {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "配置快速访问项"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "快速访问项"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "在手机上，轻点 ≡ 运行的命令；长按打开功能区菜单"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "打开菜单"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "将文件移动到…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "添加书签"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "打开本地历史"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "删除文件"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "正文"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "删除行"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "删除列"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "删除表格"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "表格…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "模板…"

@@ -101,19 +101,37 @@ impl App {
     }
 
     /// ≡: the ribbon's buttons as a menu (Settings › Toolbars › Ribbon), as Obsidian's on a
-    /// phone; then Settings.
+    /// phone, a sheet; then Settings. With a quick access item (Settings › Toolbars), a tap
+    /// runs it, and shows its icon; a long press (a right click) still opens the menu.
     fn ribbon_menu(&mut self, ui: &mut egui::Ui) {
         let side = self.look.target(crate::bars::BUTTON);
         let (rect, resp) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
-        let label = pyrite_i18n::tr("Ribbon");
+        let quick = Some(self.session.appearance.ribbon_quick_access.clone()).filter(|id| {
+            self.session.registry().get(id).is_some_and(|c| !pyrite_engine::plugins::turned_off(&self.session, c.id))
+        });
+        let label = match &quick {
+            Some(id) => self.session.registry().get(id).map_or("", |c| pyrite_i18n::tr(c.label)),
+            None => pyrite_i18n::tr("Ribbon"),
+        };
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
         let state = if resp.hovered() { pyrite_engine::style::State::HOVER } else { 0 };
         let style = self.look.style(&[Node::new(NAVBAR), Node::new("button").state(state)]);
         look::paint_box(ui.painter(), rect, &style);
-        crate::icons::paint("menu", ui.painter(), rect.shrink(side / 4.0), look::tint(style.color, &style));
+        let icon = quick.as_deref().map_or("menu", pyrite_engine::icons::for_command);
+        crate::icons::paint(icon, ui.painter(), rect.shrink(side / 4.0), look::tint(style.color, &style));
+        let open = if resp.secondary_clicked() {
+            Some(egui::SetOpenCommand::Bool(true))
+        } else if resp.clicked() && quick.is_none() {
+            Some(egui::SetOpenCommand::Toggle)
+        } else {
+            None
+        };
+        if let (Some(id), true) = (&quick, resp.clicked()) {
+            self.run(id, json!({}));
+        }
         let mut chosen = None;
         let items = self.session.appearance.ribbon_items.clone();
-        egui::Popup::menu(&resp).show(|ui| {
+        crate::menu::show(egui::Popup::menu(&resp).open_memory(open), |ui| {
             for id in items.iter().map(String::as_str).chain(["workspace.openSettings"]) {
                 if crate::menu::command(ui, &mut self.look, &self.session, id, None) {
                     chosen = Some(id.to_string());

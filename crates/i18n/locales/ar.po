@@ -5118,3 +5118,75 @@ msgstr "ملء الشاشة عند التمرير"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "على الهاتف، تختفي الأشرطة عند تمرير الملاحظة إلى الأسفل، وتعود عند تمريرها إلى الأعلى"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "إنشاء نسخة"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "إنشاء نسخة"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "آخر تعديل في {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "أُنشئ في {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "تهيئة عنصر الوصول السريع"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "عنصر الوصول السريع"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "على الهاتف: ما تشغّله نقرة على ≡؛ الضغط المطوّل يفتح قائمة الشريط"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "فتح القائمة"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "نقل الملف إلى…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "إضافة إشارة مرجعية"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "فتح السجل المحلي"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "حذف الملف"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "نص أساسي"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "حذف الصف"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "حذف العمود"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "حذف الجدول"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "جدول…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "قالب…"

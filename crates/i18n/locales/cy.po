@@ -5132,3 +5132,75 @@ msgstr "Sgrin lawn wrth sgrolio"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Ar ffôn, mae'r barrau'n cuddio wrth i'r nodyn sgrolio i lawr, ac yn dychwelyd wrth iddo sgrolio i fyny"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Gwneud copi"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Gwneud copi"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Newidiwyd ddiwethaf {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Crëwyd {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Ffurfweddu'r eitem mynediad cyflym"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Eitem mynediad cyflym"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Ar ffôn: beth mae tap ar ≡ yn ei redeg; mae gwasgiad hir yn agor dewislen y rhuban"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Agor y ddewislen"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Symud ffeil i…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Ychwanegu nod tudalen"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Agor yr hanes lleol"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Dileu ffeil"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Corff"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Dileu rhes"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Dileu colofn"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Dileu tabl"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabl…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Templed…"

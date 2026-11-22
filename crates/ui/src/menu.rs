@@ -1,8 +1,13 @@
 //! Context menus: every row shows its command's icon beside its label (`menu > item`, styled
-//! by the theme: `.title` for the heading row, `.danger` for what deletes, `:disabled` with
-//! the reason on hover). Thin: a row is a command id; the caller runs it.
+//! by the theme: `.title` for the heading row, `.detail` for a line about it, `.danger` for
+//! what deletes, `:disabled` with the reason on hover). Thin: a row is a command id; the caller
+//! runs it.
+//!
+//! On a narrow window (a phone) a menu is a sheet, as Obsidian's (#35, M9): it rises from the
+//! foot of the window, as wide as it, over a dimmed window; a submenu takes its place, with ‹
+//! and its name on top to come back; a tap on a command, or outside, puts it away.
 
-use egui::{Align2, Sense, vec2};
+use egui::{Align2, Id, Sense, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::style::{Node, State};
 use pyrite_i18n::tr;
@@ -10,6 +15,11 @@ use pyrite_i18n::tr;
 use crate::look::{Look, color, paint_box, tint};
 
 pub const MENU: Node<'static> = Node::new("menu");
+
+/// The style tree's node of the menus shown: `menu.sheet` on a narrow window.
+fn menu_node(ctx: &egui::Context) -> Node<'static> {
+    if sheets(ctx) { Node::with("menu", &["sheet"]) } else { MENU }
+}
 
 /// Gap between the icon and the label, in pixels.
 const GAP: f32 = 8.0;
@@ -27,7 +37,8 @@ pub fn item(
     classes: &[&str],
     enabled: bool,
 ) -> egui::Response {
-    let base = look.style(&[MENU, Node::with("item", classes)]);
+    let menu = menu_node(ui.ctx());
+    let base = look.style(&[menu, Node::with("item", classes)]);
     let font = look.font(&base);
     let (pad, border) = (base.padding, base.border_width);
     let side = (base.font_size * 1.15).max(8.0);
@@ -40,9 +51,15 @@ pub fn item(
     let needed = pad.left + border.left + side + GAP + text_w + hint_w + pad.right + border.right;
     let h = (base.font_size * base.line_height).max(side) + pad.top + pad.bottom + border.top + border.bottom;
     // Every row of a menu is as wide as its widest (remembered from the frame before).
-    let key = ui.id().with("menu-width");
-    let w = ui.ctx().data(|d| d.get_temp::<f32>(key)).unwrap_or(0.0).max(needed).max(MIN_WIDTH);
-    ui.ctx().data_mut(|d| d.insert_temp(key, w));
+    // A sheet's rows, as wide as it.
+    let w = if sheets(ui.ctx()) {
+        ui.available_width().max(needed)
+    } else {
+        let key = ui.id().with("menu-width");
+        let w = ui.ctx().data(|d| d.get_temp::<f32>(key)).unwrap_or(0.0).max(needed).max(MIN_WIDTH);
+        ui.ctx().data_mut(|d| d.insert_temp(key, w));
+        w
+    };
     ui.set_min_width(w);
     let sense = if enabled { Sense::click() } else { Sense::hover() };
     let (rect, resp) = ui.allocate_exact_size(vec2(w, h), sense);
@@ -51,7 +68,7 @@ pub fn item(
         (true, true) => State::HOVER,
         _ => 0,
     };
-    let style = look.style(&[MENU, Node::with("item", classes).state(state)]);
+    let style = look.style(&[menu, Node::with("item", classes).state(state)]);
     paint_box(ui.painter(), rect, &style);
     let fg = tint(style.color, &style);
     // The icon at the row's start, the hint at its end: turned in a right-to-left window.
@@ -70,7 +87,9 @@ pub fn item(
     let way = if rtl { -1.0 } else { 1.0 };
     let icon_rect =
         egui::Rect::from_center_size(egui::pos2(start + way * side / 2.0, rect.center().y), vec2(side, side));
-    crate::icons::paint(icon, ui.painter(), icon_rect, fg);
+    if !icon.is_empty() {
+        crate::icons::paint(icon, ui.painter(), icon_rect, fg);
+    }
     let (near, far) =
         if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
     let label_x = start + way * (side + GAP);
@@ -79,13 +98,21 @@ pub fn item(
         let hint = if rtl && hint == "›" { "‹" } else { hint };
         ui.painter().text(egui::pos2(end, rect.center().y), far, hint, font, fg.gamma_multiply(0.7));
     }
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
+    // A sheet's rows hidden under a submenu are not read out either.
+    if ui.is_visible() {
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, enabled, label));
+    }
     resp
 }
 
 /// The menu's heading: what it acts on (not clickable).
 pub fn title(ui: &mut egui::Ui, look: &mut Look, icon: &str, text: &str) {
     item(ui, look, icon, text, "", &["title"], false);
+}
+
+/// A line about what the menu acts on, under its heading (when a file was changed).
+pub fn detail(ui: &mut egui::Ui, look: &mut Look, text: &str) {
+    item(ui, look, "", text, "", &["detail"], false);
 }
 
 /// A command's row: its icon, and `label` (or its own label); greyed out with the reason on
@@ -125,7 +152,8 @@ pub fn command_with(
     clicked
 }
 
-/// A row that opens a submenu on hover (`›`), filled by `content`.
+/// A row that opens a submenu on hover (`›`), filled by `content`. In a sheet, a tap on it
+/// shows the submenu in the sheet's place.
 pub fn submenu<R>(
     ui: &mut egui::Ui,
     look: &mut Look,
@@ -134,7 +162,186 @@ pub fn submenu<R>(
     content: impl FnOnce(&mut egui::Ui, &mut Look) -> R,
 ) -> Option<R> {
     let resp = item(ui, look, icon, label, "›", &[], true);
-    egui::containers::menu::SubMenu::new().show(ui, &resp, |ui| content(ui, look)).map(|r| r.inner)
+    if !sheets(ui.ctx()) {
+        return egui::containers::menu::SubMenu::new().show(ui, &resp, |ui| content(ui, look)).map(|r| r.inner);
+    }
+    let ctx = ui.ctx().clone();
+    let mut sheet = Sheet::get(&ctx);
+    let depth = sheet.depth;
+    if resp.clicked() {
+        sheet.path.truncate(depth);
+        sheet.path.push(label.to_string());
+        sheet.keep = true;
+    }
+    if sheet.path.get(depth).map(String::as_str) != Some(label) {
+        return None;
+    }
+    let shown = sheet.path.len() == depth + 1;
+    sheet.depth += 1;
+    sheet.put(&ctx);
+    // A deeper submenu shows: this one's rows stay hidden (in the sheet's hidden rows).
+    let r = if shown { page(&ctx, look, label, depth, content) } else { Some(content(ui, look)) };
+    let mut sheet = Sheet::get(&ctx);
+    sheet.depth = depth;
+    sheet.put(&ctx);
+    r
+}
+
+/// Between a sheet and the window's edges, in points.
+const SHEET_MARGIN: f32 = 8.0;
+/// The most of the window's height a sheet takes.
+const SHEET_HEIGHT: f32 = 0.75;
+
+/// A sheet's state, kept between frames: which it is and the pass it last showed at; the
+/// submenus open, by name, outermost first; how deep the rows being drawn are; whether this
+/// frame's tap stays in the sheet (it opened or left a submenu).
+#[derive(Clone, Default)]
+struct Sheet {
+    shown: Option<(Id, u64)>,
+    path: Vec<String>,
+    depth: usize,
+    keep: bool,
+}
+
+impl Sheet {
+    fn id() -> Id {
+        Id::new("menu-sheet")
+    }
+    fn get(ctx: &egui::Context) -> Sheet {
+        ctx.data(|d| d.get_temp::<Sheet>(Self::id())).unwrap_or_default()
+    }
+    fn put(self, ctx: &egui::Context) {
+        ctx.data_mut(|d| d.insert_temp(Self::id(), self));
+    }
+}
+
+/// Whether this window's menus show as sheets: on a narrow window ([`set_sheets`]).
+pub(crate) fn sheets(ctx: &egui::Context) -> bool {
+    let id = Id::new("menu-sheets").with(ctx.viewport_id());
+    ctx.data(|d| d.get_temp::<bool>(id)).unwrap_or(false)
+}
+
+/// This window's menus show as sheets from now on (`on`: it is narrow), or as menus.
+pub(crate) fn set_sheets(ctx: &egui::Context, on: bool) {
+    let id = Id::new("menu-sheets").with(ctx.viewport_id());
+    ctx.data_mut(|d| d.insert_temp(id, on));
+}
+
+/// Where a sheet stands, and how wide it is: at the foot of the window, across it.
+fn sheet_place(ctx: &egui::Context) -> (egui::Pos2, f32) {
+    let screen = ctx.content_rect();
+    (egui::pos2(screen.center().x, screen.bottom() - SHEET_MARGIN), (screen.width() - 2.0 * SHEET_MARGIN).max(0.0))
+}
+
+/// A submenu shown in a sheet's place: ‹ and its name on top (a tap comes back), then its
+/// rows.
+fn page<R>(
+    ctx: &egui::Context,
+    look: &mut Look,
+    label: &str,
+    depth: usize,
+    content: impl FnOnce(&mut egui::Ui, &mut Look) -> R,
+) -> Option<R> {
+    let (at, width) = sheet_place(ctx);
+    let back = if crate::mirror::window() { "chevron-right" } else { "chevron-left" };
+    let shown = egui::Area::new(Sheet::id().with(("page", depth)))
+        .order(egui::Order::Foreground)
+        .pivot(Align2::CENTER_BOTTOM)
+        .fixed_pos(at)
+        .show(ctx, |ui| {
+            let frame = egui::Frame::popup(ui.style());
+            let margin = frame.total_margin().sum().x;
+            frame.show(ui, |ui| {
+                ui.set_width(width - margin);
+                if item(ui, look, back, label, "", &["title"], true).clicked() {
+                    let mut sheet = Sheet::get(ctx);
+                    sheet.path.truncate(depth);
+                    sheet.keep = true;
+                    sheet.put(ctx);
+                }
+                ui.separator();
+                rows(ui, ctx, |ui| content(ui, look))
+            })
+        });
+    let r = shown.inner.inner;
+    // A command chosen in the submenu closes the whole sheet.
+    if shown.response.should_close() {
+        close_sheet(ctx);
+    }
+    Some(r)
+}
+
+/// A sheet's rows: scrolled when taller than the room. As tall as they are up to that, whatever
+/// room the sheet had the frame before (it stands on the window's foot, from its height then).
+fn rows<R>(ui: &mut egui::Ui, ctx: &egui::Context, content: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let height = ctx.content_rect().height() * SHEET_HEIGHT;
+    egui::ScrollArea::vertical()
+        .max_height(height)
+        .min_scrolled_height(height)
+        .show(ui, |ui| ui.scope_builder(egui::UiBuilder::new().closable(), content).inner)
+        .inner
+}
+
+/// Closes the sheet open, if any.
+fn close_sheet(ctx: &egui::Context) {
+    if let Some((id, _)) = Sheet::get(ctx).shown {
+        egui::Popup::close_id(ctx, id);
+    }
+}
+
+/// Shows `popup` (a menu under a button: `egui::Popup::menu`, or a context menu:
+/// `egui::Popup::context_menu`), filled by `content`; on a narrow window, as a sheet. What
+/// `content` answered, when it shows.
+pub fn show<R>(popup: egui::Popup<'_>, content: impl FnOnce(&mut egui::Ui) -> R) -> Option<R> {
+    let ctx = popup.ctx().clone();
+    if !sheets(&ctx) {
+        return popup.show(content).map(|r| r.inner);
+    }
+    let id = popup.get_id();
+    let pass = ctx.cumulative_pass_nr();
+    // Every menu of the frame passes here, open or not: only an open one touches the state.
+    let was_open = Sheet::get(&ctx).shown.is_some_and(|(shown, at)| shown == id && at + 1 >= pass);
+    let inner = was_open && !Sheet::get(&ctx).path.is_empty();
+    let (at, width) = sheet_place(&ctx);
+    // Under a submenu, the sheet itself shows nothing: its rows are drawn hidden, to reach the
+    // submenu's (shown over them).
+    let frame = if inner { egui::Frame::NONE } else { egui::Frame::popup(&ctx.global_style()) };
+    let margin = frame.total_margin().sum().x;
+    let popup = popup
+        .anchor(egui::PopupAnchor::Position(at))
+        .align(egui::RectAlign::TOP)
+        .align_alternatives(&[])
+        .gap(0.0)
+        .width(width)
+        .frame(frame)
+        .close_behavior(egui::PopupCloseBehavior::IgnoreClicks);
+    let shown = popup.show(|ui| {
+        let mut sheet = if was_open { Sheet::get(&ctx) } else { Sheet::default() };
+        sheet.shown = Some((id, pass));
+        sheet.depth = 0;
+        sheet.keep = false;
+        sheet.put(&ctx);
+        // Hidden, its rows keep their room: the sheet stands where it did when they show again.
+        if inner {
+            ui.set_invisible();
+        }
+        ui.set_width(width - margin);
+        rows(ui, &ctx, content)
+    })?;
+    if shown.response.should_close() {
+        egui::Popup::close_id(&ctx, id);
+    }
+    // The window behind, dimmed: a tap there puts the sheet away (and does nothing else).
+    let screen = ctx.content_rect();
+    egui::Area::new(Sheet::id().with("scrim")).order(egui::Order::Middle).fixed_pos(screen.min).show(&ctx, |ui| {
+        ui.allocate_rect(screen, Sense::click());
+        ui.painter().rect_filled(screen, 0.0, egui::Color32::from_black_alpha(96));
+    });
+    // A tap chooses (or misses): the sheet goes, unless it opened or left a submenu.
+    if was_open && ctx.input(|i| i.pointer.any_click()) && !Sheet::get(&ctx).keep {
+        egui::Popup::close_id(&ctx, id);
+    }
+    Some(shown.inner)
 }
 
 /// The editor's context menu (a right click in the note), like Obsidian's: links, a table's
@@ -322,13 +529,21 @@ pub enum NoteAsk {
     DefaultApp,
     /// Its folder in the system's file manager (`file.showInSystemExplorer`).
     SystemExplorer,
+    /// A copy beside it (`file.duplicate`).
+    Duplicate,
 }
 
-/// A note's context menu (the file explorer, the graph view): its name on top, then open,
-/// rename, move, copy its path, and Delete last, in the danger colour.
-pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -> Option<NoteAsk> {
+/// A note's context menu (the file explorer, the graph view), as Obsidian's long press on a
+/// file: its name on top, when it was changed and made (`path`, in the vault), then open, copy,
+/// move, copy its path, its history, and Rename and Delete last, Delete in the danger colour.
+pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str, path: Option<&str>) -> Option<NoteAsk> {
     let mut ask = None;
     title(ui, look, "file-text", title_text);
+    if let Some((modified, created)) = path.and_then(|p| pyrite_engine::cmd::file::dates(s, p)) {
+        let when = |secs| pyrite_engine::clock::format("YYYY-MM-DD HH:mm", &pyrite_engine::clock::local(secs));
+        detail(ui, look, &pyrite_i18n::fill(tr("Last modified at {date}"), &[("date", &when(modified))]));
+        detail(ui, look, &pyrite_i18n::fill(tr("Created at {date}"), &[("date", &when(created))]));
+    }
     ui.separator();
     if item(ui, look, "tab-plus", tr("Open in new tab"), "", &[], true).clicked() {
         ask = Some(NoteAsk::OpenInNewTab);
@@ -343,11 +558,14 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
         ask = Some(NoteAsk::SystemExplorer);
     }
     ui.separator();
-    if command(ui, look, s, "file.rename", Some("Rename…")) {
-        ask = Some(NoteAsk::Rename);
+    if command(ui, look, s, "file.duplicate", Some("Make a copy")) {
+        ask = Some(NoteAsk::Duplicate);
     }
     if command(ui, look, s, "vault.moveFile", Some("Move file to…")) {
         ask = Some(NoteAsk::Move);
+    }
+    if command(ui, look, s, "bookmark.toggleFile", Some("Bookmark")) {
+        ask = Some(NoteAsk::Bookmark);
     }
     let copy = submenu(ui, look, "copy", tr("Copy path"), |ui, look| {
         let mut asked = None;
@@ -365,13 +583,13 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str) -
     if let Some(Some(a)) = copy {
         ask = Some(a);
     }
-    if command(ui, look, s, "bookmark.toggleFile", Some("Bookmark")) {
-        ask = Some(NoteAsk::Bookmark);
-    }
     if command(ui, look, s, "recovery.list", Some("Open local history")) {
         ask = Some(NoteAsk::History);
     }
     ui.separator();
+    if command(ui, look, s, "file.rename", Some("Rename…")) {
+        ask = Some(NoteAsk::Rename);
+    }
     if command_with(ui, look, s, "file.delete", Some("Delete file"), &["danger"]) {
         ask = Some(NoteAsk::Delete);
     }

@@ -5101,3 +5101,75 @@ msgstr "Skrin penuh semasa menatal"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Pada telefon, bar disembunyikan apabila nota ditatal ke bawah, dan kembali apabila ditatal ke atas"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Buat salinan"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Buat salinan"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Terakhir diubah pada {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Dicipta pada {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfigurasikan item akses pantas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Item akses pantas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Pada telefon: apa yang dijalankan oleh ketikan pada ≡; tekan lama membuka menu reben"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Buka menu"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Alihkan fail ke…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Tambah penanda buku"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Buka sejarah setempat"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Padam fail"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Teks isi"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Padam baris"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Padam lajur"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Padam jadual"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Jadual…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Templat…"

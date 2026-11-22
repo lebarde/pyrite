@@ -177,7 +177,8 @@ pub fn strip(
     } else if resp.clicked() {
         ask = Some(TabAsk::Activate(i));
     }
-    resp.on_hover_text(&t.title).context_menu(|ui| tab_menu(ui, look, s, i, t, true, &mut ask));
+    let resp = resp.on_hover_text(&t.title);
+    crate::menu::show(egui::Popup::context_menu(&resp), |ui| tab_menu(ui, look, s, i, t, true, &mut ask));
     ask
 }
 
@@ -328,8 +329,8 @@ pub fn bar(
             ask = Some(TabAsk::Activate(i));
         }
         let title = t.title.clone();
-        resp.on_hover_text(t.path.as_ref().map_or(title, |p| p.display().to_string()))
-            .context_menu(|ui| tab_menu(ui, look, s, i, t, false, &mut ask));
+        let resp = resp.on_hover_text(t.path.as_ref().map_or(title, |p| p.display().to_string()));
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| tab_menu(ui, look, s, i, t, false, &mut ask));
     }
     drops.bars.push((pane.id, full, spots));
 

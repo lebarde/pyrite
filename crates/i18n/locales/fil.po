@@ -5115,3 +5115,75 @@ msgstr "Full screen habang nag-i-scroll"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Sa telepono, nagtatago ang mga bar habang bumababa ang tala, at bumabalik kapag umaakyat ito"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Gumawa ng kopya"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Gumawa ng kopya"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Huling binago noong {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Ginawa noong {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "I-configure ang item ng mabilisang access"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Item ng mabilisang access"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Sa telepono: ang pinapatakbo ng pag-tap sa ≡; binubuksan ng matagal na pagpindot ang menu ng ribbon"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Buksan ang menu"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Ilipat ang file sa…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Magdagdag ng bookmark"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Buksan ang lokal na kasaysayan"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Burahin ang file"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Katawan"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Burahin ang hanay"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Burahin ang kolum"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Burahin ang talahanayan"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Talahanayan…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Template…"

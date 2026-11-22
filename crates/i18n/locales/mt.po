@@ -5123,3 +5123,75 @@ msgstr "Skrin sħiħ waqt l-iskrolljar"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Fuq telefon, l-istrixxi jinħbew meta n-nota tiskrollja 'l isfel, u jerġgħu jidhru meta tiskrollja 'l fuq"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Agħmel kopja"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Agħmel kopja"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Mibdul l-aħħar fl-{date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Maħluq fl-{date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Ikkonfigura l-oġġett ta' aċċess rapidu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Oġġett ta' aċċess rapidu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Fuq telefon: x'iħaddem tektika fuq ≡; għafsa twila tiftaħ il-menu tar-ribbon"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Iftaħ il-menu"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Mexxi l-fajl lejn…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Żid bookmark"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Iftaħ l-istorja lokali"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Ħassar il-fajl"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Test ewlieni"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Ħassar ir-ringiela"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Ħassar il-kolonna"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Ħassar it-tabella"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabella…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Mudell…"

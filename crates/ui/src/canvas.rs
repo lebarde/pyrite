@@ -416,7 +416,7 @@ impl CanvasPane {
         }
         self.paint_handles(&painter, look, &resp, r, board, &cards, &at, &bg);
         let mut menu_ask = None;
-        resp.context_menu(|ui| menu_ask = self.menu(ui, look, s, board));
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| menu_ask = self.menu(ui, look, s, board));
         ask = ask.or(menu_ask);
         if let Some(edited) = self.write_in_card(ui, r, &cards) {
             ask = Some(edited);

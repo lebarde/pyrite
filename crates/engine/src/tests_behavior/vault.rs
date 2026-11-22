@@ -1102,6 +1102,44 @@ fn the_mobile_toolbar_pinned_commands_and_quick_action_are_commands_to_choose() 
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The phone's ≡ (#35, M2): its quick access item is one of the ribbon's commands, or none (the
+/// menu opens), saved with the vault.
+#[test]
+fn the_ribbon_menus_quick_access_item_is_a_ribbon_command_or_none() {
+    let (dir, mut s) = temp_vault("quick-access");
+    assert_eq!(s.run("appearance.setRibbonQuickAccess", &json!({})).unwrap()["command"], json!(""));
+    s.run("appearance.setRibbonQuickAccess", &json!({"command": "graph.open"})).unwrap();
+    assert!(s.run("appearance.setRibbonQuickAccess", &json!({"command": "format.bold"})).is_err(), "not the ribbon's");
+    let mut t = Session::new(Document::new());
+    t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(t.appearance.ribbon_quick_access, "graph.open");
+    t.run("appearance.setRibbonQuickAccess", &json!({"command": ""})).unwrap();
+    assert_eq!(t.appearance.ribbon_quick_access, "");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A file's copy (#35, M11, as Obsidian's Make a copy): beside it, numbered, indexed; the open
+/// note's unsaved text goes along. Its dates, for its menu.
+#[test]
+fn a_file_is_copied_beside_itself() {
+    let (dir, mut s) = temp_vault("duplicate");
+    std::fs::write(dir.join("Plan.md"), "see [[Other]]\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let r = s.run("file.duplicate", &json!({"path": "Plan.md"})).unwrap();
+    assert_eq!(r["path"], json!("Plan 1.md"));
+    assert_eq!(std::fs::read_to_string(dir.join("Plan 1.md")).unwrap(), "see [[Other]]\n");
+    assert_eq!(s.run("file.duplicate", &json!({"path": "Plan.md"})).unwrap()["path"], json!("Plan 2.md"));
+    s.run("file.open", &json!({"path": "Plan.md"})).unwrap();
+    s.run("text.insert", &json!({"text": "new "})).unwrap();
+    assert_eq!(s.run("file.duplicate", &json!({})).unwrap()["path"], json!("Plan 3.md"));
+    assert!(std::fs::read_to_string(dir.join("Plan 3.md")).unwrap().contains("new "));
+    let copy = pyrite_model::VaultPath::new("Plan 1.md").unwrap();
+    assert_eq!(s.graph.outgoing_links(&copy).len(), 1, "indexed");
+    let (modified, created) = crate::cmd::file::dates(&s, "Plan 1.md").unwrap();
+    assert!(modified > 1_700_000_000 && created <= modified, "{modified} {created}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Obsidian's Open a File from Outside the Vault: a note anywhere on the computer opens in a
 /// tab of its own and saves where it is; it stays out of the vault's index.
 #[test]

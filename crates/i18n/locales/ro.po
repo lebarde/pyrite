@@ -5115,3 +5115,75 @@ msgstr "Ecran complet la derulare"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Pe un telefon, barele se ascund când nota se derulează în jos și revin când se derulează în sus"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Fă o copie"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Fă o copie"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Modificat ultima dată la {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Creat la {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Configurează elementul de acces rapid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Element de acces rapid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Pe un telefon: ce rulează o atingere pe ≡; o apăsare lungă deschide meniul panglicii"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Deschide meniul"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Mută fișierul în…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Adaugă marcaj"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Deschide istoricul local"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Șterge fișierul"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Corpul textului"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Șterge rândul"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Șterge coloana"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Șterge tabelul"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabel…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Șablon…"

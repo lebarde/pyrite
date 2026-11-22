@@ -5106,3 +5106,75 @@ msgstr "Täisekraan kerimisel"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Telefonis peituvad ribad, kui märget allapoole keritakse, ja naasevad, kui seda ülespoole keritakse"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Tee koopia"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Tee koopia"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Viimati muudetud {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Loodud {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Seadista kiirjuurdepääsu üksus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Kiirjuurdepääsu üksus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Telefonis: mida ≡ puudutus käivitab; pikk vajutus avab lindi menüü"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Ava menüü"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Teisalda fail asukohta…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Lisa järjehoidja"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Ava kohalik ajalugu"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Kustuta fail"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Põhitekst"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Kustuta rida"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Kustuta veerg"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Kustuta tabel"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabel…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Mall…"

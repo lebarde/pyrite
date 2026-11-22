@@ -1122,7 +1122,7 @@ impl Editor {
                 *asked = Some(Action::Select(Selection::caret(pos)));
             }
         }
-        resp.context_menu(|ui| {
+        crate::menu::show(egui::Popup::context_menu(resp), |ui| {
             if let Some(action) = self.spelling.menu_rows(ui, look, s) {
                 *asked = Some(action);
                 ui.close();

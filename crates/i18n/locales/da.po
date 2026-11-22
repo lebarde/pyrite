@@ -5104,3 +5104,75 @@ msgstr "Fuld skærm ved rulning"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "På en telefon skjules bjælkerne, når noten rulles ned, og vender tilbage, når den rulles op"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Lav en kopi"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Lav en kopi"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Sidst ændret {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Oprettet {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfigurer hurtigadgangselement"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Hurtigadgangselement"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "På en telefon: hvad et tryk på ≡ kører; et langt tryk åbner båndets menu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Åbn menuen"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Flyt fil til…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Tilføj bogmærke"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Åbn lokal historik"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Slet fil"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Brødtekst"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Slet række"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Slet kolonne"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Slet tabel"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabel…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Skabelon…"

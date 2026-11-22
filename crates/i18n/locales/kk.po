@@ -5108,3 +5108,75 @@ msgstr "Айналдырғанда толық экран"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Телефонда жазба төмен айналдырылғанда жолақтар жасырылады, жоғары айналдырылғанда қайтады"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Көшірме жасау"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Көшірме жасау"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Соңғы өзгеріс: {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Жасалған: {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Жылдам қол жеткізу элементін баптау"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Жылдам қол жеткізу элементі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Телефонда: ≡ түймесін түрту нені іске қосады; ұзақ басу таспаның мәзірін ашады"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Мәзірді ашу"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Файлды жылжыту…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Бетбелгі қосу"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Жергілікті тарихты ашу"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Файлды жою"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Негізгі мәтін"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Жолды жою"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Бағанды жою"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Кестені жою"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Кесте…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Үлгі…"

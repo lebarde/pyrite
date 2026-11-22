@@ -5215,3 +5215,75 @@ msgstr "Vollbild beim Scrollen"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Auf einem Telefon verschwinden die Leisten beim Herunterscrollen der Notiz und kehren beim Hochscrollen zurück"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Kopie erstellen"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Kopie erstellen"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Zuletzt geändert am {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Erstellt am {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Schnellzugriffselement konfigurieren"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Schnellzugriffselement"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Auf einem Telefon: was ein Tippen auf ≡ ausführt; langes Drücken öffnet das Menü des Menübands"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Menü öffnen"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Datei verschieben nach…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Lesezeichen setzen"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Lokalen Verlauf öffnen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Datei löschen"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Fließtext"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Zeile löschen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Spalte löschen"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Tabelle löschen"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabelle…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Vorlage…"

@@ -458,10 +458,25 @@ fn toolbars_section(s: &Session) -> Value {
         "appearance.setQuickAction",
         reg.all().iter().filter(|spec| crate::cmd::appearance::fits_quick_action(spec)),
     );
-    // One command, chosen again rather than added to.
-    if let Some(o) = quick.as_object_mut() {
-        o.insert("single".into(), json!(true));
-        o.insert("param".into(), json!("command"));
+    let access: &[String] =
+        if a.ribbon_quick_access.is_empty() { &[] } else { std::slice::from_ref(&a.ribbon_quick_access) };
+    let mut quick_access = command_list(
+        s,
+        ("quickAccess", "Quick access item", "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"),
+        access,
+        "appearance.setRibbonQuickAccess",
+        reg.all().iter().filter(|spec| crate::cmd::appearance::fits_quick_access(spec)),
+    );
+    // One command, chosen again rather than added to; the quick access item may be none (≡
+    // opens the menu).
+    for (set, none) in [(&mut quick, None), (&mut quick_access, Some("Open the menu"))] {
+        if let Some(o) = set.as_object_mut() {
+            o.insert("single".into(), json!(true));
+            o.insert("param".into(), json!("command"));
+            if let Some(none) = none {
+                o.insert("none".into(), json!(none));
+            }
+        }
     }
     let floating = json!({
         "id": "floatingNavigation", "label": "Floating navigation",
@@ -473,7 +488,7 @@ fn toolbars_section(s: &Session) -> Value {
         "doc": "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up",
         "kind": "toggle", "value": a.hide_bars_on_scroll, "command": "appearance.toggleFullScreenOnScroll", "param": "value",
     });
-    json!({"id": "toolbars", "label": "Toolbars", "settings": [floating, full_screen, ribbon, toolbar, quick]})
+    json!({"id": "toolbars", "label": "Toolbars", "settings": [floating, full_screen, ribbon, quick_access, toolbar, quick]})
 }
 
 /// The commands pinned at the top of the palette.

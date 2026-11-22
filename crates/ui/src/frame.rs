@@ -534,6 +534,7 @@ impl App {
             self.drawers_open = (false, false);
         }
         self.compact = compact;
+        crate::menu::set_sheets(ctx, compact);
     }
 
     /// On a narrow window, the open side panel as a drawer over the panes, along its edge:

@@ -5090,3 +5090,75 @@ msgstr "스크롤 시 전체 화면"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "휴대폰에서 노트를 아래로 스크롤하면 막대가 숨고, 위로 스크롤하면 돌아옵니다"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "사본 만들기"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "사본 만들기"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "마지막 수정 {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "생성 {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "빠른 액세스 항목 구성"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "빠른 액세스 항목"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "휴대폰에서 ≡을 탭하면 실행되는 것. 길게 누르면 리본 메뉴가 열립니다"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "메뉴 열기"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "파일 이동…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "북마크 추가"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "로컬 기록 열기"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "파일 삭제"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "본문"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "행 삭제"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "열 삭제"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "표 삭제"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "표…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "템플릿…"

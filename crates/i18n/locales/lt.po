@@ -5115,3 +5115,75 @@ msgstr "Visas ekranas slenkant"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Telefone juostos pasislepia slenkant užrašą žemyn ir grįžta slenkant aukštyn"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Padaryti kopiją"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Padaryti kopiją"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Paskutinį kartą keista {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Sukurta {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Konfigūruoti sparčiosios prieigos elementą"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Sparčiosios prieigos elementas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Telefone: ką paleidžia bakstelėjimas ≡; ilgas paspaudimas atveria juostelės meniu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Atverti meniu"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Perkelti failą į…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Pridėti žymelę"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Atverti vietinę istoriją"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Ištrinti failą"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Pagrindinis tekstas"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Ištrinti eilutę"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Ištrinti stulpelį"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Ištrinti lentelę"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Lentelė…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Šablonas…"

@@ -536,6 +536,7 @@ pub const ICONS: &[(&str, &str)] = &[
     ("menu", "M4 6h16 M4 12h16 M4 18h16"),
     ("chevron-down", "M6 9l6 6 6-6"),
     ("chevron-right", "M9 6l6 6-6 6"),
+    ("chevron-left", "M15 6l-6 6 6 6"),
     // Back up to a footnote's reference.
     ("footnote-back", "M19 5v6a3 3 0 0 1 -3 3H6 M10 10l-4 4 4 4"),
 ];
@@ -607,7 +608,7 @@ pub fn for_command(id: &str) -> &'static str {
         "canvas.disconnect" => "x",
         "canvas.undo" => "undo",
         "canvas.redo" => "redo",
-        "canvas.duplicate" => "copy",
+        "canvas.duplicate" | "file.duplicate" => "copy",
         "canvas.align" => "line-start",
         "canvas.arrange" => "table",
         "canvas.setSnap" => "hash",
@@ -778,6 +779,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setMobileToolbar" => "settings",
         "workspace.setPinnedCommands" => "pin",
         "appearance.setQuickAction" => "chevrons-down",
+        "appearance.setRibbonQuickAccess" => "menu",
         "appearance.toggleFloatingNavigation" => "arrow-left",
         "appearance.toggleQuickFontSize" => "text-size",
         "appearance.toggleFullScreenOnScroll" => "fullscreen",

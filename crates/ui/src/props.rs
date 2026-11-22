@@ -313,7 +313,7 @@ impl Editing {
         crate::icons::paint(p.kind.icon(), ui.painter(), rect.shrink(4.0), tint);
         let mut asked = None;
         let resp = resp.on_hover_text(name);
-        egui::Popup::menu(&resp).show(|ui| {
+        crate::menu::show(egui::Popup::menu(&resp), |ui| {
             for t in PropType::CHOICES {
                 if ui.selectable_label(t == p.kind && p.assigned, tr(t.label())).clicked() {
                     asked = Some(("props.setType", json!({"key": p.key, "kind": t.name()})));
@@ -399,7 +399,7 @@ impl Editing {
                 asked = Some(("props.removeProperty", json!({"key": p.key})));
             }
             // A right click: from every note that has it (each keeps its former text in File Recovery).
-            remove.context_menu(|ui| {
+            crate::menu::show(egui::Popup::context_menu(&remove), |ui| {
                 let notes = s.graph.notes_with_property(&p.key).len().max(1);
                 let label = fill(tr("Remove from All {notes} Notes"), &[("notes", &notes)]);
                 if ui.button(label).clicked() {

@@ -5116,3 +5116,75 @@ msgstr "Πλήρης οθόνη κατά την κύλιση"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Σε τηλέφωνο, οι γραμμές κρύβονται όταν η σημείωση κυλά προς τα κάτω και επιστρέφουν όταν κυλά προς τα πάνω"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Δημιουργία αντιγράφου"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Δημιουργία αντιγράφου"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Τελευταία τροποποίηση {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Δημιουργήθηκε {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Ρύθμιση στοιχείου γρήγορης πρόσβασης"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Στοιχείο γρήγορης πρόσβασης"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Σε τηλέφωνο: τι εκτελεί ένα πάτημα στο ≡· ένα παρατεταμένο πάτημα ανοίγει το μενού της κορδέλας"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Άνοιγμα του μενού"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Μετακίνηση αρχείου σε…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Προσθήκη σελιδοδείκτη"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Άνοιγμα τοπικού ιστορικού"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Διαγραφή αρχείου"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Κυρίως κείμενο"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Διαγραφή γραμμής"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Διαγραφή στήλης"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Διαγραφή πίνακα"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Πίνακας…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Πρότυπο…"

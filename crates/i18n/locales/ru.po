@@ -5115,3 +5115,75 @@ msgstr "Полный экран при прокрутке"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "На телефоне панели скрываются при прокрутке заметки вниз и возвращаются при прокрутке вверх"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Создать копию"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Создать копию"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Последнее изменение {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Создано {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Настроить элемент быстрого доступа"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Элемент быстрого доступа"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "На телефоне: что выполняет касание ≡; долгое нажатие открывает меню ленты"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Открыть меню"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Переместить файл в…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Добавить закладку"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Открыть локальную историю"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Удалить файл"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Основной текст"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Удалить строку"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Удалить столбец"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Удалить таблицу"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Таблица…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Шаблон…"

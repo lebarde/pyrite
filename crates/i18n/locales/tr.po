@@ -5107,3 +5107,75 @@ msgstr "Kaydırırken tam ekran"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Telefonda not aşağı kaydırıldığında çubuklar gizlenir, yukarı kaydırıldığında geri gelir"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Kopya oluştur"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Kopya oluştur"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Son değişiklik: {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Oluşturulma: {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Hızlı erişim öğesini yapılandır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Hızlı erişim öğesi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Telefonda: ≡ simgesine dokunmanın çalıştırdığı şey; uzun basmak şeridin menüsünü açar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Menüyü aç"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Dosyayı taşı…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Yer işareti ekle"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Yerel geçmişi aç"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Dosyayı sil"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Gövde metni"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Satırı sil"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Sütunu sil"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Tabloyu sil"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tablo…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Şablon…"

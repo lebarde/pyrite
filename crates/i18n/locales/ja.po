@@ -5091,3 +5091,75 @@ msgstr "スクロール時に全画面"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "スマートフォンでノートを下にスクロールするとバーが隠れ、上にスクロールすると戻ります"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "コピーを作成"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "コピーを作成"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "最終更新 {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "作成 {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "クイックアクセス項目を設定"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "クイックアクセス項目"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "スマートフォンで ≡ をタップしたときに実行するもの。長押しでリボンのメニューが開きます"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "メニューを開く"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "ファイルを移動…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "ブックマークに追加"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "ローカル履歴を開く"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "ファイルを削除"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "本文"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "行を削除"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "列を削除"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "表を削除"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "表…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "テンプレート…"

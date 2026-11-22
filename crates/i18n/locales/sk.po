@@ -5113,3 +5113,75 @@ msgstr "Celá obrazovka pri posúvaní"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Na telefóne sa lišty skryjú, keď sa poznámka posúva nadol, a vrátia sa, keď sa posúva nahor"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Vytvoriť kópiu"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Vytvoriť kópiu"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Naposledy zmenené {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Vytvorené {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Nastaviť položku rýchleho prístupu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Položka rýchleho prístupu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Na telefóne: čo spustí ťuknutie na ≡; dlhé stlačenie otvorí ponuku pása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Otvoriť ponuku"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Presunúť súbor do…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Pridať záložku"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Otvoriť miestnu históriu"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Odstrániť súbor"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Základný text"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Odstrániť riadok"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Odstrániť stĺpec"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Odstrániť tabuľku"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Tabuľka…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Šablóna…"

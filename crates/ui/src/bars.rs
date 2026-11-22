@@ -204,7 +204,7 @@ impl App {
                 let Some((resp, on)) = self.button(ui, "formatbar", id, None, off) else { continue };
                 if *id == "format.heading" {
                     if on {
-                        egui::Popup::menu(&resp).show(|ui| {
+                        crate::menu::show(egui::Popup::menu(&resp), |ui| {
                             for (label, level) in HEADINGS {
                                 if ui.button(tr(label)).clicked() {
                                     self.run(id, json!({"level": level}));
@@ -215,7 +215,7 @@ impl App {
                     }
                 } else if *id == "diagram.insert" {
                     if on {
-                        egui::Popup::menu(&resp).show(|ui| {
+                        crate::menu::show(egui::Popup::menu(&resp), |ui| {
                             for (label, kind) in DIAGRAMS {
                                 if ui.button(tr(label)).clicked() {
                                     self.run(id, json!({"kind": kind}));

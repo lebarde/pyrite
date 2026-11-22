@@ -5111,3 +5111,75 @@ msgstr "Teljes képernyő görgetéskor"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Telefonon a sávok eltűnnek, amikor a jegyzet lefelé görget, és visszatérnek, amikor felfelé"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Másolat készítése"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Másolat készítése"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Utoljára módosítva: {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Létrehozva: {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Gyorselérési elem beállítása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Gyorselérési elem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Telefonon: mit futtat egy koppintás a ≡ gombra; hosszú nyomás a szalag menüjét nyitja meg"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Menü megnyitása"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Fájl áthelyezése ide…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Könyvjelző hozzáadása"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Helyi előzmények megnyitása"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Fájl törlése"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Szövegtörzs"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Sor törlése"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Oszlop törlése"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Táblázat törlése"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Táblázat…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Sablon…"

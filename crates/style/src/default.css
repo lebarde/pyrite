@@ -15,7 +15,7 @@
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
  *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
  *     switch (.is-enabled :hover)                  an on/off setting
- *     menu > item (.title .danger :hover :disabled)   a context menu
+ *     menu (.sheet) > item (.title .detail .danger :hover :disabled)   a context menu (a phone's sheet)
  *     menu > cell (.is-selected)                    the table picker's squares
  *     editor > item (.action :hover), span.hint      an empty tab: what to do
  *     editor > properties, sidebar > properties > span.property-key, pill
@@ -280,6 +280,8 @@ menu item { padding: 4px 8px; border-radius: var(--radius); }
 menu item:hover { background: var(--background-hover); }
 menu item:disabled { color: var(--text-faint); }
 menu item.title { color: var(--text-muted); font-weight: bold; }
+menu item.detail { color: var(--text-faint); font-size: 0.85em; }
+menu.sheet item { padding: 10px 12px; }
 menu item.danger { color: var(--text-error); }
 menu item.danger:hover { background: color-mix(in srgb, var(--text-error) 14%, transparent); }
 menu cell { border: 1px solid var(--border); border-radius: 2px; }

@@ -5110,3 +5110,75 @@ msgstr "Ամբողջ էկրան ոլորելիս"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "Հեռախոսում գոտիները թաքնվում են, երբ նշումը ոլորվում է ներքև, և վերադառնում, երբ ոլորվում է վերև"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Ստեղծել պատճեն"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Ստեղծել պատճեն"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Վերջին փոփոխությունը՝ {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Ստեղծվել է՝ {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Կարգավորել արագ մուտքի տարրը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Արագ մուտքի տարր"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "Հեռախոսում՝ ինչ է գործարկում ≡-ի հպումը. երկար սեղմումը բացում է ժապավենի ընտրացանկը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Բացել ընտրացանկը"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Տեղափոխել ֆայլը…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Ավելացնել էջանիշ"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Բացել տեղային պատմությունը"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Ջնջել ֆայլը"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Հիմնական տեքստ"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Ջնջել տողը"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Ջնջել սյունակը"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Ջնջել աղյուսակը"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Աղյուսակ…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Ձևանմուշ…"

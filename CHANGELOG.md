@@ -4,6 +4,9 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-22 | Menus as bottom sheets, as Obsidian's on a phone (#35, M9): on a narrow window every menu rises from the foot of the window, across it, over the window dimmed; a submenu takes its place, ‹ and its name on top leading back; a command chosen or a tap outside puts it away. Themes style it as `menu.sheet` |
+| 2026-11-22 | ≡'s quick access item, as Obsidian's (#35, M2: `appearance.setRibbonQuickAccess`, Settings › Toolbars): one of the ribbon's commands runs on a tap of ≡, which shows its icon; a long press opens the ribbon's menu, as a tap does with none chosen (at first) |
+| 2026-11-22 | A file's menu, as Obsidian's long press (#35, M11): under its name, when it was last modified and created (`.detail` rows), and Make a copy (`file.duplicate`: `Plan 1.md` beside it, indexed, the open note's unsaved text along), in Obsidian's order |
 | 2026-11-22 | Full screen on scroll, as Obsidian's on a phone (#35, M5: `appearance.toggleFullScreenOnScroll`, Settings › Toolbars, on at first): a narrow window's bars hide while the note scrolls down and come back when it scrolls up |
 | 2026-11-22 | Quick font size adjustment, as in Obsidian 1.15.1 (#35, M28: `appearance.toggleQuickFontSize`, Settings › Appearance, off at first): Ctrl+wheel or a pinch over the note changes its text's size |
 | 2026-11-22 | On a narrow window the command palette and the Quick Switcher sit at the bottom, as Obsidian's on a phone (#35, M14): over the keyboard, their field under the list, where the thumb is. Their rows are named for screen readers |

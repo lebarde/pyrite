@@ -281,7 +281,8 @@ impl BasePane {
             ui.set_width(ui.available_width());
             ui.horizontal_wrapped(|ui| {
                 let name = b.current().map(|v| v.name.clone()).unwrap_or_default();
-                ui.menu_button(name, |ui| self.views_menu(ui, look, s, b, asks)).response.on_hover_text(tr("Views"));
+                let views = ui.button(name).on_hover_text(tr("Views"));
+                crate::menu::show(egui::Popup::menu(&views), |ui| self.views_menu(ui, look, s, b, asks));
                 let count = fill(trn("{n} result", "{n} results", r.total as u64), &[("n", &r.total)]);
                 let limited = b
                     .current()
@@ -294,7 +295,7 @@ impl BasePane {
                 }
                 let sorted = b.current().is_some_and(|v| !v.sort.is_empty());
                 let so = crate::button::IconButton::new(BASE, "sort", tr("Sort"), 26.0).on(Some(sorted)).show(ui, look);
-                egui::Popup::menu(&so).show(|ui| self.sort_menu(ui, look, s, b, asks));
+                crate::menu::show(egui::Popup::menu(&so), |ui| self.sort_menu(ui, look, s, b, asks));
                 let filtered = b.base.filters.is_some() || b.current().and_then(|v| v.filters.as_ref()).is_some();
                 if crate::button::IconButton::new(BASE, "filter", tr("Filter"), 26.0)
                     .on(Some(filtered))
@@ -304,12 +305,12 @@ impl BasePane {
                     self.open_filter(b, false);
                 }
                 let p = crate::button::IconButton::new(BASE, "table", tr("Properties"), 26.0).show(ui, look);
-                egui::Popup::menu(&p).show(|ui| self.properties_menu(ui, look, s, b, asks));
+                crate::menu::show(egui::Popup::menu(&p), |ui| self.properties_menu(ui, look, s, b, asks));
                 let grouped = b.current().and_then(|v| v.group_by.as_ref()).is_some();
                 let g = crate::button::IconButton::new(BASE, "stack", tr("Group By"), 26.0)
                     .on(Some(grouped))
                     .show(ui, look);
-                egui::Popup::menu(&g).show(|ui| self.group_menu(ui, look, s, b, asks));
+                crate::menu::show(egui::Popup::menu(&g), |ui| self.group_menu(ui, look, s, b, asks));
                 self.search_field(ui, s, b, asks);
                 if crate::button::IconButton::new(BASE, "plus", tr("New Item"), 26.0).show(ui, look).clicked() {
                     asks.push(BaseAsk::Run("bases.addItem", json!({})));
@@ -657,7 +658,7 @@ impl BasePane {
                 look.font(&st),
                 tint(st.color, &st),
             );
-            egui::Popup::menu(&resp).show(|ui| self.column_menu(ui, look, s, b, r, i, asks));
+            crate::menu::show(egui::Popup::menu(&resp), |ui| self.column_menu(ui, look, s, b, r, i, asks));
             // The right edge resizes.
             let edge = Rect::from_center_size(pos2(cell.right(), cell.center().y), vec2(EDGE * 2.0, h));
             let drag = ui.interact(edge, ui.id().with(("edge", i)), Sense::drag());
@@ -918,7 +919,7 @@ impl BasePane {
                     focused: false,
                 });
             }
-            resp.context_menu(|ui| {
+            crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
                 if crate::menu::item(ui, look, "file-text", tr("Open"), "", &[], true).clicked() {
                     asks.push(BaseAsk::Open(row.path.to_string(), false));
                     ui.close();
@@ -1198,7 +1199,8 @@ impl BasePane {
             ui.add_space(20.0);
             ui.vertical_centered(|ui| {
                 ui.label(tr("A board shows a column for each value of a property: choose one to group by."));
-                ui.menu_button(tr("Group By"), |ui| self.group_menu(ui, look, s, b, asks));
+                let group = ui.button(tr("Group By"));
+                crate::menu::show(egui::Popup::menu(&group), |ui| self.group_menu(ui, look, s, b, asks));
             });
             return;
         };

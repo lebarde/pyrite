@@ -367,18 +367,28 @@ fn commands(
         .flatten()
         .map(|e| (at(e, "id").as_str().unwrap_or("").to_string(), label_of(e)))
         .collect();
-    // One command, chosen again (the quick action): no arrows, no ×.
+    // One command, chosen again (the quick action): no arrows; no × unless it may be none
+    // (the quick access item: what it then does, said instead).
     let single = at(set, "single").as_bool() == Some(true);
+    let none = at(set, "none").as_str().map(tr);
     let mut changed: Option<Vec<String>> = None;
     let side = look.target(22.0);
     let context = pyrite_engine::style::Node::new("toolbar");
+    if let (Some(none), true) = (none, items.is_empty()) {
+        ui.horizontal(|ui| {
+            ui.add_space(8.0);
+            let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(16.0), egui::Sense::hover());
+            crate::icons::paint("menu", ui.painter(), rect, ui.visuals().text_color());
+            ui.label(none);
+        });
+    }
     for (i, (cmd, label)) in items.iter().enumerate() {
         ui.horizontal(|ui| {
             ui.add_space(8.0);
             let (rect, _) = ui.allocate_exact_size(egui::Vec2::splat(16.0), egui::Sense::hover());
             crate::icons::paint(pyrite_engine::icons::for_command(cmd), ui.painter(), rect, ui.visuals().text_color());
             ui.label(label);
-            if single {
+            if single && none.is_none() {
                 return;
             }
             ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
@@ -386,6 +396,9 @@ fn commands(
                 let at_list = list.iter().position(|l| l == cmd);
                 if button("x", tr("Remove")).show(ui, look).clicked() {
                     changed = Some(list.iter().filter(|l| *l != cmd).cloned().collect());
+                }
+                if single {
+                    return;
                 }
                 let last = i + 1 == items.len();
                 if button("arrow-down", tr("Move down")).enabled(!last).show(ui, look).clicked()
@@ -445,7 +458,8 @@ fn commands(
         }
     }
     match changed {
-        Some(list) if single => runs.push((command, json!({ param: list.first() }))),
+        // None chosen: `""` (only where it may be none, which has no ×).
+        Some(list) if single => runs.push((command, json!({ param: list.first().cloned().unwrap_or_default() }))),
         Some(list) => runs.push((command, json!({ param: list }))),
         None => {}
     }

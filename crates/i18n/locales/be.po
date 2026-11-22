@@ -5113,3 +5113,75 @@ msgstr "Поўны экран пры пракрутцы"
 #: crates/ui
 msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
 msgstr "На тэлефоне панэлі хаваюцца пры пракрутцы нататкі ўніз і вяртаюцца пры пракрутцы ўверх"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Make a Copy"
+msgstr "Зрабіць копію"
+
+#: crates/ui/src/menu.rs
+msgid "Make a copy"
+msgstr "Зрабіць копію"
+
+#: crates/ui/src/menu.rs
+msgid "Last modified at {date}"
+msgstr "Апошняя змена {date}"
+
+#: crates/ui/src/menu.rs
+msgid "Created at {date}"
+msgstr "Створана {date}"
+
+#: crates/engine/src/cmd/appearance.rs
+msgid "Configure Quick Access Item"
+msgstr "Наладзіць элемент хуткага доступу"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick access item"
+msgstr "Элемент хуткага доступу"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "On a phone, what a tap on ≡ runs; a long press opens the ribbon's menu"
+msgstr "На тэлефоне: што выконвае дотык да ≡; доўгі націск адкрывае меню стужкі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Open the menu"
+msgstr "Адкрыць меню"
+
+#: crates/ui/src/menu.rs
+msgid "Move file to…"
+msgstr "Перамясціць файл у…"
+
+#: crates/ui/src/menu.rs
+msgid "Bookmark"
+msgstr "Дадаць закладку"
+
+#: crates/ui/src/menu.rs
+msgid "Open local history"
+msgstr "Адкрыць лакальную гісторыю"
+
+#: crates/ui/src/menu.rs
+msgid "Delete file"
+msgstr "Выдаліць файл"
+
+#: crates/ui/src/menu.rs
+msgid "Body"
+msgstr "Асноўны тэкст"
+
+#: crates/ui/src/menu.rs
+msgid "Delete row"
+msgstr "Выдаліць радок"
+
+#: crates/ui/src/menu.rs
+msgid "Delete column"
+msgstr "Выдаліць слупок"
+
+#: crates/ui/src/menu.rs
+msgid "Delete table"
+msgstr "Выдаліць табліцу"
+
+#: crates/ui/src/menu.rs
+msgid "Table…"
+msgstr "Табліца…"
+
+#: crates/ui/src/menu.rs
+msgid "Template…"
+msgstr "Шаблон…"

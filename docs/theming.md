@@ -39,7 +39,7 @@ app (:root, .theme-light | .theme-dark)
   editor > span.indent-guide                                     the vertical lines marking indent levels
   editor > span.line-number                                      a line's number in the margin
   switch (.is-enabled :hover)                                     an on/off setting: its track, its knob
-  menu > item (.title .danger :hover :disabled)                   a context menu: icon and label
+  menu (.sheet) > item (.title .detail .danger :hover :disabled)  a context menu: icon and label
   editor > item (.action :hover), span.hint                       an empty tab: what to do
   editor > properties, sidebar > properties > span.property-key, pill   a note's properties
   editor
@@ -99,8 +99,10 @@ app (:root, .theme-light | .theme-dark)
   top-level folder get `.group-1` to `.group-6` (one per folder, in order), coloured by
   `--graph-1` to `--graph-6`; the same nodes colour `graph.exportSvg`.
 - A context menu is `menu`; each row is an `item` with its command's icon (drawn in the row's
-  colour), `.title` for the heading (what the menu acts on), `.danger` for what deletes
-  (`--text-error`), `:disabled` for a command that can't run now.
+  colour), `.title` for the heading (what the menu acts on), `.detail` for a line about it (a
+  file's dates), `.danger` for what deletes (`--text-error`), `:disabled` for a command that
+  can't run now. On a narrow window a menu is `menu.sheet`: it rises from the foot of the
+  window, across it; a submenu takes its place, its `.title` row (‹ and its name) leading back.
 - A line is one element: `h2` for `## Plan`, `li.task.done` for `- [x] …`, `pre` inside a code
   fence (`pre.fence` for the fence lines), `tr.head` / `tr` for a table's rows (their cells
   are `th` / `td`; the delimiter row is hidden while the table is rendered). The caret's lines

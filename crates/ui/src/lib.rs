@@ -533,8 +533,9 @@ impl App {
             Shows::QuickSwitcher => self.open_switcher(),
             Shows::Settings => self.settings = Some(settings::Dialog::default()),
             Shows::SettingsAt(setting) => {
-                // Run to change the list (from the settings), it leaves the window as it is.
-                if params.get("items").is_none() {
+                // Run to change the list or the command (from the settings), it leaves the
+                // window as it is.
+                if params.get("items").is_none() && params.get("command").is_none() {
                     self.settings = Some(settings::Dialog::at(&self.session, setting));
                 }
             }

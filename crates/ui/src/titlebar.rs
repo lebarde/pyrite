@@ -302,7 +302,7 @@ impl App {
         let row = self.look.target(BUTTON);
         let close = tr("Close");
         let new_tab = self.session.registry().get("workspace.newTab").map(|c| tr(c.label)).unwrap_or_default();
-        egui::Popup::menu(&resp).width(width.max(240.0)).show(|ui| {
+        crate::menu::show(egui::Popup::menu(&resp).width(width.max(240.0)), |ui| {
             for (i, t) in open.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let room = ui.available_width() - row - ui.spacing().item_spacing.x;

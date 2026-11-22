@@ -372,7 +372,7 @@ impl SearchPane {
             ui.spacing_mut().item_spacing.x = 2.0;
             let button = icon_button(ui, look, EXPLORER, "sort", tr("Change Sort Order"), "", None);
             let current = o.sort.as_str();
-            egui::Popup::menu(&button).show(|ui| {
+            crate::menu::show(egui::Popup::menu(&button), |ui| {
                 for (label, order) in crate::shell::search_sorts() {
                     if ui.selectable_label(order == current, tr(label)).clicked() {
                         ask = Some(Ask::Run("search.setSort", json!({"order": order})));

@@ -4900,3 +4900,15 @@ msgstr "Ni all y ffenestr hon recordio sain"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Y meicroffon wedi'i recordio i'r gladdgell"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Chwarae neu oedi'r fideo"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Mae angen FFmpeg i chwarae fideos"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Ni ellir darllen y fideo hwn"

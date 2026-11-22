@@ -4891,3 +4891,15 @@ msgstr "Dës Fënster kann keen Toun ophuelen"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "De Mikro an den Tresor opgeholl"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Video ofspillen oder pauséieren"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Fir Videoen ofzespillen brauch een FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Dëse Video kann net gelies ginn"

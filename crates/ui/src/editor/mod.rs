@@ -1058,7 +1058,13 @@ impl Editor {
                 Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
                 Some(Target::Sound(bar, r, p)) => {
                     let name = crate::sound::relative(s, &bar.file);
-                    bar.click(r, &s.sound, p, &name).map(|params| Action::Run("embed.audio", params))
+                    let command = crate::sound::command(&bar.file);
+                    let params = if command == "embed.video" {
+                        crate::sound::click_video(&bar, r, &s.sound, p, &name)
+                    } else {
+                        bar.click(r, &s.sound, p, &name)
+                    };
+                    params.map(|params| Action::Run(command, params))
                 }
                 Some(Target::Picture(line, nth)) => {
                     Some(Action::Run("embed.lightbox", serde_json::json!({"line": line, "nth": nth})))

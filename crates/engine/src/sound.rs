@@ -1,5 +1,6 @@
-//! The sound being played (`embed.audio`): one at a time, as a sound embedded in a note or
-//! opened in its tab plays in Obsidian. The engine keeps what should be heard (the file, playing
+//! The sound or video being played (`embed.audio`, `embed.video`), as one embedded in a note or
+//! opened in its tab plays in Obsidian; one at a time (a video takes a sound's place, and the
+//! other way round). The engine keeps what should be heard (the file, playing
 //! or paused, where) and what the window must do about it ([`Request`]); the window's player
 //! (the desktop app's, on the system's sound output) does it and says what it hears
 //! ([`Heard`]): where it is, how long the sound lasts, that it ended. Without a player (agents,

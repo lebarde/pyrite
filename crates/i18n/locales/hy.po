@@ -4886,3 +4886,15 @@ msgstr "Այս պատուհանը չի կարող ձայնագրել"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Խոսափողը ձայնագրված պահոցում"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Նվագարկել կամ դադարեցնել տեսանյութը"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Տեսանյութերի համար անհրաժեշտ է FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Այս տեսանյութը հնարավոր չէ կարդալ"

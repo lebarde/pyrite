@@ -4886,3 +4886,15 @@ msgstr "Kjo dritare nuk mund të regjistrojë zë"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofoni i regjistruar në kasafortë"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Luaj ose ndalo videon"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Për të luajtur video duhet FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Kjo video nuk mund të lexohet"

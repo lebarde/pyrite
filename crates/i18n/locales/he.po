@@ -4874,3 +4874,15 @@ msgstr "חלון זה אינו יכול להקליט צליל"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "המיקרופון מוקלט לכספת"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "ניגון או השהיה של הסרטון"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "ניגון סרטונים דורש FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "לא ניתן לקרוא את הסרטון הזה"

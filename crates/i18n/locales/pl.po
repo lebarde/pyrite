@@ -4887,3 +4887,15 @@ msgstr "To okno nie może nagrywać dźwięku"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon nagrywany do sejfu"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Odtwórz lub wstrzymaj film"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Do odtwarzania filmów potrzebny jest FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Tego filmu nie można odczytać"

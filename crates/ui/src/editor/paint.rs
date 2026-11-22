@@ -245,6 +245,7 @@ pub(super) fn paint_embed(
         Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
         Shown::Query(q, _) => q.paint(painter, r),
         Shown::Sound(bar, _) => bar.paint(painter, r, sound),
+        Shown::Video(bar, _) => crate::sound::paint_video(bar, painter, r, sound),
     }
 }
 

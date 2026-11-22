@@ -4883,3 +4883,15 @@ msgstr "ამ ფანჯარას ხმის ჩაწერა არ �
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "მიკროფონი ჩაწერილი საცავში"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "ვიდეოს დაკვრა ან შეჩერება"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "ვიდეოს დასაკრავად საჭიროა FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "ამ ვიდეოს წაკითხვა შეუძლებელია"

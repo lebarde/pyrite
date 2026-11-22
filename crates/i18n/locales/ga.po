@@ -4899,3 +4899,15 @@ msgstr "Ní féidir leis an bhfuinneog seo fuaim a thaifeadadh"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "An micreafón taifeadta sa chruinneachán"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Seinn nó cuir an físeán ar sos"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Tá FFmpeg ag teastáil chun físeáin a sheinm"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Ní féidir an físeán seo a léamh"

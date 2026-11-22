@@ -4888,3 +4888,15 @@ msgstr "Dit venster kan geen geluid opnemen"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "De microfoon opgenomen in de kluis"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Video afspelen of pauzeren"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Video's afspelen vereist FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Deze video kan niet worden gelezen"

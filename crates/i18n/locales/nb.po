@@ -4881,3 +4881,15 @@ msgstr "Dette vinduet kan ikke ta opp lyd"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofonen tatt opp i hvelvet"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Spill av eller sett video på pause"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Avspilling av video krever FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Denne videoen kan ikke leses"

@@ -4891,3 +4891,15 @@ msgstr "Hindi makapag-record ng tunog ang window na ito"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Ang mikropono, nire-record sa vault"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "I-play o i-pause ang video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Kailangan ng FFmpeg para mag-play ng video"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Hindi mabasa ang video na ito"

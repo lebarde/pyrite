@@ -4889,3 +4889,15 @@ msgstr "Această fereastră nu poate înregistra sunet"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Microfonul înregistrat în seif"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Redă sau întrerupe videoclipul"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Redarea videoclipurilor necesită FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Acest videoclip nu poate fi citit"

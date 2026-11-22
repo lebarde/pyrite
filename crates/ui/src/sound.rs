@@ -33,6 +33,96 @@ pub trait Player {
     fn stop(&mut self);
     /// What it hears now.
     fn heard(&mut self) -> Heard;
+    /// The video's newest picture, when it changed since last asked (none for a sound).
+    fn picture(&mut self) -> Option<egui::ColorImage> {
+        None
+    }
+}
+
+/// A video's widest, in points.
+pub const MAX_VIDEO_WIDTH: f32 = 720.0;
+/// How often a video's picture is looked for, in seconds.
+const VIDEO_TICK: f64 = 1.0 / 60.0;
+
+/// Why a video doesn't play: the computer lacks FFmpeg (a short line, for the bar).
+pub fn no_ffmpeg() -> String {
+    pyrite_i18n::tr("Playing videos needs FFmpeg").to_string()
+}
+
+/// Why a video doesn't play: FFmpeg can't read it.
+pub fn unreadable_video() -> String {
+    pyrite_i18n::tr("This video can't be read").to_string()
+}
+
+/// The command that plays `file`: a video's or a sound's.
+pub fn command(file: &Path) -> &'static str {
+    if pyrite_engine::media::kind_of(file) == Some(pyrite_engine::media::MediaKind::Video) {
+        "embed.video"
+    } else {
+        "embed.audio"
+    }
+}
+
+/// The video playing's picture, shown where its file is embedded: kept in egui's memory for
+/// the frame's painters (the texture lives in the [`App`]).
+#[derive(Clone)]
+pub struct Picture {
+    pub file: PathBuf,
+    pub texture: egui::TextureId,
+    pub size: egui::Vec2,
+}
+
+fn picture_id() -> egui::Id {
+    egui::Id::new("pyrite-video-picture")
+}
+
+/// The picture of the video playing, if `file` is it.
+pub fn picture_of(ctx: &egui::Context, file: &Path) -> Option<Picture> {
+    ctx.data(|d| d.get_temp::<Picture>(picture_id())).filter(|p| p.file == file)
+}
+
+/// A video's size within `width`: a 16:9 screen, the bar under it.
+pub fn video_size(width: f32) -> egui::Vec2 {
+    let w = width.min(MAX_VIDEO_WIDTH);
+    vec2(w, (w * 9.0 / 16.0).round() + HEIGHT)
+}
+
+/// A video's screen and bar in `r`.
+fn video_parts(r: Rect) -> (Rect, Rect) {
+    let screen = Rect::from_min_max(r.min, pos2(r.max.x, (r.max.y - HEIGHT).max(r.min.y)));
+    (screen, Rect::from_min_max(pos2(r.min.x, screen.max.y), r.max))
+}
+
+/// A video, at `r`: its picture once it plays (fitted, black around), else a play button.
+pub fn paint_video(bar: &Bar, painter: &egui::Painter, r: Rect, sound: &Sound) {
+    let (screen, strip) = video_parts(r);
+    let radius = bar.style.border_radius.round().clamp(0.0, 64.0) as u8;
+    painter.rect_filled(screen, egui::CornerRadius { nw: radius, ne: radius, sw: 0, se: 0 }, egui::Color32::BLACK);
+    match picture_of(painter.ctx(), &bar.file).filter(|_| sound.is(&bar.file)) {
+        Some(p) if p.size.x > 0.0 && p.size.y > 0.0 => {
+            let scale = (screen.width() / p.size.x).min(screen.height() / p.size.y);
+            let shown = Rect::from_center_size(screen.center(), p.size * scale);
+            let uv = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+            painter.image(p.texture, shown, uv, egui::Color32::WHITE);
+        }
+        _ => {
+            let side = (screen.height() * 0.25).clamp(16.0, 56.0);
+            let button = Rect::from_center_size(screen.center(), vec2(side, side));
+            painter.circle_filled(button.center(), side * 0.75, egui::Color32::from_black_alpha(160));
+            crate::icons::paint("play", painter, button.shrink(side * 0.15), egui::Color32::WHITE);
+        }
+    }
+    bar.paint(painter, strip, sound);
+}
+
+/// What a click at `p` on a video at `r` asks (the parameters of `embed.video`): its screen
+/// plays or pauses it, its bar as a sound's.
+pub fn click_video(bar: &Bar, r: Rect, sound: &Sound, p: Pos2, relative: &str) -> Option<Value> {
+    let (screen, strip) = video_parts(r);
+    if screen.contains(p) {
+        return Some(json!({"path": relative, "action": "toggle"}));
+    }
+    bar.click(strip, sound, p, relative)
 }
 
 /// A sound's bar, laid out.
@@ -166,7 +256,29 @@ impl App {
         if self.session.sound.playing {
             let heard = player.heard();
             self.session.hear(heard);
-            ctx.request_repaint_after(std::time::Duration::from_secs_f64(TICK));
+            let file = self.session.sound.file.clone();
+            let video = file.as_deref().is_some_and(|f| command(f) == "embed.video");
+            if video && let (Some(image), Some(file)) = (player.picture(), file) {
+                let size = vec2(image.size[0] as f32, image.size[1] as f32);
+                let texture = match &mut self.video_texture {
+                    Some(t) => {
+                        t.set(image, egui::TextureOptions::LINEAR);
+                        t.id()
+                    }
+                    None => {
+                        let t = ctx.load_texture("video", image, egui::TextureOptions::LINEAR);
+                        let id = t.id();
+                        self.video_texture = Some(t);
+                        id
+                    }
+                };
+                ctx.data_mut(|d| d.insert_temp(picture_id(), Picture { file, texture, size }));
+            }
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(if video { VIDEO_TICK } else { TICK }));
+        }
+        // Stopped: its picture goes.
+        if self.session.sound.file.is_none() && self.video_texture.take().is_some() {
+            ctx.data_mut(|d| d.remove::<Picture>(picture_id()));
         }
     }
 }

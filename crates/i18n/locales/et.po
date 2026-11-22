@@ -4882,3 +4882,15 @@ msgstr "See aken ei saa heli salvestada"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon salvestatuna hoidlasse"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Esita või peata video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Video esitamiseks on vaja FFmpegi"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Seda videot ei saa lugeda"

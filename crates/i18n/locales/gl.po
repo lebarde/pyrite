@@ -4885,3 +4885,15 @@ msgstr "Esta xanela non pode gravar son"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "O micrófono gravado na caixa forte"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Reproducir ou pausar o vídeo"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Para reproducir vídeos cómpre FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Este vídeo non se pode ler"

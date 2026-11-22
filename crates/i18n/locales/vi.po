@@ -4877,3 +4877,15 @@ msgstr "Cửa sổ này không ghi âm được"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Micrô được ghi vào kho"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Phát hoặc tạm dừng video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Cần FFmpeg để phát video"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Không đọc được video này"

@@ -44,6 +44,8 @@ pub enum Shown {
     Query(Arc<crate::query_block::Results>, f32),
     /// A sound's bar, within this width.
     Sound(Arc<crate::sound::Bar>, f32),
+    /// A video's screen and bar, within this width.
+    Video(Arc<crate::sound::Bar>, f32),
     /// A picture from the internet not loaded (yet, or not allowed): its address, in its frame.
     Remote(Arc<Galley>, Arc<ComputedStyle>),
 }
@@ -59,6 +61,7 @@ impl Shown {
             Shown::Diagram(d, width) => d.size(*width),
             Shown::Query(q, width) => q.size(*width),
             Shown::Sound(_, width) => crate::sound::Bar::size(*width),
+            Shown::Video(_, width) => crate::sound::video_size(*width),
         }
     }
 }
@@ -71,6 +74,8 @@ enum Loaded {
     Missing(String),
     /// A sound file (checked, absolute).
     Sound(std::path::PathBuf),
+    /// A video file (checked, absolute).
+    Video(std::path::PathBuf),
 }
 
 /// A picture from the internet: being fetched (on another thread), shown, or why not.
@@ -178,9 +183,10 @@ impl Embeds {
                     }
                 }
                 Some(Embedded::File(p)) if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Video) => {
-                    let file = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                    let what = tr("{name}: a video, which Pyrite doesn't play yet (open it from its tab)");
-                    Loaded::Note(pyrite_i18n::fill(what, &[("name", &file)]))
+                    match s.access.check_read(&p) {
+                        Ok(file) => Loaded::Video(file),
+                        Err(e) => Loaded::Missing(format!("{name}: {e}")),
+                    }
                 }
                 Some(Embedded::File(p)) => Loaded::Missing(pyrite_i18n::fill(
                     tr("{name} (this kind of file isn't shown yet)"),
@@ -255,6 +261,10 @@ impl Embeds {
             Loaded::Sound(file) => {
                 let file = file.clone();
                 Shown::Sound(Arc::new(crate::sound::Bar::new(look, file)), width)
+            }
+            Loaded::Video(file) => {
+                let file = file.clone();
+                Shown::Video(Arc::new(crate::sound::Bar::new(look, file)), width)
             }
             Loaded::Missing(why) => {
                 let why = why.clone();

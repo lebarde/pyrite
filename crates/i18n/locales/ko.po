@@ -4868,3 +4868,15 @@ msgstr "이 창에서는 소리를 녹음할 수 없습니다"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "마이크를 보관함에 녹음"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "동영상 재생 또는 일시 정지"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "동영상을 재생하려면 FFmpeg가 필요합니다"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "이 동영상을 읽을 수 없습니다"

@@ -4895,3 +4895,15 @@ msgstr "Din it-tieqa ma tistax tirreġistra l-ħoss"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Il-mikrofonu rreġistrat fil-kaxxa forti"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Ħaddem jew waqqaf il-vidjo"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Biex tħaddem il-vidjows trid FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Dan il-vidjo ma jistax jinqara"

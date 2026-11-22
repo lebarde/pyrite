@@ -4889,3 +4889,15 @@ msgstr "Šis langas negali įrašyti garso"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofonas įrašomas į saugyklą"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Groti arba pristabdyti vaizdo įrašą"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Vaizdo įrašams groti reikia FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Šio vaizdo įrašo negalima perskaityti"

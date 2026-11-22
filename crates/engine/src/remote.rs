@@ -29,6 +29,7 @@ pub const MAX_BYTES: u64 = 20 * 1024 * 1024;
 /// How long a fetch may take, in seconds.
 pub const TIMEOUT_SECS: u64 = 20;
 /// Most redirections followed.
+#[cfg(not(target_arch = "wasm32"))]
 const MAX_REDIRECTS: u32 = 5;
 /// The cache folder's name, in the user's cache folder.
 pub const CACHE: &str = "remote-pictures";

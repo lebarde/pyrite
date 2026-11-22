@@ -4882,3 +4882,15 @@ msgstr "Bu pəncərə səs yaza bilmir"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon anbara yazılır"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Videonu oynat və ya dayandır"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Video oynatmaq üçün FFmpeg lazımdır"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Bu video oxuna bilmir"

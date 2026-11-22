@@ -4879,3 +4879,15 @@ msgstr "Tetingkap ini tidak boleh merakam bunyi"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon dirakam ke dalam peti besi"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Main atau jeda video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Memainkan video memerlukan FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Video ini tidak boleh dibaca"

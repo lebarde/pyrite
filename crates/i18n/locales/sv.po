@@ -4886,3 +4886,15 @@ msgstr "Det här fönstret kan inte spela in ljud"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofonen inspelad i valvet"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Spela upp eller pausa video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Videouppspelning kräver FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Den här videon kan inte läsas"

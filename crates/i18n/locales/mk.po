@@ -4887,3 +4887,15 @@ msgstr "Овој прозорец не може да снима звук"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Микрофонот снимен во трезорот"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Пушти или паузирај видео"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "За видеа е потребен FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Ова видео не може да се прочита"

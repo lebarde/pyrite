@@ -4881,3 +4881,15 @@ msgstr "Jendela ini tidak dapat merekam suara"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon direkam ke dalam vault"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Putar atau jeda video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Memutar video memerlukan FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Video ini tidak dapat dibaca"

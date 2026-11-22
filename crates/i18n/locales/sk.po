@@ -4887,3 +4887,15 @@ msgstr "Toto okno nedokáže nahrávať zvuk"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofón nahrávaný do trezoru"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Prehrať alebo pozastaviť video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Na prehrávanie videí je potrebný FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Toto video sa nedá prečítať"

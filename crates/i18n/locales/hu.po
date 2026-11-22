@@ -4887,3 +4887,15 @@ msgstr "Ez az ablak nem tud hangot rögzíteni"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "A mikrofon rögzítve a széfbe"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Videó lejátszása vagy szüneteltetése"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "A videók lejátszásához FFmpeg kell"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Ez a videó nem olvasható"

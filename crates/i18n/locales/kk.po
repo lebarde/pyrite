@@ -4884,3 +4884,15 @@ msgstr "Бұл терезе дыбыс жаза алмайды"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Микрофон қоймаға жазылады"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Бейнені ойнату не кідірту"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Бейне ойнату үшін FFmpeg қажет"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Бұл бейнені оқу мүмкін емес"

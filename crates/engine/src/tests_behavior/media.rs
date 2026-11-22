@@ -237,6 +237,28 @@ fn a_sound_plays_pauses_and_ends() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A video plays as a sound does, in its place: one at a time.
+#[test]
+fn a_video_takes_the_place_of_a_sound() {
+    use crate::sound::Request;
+    let (dir, mut s) = temp_vault("media-video");
+    std::fs::write(dir.join("notes/trip.mp4"), b"....ftyp").unwrap();
+    std::fs::write(dir.join("notes/memo.mp3"), b"ID3").unwrap();
+    let r = s.run("embed.video", &json!({})).unwrap();
+    assert_eq!(r["files"], json!(["notes/trip.mp4"]), "the vault's videos, to choose");
+    assert!(s.run("embed.video", &json!({"path": "notes/memo.mp3"})).is_err(), "not a video");
+    s.run("embed.audio", &json!({"path": "notes/memo.mp3"})).unwrap();
+    let r = s.run("embed.video", &json!({"path": "notes/trip.mp4", "at": 3})).unwrap();
+    assert_eq!((r["playing"].as_bool(), r["at"].as_f64()), (Some(true), Some(3.0)));
+    let video = s.sound.file.clone().unwrap();
+    assert!(video.ends_with("notes/trip.mp4"));
+    assert_eq!(s.take_sound_requests().last(), Some(&Request::Play { file: video, from: 3.0 }));
+    // Bare: the video playing, paused.
+    s.run("embed.video", &json!({})).unwrap();
+    assert!(!s.sound.playing);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The audio recorder: a recording goes to the attachments folder and, stopped, is embedded at
 /// the caret of the open note, else opened in its tab; the recorder's error stops it.
 #[test]

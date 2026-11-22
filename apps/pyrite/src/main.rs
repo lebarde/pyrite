@@ -40,6 +40,8 @@ impl Desktop {
     }
 }
 
+#[cfg(feature = "sound")]
+mod film;
 #[cfg(any(
     target_os = "linux",
     target_os = "freebsd",

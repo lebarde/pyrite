@@ -52,6 +52,10 @@ built by this repository's workflow (`gh attestation verify FILE --repo OWNER/RE
   target (`libasound2-dev`, `alsa-lib` on FreeBSD). The i686, armv7 and riscv64 packages are
   built on another processor's machine, which lacks them: `cargo xtask package --no-sound`
   builds them without sound (`--no-default-features`), and they don't ask for the library.
+- **Video**: videos play through the system's FFmpeg programs (`ffmpeg`, `ffprobe`), run while a
+  video plays: nothing is linked, so the build needs nothing more. The `.deb` recommends `ffmpeg`,
+  the `.rpm` `/usr/bin/ffmpeg` and `/usr/bin/ffprobe`; without them a video says FFmpeg is
+  needed and still opens in the system's program. Packages built without sound play no video.
 - **AppImage**: one file, made executable and run; it carries the AppImage runtime (see the tools
   below). It doesn't add itself to the menu.
 - **Windows installer** ([packaging/windows/pyrite.nsi](../packaging/windows/pyrite.nsi)): for the

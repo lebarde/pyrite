@@ -621,6 +621,7 @@ pub fn for_command(id: &str) -> &'static str {
         "media.open" | "media.info" => "image",
         "embed.audio" => "music",
         "audio.toggleRecording" => "mic",
+        "embed.video" => "film",
         "embed.externalImage" | "embed.setRemotePictures" => "globe",
         "media.zoomIn" => "zoom-in",
         "media.showOutline" => "sidebar-right",

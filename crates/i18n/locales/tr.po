@@ -4883,3 +4883,15 @@ msgstr "Bu pencere ses kaydedemez"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon kasaya kaydedilir"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Videoyu oynat veya duraklat"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Video oynatmak için FFmpeg gerekir"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Bu video okunamıyor"

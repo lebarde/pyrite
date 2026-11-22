@@ -4869,3 +4869,15 @@ msgstr "このウィンドウでは録音できません"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "マイクの音を保管庫に録音"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "動画を再生または一時停止"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "動画の再生には FFmpeg が必要です"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "この動画は読み込めません"

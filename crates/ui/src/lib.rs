@@ -156,6 +156,8 @@ pub struct App {
     pub player: Option<Box<dyn sound::Player>>,
     /// What records the microphone, when the window has it (`audio.toggleRecording`).
     pub recorder: Option<Box<dyn record::Recorder>>,
+    /// The picture of the video playing (`embed.video`).
+    video_texture: Option<egui::TextureHandle>,
     /// The active note's pictures from the internet, counted for their banner.
     remote_count: remote::RemoteCount,
     /// That dialog while it is open (on its own thread): the command to run with the file
@@ -281,6 +283,7 @@ impl App {
             pick_file: None,
             player: None,
             recorder: None,
+            video_texture: None,
             remote_count: remote::RemoteCount::default(),
             picking_file: None,
             clipboard_html: None,

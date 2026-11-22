@@ -4890,3 +4890,15 @@ msgstr "To okno ne more snemati zvoka"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofon posnet v trezor"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Predvajaj ali zaustavi videoposnetek"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Za predvajanje videa je potreben FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Tega videoposnetka ni mogoče prebrati"

@@ -570,8 +570,7 @@ impl MediaPane {
         });
     }
 
-    /// A sound or a video: what it is; a sound's bar to play it, the system's program for a
-    /// video.
+    /// A sound or a video: what it is, and its bar to play it (a video's screen over it).
     fn card(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, m: &MediaView, asks: &mut Vec<MediaAsk>) {
         let st = look.style(&[MEDIA]);
         let name = m.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -579,9 +578,12 @@ impl MediaPane {
             if m.kind == MediaKind::Audio { ("music", tr("Sound file")) } else { ("film", tr("Video file")) };
         ui.add_space(MARGIN * 3.0);
         ui.vertical_centered(|ui| {
-            let (r, _) = ui.allocate_exact_size(vec2(48.0, 48.0), Sense::hover());
-            crate::icons::paint(icon, ui.painter(), r, tint(st.color, &st));
-            ui.add_space(8.0);
+            // A video shows itself.
+            if m.kind == MediaKind::Audio {
+                let (r, _) = ui.allocate_exact_size(vec2(48.0, 48.0), Sense::hover());
+                crate::icons::paint(icon, ui.painter(), r, tint(st.color, &st));
+                ui.add_space(8.0);
+            }
             ui.heading(&name);
             ui.label(format!("{what} · {}", size_text(m.bytes)));
             ui.add_space(8.0);
@@ -599,7 +601,19 @@ impl MediaPane {
                     egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Play or Pause Sound"))
                 });
             } else {
-                ui.label(tr("Pyrite doesn't play videos yet: open it in the system's program."));
+                let bar = crate::sound::Bar::new(look, m.path.clone());
+                let size = crate::sound::video_size(ui.available_width() - 2.0 * MARGIN);
+                let (r, resp) = ui.allocate_exact_size(size, Sense::click());
+                crate::sound::paint_video(&bar, ui.painter(), r, &s.sound);
+                if let Some(p) = resp.interact_pointer_pos().filter(|_| resp.clicked())
+                    && let Some(params) =
+                        crate::sound::click_video(&bar, r, &s.sound, p, &crate::sound::relative(s, &m.path))
+                {
+                    asks.push(MediaAsk::Run("embed.video", params));
+                }
+                resp.widget_info(|| {
+                    egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Play or Pause Video"))
+                });
             }
             ui.add_space(8.0);
             if self.system_apps && ui.button(tr("Open in Default App")).clicked() {

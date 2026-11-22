@@ -4867,3 +4867,15 @@ msgstr "此窗口无法录音"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "麦克风录音存入仓库"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "播放或暂停视频"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "播放视频需要 FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "无法读取此视频"

@@ -4886,3 +4886,15 @@ msgstr "Þessi gluggi getur ekki tekið upp hljóð"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Hljóðneminn tekinn upp í hvelfinguna"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Spila eða gera hlé á myndskeiði"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Til að spila myndskeið þarf FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Ekki er hægt að lesa þetta myndskeið"

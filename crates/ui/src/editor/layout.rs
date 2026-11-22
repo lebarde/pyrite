@@ -1233,6 +1233,7 @@ impl Editor {
                     crate::embeds::Shown::Query(q, _) if q.is_error() => "query-error",
                     crate::embeds::Shown::Query(..) => "query",
                     crate::embeds::Shown::Sound(..) => "audio",
+                    crate::embeds::Shown::Video(..) => "video",
                     crate::embeds::Shown::Remote(..) => "remote",
                 };
                 (k, r.size())

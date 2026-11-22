@@ -4888,3 +4888,15 @@ msgstr "Aquesta finestra no pot enregistrar so"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "El micròfon enregistrat a la caixa forta"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Reprodueix o pausa el vídeo"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Per reproduir vídeos cal FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Aquest vídeo no es pot llegir"

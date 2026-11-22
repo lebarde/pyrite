@@ -5573,6 +5573,70 @@ fn tap(h: &mut Harness<'static, App>, p: egui::Pos2) {
     }
 }
 
+/// A player of videos: each picture a 4×2 red image.
+struct FakeFilm {
+    asked: std::rc::Rc<std::cell::RefCell<Vec<String>>>,
+}
+
+impl crate::sound::Player for FakeFilm {
+    fn play(&mut self, file: &std::path::Path, _: f64) -> Result<(), String> {
+        let name = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        self.asked.borrow_mut().push(format!("play {name}"));
+        Ok(())
+    }
+    fn pause(&mut self) {
+        self.asked.borrow_mut().push("pause".into());
+    }
+    fn resume(&mut self) {}
+    fn seek(&mut self, _: f64) -> Result<(), String> {
+        Ok(())
+    }
+    fn stop(&mut self) {}
+    fn heard(&mut self) -> pyrite_engine::sound::Heard {
+        pyrite_engine::sound::Heard { at: 1.0, duration: Some(8.0), ..Default::default() }
+    }
+    fn picture(&mut self) -> Option<egui::ColorImage> {
+        Some(egui::ColorImage::new([4, 2], vec![egui::Color32::RED; 8]))
+    }
+}
+
+/// A video embedded in a note shows a screen over its bar: a click on the screen plays it and
+/// its pictures show there; another click pauses it. Its tab shows the same.
+#[test]
+fn a_video_in_a_note_plays_on_its_screen() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-video-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("trip.mp4"), b"....ftyp").unwrap();
+    std::fs::write(dir.join("Trip.md"), "# Trip\n\n![[trip.mp4]]\n\nafter\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Trip.md"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    h.state_mut().player = Some(Box::new(FakeFilm { asked: asked.clone() }));
+    h.run();
+    assert_eq!(h.state().editor.embeds_of(2).0.first().map(|x| x.0), Some("video"));
+    let r = h.state().editor.embed_rect(2).expect("the video");
+    assert!(r.width() <= crate::sound::MAX_VIDEO_WIDTH);
+    assert!(r.height() > r.width() * 0.5, "a 16:9 screen over the bar");
+    tap(&mut h, r.center() - egui::vec2(0.0, 20.0));
+    h.run_steps(3);
+    assert!(h.state().session.sound.playing);
+    let file = h.state().session.sound.file.clone().unwrap();
+    assert!(crate::sound::picture_of(&h.ctx, &file).is_some(), "its picture, shown");
+    tap(&mut h, r.center() - egui::vec2(0.0, 20.0));
+    h.run_steps(3);
+    assert!(!h.state().session.sound.playing);
+    assert_eq!(asked.borrow().clone(), ["play trip.mp4", "pause"]);
+    h.state_mut().run("file.open", json!({"path": "trip.mp4"}));
+    h.run_steps(3);
+    assert!(h.query_by_label("Play or Pause Video").is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A recorder that writes a few bytes and says how long it has recorded.
 struct FakeRecorder {
     asked: std::rc::Rc<std::cell::RefCell<Vec<String>>>,

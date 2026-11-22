@@ -487,6 +487,8 @@ fn deb_control(job: &Job, glibc: Option<(u32, u32)>, installed_kib: u64) -> Stri
     let libc = glibc.map(|(a, b)| format!("libc6 (>= {a}.{b})")).unwrap_or_else(|| "libc6".into());
     // The sound output's library, linked into the program (Debian 13 renamed it).
     let sound = if job.sound { ", libasound2t64 | libasound2" } else { "" };
+    // Videos play through the system's FFmpeg programs (with the sound output).
+    let video = if job.sound { ", ffmpeg" } else { "" };
     let description: String = wrap(DESCRIPTION, 78).iter().map(|l| format!(" {l}\n")).collect();
     format!(
         "Package: pyrite\n\
@@ -496,7 +498,7 @@ fn deb_control(job: &Job, glibc: Option<(u32, u32)>, installed_kib: u64) -> Stri
          Installed-Size: {installed_kib}\n\
          Depends: {libc}, libgcc-s1, libxkbcommon0, libegl1 | libgl1{sound}\n\
          Recommends: libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-6, libx11-xcb1, \
-         libxcursor1, libxi6, libxrandr2, libxkbcommon-x11-0, xdg-desktop-portal, xdg-utils\n\
+         libxcursor1, libxi6, libxrandr2, libxkbcommon-x11-0, xdg-desktop-portal, xdg-utils{video}\n\
          Section: editors\n\
          Priority: optional\n\
          Description: {SUMMARY}\n{description}",
@@ -547,6 +549,9 @@ fn deb(job: &Job, bin: &Path) -> Result<PathBuf, String> {
 fn rpm_spec(job: &Job, tree: &Path) -> String {
     let lib = if job.target.is_64_bit() { "()(64bit)" } else { "" };
     let sound = if job.sound { format!("Requires: libasound.so.2{lib}\n") } else { String::new() };
+    // Videos play through the system's FFmpeg programs: asked by their path, which each
+    // distribution's FFmpeg package provides.
+    let video = if job.sound { "Recommends: /usr/bin/ffmpeg\nRecommends: /usr/bin/ffprobe\n" } else { "" };
     format!(
         "%global debug_package %{{nil}}\n\
          %global __os_install_post %{{nil}}\n\
@@ -564,7 +569,8 @@ fn rpm_spec(job: &Job, tree: &Path) -> String {
          Recommends: libX11.so.6{lib}\n\
          Recommends: libXcursor.so.1{lib}\n\
          Recommends: libXi.so.6{lib}\n\
-         Recommends: libXrandr.so.2{lib}\n\n\
+         Recommends: libXrandr.so.2{lib}\n\
+         {video}\n\
          %description\n{description}\n\n\
          %install\n\
          mkdir -p %{{buildroot}}\n\
@@ -919,6 +925,7 @@ mod tests {
         ));
         let quiet = deb_control(&Job { sound: false, ..job("aarch64-unknown-linux-gnu", "0.5.0") }, None, 1);
         assert!(quiet.contains("\nDepends: libc6, libgcc-s1, libxkbcommon0, libegl1 | libgl1\n"), "{quiet}");
+        assert!(control.contains(", xdg-utils, ffmpeg\n") && !quiet.contains("ffmpeg"), "videos through FFmpeg");
         assert!(control.contains("\nDescription: Linked notes in Markdown\n Pyrite keeps"));
         // Continuation lines start with a space and stay short; the file ends with a newline.
         let long = control.split_once("\nDescription:").unwrap().1;

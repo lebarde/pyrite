@@ -4985,3 +4985,15 @@ msgstr "Esta ventana no puede grabar sonido"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "El micrófono grabado en la bóveda"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Reproducir o pausar el vídeo"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Reproducir vídeos requiere FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Este vídeo no se puede leer"

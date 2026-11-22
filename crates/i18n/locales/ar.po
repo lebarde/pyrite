@@ -4886,3 +4886,15 @@ msgstr "لا تستطيع هذه النافذة تسجيل الصوت"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "الميكروفون مسجَّلًا في الخزنة"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "تشغيل الفيديو أو إيقافه مؤقتًا"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "تشغيل الفيديو يتطلب FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "لا يمكن قراءة هذا الفيديو"

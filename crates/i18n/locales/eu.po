@@ -4888,3 +4888,15 @@ msgstr "Leiho honek ezin du soinua grabatu"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofonoa biltegian grabatuta"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Erreproduzitu edo pausatu bideoa"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Bideoak erreproduzitzeko FFmpeg behar da"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Bideo hau ezin da irakurri"

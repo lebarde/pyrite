@@ -4889,3 +4889,15 @@ msgstr "Tämä ikkuna ei voi nauhoittaa ääntä"
 #: crates/ui
 msgid "The microphone recorded into the vault"
 msgstr "Mikrofoni nauhoitettuna holviin"
+
+#: label embed.video
+msgid "Play or Pause Video"
+msgstr "Toista tai keskeytä video"
+
+#: crates/ui
+msgid "Playing videos needs FFmpeg"
+msgstr "Videoiden toistoon tarvitaan FFmpeg"
+
+#: crates/ui
+msgid "This video can't be read"
+msgstr "Tätä videota ei voi lukea"

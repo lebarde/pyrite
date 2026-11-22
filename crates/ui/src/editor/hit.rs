@@ -67,7 +67,9 @@ pub(super) fn target_at(
         return Some(Target::Note(note.to_string()));
     }
     let sound = line.embeds.iter().find_map(|(r, shown)| match shown {
-        crate::embeds::Shown::Sound(bar, _) if r.contains(p) => Some(Target::Sound(bar.clone(), *r, p)),
+        crate::embeds::Shown::Sound(bar, _) | crate::embeds::Shown::Video(bar, _) if r.contains(p) => {
+            Some(Target::Sound(bar.clone(), *r, p))
+        }
         _ => None,
     });
     if sound.is_some() {

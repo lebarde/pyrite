@@ -4713,3 +4713,35 @@ msgstr "新しいタブでのノートの表示方法。タブごとに表示を
 #: crates/ui
 msgid "Editing view"
 msgstr "編集ビュー"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "色でハイライト"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "色を選択…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "青"
+
+#: crates/ui
+msgid "Green"
+msgstr "緑"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "黄"
+
+#: crates/ui
+msgid "Red"
+msgstr "赤"
+
+#: crates/ui
+msgid "Orange"
+msgstr "オレンジ"
+
+#: crates/ui
+msgid "Purple"
+msgstr "紫"

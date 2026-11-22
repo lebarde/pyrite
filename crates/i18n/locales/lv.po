@@ -4732,3 +4732,35 @@ msgstr "Kā jauna cilne rāda savu piezīmi; katra cilne patur savu skatu"
 #: crates/ui
 msgid "Editing view"
 msgstr "Rediģēšanas skats"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Izcelt ar krāsu"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Izvēlieties krāsu…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Zila"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zaļa"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Dzeltena"
+
+#: crates/ui
+msgid "Red"
+msgstr "Sarkana"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranža"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violeta"

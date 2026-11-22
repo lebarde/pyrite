@@ -4731,3 +4731,35 @@ msgstr "Hogyan mutatja egy új lap a jegyzetét; minden lap megtartja a saját n
 #: crates/ui
 msgid "Editing view"
 msgstr "Szerkesztőnézet"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Kiemelés színnel"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Válasszon színt…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Kék"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zöld"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Sárga"
+
+#: crates/ui
+msgid "Red"
+msgstr "Piros"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Narancssárga"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Lila"

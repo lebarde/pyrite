@@ -4730,3 +4730,35 @@ msgstr "Jak nová karta zobrazí poznámku; každá karta si drží své zobraze
 #: crates/ui
 msgid "Editing view"
 msgstr "Zobrazení úprav"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Zvýraznit barvou"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Vyberte barvu…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Modrá"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zelená"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Žlutá"
+
+#: crates/ui
+msgid "Red"
+msgstr "Červená"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranžová"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Fialová"

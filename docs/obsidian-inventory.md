@@ -41,7 +41,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Inline math (`$…$`) toggled on the selection | done (2026-11-20, `Mod+Shift+M`) | `format.inlineMath` | done |
 | A list item cycled: line, list item, to-do, done | done (2026-11-20, `Mod+Shift+0`) | `format.cycleList` | done |
 | Fold more, fold less (one level at a time) | done (2026-11-20) | `format.foldMore`, `format.foldLess` | done |
-| Highlight colours (1.14) | one highlight | `format.highlightColor` | M (syntax to observe) |
+| Highlight colours (1.14) | done (2026-11-22, observed in 1.14.5): `==🔵words==`, six colours, the emoji hidden with the `==`; wraps, recolours, or takes the highlight off as Obsidian does | `format.highlightColor` | done |
 | A URL pasted over a selection makes a link (1.11) | done (2026-11-20): `Mod+V` over text on one line, `[text](https://…)` | `edit.paste` | done |
 | A table's row or column duplicated | done (2026-11-20) | `table.duplicateRow`, `table.duplicateColumn` | done |
 | The context menu opened at the caret, from the keyboard | done (2026-11-21): the right click's menu under the caret; no key yet (Shift+F10 to propose to the owner) | `editor.contextMenu` | done |

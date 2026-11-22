@@ -4736,3 +4736,35 @@ msgstr "Πώς δείχνει μια νέα καρτέλα τη σημείωσή
 #: crates/ui
 msgid "Editing view"
 msgstr "Προβολή επεξεργασίας"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Επισήμανση με χρώμα"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Επιλέξτε χρώμα…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Μπλε"
+
+#: crates/ui
+msgid "Green"
+msgstr "Πράσινο"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Κίτρινο"
+
+#: crates/ui
+msgid "Red"
+msgstr "Κόκκινο"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Πορτοκαλί"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Μωβ"

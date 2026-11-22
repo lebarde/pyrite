@@ -4730,3 +4730,35 @@ msgstr "Si e shfaq shënimin një skedë e re; çdo skedë ruan pamjen e vet"
 #: crates/ui
 msgid "Editing view"
 msgstr "Pamja e redaktimit"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Thekso me ngjyrë"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Zgjidhni një ngjyrë…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blu"
+
+#: crates/ui
+msgid "Green"
+msgstr "Jeshile"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "E verdhë"
+
+#: crates/ui
+msgid "Red"
+msgstr "E kuqe"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Portokalli"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Vjollcë"

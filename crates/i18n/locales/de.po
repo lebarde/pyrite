@@ -4835,3 +4835,35 @@ msgstr "Wie ein neuer Tab seine Notiz zeigt; jeder Tab behält seine Ansicht"
 #: crates/ui
 msgid "Editing view"
 msgstr "Bearbeitungsansicht"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Farbig hervorheben"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Farbe wählen…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blau"
+
+#: crates/ui
+msgid "Green"
+msgstr "Grün"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Gelb"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rot"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violett"

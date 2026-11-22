@@ -4733,3 +4733,35 @@ msgstr "Как новият раздел показва бележката си;
 #: crates/ui
 msgid "Editing view"
 msgstr "Изглед за редактиране"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Открояване в цвят"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Изберете цвят…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Син"
+
+#: crates/ui
+msgid "Green"
+msgstr "Зелен"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Жълт"
+
+#: crates/ui
+msgid "Red"
+msgstr "Червен"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Оранжев"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Лилав"

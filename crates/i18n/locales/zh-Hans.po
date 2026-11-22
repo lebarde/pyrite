@@ -4711,3 +4711,35 @@ msgstr "新标签页显示笔记的方式；每个标签页保留自己的视图
 #: crates/ui
 msgid "Editing view"
 msgstr "编辑视图"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "彩色高亮"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "选择颜色…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "蓝色"
+
+#: crates/ui
+msgid "Green"
+msgstr "绿色"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "黄色"
+
+#: crates/ui
+msgid "Red"
+msgstr "红色"
+
+#: crates/ui
+msgid "Orange"
+msgstr "橙色"
+
+#: crates/ui
+msgid "Purple"
+msgstr "紫色"

@@ -92,6 +92,8 @@ pub enum List {
     Conversions,
     /// The core plugins (`plugins`), their names translated.
     Plugins,
+    /// A highlight's colours (`colors`), their names translated.
+    Colors,
 }
 
 impl List {
@@ -110,6 +112,7 @@ impl List {
             List::Formats => "formats",
             List::Conversions => "conversions",
             List::Plugins => "plugins",
+            List::Colors => "colors",
         }
     }
 }

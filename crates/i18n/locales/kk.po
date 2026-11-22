@@ -4728,3 +4728,35 @@ msgstr "Жаңа қойынды жазбаны қалай көрсетеді; ә
 #: crates/ui
 msgid "Editing view"
 msgstr "Өңдеу көрінісі"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Түспен бөлектеу"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Түсті таңдаңыз…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Көк"
+
+#: crates/ui
+msgid "Green"
+msgstr "Жасыл"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Сары"
+
+#: crates/ui
+msgid "Red"
+msgstr "Қызыл"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Қызғылт сары"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Күлгін"

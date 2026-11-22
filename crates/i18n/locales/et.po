@@ -4726,3 +4726,35 @@ msgstr "Kuidas uus sakk oma märget näitab; iga sakk hoiab oma vaadet"
 #: crates/ui
 msgid "Editing view"
 msgstr "Muutmisvaade"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Esile tõsta värviga"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Vali värv…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Sinine"
+
+#: crates/ui
+msgid "Green"
+msgstr "Roheline"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Kollane"
+
+#: crates/ui
+msgid "Red"
+msgstr "Punane"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranž"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Lilla"

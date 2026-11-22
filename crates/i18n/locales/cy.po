@@ -4744,3 +4744,35 @@ msgstr "Sut mae tab newydd yn dangos ei nodyn; mae pob tab yn cadw ei olwg ei hu
 #: crates/ui
 msgid "Editing view"
 msgstr "Golwg golygu"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Amlygu mewn lliw"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Dewiswch liw…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Glas"
+
+#: crates/ui
+msgid "Green"
+msgstr "Gwyrdd"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Melyn"
+
+#: crates/ui
+msgid "Red"
+msgstr "Coch"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oren"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Porffor"

@@ -157,6 +157,15 @@ const MATH: Elem = Elem::new("span", &["math"]);
 pub const MATH_INLINE: Elem = Elem::new("span", &["math-inline"]);
 
 const MARKER: Elem = Elem::new("span", &["marker"]);
+/// A coloured highlight, in the order of [`inline::HIGHLIGHT_COLORS`].
+const MARK_COLORS: [Elem; 6] = [
+    Elem::new("mark", &["blue"]),
+    Elem::new("mark", &["green"]),
+    Elem::new("mark", &["yellow"]),
+    Elem::new("mark", &["red"]),
+    Elem::new("mark", &["orange"]),
+    Elem::new("mark", &["purple"]),
+];
 const BULLET: Elem = Elem::new("span", &["bullet"]);
 const CHECKBOX: Elem = Elem::new("span", &["checkbox"]);
 /// Where a rendered callout's title shows its type's icon, and a foldable one its chevron.
@@ -618,8 +627,19 @@ fn inline_runs(
         let display =
             if (marker && shut) || (in_comment && mode == Mode::Reading) { Display::Hidden } else { Display::Text };
         let math = shut && display == Display::Text && covering.contains(&Kind::Math);
-        let nodes =
-            covering.into_iter().map(|k| if math && k == Kind::Math { MATH_INLINE } else { elem_of(k) }).collect();
+        // A highlight takes its colour from the emoji after its `==` (Obsidian 1.14).
+        let color = || {
+            let mark = marks.iter().find(|m| m.kind == Kind::Highlight && m.range.start <= a && b <= m.range.end)?;
+            inline::highlight_color(text, mark.range.start.saturating_add(2)).and_then(|(i, _)| MARK_COLORS.get(i))
+        };
+        let nodes = covering
+            .into_iter()
+            .map(|k| match k {
+                Kind::Math if math => MATH_INLINE,
+                Kind::Highlight => color().copied().unwrap_or_else(|| elem_of(k)),
+                _ => elem_of(k),
+            })
+            .collect();
         push(a..b, nodes, if math { Display::Math } else { display });
     }
 }
@@ -855,5 +875,21 @@ let x
         let b = d.block(1).cloned().unwrap_or_default();
         assert_eq!(render_line(&b, Mode::LivePreview, false).elem, PRE);
         assert_eq!(render_line(&b, Mode::LivePreview, false).shown(&b.text).0, "# x");
+    }
+
+    /// Obsidian 1.14's coloured highlights: the emoji after `==` names the colour, a class of
+    /// `mark`, and hides with the `==` (shown in Source mode).
+    #[test]
+    fn a_highlight_takes_its_colour_from_its_emoji() {
+        let text = "a ==🔵blue== ==plain== ==🟣==";
+        assert_eq!(shown(text, Mode::Reading, false), "a blue plain 🟣");
+        assert_eq!(shown(text, Mode::Source, false), text);
+        let r = line(text, Mode::Reading, false);
+        let nodes = |word: &str| {
+            let at = text.find(word).unwrap_or_default();
+            r.runs.iter().find(|run| run.range.start == at).map(|run| run.nodes.clone())
+        };
+        assert_eq!(nodes("blue=="), Some(vec![Elem::new("mark", &["blue"])]));
+        assert_eq!(nodes("plain"), Some(vec![elem_of(Kind::Highlight)]));
     }
 }

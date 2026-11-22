@@ -59,6 +59,12 @@
   --selection: color-mix(in srgb, var(--accent) 24%, transparent);
   --active: color-mix(in srgb, var(--accent) 15%, transparent);
   --highlight: color-mix(in srgb, #f0c94a 55%, transparent);
+  --highlight-blue: color-mix(in srgb, #4a8fe0 32%, transparent);
+  --highlight-green: color-mix(in srgb, #3fb06a 32%, transparent);
+  --highlight-yellow: color-mix(in srgb, #f0c94a 55%, transparent);
+  --highlight-red: color-mix(in srgb, #e0564a 30%, transparent);
+  --highlight-orange: color-mix(in srgb, #f0913a 38%, transparent);
+  --highlight-purple: color-mix(in srgb, #9a6ae0 32%, transparent);
   --link: var(--accent);
   --math-color: var(--text);
 
@@ -132,6 +138,12 @@
   --selection: color-mix(in srgb, var(--accent) 30%, transparent);
   --active: color-mix(in srgb, var(--accent) 18%, transparent);
   --highlight: color-mix(in srgb, #b8901f 60%, transparent);
+  --highlight-blue: color-mix(in srgb, #3f7cc8 50%, transparent);
+  --highlight-green: color-mix(in srgb, #2f9058 50%, transparent);
+  --highlight-yellow: color-mix(in srgb, #b8901f 60%, transparent);
+  --highlight-red: color-mix(in srgb, #c0463c 50%, transparent);
+  --highlight-orange: color-mix(in srgb, #c8762a 52%, transparent);
+  --highlight-purple: color-mix(in srgb, #7e56c0 50%, transparent);
   --graph-line: color-mix(in srgb, var(--text) 16%, transparent);
   --graph-1: #e08a62;
   --graph-2: #6aa8e0;
@@ -351,6 +363,12 @@ strong { font-weight: bold; }
 em { font-style: italic; }
 del { text-decoration: line-through; }
 mark { background: var(--highlight); }
+mark.blue { background: var(--highlight-blue); }
+mark.green { background: var(--highlight-green); }
+mark.yellow { background: var(--highlight-yellow); }
+mark.red { background: var(--highlight-red); }
+mark.orange { background: var(--highlight-orange); }
+mark.purple { background: var(--highlight-purple); }
 code { font-family: var(--font-monospace); font-size: 0.9em; background: var(--background-code); border-radius: 3px; padding: 1px 3px; }
 a { color: var(--link); }
 a.embed { font-style: italic; }

@@ -4730,3 +4730,35 @@ msgstr "Hvernig nýr flipi sýnir minnispunktinn sinn; hver flipi heldur sinni s
 #: crates/ui
 msgid "Editing view"
 msgstr "Breytingasýn"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Auðkenna í lit"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Veldu lit…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blár"
+
+#: crates/ui
+msgid "Green"
+msgstr "Grænn"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Gulur"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rauður"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Appelsínugulur"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Fjólublár"

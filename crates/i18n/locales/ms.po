@@ -4723,3 +4723,35 @@ msgstr "Cara tab baharu memaparkan notanya; setiap tab mengekalkan paparannya se
 #: crates/ui
 msgid "Editing view"
 msgstr "Paparan suntingan"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Serlahkan dengan warna"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Pilih warna…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Biru"
+
+#: crates/ui
+msgid "Green"
+msgstr "Hijau"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Kuning"
+
+#: crates/ui
+msgid "Red"
+msgstr "Merah"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oren"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Ungu"

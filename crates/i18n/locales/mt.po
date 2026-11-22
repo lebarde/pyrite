@@ -4739,3 +4739,35 @@ msgstr "Kif tab ġdida turi n-nota tagħha; kull tab iżżomm il-veduta tagħha"
 #: crates/ui
 msgid "Editing view"
 msgstr "Veduta tal-editjar"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Enfasizza bil-kulur"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Agħżel kulur…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blu"
+
+#: crates/ui
+msgid "Green"
+msgstr "Aħdar"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Isfar"
+
+#: crates/ui
+msgid "Red"
+msgstr "Aħmar"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranġjo"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Vjola"

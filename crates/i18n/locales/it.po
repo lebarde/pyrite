@@ -4830,3 +4830,35 @@ msgstr "Come una nuova scheda mostra la sua nota; ogni scheda mantiene la propri
 #: crates/ui
 msgid "Editing view"
 msgstr "Vista di modifica"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Evidenzia a colori"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Scegli un colore…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blu"
+
+#: crates/ui
+msgid "Green"
+msgstr "Verde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Giallo"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rosso"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Arancione"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Viola"

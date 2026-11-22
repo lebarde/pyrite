@@ -4733,3 +4733,35 @@ msgstr "Kaip nauja kortelė rodo savo pastabą; kiekviena kortelė išlaiko savo
 #: crates/ui
 msgid "Editing view"
 msgstr "Redagavimo rodinys"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Paryškinti spalva"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Pasirinkite spalvą…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Mėlyna"
+
+#: crates/ui
+msgid "Green"
+msgstr "Žalia"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Geltona"
+
+#: crates/ui
+msgid "Red"
+msgstr "Raudona"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranžinė"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violetinė"

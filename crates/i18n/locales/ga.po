@@ -4743,3 +4743,35 @@ msgstr "Conas a thaispeánann cluaisín nua a nóta; coinníonn gach cluaisín a
 #: crates/ui
 msgid "Editing view"
 msgstr "Amharc eagarthóireachta"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Aibhsigh i ndath"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Roghnaigh dath…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Gorm"
+
+#: crates/ui
+msgid "Green"
+msgstr "Glas"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Buí"
+
+#: crates/ui
+msgid "Red"
+msgstr "Dearg"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oráiste"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Corcra"

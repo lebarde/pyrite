@@ -4727,3 +4727,35 @@ msgstr "როგორ აჩვენებს ახალი ჩანარ
 #: crates/ui
 msgid "Editing view"
 msgstr "რედაქტირების ხედი"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "ფერით გამოკვეთა"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "აირჩიეთ ფერი…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "ლურჯი"
+
+#: crates/ui
+msgid "Green"
+msgstr "მწვანე"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "ყვითელი"
+
+#: crates/ui
+msgid "Red"
+msgstr "წითელი"
+
+#: crates/ui
+msgid "Orange"
+msgstr "ნარინჯისფერი"
+
+#: crates/ui
+msgid "Purple"
+msgstr "იისფერი"

@@ -4827,3 +4827,35 @@ msgstr "Como um separador novo mostra a sua nota; cada separador mantém a sua v
 #: crates/ui
 msgid "Editing view"
 msgstr "Vista de edição"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Realçar a cores"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Escolha uma cor…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Azul"
+
+#: crates/ui
+msgid "Green"
+msgstr "Verde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: crates/ui
+msgid "Red"
+msgstr "Vermelho"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Laranja"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Roxo"

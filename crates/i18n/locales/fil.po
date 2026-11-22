@@ -4735,3 +4735,35 @@ msgstr "Paano ipinapakita ng bagong tab ang tala nito; pinapanatili ng bawat tab
 #: crates/ui
 msgid "Editing view"
 msgstr "View ng pag-edit"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "I-highlight sa kulay"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Pumili ng kulay…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Asul"
+
+#: crates/ui
+msgid "Green"
+msgstr "Berde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Dilaw"
+
+#: crates/ui
+msgid "Red"
+msgstr "Pula"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Kahel"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Lila"

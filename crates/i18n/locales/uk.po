@@ -4731,3 +4731,35 @@ msgstr "Як нова вкладка показує нотатку; кожна �
 #: crates/ui
 msgid "Editing view"
 msgstr "Режим редагування"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Виділити кольором"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Виберіть колір…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Синій"
+
+#: crates/ui
+msgid "Green"
+msgstr "Зелений"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Жовтий"
+
+#: crates/ui
+msgid "Red"
+msgstr "Червоний"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Помаранчевий"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Фіолетовий"

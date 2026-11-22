@@ -4829,3 +4829,35 @@ msgstr "Cómo muestra su nota una pestaña nueva; cada pestaña conserva su vist
 #: crates/ui
 msgid "Editing view"
 msgstr "Vista de edición"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Resaltar en color"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Elige un color…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Azul"
+
+#: crates/ui
+msgid "Green"
+msgstr "Verde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Amarillo"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rojo"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Naranja"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Morado"

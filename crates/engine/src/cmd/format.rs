@@ -155,7 +155,7 @@ fn is_word_char(c: char) -> bool {
 
 /// The word the caret at `c` is in or against, as a byte range of `text`; none between spaces
 /// or punctuation.
-fn word_at(text: &str, c: usize) -> Option<(usize, usize)> {
+pub(super) fn word_at(text: &str, c: usize) -> Option<(usize, usize)> {
     let before = text.get(..c)?;
     let after = text.get(c..)?;
     let back: usize = before.chars().rev().take_while(|ch| is_word_char(*ch)).map(char::len_utf8).sum();
@@ -179,7 +179,7 @@ fn marker_positions(text: &str, marker: &str) -> Vec<usize> {
 }
 
 /// The outermost `marker … marker` pair that fully contains `a..b`, if any.
-fn enclosing_pair(text: &str, a: usize, b: usize, marker: &str) -> Option<(usize, usize)> {
+pub(super) fn enclosing_pair(text: &str, a: usize, b: usize, marker: &str) -> Option<(usize, usize)> {
     let marks = marker_positions(text, marker);
     let n = marks.len();
     for i in 0..n.saturating_sub(1) {
@@ -193,7 +193,7 @@ fn enclosing_pair(text: &str, a: usize, b: usize, marker: &str) -> Option<(usize
 }
 
 /// Whether the selection's content is exactly `marker content marker`.
-fn wrapped_exact(text: &str, a: usize, b: usize, marker: &str) -> bool {
+pub(super) fn wrapped_exact(text: &str, a: usize, b: usize, marker: &str) -> bool {
     let inner = match text.get(a..b) {
         Some(t) => t,
         None => return false,

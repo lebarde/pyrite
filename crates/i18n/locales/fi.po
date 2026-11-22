@@ -4733,3 +4733,35 @@ msgstr "Miten uusi välilehti näyttää muistiinpanonsa; jokainen välilehti pi
 #: crates/ui
 msgid "Editing view"
 msgstr "Muokkausnäkymä"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Korosta värillä"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Valitse väri…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Sininen"
+
+#: crates/ui
+msgid "Green"
+msgstr "Vihreä"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Keltainen"
+
+#: crates/ui
+msgid "Red"
+msgstr "Punainen"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranssi"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violetti"

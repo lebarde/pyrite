@@ -4724,3 +4724,35 @@ msgstr "Hvordan en ny fane viser sin note; hver fane beholder sin egen visning"
 #: crates/ui
 msgid "Editing view"
 msgstr "Redigeringsvisning"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Fremhæv i farve"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Vælg en farve…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blå"
+
+#: crates/ui
+msgid "Green"
+msgstr "Grøn"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Gul"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rød"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Lilla"

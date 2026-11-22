@@ -4711,3 +4711,35 @@ msgstr "新分頁顯示筆記的方式；每個分頁保留自己的檢視"
 #: crates/ui
 msgid "Editing view"
 msgstr "編輯檢視"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "彩色醒目提示"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "選擇顏色…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "藍色"
+
+#: crates/ui
+msgid "Green"
+msgstr "綠色"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "黃色"
+
+#: crates/ui
+msgid "Red"
+msgstr "紅色"
+
+#: crates/ui
+msgid "Orange"
+msgstr "橙色"
+
+#: crates/ui
+msgid "Purple"
+msgstr "紫色"

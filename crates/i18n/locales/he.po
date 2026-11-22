@@ -4718,3 +4718,35 @@ msgstr "איך לשונית חדשה מציגה את הפתק שלה; כל לש�
 #: crates/ui
 msgid "Editing view"
 msgstr "תצוגת עריכה"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "הדגשה בצבע"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "בחרו צבע…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "כחול"
+
+#: crates/ui
+msgid "Green"
+msgstr "ירוק"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "צהוב"
+
+#: crates/ui
+msgid "Red"
+msgstr "אדום"
+
+#: crates/ui
+msgid "Orange"
+msgstr "כתום"
+
+#: crates/ui
+msgid "Purple"
+msgstr "סגול"

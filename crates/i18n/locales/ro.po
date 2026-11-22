@@ -4733,3 +4733,35 @@ msgstr "Cum își arată nota o filă nouă; fiecare filă își păstrează viz
 #: crates/ui
 msgid "Editing view"
 msgstr "Vizualizare de editare"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Evidențiază cu culoare"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Alegeți o culoare…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Albastru"
+
+#: crates/ui
+msgid "Green"
+msgstr "Verde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Galben"
+
+#: crates/ui
+msgid "Red"
+msgstr "Roșu"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Portocaliu"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violet"

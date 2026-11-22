@@ -4730,3 +4730,35 @@ msgstr "Hur en ny flik visar sin anteckning; varje flik behåller sin egen vy"
 #: crates/ui
 msgid "Editing view"
 msgstr "Redigeringsvy"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Markera i färg"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Välj en färg…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blå"
+
+#: crates/ui
+msgid "Green"
+msgstr "Grön"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Gul"
+
+#: crates/ui
+msgid "Red"
+msgstr "Röd"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Lila"

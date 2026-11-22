@@ -4730,3 +4730,35 @@ msgstr "Ինչպես է նոր ներդիրը ցույց տալիս իր նշո�
 #: crates/ui
 msgid "Editing view"
 msgstr "Խմբագրման տեսք"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Ընդգծել գույնով"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Ընտրեք գույն…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Կապույտ"
+
+#: crates/ui
+msgid "Green"
+msgstr "Կանաչ"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Դեղին"
+
+#: crates/ui
+msgid "Red"
+msgstr "Կարմիր"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Նարնջագույն"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Մանուշակագույն"

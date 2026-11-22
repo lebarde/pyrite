@@ -4732,3 +4732,35 @@ msgstr "Fitxa berri batek nola erakusten duen bere oharra; fitxa bakoitzak bere 
 #: crates/ui
 msgid "Editing view"
 msgstr "Edizio-ikuspegia"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Nabarmendu kolorez"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Aukeratu kolore bat…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Urdina"
+
+#: crates/ui
+msgid "Green"
+msgstr "Berdea"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Horia"
+
+#: crates/ui
+msgid "Red"
+msgstr "Gorria"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Laranja"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Morea"

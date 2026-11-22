@@ -4733,3 +4733,35 @@ msgstr "Kako nova kartica prikazuje bilješku; svaka kartica čuva svoj prikaz"
 #: crates/ui
 msgid "Editing view"
 msgstr "Prikaz za uređivanje"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Istakni bojom"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Odaberite boju…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Plava"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zelena"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Žuta"
+
+#: crates/ui
+msgid "Red"
+msgstr "Crvena"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Narandžasta"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Ljubičasta"

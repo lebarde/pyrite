@@ -32,6 +32,19 @@ pub enum Kind {
     Marker,
 }
 
+/// Obsidian 1.14's highlight colours: one of these emoji right after a highlight's opening
+/// `==` (`==🔵words==`) gives it its colour; it is syntax, hidden with the `==`. By name, the
+/// name being the colour's class on the `mark` node.
+pub const HIGHLIGHT_COLORS: &[(char, &str)] =
+    &[('🔵', "blue"), ('🟢', "green"), ('🟡', "yellow"), ('🔴', "red"), ('🟠', "orange"), ('🟣', "purple")];
+
+/// The colour a highlight's content starting at `at` gives itself: its place in
+/// [`HIGHLIGHT_COLORS`], and the emoji's length in bytes.
+pub fn highlight_color(text: &str, at: usize) -> Option<(usize, usize)> {
+    let c = text.get(at..)?.chars().next()?;
+    HIGHLIGHT_COLORS.iter().position(|(e, _)| *e == c).map(|i| (i, c.len_utf8()))
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mark {
     pub range: Range<usize>,
@@ -123,7 +136,7 @@ fn parse_into(text: &str, range: Range<usize>, depth: usize, out: &mut Inline) {
         let next = scan.at(c, i);
         i = next.unwrap_or_else(|| i.saturating_add(c.len_utf8()));
     }
-    emphasis(&mut scan.delims, scan.out);
+    emphasis(text, &mut scan.delims, scan.out);
 }
 
 impl Scan<'_> {
@@ -301,7 +314,7 @@ fn flanking(before: Option<char>, after: Option<char>) -> (bool, bool) {
 }
 
 /// Match openers and closers (CommonMark's "process emphasis", with the rule of three).
-fn emphasis(delims: &mut [Delim], out: &mut Inline) {
+fn emphasis(text: &str, delims: &mut [Delim], out: &mut Inline) {
     for ci in 0..delims.len() {
         while let Some(closer) = delims.get(ci).copied() {
             if !closer.can_close || closer.len == 0 {
@@ -330,7 +343,12 @@ fn emphasis(delims: &mut [Delim], out: &mut Inline) {
             let open_start = open_end.saturating_sub(used);
             let close_start = closer.start;
             let close_end = close_start.saturating_add(used);
-            push(out, Kind::Marker, open_start, open_end);
+            // A highlight's colour is syntax too, with its opening `==`.
+            let color =
+                if kind == Kind::Highlight { highlight_color(text, open_end).map_or(0, |(_, len)| len) } else { 0 };
+            // (Alone, the emoji is the content: it shows.)
+            let color = if open_end.saturating_add(color) < close_start { color } else { 0 };
+            push(out, Kind::Marker, open_start, open_end.saturating_add(color));
             push(out, kind, open_start, close_end);
             push(out, Kind::Marker, close_start, close_end);
             if let Some(d) = delims.get_mut(oi) {

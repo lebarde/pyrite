@@ -1492,3 +1492,43 @@ fn a_line_without_a_letter_goes_the_way_of_the_line_before() {
     s.run("caret.left", &json!({})).unwrap();
     assert_eq!(s.tab.sel.focus, Pos::new(0, 0), "the setting turns no line");
 }
+
+/// Obsidian 1.14's coloured highlights, as observed in 1.14.5: the selection or the caret's
+/// word wrapped as `==🔵words==`; inside a highlight, another colour takes the emoji's place, a
+/// plain one takes the colour, the same colour takes the highlight off.
+#[test]
+fn a_highlight_takes_a_colour() {
+    let mut s = Session::new(Document::from_text("Some words here\nplain ==lit== x\n==🟡warm==").unwrap());
+    let line = |s: &Session, n: usize| s.tab.doc.block(n).unwrap().text.clone();
+    let select = |s: &mut Session, block: usize, a: usize, b: usize| {
+        s.tab.sel = crate::Selection { anchor: Pos::new(block, a), focus: Pos::new(block, b) };
+    };
+    select(&mut s, 0, 0, 4);
+    s.run("format.highlightColor", &json!({"color": "blue"})).unwrap();
+    assert_eq!(line(&s, 0), "==🔵Some== words here");
+    // The caret in a word, no selection: the word.
+    select(&mut s, 0, 17, 17);
+    s.run("format.highlightColor", &json!({"color": "green"})).unwrap();
+    assert_eq!(line(&s, 0), "==🔵Some== ==🟢words== here");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 23), "the caret stays on its letter");
+    // Another colour replaces the emoji; the same one takes the highlight off.
+    select(&mut s, 0, 9, 9);
+    s.run("format.highlightColor", &json!({"color": "red"})).unwrap();
+    assert_eq!(line(&s, 0), "==🔴Some== ==🟢words== here");
+    s.run("format.highlightColor", &json!({"color": "red"})).unwrap();
+    assert_eq!(line(&s, 0), "Some ==🟢words== here");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 3));
+    // A plain highlight takes the colour.
+    select(&mut s, 1, 10, 10);
+    s.run("format.highlightColor", &json!({"color": "purple"})).unwrap();
+    assert_eq!(line(&s, 1), "plain ==🟣lit== x");
+    // One step to undo.
+    s.run("edit.undo", &json!({})).unwrap();
+    assert_eq!(line(&s, 1), "plain ==lit== x");
+    // A whole highlight selected, its marks included.
+    let end = line(&s, 2).len();
+    select(&mut s, 2, 0, end);
+    s.run("format.highlightColor", &json!({"color": "yellow"})).unwrap();
+    assert_eq!(line(&s, 2), "warm");
+    assert!(s.run("format.highlightColor", &json!({"color": "pink"})).is_err());
+}

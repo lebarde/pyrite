@@ -4712,3 +4712,35 @@ msgstr "새 탭이 노트를 보여 주는 방식. 탭마다 자체 보기를 �
 #: crates/ui
 msgid "Editing view"
 msgstr "편집 보기"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "색으로 강조"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "색 선택…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "파랑"
+
+#: crates/ui
+msgid "Green"
+msgstr "초록"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "노랑"
+
+#: crates/ui
+msgid "Red"
+msgstr "빨강"
+
+#: crates/ui
+msgid "Orange"
+msgstr "주황"
+
+#: crates/ui
+msgid "Purple"
+msgstr "보라"

@@ -23,6 +23,7 @@ pub mod format;
 pub mod graph;
 pub mod graph_settings;
 pub mod heading_rename;
+pub mod highlights;
 pub mod hotkeys;
 pub mod insert;
 pub mod keymap;
@@ -65,6 +66,7 @@ pub fn registry() -> Registry {
     v.extend(keymap::specs());
     v.extend(edit::specs());
     v.extend(format::specs());
+    v.extend(highlights::specs());
     v.extend(insert::specs());
     v.extend(marks::specs());
     v.extend(lines::specs());

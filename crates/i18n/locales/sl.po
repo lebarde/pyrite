@@ -4734,3 +4734,35 @@ msgstr "Kako nov zavihek prikaže zapisek; vsak zavihek ohrani svoj pogled"
 #: crates/ui
 msgid "Editing view"
 msgstr "Pogled za urejanje"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Označi z barvo"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Izberite barvo…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Modra"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zelena"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Rumena"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rdeča"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranžna"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Vijolična"

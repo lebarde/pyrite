@@ -4729,3 +4729,35 @@ msgstr "Como amosa a súa nota unha lapela nova; cada lapela conserva a súa vis
 #: crates/ui
 msgid "Editing view"
 msgstr "Vista de edición"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Resaltar en cor"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Escolle unha cor…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Azul"
+
+#: crates/ui
+msgid "Green"
+msgstr "Verde"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Amarelo"
+
+#: crates/ui
+msgid "Red"
+msgstr "Vermello"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Laranxa"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Morado"

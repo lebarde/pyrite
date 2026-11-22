@@ -4731,3 +4731,35 @@ msgstr "Jak nowa karta pokazuje notatkę; każda karta zachowuje własny widok"
 #: crates/ui
 msgid "Editing view"
 msgstr "Widok edycji"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Wyróżnij kolorem"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Wybierz kolor…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Niebieski"
+
+#: crates/ui
+msgid "Green"
+msgstr "Zielony"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Żółty"
+
+#: crates/ui
+msgid "Red"
+msgstr "Czerwony"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Pomarańczowy"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Fioletowy"

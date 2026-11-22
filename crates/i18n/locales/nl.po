@@ -4732,3 +4732,35 @@ msgstr "Hoe een nieuw tabblad zijn notitie toont; elk tabblad houdt zijn eigen w
 #: crates/ui
 msgid "Editing view"
 msgstr "Bewerkweergave"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Markeren in kleur"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Kies een kleur…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blauw"
+
+#: crates/ui
+msgid "Green"
+msgstr "Groen"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Geel"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rood"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranje"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Paars"

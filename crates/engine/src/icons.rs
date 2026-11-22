@@ -768,6 +768,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setAppIcon" => "image",
         "plugins.setCorePlugin" => "check-circle",
         "editor.setDefaultMode" => "read",
+        "format.highlightColor" => "highlight",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
         "vault.newFolder" => "folder-plus",

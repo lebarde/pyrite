@@ -4832,3 +4832,35 @@ msgstr "Comment un nouvel onglet montre sa note ; chaque onglet garde sa propre 
 #: crates/ui
 msgid "Editing view"
 msgstr "Vue d’édition"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Surligner en couleur"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Choisissez une couleur…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Bleu"
+
+#: crates/ui
+msgid "Green"
+msgstr "Vert"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Jaune"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rouge"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Violet"

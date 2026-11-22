@@ -4735,3 +4735,35 @@ msgstr "Wéi en neien Tab seng Notiz weist; all Tab behält seng eegen Usiicht"
 #: crates/ui
 msgid "Editing view"
 msgstr "Beaarbechtungsusiicht"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Faarweg ervirhiewen"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Wielt eng Faarf…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Blo"
+
+#: crates/ui
+msgid "Green"
+msgstr "Gréng"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Giel"
+
+#: crates/ui
+msgid "Red"
+msgstr "Rout"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Orange"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Mof"

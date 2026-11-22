@@ -4731,3 +4731,35 @@ msgstr "Како новото јазиче ја прикажува својат�
 #: crates/ui
 msgid "Editing view"
 msgstr "Приказ за уредување"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Истакни со боја"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Изберете боја…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Сина"
+
+#: crates/ui
+msgid "Green"
+msgstr "Зелена"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Жолта"
+
+#: crates/ui
+msgid "Red"
+msgstr "Црвена"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Портокалова"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Виолетова"

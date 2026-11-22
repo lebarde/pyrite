@@ -4725,3 +4725,35 @@ msgstr "Cara tab baru menampilkan catatannya; setiap tab menyimpan tampilannya s
 #: crates/ui
 msgid "Editing view"
 msgstr "Tampilan penyuntingan"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Sorot dengan warna"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Pilih warna…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Biru"
+
+#: crates/ui
+msgid "Green"
+msgstr "Hijau"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Kuning"
+
+#: crates/ui
+msgid "Red"
+msgstr "Merah"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Oranye"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Ungu"

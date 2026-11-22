@@ -4726,3 +4726,35 @@ msgstr "Yeni vərəq qeydini necə göstərir; hər vərəq öz görünüşünü
 #: crates/ui
 msgid "Editing view"
 msgstr "Redaktə görünüşü"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Rənglə vurğula"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Rəng seçin…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Mavi"
+
+#: crates/ui
+msgid "Green"
+msgstr "Yaşıl"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Sarı"
+
+#: crates/ui
+msgid "Red"
+msgstr "Qırmızı"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Narıncı"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Bənövşəyi"

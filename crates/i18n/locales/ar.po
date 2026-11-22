@@ -4730,3 +4730,35 @@ msgstr "كيف يعرض اللسان الجديد ملاحظته؛ ويحتفظ 
 #: crates/ui
 msgid "Editing view"
 msgstr "عرض التحرير"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "تمييز بلون"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "اختر لونًا…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "أزرق"
+
+#: crates/ui
+msgid "Green"
+msgstr "أخضر"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "أصفر"
+
+#: crates/ui
+msgid "Red"
+msgstr "أحمر"
+
+#: crates/ui
+msgid "Orange"
+msgstr "برتقالي"
+
+#: crates/ui
+msgid "Purple"
+msgstr "بنفسجي"

@@ -4721,3 +4721,35 @@ msgstr "Cách thẻ mới hiển thị ghi chú; mỗi thẻ giữ chế độ x
 #: crates/ui
 msgid "Editing view"
 msgstr "Chế độ chỉnh sửa"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Tô sáng bằng màu"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Chọn màu…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Xanh dương"
+
+#: crates/ui
+msgid "Green"
+msgstr "Xanh lá"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Vàng"
+
+#: crates/ui
+msgid "Red"
+msgstr "Đỏ"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Cam"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Tím"

@@ -4727,3 +4727,35 @@ msgstr "Yeni bir sekmenin notunu nasıl gösterdiği; her sekme kendi görünüm
 #: crates/ui
 msgid "Editing view"
 msgstr "Düzenleme görünümü"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Renkle vurgula"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Bir renk seçin…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Mavi"
+
+#: crates/ui
+msgid "Green"
+msgstr "Yeşil"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Sarı"
+
+#: crates/ui
+msgid "Red"
+msgstr "Kırmızı"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Turuncu"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Mor"

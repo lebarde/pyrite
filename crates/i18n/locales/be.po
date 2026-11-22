@@ -4731,3 +4731,35 @@ msgstr "Як новая ўкладка паказвае нататку; кожн
 #: crates/ui
 msgid "Editing view"
 msgstr "Выгляд рэдагавання"
+
+#: label format.highlightColor
+msgid "Highlight in Colour"
+msgstr "Вылучыць колерам"
+
+#: crates/ui
+msgid "Choose a colour…"
+msgstr "Выберыце колер…"
+
+#: crates/ui
+msgid "Blue"
+msgstr "Сіні"
+
+#: crates/ui
+msgid "Green"
+msgstr "Зялёны"
+
+#: crates/ui
+msgid "Yellow"
+msgstr "Жоўты"
+
+#: crates/ui
+msgid "Red"
+msgstr "Чырвоны"
+
+#: crates/ui
+msgid "Orange"
+msgstr "Аранжавы"
+
+#: crates/ui
+msgid "Purple"
+msgstr "Фіялетавы"

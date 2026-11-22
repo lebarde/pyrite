@@ -60,6 +60,7 @@ mod slides;
 pub mod sound;
 mod spelling;
 pub mod suggest;
+mod swipe;
 mod switch;
 pub mod tabs;
 pub mod titlebar;
@@ -198,6 +199,8 @@ pub struct App {
     compact: bool,
     /// Which drawers were open at the last frame (left, right): one shows at a time.
     drawers_open: (bool, bool),
+    /// A finger swiped sideways opens and closes the side panels (#35, M42).
+    swipe: swipe::Swipe,
     /// Whether the window had the focus at the last frame (getting it back checks the vault
     /// for changes made by other programs).
     focused: bool,
@@ -311,6 +314,7 @@ impl App {
             on_top: false,
             compact: false,
             drawers_open: (false, false),
+            swipe: swipe::Swipe::default(),
             focused: true,
             control: None,
             frameless: false,

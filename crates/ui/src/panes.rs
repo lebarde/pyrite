@@ -91,6 +91,8 @@ impl App {
             }
             return (None, None);
         }
+        // A note, or an empty tab, is where a finger may swipe (a canvas or a graph pans).
+        self.swipe.rooms.push(ui.max_rect());
         if self.shows_empty_tab() {
             return (None, self.empty_tab(ui));
         }
@@ -312,6 +314,7 @@ impl App {
             ui.painter().text(r.center(), Align2::CENTER_CENTER, text, self.look.font(&hint), color(hint.color));
             return resp.clicked();
         }
+        self.swipe.rooms.push(ui.max_rect());
         let path = self.session.parked_path(id);
         let view = editor::View { doc, sel, others: &[], tab: id, active: false, title: None, path, preview: false };
         let ed = self.pane_editors.entry(pane).or_default();

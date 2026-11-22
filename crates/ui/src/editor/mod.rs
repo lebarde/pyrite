@@ -213,6 +213,8 @@ pub struct Editor {
     /// for the caret to show (opening the app or a note shows the note, not a keyboard
     /// over half of it).
     pub keyboard_on_touch: bool,
+    /// A finger is on the screen (a computer's touch screen too): dragged, it scrolls the note.
+    pub finger_down: bool,
     /// The note was touched since it was opened: the soft keyboard may show.
     pub touched: bool,
     /// It was touched in this frame: the keyboard shows again, even if the system's Back
@@ -371,7 +373,8 @@ impl Editor {
                 );
                 // On a touch screen, a finger dragged scrolls the note (the scroll area gets
                 // the drag): it doesn't select.
-                let sense = if self.keyboard_on_touch { Sense::click() } else { Sense::click_and_drag() };
+                let sense =
+                    if self.keyboard_on_touch || self.finger_down { Sense::click() } else { Sense::click_and_drag() };
                 let resp = ui.allocate_rect(content, sense);
                 if let (Some(name), Some(rect)) = (view.title, title_rect)
                     && let Some(new) = self.title_field(ui, look, &title_style, rect, view.tab, name)

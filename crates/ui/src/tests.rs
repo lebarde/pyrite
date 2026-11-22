@@ -4917,6 +4917,63 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A finger dragged from `from` by `dx` sideways, in steps, as a touch screen sends it.
+fn swipe(h: &mut Harness<'static, App>, from: egui::Pos2, dx: f32) {
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(0),
+        id: egui::TouchId(7),
+        phase,
+        pos,
+        force: None,
+    };
+    h.event(touch(egui::TouchPhase::Start, from));
+    h.run();
+    for step in 1..=4 {
+        h.event(touch(egui::TouchPhase::Move, from + egui::vec2(dx * step as f32 / 4.0, 0.0)));
+        h.run();
+    }
+    h.event(touch(egui::TouchPhase::End, from + egui::vec2(dx, 0.0)));
+    h.run();
+}
+
+/// A finger swiped over the note (#35, M42), as in Obsidian on a phone: toward the right it
+/// pulls the left drawer out, swiped back it closes it; toward the left, the right drawer. On a
+/// computer's touch screen, the docked panels the same way.
+#[test]
+fn a_swipe_opens_and_closes_the_side_panels() {
+    let (dir, mut s) = vault("swipe");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let sides = |h: &Harness<'_, App>| {
+        let w = h.state().session.workspace;
+        (w.left_sidebar, w.right_sidebar)
+    };
+    swipe(&mut h, egui::pos2(60.0, 400.0), 150.0);
+    assert_eq!(sides(&h), (true, false));
+    swipe(&mut h, egui::pos2(300.0, 400.0), -150.0);
+    assert_eq!(sides(&h), (false, false));
+    swipe(&mut h, egui::pos2(300.0, 400.0), -150.0);
+    assert_eq!(sides(&h), (false, true));
+    swipe(&mut h, egui::pos2(60.0, 400.0), 150.0);
+    assert_eq!(sides(&h), (false, false));
+
+    // A computer's window: the docked panels, both open at first.
+    let (dir2, mut s) = vault("swipe-docked");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    assert_eq!(sides(&h), (true, true));
+    swipe(&mut h, egui::pos2(400.0, 300.0), 120.0);
+    assert_eq!(sides(&h), (true, false), "the right panel pushed away");
+    swipe(&mut h, egui::pos2(500.0, 300.0), -120.0);
+    assert_eq!(sides(&h), (false, false));
+    swipe(&mut h, egui::pos2(300.0, 300.0), 120.0);
+    assert_eq!(sides(&h), (true, false));
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&dir2);
+}
+
 /// The system's Back button (a phone's, #32), as Obsidian's: it closes what is open over the
 /// note (a drawer, the palette), else goes back in the tab, else leaves the app.
 #[test]

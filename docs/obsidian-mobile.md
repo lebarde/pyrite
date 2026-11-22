@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M42, the owner's request, done (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -53,7 +53,7 @@ Status: open unless said.
 | M39 | Deleted files on mobile | `.trash` (default) / Delete permanently | hide "system trash" on Android | S | 3 |
 | M40 | Mobile commands | Toggle keyboard, Focus on editor, Configure quick action, Configure mobile toolbar, Share | absent | S | 2 |
 | M41 | A plugin turned on adds its ribbon button | Unique note, recorder, workspaces, random note | to check | S | 3 |
-| M42 | Side panels by a swipe (owner's request, 2026-11-22) | A finger swiped right over the note opens the left drawer, left the right one; swiped back, it closes (see *Mobile ergonomics* 3) | drawers open by their buttons only. Wanted on Android, and in the desktop app on a touch screen (its side panels, docked or drawers) | M | 1 |
+| M42 | Side panels by a swipe (owner's request, 2026-11-22) | A finger swiped right over the note opens the left drawer, left the right one; swiped back, it closes (see *Mobile ergonomics* 3) | done (2026-11-22): a finger swiped 60 points sideways over a note (or an empty tab) pulls the panel on the side it comes from, or pushes away the one on the side it goes to; an open drawer closes swiped back, over it or beside it. On Android and on a computer's touch screen (the docked panels; not swiped from a docked panel, whose files a finger drags into a note). Up or down first, it scrolls; two fingers, it is a pinch; not over a canvas or a graph, which pan. A finger on a computer's touch screen now scrolls the note instead of selecting, as on a phone | M | done |
 
 ## Commands seen in Obsidian 1.15.1's hotkey list and believed absent from Pyrite
 

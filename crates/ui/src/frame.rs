@@ -78,6 +78,7 @@ impl App {
         }
         self.window_request(&ctx);
         self.resize_edges(&ctx);
+        self.swipe(&ctx);
 
         let focus = self.session.focus_mode();
         self.top_strips.clear();
@@ -512,6 +513,9 @@ impl App {
             return;
         }
         let room = ctx.content_rect();
+        // A finger swiped back, over the drawer or beside it, closes it, even from a file row
+        // (a file is dragged up or down, to its folder: one dragged sideways was a swipe).
+        self.swipe.rooms.push(room);
         let size = egui::vec2((room.width() * DRAWER_SHARE).min(DRAWER), room.height());
         // Anchored to the edge of the room the system leaves (egui's areas place themselves
         // in it).
@@ -555,6 +559,33 @@ impl App {
         if close || opens {
             let id = if left { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
             self.run(id, json!({"value": false}));
+            self.drawers_open = (false, false);
+        }
+    }
+
+    /// A finger swiped sideways (#35, M42): toward the right it pushes the right side panel
+    /// away, else pulls the left one out; toward the left, the other way round. Read before
+    /// anything is drawn, where it started at the last frame (`Swipe::rooms`, filled again
+    /// while drawing: notes, and an open drawer; not a docked panel, whose files a finger drags
+    /// sideways into a note). Not in Focus Mode, or over a dialog.
+    fn swipe(&mut self, ctx: &egui::Context) {
+        let toward = ctx.input(|i| self.swipe.read(&i.events));
+        self.swipe.rooms.clear();
+        self.editor.finger_down = self.swipe.finger_down();
+        let Some(toward) = toward else { return };
+        if self.session.focus_mode() || self.dialog_open() {
+            return;
+        }
+        // A drawer's file row the finger started to drag, sideways: it was a swipe.
+        egui::DragAndDrop::clear_payload(ctx);
+        // Docked, the panels change sides with a right-to-left interface; drawers don't.
+        let flipped = mirror::window() && !self.compact;
+        let w = self.session.workspace;
+        let on_screen = if flipped { (w.right_sidebar, w.left_sidebar) } else { (w.left_sidebar, w.right_sidebar) };
+        let Some((left_on_screen, open)) = crate::swipe::panels(toward, on_screen) else { return };
+        let id = if left_on_screen != flipped { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
+        self.run(id, json!({"value": open}));
+        if !open {
             self.drawers_open = (false, false);
         }
     }

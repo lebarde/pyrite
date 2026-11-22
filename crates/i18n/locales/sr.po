@@ -4848,3 +4848,19 @@ msgstr "Ова белешка приказује слику са интерне�
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Слике са интернета у овој белешци: {count}. Њихово учитавање открива серверима вашу адресу."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Прикажи као мапу"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Мапа: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Ниједна белешка овде нема место: дајте им својство coordinates, нпр. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Мапа"

@@ -4946,3 +4946,19 @@ msgstr "Questa nota mostra un'immagine da internet. Caricarla comunica al suo se
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Questa nota mostra {count} immagini da internet. Caricarle comunica ai loro server il tuo indirizzo."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Mostra come mappa"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mappa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Nessuna nota qui ha un luogo: dai loro una proprietà coordinates, come [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mappa"

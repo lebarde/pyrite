@@ -4846,3 +4846,19 @@ msgstr "Այս նշումը ցույց է տալիս պատկեր համացան
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Այս նշումը ցույց է տալիս {count} պատկեր համացանցից։ Դրանք բեռնելը սերվերներին հայտնում է ձեր հասցեն։"
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Ցույց տալ որպես քարտեզ"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Քարտեզ՝ Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Այստեղ ոչ մի նշում տեղ չունի. տվեք նրանց coordinates հատկություն, օրինակ՝ [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Քարտեզ"

@@ -4843,3 +4843,19 @@ msgstr "ეს ჩანაწერი ინტერნეტიდან ს
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "ინტერნეტიდან სურათები ამ ჩანაწერში: {count}. მათი ჩატვირთვა სერვერებს თქვენს მისამართს ატყობინებს."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "რუკად ჩვენება"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "რუკა: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "აქ არცერთ ჩანაწერს არ აქვს ადგილი: მიეცით მათ coordinates თვისება, მაგ. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "რუკა"

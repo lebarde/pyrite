@@ -4848,3 +4848,19 @@ msgstr "Šī piezīme rāda attēlu no interneta. To ielādējot, serveris uzzin
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Attēli no interneta šajā piezīmē: {count}. Tos ielādējot, serveri uzzina jūsu adresi."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Rādīt kā karti"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Karte: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Nevienai šeit esošai piezīmei nav vietas: piešķiriet tām rekvizītu coordinates, piem., [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Karte"

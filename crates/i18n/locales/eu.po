@@ -4848,3 +4848,19 @@ msgstr "Ohar honek Interneteko irudi bat erakusten du. Kargatzeak zure helbidea 
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Ohar honek Interneteko {count} irudi erakusten ditu. Kargatzeak zure helbidea esaten die zerbitzariei."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Erakutsi mapa gisa"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mapa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Hemen ez dago lekua duen oharrik: eman iezaiezu coordinates propietatea, adibidez [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mapa"

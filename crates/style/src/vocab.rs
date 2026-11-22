@@ -181,6 +181,27 @@ pub const NODES: &[NodeDef] = &[
     node("arrow", &["is-selected"], &[], &["canvas"], "an arrow of a canvas, drawn with its border's width and colour"),
     node("base", &[], &[], &["app"], "a base in its tab (`bases.*`): its background, font and text"),
     node(
+        "map",
+        &[],
+        &[],
+        &["base"],
+        "a base's map view: its sea (`background`), the names of countries and towns (`color`)",
+    ),
+    node(
+        "land",
+        &[],
+        &[],
+        &["map"],
+        "a base's map: the land (`background`) and the borders (`border-color`, `border-width`)",
+    ),
+    node(
+        "marker",
+        &[],
+        &["hover"],
+        &["map"],
+        "a note on a base's map: its pin (`background`, `border-color`), its name (`color`)",
+    ),
+    node(
         "bar",
         &[],
         &[],

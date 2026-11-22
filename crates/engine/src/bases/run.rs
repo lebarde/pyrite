@@ -59,6 +59,8 @@ pub struct Row {
     pub cells: Vec<Cell>,
     /// The cards' picture.
     pub image: Option<Value>,
+    /// The map's place for it: latitude, longitude.
+    pub place: Option<(f64, f64)>,
 }
 
 /// The rows under one value of the grouping property.
@@ -178,6 +180,10 @@ pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now:
     let sort_exprs: Vec<(Expr, bool)> = v.sort.iter().map(|s| (Prop::of(&s.property).expr(), s.desc)).collect();
     let group_expr = v.group_by.as_ref().map(|g| Prop::of(&g.property).expr());
     let image_expr = v.image.as_deref().map(|i| Prop::of(i).expr());
+    // A map without its property set looks for `coordinates`.
+    let place_key =
+        v.coordinates.clone().or_else(|| (v.layout() == super::base::Layout::Map).then(|| "coordinates".into()));
+    let place_expr = place_key.as_deref().map(|p| Prop::of(p).expr());
     let needle = search.trim().to_lowercase();
 
     struct Kept {
@@ -201,7 +207,8 @@ pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now:
         let sort = sort_exprs.iter().map(|(e, _)| ctx.eval(e).unwrap_or(Value::Null)).collect();
         let group = group_expr.as_ref().map_or(Value::Null, |e| ctx.eval(e).unwrap_or(Value::Null));
         let image = image_expr.as_ref().map(|e| ctx.eval(e).unwrap_or(Value::Null));
-        kept.push(Kept { row: Row { path: Arc::clone(&file.path), cells, image }, sort, group });
+        let place = place_expr.as_ref().and_then(|e| ctx.eval(e).ok()?.place());
+        kept.push(Kept { row: Row { path: Arc::clone(&file.path), cells, image, place }, sort, group });
     }
     // Sorted by each sort in turn; ties keep the vault's order.
     kept.sort_by(|a, b| {
@@ -382,7 +389,11 @@ pub fn to_json(base: &Base, r: &Results) -> Json {
             .map(|row| {
                 let values: serde_json::Map<String, Json> =
                     r.columns.iter().zip(&row.cells).map(|(c, v)| (c.key.clone(), cell(v))).collect();
-                json!({"path": row.path.as_ref(), "values": values})
+                let mut r = json!({"path": row.path.as_ref(), "values": values});
+                if let (Some((lat, lng)), Some(o)) = (row.place, r.as_object_mut()) {
+                    o.insert("coordinates".into(), json!([lat, lng]));
+                }
+                r
             })
             .collect()
     };

@@ -5690,3 +5690,41 @@ fn a_picture_from_the_internet_loads_after_the_banner() {
     assert_eq!(h.state().session.options.remote_pictures, pyrite_engine::remote::RemotePictures::Always);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A base's map view: its notes with a place as pins on the bundled world map; a click on a
+/// pin opens its note; the zoom buttons zoom.
+#[test]
+fn a_base_shows_its_notes_on_a_map_and_a_pin_opens_its_note() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-map-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    for (n, c) in [("Paris", "48.85, 2.35"), ("Tokyo", "35.68, 139.69"), ("Nowhere", "")] {
+        let front = if c.is_empty() { String::new() } else { format!("---\ncoordinates: [{c}]\n---\n") };
+        std::fs::write(dir.join(format!("{n}.md")), format!("{front}# {n}\n")).unwrap();
+    }
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("bases.new", &json!({"name": "Places", "folder": ""})).unwrap();
+    s.run("bases.viewMap", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let (pins, zoom) = h.state().base_view.map.shown();
+    let mut files: Vec<String> = pins.iter().map(|(f, _)| f.clone()).collect();
+    files.sort();
+    assert_eq!(files, ["Paris.md", "Tokyo.md"], "both in view at first");
+    let paris = pins.iter().find(|(f, _)| f == "Paris.md").map(|(_, p)| *p).unwrap();
+    let tokyo = pins.iter().find(|(f, _)| f == "Tokyo.md").map(|(_, p)| *p).unwrap();
+    assert!(paris.x < tokyo.x && paris.y < tokyo.y, "Paris west and north of Tokyo");
+    h.get_by_label("Zoom In").click();
+    h.run();
+    assert!(h.state().base_view.map.shown().1 > zoom);
+    h.get_by_label("Zoom Out").click();
+    h.run();
+    let paris = h.state().base_view.map.shown().0.iter().find(|(f, _)| f == "Paris.md").map(|(_, p)| *p);
+    click(&mut h, paris.expect("Paris back in view"));
+    h.run();
+    let open = h.state().session.tab.path.clone().unwrap();
+    assert!(open.ends_with("Paris.md"), "{open:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

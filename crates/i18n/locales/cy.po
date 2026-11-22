@@ -4860,3 +4860,19 @@ msgstr "Mae'r nodyn hwn yn dangos llun o'r rhyngrwyd. Mae ei lwytho yn dweud wrt
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Lluniau o'r rhyngrwyd yn y nodyn hwn: {count}. Mae eu llwytho yn dweud wrth eu gweinyddion eich cyfeiriad."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Dangos fel map"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Map: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Does gan yr un nodyn yma le: rhowch briodwedd coordinates iddynt, fel [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Map"

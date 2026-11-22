@@ -4846,3 +4846,19 @@ msgstr "تعرض هذه الملاحظة صورة من الإنترنت. تحم�
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "صور من الإنترنت في هذه الملاحظة: {count}. تحميلها يُعلِم خوادمها بعنوانك."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "العرض كخريطة"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "الخريطة: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "لا توجد ملاحظة هنا لها مكان: أعطها الخاصية coordinates، مثل [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "خريطة"

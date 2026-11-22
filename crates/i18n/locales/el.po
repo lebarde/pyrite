@@ -4852,3 +4852,19 @@ msgstr "Αυτή η σημείωση δείχνει μια εικόνα από �
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Αυτή η σημείωση δείχνει {count} εικόνες από το διαδίκτυο. Η φόρτωσή τους λέει στους διακομιστές τη διεύθυνσή σας."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Εμφάνιση ως χάρτης"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Χάρτης: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Καμία σημείωση εδώ δεν έχει τοποθεσία: δώστε τους μια ιδιότητα coordinates, π.χ. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Χάρτης"

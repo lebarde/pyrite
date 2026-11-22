@@ -4837,3 +4837,19 @@ msgstr "Ghi chú này có một ảnh từ internet. Tải ảnh sẽ cho máy c
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Ghi chú này có {count} ảnh từ internet. Tải các ảnh sẽ cho máy chủ biết địa chỉ của bạn."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Hiện dạng bản đồ"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Bản đồ: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Không ghi chú nào ở đây có vị trí: hãy thêm thuộc tính coordinates, như [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Bản đồ"

@@ -4842,3 +4842,19 @@ msgstr "Bu qeyd internetdən bir şəkil göstərir. Onu yükləmək serverinə 
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Bu qeyd internetdən {count} şəkil göstərir. Onları yükləmək serverlərinə ünvanınızı bildirir."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Xəritə kimi göstər"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Xəritə: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Burada heç bir qeydin yeri yoxdur: onlara coordinates xassəsi verin, məsələn [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Xəritə"

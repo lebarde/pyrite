@@ -4850,3 +4850,19 @@ msgstr "Ta zapisek prikazuje sliko z interneta. Njeno nalaganje strežniku pove 
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Slike z interneta v tem zapisku: {count}. Njihovo nalaganje strežnikom pove vaš naslov."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Prikaži kot zemljevid"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Zemljevid: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Noben zapisek tu nima kraja: dajte jim lastnost coordinates, npr. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Zemljevid"

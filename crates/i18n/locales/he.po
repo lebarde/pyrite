@@ -4834,3 +4834,19 @@ msgstr "פתק זה מציג תמונה מהאינטרנט. טעינתה מגל�
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "תמונות מהאינטרנט בפתק זה: {count}. טעינתן מגלה לשרתים שלהן את הכתובת שלכם."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "הצגה כמפה"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "מפה: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "לאף פתק כאן אין מקום: תנו להם מאפיין coordinates, למשל [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "מפה"

@@ -4847,3 +4847,19 @@ msgstr "Гэтая нататка паказвае выяву з інтэрнэ�
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Выяў з інтэрнэту ў гэтай нататцы: {count}. Іх загрузка паведамляе серверам ваш адрас."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Паказаць як карту"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Карта: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Ні ў адной нататкі тут няма месца: дайце ім уласцівасць coordinates, напрыклад [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Карта"

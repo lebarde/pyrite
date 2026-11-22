@@ -4842,3 +4842,19 @@ msgstr "See märge näitab pilti internetist. Selle laadimine annab serverile te
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "See märge näitab {count} pilti internetist. Nende laadimine annab serveritele teada teie aadressi."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Näita kaardina"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Kaart: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Ühelgi siinsel märkmel pole kohta: andke neile omadus coordinates, nt [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Kaart"

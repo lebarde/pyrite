@@ -112,6 +112,8 @@ pub struct BasePane {
     dragged: Option<String>,
     pictures: HashMap<String, Option<egui::TextureHandle>>,
     pictures_version: Option<(u64, u64)>,
+    /// A map view: where it looks.
+    pub(crate) map: crate::map::MapView,
 }
 
 fn label_of(c: &Column) -> String {
@@ -181,6 +183,12 @@ impl BasePane {
             Layout::Cards => self.cards(ui, look, s, b, &shown.results, &mut asks),
             Layout::List => self.list(ui, look, &shown.results, &mut asks),
             Layout::Kanban => self.board(ui, look, s, b, &shown.results, &mut asks),
+            Layout::Map => {
+                let pins = crate::map::pins(&shown.results);
+                let start = b.current().map_or((None, None), |v| (v.center, v.default_zoom));
+                let key = (b.path.display().to_string(), b.view);
+                self.map.show(ui, look, key, &pins, start, &mut asks);
+            }
         }
         self.dialogs(ui, look, s, b, &mut asks);
         asks
@@ -329,6 +337,7 @@ impl BasePane {
                 Layout::Cards => "cards",
                 Layout::List => "bullet-list",
                 Layout::Kanban => "kanban",
+                Layout::Map => "map",
             };
             let classes: &[&str] = if i == b.view { &["is-active"] } else { &[] };
             let icon = if i == b.view { "check" } else { icon };
@@ -356,6 +365,7 @@ impl BasePane {
                 ("bases.viewCards", Layout::Cards),
                 ("bases.viewList", Layout::List),
                 ("bases.viewKanban", Layout::Kanban),
+                ("bases.viewMap", Layout::Map),
             ] {
                 let on = b.current().is_some_and(|v| v.layout() == l);
                 if crate::menu::item(ui, look, if on { "check" } else { layout_icon(l) }, tr(l.label()), "", &[], true)
@@ -1514,6 +1524,7 @@ fn layout_icon(l: Layout) -> &'static str {
         Layout::Cards => "cards",
         Layout::List => "bullet-list",
         Layout::Kanban => "kanban",
+        Layout::Map => "map",
     }
 }
 

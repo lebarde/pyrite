@@ -69,7 +69,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Release notes, debug information, reload | done (2026-11-21): debug information copied as text, no note named; release notes from the changelog (in English, as Obsidian's); reload reads the vault, its settings and open notes again, the tabs kept | `app.releaseNotes`, `app.debugInfo`, `app.reload` | done |
 | A unique note's link inserted | done (2026-11-20) | `tools.insertUniqueLink` | done |
 | Daily note format picker (1.11) | done (2026-11-21): common formats, each with the name it gives today; one's own offered first | `tools.pickDailyFormat` | done |
-| Map view of a base (1.10) | absent | `bases.viewMap` | L; owner's decision of 2026-11-22: a simplified world map bundled (offline, by default), detailed tiles from a server only with consent ([below](#owners-decisions-of-2026-11-22-media-and-the-network)) |
+| Map view of a base (1.10) | done 2026-11-22, offline: the bundled Natural Earth map (countries, borders, towns), the notes' `coordinates` as pins; detailed tiles from a server, with consent, later | `bases.viewMap` | owner's decision of 2026-11-22 ([below](#owners-decisions-of-2026-11-22-media-and-the-network)) |
 
 Left out: Sync, Publish, the web viewer (services, `LATER`), Download Attachments (the network: `LATER`), the mobile Quick Action (mobile only). Settings were not observed yet, only commands: the next step of this gap.
 
@@ -87,7 +87,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 | Filters | `and`, `or`, `not`, global and per view | 1.9 | M |
 | Table view | columns, resizing, editing a cell, keyboard navigation, copy and paste, undo | 1.9, 1.10 | L |
 | Cards, List, Kanban | a picture property, card size; a list; columns by a property | 1.9.3, 1.10, 1.14 | M each |
-| Map view | through an official community plugin | 1.10 | L: a bundled world map offline, tiles with consent (owner's decision, 2026-11-22) |
+| Map view | through an official community plugin | 1.10 | done 2026-11-22: a bundled world map, offline; tiles with consent later (owner's decision) |
 | Sort, group, summaries, limit | several sorts; one group per view with an order and collapse; average, min, max, sum, range, median, standard deviation, earliest, latest, checked, unchecked, empty, filled, unique | 1.9.3, 1.10, 1.14 | M |
 | Toolbar | views, results, sort, group, filter, properties, search, new | 1.9 to 1.14 | M |
 | Results out | CSV, clipboard; for agents, a command answering the rows as JSON | 1.9.4 | S |
@@ -176,7 +176,7 @@ What the owner chose for the five features left (gaps #24, #25, #31); the work s
 - **Sounds played in a note and in their tab** (`embed.audio`): agreed. Decoding by `symphonia` (pure Rust: MP3, FLAC, Ogg Vorbis, WAV, AAC); the sound output by `cpal` (or `rodio` over it), which links the system's C ALSA library on Linux: accepted for this. Done on 2026-11-22 (`rodio` over `cpal`; the i686, armv7 and riscv64 packages are built without it for now, their build machines lacking the library).
 - **Videos** (`embed.video`): agreed. No pure-Rust H.264 or VP9 decoder is ready; the way to propose to the owner before starting: FFmpeg from the system's libraries on computers only (Android and the web keep "Open in the default app"), or that link everywhere without playing.
 - **External pictures** (`embed.externalImage`, `![](https://…)`): fetched only with the user's consent, as mail programs do, since loading a picture tells its server the reader's address and when the note is read. A banner at the top of a note that has some: "This note shows N pictures from the internet. [Show them] [Always for this vault]" (Show them: this note, this session). A setting in Files and links: Remote pictures, Ask (default) / Always / Never. Before loading, each picture keeps its place (a frame with its address, so nothing jumps). Only `http` and `https`, a short timeout, a size limit, no cookies, a cache. The PDF export follows the same choice. Done on 2026-11-22 (`engine::remote`, `ui::remote`; the button says Show them, the setting Ask first).
-- **The map view of a base** (`bases.viewMap`): offline by default, a simplified world map bundled with the app (coastlines, borders, large cities, country names: free data such as Natural Earth, a few megabytes), enough to place notes in a country or a region. Detailed tiles from a server (OpenStreetMap or another) only behind the same consent as external pictures (loading a tile tells the server where the reader looks).
+- **The map view of a base** (`bases.viewMap`): offline by default, a simplified world map bundled with the app (coastlines, borders, large cities, country names: free data such as Natural Earth, a few megabytes), enough to place notes in a country or a region. Detailed tiles from a server (OpenStreetMap or another) only behind the same consent as external pictures (loading a tile tells the server where the reader looks). The offline map done on 2026-11-22 (`ui::map`, `assets/map/world.bin`: Natural Earth 1:50m, 0.5 MB; its keys `coordinates`, `center`, `defaultZoom` written from memory of Obsidian's); the tiles are left for later.
 - **The audio recorder** (`audio.toggleRecording`): not decided yet; it would use `cpal` as input. To ask the owner.
 
 ## Window and appearance

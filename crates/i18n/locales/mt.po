@@ -4855,3 +4855,19 @@ msgstr "Din in-nota turi stampa mill-internet. Li tgħabbiha tgħid lis-server l
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Stampi mill-internet f'din in-nota: {count}. Li tgħabbihom tgħid lis-servers l-indirizz tiegħek."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Uri bħala mappa"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mappa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "L-ebda nota hawn m'għandha post: agħtihom proprjetà coordinates, bħal [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mappa"

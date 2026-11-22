@@ -4849,3 +4849,19 @@ msgstr "Tämä muistiinpano näyttää kuvan internetistä. Sen lataaminen kerto
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Tämä muistiinpano näyttää {count} kuvaa internetistä. Niiden lataaminen kertoo palvelimille osoitteesi."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Näytä karttana"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Kartta: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Yhdelläkään täällä olevalla muistiinpanolla ei ole paikkaa: anna niille ominaisuus coordinates, esim. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Kartta"

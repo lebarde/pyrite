@@ -4839,3 +4839,19 @@ msgstr "Nota ini menunjukkan gambar dari internet. Memuatkannya memberitahu pela
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Nota ini menunjukkan {count} gambar dari internet. Memuatkannya memberitahu pelayannya alamat anda."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Tunjukkan sebagai peta"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Peta: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Tiada nota di sini yang ada tempat: beri mereka sifat coordinates, seperti [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Peta"

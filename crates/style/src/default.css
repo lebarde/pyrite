@@ -234,6 +234,10 @@ base tr:hover { background: var(--background-hover); }
 base td { color: var(--text); padding: 4px 8px; border-right: 1px solid var(--border); }
 base td.is-selected { background: var(--selection); border: 1px solid var(--accent); }
 base a { color: var(--link); }
+base map { background: color-mix(in srgb, var(--accent) 14%, var(--background)); color: var(--text-muted); font-size: 0.85em; }
+base map land { background: var(--background); border: 1px solid var(--border); }
+base map marker { background: var(--accent); border: 2px solid var(--background); color: var(--text); font-weight: bold; }
+base map marker:hover { background: var(--text); }
 base group { color: var(--text-muted); background: var(--background-secondary); padding: 4px 8px; font-weight: bold; }
 base group.error { color: var(--text-error); }
 base summary { color: var(--text-muted); padding: 4px 8px; border-top: 1px solid var(--border); }

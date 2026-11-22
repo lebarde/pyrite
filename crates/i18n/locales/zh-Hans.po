@@ -4827,3 +4827,19 @@ msgstr "此笔记包含一张来自互联网的图片。加载它会让其服务
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "此笔记包含 {count} 张来自互联网的图片。加载它们会让其服务器知道你的地址。"
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "显示为地图"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "地图：Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "这里没有带位置的笔记：请给它们添加 coordinates 属性，例如 [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "地图"

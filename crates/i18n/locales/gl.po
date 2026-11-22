@@ -4845,3 +4845,19 @@ msgstr "Esta nota amosa unha imaxe de internet. Cargala indícalle ao servidor o
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Esta nota amosa {count} imaxes de internet. Cargalas indícalle aos servidores o teu enderezo."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Amosar como mapa"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mapa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Ningunha nota de aquí ten lugar: dálles unha propiedade coordinates, como [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mapa"

@@ -43,6 +43,8 @@ crate::choice! {
         List = "list",
         /// Columns of cards, one per group.
         Kanban = "kanban",
+        /// The notes with coordinates, on a map of the world.
+        Map = "map",
     }
 }
 
@@ -74,6 +76,7 @@ fn layout_of(l: LayoutName) -> Layout {
         LayoutName::Cards => Layout::Cards,
         LayoutName::List => Layout::List,
         LayoutName::Kanban => Layout::Kanban,
+        LayoutName::Map => Layout::Map,
     }
 }
 
@@ -268,6 +271,12 @@ params! {
         image_aspect_ratio: Option<f64>,
         /// A table's rows: "short", "medium", "tall", "extra-tall".
         row_height: Option<String>,
+        /// A map's property holding each note's place ("" for `coordinates`).
+        coordinates: Option<String>,
+        /// Where a map opens: `[latitude, longitude]` (`[]`: around its notes).
+        center: Option<Vec<f64>>,
+        /// How near a map opens, 0 (the whole world) to 18.
+        default_zoom: Option<f64>,
         view: Option<String>,
     }
 }
@@ -531,12 +540,15 @@ pub fn specs() -> Vec<CommandSpec> {
         ("bases.viewCards", "Show as Cards", LayoutName::Cards),
         ("bases.viewList", "Show as List", LayoutName::List),
         ("bases.viewKanban", "Show as Board", LayoutName::Kanban),
+        ("bases.viewMap", "Show as Map", LayoutName::Map),
     ] {
         let spec = match layout {
             LayoutName::Table => CommandSpec::new(id, label, loc, |s, v: ViewOnly| set_layout(s, v, Layout::Table)),
             LayoutName::Cards => CommandSpec::new(id, label, loc, |s, v: ViewOnly| set_layout(s, v, Layout::Cards)),
             LayoutName::List => CommandSpec::new(id, label, loc, |s, v: ViewOnly| set_layout(s, v, Layout::List)),
             LayoutName::Kanban => CommandSpec::new(id, label, loc, |s, v: ViewOnly| set_layout(s, v, Layout::Kanban)),
+            LayoutName::Map => CommandSpec::new(id, label, loc, |s, v: ViewOnly| set_layout(s, v, Layout::Map))
+                .note("the notes whose `coordinates` property (or the one the view names: `bases.setCardOptions`) holds a place, on a map of the world drawn from the map bundled with Pyrite: nothing is fetched"),
         };
         v.push(spec.when(open).keeps_document());
     }
@@ -1196,6 +1208,9 @@ fn set_limit(s: &mut Session, v: SetLimit) -> CmdResult {
     Ok(json!({"limit": limit}))
 }
 
+/// The nearest a map's zoom goes.
+pub const MAX_MAP_ZOOM: f64 = 18.0;
+
 fn card_options(s: &mut Session, v: CardOptions) -> CmdResult {
     if let Some(f) = v.image_fit.as_deref()
         && f != "cover"
@@ -1213,6 +1228,19 @@ fn card_options(s: &mut Session, v: CardOptions) -> CmdResult {
         Some(k) => Some(Some(clean_key(k)?)),
         None => None,
     };
+    let coordinates = match v.coordinates.as_deref().map(str::trim) {
+        Some("") => Some(None),
+        Some(k) => Some(Some(clean_key(k)?)),
+        None => None,
+    };
+    let center = match v.center.as_deref() {
+        None => None,
+        Some([]) => Some(None),
+        Some([lat, lng]) => Some(Some(crate::bases::value::checked_place(*lat, *lng).ok_or_else(|| {
+            CmdError::Params("`center` is a latitude (-90 to 90) and a longitude (-180 to 180)".into())
+        })?)),
+        Some(_) => return Err(CmdError::Params("`center` is [latitude, longitude]".into())),
+    };
     let v2 = v.clone();
     change_view(s, v.view.as_deref(), move |view| {
         if let Some(i) = image {
@@ -1229,6 +1257,15 @@ fn card_options(s: &mut Session, v: CardOptions) -> CmdResult {
         }
         if let Some(h) = v2.row_height {
             view.row_height = Some(h);
+        }
+        if let Some(c) = coordinates {
+            view.coordinates = c;
+        }
+        if let Some(c) = center {
+            view.center = c;
+        }
+        if let Some(z) = v2.default_zoom.filter(|z| z.is_finite()) {
+            view.default_zoom = Some(z.clamp(0.0, MAX_MAP_ZOOM).round());
         }
         Ok(())
     })

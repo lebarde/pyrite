@@ -42,6 +42,7 @@ pub mod icons;
 mod lightbox;
 mod lines;
 pub mod look;
+pub mod map;
 pub mod media;
 pub mod menu;
 pub mod mermaid;

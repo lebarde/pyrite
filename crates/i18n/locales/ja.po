@@ -4829,3 +4829,19 @@ msgstr "このノートにはインターネットの画像があります。読
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "このノートにはインターネットの画像が {count} 枚あります。読み込むとそのサーバーにあなたのアドレスが伝わります。"
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "地図として表示"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "地図：Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "ここには場所のあるノートがありません。coordinates プロパティを付けてください（例：[48.85, 2.35]）"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "地図"

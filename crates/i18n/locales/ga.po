@@ -4859,3 +4859,19 @@ msgstr "Taispeánann an nóta seo pictiúr ón idirlíon. Insíonn é a lódáil
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Pictiúir ón idirlíon sa nóta seo: {count}. Insíonn iad a lódáil do sheoladh dá bhfreastalaithe."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Taispeáin mar léarscáil"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Léarscáil: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Níl áit ag aon nóta anseo: tabhair airí coordinates dóibh, mar shampla [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Léarscáil"

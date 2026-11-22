@@ -194,3 +194,31 @@ fn a_base_or_a_canvas_opened_over_a_note_leaves_it_unchanged() {
     assert!(!s.tab.dirty);
     s.run("file.open", &json!({"path": "Books/Ubik.md"})).unwrap();
 }
+
+/// A map view: the notes whose `coordinates` hold a place (a list or its text), the place
+/// answered to agents; another property, the center and the zoom kept in the base.
+#[test]
+fn a_base_shows_its_notes_on_a_map() {
+    let (dir, mut s) = books("bases-map");
+    std::fs::write(dir.join("Paris.md"), "---\ncoordinates: [48.85, 2.35]\nwhere: \"35.68, 139.69\"\n---\n# Paris\n")
+        .unwrap();
+    std::fs::write(dir.join("Nowhere.md"), "---\ncoordinates: [95, 2]\n---\n").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("bases.new", &json!({"name": "Places", "folder": ""})).unwrap();
+    s.run("bases.viewMap", &json!({})).unwrap();
+    let q = s.run("bases.query", &json!({"path": "Places.base"})).unwrap();
+    let placed: Vec<&serde_json::Value> =
+        q["rows"].as_array().unwrap().iter().filter(|r| r.get("coordinates").is_some()).collect();
+    assert_eq!(placed.len(), 1, "a latitude past 90 is no place: {q}");
+    assert_eq!(placed[0]["coordinates"], json!([48.85, 2.35]));
+    s.run("bases.setCardOptions", &json!({"coordinates": "where", "center": [45, 5], "defaultZoom": 30})).unwrap();
+    assert!(s.run("bases.setCardOptions", &json!({"center": [120, 5]})).is_err());
+    let base = read(&dir, "Places.base");
+    assert!(base.contains("type: map") && base.contains("coordinates: where"), "{base}");
+    assert!(base.contains("defaultZoom: 18"), "{base}");
+    let q = s.run("bases.query", &json!({"path": "Places.base"})).unwrap();
+    let placed: Vec<&serde_json::Value> =
+        q["rows"].as_array().unwrap().iter().filter(|r| r.get("coordinates").is_some()).collect();
+    assert_eq!(placed[0]["coordinates"], json!([35.68, 139.69]));
+    let _ = std::fs::remove_dir_all(&dir);
+}

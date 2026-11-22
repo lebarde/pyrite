@@ -4849,3 +4849,19 @@ msgstr "Această notă arată o imagine de pe internet. Încărcarea ei îi spun
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Imagini de pe internet în această notă: {count}. Încărcarea lor le spune serverelor adresa dumneavoastră."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Afișează ca hartă"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Hartă: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Nicio notă de aici nu are un loc: dați-le o proprietate coordinates, de exemplu [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Hartă"

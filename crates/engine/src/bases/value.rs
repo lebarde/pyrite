@@ -511,6 +511,44 @@ pub fn natural(a: &str, b: &str) -> Ordering {
     }
 }
 
+/// A latitude and a longitude that are on the Earth.
+pub fn checked_place(lat: f64, lng: f64) -> Option<(f64, f64)> {
+    (lat.is_finite() && lng.is_finite() && lat.abs() <= 90.0 && lng.abs() <= 180.0).then_some((lat, lng))
+}
+
+/// A place written as text: `"48.85, 2.35"` (a space works as well as a comma).
+pub fn place_of_text(t: &str) -> Option<(f64, f64)> {
+    let t = t.trim().trim_start_matches('[').trim_end_matches(']');
+    let mut parts = t.split(|c: char| c == ',' || c.is_whitespace()).filter(|p| !p.is_empty());
+    let lat = parts.next()?.parse().ok()?;
+    let lng = parts.next()?.parse().ok()?;
+    if parts.next().is_some() {
+        return None;
+    }
+    checked_place(lat, lng)
+}
+
+impl Value {
+    /// The place a property holds: a list of two numbers, or their text.
+    pub fn place(&self) -> Option<(f64, f64)> {
+        match self {
+            Value::List(l) => {
+                let n = |v: Option<&Value>| match v? {
+                    Value::Number(n) => Some(*n),
+                    Value::Str(s) => s.trim().parse().ok(),
+                    _ => None,
+                };
+                if l.len() != 2 {
+                    return None;
+                }
+                checked_place(n(l.first())?, n(l.get(1))?)
+            }
+            Value::Str(s) => place_of_text(s),
+            _ => None,
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

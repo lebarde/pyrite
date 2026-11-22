@@ -4851,3 +4851,19 @@ msgstr "Dës Notiz weist e Bild vum Internet. Et ze lueden, verréit sengem Serv
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Dës Notiz weist {count} Biller vum Internet. Se ze lueden, verréit hire Serveren Är Adress."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Als Kaart weisen"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Kaart: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Keng Notiz hei huet eng Plaz: gitt hinnen eng Eegenschaft coordinates, z. B. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Kaart"

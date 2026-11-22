@@ -4827,3 +4827,19 @@ msgstr "此筆記包含一張來自網際網路的圖片。載入它會讓其伺
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "此筆記包含 {count} 張來自網際網路的圖片。載入它們會讓其伺服器知道你的位址。"
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "顯示為地圖"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "地圖：Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "這裡沒有帶位置的筆記：請為它們加上 coordinates 屬性，例如 [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "地圖"

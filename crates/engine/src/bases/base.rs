@@ -1,7 +1,8 @@
 //! A `.base` file: YAML holding a filter on the vault's files, formulas, properties' display
-//! names, custom summaries, and views (a table, cards, a list, a board). Its shape follows
+//! names, custom summaries, and views (a table, cards, a list, a board, a map). Its shape follows
 //! Obsidian's published syntax; the keys it doesn't document (`sort`, `columnSize`, the cards'
-//! `image`, `cardSize`, `imageFit`, `imageAspectRatio`, `rowHeight`) are those its files hold.
+//! `image`, `cardSize`, `imageFit`, `imageAspectRatio`, `rowHeight`; the map's `coordinates`,
+//! `center`, `defaultZoom`) are those its files hold, from memory for the map's.
 //! What Pyrite doesn't know is kept and written back as it was.
 
 use pyrite_formats::yaml::{self, Yaml};
@@ -128,10 +129,12 @@ pub enum Layout {
     Cards,
     List,
     Kanban,
+    /// The notes with coordinates, on a map of the world.
+    Map,
 }
 
 impl Layout {
-    pub const ALL: [Layout; 4] = [Layout::Table, Layout::Cards, Layout::List, Layout::Kanban];
+    pub const ALL: [Layout; 5] = [Layout::Table, Layout::Cards, Layout::List, Layout::Kanban, Layout::Map];
 
     pub fn name(self) -> &'static str {
         match self {
@@ -139,6 +142,7 @@ impl Layout {
             Layout::Cards => "cards",
             Layout::List => "list",
             Layout::Kanban => "kanban",
+            Layout::Map => "map",
         }
     }
 
@@ -153,7 +157,19 @@ impl Layout {
             Layout::Cards => "Cards",
             Layout::List => "List",
             Layout::Kanban => "Board",
+            Layout::Map => "Map",
         }
+    }
+}
+
+/// A place written in YAML: `[latitude, longitude]` or `"latitude, longitude"`.
+fn place_of_yaml(y: &Yaml) -> Option<(f64, f64)> {
+    match y {
+        Yaml::List(l) => {
+            let n = |i: usize| l.get(i).and_then(|v| v.as_f64().or_else(|| v.as_text()?.trim().parse().ok()));
+            super::value::checked_place(n(0)?, n(1)?)
+        }
+        _ => super::value::place_of_text(&y.as_text()?),
     }
 }
 
@@ -183,6 +199,13 @@ pub struct View {
     pub image_aspect_ratio: Option<f64>,
     /// `short`, `medium`, `tall`, `extra-tall`.
     pub row_height: Option<String>,
+    /// The map's property holding each note's place (`[latitude, longitude]` or
+    /// `"latitude, longitude"`).
+    pub coordinates: Option<String>,
+    /// Where the map opens: latitude and longitude; `None`: around its notes.
+    pub center: Option<(f64, f64)>,
+    /// How near the map opens (0: the whole world).
+    pub default_zoom: Option<f64>,
     /// Keys Pyrite doesn't read, kept.
     pub extra: Vec<(String, Yaml)>,
 }
@@ -205,6 +228,9 @@ impl View {
             image_fit: None,
             image_aspect_ratio: None,
             row_height: None,
+            coordinates: None,
+            center: None,
+            default_zoom: None,
             extra: Vec::new(),
         }
     }
@@ -240,6 +266,9 @@ impl View {
                 "imageFit" => v.image_fit = val.as_text(),
                 "imageAspectRatio" => v.image_aspect_ratio = val.as_f64(),
                 "rowHeight" => v.row_height = val.as_text(),
+                "coordinates" => v.coordinates = val.as_text(),
+                "center" => v.center = place_of_yaml(val),
+                "defaultZoom" => v.default_zoom = val.as_f64().filter(|z| z.is_finite()),
                 _ => v.extra.push((k.clone(), val.clone())),
             }
         }
@@ -296,6 +325,15 @@ impl View {
         }
         if let Some(r) = self.image_aspect_ratio {
             m.push(("imageAspectRatio".into(), Yaml::Number(r)));
+        }
+        if let Some(c) = &self.coordinates {
+            m.push(("coordinates".into(), Yaml::Str(c.clone())));
+        }
+        if let Some((lat, lng)) = self.center {
+            m.push(("center".into(), Yaml::List(vec![Yaml::Number(lat), Yaml::Number(lng)])));
+        }
+        if let Some(z) = self.default_zoom {
+            m.push(("defaultZoom".into(), Yaml::Number(z)));
         }
         if let Some(r) = &self.row_height {
             m.push(("rowHeight".into(), Yaml::Str(r.clone())));
@@ -584,9 +622,13 @@ views:
         assert!(Base::parse("- a").is_err());
         assert!(Base::parse("filters:\n  xor: []").is_err());
         assert!(Base::parse("filters:\n  and: [a]\n  or: [b]").is_err());
-        let b = Base::parse("views:\n  - type: kanban\n  - type: map\n    name: Places").unwrap();
+        let b = Base::parse(
+            "views:\n  - type: kanban\n  - type: timeline\n    name: Days\n  - type: map\n    center: \"48.85, 2.35\"",
+        )
+        .unwrap();
         assert_eq!((b.views[0].name.as_str(), b.views[0].layout()), ("View 1", Layout::Kanban));
-        assert_eq!(b.views[1].layout(), Layout::Table);
-        assert_eq!(Base::parse(&b.to_text()).unwrap().views[1].kind, "map");
+        assert_eq!(b.views[1].layout(), Layout::Table, "another program's type shows as a table");
+        assert_eq!(Base::parse(&b.to_text()).unwrap().views[1].kind, "timeline", "and is kept");
+        assert_eq!((b.views[2].layout(), b.views[2].center), (Layout::Map, Some((48.85, 2.35))));
     }
 }

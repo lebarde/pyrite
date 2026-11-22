@@ -4849,3 +4849,19 @@ msgstr "Ši pastaba rodo paveikslėlį iš interneto. Jį įkėlus, serveris su�
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Paveikslėliai iš interneto šioje pastaboje: {count}. Juos įkėlus, serveriai sužinos jūsų adresą."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Rodyti kaip žemėlapį"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Žemėlapis: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Nė viena čia esanti pastaba neturi vietos: suteikite joms savybę coordinates, pvz., [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Žemėlapis"

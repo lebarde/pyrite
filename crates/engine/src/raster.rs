@@ -105,6 +105,11 @@ impl Path {
         p
     }
 
+    /// `other`'s outlines added to these (`other` is left empty).
+    pub fn append(&mut self, other: &mut Path) {
+        self.contours.append(&mut other.contours);
+    }
+
     /// A polygon through `points`.
     pub fn polygon(points: &[(f32, f32)]) -> Path {
         let mut p = Path::default();
@@ -287,6 +292,11 @@ impl Pixmap {
             let i = (y as usize * self.width as usize + x as usize) * 4;
             self.blend(i, p.0, 1.0);
         }
+    }
+
+    /// The pixels, four bytes each (red, green, blue, opacity), row after row.
+    pub fn rgba(&self) -> &[u8] {
+        &self.data
     }
 
     /// The pixels as a PNG file.

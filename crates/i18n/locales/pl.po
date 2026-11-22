@@ -4847,3 +4847,19 @@ msgstr "Ta notatka pokazuje obraz z internetu. Jego wczytanie zdradza serwerowi 
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Obrazy z internetu w tej notatce: {count}. Ich wczytanie zdradza serwerom Twój adres."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Pokaż jako mapę"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mapa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Żadna notatka tutaj nie ma miejsca: nadaj im właściwość coordinates, np. [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mapa"

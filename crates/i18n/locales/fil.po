@@ -4851,3 +4851,19 @@ msgstr "Nagpapakita ang talang ito ng larawan mula sa internet. Ang pag-load nit
 #: crates/ui
 msgid "This note shows {count} pictures from the internet. Loading them tells their servers your address."
 msgstr "Nagpapakita ang talang ito ng {count} larawan mula sa internet. Ang pag-load ng mga ito ay nagsasabi sa mga server ng iyong address."
+
+#: label bases.viewMap
+msgid "Show as Map"
+msgstr "Ipakita bilang mapa"
+
+#: crates/ui
+msgid "Map: Natural Earth"
+msgstr "Mapa: Natural Earth"
+
+#: crates/ui
+msgid "No note here has a place: give them a coordinates property, such as [48.85, 2.35]"
+msgstr "Walang tala rito na may lugar: bigyan sila ng property na coordinates, gaya ng [48.85, 2.35]"
+
+#: crates/engine/src/bases/base.rs Layout::label
+msgid "Map"
+msgstr "Mapa"

@@ -334,6 +334,7 @@ pub const ICONS: &[(&str, &str)] = &[
     // A tab: a folder-like card.
     ("tab-plus", "M3 19V5h9l2 3h7v11z M12 11v6 M9 14h6"),
     ("plus", "M12 5v14 M5 12h14"),
+    ("minus", "M5 12h14"),
     ("tab-close", "M3 19V5h9l2 3h7v11z M9.5 11.5l5 5 M14.5 11.5l-5 5"),
     ("tab-next", "M3 19V5h9l2 3h7v11z M8 13.5h8 M13 10.5l3 3-3 3"),
     ("tab-prev", "M3 19V5h9l2 3h7v11z M16 13.5H8 M11 10.5l-3 3 3 3"),
@@ -478,6 +479,8 @@ pub const ICONS: &[(&str, &str)] = &[
         "M3 12a9 9 0 1 0 18 0 M3 12a9 9 0 0 1 9 -9 M12 12l5-5 M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0 \
          M16 3.5v.5 M19 5.5v.5 M20.5 8.5v.5",
     ),
+    // A folded map: a base's map view.
+    ("map", "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15"),
     ("globe", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3 12h18 M12 3C9 6 9 18 12 21 M12 3C15 6 15 18 12 21"),
     ("terminal", "M4 17l6-5-6-5 M12 19h8"),
     // A small robot head: agents.
@@ -635,6 +638,7 @@ pub fn for_command(id: &str) -> &'static str {
         "bases.viewCards" => "cards",
         "bases.viewList" => "bullet-list",
         "bases.viewKanban" => "kanban",
+        "bases.viewMap" => "map",
         "bases.addView" | "bases.addItem" => "plus",
         "bases.selectView" => "eye",
         "bases.renameView" | "bases.setDisplayName" => "rename",

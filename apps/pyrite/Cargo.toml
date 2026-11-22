@@ -21,12 +21,19 @@ rfd = "0.17"
 # The HTML on the system clipboard (egui only gives its text): pasted as Markdown. MIT OR
 # Apache-2.0, pure Rust on Linux, already built for the window's own clipboard.
 arboard = "3.7"
+rodio = { version = "0.23", optional = true, default-features = false, features = ["playback", "flac", "mp3", "mp4", "vorbis", "wav"] }
 
 # Linux and the BSDs: the XDG desktop portal's folder dialog over D-Bus, in pure Rust. zbus
 # (MIT) is already built for the window's accessibility (accesskit); rfd's portal backend
 # loads libdbus-1.so at run time, which NixOS doesn't have where it looks.
 [target.'cfg(any(target_os = "linux", target_os = "freebsd", target_os = "dragonfly", target_os = "netbsd", target_os = "openbsd"))'.dependencies]
 zbus = { version = "5.19", default-features = false, features = ["async-io"] }
+
+[features]
+# The system's sound output (`embed.audio`): ALSA's C library on Linux and the BSDs (the owner's
+# decision, 2026-11-22). Without it (`--no-default-features`), sounds don't play.
+default = ["sound"]
+sound = ["dep:rodio"]
 
 [lints]
 workspace = true

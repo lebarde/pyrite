@@ -23,6 +23,8 @@ pub(super) enum Target {
     Note(String),
     /// Reading view: a line's picture (its `nth`), shown full screen on a click.
     Picture(usize, usize),
+    /// A sound's bar, where it is, and the point on it.
+    Sound(std::sync::Arc<crate::sound::Bar>, Rect, Pos2),
 }
 
 /// Where an icon is painted on screen: a square over its em space.
@@ -63,6 +65,13 @@ pub(super) fn target_at(
     });
     if let Some(note) = note {
         return Some(Target::Note(note.to_string()));
+    }
+    let sound = line.embeds.iter().find_map(|(r, shown)| match shown {
+        crate::embeds::Shown::Sound(bar, _) if r.contains(p) => Some(Target::Sound(bar.clone(), *r, p)),
+        _ => None,
+    });
+    if sound.is_some() {
+        return sound;
     }
     if mode == Mode::Reading {
         let mut pictures = line.embeds.iter().filter(|(_, shown)| matches!(shown, crate::embeds::Shown::Image(..)));

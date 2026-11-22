@@ -4779,3 +4779,15 @@ msgstr "Buka dalam tetingkap baharu"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Tetingkap"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Main atau jeda bunyi"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Tetingkap ini tidak boleh memainkan bunyi"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite belum memainkan video: buka dalam program sistem."

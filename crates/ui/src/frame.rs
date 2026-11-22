@@ -138,6 +138,7 @@ impl App {
         self.attach_dropped_files(ctx);
         self.follow_frame_style(ctx);
         self.follow_app_icon(ctx);
+        self.follow_sound(ctx);
         self.follow_system_scheme(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);

@@ -43,11 +43,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { arch: x86_64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, tool: x86_64, runtime: x86_64 }
-          - { arch: aarch64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, tool: aarch64, runtime: aarch64 }
-          - { arch: i686, os: ubuntu-22.04, target: i686-unknown-linux-gnu, tool: x86_64, runtime: i686, apt: gcc-multilib }
-          - { arch: armv7, os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, tool: x86_64, runtime: armhf, gnu: arm-linux-gnueabihf }
-          - { arch: riscv64, os: ubuntu-22.04, target: riscv64gc-unknown-linux-gnu, gnu: riscv64-linux-gnu }
+          # The sound output needs ALSA's library for the target: built without it where the
+          # machine is of another processor (`--no-sound`).
+          - { arch: x86_64, os: ubuntu-22.04, target: x86_64-unknown-linux-gnu, tool: x86_64, runtime: x86_64, apt: libasound2-dev }
+          - { arch: aarch64, os: ubuntu-22.04-arm, target: aarch64-unknown-linux-gnu, tool: aarch64, runtime: aarch64, apt: libasound2-dev }
+          - { arch: i686, os: ubuntu-22.04, target: i686-unknown-linux-gnu, tool: x86_64, runtime: i686, apt: gcc-multilib, flags: --no-sound }
+          - { arch: armv7, os: ubuntu-22.04, target: armv7-unknown-linux-gnueabihf, tool: x86_64, runtime: armhf, gnu: arm-linux-gnueabihf, flags: --no-sound }
+          - { arch: riscv64, os: ubuntu-22.04, target: riscv64gc-unknown-linux-gnu, gnu: riscv64-linux-gnu, flags: --no-sound }
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -68,7 +70,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: release-${{ matrix.target }}
-      - run: cargo xtask package --target ${{ matrix.target }} --out dist
+      - run: cargo xtask package --target ${{ matrix.target }} --out dist ${{ matrix.flags }}
       - uses: actions/upload-artifact@v4
         with:
           name: linux-${{ matrix.arch }}
@@ -85,7 +87,7 @@ jobs:
         with:
           release: "14.3"
           usesh: true
-          prepare: pkg install -y curl git
+          prepare: pkg install -y curl git alsa-lib pkgconf
           run: |
             curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
             . "$HOME/.cargo/env"

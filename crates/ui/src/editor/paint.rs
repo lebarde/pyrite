@@ -226,7 +226,12 @@ pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox)
 }
 
 /// Paint an embed in its place: a picture, or a note's text (or a missing name) in its frame.
-pub(super) fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embeds::Shown) {
+pub(super) fn paint_embed(
+    painter: &egui::Painter,
+    r: Rect,
+    shown: &crate::embeds::Shown,
+    sound: &pyrite_engine::sound::Sound,
+) {
     use crate::embeds::Shown;
     match shown {
         Shown::Image(tex, _) => {
@@ -239,6 +244,7 @@ pub(super) fn paint_embed(painter: &egui::Painter, r: Rect, shown: &crate::embed
         }
         Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
         Shown::Query(q, _) => q.paint(painter, r),
+        Shown::Sound(bar, _) => bar.paint(painter, r, sound),
     }
 }
 

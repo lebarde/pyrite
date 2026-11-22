@@ -49,6 +49,7 @@ pub mod search_options;
 pub mod settings;
 pub mod slides;
 pub(crate) mod smart_lists;
+pub mod sound;
 pub mod spell;
 pub mod table;
 pub mod text;
@@ -106,6 +107,7 @@ pub fn registry() -> Registry {
     v.extend(dated::specs());
     v.extend(workspace::specs());
     v.extend(windows::specs());
+    v.extend(sound::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());
     v.extend(hotkeys::specs());

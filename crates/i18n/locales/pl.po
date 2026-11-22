@@ -4787,3 +4787,15 @@ msgstr "Otwórz w nowym oknie"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Okna"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Odtwórz lub wstrzymaj dźwięk"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "To okno nie może odtwarzać dźwięków"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite nie odtwarza jeszcze filmów: otwórz go w programie systemu."

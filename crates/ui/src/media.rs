@@ -133,7 +133,7 @@ impl MediaPane {
                     self.document(ui, look, m, &mut asks);
                 }
             }
-            MediaKind::Audio | MediaKind::Video => self.card(ui, look, m, &mut asks),
+            MediaKind::Audio | MediaKind::Video => self.card(ui, look, s, m, &mut asks),
         }
         asks
     }
@@ -570,8 +570,9 @@ impl MediaPane {
         });
     }
 
-    /// A sound or a video: what it is, and the system's program to play it.
-    fn card(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+    /// A sound or a video: what it is; a sound's bar to play it, the system's program for a
+    /// video.
+    fn card(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, m: &MediaView, asks: &mut Vec<MediaAsk>) {
         let st = look.style(&[MEDIA]);
         let name = m.path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         let (icon, what) =
@@ -584,7 +585,22 @@ impl MediaPane {
             ui.heading(&name);
             ui.label(format!("{what} · {}", size_text(m.bytes)));
             ui.add_space(8.0);
-            ui.label(tr("Pyrite doesn't play sounds and videos yet: open it in the system's program."));
+            if m.kind == MediaKind::Audio {
+                let bar = crate::sound::Bar::new(look, m.path.clone());
+                let size = crate::sound::Bar::size(ui.available_width() - 2.0 * MARGIN);
+                let (r, resp) = ui.allocate_exact_size(size, Sense::click());
+                bar.paint(ui.painter(), r, &s.sound);
+                if let Some(p) = resp.interact_pointer_pos().filter(|_| resp.clicked())
+                    && let Some(params) = bar.click(r, &s.sound, p, &crate::sound::relative(s, &m.path))
+                {
+                    asks.push(MediaAsk::Run("embed.audio", params));
+                }
+                resp.widget_info(|| {
+                    egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Play or Pause Sound"))
+                });
+            } else {
+                ui.label(tr("Pyrite doesn't play videos yet: open it in the system's program."));
+            }
             ui.add_space(8.0);
             if self.system_apps && ui.button(tr("Open in Default App")).clicked() {
                 asks.push(MediaAsk::Run("file.openInDefaultApp", json!({"path": m.path})));

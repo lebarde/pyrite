@@ -48,6 +48,8 @@ impl Desktop {
     target_os = "openbsd"
 ))]
 mod portal;
+#[cfg(feature = "sound")]
+mod sound;
 
 impl eframe::App for Desktop {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
@@ -130,6 +132,10 @@ fn main() -> ExitCode {
             let mut app = App::new(session).fonts_installed();
             app.pick_folder = Some(pick_folder);
             app.pick_file = Some(pick_file);
+            #[cfg(feature = "sound")]
+            {
+                app.player = Some(Box::new(sound::SoundOut::default()));
+            }
             app.clipboard_html = Some(clipboard_html);
             app.frameless = true;
             app.own_frame = true;

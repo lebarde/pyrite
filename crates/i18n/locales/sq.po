@@ -4786,3 +4786,15 @@ msgstr "Hape në një dritare të re"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Dritare"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Luaj ose ndalo tingullin"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Kjo dritare nuk mund të luajë tinguj"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite nuk luan ende video: hapeni në programin e sistemit."

@@ -4787,3 +4787,15 @@ msgstr "Отвори во нов прозорец"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Прозорци"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Пушти или паузирај звук"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Овој прозорец не може да пушта звуци"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite сè уште не пушта видеа: отворете го во програмата на системот."

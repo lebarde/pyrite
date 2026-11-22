@@ -4891,3 +4891,15 @@ msgstr "In neuem Fenster öffnen"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Fenster"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Ton abspielen oder anhalten"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Dieses Fenster kann keine Töne abspielen"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite spielt noch keine Videos ab: Öffnen Sie es im Programm des Systems."

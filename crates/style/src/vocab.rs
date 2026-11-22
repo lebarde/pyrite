@@ -282,10 +282,10 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "figure",
-        &["image", "note", "missing"],
+        &["image", "note", "missing", "audio"],
         &[],
         &["editor"],
-        "an embed under its line: a picture (`.image`), an embedded note's text (`.note`), a name the vault doesn't have (`.missing`)",
+        "an embed under its line: a picture (`.image`), an embedded note's text (`.note`), a name the vault doesn't have (`.missing`), a sound's bar (`.audio`: its button and time in its colour, what has played in its `caret-color`; also in the sound's tab)",
     ),
     node(
         "div",

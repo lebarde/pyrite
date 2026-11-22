@@ -408,7 +408,7 @@ impl Editor {
                     paint_box(ui.painter(), r, rs);
                 }
                 let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
-                self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled));
+                self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled), &s.sound);
                 // A picture's corner, over the text's area (it gets its drag first) and over the
                 // picture.
                 if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
@@ -813,6 +813,7 @@ impl Editor {
         view: View<'_>,
         editor_style: &ComputedStyle,
         misspelled: egui::Color32,
+        sound: &pyrite_engine::sound::Sound,
     ) {
         let (doc, sel) = (view.doc, view.sel);
         let (sel_a, sel_b) = sel.ordered();
@@ -888,7 +889,7 @@ impl Editor {
                 }
             }
             for (r, shown) in &line.embeds {
-                paint_embed(painter, *r, shown);
+                paint_embed(painter, *r, shown, sound);
             }
         }
     }
@@ -1007,6 +1008,7 @@ impl Editor {
                     | Target::Fold(_)
                     | Target::Jump(_)
                     | Target::Note(_)
+                    | Target::Sound(..)
                     | Target::Picture(..),
                 ) => egui::CursorIcon::PointingHand,
                 _ => egui::CursorIcon::Text,
@@ -1054,6 +1056,10 @@ impl Editor {
                 }
                 Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
                 Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
+                Some(Target::Sound(bar, r, p)) => {
+                    let name = crate::sound::relative(s, &bar.file);
+                    bar.click(r, &s.sound, p, &name).map(|params| Action::Run("embed.audio", params))
+                }
                 Some(Target::Picture(line, nth)) => {
                     Some(Action::Run("embed.lightbox", serde_json::json!({"line": line, "nth": nth})))
                 }

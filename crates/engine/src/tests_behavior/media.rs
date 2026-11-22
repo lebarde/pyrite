@@ -188,3 +188,51 @@ fn a_picture_is_resized_in_its_embed() {
     assert!(s.run("embed.resizeImage", &json!({"line": 1, "nth": 1, "width": 50})).is_err());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A sound plays, pauses, goes on from where it paused, moves to a time, ends and plays again
+/// from its start; the window's player is told each time (`take_sound_requests`) and says what
+/// it hears (`hear`). One sound at a time: another one takes its place.
+#[test]
+fn a_sound_plays_pauses_and_ends() {
+    use crate::sound::{Heard, Request};
+    let (dir, mut s) = temp_vault("media-sound");
+    std::fs::write(dir.join("notes/memo.mp3"), b"ID3").unwrap();
+    std::fs::write(dir.join("notes/other.ogg"), b"OggS").unwrap();
+    std::fs::write(dir.join("notes/text.md"), "# Text").unwrap();
+    // Bare, nothing playing: the vault's sounds, to choose.
+    let r = s.run("embed.audio", &json!({})).unwrap();
+    assert_eq!(r["files"], json!(["notes/memo.mp3", "notes/other.ogg"]));
+    assert!(s.run("embed.audio", &json!({"path": "notes/text.md"})).is_err(), "not a sound");
+    assert!(s.run("embed.audio", &json!({"path": "notes/memo.mp3", "action": "dance"})).is_err());
+
+    let r = s.run("embed.audio", &json!({"path": "notes/memo.mp3"})).unwrap();
+    assert_eq!(r["playing"], true);
+    let file = s.sound.file.clone().unwrap();
+    assert_eq!(s.take_sound_requests(), [Request::Play { file: file.clone(), from: 0.0 }]);
+    s.hear(Heard { at: 3.0, duration: Some(60.0), ..Heard::default() });
+    // Toggled: paused; again: goes on.
+    s.run("embed.audio", &json!({})).unwrap();
+    assert!(!s.sound.playing);
+    s.run("embed.audio", &json!({"action": "play"})).unwrap();
+    assert_eq!(s.take_sound_requests(), [Request::Pause, Request::Resume]);
+    let r = s.run("embed.audio", &json!({"action": "seek", "at": 500})).unwrap();
+    assert_eq!(r["at"], 60.0, "never past its end");
+    assert!(s.run("embed.audio", &json!({"action": "seek"})).is_err());
+    // It ends; played again, from its start.
+    s.hear(Heard { at: 60.0, ended: true, ..Heard::default() });
+    assert!(!s.sound.playing);
+    s.take_sound_requests();
+    s.run("embed.audio", &json!({"action": "status"})).unwrap();
+    assert!(s.take_sound_requests().is_empty(), "status changes nothing");
+    s.run("embed.audio", &json!({})).unwrap();
+    assert_eq!(s.take_sound_requests(), [Request::Play { file, from: 0.0 }]);
+    // Another sound takes its place; the player's error stops it.
+    let r = s.run("embed.audio", &json!({"path": "notes/other.ogg", "at": 2})).unwrap();
+    assert_eq!((r["at"].as_f64(), r["duration"].is_null()), (Some(2.0), true));
+    s.hear(Heard { error: Some("no sound output".into()), ..Heard::default() });
+    assert_eq!((s.sound.playing, s.sound.error.as_deref()), (false, Some("no sound output")));
+    s.run("embed.audio", &json!({"action": "stop"})).unwrap();
+    assert!(s.sound.file.is_none());
+    assert_eq!(s.take_sound_requests().last(), Some(&Request::Stop));
+    let _ = std::fs::remove_dir_all(&dir);
+}

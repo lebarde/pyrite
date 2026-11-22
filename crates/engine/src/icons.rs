@@ -615,6 +615,7 @@ pub fn for_command(id: &str) -> &'static str {
         }
         "bases.query" => "terminal",
         "media.open" | "media.info" => "image",
+        "embed.audio" => "music",
         "media.zoomIn" => "zoom-in",
         "media.showOutline" => "sidebar-right",
         "media.unlock" => "lock",

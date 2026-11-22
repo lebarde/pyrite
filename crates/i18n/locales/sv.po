@@ -4786,3 +4786,15 @@ msgstr "Öppna i nytt fönster"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Fönster"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Spela upp eller pausa ljud"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Det här fönstret kan inte spela upp ljud"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite spelar ännu inte upp videor: öppna den i systemets program."

@@ -4792,3 +4792,15 @@ msgstr "Άνοιγμα σε νέο παράθυρο"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Παράθυρα"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Αναπαραγωγή ή παύση ήχου"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Αυτό το παράθυρο δεν μπορεί να αναπαράγει ήχους"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Το Pyrite δεν αναπαράγει ακόμη βίντεο: ανοίξτε το στο πρόγραμμα του συστήματος."

@@ -30,7 +30,7 @@
  *         span (.code-keyword .code-string .code-comment .code-number .code-literal
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
- *       figure (.image .note .missing)              an embed under its line
+ *       figure (.image .note .missing .audio)       an embed under its line
  *       div.mermaid (.error) > shape (.node .cluster .actor .note .frame .tab .label
  *                              .slice-1….slice-6 .terminal .done .crit .band), edge (.dotted .thick .lifeline)
  *                                                   a diagram in place of its code block
@@ -308,6 +308,14 @@ figure.note {
   border-left: 3px solid var(--accent);
   border-radius: var(--radius);
   padding: 8px 12px;
+}
+figure.audio {
+  color: var(--text-muted);
+  caret-color: var(--accent);
+  background: var(--background-secondary);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.85em;
 }
 figure.missing { color: var(--text-faint); background: var(--background-code); border-radius: var(--radius); padding: 4px 8px; }
 

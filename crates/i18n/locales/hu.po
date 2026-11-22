@@ -4787,3 +4787,15 @@ msgstr "Megnyitás új ablakban"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Ablakok"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Hang lejátszása vagy szüneteltetése"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Ez az ablak nem tud hangot lejátszani"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "A Pyrite még nem játszik le videókat: nyissa meg a rendszer programjában."

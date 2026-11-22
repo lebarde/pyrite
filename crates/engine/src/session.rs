@@ -207,6 +207,8 @@ pub struct Session {
     pub files_version: u64,
     /// The note being presented, one slide at a time (`slides.*`).
     pub presentation: Option<crate::cmd::slides::Presentation>,
+    /// The sound playing or paused (`embed.audio`).
+    pub sound: crate::sound::Sound,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
     pub(crate) canvas_links: crate::canvas::links::CanvasLinks,
     /// What Pyrite last saw of the files it read and wrote: changes made by other programs are
@@ -276,6 +278,7 @@ impl Session {
             config_folders_file: None,
             files_version: 0,
             presentation: None,
+            sound: crate::sound::Sound::default(),
             canvas_links: crate::canvas::links::CanvasLinks::default(),
             disk: crate::disk::Disk::default(),
             clipboard: String::new(),

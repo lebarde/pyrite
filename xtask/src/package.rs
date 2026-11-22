@@ -35,7 +35,7 @@ drive the window, the shortcuts, a command line and a server for AI agents.";
 const PNG_SIZES: [u32; 7] = [16, 32, 48, 64, 128, 256, 512];
 
 const USAGE: &str = "\
-usage: cargo xtask package [--target TRIPLE] [--formats a,b] [--out DIR] [--no-build]
+usage: cargo xtask package [--target TRIPLE] [--formats a,b] [--out DIR] [--no-build] [--no-sound]
 
   --target TRIPLE  what to build for (default: this machine). Examples: x86_64-unknown-linux-gnu,
                    aarch64-unknown-linux-gnu, armv7-unknown-linux-gnueabihf,
@@ -46,6 +46,8 @@ usage: cargo xtask package [--target TRIPLE] [--formats a,b] [--out DIR] [--no-b
                    (default: every format of the target's system)
   --out DIR        where the packages go (default: target/dist)
   --no-build       use the programs already built in release for the target
+  --no-sound       without the system's sound output (for a processor whose ALSA library
+                   the build machine lacks): sounds don't play, the packages don't ask for it
 ";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -203,6 +205,9 @@ struct Job {
     /// The target's own work folder under `target/package/`.
     work: PathBuf,
     out: PathBuf,
+    /// Built with the system's sound output (`--no-sound`: without it, for a processor whose
+    /// ALSA library the build machine lacks): the packages then ask for it.
+    sound: bool,
 }
 
 pub fn run_package(rest: &[&str]) -> Result<(), String> {
@@ -210,6 +215,7 @@ pub fn run_package(rest: &[&str]) -> Result<(), String> {
     let mut formats = None;
     let mut out = None;
     let mut build = true;
+    let mut sound = true;
     let mut args = rest.iter();
     while let Some(arg) = args.next() {
         match *arg {
@@ -220,6 +226,7 @@ pub fn run_package(rest: &[&str]) -> Result<(), String> {
             }
             "--out" => out = Some(PathBuf::from(args.next().ok_or("--out needs a folder")?)),
             "--no-build" => build = false,
+            "--no-sound" => sound = false,
             "-h" | "--help" => {
                 print!("{USAGE}");
                 return Ok(());
@@ -251,6 +258,7 @@ pub fn run_package(rest: &[&str]) -> Result<(), String> {
         date: git(&["log", "-1", "--format=%cs"])?,
         target,
         version,
+        sound,
     };
     // A fresh work folder: nothing of an earlier run slips into a package.
     if job.work.exists() {
@@ -296,7 +304,7 @@ fn programs(job: &Job, build: bool, target_dir: &Path) -> Result<PathBuf, String
         let halves = ["aarch64-apple-darwin", "x86_64-apple-darwin"];
         for half in halves {
             if build {
-                cargo_build(half)?;
+                cargo_build(half, job.sound)?;
             }
         }
         let dir = job.work.join("universal");
@@ -312,7 +320,7 @@ fn programs(job: &Job, build: bool, target_dir: &Path) -> Result<PathBuf, String
         return Ok(dir);
     }
     if build {
-        cargo_build(&t.triple)?;
+        cargo_build(&t.triple, job.sound)?;
     }
     let dir = target_dir.join(&t.triple).join("release");
     if matches!(t.os, Os::Linux) {
@@ -324,9 +332,12 @@ fn programs(job: &Job, build: bool, target_dir: &Path) -> Result<PathBuf, String
     Ok(dir)
 }
 
-fn cargo_build(triple: &str) -> Result<(), String> {
+fn cargo_build(triple: &str, sound: bool) -> Result<(), String> {
     let mut c = cargo();
     c.args(["build", "--release", "--locked", "-p", "pyrite", "-p", "pyrite-cli", "--target", triple]);
+    if !sound {
+        c.arg("--no-default-features");
+    }
     // The symbols out of the programs: a third smaller, as distributions ship them.
     c.env("CARGO_PROFILE_RELEASE_STRIP", "symbols");
     run(c, &format!("cargo build --release --locked -p pyrite -p pyrite-cli --target {triple}"))
@@ -474,6 +485,8 @@ fn package_version(version: &str) -> String {
 /// no tool can find them in the program: they are named here.
 fn deb_control(job: &Job, glibc: Option<(u32, u32)>, installed_kib: u64) -> String {
     let libc = glibc.map(|(a, b)| format!("libc6 (>= {a}.{b})")).unwrap_or_else(|| "libc6".into());
+    // The sound output's library, linked into the program (Debian 13 renamed it).
+    let sound = if job.sound { ", libasound2t64 | libasound2" } else { "" };
     let description: String = wrap(DESCRIPTION, 78).iter().map(|l| format!(" {l}\n")).collect();
     format!(
         "Package: pyrite\n\
@@ -481,7 +494,7 @@ fn deb_control(job: &Job, glibc: Option<(u32, u32)>, installed_kib: u64) -> Stri
          Architecture: {arch}\n\
          Maintainer: {MAINTAINER}\n\
          Installed-Size: {installed_kib}\n\
-         Depends: {libc}, libgcc-s1, libxkbcommon0, libegl1 | libgl1\n\
+         Depends: {libc}, libgcc-s1, libxkbcommon0, libegl1 | libgl1{sound}\n\
          Recommends: libwayland-client0, libwayland-cursor0, libwayland-egl1, libx11-6, libx11-xcb1, \
          libxcursor1, libxi6, libxrandr2, libxkbcommon-x11-0, xdg-desktop-portal, xdg-utils\n\
          Section: editors\n\
@@ -533,6 +546,7 @@ fn deb(job: &Job, bin: &Path) -> Result<PathBuf, String> {
 /// their file names, which every RPM distribution provides under its own package names.
 fn rpm_spec(job: &Job, tree: &Path) -> String {
     let lib = if job.target.is_64_bit() { "()(64bit)" } else { "" };
+    let sound = if job.sound { format!("Requires: libasound.so.2{lib}\n") } else { String::new() };
     format!(
         "%global debug_package %{{nil}}\n\
          %global __os_install_post %{{nil}}\n\
@@ -546,7 +560,7 @@ fn rpm_spec(job: &Job, tree: &Path) -> String {
          Packager: {MAINTAINER}\n\
          Requires: libxkbcommon.so.0{lib}\n\
          Requires: libEGL.so.1{lib}\n\
-         Recommends: libwayland-client.so.0{lib}\n\
+         {sound}Recommends: libwayland-client.so.0{lib}\n\
          Recommends: libX11.so.6{lib}\n\
          Recommends: libXcursor.so.1{lib}\n\
          Recommends: libXi.so.6{lib}\n\
@@ -851,6 +865,7 @@ mod tests {
             date: "2026-11-10".into(),
             work: PathBuf::from("/w"),
             out: PathBuf::from("/o"),
+            sound: true,
         }
     }
 
@@ -899,7 +914,11 @@ mod tests {
         let control = deb_control(&job("aarch64-unknown-linux-gnu", "0.5.0-rc.1"), Some((2, 35)), 42);
         assert!(control.starts_with("Package: pyrite\nVersion: 0.5.0~rc.1\nArchitecture: arm64\n"), "{control}");
         assert!(control.contains("\nInstalled-Size: 42\n"));
-        assert!(control.contains("\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libegl1 | libgl1\n"));
+        assert!(control.contains(
+            "\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libegl1 | libgl1, libasound2t64 | libasound2\n"
+        ));
+        let quiet = deb_control(&Job { sound: false, ..job("aarch64-unknown-linux-gnu", "0.5.0") }, None, 1);
+        assert!(quiet.contains("\nDepends: libc6, libgcc-s1, libxkbcommon0, libegl1 | libgl1\n"), "{quiet}");
         assert!(control.contains("\nDescription: Linked notes in Markdown\n Pyrite keeps"));
         // Continuation lines start with a space and stay short; the file ends with a newline.
         let long = control.split_once("\nDescription:").unwrap().1;
@@ -911,6 +930,7 @@ mod tests {
     fn the_rpm_recipe_asks_libraries_by_file() {
         let spec = rpm_spec(&job("x86_64-unknown-linux-gnu", "0.5.0"), Path::new("/w/rpm-tree"));
         assert!(spec.contains("\nVersion: 0.5.0\n") && spec.contains("\nRequires: libxkbcommon.so.0()(64bit)\n"));
+        assert!(spec.contains("\nRequires: libasound.so.2()(64bit)\nRecommends:"), "{spec}");
         assert!(spec.contains("cp -a '/w/rpm-tree/usr' %{buildroot}/"));
         let spec = rpm_spec(&job("armv7-unknown-linux-gnueabihf", "0.5.0"), Path::new("/t"));
         assert!(spec.contains("\nRequires: libEGL.so.1\n"), "32-bit libraries carry no mark");

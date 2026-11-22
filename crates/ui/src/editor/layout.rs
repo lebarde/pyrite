@@ -1232,6 +1232,7 @@ impl Editor {
                     crate::embeds::Shown::Diagram(..) => "diagram",
                     crate::embeds::Shown::Query(q, _) if q.is_error() => "query-error",
                     crate::embeds::Shown::Query(..) => "query",
+                    crate::embeds::Shown::Sound(..) => "audio",
                 };
                 (k, r.size())
             })

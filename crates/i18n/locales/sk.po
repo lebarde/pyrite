@@ -4787,3 +4787,15 @@ msgstr "Otvoriť v novom okne"
 #: label workspace.windows
 msgid "Windows"
 msgstr "Okná"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "Prehrať alebo pozastaviť zvuk"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "Toto okno nedokáže prehrávať zvuky"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite zatiaľ neprehráva videá: otvorte ho v programe systému."

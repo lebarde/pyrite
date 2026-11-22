@@ -4769,3 +4769,15 @@ msgstr "新しいウィンドウで開く"
 #: label workspace.windows
 msgid "Windows"
 msgstr "ウィンドウ"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "サウンドを再生または一時停止"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "このウィンドウではサウンドを再生できません"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite はまだ動画を再生できません。システムのプログラムで開いてください。"

@@ -4783,3 +4783,15 @@ msgstr "ახალ ფანჯარაში გახსნა"
 #: label workspace.windows
 msgid "Windows"
 msgstr "ფანჯრები"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "ხმის დაკვრა ან შეჩერება"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "ამ ფანჯარას ხმების დაკვრა არ შეუძლია"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite ჯერ ვიდეოს ვერ უკრავს: გახსენით სისტემის პროგრამაში."

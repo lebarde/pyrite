@@ -54,6 +54,7 @@ mod rows;
 pub mod settings;
 pub mod shell;
 mod slides;
+pub mod sound;
 mod spelling;
 pub mod suggest;
 mod switch;
@@ -148,6 +149,8 @@ pub struct App {
     pub pick_folder: Option<FolderDialog>,
     /// The system's file dialog, when the window has one (`file.openOutside`).
     pub pick_file: Option<FolderDialog>,
+    /// What plays sounds, when the window has the system's sound output (`embed.audio`).
+    pub player: Option<Box<dyn sound::Player>>,
     /// That dialog while it is open (on its own thread): the command to run with the file
     /// chosen, and where the file comes back.
     picking_file: Option<(&'static str, std::sync::mpsc::Receiver<Option<std::path::PathBuf>>)>,
@@ -269,6 +272,7 @@ impl App {
             settings: None,
             pick_folder: None,
             pick_file: None,
+            player: None,
             picking_file: None,
             clipboard_html: None,
             confirm_delete: None,

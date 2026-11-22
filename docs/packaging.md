@@ -41,10 +41,17 @@ built by this repository's workflow (`gh attestation verify FILE --repo OWNER/RE
   licences. The `.tar.gz` holds the tree under one folder: unpacked into `~/.local`, it is
   installed.
 - **`.deb`**: depends on the C library the program asks for (read from the program), `libgcc-s1`,
-  `libxkbcommon0` and `libegl1 | libgl1`; recommends the Wayland and X11 libraries and the desktop
+  `libxkbcommon0`, `libegl1 | libgl1` and the sound output's ALSA library (`libasound2t64 |
+  libasound2`, linked into the program to play sounds); recommends the Wayland and X11 libraries and the desktop
   portal (the window opens them while it runs, so no tool finds them in the program).
-- **`.rpm`**: asks for the same libraries by file (`libxkbcommon.so.0()(64bit)`…), which every RPM
-  distribution provides under its own package names; the C library is found by `rpmbuild`.
+- **`.rpm`**: asks for the same libraries by file (`libxkbcommon.so.0()(64bit)`, `libasound.so.2`…),
+  which every RPM distribution provides under its own package names; the C library is found by
+  `rpmbuild`.
+- **Sound**: the program plays sounds through ALSA's C library on Linux and the BSDs (`cpal`,
+  the owner's decision of 2026-11-22), so building it needs that library's headers for the
+  target (`libasound2-dev`, `alsa-lib` on FreeBSD). The i686, armv7 and riscv64 packages are
+  built on another processor's machine, which lacks them: `cargo xtask package --no-sound`
+  builds them without sound (`--no-default-features`), and they don't ask for the library.
 - **AppImage**: one file, made executable and run; it carries the AppImage runtime (see the tools
   below). It doesn't add itself to the menu.
 - **Windows installer** ([packaging/windows/pyrite.nsi](../packaging/windows/pyrite.nsi)): for the

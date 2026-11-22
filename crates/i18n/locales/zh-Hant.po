@@ -4767,3 +4767,15 @@ msgstr "在新視窗中開啟"
 #: label workspace.windows
 msgid "Windows"
 msgstr "視窗"
+
+#: label embed.audio
+msgid "Play or Pause Sound"
+msgstr "播放或暫停聲音"
+
+#: crates/ui
+msgid "This window can't play sounds"
+msgstr "此視窗無法播放聲音"
+
+#: crates/ui
+msgid "Pyrite doesn't play videos yet: open it in the system's program."
+msgstr "Pyrite 暫不播放影片：請用系統的程式開啟。"

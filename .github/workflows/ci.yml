@@ -30,6 +30,7 @@ jobs:
         with:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libasound2-dev
       - uses: Swatinem/rust-cache@v2
       - run: cargo xtask ci
 
@@ -40,8 +41,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: Linux aarch64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
-          - { name: Linux i686, os: ubuntu-latest, target: i686-unknown-linux-gnu, apt: gcc-multilib }
+          # The sound output needs ALSA's library for the target: built without it where the
+          # machine is of another processor (`--no-default-features`, the desktop app only).
+          - { name: Linux aarch64, os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, apt: libasound2-dev }
+          - { name: Linux i686, os: ubuntu-latest, target: i686-unknown-linux-gnu, apt: gcc-multilib, flags: --no-default-features }
           - { name: Windows x86_64, os: windows-latest, target: x86_64-pc-windows-msvc }
           - { name: Windows aarch64, os: windows-11-arm, target: aarch64-pc-windows-msvc }
           - { name: Windows i686, os: windows-latest, target: i686-pc-windows-msvc }
@@ -57,7 +60,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           key: ${{ matrix.target }}
-      - run: cargo test --workspace --locked --target ${{ matrix.target }}
+      - run: cargo test --workspace --locked --target ${{ matrix.target }} ${{ matrix.flags }}
 
   # No GitHub machine has these processors: the tests are built here and run under QEMU.
   emulated:
@@ -90,7 +93,7 @@ jobs:
           var=$(echo "${{ matrix.target }}" | tr 'a-z-' 'A-Z_')
           export "CARGO_TARGET_${var}_LINKER=${{ matrix.gnu }}-gcc"
           export "CARGO_TARGET_${var}_RUNNER=${{ matrix.qemu }} -L /usr/${{ matrix.gnu }}"
-          cargo test --workspace --locked --target ${{ matrix.target }}
+          cargo test --workspace --locked --target ${{ matrix.target }} --no-default-features
 
   freebsd:
     name: tests, FreeBSD x86_64
@@ -101,7 +104,7 @@ jobs:
         with:
           release: "14.3"
           usesh: true
-          prepare: pkg install -y curl git
+          prepare: pkg install -y curl git alsa-lib pkgconf
           run: |
             curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
             . "$HOME/.cargo/env"

@@ -41,6 +41,8 @@ pub enum Shown {
     Diagram(Arc<crate::mermaid::Drawn>, f32),
     /// An embedded search's notes, within this width.
     Query(Arc<crate::query_block::Results>, f32),
+    /// A sound's bar, within this width.
+    Sound(Arc<crate::sound::Bar>, f32),
 }
 
 impl Shown {
@@ -53,6 +55,7 @@ impl Shown {
             }
             Shown::Diagram(d, width) => d.size(*width),
             Shown::Query(q, width) => q.size(*width),
+            Shown::Sound(_, width) => crate::sound::Bar::size(*width),
         }
     }
 }
@@ -63,6 +66,8 @@ enum Loaded {
     Base(std::path::PathBuf, Option<String>),
     Note(String),
     Missing(String),
+    /// A sound file (checked, absolute).
+    Sound(std::path::PathBuf),
 }
 
 /// Decoded pictures and read notes, by target, for one version of the vault's files.
@@ -151,15 +156,15 @@ impl Embeds {
                         Err(e) => Loaded::Missing(format!("{name}: {e}")),
                     }
                 }
-                Some(Embedded::File(p))
-                    if matches!(pyrite_engine::media::kind_of(&p), Some(MediaKind::Audio | MediaKind::Video)) =>
-                {
+                Some(Embedded::File(p)) if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Audio) => {
+                    match s.access.check_read(&p) {
+                        Ok(file) => Loaded::Sound(file),
+                        Err(e) => Loaded::Missing(format!("{name}: {e}")),
+                    }
+                }
+                Some(Embedded::File(p)) if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Video) => {
                     let file = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-                    let what = if pyrite_engine::media::kind_of(&p) == Some(MediaKind::Audio) {
-                        tr("{name}: a sound, which Pyrite doesn't play yet (open it from its tab)")
-                    } else {
-                        tr("{name}: a video, which Pyrite doesn't play yet (open it from its tab)")
-                    };
+                    let what = tr("{name}: a video, which Pyrite doesn't play yet (open it from its tab)");
                     Loaded::Note(pyrite_i18n::fill(what, &[("name", &file)]))
                 }
                 Some(Embedded::File(p)) => Loaded::Missing(pyrite_i18n::fill(
@@ -214,6 +219,10 @@ impl Embeds {
                 let text = text.clone();
                 let (g, st) = layout(look, &["note"], &text);
                 Shown::Note(g, st)
+            }
+            Loaded::Sound(file) => {
+                let file = file.clone();
+                Shown::Sound(Arc::new(crate::sound::Bar::new(look, file)), width)
             }
             Loaded::Missing(why) => {
                 let why = why.clone();

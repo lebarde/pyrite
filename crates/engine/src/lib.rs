@@ -99,6 +99,7 @@ mod rewrite;
 pub mod sample;
 mod session;
 pub mod shows;
+pub mod sound;
 pub mod spell;
 pub mod synthetic;
 pub mod system_fonts;

@@ -5527,3 +5527,97 @@ fn a_tab_goes_to_a_window_of_its_own() {
     assert_eq!(h.state().session.tab_id(), win_b, "the active tab stays active");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// What a test's player was asked, and what it says it hears.
+#[derive(Default)]
+struct FakePlayer {
+    asked: std::rc::Rc<std::cell::RefCell<Vec<String>>>,
+}
+
+impl crate::sound::Player for FakePlayer {
+    fn play(&mut self, file: &std::path::Path, from: f64) -> Result<(), String> {
+        let name = file.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        self.asked.borrow_mut().push(format!("play {name} {from}"));
+        Ok(())
+    }
+    fn pause(&mut self) {
+        self.asked.borrow_mut().push("pause".into());
+    }
+    fn resume(&mut self) {
+        self.asked.borrow_mut().push("resume".into());
+    }
+    fn seek(&mut self, at: f64) -> Result<(), String> {
+        self.asked.borrow_mut().push(format!("seek {}", at.round()));
+        Ok(())
+    }
+    fn stop(&mut self) {
+        self.asked.borrow_mut().push("stop".into());
+    }
+    fn heard(&mut self) -> pyrite_engine::sound::Heard {
+        pyrite_engine::sound::Heard { at: 5.0, duration: Some(40.0), ..Default::default() }
+    }
+}
+
+/// A click while something keeps the window drawing (a sound playing): steps, not runs.
+fn tap(h: &mut Harness<'static, App>, p: egui::Pos2) {
+    h.hover_at(p);
+    h.step();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+        h.step();
+    }
+}
+
+/// A sound embedded in a note shows its bar: its button plays and pauses it, a click on its
+/// track moves through it; its tab has the same bar. Without a player, the bar says so.
+#[test]
+fn a_sound_in_a_note_plays_from_its_bar() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-sound-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("memo.mp3"), b"ID3").unwrap();
+    std::fs::write(dir.join("Talk.md"), "# Talk\n\n![[memo.mp3]]\n\nafter\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Talk.md"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    let asked = std::rc::Rc::new(std::cell::RefCell::new(Vec::new()));
+    h.state_mut().player = Some(Box::new(FakePlayer { asked: asked.clone() }));
+    h.run();
+    assert_eq!(h.state().editor.embeds_of(2).0.first().map(|x| x.0), Some("audio"));
+    let bar = h.state().editor.embed_rect(2).expect("the bar");
+    assert!(bar.width() <= crate::sound::MAX_WIDTH && (bar.height() - crate::sound::HEIGHT).abs() < 0.5);
+    // The button, on the left.
+    tap(&mut h, bar.left_center() + egui::vec2(24.0, 0.0));
+    h.run_steps(3);
+    assert!(h.state().session.sound.playing);
+    assert_eq!(h.state().session.sound.duration, Some(40.0), "what the player hears");
+    // Half way along the track: to the middle of the sound.
+    let bar = h.state().editor.embed_rect(2).unwrap();
+    tap(&mut h, egui::pos2(bar.right() - 20.0, bar.center().y));
+    h.run_steps(3);
+    tap(&mut h, bar.left_center() + egui::vec2(24.0, 0.0));
+    h.run();
+    assert!(!h.state().session.sound.playing);
+    let asked: Vec<String> = asked.borrow().clone();
+    assert_eq!(asked.first().map(String::as_str), Some("play memo.mp3 0"));
+    assert!(asked.iter().any(|a| a.starts_with("seek ")), "{asked:?}");
+    assert_eq!(asked.last().map(String::as_str), Some("pause"));
+    // Its tab: the same bar.
+    h.state_mut().run("file.open", json!({"path": "memo.mp3"}));
+    h.run();
+    assert!(h.query_by_label("Play or Pause Sound").is_some());
+    // Without a player: why it doesn't play.
+    h.state_mut().player = None;
+    h.state_mut().run("embed.audio", json!({"action": "play"}));
+    h.run();
+    assert_eq!(h.state().session.sound.error.as_deref(), Some("This window can't play sounds"));
+    let _ = std::fs::remove_dir_all(&dir);
+}

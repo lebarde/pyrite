@@ -562,6 +562,24 @@ impl App {
         }
     }
 
+    /// The system's file dialog answered: its command runs with the file chosen.
+    fn file_dialog_answer(&mut self, ctx: &egui::Context) {
+        let Some((id, rx)) = &self.picking_file else { return };
+        match rx.try_recv() {
+            Ok(chosen) => {
+                let id = *id;
+                self.picking_file = None;
+                if let Some(path) = chosen {
+                    self.run(id, json!({"path": path}));
+                }
+            }
+            Err(std::sync::mpsc::TryRecvError::Empty) => {
+                ctx.request_repaint_after(std::time::Duration::from_millis(100))
+            }
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => self.picking_file = None,
+        }
+    }
+
     /// What floats over the window.
     fn windows(&mut self, ctx: &egui::Context) {
         self.palette(ctx);
@@ -574,6 +592,7 @@ impl App {
             self.lightbox = None;
         }
         self.slides_window(ctx);
+        self.file_dialog_answer(ctx);
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
         self.download_dialog(ctx);

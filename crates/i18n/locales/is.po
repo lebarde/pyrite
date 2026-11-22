@@ -4526,3 +4526,7 @@ msgstr "Tenglar í eiginleikum"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Breyta stærð myndar"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Opna skrá utan hvelfingarinnar"

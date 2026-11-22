@@ -4508,3 +4508,7 @@ msgstr "속성의 링크"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "그림 크기 조정"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "보관함 밖의 파일 열기"

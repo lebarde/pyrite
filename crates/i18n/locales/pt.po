@@ -4623,3 +4623,7 @@ msgstr "Ligações nas propriedades"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Redimensionar imagem"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Abrir um ficheiro de fora do cofre"

@@ -4526,3 +4526,7 @@ msgstr "Lidhje në vetitë"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Ndrysho madhësinë e figurës"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Hap një skedar jashtë kasafortës"

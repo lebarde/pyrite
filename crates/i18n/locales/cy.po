@@ -4540,3 +4540,7 @@ msgstr "Dolenni yn y priodweddau"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Newid maint y llun"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Agor ffeil o'r tu allan i'r coffr"

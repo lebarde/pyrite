@@ -4527,3 +4527,7 @@ msgstr "Hivatkozások a tulajdonságokban"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Kép átméretezése"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Széfen kívüli fájl megnyitása"

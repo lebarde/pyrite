@@ -4517,3 +4517,7 @@ msgstr "Liên kết trong thuộc tính"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Đổi kích thước ảnh"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Mở tệp ngoài kho"

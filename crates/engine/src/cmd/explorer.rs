@@ -95,6 +95,14 @@ params! {
 }
 
 params! {
+    pub struct Outside {
+        /// A file of the computer, by its full path (a relative one is the vault's); without
+        /// it, the window asks with the system's file dialog.
+        path: Option<FilePath>,
+    }
+}
+
+params! {
     pub struct PathOnly {
         /// A file (in the vault when relative); default: the open note.
         path: Option<FilePath>,
@@ -142,6 +150,12 @@ pub fn specs() -> Vec<CommandSpec> {
         .note("the pictures and files a deleted note embeds go with it, unless another note names them")
         .example(r#"{"value": true}"#)
         .keeps_document(),
+        CommandSpec::new("file.openOutside", "Open a File from Outside the Vault", "File", open_outside)
+            .shows(Shows::Asks(&["path"], crate::shows::Dialog::OpenFile))
+            .note("a note, a canvas, a picture or a PDF anywhere on the computer, in a tab (a new one unless the tab shown is empty); it stays where it is, out of the vault's index: no link leads to it, its own links lead into the vault; answers `outside`")
+            .example(r#"{"path": "example.md"}"#)
+            .files()
+            .loads(),
         CommandSpec::new("files.setDefaultFile", "Default File to Open", "Settings › Files and links", set_default_file)
             .shows(Shows::Picks("path", crate::shows::List::Files))
             .note("the note opened with the vault when no tab comes back from the last time")
@@ -351,6 +365,18 @@ fn open_in_default_app(s: &mut Session, v: PathOnly) -> CmdResult {
         return Err(CmdError::Params(format!("no file {}", file.display())));
     }
     Ok(json!({"path": canon}))
+}
+
+fn open_outside(s: &mut Session, v: Outside) -> CmdResult {
+    let path = v.path.ok_or_else(|| CmdError::Params("give `path`, the file's full path".into()))?;
+    let file = super::file::resolve_path(s, &path);
+    let new_tab = !s.tab_is_empty();
+    let mut answer = s.run("file.open", &json!({"path": file.display().to_string(), "newTab": new_tab}))?;
+    let inside = s.vault_root.as_deref().is_some_and(|root| io::vault_relative(root, &file).is_some());
+    if let Some(o) = answer.as_object_mut() {
+        o.insert("outside".into(), json!(!inside));
+    }
+    Ok(answer)
 }
 
 fn set_default_file(s: &mut Session, v: DefaultFile) -> CmdResult {

@@ -4507,3 +4507,7 @@ msgstr "属性中的链接"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "调整图片大小"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "打开仓库外的文件"

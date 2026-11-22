@@ -4522,3 +4522,7 @@ msgstr "Xüsusiyyətlərdəki keçidlər"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Şəklin ölçüsünü dəyiş"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Anbardan kənar faylı aç"

@@ -4527,3 +4527,7 @@ msgstr "Врски во својствата"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Промени ја големината на сликата"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Отвори датотека надвор од трезорот"

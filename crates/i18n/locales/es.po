@@ -4625,3 +4625,7 @@ msgstr "Enlaces en las propiedades"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Cambiar el tamaño de la imagen"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Abrir un archivo de fuera de la bóveda"

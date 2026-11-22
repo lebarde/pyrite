@@ -4529,3 +4529,7 @@ msgstr "Legături în proprietăți"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Redimensionează imaginea"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Deschide un fișier din afara seifului"

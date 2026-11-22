@@ -4528,3 +4528,7 @@ msgstr "Propietateetako estekak"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Aldatu irudiaren tamaina"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Ireki kutxa gotorretik kanpoko fitxategi bat"

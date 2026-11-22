@@ -118,6 +118,7 @@ fn main() -> ExitCode {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let mut app = App::new(session).fonts_installed();
             app.pick_folder = Some(pick_folder);
+            app.pick_file = Some(pick_file);
             app.clipboard_html = Some(clipboard_html);
             app.frameless = true;
             if let Some(port) = control {
@@ -374,6 +375,26 @@ fn refresh_icon_cache(data: &std::path::Path) {
             Err(e) => eprintln!("warning: {} hides the icon and can't be removed: {e}", cache.display()),
         }
     }
+}
+
+/// The system's file dialog, as [`pick_folder`]'s, for a file from outside the vault.
+fn pick_file(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
+    #[cfg(any(
+        target_os = "linux",
+        target_os = "freebsd",
+        target_os = "dragonfly",
+        target_os = "netbsd",
+        target_os = "openbsd"
+    ))]
+    match portal::pick_file("Open a file", start) {
+        Ok(chosen) => return chosen,
+        Err(e) => pyrite_engine::log::debug(&format!("file dialog: no desktop portal ({e}), trying rfd")),
+    }
+    let mut dialog = rfd::FileDialog::new().set_title("Open a file");
+    if let Some(dir) = start {
+        dialog = dialog.set_directory(dir);
+    }
+    dialog.pick_file()
 }
 
 /// The system's folder dialog (the XDG desktop portal on Linux and the BSDs, the native one

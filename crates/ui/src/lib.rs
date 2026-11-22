@@ -145,6 +145,11 @@ pub struct App {
     /// The system's folder dialog, when the window has one (the desktop app sets it): the
     /// picker offers it first, its own folder browser stays for the rest (web, tests).
     pub pick_folder: Option<FolderDialog>,
+    /// The system's file dialog, when the window has one (`file.openOutside`).
+    pub pick_file: Option<FolderDialog>,
+    /// That dialog while it is open (on its own thread): the command to run with the file
+    /// chosen, and where the file comes back.
+    picking_file: Option<(&'static str, std::sync::mpsc::Receiver<Option<std::path::PathBuf>>)>,
     /// Reads the HTML on the system clipboard, where the desktop app can.
     pub clipboard_html: Option<fn() -> Option<String>>,
     /// The link suggestions while a `[[` is being typed.
@@ -213,7 +218,8 @@ pub struct App {
     pub table_picker: Option<table_picker::TablePicker>,
 }
 
-/// Asks the system to choose a folder, starting at the given one; `None` when cancelled.
+/// Asks the system to choose a folder (or a file), starting at the given one; `None` when
+/// cancelled.
 pub type FolderDialog = fn(Option<&std::path::Path>) -> Option<std::path::PathBuf>;
 
 impl App {
@@ -254,6 +260,8 @@ impl App {
             media_view: media::MediaPane::default(),
             settings: None,
             pick_folder: None,
+            pick_file: None,
+            picking_file: None,
             clipboard_html: None,
             confirm_delete: None,
             confirm_replace: None,
@@ -394,7 +402,7 @@ impl App {
         // What is missing, the window asks for with its own dialog (agents and the command
         // line give it: they don't come through here).
         if let Some(dialog) = shows.and_then(|w| w.asks(&params)) {
-            self.ask(dialog, &params)?;
+            self.ask(id, dialog, &params)?;
             return Ok(Value::Null);
         }
         // Reading view shows the note: the window doesn't change its text there (keys, menus,
@@ -427,7 +435,7 @@ impl App {
     }
 
     /// Ask with `dialog` for what a command run from the window lacks ([`Shows::Asks`]).
-    fn ask(&mut self, dialog: Dialog, params: &Value) -> Result<(), CmdError> {
+    fn ask(&mut self, id: &'static str, dialog: Dialog, params: &Value) -> Result<(), CmdError> {
         match dialog {
             // Rename without a new name (F2, the palette): about the open note.
             Dialog::Rename => {
@@ -441,6 +449,18 @@ impl App {
             }
             // A dictionary to download: the dialog says what it means first.
             Dialog::Download => self.ask_download(),
+            // A file of the computer: the system's dialog, on its own thread.
+            Dialog::OpenFile => {
+                let Some(dialog) = self.pick_file else {
+                    return Err(CmdError::Disabled("this window has no file dialog".into()));
+                };
+                let start = pyrite_engine::io::home();
+                let (tx, rx) = std::sync::mpsc::channel();
+                std::thread::spawn(move || {
+                    let _ = tx.send(dialog(start.as_deref()));
+                });
+                self.picking_file = Some((id, rx));
+            }
             // Insert Table without a size (its shortcut, the palette, a menu): on a grid.
             Dialog::TableSize => {
                 if self.session.appearance.mode == Mode::Reading {

@@ -4528,3 +4528,7 @@ msgstr "Enllaços a les propietats"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Redimensiona la imatge"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Obre un fitxer de fora de la caixa forta"

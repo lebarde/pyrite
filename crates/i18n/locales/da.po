@@ -4520,3 +4520,7 @@ msgstr "Links i egenskaber"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Tilpas billedets størrelse"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Åbn en fil uden for boksen"

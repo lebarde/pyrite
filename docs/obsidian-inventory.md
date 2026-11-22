@@ -50,7 +50,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | The properties cleared | done (2026-11-20) | `props.clear` | done |
 | Markdown links in properties (1.11), a property deleted everywhere (1.10.3) | done: deleted everywhere (a right click on its ×); Markdown links (2026-11-22: indexed and renamed with the note already, now opened from the properties too, listed by `props.markdownLinks`) | `props.markdownLinks`, `props.deleteEverywhere` | M, S |
 | A heading's section extracted to a note | done (the heading at or above the caret; a name taken gets a number) | `file.extractHeading` | S |
-| A file opened from outside the vault | absent | `file.openOutside` | M |
+| A file opened from outside the vault | done (2026-11-22): in a tab of its own, through the system's file dialog; saved where it is, out of the vault's index | `file.openOutside` | done |
 | The vault's trash shown | done (2026-11-21): the folder deleted files go to, in the system's file manager (the vault's `.trash` or the system's trash) | `files.showTrash` | done |
 | A sandbox vault to try things | done (2026-11-22): Pyrite's own sample notes (English) in the user's cache folder, opened as a temporary vault; a missing note written again, all of them with `reset`, the user's own files kept | `vault.openSandbox` | done |
 | Default file to open (1.11), attachments deleted with the note (1.12) | done (2026-11-21): attachments by a setting, off by default (a file another note names stays); the default note opens when no tab comes back | `files.setDefaultFile`, `files.setDeleteAttachments` | — |

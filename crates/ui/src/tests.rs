@@ -5399,3 +5399,39 @@ fn a_pictures_corner_dragged_resizes_it() {
     assert_eq!(h.state().editor.embed_rect(1).map(|r| r.width().round()), Some(120.0));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Open a File from Outside the Vault, from the palette: the system's file dialog asks, the
+/// file it gives opens in a tab; cancelled, nothing happens.
+#[test]
+fn a_file_from_outside_opens_through_the_system_dialog() {
+    let (dir, s) = vault("outside-dialog");
+    let mut h = harness(s);
+    h.state_mut().pick_file = Some(|_| None);
+    h.state_mut().run("file.openOutside", json!({}));
+    for _ in 0..100 {
+        h.step();
+        if h.state().picking_file.is_none() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    assert!(h.state().session.tab_is_empty(), "cancelled: nothing opened");
+    h.state_mut().pick_file = Some(|_| {
+        let file = std::env::temp_dir().join(format!("pyrite-ui-outside-{}.md", std::process::id()));
+        std::fs::write(&file, "from elsewhere").unwrap();
+        Some(file)
+    });
+    h.state_mut().run("file.openOutside", json!({}));
+    for _ in 0..100 {
+        h.step();
+        if h.state().picking_file.is_none() {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    h.run();
+    let path = h.state().session.tab.path.clone().expect("the file opened");
+    assert!(path.to_string_lossy().contains("pyrite-ui-outside"), "{path:?}");
+    let _ = std::fs::remove_file(&path);
+    let _ = std::fs::remove_dir_all(&dir);
+}

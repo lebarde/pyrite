@@ -4526,3 +4526,7 @@ msgstr "Länkar i egenskaper"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Ändra bildstorlek"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Öppna en fil utanför valvet"

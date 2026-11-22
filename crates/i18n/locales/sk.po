@@ -4527,3 +4527,7 @@ msgstr "Odkazy vo vlastnostiach"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Zmeniť veľkosť obrázka"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Otvoriť súbor mimo trezora"

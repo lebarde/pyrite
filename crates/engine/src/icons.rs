@@ -758,6 +758,7 @@ pub fn for_command(id: &str) -> &'static str {
         "slides.start" => "play",
         "props.markdownLinks" => "link",
         "embed.resizeImage" => "image",
+        "file.openOutside" => "folder-open",
         "slides.next" => "arrow-right",
         "slides.previous" => "arrow-left",
         "slides.goTo" => "chevrons-right",

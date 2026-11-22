@@ -4529,3 +4529,7 @@ msgstr "Linkit ominaisuuksissa"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Muuta kuvan kokoa"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Avaa tiedosto holvin ulkopuolelta"

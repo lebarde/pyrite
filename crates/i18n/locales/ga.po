@@ -4539,3 +4539,7 @@ msgstr "Naisc sna hairíonna"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Athraigh méid an phictiúir"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Oscail comhad ó lasmuigh den chruinneachán"

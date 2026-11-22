@@ -4521,3 +4521,7 @@ msgstr "Tautan di properti"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Ubah ukuran gambar"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Buka berkas dari luar brankas"

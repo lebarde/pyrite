@@ -4522,3 +4522,7 @@ msgstr "Lingid omadustes"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Muuda pildi suurust"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Ava fail väljastpoolt hoidlat"

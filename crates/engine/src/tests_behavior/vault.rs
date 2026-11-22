@@ -1021,3 +1021,30 @@ fn the_ribbon_is_shown_hidden_and_its_buttons_chosen() {
     assert_eq!(switches.iter().filter(|s| s["value"] == json!(true)).count(), 2);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Obsidian's Open a File from Outside the Vault: a note anywhere on the computer opens in a
+/// tab of its own and saves where it is; it stays out of the vault's index.
+#[test]
+fn a_file_from_outside_the_vault_opens_in_a_tab() {
+    let (dir, mut s) = temp_vault("outside");
+    let elsewhere = dir.with_extension("elsewhere");
+    std::fs::create_dir_all(&elsewhere).unwrap();
+    std::fs::write(elsewhere.join("Letter.md"), "Dear [[A]]").unwrap();
+    std::fs::write(dir.join("A.md"), "a").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert!(s.run("file.openOutside", &json!({})).is_err(), "an agent gives the path");
+    let letter = elsewhere.join("Letter.md");
+    let r = s.run("file.openOutside", &json!({"path": letter.to_str().unwrap()})).unwrap();
+    assert_eq!(r["outside"], json!(true));
+    assert_eq!(s.tab_count(), 2, "in a tab of its own");
+    s.run("text.insert", &json!({"text": "Hi. "})).unwrap();
+    s.run("file.save", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(&letter).unwrap(), "Hi. Dear [[A]]");
+    let b = s.run("link.showBacklinks", &json!({"path": "A.md"})).unwrap();
+    assert_eq!(b["backlinks"], json!([]), "out of the vault's index");
+    let r = s.run("file.openOutside", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    assert_eq!(r["outside"], json!(false));
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&elsewhere);
+}

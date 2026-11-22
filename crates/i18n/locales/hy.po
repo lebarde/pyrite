@@ -4526,3 +4526,7 @@ msgstr "Հղումներ հատկություններում"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Փոխել պատկերի չափը"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Բացել ֆայլ պահոցից դուրս"

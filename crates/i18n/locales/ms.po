@@ -4519,3 +4519,7 @@ msgstr "Pautan dalam sifat"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Ubah saiz gambar"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Buka fail dari luar brankas"

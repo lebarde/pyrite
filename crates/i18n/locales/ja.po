@@ -4509,3 +4509,7 @@ msgstr "プロパティ内のリンク"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "画像のサイズを変更"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "保管庫の外のファイルを開く"

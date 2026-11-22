@@ -1,4 +1,4 @@
-//! The system's folder dialog on Linux and the BSDs, through the XDG desktop portal
+//! The system's folder and file dialogs on Linux and the BSDs, through the XDG desktop portal
 //! (`org.freedesktop.portal.FileChooser`) over D-Bus, in pure Rust (zbus, already in the tree
 //! through the window's accessibility). `rfd` loads `libdbus-1.so` at run time, which some
 //! systems (NixOS) don't have where it looks: its dialog never opened (owner's bug).
@@ -17,10 +17,15 @@ const PATH: &str = "/org/freedesktop/portal/desktop";
 /// Ask the portal for a folder, starting in `start`: the folder chosen, `Ok(None)` when the
 /// dialog was cancelled, an error when there is no portal.
 pub fn pick_folder(title: &str, start: Option<&Path>) -> Result<Option<PathBuf>, String> {
-    zbus::block_on(pick(title, start)).map_err(|e| e.to_string())
+    zbus::block_on(pick(title, start, true)).map_err(|e| e.to_string())
 }
 
-async fn pick(title: &str, start: Option<&Path>) -> zbus::Result<Option<PathBuf>> {
+/// Ask the portal for a file, as [`pick_folder`] asks for a folder.
+pub fn pick_file(title: &str, start: Option<&Path>) -> Result<Option<PathBuf>, String> {
+    zbus::block_on(pick(title, start, false)).map_err(|e| e.to_string())
+}
+
+async fn pick(title: &str, start: Option<&Path>, folder: bool) -> zbus::Result<Option<PathBuf>> {
     let conn = zbus::Connection::session().await?;
     // The portal answers on a request object named after our bus name and a token: listen
     // there before asking, so the answer can't be missed.
@@ -30,7 +35,7 @@ async fn pick(title: &str, start: Option<&Path>) -> zbus::Result<Option<PathBuf>
     let mut answers = responses(&conn, &expected).await?;
     let mut options: HashMap<&str, Value> = HashMap::new();
     options.insert("handle_token", Value::from(token.as_str()));
-    options.insert("directory", Value::from(true));
+    options.insert("directory", Value::from(folder));
     options.insert("modal", Value::from(true));
     if let Some(dir) = start {
         let mut bytes = dir.as_os_str().as_bytes().to_vec();

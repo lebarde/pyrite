@@ -61,6 +61,8 @@ pub enum Dialog {
     TableSize,
     /// The consent to go on the network, after saying what it means.
     Download,
+    /// A file of the computer, in the system's file dialog (its `path`).
+    OpenFile,
 }
 
 /// A list the window picks from ([`Shows::Picks`]).

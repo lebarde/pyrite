@@ -4529,3 +4529,7 @@ msgstr "Връзки в свойствата"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Преоразмеряване на изображението"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Отваряне на файл извън хранилището"

@@ -4529,3 +4529,7 @@ msgstr "Nuorodos savybėse"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "Keisti paveikslėlio dydį"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "Atverti failą už saugyklos ribų"

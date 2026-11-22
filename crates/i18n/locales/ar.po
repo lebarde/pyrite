@@ -4526,3 +4526,7 @@ msgstr "الروابط في الخصائص"
 #: label embed.resizeImage
 msgid "Resize Picture"
 msgstr "تغيير حجم الصورة"
+
+#: label file.openOutside
+msgid "Open a File from Outside the Vault"
+msgstr "فتح ملف من خارج الخزنة"

@@ -5094,3 +5094,15 @@ msgstr "Sürətli şrift ölçüsü tənzimləməsi"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Qeydin üzərində Ctrl+təkər və ya iki barmaqla sıxma mətnin ölçüsünü dəyişir"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Sürüşdürərkən tam ekranı dəyiş"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Sürüşdürərkən tam ekran"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefonda qeyd aşağı sürüşdürüləndə panellər gizlənir, yuxarı sürüşdürüləndə qayıdır"

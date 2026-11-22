@@ -5104,3 +5104,15 @@ msgstr "Γρήγορη ρύθμιση μεγέθους γραμματοσειρ�
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+τροχός ή τσίμπημα με δύο δάχτυλα πάνω από μια σημείωση αλλάζει το μέγεθος του κειμένου της"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Εναλλαγή πλήρους οθόνης κατά την κύλιση"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Πλήρης οθόνη κατά την κύλιση"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Σε τηλέφωνο, οι γραμμές κρύβονται όταν η σημείωση κυλά προς τα κάτω και επιστρέφουν όταν κυλά προς τα πάνω"

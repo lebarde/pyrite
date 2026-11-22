@@ -468,7 +468,12 @@ fn toolbars_section(s: &Session) -> Value {
         "doc": "On a phone, the navigation buttons float over the note; off, they sit in a bar at the bottom",
         "kind": "toggle", "value": a.floating_nav, "command": "appearance.toggleFloatingNavigation", "param": "value",
     });
-    json!({"id": "toolbars", "label": "Toolbars", "settings": [floating, ribbon, toolbar, quick]})
+    let full_screen = json!({
+        "id": "fullScreenOnScroll", "label": "Full screen on scroll",
+        "doc": "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up",
+        "kind": "toggle", "value": a.hide_bars_on_scroll, "command": "appearance.toggleFullScreenOnScroll", "param": "value",
+    });
+    json!({"id": "toolbars", "label": "Toolbars", "settings": [floating, full_screen, ribbon, toolbar, quick]})
 }
 
 /// The commands pinned at the top of the palette.

@@ -5167,6 +5167,37 @@ fn a_pinch_over_the_note_changes_its_text_size_when_asked() {
     assert_eq!(size(&h), Some(larger - 1.0));
 }
 
+/// Full screen on scroll (#35, M5), as Obsidian's on a phone: the bars hide while the note
+/// scrolls down and come back when it scrolls up; off, they stay.
+#[test]
+fn a_narrow_windows_bars_hide_while_the_note_scrolls_down() {
+    let text: String = (0..200).map(|i| format!("Line {i}\n\n")).collect();
+    let doc = pyrite_engine::model::Document::from_text(&text).unwrap();
+    let mut h = narrow_harness(Session::new(doc));
+    h.run();
+    let wheel = |h: &mut Harness<'static, App>, dy: f32| {
+        h.hover_at(egui::pos2(200.0, 400.0));
+        for _ in 0..3 {
+            h.event(egui::Event::MouseWheel {
+                unit: egui::MouseWheelUnit::Point,
+                delta: egui::vec2(0.0, dy),
+                phase: egui::TouchPhase::Move,
+                modifiers: Modifiers::NONE,
+            });
+            h.run();
+        }
+    };
+    assert!(h.query_by_label("Navigate Back").is_some());
+    wheel(&mut h, -200.0);
+    assert!(h.query_by_label("Navigate Back").is_none(), "hidden, scrolling down");
+    assert!(h.query_by_label("Toggle Left Sidebar").is_none(), "the title bar too");
+    wheel(&mut h, 100.0);
+    assert!(h.query_by_label("Navigate Back").is_some(), "back, scrolling up");
+    h.state_mut().session.run("appearance.toggleFullScreenOnScroll", &json!({"value": false})).unwrap();
+    wheel(&mut h, -200.0);
+    assert!(h.query_by_label("Navigate Back").is_some(), "off: they stay");
+}
+
 /// On a narrow window the palette is at the bottom, as Obsidian's on a phone (#35, M14): its
 /// field under the list, the width of the window.
 #[test]

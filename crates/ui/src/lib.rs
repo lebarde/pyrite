@@ -210,6 +210,8 @@ pub struct App {
     /// The pinch or Ctrl+wheel gathered toward the next step of the text's size (Quick font
     /// size adjustment): a factor, 1 when none.
     font_pinch: f32,
+    /// A narrow window's bars hid as the note scrolled down (Full screen on scroll).
+    bars_hidden: bool,
     /// Whether the window had the focus at the last frame (getting it back checks the vault
     /// for changes made by other programs).
     focused: bool,
@@ -327,6 +329,7 @@ impl App {
             notice: None,
             note_room: None,
             font_pinch: 1.0,
+            bars_hidden: false,
             focused: true,
             control: None,
             frameless: false,

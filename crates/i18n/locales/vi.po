@@ -5087,3 +5087,15 @@ msgstr "Điều chỉnh nhanh cỡ chữ"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+con lăn, hoặc chụm hai ngón tay, trên ghi chú sẽ đổi cỡ chữ của nó"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Bật/tắt toàn màn hình khi cuộn"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Toàn màn hình khi cuộn"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Trên điện thoại, các thanh ẩn đi khi ghi chú cuộn xuống và hiện lại khi cuộn lên"

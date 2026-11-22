@@ -5101,3 +5101,15 @@ msgstr "Хуткая налада памеру шрыфту"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+кола або зводзіны двух пальцаў над нататкай мяняюць памер яе тэксту"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Пераключыць поўнаэкранны рэжым пры пракрутцы"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Поўны экран пры пракрутцы"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "На тэлефоне панэлі хаваюцца пры пракрутцы нататкі ўніз і вяртаюцца пры пракрутцы ўверх"

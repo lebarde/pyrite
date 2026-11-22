@@ -5100,3 +5100,15 @@ msgstr "Ajust ràpid de la mida de la lletra"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+roda, o pessigar amb dos dits, sobre una nota canvia la mida del text"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Commuta la pantalla completa en desplaçar"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Pantalla completa en desplaçar"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "En un telèfon, les barres s'amaguen quan la nota es desplaça cap avall i tornen quan es desplaça cap amunt"

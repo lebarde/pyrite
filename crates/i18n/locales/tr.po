@@ -5095,3 +5095,15 @@ msgstr "Hızlı yazı tipi boyutu ayarı"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Bir notun üzerinde Ctrl+tekerlek veya iki parmakla sıkıştırma metnin boyutunu değiştirir"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Kaydırırken tam ekranı aç/kapat"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Kaydırırken tam ekran"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefonda not aşağı kaydırıldığında çubuklar gizlenir, yukarı kaydırıldığında geri gelir"

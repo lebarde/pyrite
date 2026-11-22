@@ -31,6 +31,9 @@ pub(crate) const COMPACT: f32 = 600.0;
 /// Largest side of a picture copied to the clipboard, in pixels.
 const COPIED_SIDE: u32 = 8192;
 const DRAWER: f32 = 320.0;
+/// How far the note scrolls in a frame, down or up, before a narrow window's bars hide or
+/// show again, in points (a finger's tremble doesn't).
+const SCROLL_TURN: f32 = 4.0;
 /// How much pinch or Ctrl+wheel (a factor) makes the text a pixel larger (its inverse smaller).
 const FONT_PINCH_STEP: f32 = 1.1;
 /// How long a notice shows, in seconds (the time to press Back again, too).
@@ -93,16 +96,17 @@ impl App {
         self.drops = tabs::Drops::default();
         self.title_room = None;
         self.title_rect = None;
-        if !focus {
+        if !focus && !(self.compact && self.bars_hidden) {
             self.title_bar_place(ui, &ctx);
             self.status_bar(ui, &ctx);
             self.docked_navbar(ui);
-            if !self.compact {
-                self.ribbon(ui, &ctx);
-                self.side_panels(ui, &ctx);
-            }
+        }
+        if !focus && !self.compact {
+            self.ribbon(ui, &ctx);
+            self.side_panels(ui, &ctx);
         }
         let asks = self.panes(ui, &ctx, focus);
+        self.follow_the_scroll();
         if !focus && self.compact {
             self.drawers(&ctx);
             let room = self.note_room.take();
@@ -637,6 +641,19 @@ impl App {
         self.run(id, json!({"value": open}));
         if !open {
             self.drawers_open = (false, false);
+        }
+    }
+
+    /// Full screen on scroll (#35, M5), as Obsidian's on a phone: a narrow window's bars hide
+    /// while the note scrolls down a few points, and come back when it scrolls up, reaches its
+    /// top, or the setting is off.
+    fn follow_the_scroll(&mut self) {
+        let on = self.compact && self.session.appearance.hide_bars_on_scroll;
+        let scrolled = self.editor.scrolled;
+        if !on || self.editor.at_top || scrolled < -SCROLL_TURN {
+            self.bars_hidden = false;
+        } else if scrolled > SCROLL_TURN {
+            self.bars_hidden = true;
         }
     }
 

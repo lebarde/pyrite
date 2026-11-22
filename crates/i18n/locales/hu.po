@@ -5099,3 +5099,15 @@ msgstr "Gyors betűméret-állítás"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "A Ctrl+görgő vagy a kétujjas csippentés egy jegyzet fölött megváltoztatja a szöveg méretét"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Teljes képernyő görgetéskor be/ki"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Teljes képernyő görgetéskor"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefonon a sávok eltűnnek, amikor a jegyzet lefelé görget, és visszatérnek, amikor felfelé"

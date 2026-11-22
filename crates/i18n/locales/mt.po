@@ -5111,3 +5111,15 @@ msgstr "Aġġustament rapidu tad-daqs tat-tipa"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+rota, jew qrusa b'żewġ swaba', fuq nota jibdlu d-daqs tat-test tagħha"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Ibdel l-iskrin sħiħ waqt l-iskrolljar"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Skrin sħiħ waqt l-iskrolljar"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Fuq telefon, l-istrixxi jinħbew meta n-nota tiskrollja 'l isfel, u jerġgħu jidhru meta tiskrollja 'l fuq"

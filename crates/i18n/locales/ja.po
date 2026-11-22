@@ -5079,3 +5079,15 @@ msgstr "フォントサイズのクイック調整"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "ノートの上で Ctrl+ホイール、または 2 本指のピンチで文字サイズを変えます"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "スクロール時の全画面表示を切り替え"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "スクロール時に全画面"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "スマートフォンでノートを下にスクロールするとバーが隠れ、上にスクロールすると戻ります"

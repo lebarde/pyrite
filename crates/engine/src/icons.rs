@@ -780,6 +780,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setQuickAction" => "chevrons-down",
         "appearance.toggleFloatingNavigation" => "arrow-left",
         "appearance.toggleQuickFontSize" => "text-size",
+        "appearance.toggleFullScreenOnScroll" => "fullscreen",
         "appearance.setFrame" => "window-maximize",
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",

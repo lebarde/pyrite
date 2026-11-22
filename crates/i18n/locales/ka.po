@@ -5095,3 +5095,15 @@ msgstr "შრიფტის ზომის სწრაფი რეგულ
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+ბორბალი ან ორი თითით მოჭერა ჩანაწერზე ცვლის ტექსტის ზომას"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "სრული ეკრანის გადართვა გადახვევისას"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "სრული ეკრანი გადახვევისას"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "ტელეფონზე ზოლები იმალება, როცა ჩანაწერი ქვემოთ გადაიხვევა, და ბრუნდება, როცა ზემოთ"

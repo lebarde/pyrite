@@ -5102,3 +5102,15 @@ msgstr "Ātra fonta lieluma pielāgošana"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+ritenis vai savilkšana ar diviem pirkstiem virs piezīmes maina teksta lielumu"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Pārslēgt pilnekrānu ritinot"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Pilnekrāns ritinot"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Tālrunī joslas paslēpjas, kad piezīme ritina uz leju, un atgriežas, kad tā ritina uz augšu"

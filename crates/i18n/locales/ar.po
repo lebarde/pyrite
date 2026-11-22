@@ -5106,3 +5106,15 @@ msgstr "الضبط السريع لحجم الخط"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "‏Ctrl+العجلة، أو القرص بإصبعين، فوق ملاحظة يغيّر حجم نصها"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "تبديل ملء الشاشة عند التمرير"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "ملء الشاشة عند التمرير"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "على الهاتف، تختفي الأشرطة عند تمرير الملاحظة إلى الأسفل، وتعود عند تمريرها إلى الأعلى"

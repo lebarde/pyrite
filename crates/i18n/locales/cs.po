@@ -5100,3 +5100,15 @@ msgstr "Rychlá úprava velikosti písma"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+kolečko nebo sevření dvěma prsty nad poznámkou mění velikost textu"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Přepnout celou obrazovku při posouvání"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Celá obrazovka při posouvání"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Na telefonu se lišty skryjí, když se poznámka posouvá dolů, a vrátí se, když se posouvá nahoru"

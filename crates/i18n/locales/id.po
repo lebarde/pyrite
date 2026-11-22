@@ -5091,3 +5091,15 @@ msgstr "Penyesuaian cepat ukuran font"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+roda, atau mencubit dengan dua jari, di atas catatan mengubah ukuran teksnya"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Alihkan layar penuh saat menggulir"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Layar penuh saat menggulir"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Di ponsel, bilah tersembunyi saat catatan digulir ke bawah, dan kembali saat digulir ke atas"

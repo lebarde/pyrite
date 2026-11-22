@@ -5103,3 +5103,15 @@ msgstr "Mabilis na pag-adjust ng laki ng font"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ang Ctrl+wheel, o pag-pinch gamit ang dalawang daliri, sa ibabaw ng tala ay nagbabago ng laki ng teksto nito"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "I-toggle ang full screen habang nag-i-scroll"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Full screen habang nag-i-scroll"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Sa telepono, nagtatago ang mga bar habang bumababa ang tala, at bumabalik kapag umaakyat ito"

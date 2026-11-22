@@ -5200,3 +5200,15 @@ msgstr "Ajustement rapide de la taille du texte"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+molette, ou un pincement à deux doigts, sur une note change la taille de son texte"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Activer ou désactiver le plein écran au défilement"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Plein écran au défilement"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Sur un téléphone, les barres se cachent quand la note défile vers le bas, et reviennent quand elle remonte"

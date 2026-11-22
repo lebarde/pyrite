@@ -5089,3 +5089,15 @@ msgstr "Pelarasan pantas saiz fon"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+roda, atau cubit dengan dua jari, di atas nota menukar saiz teksnya"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Togol skrin penuh semasa menatal"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Skrin penuh semasa menatal"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Pada telefon, bar disembunyikan apabila nota ditatal ke bawah, dan kembali apabila ditatal ke atas"

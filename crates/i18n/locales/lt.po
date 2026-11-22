@@ -5103,3 +5103,15 @@ msgstr "Greitas šrifto dydžio keitimas"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+ratukas arba suspaudimas dviem pirštais virš užrašo keičia teksto dydį"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Perjungti viso ekrano režimą slenkant"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Visas ekranas slenkant"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefone juostos pasislepia slenkant užrašą žemyn ir grįžta slenkant aukštyn"

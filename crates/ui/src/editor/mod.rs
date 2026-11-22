@@ -173,6 +173,11 @@ pub struct Editor {
     viewport_h: f32,
     /// The note shows from its top (not scrolled): pulled down there, it runs the quick action.
     pub at_top: bool,
+    /// How far the note scrolled down since the last frame (up: below zero); 0 when another
+    /// tab is shown.
+    pub scrolled: f32,
+    /// The tab and scroll offset of the last frame.
+    last_offset: Option<(u64, f32)>,
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
     /// Where the note's view is on screen, at the last frame.
@@ -446,6 +451,12 @@ impl Editor {
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
         self.at_top = scroll.state.offset.y <= 0.5;
+        let offset = (view.tab, scroll.state.offset.y);
+        self.scrolled = match self.last_offset {
+            Some((tab, y)) if tab == view.tab => offset.1 - y,
+            _ => 0.0,
+        };
+        self.last_offset = Some(offset);
         self.view_rect = Some(scroll.inner_rect);
         self.content_h = scroll.content_size.y;
         if asked.is_some() {

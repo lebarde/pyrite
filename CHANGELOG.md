@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-22 | Full screen on scroll, as Obsidian's on a phone (#35, M5: `appearance.toggleFullScreenOnScroll`, Settings › Toolbars, on at first): a narrow window's bars hide while the note scrolls down and come back when it scrolls up |
 | 2026-11-22 | Quick font size adjustment, as in Obsidian 1.15.1 (#35, M28: `appearance.toggleQuickFontSize`, Settings › Appearance, off at first): Ctrl+wheel or a pinch over the note changes its text's size |
 | 2026-11-22 | On a narrow window the command palette and the Quick Switcher sit at the bottom, as Obsidian's on a phone (#35, M14): over the keyboard, their field under the list, where the thumb is. Their rows are named for screen readers |
 | 2026-11-22 | On a touch screen, an empty tab offers what Obsidian's does on a phone (#35, M36): a new note, a new base, a new canvas, Go to file |

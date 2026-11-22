@@ -5088,3 +5088,15 @@ msgstr "התאמה מהירה של גודל הגופן"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+גלגלת, או צביטה בשתי אצבעות, מעל פתק משנה את גודל הטקסט שלו"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "החלפת מסך מלא בגלילה"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "מסך מלא בגלילה"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "בטלפון, הסרגלים נעלמים כשהפתק נגלל למטה, וחוזרים כשהוא נגלל למעלה"

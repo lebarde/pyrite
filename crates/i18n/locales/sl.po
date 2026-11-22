@@ -5106,3 +5106,15 @@ msgstr "Hitro prilagajanje velikosti pisave"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+kolesce ali uščip z dvema prstoma nad zapiskom spremeni velikost besedila"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Preklopi celozaslonski način ob drsenju"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Celozaslonski način ob drsenju"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Na telefonu se vrstice skrijejo, ko se zapisek pomika navzdol, in vrnejo, ko se pomika navzgor"

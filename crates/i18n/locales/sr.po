@@ -5102,3 +5102,15 @@ msgstr "Брзо подешавање величине фонта"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+точкић или штипање са два прста изнад белешке мења величину текста"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Укључи/искључи цео екран при померању"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Цео екран при померању"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "На телефону се траке крију када се белешка помера надоле и враћају када се помера нагоре"

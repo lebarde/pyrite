@@ -5203,3 +5203,15 @@ msgstr "Schnelle Schriftgrößenanpassung"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Strg+Mausrad oder Zusammenziehen mit zwei Fingern über einer Notiz ändert ihre Textgröße"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Vollbild beim Scrollen umschalten"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Vollbild beim Scrollen"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Auf einem Telefon verschwinden die Leisten beim Herunterscrollen der Notiz und kehren beim Hochscrollen zurück"

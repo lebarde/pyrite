@@ -5101,3 +5101,15 @@ msgstr "Nopea fonttikoon säätö"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+rulla tai nipistys kahdella sormella muistiinpanon päällä muuttaa tekstin kokoa"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Koko näyttö vierittäessä päälle/pois"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Koko näyttö vierittäessä"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Puhelimessa palkit piiloutuvat, kun muistiinpanoa vieritetään alas, ja palaavat, kun sitä vieritetään ylös"

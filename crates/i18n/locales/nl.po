@@ -5100,3 +5100,15 @@ msgstr "Snelle tekstgrootte-aanpassing"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+scrollwiel, of knijpen met twee vingers, boven een notitie verandert de tekstgrootte"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Volledig scherm bij scrollen aan/uit"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Volledig scherm bij scrollen"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Op een telefoon verdwijnen de balken als de notitie omlaag scrolt, en komen terug als ze omhoog scrolt"

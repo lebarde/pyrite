@@ -5117,3 +5117,15 @@ msgstr "Coigeartú tapa ar mhéid an chló"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Athraíonn Ctrl+roth, nó liomóg le dhá mhéar, os cionn nóta méid a théacs"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Scoránaigh lánscáileán agus tú ag scrolláil"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Lánscáileán ag scrolláil"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Ar fhón, téann na barraí i bhfolach nuair a scrollaíonn an nóta síos, agus filleann siad nuair a scrollaíonn sé suas"

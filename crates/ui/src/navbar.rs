@@ -19,7 +19,7 @@ impl App {
     /// Whether the navigation shows: on a narrow window, out of Focus Mode, the keyboard
     /// hidden.
     fn navbar_shows(&self) -> bool {
-        self.compact && !self.session.focus_mode() && !self.editor.keyboard_shown
+        self.compact && !self.session.focus_mode() && !self.editor.keyboard_shown && !self.bars_hidden
     }
 
     /// The bar at the bottom, before the panes take their room (Floating navigation off).

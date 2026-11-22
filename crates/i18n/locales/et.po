@@ -5094,3 +5094,15 @@ msgstr "Kiire fondisuuruse muutmine"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+ratas või kahe sõrmega näpistamine märkme kohal muudab teksti suurust"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Lülita kerimisel täisekraan sisse/välja"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Täisekraan kerimisel"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefonis peituvad ribad, kui märget allapoole keritakse, ja naasevad, kui seda ülespoole keritakse"

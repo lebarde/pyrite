@@ -5098,3 +5098,15 @@ msgstr "Flýtistilling leturstærðar"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+hjól, eða klípa með tveimur fingrum, yfir minnispunkti breytir stærð textans"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Kveikja/slökkva á heilskjá við skrun"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Heilskjár við skrun"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Í síma hverfa stikurnar þegar minnispunkturinn skrunast niður og koma aftur þegar hann skrunast upp"

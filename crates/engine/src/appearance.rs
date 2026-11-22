@@ -289,6 +289,9 @@ pub struct Appearance {
     /// Ctrl+wheel or a pinch over a note changes the text's size (Settings › Appearance, as
     /// Obsidian's Quick font size adjustment, off by default).
     pub quick_font_size: bool,
+    /// On a phone, the bars hide while the note scrolls down and come back when it scrolls up
+    /// (Settings › Toolbars, as Obsidian's Full screen, on by default).
+    pub hide_bars_on_scroll: bool,
     /// The desktop window takes the system's frame and title bar rather than Pyrite's own
     /// (Settings › Appearance › Window frame style, `appearance.setFrame`).
     pub native_frame: bool,
@@ -327,6 +330,7 @@ impl Default for Appearance {
             quick_action: QUICK_ACTION.to_string(),
             floating_nav: true,
             quick_font_size: false,
+            hide_bars_on_scroll: true,
             native_frame: false,
             app_icon: None,
             translucent: false,
@@ -504,6 +508,9 @@ pub struct Settings {
     /// Whether Ctrl+wheel and a pinch change the text's size (`None`: they don't).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub quick_font_size: Option<bool>,
+    /// Whether a phone's bars hide while scrolling down (`None`: they do).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hide_bars_on_scroll: Option<bool>,
     /// The system's window frame (`None`: Pyrite's own).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub native_frame: Option<bool>,
@@ -640,6 +647,7 @@ impl Appearance {
             quick_action: Some(self.quick_action.clone()).filter(|id| id != QUICK_ACTION),
             floating_nav: Some(self.floating_nav).filter(|floats| !floats),
             quick_font_size: Some(self.quick_font_size).filter(|on| *on),
+            hide_bars_on_scroll: Some(self.hide_bars_on_scroll).filter(|on| !on),
             native_frame: Some(self.native_frame).filter(|native| *native),
             app_icon: self.app_icon.clone(),
             translucent: Some(self.translucent).filter(|on| *on),
@@ -726,6 +734,7 @@ impl Appearance {
         self.quick_action = settings.quick_action.clone().unwrap_or_else(|| QUICK_ACTION.to_string());
         self.floating_nav = settings.floating_nav.unwrap_or(true);
         self.quick_font_size = settings.quick_font_size.unwrap_or(false);
+        self.hide_bars_on_scroll = settings.hide_bars_on_scroll.unwrap_or(true);
         let mut read = |folder: &str, name: &str| -> Option<Sheet> {
             let path = sheet_path(root, folder, name);
             match io::read_text(access, &path, pyrite_style::parse::MAX_CSS_BYTES) {

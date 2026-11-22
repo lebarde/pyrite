@@ -5100,3 +5100,15 @@ msgstr "Letra-tamainaren doikuntza azkarra"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+gurpila edo bi hatzekin atximurtzeak ohar baten gainean testuaren tamaina aldatzen du"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Txandakatu pantaila osoa korritzean"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Pantaila osoa korritzean"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Telefonoan, barrak ezkutatu egiten dira oharra behera korritzean, eta itzuli gora korritzean"

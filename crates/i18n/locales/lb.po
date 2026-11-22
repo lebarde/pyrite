@@ -5103,3 +5103,15 @@ msgstr "Séier Schrëftgréisst-Upassung"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+Maisrad oder mat zwee Fanger zesummezéien iwwer enger Notiz ännert d'Textgréisst"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Vollbild beim Scrollen un/aus"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Vollbild beim Scrollen"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Op engem Telefon verstoppe sech d'Leeschten, wann d'Notiz erof scrollt, a kommen zréck, wann se erop scrollt"

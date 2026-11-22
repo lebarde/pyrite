@@ -5098,3 +5098,15 @@ msgstr "Snabb justering av textstorlek"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+hjul, eller nyp med två fingrar, över en anteckning ändrar textens storlek"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Växla helskärm vid rullning"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Helskärm vid rullning"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "På en telefon döljs fälten när anteckningen rullas nedåt och kommer tillbaka när den rullas uppåt"

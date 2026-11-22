@@ -5098,3 +5098,15 @@ msgstr "Տառաչափի արագ կարգավորում"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+անիվը կամ երկու մատով սեղմելը նշման վրա փոխում է տեքստի չափը"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Փոխարկել ամբողջ էկրանը ոլորելիս"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Ամբողջ էկրան ոլորելիս"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Հեռախոսում գոտիները թաքնվում են, երբ նշումը ոլորվում է ներքև, և վերադառնում, երբ ոլորվում է վերև"

@@ -5078,3 +5078,15 @@ msgstr "글꼴 크기 빠른 조정"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "노트 위에서 Ctrl+휠 또는 두 손가락 핀치로 글자 크기를 바꿉니다"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "스크롤 시 전체 화면 전환"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "스크롤 시 전체 화면"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "휴대폰에서 노트를 아래로 스크롤하면 막대가 숨고, 위로 스크롤하면 돌아옵니다"

@@ -5120,3 +5120,15 @@ msgstr "Addasu maint ffont yn gyflym"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Mae Ctrl+olwyn, neu binsio â dau fys, dros nodyn yn newid maint ei destun"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Toglo sgrin lawn wrth sgrolio"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Sgrin lawn wrth sgrolio"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Ar ffôn, mae'r barrau'n cuddio wrth i'r nodyn sgrolio i lawr, ac yn dychwelyd wrth iddo sgrolio i fyny"

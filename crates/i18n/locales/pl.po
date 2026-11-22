@@ -5101,3 +5101,15 @@ msgstr "Szybka zmiana rozmiaru czcionki"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+kółko lub uszczypnięcie dwoma palcami nad notatką zmienia rozmiar tekstu"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Przełącz pełny ekran podczas przewijania"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Pełny ekran podczas przewijania"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Na telefonie paski chowają się, gdy notatka przewija się w dół, i wracają, gdy przewija się w górę"

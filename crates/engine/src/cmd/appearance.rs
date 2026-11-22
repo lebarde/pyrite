@@ -403,6 +403,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("on a phone, the navigation buttons (back, forward, Quick Switcher, new tab, the tabs, the ribbon's menu) float over the note, hidden while the keyboard shows; off, they sit in a bar at the bottom")
             .example(r#"{"value": false}"#)
             .keeps_document(),
+        CommandSpec::new("appearance.toggleFullScreenOnScroll", "Toggle Full Screen on Scroll", "Settings › Toolbars", toggle_bars_on_scroll)
+            .note("on a phone, the title bar, the navigation and the status bar hide while the note scrolls down, and come back when it scrolls up or reaches its top")
+            .example(r#"{"value": false}"#)
+            .keeps_document(),
         CommandSpec::new("appearance.setQuickAction", "Configure Quick Action", "Settings › Toolbars", set_quick_action)
             .shows(Shows::SettingsAt("quickAction"))
             .note("what pulling the note down from its top runs, on a touch screen (the command palette at first): `command`, a command the palette offers that needs nothing more, or asks for it. Without `command`, the answer only; the window opens the settings at it")
@@ -566,6 +570,11 @@ fn set_mobile_toolbar(s: &mut Session, v: SetCommands) -> CmdResult {
 fn toggle_quick_font_size(s: &mut Session, v: Toggle) -> CmdResult {
     s.appearance.quick_font_size = v.value.unwrap_or(!s.appearance.quick_font_size);
     done(s, json!({"quickFontSize": s.appearance.quick_font_size}))
+}
+
+fn toggle_bars_on_scroll(s: &mut Session, v: Toggle) -> CmdResult {
+    s.appearance.hide_bars_on_scroll = v.value.unwrap_or(!s.appearance.hide_bars_on_scroll);
+    done(s, json!({"fullScreenOnScroll": s.appearance.hide_bars_on_scroll}))
 }
 
 fn toggle_floating_nav(s: &mut Session, v: Toggle) -> CmdResult {

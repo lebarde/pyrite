@@ -5198,3 +5198,15 @@ msgstr "Regolazione rapida della dimensione del carattere"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+rotellina, o pizzicare con due dita, su una nota cambia la dimensione del testo"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Attiva/disattiva schermo intero durante lo scorrimento"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Schermo intero durante lo scorrimento"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Su un telefono, le barre si nascondono quando la nota scorre verso il basso e tornano quando scorre verso l'alto"

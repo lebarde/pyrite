@@ -5077,3 +5077,15 @@ msgstr "快速调整字号"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "在笔记上按 Ctrl+滚轮，或双指捏合，可更改其文字大小"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "切换滚动时全屏"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "滚动时全屏"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "在手机上，笔记向下滚动时各栏隐藏，向上滚动时重新出现"

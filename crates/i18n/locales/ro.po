@@ -5103,3 +5103,15 @@ msgstr "Ajustare rapidă a mărimii fontului"
 #: crates/ui
 msgid "Ctrl+wheel, or two fingers pinched, over a note change its text's size"
 msgstr "Ctrl+rotiță sau ciupirea cu două degete deasupra unei note schimbă mărimea textului"
+
+#: crates/ui
+msgid "Toggle Full Screen on Scroll"
+msgstr "Comută ecranul complet la derulare"
+
+#: crates/ui
+msgid "Full screen on scroll"
+msgstr "Ecran complet la derulare"
+
+#: crates/ui
+msgid "On a phone, the bars hide while the note scrolls down, and come back when it scrolls up"
+msgstr "Pe un telefon, barele se ascund când nota se derulează în jos și revin când se derulează în sus"

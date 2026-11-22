@@ -24,14 +24,27 @@ pub(crate) struct PaneAsks {
     pub(crate) resize: Option<(Vec<usize>, Vec<f64>)>,
 }
 /// What an empty tab offers: each action's label, its command's shortcut named as everywhere
-/// else (Ctrl+N, or ⌘N on macOS; none for a `finger`, which has no keyboard), its command.
-pub(crate) fn empty_tab_actions(s: &Session, finger: bool) -> [(&'static str, String, &'static str); 3] {
-    [("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")].map(
-        |(label, id)| {
+/// else (Ctrl+N, or ⌘N on macOS; none for a `finger`, which has no keyboard), its command. As
+/// Obsidian 1.15.1: a new note, Go to file and Close; on a touch screen (#35, M36), a new note,
+/// base or canvas and Go to file (a tab closes from the tab list).
+pub(crate) fn empty_tab_actions(s: &Session, finger: bool) -> Vec<(&'static str, String, &'static str)> {
+    let actions: &[(&str, &str)] = if finger {
+        &[
+            ("Create new note", "file.new"),
+            ("New Base", "bases.new"),
+            ("New Canvas", "canvas.new"),
+            ("Go to file", "nav.quickSwitcher"),
+        ]
+    } else {
+        &[("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")]
+    };
+    actions
+        .iter()
+        .map(|&(label, id)| {
             let key = if finger { "" } else { s.registry().get(id).map(|c| s.shortcut(c)).unwrap_or_default() };
             (label, if key.is_empty() { String::new() } else { crate::bars::key_label(key) }, id)
-        },
-    )
+        })
+        .collect()
 }
 
 impl App {

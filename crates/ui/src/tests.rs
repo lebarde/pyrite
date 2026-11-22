@@ -1229,7 +1229,8 @@ fn tabs_open_switch_and_close_from_the_window() {
     assert_eq!(tab_titles(&h), ["A", "B", "New tab"]);
     h.get_by_label("No file is open");
     // Its shortcuts are the commands' own, named as the status bar names them.
-    let keys = crate::panes::empty_tab_actions(&h.state().session, false).map(|(_, key, _)| key);
+    let keys: Vec<String> =
+        crate::panes::empty_tab_actions(&h.state().session, false).into_iter().map(|(_, key, _)| key).collect();
     assert_eq!(keys, ["Mod+N", "Mod+O", "Mod+W"].map(crate::bars::key_label));
     assert!(!keys[0].contains("Mod"), "{keys:?}");
     h.event(egui::Event::Text("typed".into()));
@@ -5421,6 +5422,9 @@ fn a_touch_screen_shows_no_shortcuts() {
     assert!(h.query_by_label_contains("Commands").is_none());
     let session = &h.state().session;
     assert!(crate::panes::empty_tab_actions(session, true).iter().all(|(_, key, _)| key.is_empty()));
+    // A touch screen's, as Obsidian's on a phone (#35, M36): a new note, base or canvas.
+    let ids: Vec<_> = crate::panes::empty_tab_actions(session, true).into_iter().map(|(_, _, id)| id).collect();
+    assert_eq!(ids, ["file.new", "bases.new", "canvas.new", "nav.quickSwitcher"]);
     assert!(crate::panes::empty_tab_actions(session, false).iter().any(|(_, key, _)| !key.is_empty()));
     let _ = std::fs::remove_dir_all(&dir);
     let _ =

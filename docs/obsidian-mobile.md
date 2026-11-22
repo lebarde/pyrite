@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M3, M4, M6, M15 and M42 (the owner's request) done, M2 under way (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M3, M4, M6, M15, M36 and M42 (the owner's request) done, M2 under way (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -47,7 +47,7 @@ Status: open unless said.
 | M33 | File recovery | 5 min / 7 days, [View], Clear history | check "clear" | S | 3 |
 | M34 | Note composer template | `{{content}}`, `{{fromTitle}}`, `{{newTitle}}`, `{{date:…}}`; Confirm merge ✓ | template not done | S | 3 |
 | M35 | Manage vaults | Create: name + *Device storage* (recommended, seen by other apps) or *App storage*; open a folder as vault; set up Sync | one fixed vault | M | 1 |
-| M36 | Empty tab | New note, New base, New canvas, "Go to file" | shortcuts hidden by touch | S | 2 |
+| M36 | Empty tab | New note, New base, New canvas, "Go to file" | done (2026-11-22): on a touch screen, an empty tab offers a new note, a new base, a new canvas and Go to file, without shortcuts (a computer's: a new note, Go to file, Close, with them) | S | done |
 | M37 | Graph time-lapse | Obsidian has it: a command and an *Animate* button | the inventory called it beyond Obsidian: corrected | S (doc) | done |
 | M38 | Slow startup alert | General › Advanced (off) | absent | S | 3 |
 | M39 | Deleted files on mobile | `.trash` (default) / Delete permanently | hide "system trash" on Android | S | 3 |

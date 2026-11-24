@@ -31,7 +31,7 @@
               src = fs.toSource {
                 root = ./.;
                 fileset = fs.unions [
-                  ./Cargo.toml ./Cargo.lock ./.cargo ./crates ./apps ./xtask ./assets ./packaging
+                  ./Cargo.toml ./Cargo.lock ./CHANGELOG.md ./.cargo ./crates ./apps ./xtask ./assets ./packaging
                 ];
               };
               strictDeps = true;

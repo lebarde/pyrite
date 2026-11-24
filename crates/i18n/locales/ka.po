@@ -5235,3 +5235,63 @@ msgstr "დაშვება…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "ახლა არა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "ახალი საცავის შექმნა…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "ახალი საცავის შექმნა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "საცავის სახელი"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "ჩემი საცავი"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "მდებარეობა"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "საქაღალდე არ არის არჩეული"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "საცავის ამრჩევში მითითებული საქაღალდე: სხვის ასარჩევად — უკან."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "მოწყობილობის მეხსიერება"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "აპის მეხსიერება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "რეკომენდებულია: მას სხვა აპებიც ხედავს (ფაილების მენეჯერი, სინქრონიზაციის აპი)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "მას მხოლოდ Pyrite ხედავს და მასთან ერთად იშლება."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite ქმნის საქაღალდეს {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "უკან"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "ჯერ Android-მა Pyrite-ს ყველა ფაილზე წვდომა უნდა მისცეს: ჩართეთ ის გახსნილ პარამეტრში, შემდეგ დაბრუნდით და შექმენით საცავი."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "ახალი საცავის შექმნა"

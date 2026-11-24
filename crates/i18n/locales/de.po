@@ -5343,3 +5343,63 @@ msgstr "Erlauben…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Nicht jetzt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Neuen Tresor erstellen…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Neuen Tresor erstellen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Name des Tresors"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mein Tresor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Speicherort"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Kein Ordner gewählt"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Der in der Tresorauswahl genannte Ordner: Zurück, um einen anderen zu wählen."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Gerätespeicher"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "App-Speicher"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Empfohlen: auch andere Apps sehen ihn (ein Dateimanager, eine Sync-App)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Nur für Pyrite sichtbar und mit ihm gelöscht."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite erstellt den Ordner {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Zurück"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android muss Pyrite erst den Zugriff auf alle Dateien erlauben: aktiviere ihn in der Einstellung, die sich öffnet, und komm dann zurück, um den Tresor zu erstellen."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Neuen Tresor erstellen"

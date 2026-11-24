@@ -153,6 +153,46 @@ pub(crate) struct Picker {
     /// Put the caret at the input's end (after a completion).
     caret_to_end: bool,
     error: Option<String>,
+    /// Create new vault, asked from the picker: the picker waits under it.
+    new_vault: Option<NewVault>,
+}
+
+/// Create new vault (#35, M35, as Obsidian's): its name, and where it goes.
+#[derive(Default)]
+struct NewVault {
+    name: String,
+    /// The place chosen among the app's ([`App::vault_places`]).
+    place: usize,
+    /// Where it goes when the app offers no places: the folder the picker was at.
+    folder: Option<String>,
+    focused: bool,
+    error: Option<String>,
+}
+
+/// Where a phone keeps a new vault (the app says which folders: [`App::vault_places`]).
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(crate) enum VaultPlace {
+    /// The device's shared storage (Documents): other apps see it, the app needs the access to
+    /// all files.
+    Device,
+    /// The app's own folder: no access to ask, gone with the app.
+    App,
+}
+
+impl VaultPlace {
+    fn name(self) -> &'static str {
+        match self {
+            VaultPlace::Device => "Device storage",
+            VaultPlace::App => "App storage",
+        }
+    }
+
+    fn about(self) -> &'static str {
+        match self {
+            VaultPlace::Device => "Recommended: other apps see it too (a file manager, a sync app).",
+            VaultPlace::App => "Seen by Pyrite alone, and deleted with it.",
+        }
+    }
 }
 
 impl Picker {
@@ -168,7 +208,7 @@ impl Picker {
             (Some(s), _) => format!("{}{sep}", s.display()).replace(&format!("{sep}{sep}"), &sep.to_string()),
             (None, _) => format!("~{sep}"),
         };
-        Picker { input, answer: None, selected: 0, focused: false, caret_to_end: true, error: None }
+        Picker { input, answer: None, selected: 0, focused: false, caret_to_end: true, error: None, new_vault: None }
     }
 
     /// What Enter opens: the folder chosen in the list when a name is being typed after the
@@ -746,6 +786,12 @@ impl App {
     /// vaults opened lately come first; the system's dialog is offered when there is one.
     pub(crate) fn picker(&mut self, ctx: &egui::Context) {
         let Some(mut p) = self.picker.take() else { return };
+        if p.new_vault.is_some() {
+            if self.new_vault_dialog(ctx, &mut p) {
+                self.picker = Some(p);
+            }
+            return;
+        }
         // The keys the picker uses, before the field sees them.
         let [close, enter, tab, up, down] = [Key::Escape, Key::Enter, Key::Tab, Key::ArrowUp, Key::ArrowDown]
             .map(|k| ctx.input_mut(|i| i.consume_key(Modifiers::NONE, k)));
@@ -781,6 +827,10 @@ impl App {
                     folder_list(ui, &mut p, &answer, &matches, up || down, &mut chosen);
                     ui.separator();
                     picker_buttons(ui, &p, &answer, &matches, dialog, &mut chosen);
+                    ui.separator();
+                    if ui.button(tr("Create new vault…")).clicked() {
+                        chosen.create = true;
+                    }
                 })
             });
         if chosen.system
@@ -793,6 +843,12 @@ impl App {
             });
             self.picking = Some(rx);
             ctx.request_repaint();
+        }
+        if chosen.create {
+            // Without places of the app's, it goes in the folder the field names.
+            let exists = answer.get("dirExists").and_then(Value::as_bool) == Some(true);
+            let folder = answer.get("dir").and_then(Value::as_str).filter(|_| exists).map(String::from);
+            p.new_vault = Some(NewVault { folder, ..Default::default() });
         }
         if let Some(path) = chosen.forget {
             self.run("vault.forget", json!({"path": path}));
@@ -807,6 +863,97 @@ impl App {
         if !close {
             self.picker = Some(p);
         }
+    }
+
+    /// Create new vault: its name, where it goes (the app's places, else the folder the picker
+    /// was at), then Create (Enter) or Back (Escape, to the picker). Whether the picker stays.
+    fn new_vault_dialog(&mut self, ctx: &egui::Context, p: &mut Picker) -> bool {
+        let Some(mut form) = p.new_vault.take() else { return true };
+        let [mut back, mut create] =
+            [Key::Escape, Key::Enter].map(|k| ctx.input_mut(|i| i.consume_key(Modifiers::NONE, k)));
+        let places = self.vault_places.clone();
+        let parent = places.get(form.place).map(|(_, path)| path.display().to_string()).or_else(|| form.folder.clone());
+        let name = form.name.trim().to_string();
+        let ready = !name.is_empty() && parent.is_some();
+        egui::Window::new(tr("Create new vault"))
+            .id(egui::Id::new("new-vault"))
+            .collapsible(false)
+            .resizable(false)
+            .default_width(520.0)
+            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.strong(tr("Vault name"));
+                    let field = ui.add(
+                        crate::mirror::field(egui::TextEdit::singleline(&mut form.name))
+                            .hint_text(tr("My vault"))
+                            .desired_width(f32::INFINITY),
+                    );
+                    if !std::mem::replace(&mut form.focused, true) {
+                        field.request_focus();
+                    }
+                    if field.changed() {
+                        form.error = None;
+                    }
+                    ui.add_space(6.0);
+                    ui.strong(tr("Location"));
+                    if places.is_empty() {
+                        ui.monospace(parent.as_deref().unwrap_or(tr("No folder chosen")));
+                        ui.label(
+                            egui::RichText::new(tr("The folder named in the vault picker: Back to choose another."))
+                                .small()
+                                .weak(),
+                        );
+                    }
+                    for (i, (place, path)) in places.iter().enumerate() {
+                        if ui.radio_value(&mut form.place, i, tr(place.name())).changed() {
+                            form.error = None;
+                        }
+                        ui.indent(("new-vault-place", i), |ui| {
+                            ui.label(egui::RichText::new(tr(place.about())).small().weak());
+                            ui.label(egui::RichText::new(path.display().to_string()).small().weak().monospace());
+                        });
+                    }
+                    if let (Some(parent), false) = (&parent, name.is_empty()) {
+                        let made = std::path::Path::new(parent).join(&name);
+                        ui.add_space(6.0);
+                        ui.label(fill(tr("Pyrite creates the folder {path}."), &[("path", &made.display())]));
+                    }
+                    if let Some(e) = &form.error {
+                        ui.colored_label(ui.visuals().error_fg_color, e);
+                    }
+                    ui.separator();
+                    ui.horizontal(|ui| {
+                        if ui.add_enabled(ready, egui::Button::new(tr("Create"))).clicked() {
+                            create = true;
+                        }
+                        if ui.button(tr("Back")).clicked() {
+                            back = true;
+                        }
+                    });
+                })
+            });
+        if back {
+            return true;
+        }
+        if create && let (Some(parent), true) = (parent, ready) {
+            let needs_access = places.get(form.place).is_some_and(|(place, _)| *place == VaultPlace::Device)
+                && self.files_access.granted == Some(false);
+            if needs_access {
+                self.files_access.asked = true;
+                form.error = Some(
+                    tr("Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault.")
+                        .into(),
+                );
+            } else {
+                match self.run_with("vault.create", json!({"name": name, "parent": parent})) {
+                    Ok(_) => return false,
+                    Err(e) => form.error = Some(e.to_string()),
+                }
+            }
+        }
+        p.new_vault = Some(form);
+        true
     }
 
     /// `vault.completeFolder`'s answer for what is typed, asked again when that changed.
@@ -847,6 +994,8 @@ struct PickerChoice {
     forget: Option<String>,
     /// Open the system's dialog.
     system: bool,
+    /// Create new vault.
+    create: bool,
 }
 
 /// The vaults opened lately, when there are any.

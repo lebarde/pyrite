@@ -5242,3 +5242,63 @@ msgstr "Дозволи…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Не сада"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Направи нови трезор…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Направи нови трезор"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Назив трезора"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Мој трезор"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Локација"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Није изабрана фасцикла"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Фасцикла наведена у бирачу трезора: Назад за избор друге."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Складиште уређаја"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Складиште апликације"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Препоручено: виде га и друге апликације (менаџер датотека, апликација за синхронизацију)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Види га само Pyrite и брише се с њим."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite прави фасциклу {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Назад"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android прво мора да дозволи Pyrite-у приступ свим датотекама: укључите га у подешавању које се отвори, па се вратите и направите трезор."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Направи нови трезор"

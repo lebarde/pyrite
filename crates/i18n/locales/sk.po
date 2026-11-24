@@ -5241,3 +5241,63 @@ msgstr "Povoliť…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Teraz nie"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Vytvoriť nový trezor…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Vytvoriť nový trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Názov trezoru"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Môj trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Umiestnenie"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nie je vybraný žiadny priečinok"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Priečinok zadaný vo výbere trezoru: Späť na výber iného."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Úložisko zariadenia"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Úložisko aplikácie"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Odporúčané: vidia ho aj iné aplikácie (správca súborov, synchronizačná aplikácia)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Vidí ho len Pyrite a odstráni sa s ním."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite vytvorí priečinok {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Späť"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android musí Pyrite najprv povoliť prístup ku všetkým súborom: zapnite ho v nastavení, ktoré sa otvorí, a potom sa vráťte vytvoriť trezor."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Vytvoriť nový trezor"

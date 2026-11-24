@@ -5240,3 +5240,63 @@ msgstr "Toestaan…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Niet nu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Nieuwe kluis maken…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Nieuwe kluis maken"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Naam van de kluis"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mijn kluis"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Locatie"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Geen map gekozen"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "De map uit de kluiskiezer: Terug om een andere te kiezen."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Apparaatopslag"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "App-opslag"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Aanbevolen: ook andere apps zien hem (een bestandsbeheerder, een sync-app)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Alleen door Pyrite gezien, en met Pyrite verwijderd."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite maakt de map {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Terug"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android moet Pyrite eerst toegang tot alle bestanden geven: zet die aan in de instelling die opent en kom dan terug om de kluis te maken."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Nieuwe kluis maken"

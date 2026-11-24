@@ -5217,3 +5217,63 @@ msgstr "允許…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "稍後再說"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "新增儲存庫…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "新增儲存庫"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "儲存庫名稱"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "我的儲存庫"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "位置"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "未選擇資料夾"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "儲存庫選擇器中指定的資料夾：按「返回」可另選。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "裝置儲存空間"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "應用程式儲存空間"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "建議：其他應用程式（檔案管理員、同步應用程式）也看得到。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "只有 Pyrite 看得到，並隨之一併刪除。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite 將建立資料夾 {path}。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "返回"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android 須先允許 Pyrite 存取所有檔案：在開啟的設定中開啟，然後返回建立儲存庫。"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "新增儲存庫"

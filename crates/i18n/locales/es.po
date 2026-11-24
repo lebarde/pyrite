@@ -5337,3 +5337,63 @@ msgstr "Permitir…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ahora no"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Crear bóveda nueva…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Crear bóveda nueva"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nombre de la bóveda"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mi bóveda"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Ubicación"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Ninguna carpeta elegida"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "La carpeta indicada en el selector de bóvedas: Atrás para elegir otra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Almacenamiento del dispositivo"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Almacenamiento de la app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recomendado: otras apps también la ven (un gestor de archivos, una app de sincronización)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Solo la ve Pyrite, y se borra con él."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite crea la carpeta {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Atrás"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android debe permitir primero que Pyrite acceda a todos los archivos: actívalo en el ajuste que se abre y vuelve para crear la bóveda."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Crear bóveda nueva"

@@ -1,11 +1,13 @@
 //! What NativeActivity can't do from Rust alone, asked of Android's Java side through JNI (the
 //! owner's decision of 2026-11-24): the access to all files, for a vault in the device's
-//! storage (#35, M35), as Obsidian asks for one.
+//! storage (#35, M35), as Obsidian asks for one, and where that storage keeps documents.
 //!
 //! The `jni` crate does the calls, checked against their signatures; the one `unsafe` here
 //! takes the activity Android handed over as a Java object ([`with_activity`]).
 
-use jni::objects::{JObject, JValue};
+use std::path::PathBuf;
+
+use jni::objects::{JObject, JString, JValue};
 use jni::{Env, JavaVM, jni_sig, jni_str};
 use winit::platform::android::activity::AndroidApp;
 
@@ -73,7 +75,7 @@ pub fn ask_all_files_access(app: &AndroidApp) {
     let asked = with_activity(app, |env, activity| {
         if sdk(env)? >= ANDROID_11 {
             let name = env.call_method(activity, jni_str!("getPackageName"), jni_sig!(() -> JString), &[])?.l()?;
-            let name = env.cast_local::<jni::objects::JString>(name)?.try_to_string(env)?;
+            let name = env.cast_local::<JString>(name)?.try_to_string(env)?;
             let action = env.new_string("android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION")?;
             let package = env.new_string(format!("package:{name}"))?;
             let uri = env
@@ -110,4 +112,25 @@ pub fn ask_all_files_access(app: &AndroidApp) {
     if let Err(e) = asked {
         log::error!("couldn't ask for the access to all files: {e}");
     }
+}
+
+/// The device's shared folder for documents (`Documents`, where Obsidian puts a vault in the
+/// device's storage), if Android names one.
+pub fn documents_folder(app: &AndroidApp) -> Option<PathBuf> {
+    let found = with_activity(app, |env, _| {
+        let kind = env
+            .get_static_field(jni_str!("android/os/Environment"), jni_str!("DIRECTORY_DOCUMENTS"), jni_sig!(JString))?
+            .l()?;
+        let dir = env
+            .call_static_method(
+                jni_str!("android/os/Environment"),
+                jni_str!("getExternalStoragePublicDirectory"),
+                jni_sig!((kind: JString) -> java.io.File),
+                &[JValue::Object(&kind)],
+            )?
+            .l()?;
+        let path = env.call_method(&dir, jni_str!("getAbsolutePath"), jni_sig!(() -> JString), &[])?.l()?;
+        env.cast_local::<JString>(path)?.try_to_string(env)
+    });
+    found.map(PathBuf::from).map_err(|e| log::error!("couldn't find the documents folder: {e}")).ok()
 }

@@ -5242,3 +5242,63 @@ msgstr "Atļaut…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ne tagad"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Izveidot jaunu glabātuvi…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Izveidot jaunu glabātuvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Glabātuves nosaukums"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mana glabātuve"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Atrašanās vieta"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Mape nav izvēlēta"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Glabātuves atlasītājā norādītā mape: Atpakaļ, lai izvēlētos citu."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Ierīces krātuve"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Lietotnes krātuve"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Ieteicams: to redz arī citas lietotnes (failu pārvaldnieks, sinhronizācijas lietotne)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Redz tikai Pyrite, un tā tiek dzēsta kopā ar to."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite izveido mapi {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Atpakaļ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android vispirms jāļauj Pyrite piekļūt visiem failiem: ieslēdziet to iestatījumā, kas atveras, tad atgriezieties un izveidojiet glabātuvi."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Izveidot jaunu glabātuvi"

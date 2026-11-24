@@ -5218,3 +5218,63 @@ msgstr "허용…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "나중에"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "새 보관함 만들기…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "새 보관함 만들기"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "보관함 이름"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "내 보관함"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "위치"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "선택한 폴더 없음"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "보관함 선택기에 적힌 폴더: 다른 폴더를 고르려면 뒤로."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "기기 저장공간"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "앱 저장공간"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "권장: 다른 앱(파일 관리자, 동기화 앱)에서도 볼 수 있습니다."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Pyrite만 볼 수 있고, Pyrite와 함께 삭제됩니다."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite가 {path} 폴더를 만듭니다."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "뒤로"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "먼저 Android가 Pyrite에 모든 파일 접근을 허용해야 합니다. 열리는 설정에서 켠 뒤 돌아와 보관함을 만드세요."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "새 보관함 만들기"

@@ -5246,3 +5246,63 @@ msgstr "سماح…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "ليس الآن"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "إنشاء خزانة جديدة…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "إنشاء خزانة جديدة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "اسم الخزانة"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "خزانتي"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "الموقع"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "لم يُختر أي مجلد"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "المجلد المحدد في منتقي الخزائن: رجوع لاختيار مجلد آخر."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "مساحة تخزين الجهاز"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "مساحة تخزين التطبيق"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "موصى به: تراها التطبيقات الأخرى أيضًا (مدير ملفات، تطبيق مزامنة)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "لا يراها إلا Pyrite، وتُحذف معه."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "ينشئ Pyrite المجلد {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "رجوع"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "يجب أن يسمح Android أولًا لـ Pyrite بالوصول إلى جميع الملفات: فعّل ذلك في الإعداد الذي يُفتح، ثم عُد لإنشاء الخزانة."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "إنشاء خزانة جديدة"

@@ -5238,3 +5238,63 @@ msgstr "Թույլատրել…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ոչ հիմա"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Ստեղծել նոր պահոց…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Ստեղծել նոր պահոց"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Պահոցի անունը"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Իմ պահոցը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Տեղը"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Թղթապանակ ընտրված չէ"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Պահոցի ընտրիչում նշված թղթապանակը. Հետ՝ այլ մեկն ընտրելու համար։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Սարքի հիշողություն"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Հավելվածի հիշողություն"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Խորհուրդ է տրվում. այն տեսնում են նաև այլ հավելվածներ (ֆայլերի կառավարիչ, համաժամեցման հավելված)։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Տեսնում է միայն Pyrite-ը և ջնջվում է նրա հետ։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite-ը ստեղծում է {path} թղթապանակը։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Հետ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Նախ Android-ը պետք է Pyrite-ին թույլ տա մուտք գործել բոլոր ֆայլեր. միացրեք այն բացվող կարգավորումում, ապա վերադարձեք և ստեղծեք պահոցը։"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Ստեղծել նոր պահոց"

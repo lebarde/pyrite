@@ -5238,3 +5238,63 @@ msgstr "Leyfa…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ekki núna"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Búa til nýja hvelfingu…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Búa til nýja hvelfingu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Heiti hvelfingar"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Hvelfingin mín"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Staðsetning"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Engin mappa valin"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Mappan sem tilgreind er í hvelfingavalinu: Til baka til að velja aðra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Geymsla tækisins"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Geymsla forritsins"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Mælt með: önnur forrit sjá hana líka (skráastjóri, samstillingarforrit)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Aðeins Pyrite sér hana, og henni er eytt með því."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite býr til möppuna {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Til baka"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android þarf fyrst að leyfa Pyrite aðgang að öllum skrám: kveiktu á því í stillingunni sem opnast og komdu svo aftur til að búa til hvelfinguna."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Búa til nýja hvelfingu"

@@ -5231,3 +5231,63 @@ msgstr "Izinkan…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Nanti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Buat brankas baru…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Buat brankas baru"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nama brankas"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Brankas saya"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Lokasi"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Belum ada folder dipilih"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Folder yang disebut di pemilih brankas: Kembali untuk memilih yang lain."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Penyimpanan perangkat"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Penyimpanan aplikasi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Disarankan: aplikasi lain juga melihatnya (pengelola file, aplikasi sinkronisasi)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Hanya dilihat oleh Pyrite, dan dihapus bersamanya."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite membuat folder {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Kembali"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android harus lebih dulu mengizinkan Pyrite mengakses semua file: aktifkan di setelan yang terbuka, lalu kembali untuk membuat brankas."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Buat brankas baru"

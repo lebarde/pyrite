@@ -1251,3 +1251,32 @@ fn a_translucent_window_shows_through_its_panels() {
     assert_eq!(alpha(&t), opaque);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// #35, M35 (Obsidian's Create new vault): a name and the folder it goes in; the vault's folder
+/// is made, a vault (its settings folder), opened and remembered. A name already there, empty,
+/// hidden or with a separator is refused, and nothing is made.
+#[test]
+fn a_new_vault_is_made_where_asked_and_opened() {
+    let dir = std::env::temp_dir().join(format!("pyrite-behavior-create-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    // `Documents` missing: made too.
+    let parent = dir.join("Documents");
+    let r = s.run("vault.create", &json!({"name": " Projets ", "parent": parent.to_str().unwrap()})).unwrap();
+    let made = parent.join("Projets");
+    assert!(made.join(".pyrite").is_dir(), "a vault, in a folder made for it");
+    assert_eq!(r["created"], json!(made));
+    assert_eq!(s.vault_root.as_deref(), Some(made.as_path()), "opened");
+    s.run("file.new", &json!({})).unwrap();
+    for name in ["Projets", "", "  ", ".cache", "a/b", "a:b"] {
+        let asked = json!({"name": name, "parent": parent.to_str().unwrap()});
+        assert!(s.run("vault.create", &asked).is_err(), "{name:?} refused");
+    }
+    assert!(s.run("vault.create", &json!({"name": "x", "parent": "relative"})).is_err());
+    let mut made_now: Vec<_> = std::fs::read_dir(&parent).unwrap().map(|e| e.unwrap().file_name()).collect();
+    made_now.sort();
+    assert_eq!(made_now, ["Projets"], "nothing else made");
+    let _ = std::fs::remove_dir_all(&dir);
+}

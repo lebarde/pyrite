@@ -6665,3 +6665,72 @@ fn the_palette_over_a_touched_note_alone_asks_for_the_keyboard() {
     );
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Create new vault (#35, M35, as Obsidian's): on a computer, from the vault picker, in the
+/// folder it names; the name typed, the window says which folder it makes; Enter makes the
+/// vault and opens it. Escape goes back to the picker.
+#[test]
+fn a_new_vault_is_created_from_the_picker() {
+    let (dir, s) = vault("new-vault");
+    let mut h = harness(s);
+    h.state_mut().browse(Some(dir.display().to_string()));
+    h.run();
+    h.get_by_label("Create new vault…").click();
+    h.run();
+    h.get_by_label("Create new vault");
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.query_by_label("Create new vault").is_none() && h.query_by_label("Open a vault").is_some(), "back");
+    h.get_by_label("Create new vault…").click();
+    h.run();
+    h.event(egui::Event::Text("Projets".into()));
+    h.run();
+    let made = dir.canonicalize().unwrap().join("Projets");
+    h.get_by_label(&format!("Pyrite creates the folder {}.", made.display()));
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().picker.is_none(), "done");
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(made.as_path()));
+    assert!(made.join(".pyrite").is_dir());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// On a phone, a new vault goes in the device's storage (recommended) or the app's own folder.
+/// The device's needs the access to all files: without it, Create asks for it and makes
+/// nothing; the app's folder needs none.
+#[test]
+fn a_phones_new_vault_goes_in_its_device_or_app_storage() {
+    let (dir, s) = vault("new-vault-phone");
+    let (device, own) = (dir.join("Documents"), dir.join("own"));
+    std::fs::create_dir_all(&own).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s)
+            .touch_screen()
+            .own_folders(vec![own.clone(), dir.clone()])
+            .vault_places(Some(device.clone()), Some(own.clone())),
+    );
+    h.state_mut().files_access_granted(false);
+    h.state_mut().browse(None);
+    h.run();
+    h.get_by_label("Create new vault…").click();
+    h.run();
+    h.event(egui::Event::Text("Carnet".into()));
+    h.run();
+    h.get_by_label("Device storage");
+    h.get_by_label("Create").click();
+    h.run();
+    assert!(h.state_mut().take_files_access_request(), "the access asked");
+    assert!(!device.exists(), "nothing made");
+    h.get_by_label("App storage").click();
+    h.run();
+    h.get_by_label("Create").click();
+    h.run();
+    let made = own.canonicalize().unwrap().join("Carnet");
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(made.as_path()));
+    let _ = std::fs::remove_dir_all(&dir);
+}

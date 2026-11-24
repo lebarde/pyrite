@@ -203,6 +203,17 @@ params! {
 }
 
 params! {
+    pub struct NewVault {
+        /// The vault's name: its folder's.
+        name: String,
+        /// The folder it goes in (created when missing).
+        parent: FilePath,
+        /// Give up new notes with unsaved changes and no file (another vault's notes close).
+        discard: Option<bool>,
+    }
+}
+
+params! {
     pub struct Move {
         /// The file to move. Default: the open one.
         from: Option<FilePath>,
@@ -325,6 +336,10 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("vault.open", "Open Vault", "File › Vault", vault_open)
             .not_in_palette().files()
             .example(r#"{"path": "my-vault"}"#),
+        CommandSpec::new("vault.create", "Create New Vault", "File › Vault", vault_create)
+            .not_in_palette().files()
+            .note("a new folder `name` in the folder `parent`, made a vault and opened (Obsidian's Create new vault); a folder already there is an error")
+            .example(r#"{"name": "My vault", "parent": "~/Documents"}"#),
         CommandSpec::new("vault.recent", "Recent Vaults", "File › Vault", vault_recent)
             .shows(Shows::VaultPicker)
             .when(keeps_recent)
@@ -928,6 +943,50 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
     Ok(
         json!({"vault": resolved, "defaultFile": opened, "temporary": temporary, "tree": tree, "index": index, "appearance": settings.get("appearance"), "options": settings.get("options"), "remembered": remembered, "tabs": tabs}),
     )
+}
+
+/// A new vault: its folder, and its settings folder in it (so it is a vault, as the picker
+/// says), then opened.
+fn vault_create(s: &mut Session, v: NewVault) -> CmdResult {
+    let name = v.name.trim();
+    if name.is_empty() {
+        return Err(CmdError::Params("a vault needs a name".into()));
+    }
+    if name.starts_with('.') {
+        return Err(CmdError::Params("a vault's name can't start with a dot".into()));
+    }
+    if let Some(c) = crate::model::forbidden_name_char(name) {
+        return Err(CmdError::Params(format!("a name can't contain {c:?} (nor any of / \\ : * ? \" < > |)")));
+    }
+    let parent = match v.parent.strip_prefix('~') {
+        Some(rest) => io::home()
+            .ok_or_else(|| CmdError::Params("no home folder: give `parent` as an absolute path".into()))?
+            .join(rest.trim_start_matches(['/', '\\'])),
+        None => PathBuf::from(&*v.parent),
+    };
+    if !parent.is_absolute() {
+        return Err(CmdError::Params("`parent` must be an absolute path".into()));
+    }
+    let dir = parent.join(name);
+    if io::exists(&s.access, &dir) {
+        return Err(CmdError::Params(format!("{} is already there", dir.display())));
+    }
+    // The open vault's notes ready to close first: no folder made for a vault that won't open.
+    if s.vault_root.is_some() {
+        crate::cmd::workspace::ready_to_close_all(s, v.discard == Some(true))?;
+    }
+    // One level at a time: the access is checked on each (a missing folder can't be resolved).
+    if !io::exists(&s.access, &parent) {
+        io::create_folder(&s.access, &parent)?;
+    }
+    let root = io::create_folder(&s.access, &dir)?;
+    io::create_folder(&s.access, &root.join(crate::appearance::SETTINGS_DIR))?;
+    let mut answer =
+        vault_open(s, OpenVault { path: FilePath(root.display().to_string()), discard: v.discard, temporary: None })?;
+    if let Some(o) = answer.as_object_mut() {
+        o.insert("created".into(), json!(root));
+    }
+    Ok(answer)
 }
 
 /// What Default file to open names, after the tabs that came back, in a tab of its own (best

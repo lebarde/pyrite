@@ -5244,3 +5244,63 @@ msgstr "Να επιτρέπεται…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Όχι τώρα"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Δημιουργία νέου θησαυροφυλακίου…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Δημιουργία νέου θησαυροφυλακίου"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Όνομα θησαυροφυλακίου"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Το θησαυροφυλάκιό μου"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Τοποθεσία"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Δεν επιλέχθηκε φάκελος"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Ο φάκελος που ορίζεται στην επιλογή θησαυροφυλακίου: Πίσω για να επιλέξετε άλλον."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Αποθηκευτικός χώρος συσκευής"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Αποθηκευτικός χώρος εφαρμογής"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Συνιστάται: το βλέπουν και άλλες εφαρμογές (διαχείριση αρχείων, εφαρμογή συγχρονισμού)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Το βλέπει μόνο το Pyrite και διαγράφεται μαζί του."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Το Pyrite δημιουργεί τον φάκελο {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Πίσω"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Το Android πρέπει πρώτα να επιτρέψει στο Pyrite την πρόσβαση σε όλα τα αρχεία: ενεργοποιήστε τη στη ρύθμιση που ανοίγει και επιστρέψτε για να δημιουργήσετε το θησαυροφυλάκιο."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Δημιουργία νέου θησαυροφυλακίου"

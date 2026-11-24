@@ -5235,3 +5235,63 @@ msgstr "İzin ver…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Şimdi değil"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Yeni kasa oluştur…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Yeni kasa oluştur"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Kasa adı"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Kasam"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Konum"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Klasör seçilmedi"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Kasa seçicide belirtilen klasör: başka birini seçmek için Geri."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Cihaz depolama alanı"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Uygulama depolama alanı"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Önerilen: diğer uygulamalar da görür (bir dosya yöneticisi, bir eşitleme uygulaması)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Yalnızca Pyrite görür ve onunla birlikte silinir."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite {path} klasörünü oluşturur."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Geri"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android önce Pyrite'ın tüm dosyalara erişmesine izin vermeli: açılan ayarda bunu açın, sonra geri dönüp kasayı oluşturun."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Yeni kasa oluştur"

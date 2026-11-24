@@ -5219,3 +5219,63 @@ msgstr "許可…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "後で"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "新しい保管庫を作成…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "新しい保管庫を作成"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "保管庫の名前"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "マイ保管庫"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "場所"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "フォルダーが選ばれていません"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "保管庫の選択画面で指定したフォルダー：別のものを選ぶには「戻る」。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "デバイスのストレージ"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "アプリのストレージ"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "おすすめ：ほかのアプリ（ファイル管理、同期アプリ）からも見えます。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Pyrite だけが見られ、Pyrite と一緒に削除されます。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite はフォルダー {path} を作成します。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "戻る"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "まず Android が Pyrite にすべてのファイルへのアクセスを許可する必要があります。開いた設定でオンにしてから戻り、保管庫を作成してください。"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "新しい保管庫を作成"

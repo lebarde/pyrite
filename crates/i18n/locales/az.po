@@ -5234,3 +5234,63 @@ msgstr "İcazə ver…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "İndi yox"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Yeni anbar yarat…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Yeni anbar yarat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Anbarın adı"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mənim anbarım"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Yer"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Qovluq seçilməyib"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Anbar seçicisində göstərilən qovluq: başqasını seçmək üçün Geri."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Cihaz yaddaşı"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Tətbiq yaddaşı"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Tövsiyə olunur: onu digər tətbiqlər də görür (fayl meneceri, sinxronizasiya tətbiqi)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Onu yalnız Pyrite görür və onunla birlikdə silinir."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite {path} qovluğunu yaradır."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Geri"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Əvvəlcə Android Pyrite-a bütün fayllara giriş icazəsi verməlidir: açılan ayarda onu aktiv edin, sonra qayıdıb anbarı yaradın."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Yeni anbar yarat"

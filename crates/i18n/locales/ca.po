@@ -5240,3 +5240,63 @@ msgstr "Permet…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ara no"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Crea una caixa forta nova…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Crea una caixa forta nova"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nom de la caixa forta"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "La meva caixa forta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Ubicació"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Cap carpeta triada"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "La carpeta indicada al selector de caixes fortes: Enrere per triar-ne una altra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Emmagatzematge del dispositiu"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Emmagatzematge de l'app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recomanat: també la veuen altres apps (un gestor de fitxers, una app de sincronització)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Només la veu Pyrite, i s'esborra amb ell."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite crea la carpeta {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Enrere"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Primer Android ha de permetre que Pyrite accedeixi a tots els fitxers: activa-ho a l'opció que s'obre i torna per crear la caixa forta."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Crea una caixa forta nova"

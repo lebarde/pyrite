@@ -5251,3 +5251,63 @@ msgstr "Ħalli…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Mhux issa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Oħloq kaxxaforti ġdida…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Oħloq kaxxaforti ġdida"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Isem il-kaxxaforti"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Il-kaxxaforti tiegħi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Post"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "L-ebda folder magħżul"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Il-folder imsemmi fl-għażla tal-kaxxaforti: Lura biex tagħżel ieħor."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Ħażna tal-apparat"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Ħażna tal-app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Rakkomandat: apps oħra jarawha wkoll (maniġer tal-fajls, app tas-sinkronizzazzjoni)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Jaraha Pyrite biss, u titħassar miegħu."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite joħloq il-folder {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Lura"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "L-ewwel Android irid iħalli lil Pyrite jilħaq il-fajls kollha: ixgħelha fl-issettjar li jiftaħ, imbagħad erġa' lura biex toħloq il-kaxxaforti."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Oħloq kaxxaforti ġdida"

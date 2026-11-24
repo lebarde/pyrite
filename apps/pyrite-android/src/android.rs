@@ -42,7 +42,10 @@ pub fn run(android: AndroidApp) {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let drawn = Arc::new(Mutex::new(None));
             watch_the_room(activity.clone(), cc.egui_ctx.clone(), Arc::clone(&drawn));
-            let mut app = App::new(session).fonts_installed().touch_screen().own_folders(own);
+            // A new vault: in the device's Documents (recommended, as Obsidian), or the app's.
+            let places = (crate::java::documents_folder(&activity), activity.external_data_path());
+            let mut app =
+                App::new(session).fonts_installed().touch_screen().own_folders(own).vault_places(places.0, places.1);
             app.files_access_granted(crate::java::all_files_access(&activity));
             Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn }))
         }),

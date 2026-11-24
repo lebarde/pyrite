@@ -5243,3 +5243,63 @@ msgstr "Payagan…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Hindi ngayon"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Gumawa ng bagong vault…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Gumawa ng bagong vault"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Pangalan ng vault"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Ang vault ko"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Lokasyon"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Walang napiling folder"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Ang folder na nakasaad sa pumipili ng vault: Bumalik para pumili ng iba."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Storage ng device"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Storage ng app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Inirerekomenda: nakikita rin ito ng ibang app (file manager, sync app)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Pyrite lang ang nakakakita, at nabubura kasama nito."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Gagawin ng Pyrite ang folder na {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Bumalik"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Kailangan munang payagan ng Android ang Pyrite na maabot ang lahat ng file: i-on ito sa setting na magbubukas, saka bumalik para gawin ang vault."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Gumawa ng bagong vault"

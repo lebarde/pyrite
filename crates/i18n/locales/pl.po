@@ -5241,3 +5241,63 @@ msgstr "Zezwól…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Nie teraz"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Utwórz nowy sejf…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Utwórz nowy sejf"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nazwa sejfu"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mój sejf"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Lokalizacja"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nie wybrano folderu"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Folder wskazany w wyborze sejfu: Wstecz, aby wybrać inny."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Pamięć urządzenia"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Pamięć aplikacji"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Zalecane: widzą go też inne aplikacje (menedżer plików, aplikacja do synchronizacji)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Widoczny tylko dla Pyrite i usuwany razem z nim."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite tworzy folder {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Wstecz"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android musi najpierw pozwolić Pyrite na dostęp do wszystkich plików: włącz to w ustawieniu, które się otworzy, a potem wróć, aby utworzyć sejf."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Utwórz nowy sejf"

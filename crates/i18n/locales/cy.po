@@ -5260,3 +5260,63 @@ msgstr "Caniatáu…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Nid nawr"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Creu coffr newydd…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Creu coffr newydd"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Enw'r coffr"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Fy nghoffr"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Lleoliad"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Dim ffolder wedi'i dewis"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Y ffolder a enwir yn y dewisydd coffrau: Yn ôl i ddewis un arall."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Storfa'r ddyfais"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Storfa'r ap"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Argymhellir: mae apiau eraill yn ei weld hefyd (rheolwr ffeiliau, ap cysoni)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Dim ond Pyrite sy'n ei weld, ac fe'i dilëir gydag ef."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Mae Pyrite yn creu'r ffolder {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Yn ôl"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Rhaid i Android adael i Pyrite gyrraedd pob ffeil yn gyntaf: trowch hynny ymlaen yn y gosodiad sy'n agor, yna dewch yn ôl i greu'r coffr."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Creu coffr newydd"

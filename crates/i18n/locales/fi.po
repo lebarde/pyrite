@@ -5241,3 +5241,63 @@ msgstr "Salli…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ei nyt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Luo uusi holvi…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Luo uusi holvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Holvin nimi"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Oma holvi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Sijainti"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Kansiota ei ole valittu"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Holvin valitsimessa annettu kansio: Takaisin valitaksesi toisen."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Laitteen tallennustila"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Sovelluksen tallennustila"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Suositeltu: myös muut sovellukset näkevät sen (tiedostonhallinta, synkronointisovellus)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Vain Pyrite näkee sen, ja se poistetaan Pyriten mukana."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite luo kansion {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Takaisin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Androidin on ensin annettava Pyritelle pääsy kaikkiin tiedostoihin: ota se käyttöön avautuvassa asetuksessa ja palaa sitten luomaan holvi."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Luo uusi holvi"

@@ -5335,3 +5335,63 @@ msgstr "Permitir…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Agora não"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Criar novo cofre…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Criar novo cofre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nome do cofre"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Meu cofre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Local"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nenhuma pasta escolhida"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "A pasta indicada no seletor de cofres: Voltar para escolher outra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Armazenamento do dispositivo"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Armazenamento do app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recomendado: outros apps também o veem (um gerenciador de arquivos, um app de sincronização)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Visto só pelo Pyrite, e apagado com ele."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "O Pyrite cria a pasta {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Voltar"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "O Android precisa primeiro permitir que o Pyrite acesse todos os arquivos: ative isso na configuração que se abre e volte para criar o cofre."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Criar novo cofre"

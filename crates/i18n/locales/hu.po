@@ -5239,3 +5239,63 @@ msgstr "Engedélyezés…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Most nem"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Új széf létrehozása…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Új széf létrehozása"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "A széf neve"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Saját széf"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Hely"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nincs kiválasztott mappa"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "A széfválasztóban megadott mappa: Vissza egy másik választásához."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Eszköz tárhelye"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Alkalmazás tárhelye"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Ajánlott: más alkalmazások is látják (fájlkezelő, szinkronizáló alkalmazás)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Csak a Pyrite látja, és vele együtt törlődik."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "A Pyrite létrehozza a(z) {path} mappát."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Vissza"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Az Androidnak előbb engedélyeznie kell a Pyrite számára az összes fájl elérését: kapcsolja be a megnyíló beállításban, majd térjen vissza, és hozza létre a széfet."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Új széf létrehozása"

@@ -793,7 +793,7 @@ pub fn for_command(id: &str) -> &'static str {
         "workspace.closeWindow" => "x",
         "vault.recent" | "vault.openLast" => "history",
         "vault.forget" => "x",
-        "vault.newFolder" => "folder-plus",
+        "vault.newFolder" | "vault.create" => "folder-plus",
         "vault.moveFile" => "folder-move",
         "files.setUpdateLinks" => "link",
         "vault.updateMovedLinks" => "link",

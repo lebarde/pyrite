@@ -5241,3 +5241,63 @@ msgstr "Разрешаване…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Не сега"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Създаване на ново хранилище…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Създаване на ново хранилище"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Име на хранилището"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Моето хранилище"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Местоположение"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Не е избрана папка"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Папката, посочена в избора на хранилище: Назад, за да изберете друга."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Хранилище на устройството"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Хранилище на приложението"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Препоръчително: виждат го и други приложения (файлов мениджър, приложение за синхронизиране)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Вижда го само Pyrite и се изтрива заедно с него."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite създава папката {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Назад"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Първо Android трябва да позволи на Pyrite достъп до всички файлове: включете го в настройката, която ще се отвори, после се върнете и създайте хранилището."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Създаване на ново хранилище"

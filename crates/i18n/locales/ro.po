@@ -5243,3 +5243,63 @@ msgstr "Permite…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Nu acum"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Creează un seif nou…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Creează un seif nou"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Numele seifului"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Seiful meu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Locație"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Niciun dosar ales"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Dosarul indicat în selectorul de seifuri: Înapoi pentru a alege altul."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Stocarea dispozitivului"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Stocarea aplicației"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recomandat: îl văd și alte aplicații (un manager de fișiere, o aplicație de sincronizare)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Văzut doar de Pyrite și șters odată cu el."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite creează dosarul {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Înapoi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android trebuie mai întâi să-i permită lui Pyrite accesul la toate fișierele: activează-l în setarea care se deschide, apoi revino să creezi seiful."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Creează un seif nou"

@@ -202,6 +202,8 @@ pub struct App {
     compact: bool,
     /// The system's access to all files (a phone's), for a vault outside the app's own folders.
     files_access: dialogs::FilesAccess,
+    /// Where Create new vault offers to put a vault (a phone's); none: the picker's folder.
+    vault_places: Vec<(dialogs::VaultPlace, std::path::PathBuf)>,
     /// Which drawers were open at the last frame (left, right): one shows at a time.
     drawers_open: (bool, bool),
     /// A finger swiped sideways opens and closes the side panels (#35, M42).
@@ -332,6 +334,7 @@ impl App {
             compact: false,
             drawers_open: (false, false),
             files_access: dialogs::FilesAccess::default(),
+            vault_places: Vec::new(),
             swipe: swipe::Swipe::default(),
             drawer_slides: Default::default(),
             notice: None,
@@ -374,6 +377,18 @@ impl App {
     /// files; one elsewhere (Documents, a folder another app syncs) does.
     pub fn own_folders(mut self, folders: Vec<std::path::PathBuf>) -> Self {
         self.files_access.own = folders;
+        self
+    }
+
+    /// Where a phone keeps a new vault (Create new vault, as Obsidian offers): its device's
+    /// shared storage (`device`, Documents: recommended, other apps see it) and its own folder
+    /// (`app`). Without them (a computer), a new vault goes in the folder the picker names.
+    pub fn vault_places(mut self, device: Option<std::path::PathBuf>, app: Option<std::path::PathBuf>) -> Self {
+        use dialogs::VaultPlace;
+        self.vault_places = [(VaultPlace::Device, device), (VaultPlace::App, app)]
+            .into_iter()
+            .filter_map(|(k, p)| Some((k, p?)))
+            .collect();
         self
     }
 

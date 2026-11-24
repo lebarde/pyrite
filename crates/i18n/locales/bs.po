@@ -5243,3 +5243,63 @@ msgstr "Dozvoli…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ne sada"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Kreiraj novi trezor…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Kreiraj novi trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Naziv trezora"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Moj trezor"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Lokacija"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nije odabran folder"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Folder naveden u biraču trezora: Nazad za odabir drugog."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Pohrana uređaja"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Pohrana aplikacije"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Preporučeno: vide ga i druge aplikacije (upravitelj datoteka, aplikacija za sinhronizaciju)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Vidi ga samo Pyrite i briše se s njim."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite kreira folder {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Nazad"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android prvo mora Pyriteu dozvoliti pristup svim datotekama: uključite ga u postavci koja se otvori, pa se vratite i kreirajte trezor."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Kreiraj novi trezor"

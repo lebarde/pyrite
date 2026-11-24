@@ -5240,3 +5240,63 @@ msgstr "Baimendu…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Orain ez"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Sortu kutxa gotor berria…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Sortu kutxa gotor berria"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Kutxa gotorraren izena"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Nire kutxa gotorra"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Kokapena"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Ez da karpetarik aukeratu"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Kutxa gotorren hautatzailean adierazitako karpeta: Atzera beste bat aukeratzeko."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Gailuaren biltegiratzea"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Aplikazioaren biltegiratzea"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Gomendatua: beste aplikazioek ere ikusten dute (fitxategi-kudeatzaile batek, sinkronizazio-aplikazio batek)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Pyrite-k bakarrik ikusten du, eta harekin batera ezabatzen da."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite-k {path} karpeta sortzen du."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Atzera"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android-ek lehenik Pyrite-ri fitxategi guztiak atzitzen utzi behar dio: aktibatu irekitzen den ezarpenean, eta itzuli kutxa gotorra sortzera."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Sortu kutxa gotor berria"

@@ -5340,3 +5340,63 @@ msgstr "Autoriser…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Plus tard"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Créer un nouveau coffre…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Créer un nouveau coffre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nom du coffre"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mon coffre"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Emplacement"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Aucun dossier choisi"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Le dossier indiqué dans le sélecteur de coffre : Retour pour en choisir un autre."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Stockage de l'appareil"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Stockage de l'application"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recommandé : les autres applications le voient aussi (un gestionnaire de fichiers, une application de synchronisation)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Vu par Pyrite seul, et supprimé avec lui."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite crée le dossier {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Retour"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android doit d'abord permettre à Pyrite d'accéder à tous les fichiers : activez-le dans le réglage qui s'ouvre, puis revenez créer le coffre."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Créer un nouveau coffre"

@@ -5236,3 +5236,63 @@ msgstr "Рұқсат беру…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Қазір емес"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Жаңа қойма жасау…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Жаңа қойма жасау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Қойма атауы"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Менің қоймам"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Орны"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Бума таңдалмады"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Қойма таңдағышында көрсетілген бума: басқасын таңдау үшін «Артқа»."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Құрылғы жады"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Қолданба жады"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Ұсынылады: оны басқа қолданбалар да көреді (файл менеджері, синхрондау қолданбасы)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Оны тек Pyrite көреді және онымен бірге жойылады."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite {path} бумасын жасайды."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Артқа"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Алдымен Android Pyrite-ке барлық файлдарға қол жеткізуге рұқсат беруі керек: ашылған баптауда оны қосып, қайта оралып, қойманы жасаңыз."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Жаңа қойма жасау"

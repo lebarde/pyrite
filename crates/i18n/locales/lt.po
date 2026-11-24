@@ -5243,3 +5243,63 @@ msgstr "Leisti…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ne dabar"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Sukurti naują saugyklą…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Sukurti naują saugyklą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Saugyklos pavadinimas"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mano saugykla"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Vieta"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Aplankas nepasirinktas"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Saugyklos parinkiklyje nurodytas aplankas: Atgal, kad pasirinktumėte kitą."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Įrenginio saugykla"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Programos saugykla"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Rekomenduojama: ją mato ir kitos programos (failų tvarkyklė, sinchronizavimo programa)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Mato tik Pyrite, ir ji ištrinama kartu su juo."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite sukuria aplanką {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Atgal"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android pirmiausia turi leisti Pyrite pasiekti visus failus: įjunkite tai atsivėrusiame nustatyme, tada grįžkite ir sukurkite saugyklą."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Sukurti naują saugyklą"

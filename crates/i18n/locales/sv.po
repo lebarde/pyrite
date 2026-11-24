@@ -5238,3 +5238,63 @@ msgstr "Tillåt…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Inte nu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Skapa nytt valv…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Skapa nytt valv"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Valvets namn"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mitt valv"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Plats"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Ingen mapp vald"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Mappen som anges i valvväljaren: Tillbaka för att välja en annan."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Enhetens lagring"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Appens lagring"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Rekommenderas: andra appar ser det också (en filhanterare, en synkapp)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Syns bara för Pyrite och raderas med den."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite skapar mappen {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Tillbaka"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android måste först ge Pyrite åtkomst till alla filer: slå på det i inställningen som öppnas och kom sedan tillbaka och skapa valvet."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Skapa nytt valv"

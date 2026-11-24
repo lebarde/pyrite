@@ -5338,3 +5338,63 @@ msgstr "Consenti…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Non ora"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Crea nuova cassaforte…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Crea nuova cassaforte"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nome della cassaforte"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "La mia cassaforte"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Posizione"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Nessuna cartella scelta"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "La cartella indicata nel selettore di casseforti: Indietro per sceglierne un'altra."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Memoria del dispositivo"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Memoria dell'app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Consigliato: la vedono anche altre app (un gestore di file, un'app di sincronizzazione)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Vista solo da Pyrite, ed eliminata con esso."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite crea la cartella {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Indietro"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android deve prima consentire a Pyrite di accedere a tutti i file: attivalo nell'impostazione che si apre, poi torna a creare la cassaforte."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Crea nuova cassaforte"

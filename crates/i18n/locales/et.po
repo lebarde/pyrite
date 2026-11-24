@@ -5234,3 +5234,63 @@ msgstr "Luba…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Mitte praegu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Loo uus hoidla…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Loo uus hoidla"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Hoidla nimi"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Minu hoidla"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Asukoht"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Kausta pole valitud"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "Hoidla valijas nimetatud kaust: teise valimiseks Tagasi."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Seadme salvestusruum"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Rakenduse salvestusruum"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Soovitatav: seda näevad ka teised rakendused (failihaldur, sünkroonimisrakendus)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Näeb ainult Pyrite ja kustutatakse koos sellega."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite loob kausta {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Tagasi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android peab esmalt lubama Pyrite'il kõikidele failidele ligi pääseda: lülitage see avanevas seades sisse, siis tulge tagasi ja looge hoidla."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Loo uus hoidla"

@@ -5237,3 +5237,63 @@ msgstr "Permitir…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Agora non"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Crear unha caixa forte nova…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Crear unha caixa forte nova"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Nome da caixa forte"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "A miña caixa forte"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Localización"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Ningún cartafol escollido"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "O cartafol indicado no selector de caixas fortes: Atrás para escoller outro."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Almacenamento do dispositivo"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Almacenamento da app"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Recomendado: outras apps tamén a ven (un xestor de ficheiros, unha app de sincronización)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Só a ve Pyrite, e bórrase con el."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Pyrite crea o cartafol {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Atrás"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Android debe permitir primeiro que Pyrite acceda a todos os ficheiros: actívao no axuste que se abre e volve para crear a caixa forte."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Crear unha caixa forte nova"

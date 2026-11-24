@@ -5257,3 +5257,63 @@ msgstr "Ceadaigh…"
 #: crates/ui/src/dialogs.rs
 msgid "Not now"
 msgstr "Ní anois"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault…"
+msgstr "Cruthaigh cruinneachán nua…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Create new vault"
+msgstr "Cruthaigh cruinneachán nua"
+
+#: crates/ui/src/dialogs.rs
+msgid "Vault name"
+msgstr "Ainm an chruinneacháin"
+
+#: crates/ui/src/dialogs.rs
+msgid "My vault"
+msgstr "Mo chruinneachán"
+
+#: crates/ui/src/dialogs.rs
+msgid "Location"
+msgstr "Suíomh"
+
+#: crates/ui/src/dialogs.rs
+msgid "No folder chosen"
+msgstr "Níor roghnaíodh fillteán"
+
+#: crates/ui/src/dialogs.rs
+msgid "The folder named in the vault picker: Back to choose another."
+msgstr "An fillteán a ainmnítear sa roghnóir cruinneachán: Siar chun ceann eile a roghnú."
+
+#: crates/ui/src/dialogs.rs
+msgid "Device storage"
+msgstr "Stóráil an ghléis"
+
+#: crates/ui/src/dialogs.rs
+msgid "App storage"
+msgstr "Stóráil na haipe"
+
+#: crates/ui/src/dialogs.rs
+msgid "Recommended: other apps see it too (a file manager, a sync app)."
+msgstr "Molta: feiceann aipeanna eile é freisin (bainisteoir comhad, aip sioncrónaithe)."
+
+#: crates/ui/src/dialogs.rs
+msgid "Seen by Pyrite alone, and deleted with it."
+msgstr "Ní fheiceann ach Pyrite é, agus scriostar é in éineacht leis."
+
+#: crates/ui/src/dialogs.rs
+msgid "Pyrite creates the folder {path}."
+msgstr "Cruthaíonn Pyrite an fillteán {path}."
+
+#: crates/ui/src/dialogs.rs
+msgid "Back"
+msgstr "Siar"
+
+#: crates/ui/src/dialogs.rs
+msgid "Android must first let Pyrite reach all files: turn it on in the setting that opens, then come back and create the vault."
+msgstr "Ní mór do Android ligean do Pyrite rochtain a fháil ar gach comhad ar dtús: cas air é sa socrú a osclaíonn, ansin fill ar ais chun an cruinneachán a chruthú."
+
+#: crates/engine/src/cmd/file.rs
+msgid "Create New Vault"
+msgstr "Cruthaigh cruinneachán nua"

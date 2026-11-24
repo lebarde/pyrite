@@ -148,8 +148,9 @@ impl BookmarksPane {
         let label = r.field("label");
         let chevron = group.then(|| !self.folded.contains(&r.key));
         let indent = INDENT * r.depth as f32;
-        let resp =
-            row(ui, look, EXPLORER, &[class], indent, label, r.hint(), chevron).interact(Sense::click_and_drag());
+        // A finger dragged up or down scrolls the list, as in the file explorer.
+        let sense = if look.finger { Sense::click() } else { Sense::click_and_drag() };
+        let resp = row(ui, look, EXPLORER, &[class], indent, label, r.hint(), chevron).interact(sense);
         if resp.drag_started() {
             self.dragging = Some(r.index);
         }

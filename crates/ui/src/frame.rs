@@ -560,8 +560,7 @@ impl App {
             return;
         }
         let room = ctx.content_rect();
-        // A finger swiped back, over the drawer or beside it, closes it, even from a file row
-        // (a file is dragged up or down, to its folder: one dragged sideways was a swipe).
+        // A finger swiped back, over the drawer or beside it, closes it, even from a file row.
         self.swipe.rooms.push(room);
         let size = egui::vec2((room.width() * DRAWER_SHARE).min(DRAWER), room.height());
         // Anchored to the edge of the room the system leaves (egui's areas place themselves

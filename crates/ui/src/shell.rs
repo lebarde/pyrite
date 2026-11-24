@@ -510,7 +510,10 @@ impl Explorer {
             classes.push("is-drop-target");
         }
         let indent = if chevron.is_some() { indent } else { indent + 14.0 };
-        let resp = row_sensing(ui, look, EXPLORER, &classes, indent, label, "", chevron, Sense::click_and_drag());
+        // A finger dragged up or down scrolls the list, as on every phone (a row that sensed the
+        // drag would take it from the list): a file moves from its menu, Move file to….
+        let sense = if look.finger { Sense::click() } else { Sense::click_and_drag() };
+        let resp = row_sensing(ui, look, EXPLORER, &classes, indent, label, "", chevron, sense);
         if resp.drag_started() {
             resp.dnd_set_drag_payload(Self::dragged(s, &key));
         }

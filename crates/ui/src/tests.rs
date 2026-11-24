@@ -6344,3 +6344,69 @@ fn a_base_shows_its_notes_on_a_map_and_a_pin_opens_its_note() {
     assert!(open.ends_with("Paris.md"), "{open:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A finger dragged from `from` to `to` in steps, with the pointer events a touch screen sends
+/// along; whether something was picked up on the way (a row, to drop elsewhere).
+fn finger_drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) -> bool {
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(1),
+        id: egui::TouchId(3),
+        phase,
+        pos,
+        force: None,
+    };
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    h.event(touch(egui::TouchPhase::Start, from));
+    h.event(egui::Event::PointerMoved(from));
+    h.event(button(from, true));
+    h.step();
+    let mut picked = false;
+    for k in 1..=8 {
+        let p = from + (to - from) * (k as f32 / 8.0);
+        h.event(touch(egui::TouchPhase::Move, p));
+        h.event(egui::Event::PointerMoved(p));
+        h.step();
+        picked |= egui::DragAndDrop::has_any_payload(&h.ctx);
+    }
+    h.event(touch(egui::TouchPhase::End, to));
+    h.event(button(to, false));
+    h.event(egui::Event::PointerGone);
+    h.run();
+    picked
+}
+
+/// On a phone (#35), a finger dragged up or down the file explorer's drawer scrolls it, as in
+/// Obsidian: the row under it isn't picked up (a file moves from its menu, Move file to…).
+#[test]
+fn a_finger_scrolls_the_explorers_drawer() {
+    let (dir, mut s) = vault("drawer-scroll");
+    for i in 0..80 {
+        std::fs::write(dir.join(format!("N{i:02}.md")), "x\n").unwrap();
+    }
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
+    h.run();
+    let row = |h: &Harness<'_, App>| h.query_all_by_label("N04").map(|n| n.rect()).find(|r| r.left() < 340.0);
+    let before = row(&h).expect("in view");
+    let from = before.center();
+    let picked = finger_drag(&mut h, from, from - egui::vec2(0.0, 300.0));
+    assert!(!picked, "no file picked up");
+    assert!(row(&h).is_none_or(|r| r.top() < before.top() - 100.0), "scrolled: {:?} {before:?}", row(&h));
+    assert!(h.state().session.workspace.left_sidebar, "the drawer still open");
+    let _ = std::fs::remove_dir_all(&dir);
+}

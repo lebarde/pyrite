@@ -5303,3 +5303,11 @@ msgstr "Android pirmiausia turi leisti Pyrite pasiekti visus failus: įjunkite t
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Sukurti naują saugyklą"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Sukurti šį failą"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Redaguoti nuorodą"

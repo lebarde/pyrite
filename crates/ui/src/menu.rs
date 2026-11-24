@@ -352,7 +352,9 @@ pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'stat
             ask = Some((id, params));
         }
     };
-    let selected = !s.tab.sel.is_collapsed();
+    // A word of a link selected (a long touch on it): the link's rows come first instead.
+    let on_link = pyrite_engine::cmd::links::link_here(s, s.tab.sel.focus).is_some();
+    let selected = !s.tab.sel.is_collapsed() && !on_link;
     if selected {
         row(ui, look, "link.insertWikilink", "Add link", json!({}));
         row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));

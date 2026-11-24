@@ -5291,3 +5291,11 @@ msgstr "Android harus lebih dulu mengizinkan Pyrite mengakses semua file: aktifk
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Buat brankas baru"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Buat file ini"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Edit tautan"

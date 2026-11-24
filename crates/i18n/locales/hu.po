@@ -5299,3 +5299,11 @@ msgstr "Az Androidnak előbb engedélyeznie kell a Pyrite számára az összes f
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Új széf létrehozása"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Fájl létrehozása"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Hivatkozás szerkesztése"

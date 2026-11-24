@@ -5295,3 +5295,11 @@ msgstr "ჯერ Android-მა Pyrite-ს ყველა ფაილზე �
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "ახალი საცავის შექმნა"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "ამ ფაილის შექმნა"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "ბმულის რედაქტირება"

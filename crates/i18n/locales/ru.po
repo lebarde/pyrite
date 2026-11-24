@@ -5303,3 +5303,11 @@ msgstr "Сначала Android должен разрешить Pyrite досту
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Создать новое хранилище"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Создать этот файл"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Изменить ссылку"

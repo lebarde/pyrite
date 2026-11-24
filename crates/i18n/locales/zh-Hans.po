@@ -5277,3 +5277,11 @@ msgstr "Android 需先允许 Pyrite 访问所有文件：在打开的设置中�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "新建仓库"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "创建此文件"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "编辑链接"

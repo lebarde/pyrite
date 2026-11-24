@@ -5300,3 +5300,11 @@ msgstr "Android moet Pyrite eerst toegang tot alle bestanden geven: zet die aan 
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Nieuwe kluis maken"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Dit bestand maken"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Link bewerken"

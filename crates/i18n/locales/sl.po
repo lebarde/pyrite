@@ -5306,3 +5306,11 @@ msgstr "Android mora Pyritu najprej dovoliti dostop do vseh datotek: vklopite ga
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Ustvari nov trezor"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Ustvari to datoteko"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Uredi povezavo"

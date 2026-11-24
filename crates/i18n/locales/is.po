@@ -5298,3 +5298,11 @@ msgstr "Android þarf fyrst að leyfa Pyrite aðgang að öllum skrám: kveiktu 
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Búa til nýja hvelfingu"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Búa til þessa skrá"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Breyta tengli"

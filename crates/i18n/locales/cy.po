@@ -5320,3 +5320,11 @@ msgstr "Rhaid i Android adael i Pyrite gyrraedd pob ffeil yn gyntaf: trowch hynn
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Creu coffr newydd"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Creu'r ffeil hon"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Golygu'r ddolen"

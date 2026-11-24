@@ -5278,3 +5278,11 @@ msgstr "먼저 Android가 Pyrite에 모든 파일 접근을 허용해야 합니�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "새 보관함 만들기"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "이 파일 만들기"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "링크 편집"

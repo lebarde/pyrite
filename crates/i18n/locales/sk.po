@@ -5301,3 +5301,11 @@ msgstr "Android musí Pyrite najprv povoliť prístup ku všetkým súborom: zap
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Vytvoriť nový trezor"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Vytvoriť tento súbor"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Upraviť odkaz"

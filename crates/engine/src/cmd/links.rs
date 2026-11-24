@@ -449,6 +449,44 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
     link_in(s, b, at.off, s.tab.path.as_deref())
 }
 
+/// The link at a place of the open note, for its menu (#35, M12: a long touch on it).
+#[derive(Clone, Debug, PartialEq)]
+pub struct LinkHere {
+    /// Its target as written (`Note#Heading`, `https://…`), and where that is in its line.
+    pub written: String,
+    pub block: usize,
+    pub at: std::ops::Range<usize>,
+    /// It leads to the web.
+    pub external: bool,
+    /// Its note (or file) is in the vault: following it opens it, else creates it.
+    pub exists: bool,
+}
+
+/// The link at `at` in the open note, if any (not in a code block).
+pub fn link_here(s: &Session, at: Pos) -> Option<LinkHere> {
+    let b = s.tab.doc.block(at.block)?;
+    if b.kind == pyrite_model::BlockKind::CodeBlock {
+        return None;
+    }
+    let found = pyrite_render::inline::parse(&b.text, b.content_start()..b.text.len());
+    let link = found.links.into_iter().find(|l| l.range.start <= at.off && at.off <= l.range.end)?;
+    let (target, external) = link_in(s, b, at.off, s.tab.path.as_deref())?;
+    let source = b.text.get(link.range.clone()).unwrap_or("");
+    // Where its target is written in it (not found as written, a Markdown link's escaped
+    // target: its whole source).
+    let place = match source.find(link.target.as_str()) {
+        Some(i) => link.range.start + i..link.range.start + i + link.target.len(),
+        None => link.range.clone(),
+    };
+    let written = link.target;
+    let note = target.split(['#', '^']).next().unwrap_or("").trim();
+    let exists = external
+        || note.is_empty()
+        || s.graph.resolve(note).is_some()
+        || s.vault_root.as_ref().is_some_and(|root| crate::io::exists(&s.access, &root.join(note)));
+    Some(LinkHere { block: at.block, at: place, written, external, exists })
+}
+
 /// The address a browser opens for a link to the web (`www.example.org`, a canvas card's
 /// `example.org`): as written when it names its scheme (`https:`, `mailto:`), else on `https://`.
 pub fn web_address(link: &str) -> String {

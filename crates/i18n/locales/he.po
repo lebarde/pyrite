@@ -5288,3 +5288,11 @@ msgstr "תחילה Android צריך לאפשר ל-Pyrite גישה לכל הקב�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "יצירת כספת חדשה"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "יצירת הקובץ הזה"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "עריכת הקישור"

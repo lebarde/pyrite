@@ -5294,3 +5294,11 @@ msgstr "Android peab esmalt lubama Pyrite'il kõikidele failidele ligi pääseda
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Loo uus hoidla"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Loo see fail"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Muuda linki"

@@ -240,6 +240,37 @@ pub const EDITOR: Node<'static> = Node::new("editor");
 /// How much of the caret's colour a block caret takes: the character under it must still read.
 const BLOCK_CARET_OPACITY: f32 = 0.45;
 
+/// The rows for the link under the caret, first in its menu (#35, M12, as Obsidian's: a long
+/// touch on a link selects a word of it): its target on top; open it (in this tab, a new one,
+/// beside), or create its note when it has none; Edit link selects its target to type over.
+fn link_rows(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
+    let at = s.tab.sel.focus;
+    let link = pyrite_engine::cmd::links::link_here(s, at)?;
+    let mut asked = None;
+    crate::menu::title(ui, look, if link.external { "globe" } else { "wikilink" }, &link.written);
+    let mut row = |ui: &mut egui::Ui, look: &mut Look, icon: &str, label: &str, action: Action| {
+        if crate::menu::item(ui, look, icon, pyrite_i18n::tr(label), "", &[], true).clicked() {
+            asked = Some(action);
+        }
+    };
+    if link.exists {
+        row(ui, look, "external", "Open link", Action::FollowLink(at, false));
+        if !link.external {
+            row(ui, look, "tab-plus", "Open in new tab", Action::FollowLink(at, true));
+            row(ui, look, "split", "Open to the right", Action::Run("link.openInSplit", serde_json::json!({"at": at})));
+        }
+    } else {
+        row(ui, look, "new", "Create this file", Action::FollowLink(at, false));
+    }
+    let edit = Selection {
+        anchor: Pos { block: link.block, off: link.at.start },
+        focus: Pos { block: link.block, off: link.at.end },
+    };
+    row(ui, look, "edit", "Edit link", Action::Select(edit));
+    ui.separator();
+    asked
+}
+
 impl Editor {
     /// The height of all the text, at the last frame.
     pub fn content_height(&self) -> f32 {
@@ -1127,6 +1158,10 @@ impl Editor {
             }
         }
         crate::menu::show(egui::Popup::context_menu(resp), |ui| {
+            if let Some(action) = link_rows(ui, look, s) {
+                *asked = Some(action);
+                ui.close();
+            }
             if let Some(action) = self.spelling.menu_rows(ui, look, s) {
                 *asked = Some(action);
                 ui.close();
@@ -1157,12 +1192,18 @@ impl Editor {
         }
         let Some(p) = self.caret_menu.at else { return };
         let ctx = ui.ctx().clone();
-        let area = egui::Area::new(ui.id().with("caret-menu"))
-            .order(egui::Order::Foreground)
-            .fixed_pos(p)
-            .show(&ctx, |ui| egui::Frame::menu(ui.style()).show(ui, |ui| crate::menu::editor(ui, look, s)).inner);
-        if let Some((id, params)) = area.inner {
-            *asked = Some(Action::Run(id, params));
+        let area =
+            egui::Area::new(ui.id().with("caret-menu")).order(egui::Order::Foreground).fixed_pos(p).show(&ctx, |ui| {
+                egui::Frame::menu(ui.style())
+                    .show(ui, |ui| {
+                        let link = link_rows(ui, look, s);
+                        let row = crate::menu::editor(ui, look, s);
+                        link.or(row.map(|(id, params)| Action::Run(id, params)))
+                    })
+                    .inner
+            });
+        if let Some(action) = area.inner {
+            *asked = Some(action);
             self.caret_menu.at = None;
             return;
         }

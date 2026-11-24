@@ -5403,3 +5403,11 @@ msgstr "Android muss Pyrite erst den Zugriff auf alle Dateien erlauben: aktivier
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Neuen Tresor erstellen"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Diese Datei erstellen"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Link bearbeiten"

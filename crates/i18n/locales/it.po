@@ -5398,3 +5398,11 @@ msgstr "Android deve prima consentire a Pyrite di accedere a tutti i file: attiv
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Crea nuova cassaforte"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Crea questo file"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Modifica collegamento"

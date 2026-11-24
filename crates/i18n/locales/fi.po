@@ -5301,3 +5301,11 @@ msgstr "Androidin on ensin annettava Pyritelle pääsy kaikkiin tiedostoihin: ot
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Luo uusi holvi"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Luo tämä tiedosto"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Muokkaa linkkiä"

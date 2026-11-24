@@ -6734,3 +6734,53 @@ fn a_phones_new_vault_goes_in_its_device_or_app_storage() {
     assert_eq!(h.state().session.vault_root.as_deref(), Some(made.as_path()));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A long touch or a right click on a link (#35, M12, as Obsidian's): its menu starts with the
+/// link, then opens it (in this tab, a new one, beside), or creates its note when it has
+/// none; Edit link selects its target to type over.
+#[test]
+fn a_links_menu_opens_creates_or_edits_it() {
+    let (dir, mut s) = vault("link-menu");
+    std::fs::write(dir.join("N.md"), "# N\n[[Missing]]\n[[A]]\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "N.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let secondary = |h: &mut Harness<'static, App>, block: usize| {
+        let line = h.state().editor.lines.iter().find(|l| l.block == block).map(|l| l.screen_rect()).expect("laid out");
+        let p = egui::pos2(line.left() + 3.0, line.center().y);
+        h.hover_at(p);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton {
+                pos: p,
+                button: egui::PointerButton::Secondary,
+                pressed,
+                modifiers: Modifiers::NONE,
+            });
+        }
+        h.run();
+    };
+    secondary(&mut h, 1);
+    h.get_by_label("Missing");
+    assert!(h.query_by_label("Open link").is_none());
+    h.get_by_label("Edit link").click();
+    h.run();
+    let sel = h.state().session.tab.sel;
+    assert_eq!((sel.anchor.block, sel.anchor.off, sel.focus.off), (1, 2, 9), "Missing selected");
+    secondary(&mut h, 1);
+    assert!(h.query_by_label("Add link").is_none(), "a link's word: no link to add");
+    h.get_by_label("Create this file").click();
+    h.run();
+    assert!(dir.join("Missing.md").exists());
+    assert_eq!(h.state().session.tab.path.as_deref(), Some(dir.canonicalize().unwrap().join("Missing.md").as_path()));
+    h.state_mut().run("file.open", json!({"path": "N.md"}));
+    h.run();
+    secondary(&mut h, 2);
+    h.get_by_label("Open in new tab");
+    h.get_by_label("Open to the right");
+    h.get_by_label("Open link").click();
+    h.run();
+    assert!(h.state().session.tab.path.as_deref().is_some_and(|p| p.ends_with("A.md")));
+    let _ = std::fs::remove_dir_all(&dir);
+}

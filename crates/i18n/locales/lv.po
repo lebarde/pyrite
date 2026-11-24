@@ -5302,3 +5302,11 @@ msgstr "Android vispirms jāļauj Pyrite piekļūt visiem failiem: ieslēdziet t
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Izveidot jaunu glabātuvi"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Izveidot šo failu"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Rediģēt saiti"

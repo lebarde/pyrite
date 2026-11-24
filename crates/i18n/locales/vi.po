@@ -5287,3 +5287,11 @@ msgstr "Trước hết Android phải cho phép Pyrite truy cập mọi tệp: b
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Tạo kho mới"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Tạo tệp này"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Sửa liên kết"

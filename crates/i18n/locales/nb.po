@@ -5293,3 +5293,11 @@ msgstr "Android må først gi Pyrite tilgang til alle filer: slå det på i inns
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Opprett nytt hvelv"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Opprett denne filen"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Rediger lenke"

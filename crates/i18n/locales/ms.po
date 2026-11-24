@@ -5289,3 +5289,11 @@ msgstr "Android mesti terlebih dahulu membenarkan Pyrite mencapai semua fail: hi
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Cipta brankas baharu"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Cipta fail ini"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Edit pautan"

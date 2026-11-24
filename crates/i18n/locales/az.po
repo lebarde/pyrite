@@ -5294,3 +5294,11 @@ msgstr "Əvvəlcə Android Pyrite-a bütün fayllara giriş icazəsi verməlidir
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Yeni anbar yarat"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Bu faylı yarat"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Keçidi redaktə et"

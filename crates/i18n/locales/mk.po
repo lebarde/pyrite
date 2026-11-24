@@ -5299,3 +5299,11 @@ msgstr "Android прво мора да му дозволи на Pyrite прис�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Создај нов трезор"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Создај ја оваа датотека"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Уреди врска"

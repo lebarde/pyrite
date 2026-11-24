@@ -5304,3 +5304,11 @@ msgstr "Το Android πρέπει πρώτα να επιτρέψει στο Pyri
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Δημιουργία νέου θησαυροφυλακίου"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Δημιουργία αυτού του αρχείου"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Επεξεργασία συνδέσμου"

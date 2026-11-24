@@ -5311,3 +5311,11 @@ msgstr "L-ewwel Android irid iħalli lil Pyrite jilħaq il-fajls kollha: ixgħel
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Oħloq kaxxaforti ġdida"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Oħloq dan il-fajl"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Editja l-link"

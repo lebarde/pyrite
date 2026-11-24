@@ -5300,3 +5300,11 @@ msgstr "Android-ek lehenik Pyrite-ri fitxategi guztiak atzitzen utzi behar dio: 
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Sortu kutxa gotor berria"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Sortu fitxategi hau"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Editatu esteka"

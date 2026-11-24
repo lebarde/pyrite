@@ -5303,3 +5303,11 @@ msgstr "Android trebuie mai întâi să-i permită lui Pyrite accesul la toate f
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Creează un seif nou"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Creează acest fișier"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Editează linkul"

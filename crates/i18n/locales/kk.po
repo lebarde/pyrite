@@ -5296,3 +5296,11 @@ msgstr "Алдымен Android Pyrite-ке барлық файлдарға қо�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Жаңа қойма жасау"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Бұл файлды жасау"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Сілтемені өңдеу"

@@ -5300,3 +5300,11 @@ msgstr "Primer Android ha de permetre que Pyrite accedeixi a tots els fitxers: a
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Crea una caixa forta nova"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Crea aquest fitxer"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Edita l'enllaç"

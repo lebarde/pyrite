@@ -5298,3 +5298,11 @@ msgstr "Նախ Android-ը պետք է Pyrite-ին թույլ տա մուտք գ�
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Ստեղծել նոր պահոց"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Ստեղծել այս ֆայլը"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Խմբագրել հղումը"

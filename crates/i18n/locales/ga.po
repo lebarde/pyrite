@@ -5317,3 +5317,11 @@ msgstr "Ní mór do Android ligean do Pyrite rochtain a fháil ar gach comhad ar
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Cruthaigh cruinneachán nua"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Cruthaigh an comhad seo"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "Cuir an nasc in eagar"

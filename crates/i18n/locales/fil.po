@@ -5303,3 +5303,11 @@ msgstr "Kailangan munang payagan ng Android ang Pyrite na maabot ang lahat ng fi
 #: crates/engine/src/cmd/file.rs
 msgid "Create New Vault"
 msgstr "Gumawa ng bagong vault"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Create this file"
+msgstr "Gawin ang file na ito"
+
+#: crates/ui/src/editor/mod.rs
+msgid "Edit link"
+msgstr "I-edit ang link"

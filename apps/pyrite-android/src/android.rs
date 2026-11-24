@@ -29,6 +29,8 @@ pub fn run(android: AndroidApp) {
     if let Some(dir) = internal.clone() {
         pyrite_engine::io::set_app_dir(dir);
     }
+    // The app's own folders: a vault elsewhere needs the access to all files.
+    let own: Vec<PathBuf> = [android.external_data_path(), internal.clone()].into_iter().flatten().collect();
     let shared = android.external_data_path().or(internal);
     let session = session(&android, shared.as_deref());
     let activity = android.clone();
@@ -40,13 +42,9 @@ pub fn run(android: AndroidApp) {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let drawn = Arc::new(Mutex::new(None));
             watch_the_room(activity.clone(), cc.egui_ctx.clone(), Arc::clone(&drawn));
-            Ok(Box::new(Mobile {
-                app: App::new(session).fonts_installed().touch_screen(),
-                focused: true,
-                activity,
-                safe: None,
-                drawn,
-            }))
+            let mut app = App::new(session).fonts_installed().touch_screen().own_folders(own);
+            app.files_access_granted(crate::java::all_files_access(&activity));
+            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn }))
         }),
     );
     if let Err(e) = result {
@@ -203,7 +201,14 @@ impl eframe::App for Mobile {
         if self.focused && !focused {
             self.app.save_on_exit();
         }
+        // Back from elsewhere (Android's setting for the access to all files, perhaps).
+        if !self.focused && focused {
+            self.app.files_access_granted(crate::java::all_files_access(&self.activity));
+        }
         self.focused = focused;
+        if self.app.take_files_access_request() {
+            crate::java::ask_all_files_access(&self.activity);
+        }
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);

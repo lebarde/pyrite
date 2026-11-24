@@ -5223,3 +5223,23 @@ msgstr "Erstellen"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Ouni Titel"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Zougang zu Äre Fichieren"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Dëse Coffre ass am Späicher vun Ärem Apparat: Pyrite gesäit seng Dossieren, awer net seng Notizen, bis Android him Zougang zu alle Fichiere gëtt."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Aktivéiert an der Astellung, déi opgeet, „Zougang erlaben fir all Fichieren ze geréieren“, a kommt dann zréck."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Erlaben…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Net elo"

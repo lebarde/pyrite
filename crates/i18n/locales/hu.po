@@ -5219,3 +5219,23 @@ msgstr "Létrehozás"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Névtelen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Hozzáférés a fájljaidhoz"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Ez a széf az eszköz tárhelyén van: a Pyrite látja a mappáit, de a jegyzeteit nem, amíg az Android nem engedi hozzáférni az összes fájlhoz."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "A megnyíló beállításban kapcsold be az „Összes fájl kezeléséhez való hozzáférés engedélyezése” lehetőséget, majd térj vissza."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Engedélyezés…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Most nem"

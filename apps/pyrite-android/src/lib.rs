@@ -7,9 +7,12 @@
 
 #[cfg(target_os = "android")]
 mod android;
+#[cfg(target_os = "android")]
+mod java;
 
 /// Where Android starts the app: it looks this name up in the library, so it is exported
-/// unmangled. Pyrite's one `unsafe` (the owner's decision, 2026-11-12), checked by
+/// unmangled. One of Pyrite's two `unsafe` (the owner's decision, 2026-11-12; the other, the
+/// owner's of 2026-11-24, takes the activity for Java in `java.rs`), checked by
 /// `cargo xtask layers` (`UNSAFE_ALLOWED`): `no_mangle` is unsafe because two exported items of
 /// the same name would clash, which a single entry point can't.
 #[cfg(target_os = "android")]

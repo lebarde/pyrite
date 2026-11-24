@@ -5223,3 +5223,23 @@ msgstr "Sukurti"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Be pavadinimo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Prieiga prie jūsų failų"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Ši saugykla yra įrenginio atmintyje: Pyrite mato jos aplankus, bet ne užrašus, kol Android neleis pasiekti visų failų."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Atsidariusiame nustatyme įjunkite „Leisti tvarkyti visus failus“ ir grįžkite."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Leisti…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ne dabar"

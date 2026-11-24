@@ -5209,3 +5209,23 @@ msgstr "Cipta"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Tanpa tajuk"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Akses kepada fail anda"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Peti besi ini berada dalam storan peranti: Pyrite melihat foldernya tetapi tidak nota-notanya sehingga Android membenarkan akses kepada semua fail."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Dalam tetapan yang dibuka, hidupkan “Benarkan akses untuk mengurus semua fail”, kemudian kembali."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Benarkan…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Bukan sekarang"

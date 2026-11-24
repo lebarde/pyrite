@@ -263,7 +263,8 @@ fn without_lints(meta: &Value) -> Vec<Violation> {
 /// number of `#[allow(unsafe_code)]`. The workspace denies `unsafe_code`, and only these may
 /// lift it: Android's entry point, an exported `android_main` that `#[unsafe(no_mangle)]` makes
 /// (the owner's decision, 2026-11-12).
-pub const UNSAFE_ALLOWED: &[(&str, usize)] = &[("apps/pyrite-android/src/lib.rs", 1)];
+pub const UNSAFE_ALLOWED: &[(&str, usize)] =
+    &[("apps/pyrite-android/src/lib.rs", 1), ("apps/pyrite-android/src/java.rs", 1)];
 
 /// How many attributes of `source` allow `unsafe_code` (`allow` or `expect`, on an item or a
 /// whole module, through `cfg_attr` too).
@@ -357,13 +358,14 @@ mod tests {
 
     /// `unsafe` stays where the owner allowed it: Android's entry point, once.
     #[test]
-    fn unsafe_is_allowed_in_one_place_only() {
+    fn unsafe_is_allowed_only_where_listed() {
         let entry =
             "#[cfg(target_os = \"android\")]\n#[allow(unsafe_code)]\n#[unsafe(no_mangle)]\nfn android_main() {}\n";
         assert_eq!(unsafe_allowances(entry), 1);
         assert_eq!(unsafe_allowances("#![allow(unsafe_code)]\n  #[cfg_attr(x, expect(unsafe_code))]\n"), 2);
         assert_eq!(unsafe_allowances("// allow(unsafe_code) in a comment\nlet s = \"#[allow(unsafe_code)]\";\n"), 0);
         assert!(unsafe_violations(&[("apps/pyrite-android/src/lib.rs".into(), 1)]).is_empty());
+        assert!(unsafe_violations(&[("apps/pyrite-android/src/java.rs".into(), 1)]).is_empty());
         let twice = unsafe_violations(&[("apps/pyrite-android/src/lib.rs".into(), 2)]);
         assert!(matches!(twice.as_slice(), [Violation::Unsafe { found: 2, allowed: 1, .. }]), "{twice:?}");
         let elsewhere = unsafe_violations(&[("crates/engine/src/io.rs".into(), 1)]);

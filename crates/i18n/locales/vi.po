@@ -5207,3 +5207,23 @@ msgstr "Tạo"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Không có tiêu đề"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Truy cập tệp của bạn"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Kho này nằm trong bộ nhớ thiết bị: Pyrite thấy các thư mục nhưng không thấy ghi chú cho đến khi Android cho phép truy cập mọi tệp."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Trong cài đặt vừa mở, bật “Cho phép truy cập để quản lý tất cả các tệp”, rồi quay lại."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Cho phép…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Để sau"

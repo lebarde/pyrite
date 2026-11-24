@@ -5224,3 +5224,23 @@ msgstr "Δημιουργία"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Χωρίς τίτλο"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Πρόσβαση στα αρχεία σας"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Αυτό το θησαυροφυλάκιο βρίσκεται στον χώρο αποθήκευσης της συσκευής: το Pyrite βλέπει τους φακέλους του, αλλά όχι τις σημειώσεις, μέχρι το Android να του επιτρέψει πρόσβαση σε όλα τα αρχεία."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Στη ρύθμιση που ανοίγει, ενεργοποιήστε την «Να επιτρέπεται η πρόσβαση για διαχείριση όλων των αρχείων» και επιστρέψτε."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Να επιτρέπεται…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Όχι τώρα"

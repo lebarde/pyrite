@@ -90,6 +90,19 @@ pub(crate) enum Question {
     UpdateLinks { links: u64, notes: u64 },
 }
 
+/// The system's access to all files, on a phone (`App::files_access_granted`).
+#[derive(Default)]
+pub(crate) struct FilesAccess {
+    /// What the system said, once told.
+    pub(crate) granted: Option<bool>,
+    /// The app's own folders: a vault in one needs no access.
+    pub(crate) own: Vec<std::path::PathBuf>,
+    /// The user asked for the system's setting.
+    pub(crate) asked: bool,
+    /// Not now: not asked again until the app starts again.
+    pub(crate) dismissed: bool,
+}
+
 /// The most attachments named in the question; more are counted.
 const MAX_NAMED: usize = 8;
 
@@ -518,6 +531,51 @@ impl App {
         if done {
             self.dialog_focus.closed("delete");
             self.confirm_delete = None;
+        }
+    }
+
+    /// Whether the window asks for the access to all files: the system said no, the open
+    /// vault is elsewhere than the app's own folders, and the user didn't say not now.
+    pub(crate) fn files_access_asking(&self) -> bool {
+        let a = &self.files_access;
+        a.granted == Some(false)
+            && !a.dismissed
+            && self.session.vault_root.as_ref().is_some_and(|root| !a.own.iter().any(|own| root.starts_with(own)))
+    }
+
+    /// Ask for the access to all files (a phone's, as Obsidian does for a vault in the
+    /// device's storage): why, then Allow (the system's setting opens) or Not now.
+    pub(crate) fn files_access_dialog(&mut self, ctx: &egui::Context) {
+        if !self.files_access_asking() {
+            return;
+        }
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        egui::Window::new(tr("Access to your files"))
+            .id(egui::Id::new("files-access"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.label(tr(
+                        "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files.",
+                    ));
+                    ui.label(tr("In the setting that opens, turn on Allow access to manage all files, then come back."));
+                    ui.horizontal(|ui| {
+                        let allow = ui.button(tr("Allow…"));
+                        self.dialog_focus.default_button("files-access", &allow);
+                        if allow.clicked() {
+                            self.files_access.asked = true;
+                        }
+                        if ui.button(tr("Not now")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
+            });
+        if done {
+            self.dialog_focus.closed("files-access");
+            self.files_access.dismissed = true;
         }
     }
 

@@ -1,0 +1,113 @@
+//! What NativeActivity can't do from Rust alone, asked of Android's Java side through JNI (the
+//! owner's decision of 2026-11-24): the access to all files, for a vault in the device's
+//! storage (#35, M35), as Obsidian asks for one.
+//!
+//! The `jni` crate does the calls, checked against their signatures; the one `unsafe` here
+//! takes the activity Android handed over as a Java object ([`with_activity`]).
+
+use jni::objects::{JObject, JValue};
+use jni::{Env, JavaVM, jni_sig, jni_str};
+use winit::platform::android::activity::AndroidApp;
+
+/// Android 11 (API 30): from it, the access to all files is a setting the user turns on
+/// (`MANAGE_EXTERNAL_STORAGE`); before, the storage permission asked at run time.
+const ANDROID_11: i32 = 30;
+
+/// Run `f` with Java and the app's activity.
+#[allow(unsafe_code)]
+fn with_activity<T>(
+    app: &AndroidApp,
+    f: impl FnOnce(&mut Env, &JObject) -> jni::errors::Result<T>,
+) -> jni::errors::Result<T> {
+    // Set by android-activity, with this same `jni`, before `android_main` ran.
+    let vm = JavaVM::singleton()?;
+    vm.attach_current_thread(|env| {
+        let raw = app.activity_as_ptr() as jni::sys::jobject;
+        // SAFETY: android-activity keeps this global reference to the activity alive as long as
+        // the `AndroidApp` lives (borrowed here), and it is not deleted through the cast, which
+        // doesn't own it; `jni` checks it is an object.
+        let activity = unsafe { env.as_cast_raw::<JObject>(&raw)? };
+        f(env, &activity)
+    })
+}
+
+/// The system's version (`Build.VERSION.SDK_INT`).
+fn sdk(env: &mut Env) -> jni::errors::Result<i32> {
+    env.get_static_field(jni_str!("android/os/Build$VERSION"), jni_str!("SDK_INT"), jni_sig!(jint))?.i()
+}
+
+/// Whether Android lets the app reach every file of the device's storage.
+pub fn all_files_access(app: &AndroidApp) -> bool {
+    let answer = with_activity(app, |env, activity| {
+        if sdk(env)? >= ANDROID_11 {
+            env.call_static_method(
+                jni_str!("android/os/Environment"),
+                jni_str!("isExternalStorageManager"),
+                jni_sig!(() -> jboolean),
+                &[],
+            )?
+            .z()
+        } else {
+            let permission = env.new_string("android.permission.WRITE_EXTERNAL_STORAGE")?;
+            let granted = env
+                .call_method(
+                    activity,
+                    jni_str!("checkSelfPermission"),
+                    jni_sig!((permission: JString) -> jint),
+                    &[JValue::Object(&permission)],
+                )?
+                .i()?;
+            // PackageManager.PERMISSION_GRANTED.
+            Ok(granted == 0)
+        }
+    });
+    answer.unwrap_or_else(|e| {
+        log::error!("couldn't tell whether the app reaches all files: {e}");
+        false
+    })
+}
+
+/// Ask Android for the access to all files: from Android 11 its setting for the app, where
+/// the user turns it on and comes back; before, the storage permission's question.
+pub fn ask_all_files_access(app: &AndroidApp) {
+    let asked = with_activity(app, |env, activity| {
+        if sdk(env)? >= ANDROID_11 {
+            let name = env.call_method(activity, jni_str!("getPackageName"), jni_sig!(() -> JString), &[])?.l()?;
+            let name = env.cast_local::<jni::objects::JString>(name)?.try_to_string(env)?;
+            let action = env.new_string("android.settings.MANAGE_APP_ALL_FILES_ACCESS_PERMISSION")?;
+            let package = env.new_string(format!("package:{name}"))?;
+            let uri = env
+                .call_static_method(
+                    jni_str!("android/net/Uri"),
+                    jni_str!("parse"),
+                    jni_sig!((s: JString) -> android.net.Uri),
+                    &[JValue::Object(&package)],
+                )?
+                .l()?;
+            let intent = env.new_object(
+                jni_str!("android/content/Intent"),
+                jni_sig!((action: JString, uri: android.net.Uri) -> void),
+                &[JValue::Object(&action), JValue::Object(&uri)],
+            )?;
+            env.call_method(
+                activity,
+                jni_str!("startActivity"),
+                jni_sig!((intent: android.content.Intent) -> void),
+                &[JValue::Object(&intent)],
+            )?;
+        } else {
+            let permission = env.new_string("android.permission.WRITE_EXTERNAL_STORAGE")?;
+            let permissions = env.new_object_array(1, jni_str!("java/lang/String"), &permission)?;
+            env.call_method(
+                activity,
+                jni_str!("requestPermissions"),
+                jni_sig!((permissions: JString[], code: jint) -> void),
+                &[JValue::Object(&permissions), JValue::Int(1)],
+            )?;
+        }
+        Ok(())
+    });
+    if let Err(e) = asked {
+        log::error!("couldn't ask for the access to all files: {e}");
+    }
+}

@@ -5240,3 +5240,23 @@ msgstr "Creu"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Di-deitl"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Mynediad i'ch ffeiliau"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Mae'r gladdgell hon yn storfa eich dyfais: mae Pyrite yn gweld ei ffolderi, ond nid ei nodiadau, nes i Android adael iddo gyrraedd pob ffeil."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Yn y gosodiad sy'n agor, trowch “Caniatáu mynediad i reoli pob ffeil” ymlaen, yna dewch yn ôl."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Caniatáu…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Nid nawr"

@@ -5211,3 +5211,23 @@ msgstr "Buat"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Tanpa judul"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Akses ke file Anda"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Brankas ini ada di penyimpanan perangkat: Pyrite melihat foldernya, tetapi tidak catatannya, sampai Android mengizinkan akses ke semua file."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Di setelan yang terbuka, aktifkan “Izinkan akses untuk mengelola semua file”, lalu kembali."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Izinkan…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Nanti"

@@ -5318,3 +5318,23 @@ msgstr "Crea"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Senza titolo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Accesso ai tuoi file"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Questa cassaforte è nella memoria del dispositivo: Pyrite ne vede le cartelle, ma non le note finché Android non gli consente di accedere a tutti i file."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Nell'impostazione che si apre, attiva «Consenti l'accesso per gestire tutti i file», poi torna indietro."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Consenti…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Non ora"

@@ -5218,3 +5218,23 @@ msgstr "Krijo"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Pa titull"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Qasje te skedarët tuaj"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Kjo kasafortë është në hapësirën ruajtëse të pajisjes: Pyrite sheh dosjet e saj, por jo shënimet, derisa Android t'i lejojë qasje te të gjithë skedarët."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Te cilësimi që hapet, aktivizoni «Lejo qasjen për të menaxhuar të gjithë skedarët», pastaj kthehuni."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Lejo…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Jo tani"

@@ -5218,3 +5218,23 @@ msgstr "Búa til"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Ónefnt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Aðgangur að skránum þínum"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Þessi hvelfing er í geymslu tækisins: Pyrite sér möppurnar en ekki minnispunktana fyrr en Android veitir aðgang að öllum skrám."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Kveiktu á „Leyfa aðgang til að stjórna öllum skrám“ í stillingunni sem opnast og komdu svo aftur."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Leyfa…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ekki núna"

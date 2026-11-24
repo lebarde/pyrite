@@ -832,6 +832,32 @@ fn a_settings_file_pyrite_cant_read_is_kept_aside_not_overwritten() {
     assert_eq!(saved["updateLinks"], json!(true));
 }
 
+/// A settings file the system won't let Pyrite read (Android, a vault in the device's storage
+/// without the access to all files) is the user's all the same: never set aside, never
+/// overwritten; the change isn't saved.
+#[cfg(unix)]
+#[test]
+fn a_settings_file_the_system_denies_is_left_alone() {
+    use std::os::unix::fs::PermissionsExt;
+    let (dir, mut s) = temp_vault("denied-settings");
+    let file = dir.join(".pyrite/options.json");
+    std::fs::create_dir_all(file.parent().unwrap()).unwrap();
+    let mine = "{\"updateLinks\": false}";
+    std::fs::write(&file, mine).unwrap();
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o000)).unwrap();
+    // Run as root, nothing is denied: nothing to see.
+    if std::fs::read(&file).is_err() {
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        let r = s.run("files.setUpdateLinks", &json!({"value": true})).unwrap();
+        assert_ne!(r["settings"]["saved"], json!(true), "{r}");
+        assert!(!dir.join(".pyrite/options.unreadable.json").exists());
+        std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), mine);
+    }
+    std::fs::set_permissions(&file, std::fs::Permissions::from_mode(0o644)).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Daily notes' settings (Obsidian's Daily notes plugin): their folder, a format that makes
 /// folders, a template filled the first time; the previous and next daily notes are the
 /// nearest that exist; a note that isn't one goes from today.

@@ -203,9 +203,11 @@ pub fn read_json<T: serde::de::DeserializeOwned>(
 }
 
 /// Write `value` as a JSON settings file, atomically, creating its folders. A file already
-/// there that [`read_json`] can't read back as a `T` (the user's typo, a newer version's) is
-/// the user's: it is set aside as `NAME.unreadable.json` first, never overwritten. Nothing is
-/// written when `value` can't be put in JSON.
+/// there that reads but isn't a `T` (the user's typo, a newer version's) is the user's: it is
+/// set aside as `NAME.unreadable.json` first, never overwritten. One that can't be read at all
+/// (the system denies it, as Android does a vault in the device's storage without the access
+/// to all files) is left as it is, and nothing is written. Nothing is written either when
+/// `value` can't be put in JSON.
 pub fn write_json<T: serde::de::DeserializeOwned>(
     access: &FileAccess,
     p: &Path,
@@ -214,10 +216,24 @@ pub fn write_json<T: serde::de::DeserializeOwned>(
 ) -> Result<PathBuf, CmdError> {
     let text = serde_json::to_string_pretty(value)
         .map_err(|e| CmdError::Failed(format!("couldn't write {}: {e}", p.display())))?;
-    if let Err(e) = read_json::<T>(access, p, max) {
-        let aside = unreadable_name(p);
-        crate::log::debug(&format!("setting aside {} as {}: {e}", p.display(), aside.display()));
-        rename_file(access, p, &aside)?;
+    if exists(access, p) {
+        let path = access.check_read(p)?;
+        // Too large to be ours, else its bytes; the system's refusal stops here.
+        let there = fs::metadata(&path)
+            .and_then(|m| if m.len() > max as u64 { Ok(None) } else { fs::read(&path).map(Some) })
+            .map_err(|e| CmdError::Failed(format!("{}: {e}", p.display())))?;
+        let ours = there
+            .and_then(|bytes| String::from_utf8(bytes).ok())
+            .is_some_and(|there| serde_json::from_str::<T>(&there).is_ok());
+        if !ours {
+            let aside = unreadable_name(p);
+            crate::log::debug(&format!(
+                "setting aside {} as {}: not readable as settings",
+                p.display(),
+                aside.display()
+            ));
+            rename_file(access, p, &aside)?;
+        }
     }
     write_text(access, p, &text)
 }

@@ -5220,3 +5220,23 @@ msgstr "Crea"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Sense títol"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Accés als teus fitxers"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Aquesta caixa forta és a l'emmagatzematge del dispositiu: Pyrite en veu les carpetes, però no les notes fins que Android li permeti accedir a tots els fitxers."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "A l'opció que s'obre, activa «Permet l'accés per gestionar tots els fitxers» i després torna."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Permet…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ara no"

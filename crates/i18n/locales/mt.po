@@ -5231,3 +5231,23 @@ msgstr "Oħloq"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Mingħajr titlu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Aċċess għall-fajls tiegħek"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Dan il-kaxxaforti jinsab fil-ħażna tal-apparat: Pyrite jara l-folders tiegħu, iżda mhux in-noti, sakemm Android jippermettilu aċċess għall-fajls kollha."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Fl-issettjar li jinfetaħ, ixgħel \"Ħalli aċċess biex jiġu ġestiti l-fajls kollha\", imbagħad erġa' lura."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Ħalli…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Mhux issa"

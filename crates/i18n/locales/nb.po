@@ -5213,3 +5213,23 @@ msgstr "Opprett"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Uten tittel"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Tilgang til filene dine"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Dette hvelvet ligger i enhetens lagring: Pyrite ser mappene, men ikke notatene, før Android gir tilgang til alle filer."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Slå på «Gi tilgang til å administrere alle filer» i innstillingen som åpnes, og kom så tilbake."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Tillat…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ikke nå"

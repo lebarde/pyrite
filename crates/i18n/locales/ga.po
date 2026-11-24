@@ -5237,3 +5237,23 @@ msgstr "Cruthaigh"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Gan teideal"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Rochtain ar do chomhaid"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Tá an cruinneachán seo i stóras do ghléis: feiceann Pyrite a fhillteáin, ach ní a nótaí, go dtí go ligeann Android dó gach comhad a rochtain."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Sa socrú a osclaítear, cas air “Ceadaigh rochtain chun gach comhad a bhainistiú”, ansin fill ar ais."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Ceadaigh…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ní anois"

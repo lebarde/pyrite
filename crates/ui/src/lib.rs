@@ -199,6 +199,8 @@ pub struct App {
     /// Whether the window was narrow at the last frame: a phone's, or a computer's window
     /// made narrow (`frame::COMPACT`). The side panels are then drawers over the panes.
     compact: bool,
+    /// The system's access to all files (a phone's), for a vault outside the app's own folders.
+    files_access: dialogs::FilesAccess,
     /// Which drawers were open at the last frame (left, right): one shows at a time.
     drawers_open: (bool, bool),
     /// A finger swiped sideways opens and closes the side panels (#35, M42).
@@ -328,6 +330,7 @@ impl App {
             on_top: false,
             compact: false,
             drawers_open: (false, false),
+            files_access: dialogs::FilesAccess::default(),
             swipe: swipe::Swipe::default(),
             drawer_slides: Default::default(),
             notice: None,
@@ -364,6 +367,30 @@ impl App {
         self.editor.keyboard_on_touch = true;
         self.look.finger = true;
         self
+    }
+
+    /// A phone's own folders (Android's app storage): a vault in them needs no access to all
+    /// files; one elsewhere (Documents, a folder another app syncs) does.
+    pub fn own_folders(mut self, folders: Vec<std::path::PathBuf>) -> Self {
+        self.files_access.own = folders;
+        self
+    }
+
+    /// Whether the system gives the app access to all files (Android's "All files access",
+    /// looked at again when the app comes back): without it, a vault elsewhere than the app's
+    /// own folders shows its folders but none of its notes, and the window says so. Given,
+    /// the vault is read again.
+    pub fn files_access_granted(&mut self, granted: bool) {
+        if granted && self.files_access.granted == Some(false) {
+            self.run("vault.refresh", json!({}));
+        }
+        self.files_access.granted = Some(granted);
+    }
+
+    /// Whether the user asked, since the last call, for the system's setting that gives the app
+    /// access to all files (the app opens it).
+    pub fn take_files_access_request(&mut self) -> bool {
+        std::mem::take(&mut self.files_access.asked)
     }
 
     /// Whether the system's soft keyboard shows now (a phone's: the app tells it from the room

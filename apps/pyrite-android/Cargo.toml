@@ -20,6 +20,9 @@ eframe = { version = "0.36", default-features = false, features = ["default_font
 egui = "0.36"
 # Already in the tree through eframe: named here for `AndroidApp`, the type Android hands over.
 winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+# Java's side, for what NativeActivity can't do alone (the access to all files): the version
+# android-activity already brings, whose Java VM it sets up. MIT OR Apache-2.0.
+jni = "0.22"
 serde_json = { workspace = true }
 log = { workspace = true }
 # Pyrite's diagnostics and eframe's messages in Android's log (`adb logcat -s pyrite`): Android

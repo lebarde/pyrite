@@ -294,6 +294,7 @@ impl App {
             && self.question.is_none()
             && self.download.is_none()
             && self.rename.is_none()
+            && !self.files_access_asking()
             && self.session.disk.conflict.is_none()
             && self.picker.is_none()
             && self.help.is_none()
@@ -829,6 +830,7 @@ impl App {
         self.confirm_delete(ctx);
         self.confirm_replace(ctx);
         self.question(ctx);
+        self.files_access_dialog(ctx);
         self.download_dialog(ctx);
         self.rename_dialog(ctx);
         self.conflict(ctx);

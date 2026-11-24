@@ -5223,3 +5223,23 @@ msgstr "Creează"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Fără titlu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Acces la fișierele tale"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Acest seif este în spațiul de stocare al dispozitivului: Pyrite îi vede dosarele, dar nu și notițele, până când Android îi permite accesul la toate fișierele."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "În setarea care se deschide, activează „Permite accesul pentru gestionarea tuturor fișierelor”, apoi revino."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Permite…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Nu acum"

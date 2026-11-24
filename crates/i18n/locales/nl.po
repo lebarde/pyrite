@@ -5220,3 +5220,23 @@ msgstr "Aanmaken"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Naamloos"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Toegang tot je bestanden"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Deze kluis staat in de opslag van je apparaat: Pyrite ziet de mappen, maar niet de notities, tot Android toegang tot alle bestanden geeft."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Zet in de instelling die opent ‘Toegang geven om alle bestanden te beheren’ aan en kom dan terug."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Toestaan…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Niet nu"

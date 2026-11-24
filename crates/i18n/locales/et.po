@@ -5214,3 +5214,23 @@ msgstr "Loo"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Pealkirjata"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Juurdepääs sinu failidele"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "See hoidla on seadme mälus: Pyrite näeb selle kaustu, kuid mitte märkmeid, kuni Android lubab juurdepääsu kõigile failidele."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Lülita avanevas seades sisse „Luba juurdepääs kõigi failide haldamiseks“ ja tule siis tagasi."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Luba…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Mitte praegu"

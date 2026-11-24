@@ -6553,3 +6553,47 @@ fn a_new_folder_is_named_in_its_row() {
     assert!(h.query_by_role(egui::accesskit::Role::TextInput).is_none(), "and ends the editing");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A phone's vault in the device's storage (#35, M35): without the system's access to all
+/// files the window asks for it, says why, and Allow… asks the app to open the system's
+/// setting; given, it doesn't ask any more. A vault in the app's own folders needs none.
+#[test]
+fn a_vault_outside_the_apps_folders_asks_for_access_to_all_files() {
+    let (dir, s) = vault("files-access");
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen().own_folders(vec![std::env::temp_dir().join("pyrite-app-own")]),
+    );
+    h.run();
+    assert!(h.query_by_label("Access to your files").is_none(), "not told yet");
+    h.state_mut().files_access_granted(false);
+    h.run();
+    h.get_by_label("Access to your files");
+    h.get_by_label("Allow…").click();
+    h.run();
+    assert!(h.state_mut().take_files_access_request());
+    assert!(!h.state_mut().take_files_access_request(), "once");
+    h.state_mut().files_access_granted(true);
+    h.run();
+    assert!(h.query_by_label("Access to your files").is_none());
+
+    // The app's own vault.
+    let (dir2, s) = vault("files-access-own");
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen().own_folders(vec![dir2.clone()]),
+    );
+    h.state_mut().files_access_granted(false);
+    h.run();
+    assert!(h.query_by_label("Access to your files").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&dir2);
+}

@@ -5223,3 +5223,23 @@ msgstr "Gumawa"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Walang pamagat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Access sa iyong mga file"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Nasa storage ng device ang vault na ito: nakikita ng Pyrite ang mga folder nito pero hindi ang mga note hangga't hindi ito pinapayagan ng Android na ma-access ang lahat ng file."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Sa setting na magbubukas, i-on ang “Payagan ang access na pamahalaan ang lahat ng file”, pagkatapos ay bumalik."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Payagan…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Hindi ngayon"

@@ -5199,3 +5199,23 @@ msgstr "作成"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "無題"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "ファイルへのアクセス"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "この保管庫はデバイスのストレージにあります。Android がすべてのファイルへのアクセスを許可するまで、Pyrite にはフォルダーは見えてもノートは見えません。"
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "開いた設定で「すべてのファイルの管理権限を付与」をオンにしてから戻ってください。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "許可…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "後で"

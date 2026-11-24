@@ -349,8 +349,19 @@ mod tests {
         assert!(m.contains(r#"package="fr.garamond.pyrite""#), "{m}");
         assert!(m.contains(r#"android:versionCode="600""#), "{m}");
         assert!(m.contains(r#"android:value="pyrite_android""#), "{m}");
-        // Zero network: the app asks for no permission at all.
-        assert!(!m.contains("uses-permission"), "{m}");
+        // Zero network: the app asks for the storage's permissions only (a vault in the
+        // device's storage), never the network's.
+        let permissions: Vec<&str> =
+            m.split("<uses-permission android:name=\"").skip(1).filter_map(|p| p.split('"').next()).collect();
+        assert_eq!(
+            permissions,
+            [
+                "android.permission.MANAGE_EXTERNAL_STORAGE",
+                "android.permission.WRITE_EXTERNAL_STORAGE",
+                "android.permission.READ_EXTERNAL_STORAGE"
+            ],
+            "{m}"
+        );
     }
 
     #[test]

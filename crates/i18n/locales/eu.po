@@ -5220,3 +5220,23 @@ msgstr "Sortu"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Izenik gabea"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Zure fitxategietarako sarbidea"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Kutxa hau gailuaren biltegian dago: Pyritek karpetak ikusten ditu, baina ez oharrak, Androidek fitxategi guztietara sartzen utzi arte."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Irekitzen den ezarpenean, aktibatu «Eman fitxategi guztiak kudeatzeko baimena», eta itzuli."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Baimendu…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Orain ez"

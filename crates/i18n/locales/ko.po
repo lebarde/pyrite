@@ -5198,3 +5198,23 @@ msgstr "만들기"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "제목 없음"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "파일에 대한 접근"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "이 보관소는 기기 저장소에 있습니다. Android가 모든 파일에 대한 접근을 허용할 때까지 Pyrite는 폴더만 보고 노트는 보지 못합니다."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "열리는 설정에서 ‘모든 파일 관리 권한 허용’을 켠 다음 돌아오세요."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "허용…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "나중에"

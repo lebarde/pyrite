@@ -5215,3 +5215,23 @@ msgstr "Oluştur"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Adsız"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Dosyalarınıza erişim"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Bu kasa cihazınızın depolama alanında: Pyrite klasörlerini görüyor ama Android tüm dosyalara erişim izni verene kadar notlarını göremiyor."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Açılan ayarda “Tüm dosyaları yönetmek için erişim izni ver” seçeneğini açın, sonra geri dönün."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "İzin ver…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Şimdi değil"

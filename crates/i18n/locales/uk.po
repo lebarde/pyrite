@@ -5221,3 +5221,23 @@ msgstr "Створити"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Без назви"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Доступ до ваших файлів"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Це сховище розташоване в пам'яті пристрою: Pyrite бачить його теки, але не нотатки, доки Android не надасть доступ до всіх файлів."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "У налаштуванні, що відкриється, увімкніть «Дозволити доступ до керування всіма файлами» і поверніться."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Дозволити…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Не зараз"

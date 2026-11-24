@@ -5226,3 +5226,23 @@ msgstr "Ustvari"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Brez naslova"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Dostop do vaših datotek"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Ta trezor je v shrambi naprave: Pyrite vidi njegove mape, ne pa zapiskov, dokler mu Android ne dovoli dostopa do vseh datotek."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "V nastavitvi, ki se odpre, vklopite »Dovoli dostop za upravljanje vseh datotek« in se nato vrnite."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Dovoli …"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Ne zdaj"

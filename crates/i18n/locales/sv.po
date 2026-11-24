@@ -5218,3 +5218,23 @@ msgstr "Skapa"
 #: crates/ui/src/lib.rs
 msgid "Untitled"
 msgstr "Namnlös"
+
+#: crates/ui/src/dialogs.rs
+msgid "Access to your files"
+msgstr "Åtkomst till dina filer"
+
+#: crates/ui/src/dialogs.rs
+msgid "This vault is in your device's storage: Pyrite sees its folders, but not its notes until Android lets it reach all files."
+msgstr "Det här valvet ligger i enhetens lagring: Pyrite ser dess mappar men inte dess anteckningar förrän Android ger åtkomst till alla filer."
+
+#: crates/ui/src/dialogs.rs
+msgid "In the setting that opens, turn on Allow access to manage all files, then come back."
+msgstr "Slå på ”Tillåt åtkomst för att hantera alla filer” i inställningen som öppnas och kom sedan tillbaka."
+
+#: crates/ui/src/dialogs.rs
+msgid "Allow…"
+msgstr "Tillåt…"
+
+#: crates/ui/src/dialogs.rs
+msgid "Not now"
+msgstr "Inte nu"

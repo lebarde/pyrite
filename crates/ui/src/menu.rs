@@ -275,11 +275,8 @@ fn page<R>(
 /// room the sheet had the frame before (it stands on the window's foot, from its height then).
 fn rows<R>(ui: &mut egui::Ui, ctx: &egui::Context, content: impl FnOnce(&mut egui::Ui) -> R) -> R {
     let height = ctx.content_rect().height() * SHEET_HEIGHT;
-    egui::ScrollArea::vertical()
-        .max_height(height)
-        .min_scrolled_height(height)
-        .show(ui, |ui| ui.scope_builder(egui::UiBuilder::new().closable(), content).inner)
-        .inner
+    let area = egui::ScrollArea::vertical().max_height(height).min_scrolled_height(height);
+    crate::kinetic::show(ui, area, |ui| ui.scope_builder(egui::UiBuilder::new().closable(), content).inner).inner
 }
 
 /// Closes the sheet open, if any.

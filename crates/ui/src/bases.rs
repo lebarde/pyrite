@@ -1116,35 +1116,39 @@ impl BasePane {
     ) {
         let width = b.current().and_then(|v| v.card_size).map_or(CARD_WIDTH, |w| w as f32);
         let picture = b.current().and_then(|v| v.image.as_ref()).is_some();
-        egui::ScrollArea::vertical().id_salt(("base-cards", s.tab.id)).auto_shrink([false, false]).show(ui, |ui| {
-            for g in &r.groups {
-                if r.grouped {
-                    let st = look.style(&[BASE, Node::new("group")]);
-                    let name = if g.label.is_empty() { tr("No value").to_string() } else { g.label.clone() };
-                    ui.label(
-                        egui::RichText::new(format!("{name}  {}", g.rows.len()))
-                            .font(look.font(&st))
-                            .color(tint(st.color, &st)),
-                    );
-                }
-                ui.horizontal_wrapped(|ui| {
-                    ui.spacing_mut().item_spacing = vec2(GAP, GAP);
-                    for row in &g.rows {
-                        let resp = self.card(ui, look, s, b, r, row, width, picture);
-                        if resp.clicked() {
-                            asks.push(BaseAsk::Open(row.path.to_string(), ui.input(|i| i.modifiers.command)));
-                        }
+        crate::kinetic::show(
+            ui,
+            egui::ScrollArea::vertical().id_salt(("base-cards", s.tab.id)).auto_shrink([false, false]),
+            |ui| {
+                for g in &r.groups {
+                    if r.grouped {
+                        let st = look.style(&[BASE, Node::new("group")]);
+                        let name = if g.label.is_empty() { tr("No value").to_string() } else { g.label.clone() };
+                        ui.label(
+                            egui::RichText::new(format!("{name}  {}", g.rows.len()))
+                                .font(look.font(&st))
+                                .color(tint(st.color, &st)),
+                        );
                     }
-                });
-                ui.add_space(GAP);
-            }
-        });
+                    ui.horizontal_wrapped(|ui| {
+                        ui.spacing_mut().item_spacing = vec2(GAP, GAP);
+                        for row in &g.rows {
+                            let resp = self.card(ui, look, s, b, r, row, width, picture);
+                            if resp.clicked() {
+                                asks.push(BaseAsk::Open(row.path.to_string(), ui.input(|i| i.modifiers.command)));
+                            }
+                        }
+                    });
+                    ui.add_space(GAP);
+                }
+            },
+        );
     }
 
     fn list(&mut self, ui: &mut egui::Ui, look: &mut Look, r: &Results, asks: &mut Vec<BaseAsk>) {
         let st = look.style(&[BASE, Node::new("td")]);
         let link = look.style(&[BASE, Node::new("td"), Node::new("a")]);
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             for g in &r.groups {
                 if r.grouped {
                     let gs = look.style(&[BASE, Node::new("group")]);
@@ -1222,7 +1226,7 @@ impl BasePane {
                                     .font(look.font(&col_st))
                                     .color(tint(col_st.color, &col_st)),
                             );
-                            egui::ScrollArea::vertical().id_salt(("col", &g.label)).show(ui, |ui| {
+                            crate::kinetic::show(ui, egui::ScrollArea::vertical().id_salt(("col", &g.label)), |ui| {
                                 for row in &g.rows {
                                     let resp = self.card(ui, look, s, b, r, row, COLUMN_WIDTH - 4.0, false);
                                     if resp.clicked() {

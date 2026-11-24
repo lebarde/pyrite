@@ -648,7 +648,7 @@ impl App {
     fn palette_rows(&mut self, ui: &mut egui::Ui, pal: &Palette, items: &[Item], height: f32) -> Option<usize> {
         let mut clicked = None;
         let mut pitch: Option<f32> = None;
-        egui::ScrollArea::vertical().max_height(height).show_viewport(ui, |ui, view| {
+        crate::kinetic::show_viewport(ui, egui::ScrollArea::vertical().max_height(height), |ui, view| {
             let mut skipped = 0.0f32;
             let mut y = 0.0f32;
             for (idx, item) in items.iter().enumerate() {

@@ -124,7 +124,7 @@ impl BookmarksPane {
         }
         let rows = visible(items, &self.folded);
         let mut spots = Vec::with_capacity(rows.len());
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             for r in &rows {
                 let (shown, asked) = self.row(ui, look, s, r, items.len());
                 spots.push((r.index, shown, r.is_group()));

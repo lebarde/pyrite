@@ -439,7 +439,7 @@ impl Explorer {
                 area = area.vertical_scroll_offset((above - height / 3.0).max(0.0));
             }
         }
-        area.show_viewport(ui, |ui, view| {
+        crate::kinetic::show_viewport(ui, area, |ui, view| {
             self.seen = Some((view.min.y, view.height()));
             let mut y = 0.0f32;
             let mut skipped = 0.0f32;
@@ -742,7 +742,7 @@ impl Backlinks {
         let item = look.style(&[BACKLINKS, Node::new("item")]);
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let mut ask = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             let n = self.linked.len();
             row(ui, look, BACKLINKS, &["section"], 0.0, tr("Linked mentions"), &n.to_string(), None);
             if self.linked.is_empty() {
@@ -843,7 +843,7 @@ impl Outgoing {
         let list = |k: &str| self.data.get(k).and_then(|v| v.as_array()).cloned().unwrap_or_default();
         let (links, mentions) = (list("links"), list("mentions"));
         let mut ask = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             row(ui, look, BACKLINKS, &["section"], 0.0, tr("Links"), &links.len().to_string(), None);
             if links.is_empty() {
                 ui.label(egui::RichText::new(tr("No links")).color(color(faint.color)).font(look.font(&faint)));

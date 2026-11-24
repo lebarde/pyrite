@@ -483,7 +483,7 @@ impl App {
             |ui| {
                 ui.strong(format!("Pyrite {version}"));
                 ui.add_space(4.0);
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
                     for row in &rows {
                         ui.label(egui::RichText::new(at(row, "date").as_str().unwrap_or("")).weak());
                         ui.label(at(row, "text").as_str().unwrap_or(""));

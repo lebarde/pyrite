@@ -119,7 +119,7 @@ impl App {
                         // and scroll when they don't fit. One under the other: the scroll area alone
                         // would lay them out in a row, as its parent does.
                         let rest = ui.available_width().max(0.0);
-                        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+                        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
                             ui.with_layout(crate::mirror::column(), |ui| {
                                 ui.set_width(rest);
                                 if !dialog.query.trim().is_empty() {

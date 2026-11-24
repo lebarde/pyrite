@@ -310,7 +310,7 @@ impl SearchPane {
         let heights_width = &mut self.heights_width;
         // A line not measured yet: one row of the snippets' font.
         let one_row = look.font(&item).size * 0.9 * 1.3 + 6.0;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             let w = ui.available_width();
             if *heights_width != w {
                 heights.clear();
@@ -618,7 +618,7 @@ impl TagsPane {
             return None;
         }
         let mut ask = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             for (tag, count) in &self.tags {
                 let depth = tag.matches('/').count();
                 let label = format!("#{}", tag.rsplit('/').next().unwrap_or(tag));
@@ -645,7 +645,7 @@ pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let current = hs.iter().rposition(|(_, _, b)| *b <= caret);
     let top = hs.iter().map(|(l, _, _)| *l).min().unwrap_or(1);
     let mut ask = None;
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+    crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
         for (i, (level, text, block)) in hs.iter().enumerate() {
             let classes: &[&str] = if Some(i) == current { &["note", "is-active"] } else { &["note"] };
             let indent = 12.0 * f32::from(level.saturating_sub(top));
@@ -667,7 +667,7 @@ pub fn footnotes(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask>
     }
     let caret = s.tab.sel.focus.block;
     let mut ask = None;
-    egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+    crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
         for n in &notes {
             let classes: &[&str] = if n.line == caret { &["note", "is-active"] } else { &["note"] };
             let text = if n.text.is_empty() { n.label.as_str() } else { n.text.as_str() };
@@ -697,7 +697,7 @@ impl PropertiesPane {
             hint(ui, look, BACKLINKS, "No properties");
         }
         let mut ask = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
             let asked = self.editing.rows(ui, look, s, s.tab_id(), &props, &[BACKLINKS]);
             ask = asked.map(|(id, params)| Ask::Run(id, params));
             if s.graph.properties.is_empty() {

@@ -353,73 +353,79 @@ impl MediaPane {
         let ppp = ui.ctx().pixels_per_point();
         let mut rendered = false;
         let mut seen: Vec<usize> = Vec::new();
-        egui::ScrollArea::vertical().id_salt(("media-side", &m.path)).auto_shrink([false, false]).show(ui, |ui| {
-            ui.add_space(8.0);
-            if !self.outline.is_empty() {
-                ui.strong(tr("Outline"));
-                for e in &self.outline {
-                    ui.horizontal(|ui| {
-                        ui.add_space(8.0 + 12.0 * e.depth.min(8) as f32);
-                        let here = e.page == Some(m.page);
-                        let title = if e.title.is_empty() { "—" } else { e.title.as_str() };
-                        let label = ui.add_enabled(e.page.is_some(), egui::Button::selectable(here, title).truncate());
-                        if let (true, Some(p)) = (label.clicked(), e.page) {
-                            asks.push(MediaAsk::Run("media.goToPage", json!({"page": p + 1})));
+        crate::kinetic::show(
+            ui,
+            egui::ScrollArea::vertical().id_salt(("media-side", &m.path)).auto_shrink([false, false]),
+            |ui| {
+                ui.add_space(8.0);
+                if !self.outline.is_empty() {
+                    ui.strong(tr("Outline"));
+                    for e in &self.outline {
+                        ui.horizontal(|ui| {
+                            ui.add_space(8.0 + 12.0 * e.depth.min(8) as f32);
+                            let here = e.page == Some(m.page);
+                            let title = if e.title.is_empty() { "—" } else { e.title.as_str() };
+                            let label =
+                                ui.add_enabled(e.page.is_some(), egui::Button::selectable(here, title).truncate());
+                            if let (true, Some(p)) = (label.clicked(), e.page) {
+                                asks.push(MediaAsk::Run("media.goToPage", json!({"page": p + 1})));
+                            }
+                        });
+                    }
+                    ui.add_space(8.0);
+                    ui.separator();
+                }
+                ui.strong(tr("Pages"));
+                for (i, size) in self.sizes.iter().enumerate() {
+                    let (w, h) = turned(*size, m.turns);
+                    let scale = THUMB / w.max(1.0);
+                    ui.add_space(6.0);
+                    let (row, click) =
+                        ui.allocate_exact_size(vec2(ui.available_width(), h * scale + 18.0), Sense::click());
+                    let at = Rect::from_min_size(pos2(row.center().x - THUMB / 2.0, row.top()), vec2(THUMB, h * scale));
+                    if ui.is_rect_visible(row) {
+                        seen.push(i);
+                        if let std::collections::hash_map::Entry::Vacant(slot) = self.thumbs.entry(i) {
+                            if rendered {
+                                ui.ctx().request_repaint();
+                            } else if let Ok(r) = pdf.render(i, scale * ppp) {
+                                rendered = true;
+                                let img = egui::ColorImage::from_rgba_premultiplied(
+                                    [r.width as usize, r.height as usize],
+                                    &r.rgba,
+                                );
+                                let tex = ui.ctx().load_texture(
+                                    format!("pdf-thumb:{}:{i}", m.path.display()),
+                                    img,
+                                    egui::TextureOptions::LINEAR,
+                                );
+                                slot.insert(tex);
+                            }
                         }
-                    });
+                        let painter = ui.painter();
+                        painter.rect_filled(at, 0.0, Color32::WHITE);
+                        if let Some(t) = self.thumbs.get(&i) {
+                            paint_turned(painter, t.id(), at, m.turns);
+                        }
+                        let st = if i == m.page { &current_style } else { &page_style };
+                        let mut frame = (**st).clone();
+                        frame.background.a = 0;
+                        paint_box(painter, at, &frame);
+                        painter.text(
+                            pos2(row.center().x, at.bottom() + 9.0),
+                            egui::Align2::CENTER_CENTER,
+                            (i + 1).to_string(),
+                            egui::FontId::proportional(11.0),
+                            text,
+                        );
+                    }
+                    if click.clicked() {
+                        asks.push(MediaAsk::Run("media.goToPage", json!({"page": i + 1})));
+                    }
                 }
                 ui.add_space(8.0);
-                ui.separator();
-            }
-            ui.strong(tr("Pages"));
-            for (i, size) in self.sizes.iter().enumerate() {
-                let (w, h) = turned(*size, m.turns);
-                let scale = THUMB / w.max(1.0);
-                ui.add_space(6.0);
-                let (row, click) = ui.allocate_exact_size(vec2(ui.available_width(), h * scale + 18.0), Sense::click());
-                let at = Rect::from_min_size(pos2(row.center().x - THUMB / 2.0, row.top()), vec2(THUMB, h * scale));
-                if ui.is_rect_visible(row) {
-                    seen.push(i);
-                    if let std::collections::hash_map::Entry::Vacant(slot) = self.thumbs.entry(i) {
-                        if rendered {
-                            ui.ctx().request_repaint();
-                        } else if let Ok(r) = pdf.render(i, scale * ppp) {
-                            rendered = true;
-                            let img = egui::ColorImage::from_rgba_premultiplied(
-                                [r.width as usize, r.height as usize],
-                                &r.rgba,
-                            );
-                            let tex = ui.ctx().load_texture(
-                                format!("pdf-thumb:{}:{i}", m.path.display()),
-                                img,
-                                egui::TextureOptions::LINEAR,
-                            );
-                            slot.insert(tex);
-                        }
-                    }
-                    let painter = ui.painter();
-                    painter.rect_filled(at, 0.0, Color32::WHITE);
-                    if let Some(t) = self.thumbs.get(&i) {
-                        paint_turned(painter, t.id(), at, m.turns);
-                    }
-                    let st = if i == m.page { &current_style } else { &page_style };
-                    let mut frame = (**st).clone();
-                    frame.background.a = 0;
-                    paint_box(painter, at, &frame);
-                    painter.text(
-                        pos2(row.center().x, at.bottom() + 9.0),
-                        egui::Align2::CENTER_CENTER,
-                        (i + 1).to_string(),
-                        egui::FontId::proportional(11.0),
-                        text,
-                    );
-                }
-                if click.clicked() {
-                    asks.push(MediaAsk::Run("media.goToPage", json!({"page": i + 1})));
-                }
-            }
-            ui.add_space(8.0);
-        });
+            },
+        );
         if self.thumbs.len() > KEPT_THUMBS {
             let lo = seen.first().copied().unwrap_or(0).saturating_sub(4);
             let hi = seen.last().copied().unwrap_or(0) + 4;

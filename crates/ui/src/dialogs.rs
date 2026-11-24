@@ -346,20 +346,28 @@ impl App {
                         return;
                     }
                     ui.horizontal_top(|ui| {
-                        egui::ScrollArea::vertical().id_salt("snapshots").max_width(190.0).show(ui, |ui| {
-                            for (id, time, size) in &h.snapshots {
-                                let label = format!("{time}  ·  {size} B");
-                                if ui.selectable_label(h.selected == Some(*id), label).clicked() {
-                                    h.selected = Some(*id);
+                        crate::kinetic::show(
+                            ui,
+                            egui::ScrollArea::vertical().id_salt("snapshots").max_width(190.0),
+                            |ui| {
+                                for (id, time, size) in &h.snapshots {
+                                    let label = format!("{time}  ·  {size} B");
+                                    if ui.selectable_label(h.selected == Some(*id), label).clicked() {
+                                        h.selected = Some(*id);
+                                    }
                                 }
-                            }
-                        });
+                            },
+                        );
                         ui.separator();
                         ui.with_layout(crate::mirror::column(), |ui| {
-                            egui::ScrollArea::vertical().id_salt("snapshot-text").max_height(340.0).show(ui, |ui| {
-                                let text = h.preview.as_ref().map_or("", |(_, t)| t.as_str());
-                                ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
-                            });
+                            crate::kinetic::show(
+                                ui,
+                                egui::ScrollArea::vertical().id_salt("snapshot-text").max_height(340.0),
+                                |ui| {
+                                    let text = h.preview.as_ref().map_or("", |(_, t)| t.as_str());
+                                    ui.add(egui::Label::new(egui::RichText::new(text).monospace()).wrap());
+                                },
+                            );
                             ui.separator();
                             if ui.button(tr("Restore this version")).on_hover_text(tr("Undo takes it back")).clicked() {
                                 restore = h.selected;
@@ -438,7 +446,7 @@ impl App {
                     if recent.is_empty() {
                         ui.label(egui::RichText::new(tr("No request yet")).weak());
                     }
-                    egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+                    crate::kinetic::show(ui, egui::ScrollArea::vertical().max_height(280.0), |ui| {
                         for r in recent.iter().rev() {
                             let ok = r.get("ok").and_then(Value::as_bool) == Some(true);
                             let when = r
@@ -910,7 +918,7 @@ fn folder_list(
     moved: bool,
     chosen: &mut PickerChoice,
 ) {
-    egui::ScrollArea::vertical().max_height(280.0).show(ui, |ui| {
+    crate::kinetic::show(ui, egui::ScrollArea::vertical().max_height(280.0), |ui| {
         for (i, m) in matches.iter().enumerate() {
             let name = m["name"].as_str().unwrap_or("");
             let label = if m["isVault"].as_bool() == Some(true) {

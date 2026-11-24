@@ -39,6 +39,7 @@ pub mod embeds;
 pub mod film;
 pub mod graph;
 pub mod icons;
+mod kinetic;
 mod lightbox;
 mod lines;
 pub mod look;

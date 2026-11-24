@@ -892,11 +892,15 @@ impl GraphPane {
                     }
                 });
                 let room = (r.height() - CONTROLS_ROOM).max(SETTINGS_MIN);
-                egui::ScrollArea::vertical().max_height(room).auto_shrink([false, true]).show(ui, |ui| {
-                    ask = groups_section(ui, s).or(ask.take());
-                    ask = display_section(ui, look, s).or(ask.take());
-                    ask = forces_section(ui, s).or(ask.take());
-                });
+                crate::kinetic::show(
+                    ui,
+                    egui::ScrollArea::vertical().max_height(room).auto_shrink([false, true]),
+                    |ui| {
+                        ask = groups_section(ui, s).or(ask.take());
+                        ask = display_section(ui, look, s).or(ask.take());
+                        ask = forces_section(ui, s).or(ask.take());
+                    },
+                );
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
                 let more = if self.data.truncated { tr(" (truncated)") } else { "" };
                 ui.label(

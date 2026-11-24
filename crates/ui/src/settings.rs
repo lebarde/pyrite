@@ -425,7 +425,10 @@ fn commands(
                     .hint_text(tr("Find a command…"))
                     .desired_width(240.0),
             );
-            field.request_focus();
+            // Only when lost: asking at every frame interrupts a phone's keyboard every frame.
+            if !field.has_focus() {
+                field.request_focus();
+            }
             let wanted = pyrite_engine::query::loose(filter.trim());
             let choices = at(set, "choices").as_array().cloned().unwrap_or_default();
             let found = choices

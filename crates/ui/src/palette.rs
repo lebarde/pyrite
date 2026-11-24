@@ -626,7 +626,11 @@ impl App {
                 .hint_text(hint)
                 .desired_width(f32::INFINITY),
         );
-        edit.request_focus();
+        // Taken back only when lost: asked at every frame, it interrupted the keyboard at every
+        // frame (a phone's came and went).
+        if !edit.has_focus() {
+            edit.request_focus();
+        }
         if edit.changed() {
             pal.selected = 0;
             pal.reveal = true;

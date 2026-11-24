@@ -229,6 +229,10 @@ pub struct Editor {
     touched_now: bool,
     /// The system says its soft keyboard shows: a touch leaves it be.
     pub keyboard_shown: bool,
+    /// The keys aren't the note's (a dialog, a field of a panel has them): it doesn't ask the
+    /// system for the keyboard. Asked by both the note and the palette, the phone's keyboard
+    /// came and went at every frame.
+    pub keyboard_taken: bool,
 }
 
 pub const EDITOR: Node<'static> = Node::new("editor");
@@ -971,7 +975,7 @@ impl Editor {
             ui.scroll_to_rect(r.expand(24.0), align);
             self.reveal = false;
         }
-        if self.keyboard_on_touch && !self.touched {
+        if self.keyboard_on_touch && !self.touched || self.keyboard_taken {
             return;
         }
         // Asked off and on again: the system shows its keyboard, which Back may have hidden

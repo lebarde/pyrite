@@ -6616,3 +6616,52 @@ fn a_vault_outside_the_apps_folders_asks_for_access_to_all_files() {
     let _ = std::fs::remove_dir_all(&dir);
     let _ = std::fs::remove_dir_all(&dir2);
 }
+
+/// On a phone (#35), the note pulled down opens the palette (the quick action) while the
+/// keyboard shows: only the palette's field asks for the keyboard, at every frame, without
+/// interrupting it (taking the focus again at every frame made the keyboard come and go).
+#[test]
+fn the_palette_over_a_touched_note_alone_asks_for_the_keyboard() {
+    let (dir, mut s) = vault("pull-keyboard");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    // The note touched: it asks for the keyboard.
+    let line = h.state().editor.lines.first().map(|l| l.screen_rect()).expect("laid out");
+    let at = line.center();
+    h.hover_at(at);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    let note = h.output().platform_output.ime.map(|i| i.rect).expect("the note asks");
+    h.state_mut().soft_keyboard_shown(true);
+    pull(&mut h, egui::pos2(200.0, 300.0), 120.0);
+    assert!(h.state().palette.is_some());
+    h.step();
+    let mut asked = Vec::new();
+    for _ in 0..4 {
+        h.step();
+        asked.push(h.output().platform_output.ime.map(|i| (i.rect, i.should_interrupt_composition)));
+    }
+    // The same field's, never interrupted again (a phone hides its keyboard and shows it again
+    // when interrupted).
+    assert!(
+        asked.iter().all(|r| r.is_some() && *r == asked[0] && r.is_some_and(|(rect, stop)| rect != note && !stop)),
+        "{asked:?}"
+    );
+    let _ = std::fs::remove_dir_all(&dir);
+}

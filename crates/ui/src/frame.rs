@@ -99,6 +99,8 @@ impl App {
         self.resize_edges(&ctx);
         self.swipe(&ctx);
         self.quick_font_size(&ctx);
+        // After the swipe, which may have opened the palette (the quick action).
+        self.editor.keyboard_taken = !self.keyboard_is_free(&ctx);
 
         let focus = self.session.focus_mode();
         self.top_strips.clear();

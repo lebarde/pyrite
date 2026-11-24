@@ -5191,3 +5191,35 @@ msgstr "Virlag…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "{name} erstellen"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Dossier {folder} erstellen"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Dossier erstellen"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Dësen Dossier erstellen an {name} dohinner réckelen?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Dësen Dossier erstellen an d'Auswiel dohinner réckelen?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Dësen Dossier erstellen?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Erstellen a réckelen"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Erstellen"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Ouni Titel"

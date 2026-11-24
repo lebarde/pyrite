@@ -5194,3 +5194,35 @@ msgstr "قالب…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "إنشاء {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "إنشاء المجلد {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "إنشاء مجلد"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "إنشاء هذا المجلد ونقل {name} إليه؟"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "إنشاء هذا المجلد ونقل التحديد إليه؟"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "إنشاء هذا المجلد؟"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "إنشاء ونقل"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "إنشاء"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "بلا عنوان"

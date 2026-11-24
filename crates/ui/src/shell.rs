@@ -100,6 +100,16 @@ pub struct Explorer {
     current: Option<(Option<std::path::PathBuf>, Option<String>)>,
     /// The part of the list last shown: its top in the list, its height.
     seen: Option<(f32, f32)>,
+    /// A row whose name is edited in place (a folder just made, as Obsidian's).
+    naming: Option<Naming>,
+}
+
+/// A name edited in its row: the row's vault path, the name typed, whether the field took the
+/// keyboard yet.
+struct Naming {
+    path: String,
+    text: String,
+    focused: bool,
 }
 
 /// A row's height before one of its kind was drawn (corrected at the first one drawn).
@@ -229,6 +239,66 @@ fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str)
 }
 
 impl Explorer {
+    /// Edit `path`'s name in its row (a folder just made): selected whole, typing replaces it.
+    pub fn name_in_place(&mut self, path: &str) {
+        let name = pyrite_engine::model::split_folder(path).1.to_string();
+        self.naming = Some(Naming { path: path.to_string(), text: name, focused: false });
+    }
+
+    /// The row whose name is edited: the field over it. Enter, or a click elsewhere, renames
+    /// it (`file.rename`); Escape, or a name left as it was or empty, keeps its name.
+    fn naming_row(&mut self, ui: &mut egui::Ui, look: &mut Look, indent: f32) -> Option<Ask> {
+        let resp =
+            row_sensing(ui, look, EXPLORER, &["folder", "is-selected"], indent, "", "", Some(false), Sense::hover());
+        let style = look.style(&[EXPLORER, Node::with("item", &["folder", "is-selected"])]);
+        let naming = self.naming.as_mut()?;
+        // Where the label would be: after the indent and the chevron.
+        let start = indent + 14.0 + style.padding.left + style.border_width.left;
+        let (left, right) = if crate::mirror::window() {
+            (resp.rect.left() + style.padding.left, resp.rect.right() - start)
+        } else {
+            (resp.rect.left() + start, resp.rect.right() - style.padding.right)
+        };
+        let field = egui::Rect::from_min_max(
+            egui::pos2(left, resp.rect.top()),
+            egui::pos2(right.max(left), resp.rect.bottom()),
+        );
+        let out = ui
+            .scope_builder(egui::UiBuilder::new().max_rect(field), |ui| {
+                crate::mirror::field(egui::TextEdit::singleline(&mut naming.text))
+                    .font(look.font(&style))
+                    .desired_width(field.width())
+                    .vertical_align(egui::Align::Center)
+                    .show(ui)
+            })
+            .inner;
+        // A character a name can't hold never enters the field.
+        if out.response.changed() {
+            naming.text.retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
+        }
+        if !naming.focused {
+            naming.focused = true;
+            out.response.request_focus();
+            let mut state = out.state;
+            let end = egui::text::CCursor::new(naming.text.chars().count());
+            state.cursor.set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), end)));
+            state.store(ui.ctx(), out.response.id);
+            return None;
+        }
+        if !out.response.lost_focus() {
+            return None;
+        }
+        let escaped = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        let n = self.naming.take()?;
+        let (parent, was) = pyrite_engine::model::split_folder(&n.path);
+        let name = n.text.trim();
+        if escaped || name.is_empty() || name == was {
+            return None;
+        }
+        let to = if parent.is_empty() { name.to_string() } else { format!("{parent}/{name}") };
+        Some(Ask::Run("file.rename", json!({"from": n.path, "to": to})))
+    }
+
     /// Reload the tree when the vault's files changed.
     fn sync(&mut self, s: &mut Session) {
         if self.current.as_ref().is_none_or(|(p, _)| *p != s.tab.path) {
@@ -477,6 +547,12 @@ impl Explorer {
     ) {
         let indent = 14.0 * depth.min(16) as f32;
         let key = item.path().as_str().to_string();
+        if self.naming.as_ref().is_some_and(|n| n.path == key) {
+            if let Some(renamed) = self.naming_row(ui, look, indent) {
+                *ask = Some(renamed);
+            }
+            return;
+        }
         let selected = s.explorer.selected.contains(&key);
         // Where a row dropped here goes: this folder, or this note's folder.
         let into = match item {

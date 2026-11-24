@@ -5186,3 +5186,35 @@ msgstr "Ձևանմուշ…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Ստեղծել {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Ստեղծել {folder} թղթապանակը"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Ստեղծել թղթապանակ"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Ստեղծե՞լ այս թղթապանակը և տեղափոխել {name}-ը դրա մեջ"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Ստեղծե՞լ այս թղթապանակը և տեղափոխել ընտրվածը դրա մեջ"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Ստեղծե՞լ այս թղթապանակը"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Ստեղծել և տեղափոխել"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Ստեղծել"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Անանուն"

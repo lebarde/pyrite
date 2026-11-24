@@ -5167,3 +5167,35 @@ msgstr "テンプレート…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "{name} を作成"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "フォルダー {folder} を作成"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "フォルダーを作成"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "このフォルダーを作成して {name} を移動しますか？"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "このフォルダーを作成して選択項目を移動しますか？"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "このフォルダーを作成しますか？"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "作成して移動"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "作成"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "無題"

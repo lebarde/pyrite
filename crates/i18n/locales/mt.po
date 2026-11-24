@@ -5199,3 +5199,35 @@ msgstr "Mudell…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Oħloq {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Oħloq il-folder {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Oħloq folder"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Toħloq dan il-folder u tmexxi {name} fih?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Toħloq dan il-folder u tmexxi l-għażla fih?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Toħloq dan il-folder?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Oħloq u mexxi"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Oħloq"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Mingħajr titlu"

@@ -6,7 +6,7 @@ use std::sync::Arc;
 
 use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, vec2};
 use pyrite_engine::style::{ComputedStyle, Node, State};
-use pyrite_i18n::tr;
+use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
 use crate::look::{Look, color};
@@ -33,6 +33,13 @@ pub(crate) struct Palette {
     pub(crate) error: Option<String>,
     /// A list to choose from instead of the commands (the templates of Insert Template).
     pub(crate) choices: Option<Choices>,
+    /// A list of folders the arrows move in: what it was filtered by, while the field shows the
+    /// folder the arrows reached (to type on from it). `None`: the field filters.
+    pub(crate) filter: Option<String>,
+    /// The field changed by the arrows: its caret goes to its end.
+    pub(crate) caret_to_end: bool,
+    /// A folder typed that doesn't exist yet, to create once confirmed.
+    pub(crate) confirm: Option<String>,
 }
 /// What a command answered with a list: choosing an item runs `command` with `{param: item}`
 /// added to `base`.
@@ -48,6 +55,19 @@ pub(crate) struct Choices {
     /// choosing one runs `command` with its parameters instead of `{param: item}`.
     pub(crate) options: Vec<(String, Value)>,
 }
+/// What a move asked from the palette takes (`vault.moveFile`'s `from`, `files.moveDragged`'s
+/// `paths`): `None` for no move; a file's name, or `Some(None)` for several.
+fn moved(base: &Value) -> Option<Option<String>> {
+    let name = |p: &str| p.rsplit('/').next().unwrap_or(p).to_string();
+    if let Some(from) = base.get("from").and_then(Value::as_str) {
+        return Some(Some(name(from)));
+    }
+    match base.get("paths")?.as_array()?.as_slice() {
+        [one] => Some(one.as_str().map(name)),
+        _ => Some(None),
+    }
+}
+
 /// The files of `canvas.addMedia`'s answer.
 pub(crate) fn media_list(r: &Value) -> Vec<String> {
     r.get("media")
@@ -79,6 +99,8 @@ enum Pick {
     Choice(String),
     /// The Quick Switcher's query, a note to create (`folder/name` in that folder).
     Create(String),
+    /// A folder typed in a list of folders, to create (once confirmed) and choose.
+    CreateFolder(String),
 }
 
 /// A row of the list.
@@ -108,11 +130,26 @@ impl Item {
     }
 }
 
-/// The rows of a list of choices (templates, media, folders) for `q`.
+/// A folder as typed in a list of folders: no `/` at its ends (`""`, the vault's root).
+fn typed_folder(q: &str) -> &str {
+    q.trim().trim_matches('/')
+}
+
+/// The rows of a list of choices (templates, media, folders) for `q`. Folders typed with a
+/// `/` are a path: the folders it begins (then a folder typed that doesn't exist, a last row
+/// creates it).
 fn choice_items(c: &Choices, q: &str) -> Vec<Item> {
     let icon = if c.folders { "folder" } else { "template" };
-    let mut ranked: Vec<(i32, &String)> =
-        c.items.iter().filter_map(|t| pyrite_engine::fuzzy::score(q, t).map(|m| (m.score, t))).collect();
+    let mut ranked: Vec<(i32, &String)> = if c.folders && q.contains('/') {
+        let path = q.trim().trim_start_matches('/').to_lowercase();
+        c.items
+            .iter()
+            .filter(|t| format!("{}/", t.to_lowercase()).starts_with(&path) || t.to_lowercase().starts_with(&path))
+            .map(|t| (0, t))
+            .collect()
+    } else {
+        c.items.iter().filter_map(|t| pyrite_engine::fuzzy::score(q, t).map(|m| (m.score, t))).collect()
+    };
     if !q.is_empty() {
         ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
     }
@@ -302,7 +339,10 @@ impl App {
         let Some(mut pal) = self.palette.take() else { return };
         let mut open = true;
         if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
-            if pal.params.take().is_none() {
+            // Asking to create a folder: back to the field, as typed.
+            if pal.confirm.take().is_some() {
+                self.dialog_focus.closed("palette-confirm");
+            } else if pal.params.take().is_none() {
                 open = false;
             }
             pal.error = None;
@@ -361,13 +401,39 @@ impl App {
     /// The list: its rows, the keys that move in it, the window, what was chosen. `false` when
     /// a command ran (the palette closes).
     pub(crate) fn palette_list(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
-        let q = pal.query.to_lowercase();
+        if pal.confirm.is_some() {
+            return self.palette_confirm(ctx, pal, enter);
+        }
+        let q = pal.filter.as_ref().unwrap_or(&pal.query).to_lowercase();
         let items = match &pal.choices {
-            Some(c) => choice_items(c, &q),
+            Some(c) => {
+                let mut items = choice_items(c, &q);
+                // A folder typed that the vault hasn't: a last row creates it.
+                let typed = typed_folder(&pal.query);
+                if c.folders && pal.filter.is_none() && !typed.is_empty() && !c.items.iter().any(|f| f == typed) {
+                    items.push(Item {
+                        label: tr("Create folder {folder}").replace("{folder}", &format!("{typed}/")),
+                        ..Item::new("folder-plus", Pick::CreateFolder(typed.to_string()))
+                    });
+                }
+                items
+            }
             None if pal.notes => self.palette_notes(pal, &q),
             None => self.palette_rows_of_commands(&q),
         };
+        let before = pal.selected;
         palette_keys(ctx, pal, items.len().saturating_sub(1));
+        // In a list of folders, the arrows write the folder reached in the field, the list
+        // staying as it was filtered: from there one types on, a new folder in it.
+        let folders = pal.choices.as_ref().is_some_and(|c| c.folders);
+        if folders
+            && pal.selected != before
+            && let Some(Item { pick: Pick::Choice(folder), .. }) = items.get(pal.selected)
+        {
+            pal.filter.get_or_insert_with(|| pal.query.clone());
+            pal.query = format!("{folder}/");
+            pal.caret_to_end = true;
+        }
         let chosen = self.palette_window(ctx, pal, &items).or(enter.then_some(pal.selected));
         pal.reveal = false;
         match chosen.and_then(|i| items.get(i)) {
@@ -449,12 +515,7 @@ impl App {
         let mut clicked = None;
         let phone = self.compact;
         let room = ctx.content_rect();
-        let (width, anchor) = if phone {
-            let width = (room.width() - 2.0 * PHONE_MARGIN).max(120.0);
-            (width, (Align2::CENTER_BOTTOM, egui::vec2(0.0, -PHONE_MARGIN)))
-        } else {
-            (WIDTH, (Align2::CENTER_TOP, egui::vec2(0.0, TOP)))
-        };
+        let (width, anchor) = self.palette_place(ctx);
         // The list takes what the window leaves it, the field and margins aside.
         let list = if phone { LIST_HEIGHT.min(room.height() - PHONE_ROOM).max(80.0) } else { LIST_HEIGHT };
         egui::Window::new(tr("Commands"))
@@ -479,6 +540,78 @@ impl App {
         clicked
     }
 
+    /// The palette's width and where it stands: under the top of the window; on a narrow one,
+    /// at the bottom.
+    fn palette_place(&self, ctx: &egui::Context) -> (f32, (Align2, egui::Vec2)) {
+        if self.compact {
+            let width = (ctx.content_rect().width() - 2.0 * PHONE_MARGIN).max(120.0);
+            (width, (Align2::CENTER_BOTTOM, egui::vec2(0.0, -PHONE_MARGIN)))
+        } else {
+            (WIDTH, (Align2::CENTER_TOP, egui::vec2(0.0, TOP)))
+        }
+    }
+
+    /// A folder typed that doesn't exist (`Palette::confirm`): the palette asks before creating
+    /// it, showing it whole, and what moves into it. Enter (or the focused button) creates it
+    /// and chooses it; Escape goes back to the field. `false` once it ran.
+    fn palette_confirm(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
+        let Some(folder) = pal.confirm.clone() else { return true };
+        let moving = pal.choices.as_ref().and_then(|c| moved(&c.base));
+        let (width, anchor) = self.palette_place(ctx);
+        let mut create = enter;
+        let mut cancel = false;
+        egui::Window::new(tr("Create folder"))
+            .id(egui::Id::new("palette-confirm"))
+            .title_bar(false)
+            .collapsible(false)
+            .resizable(false)
+            .default_width(width)
+            .min_width(width)
+            .max_width(width)
+            .anchor(anchor.0, anchor.1)
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    let question = match &moving {
+                        Some(Some(name)) => fill(tr("Create this folder and move {name} into it?"), &[("name", name)]),
+                        Some(None) => tr("Create this folder and move the selection into it?").to_string(),
+                        None => tr("Create this folder?").to_string(),
+                    };
+                    ui.label(question);
+                    ui.add_space(4.0);
+                    ui.horizontal(|ui| {
+                        let side = ui.text_style_height(&egui::TextStyle::Body);
+                        let (rect, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
+                        icons::paint("folder-plus", ui.painter(), rect, ui.visuals().text_color());
+                        ui.label(egui::RichText::new(format!("{folder}/")).strong());
+                    });
+                    ui.add_space(4.0);
+                    ui.horizontal(|ui| {
+                        let label = if moving.is_some() { tr("Create and move") } else { tr("Create") };
+                        let yes = ui.button(label);
+                        self.dialog_focus.default_button("palette-confirm", &yes);
+                        create |= yes.clicked();
+                        cancel = ui.button(tr("Cancel")).clicked();
+                    });
+                })
+            });
+        if cancel {
+            pal.confirm = None;
+            self.dialog_focus.closed("palette-confirm");
+            return true;
+        }
+        if !create {
+            return true;
+        }
+        pal.confirm = None;
+        self.dialog_focus.closed("palette-confirm");
+        if let Err(e) = self.run_with("vault.newFolder", json!({"path": folder})) {
+            self.session.status = e.to_string();
+            return true;
+        }
+        let item = Item::new("folder", Pick::Choice(folder));
+        self.palette_pick(pal, &item)
+    }
+
     fn palette_field(&mut self, ui: &mut egui::Ui, pal: &mut Palette) {
         let input = self.look.style(&[Node::new("palette"), Node::new("input")]);
         let hint = match &pal.choices {
@@ -497,6 +630,15 @@ impl App {
         if edit.changed() {
             pal.selected = 0;
             pal.reveal = true;
+            pal.filter = None;
+        }
+        // Written by the arrows: typing goes on at its end.
+        if std::mem::take(&mut pal.caret_to_end)
+            && let Some(mut state) = egui::TextEdit::load_state(ui.ctx(), edit.id)
+        {
+            let end = egui::text::CCursor::new(pal.query.chars().count());
+            state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
+            state.store(ui.ctx(), edit.id);
         }
     }
 
@@ -622,6 +764,10 @@ impl App {
     fn palette_pick(&mut self, pal: &mut Palette, item: &Item) -> bool {
         match &item.pick {
             Pick::Note(path) => self.run("file.open", json!({"path": path})),
+            Pick::CreateFolder(folder) => {
+                pal.confirm = Some(folder.clone());
+                return true;
+            }
             Pick::Create(typed) => {
                 let (folder, name) = pyrite_engine::model::split_folder(typed);
                 let params = if folder.is_empty() {

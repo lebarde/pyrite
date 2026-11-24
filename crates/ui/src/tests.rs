@@ -6475,3 +6475,81 @@ fn a_drawer_follows_the_finger() {
     assert!(!h.ctx.memory(|m| m.areas().is_visible(&drawer)), "gone back");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Moving a file (the owner's request, 2026-11-24): the arrows write the folder reached in the
+/// field, the list staying as it was; typed on, a folder the vault hasn't is a last row that
+/// asks before creating it, showing it whole and what moves; Escape goes back to the field,
+/// Enter creates it and moves the file into it.
+#[test]
+fn moving_a_file_creates_the_folder_typed_once_confirmed() {
+    let (dir, mut s) = vault("move-new-folder");
+    std::fs::create_dir_all(dir.join("01_projets")).unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().ask_move(dir.join("A.md").display().to_string());
+    h.run();
+    let folders = |h: &Harness<'_, App>| {
+        h.state().palette.as_ref().and_then(|p| p.choices.as_ref()).map(|c| c.items.clone()).unwrap_or_default()
+    };
+    let at = folders(&h).iter().position(|f| f == "01_projets").expect("listed");
+    for _ in 0..at {
+        h.key_press(Key::ArrowDown);
+        h.run();
+    }
+    let query = |h: &Harness<'_, App>| h.state().palette.as_ref().map(|p| p.query.clone());
+    assert_eq!(query(&h).as_deref(), Some("01_projets/"));
+    assert!(h.query_all_by_label("sub").count() >= 2, "the list as it was (and the explorer)");
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("mon-nouveau-projet");
+    h.run();
+    assert_eq!(query(&h).as_deref(), Some("01_projets/mon-nouveau-projet"));
+    h.get_by_label("Create folder 01_projets/mon-nouveau-projet/");
+    h.key_press(Key::Enter);
+    h.run();
+    h.get_by_label("Create this folder and move A.md into it?");
+    h.get_by_label("01_projets/mon-nouveau-projet/");
+    h.key_press(Key::Escape);
+    h.run();
+    assert_eq!(query(&h).as_deref(), Some("01_projets/mon-nouveau-projet"), "back to the field");
+    assert!(!dir.join("01_projets/mon-nouveau-projet").exists());
+    h.key_press(Key::Enter);
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(dir.join("01_projets/mon-nouveau-projet/A.md").is_file());
+    assert!(h.state().palette.is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// New folder, as Obsidian's (the owner's request, 2026-11-24): made at once as "Untitled",
+/// its name edited in its row, selected whole; Enter renames it, Escape keeps its name.
+#[test]
+fn a_new_folder_is_named_in_its_row() {
+    let (dir, s) = vault("new-folder");
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("New folder").click();
+    h.run();
+    assert!(dir.join("Untitled").is_dir(), "made at once");
+    let field = h.get_by_role(egui::accesskit::Role::TextInput);
+    assert!(field.is_focused());
+    assert_eq!(field.value().as_deref(), Some("Untitled"));
+    // Typed to whatever has the keyboard: the field took it.
+    h.event(egui::Event::Text("Projet".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    h.run();
+    assert!(dir.join("Projet").is_dir() && !dir.join("Untitled").exists());
+    assert!(h.query_by_role(egui::accesskit::Role::TextInput).is_none(), "named");
+
+    h.get_by_label("New folder").click();
+    h.run();
+    h.event(egui::Event::Text("Autre".into()));
+    h.run();
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(dir.join("Untitled").is_dir() && !dir.join("Autre").exists(), "Escape keeps its name");
+    assert!(h.query_by_role(egui::accesskit::Role::TextInput).is_none(), "and ends the editing");
+    let _ = std::fs::remove_dir_all(&dir);
+}

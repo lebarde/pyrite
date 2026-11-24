@@ -5190,3 +5190,35 @@ msgstr "Veidne…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Izveidot {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Izveidot mapi {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Izveidot mapi"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Izveidot šo mapi un pārvietot tajā {name}?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Izveidot šo mapi un pārvietot tajā atlasi?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Izveidot šo mapi?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Izveidot un pārvietot"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Izveidot"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Bez nosaukuma"

@@ -693,17 +693,34 @@ impl App {
         }
     }
 
+    /// New folder, as Obsidian's: made at once in `parent` ("Untitled", or "Untitled 1"… when
+    /// taken), shown in the explorer, its name edited in its row.
+    fn new_folder_in_place(&mut self, parent: &str) {
+        let Some(root) = self.session.vault_root.clone() else { return };
+        let name = tr("Untitled");
+        let at = |n: &str| if parent.is_empty() { n.to_string() } else { format!("{parent}/{n}") };
+        let free = (0..1000)
+            .map(|i| if i == 0 { at(name) } else { at(&format!("{name} {i}")) })
+            .find(|p| !root.join(p).exists());
+        let Some(path) = free else { return };
+        if let Err(e) = self.run_with("vault.newFolder", json!({"path": path})) {
+            self.session.status = e.to_string();
+            return;
+        }
+        if !parent.is_empty() {
+            self.run("files.toggleFolder", json!({"path": parent, "open": true}));
+        }
+        self.session.explorer.revealed = Some(path.clone());
+        self.explorer.name_in_place(&path);
+    }
+
     fn panel_ask(&mut self, ask: Ask) {
         match ask {
             Ask::Open(path) => self.run("file.open", json!({"path": path})),
             Ask::OpenInNewTab(path) => self.run("file.open", json!({"path": path, "newTab": true})),
             Ask::OpenVault => self.browse(None),
             Ask::NewNote(folder) => self.run("file.new", json!({"folder": folder})),
-            Ask::NewFolder(parent) => {
-                let name = tr("New folder");
-                let path = if parent.is_empty() { name.to_string() } else { format!("{parent}/{name}") };
-                self.ask_params("vault.newFolder", &json!({"path": path}).to_string());
-            }
+            Ask::NewFolder(parent) => self.new_folder_in_place(&parent),
             Ask::Rename(path) => self.rename = Some(Rename::new(&path)),
             Ask::Delete(path) => self.delete(vec![path]),
             Ask::DeleteMany(paths) => self.delete(paths),

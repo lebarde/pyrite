@@ -5186,3 +5186,35 @@ msgstr "Shabllon…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Krijo {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Krijo dosjen {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Krijo dosje"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Të krijohet kjo dosje dhe të zhvendoset {name} në të?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Të krijohet kjo dosje dhe të zhvendoset përzgjedhja në të?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Të krijohet kjo dosje?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Krijo dhe zhvendos"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Krijo"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Pa titull"

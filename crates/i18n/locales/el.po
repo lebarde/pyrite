@@ -5192,3 +5192,35 @@ msgstr "Πρότυπο…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Δημιουργία {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Δημιουργία φακέλου {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Δημιουργία φακέλου"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Δημιουργία αυτού του φακέλου και μετακίνηση του {name} σε αυτόν;"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Δημιουργία αυτού του φακέλου και μετακίνηση της επιλογής σε αυτόν;"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Δημιουργία αυτού του φακέλου;"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Δημιουργία και μετακίνηση"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Δημιουργία"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Χωρίς τίτλο"

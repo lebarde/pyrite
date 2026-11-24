@@ -5187,3 +5187,35 @@ msgstr "Шаблон…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Создај {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Создај папка {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Создај папка"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Да се создаде оваа папка и да се премести {name} во неа?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Да се создаде оваа папка и да се премести изборот во неа?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Да се создаде оваа папка?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Создај и премести"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Создај"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Без наслов"

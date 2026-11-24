@@ -5189,3 +5189,35 @@ msgstr "Szablon…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Utwórz {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Utwórz folder {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Utwórz folder"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Utworzyć ten folder i przenieść do niego {name}?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Utworzyć ten folder i przenieść do niego zaznaczenie?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Utworzyć ten folder?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Utwórz i przenieś"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Utwórz"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Bez tytułu"

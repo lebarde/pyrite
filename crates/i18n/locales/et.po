@@ -5182,3 +5182,35 @@ msgstr "Mall…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Loo {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Loo kaust {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Loo kaust"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Kas luua see kaust ja teisaldada {name} sinna?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Kas luua see kaust ja teisaldada valik sinna?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Kas luua see kaust?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Loo ja teisalda"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Loo"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Pealkirjata"

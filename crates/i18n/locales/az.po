@@ -5182,3 +5182,35 @@ msgstr "Şablon…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "{name} yarat"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "{folder} qovluğunu yarat"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Qovluq yarat"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Bu qovluq yaradılsın və {name} ora köçürülsün?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Bu qovluq yaradılsın və seçilənlər ora köçürülsün?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Bu qovluq yaradılsın?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Yarat və köçür"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Yarat"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Adsız"

@@ -5191,3 +5191,35 @@ msgstr "Šablonas…"
 #: crates/ui/src/palette.rs
 msgid "Create {name}"
 msgstr "Sukurti {name}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder {folder}"
+msgstr "Sukurti aplanką {folder}"
+
+#: crates/ui/src/palette.rs
+msgid "Create folder"
+msgstr "Sukurti aplanką"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move {name} into it?"
+msgstr "Sukurti šį aplanką ir perkelti į jį {name}?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder and move the selection into it?"
+msgstr "Sukurti šį aplanką ir perkelti į jį pasirinkimą?"
+
+#: crates/ui/src/palette.rs
+msgid "Create this folder?"
+msgstr "Sukurti šį aplanką?"
+
+#: crates/ui/src/palette.rs
+msgid "Create and move"
+msgstr "Sukurti ir perkelti"
+
+#: crates/ui/src/palette.rs
+msgid "Create"
+msgstr "Sukurti"
+
+#: crates/ui/src/lib.rs
+msgid "Untitled"
+msgstr "Be pavadinimo"

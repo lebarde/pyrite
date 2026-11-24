@@ -42,6 +42,12 @@ const NOTICE_TIME: f64 = 2.0;
 const NOTICE_TOP: f32 = 48.0;
 const DRAWER_SHARE: f32 = 0.85;
 
+/// A drawer's size: its share of the room the system leaves, up to `DRAWER`, all its height.
+fn drawer_size(ctx: &egui::Context) -> egui::Vec2 {
+    let room = ctx.content_rect();
+    egui::vec2((room.width() * DRAWER_SHARE).min(DRAWER), room.height())
+}
+
 /// What the panes asked for while they were drawn.
 #[derive(Default)]
 struct Asks {
@@ -550,11 +556,14 @@ impl App {
         }
         let w = self.session.workspace;
         self.drawers_open = (w.left_sidebar, w.right_sidebar);
-        let left = match (w.left_sidebar, w.right_sidebar) {
-            (true, _) => true,
-            (false, true) => false,
-            (false, false) => return,
+        // Each slides in or out (a finger holds it, or it moves where it goes); one shows.
+        let shown = (self.drawer_slides.0.frame(ctx, w.left_sidebar), self.drawer_slides.1.frame(ctx, w.right_sidebar));
+        let (left, share) = match shown {
+            (l, _) if l > 0.0 => (true, l),
+            (_, r) if r > 0.0 => (false, r),
+            _ => return,
         };
+        let open = if left { w.left_sidebar } else { w.right_sidebar };
         let style = self.look.style(&[if left { shell::EXPLORER } else { shell::BACKLINKS }]);
         if style.hidden {
             return;
@@ -562,16 +571,22 @@ impl App {
         let room = ctx.content_rect();
         // A finger swiped back, over the drawer or beside it, closes it, even from a file row.
         self.swipe.rooms.push(room);
-        let size = egui::vec2((room.width() * DRAWER_SHARE).min(DRAWER), room.height());
+        let size = drawer_size(ctx);
         // Anchored to the edge of the room the system leaves (egui's areas place themselves
-        // in it).
-        let anchor = if left { egui::Align2::LEFT_TOP } else { egui::Align2::RIGHT_TOP };
+        // in it), the part not shown yet beyond it.
+        let (anchor, away) = if left {
+            (egui::Align2::LEFT_TOP, -(1.0 - share) * size.x)
+        } else {
+            (egui::Align2::RIGHT_TOP, (1.0 - share) * size.x)
+        };
         let id = egui::Id::new(("drawer", left));
-        let area = egui::Modal::default_area(id).anchor(anchor, egui::Vec2::ZERO);
+        let area = egui::Modal::default_area(id).anchor(anchor, egui::vec2(away, 0.0)).fade_in(false).constrain(false);
         let frame = look::frame(&style).corner_radius(0);
         let inside = size - frame.total_margin().sum();
         let mut graph_ask = None;
-        let shown = egui::Modal::new(id).area(area).frame(frame).show(ctx, |ui| {
+        // The note behind dims as the drawer comes.
+        let dim = egui::Color32::from_black_alpha((100.0 * share) as u8);
+        let shown = egui::Modal::new(id).area(area).frame(frame).backdrop_color(dim).show(ctx, |ui| {
             ui.set_min_size(inside);
             ui.set_max_size(inside);
             if left {
@@ -588,7 +603,8 @@ impl App {
                 self.right_contents(ui, &mut graph_ask)
             }
         });
-        let close = shown.should_close();
+        // Touched beside it, or Escape: it goes (unless it is going already).
+        let close = shown.should_close() && open;
         let ask = shown.inner;
         // Opening a note closes the drawer: the note is what was wanted.
         let opens = matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..) | Ask::Caret(_)));
@@ -616,32 +632,73 @@ impl App {
     /// while drawing: notes, and an open drawer; not a docked panel, whose files a finger drags
     /// sideways into a note). Not in Focus Mode, or over a dialog.
     fn swipe(&mut self, ctx: &egui::Context) {
-        let toward = ctx.input(|i| self.swipe.read(&i.events));
+        let time = ctx.input(|i| i.time);
+        let gesture = ctx.input(|i| self.swipe.read(&i.events, time));
         self.swipe.rooms.clear();
         self.swipe.pull_room = None;
         self.editor.finger_down = self.swipe.finger_down();
-        let Some(toward) = toward else { return };
-        if self.session.focus_mode() || self.dialog_open() {
+        let gesture = gesture.filter(|_| !self.session.focus_mode() && !self.dialog_open());
+        match gesture {
+            Some(crate::swipe::Gesture::Down) => {
+                // The quick action (#35, M3): what the user chose, the palette at first.
+                let id = self.session.appearance.quick_action.clone();
+                self.run(&id, json!({}));
+            }
+            Some(crate::swipe::Gesture::Side { toward, dx, released }) => {
+                // A drawer's file row the finger started to drag, sideways: it was a swipe.
+                egui::DragAndDrop::clear_payload(ctx);
+                if self.compact {
+                    self.drawer_follows(ctx, toward, dx, released);
+                } else if let Some(_speed) = released {
+                    self.docked_swipe(toward, dx);
+                }
+            }
+            None => {}
+        }
+        if !matches!(gesture, Some(crate::swipe::Gesture::Side { released: None, .. })) {
+            self.drawer_slides.0.free();
+            self.drawer_slides.1.free();
+        }
+    }
+
+    /// On a narrow window (#35, the owner's request of 2026-11-24), as in Obsidian on a phone:
+    /// the drawer a sideways finger pulls out or pushes away follows it; let go, it ends open
+    /// or closed as the finger flung it, else the nearer, and goes there by itself.
+    fn drawer_follows(&mut self, ctx: &egui::Context, toward: crate::swipe::Toward, dx: f32, released: Option<f32>) {
+        let w = self.session.workspace;
+        let Some((left, opens)) = crate::swipe::panels(toward, (w.left_sidebar, w.right_sidebar)) else { return };
+        let width = drawer_size(ctx).x.max(1.0);
+        // The left drawer shows as the finger goes right; the right one, left.
+        let way = if left { 1.0 } else { -1.0 };
+        let from = if opens { 0.0 } else { 1.0 };
+        let slide = if left { &mut self.drawer_slides.0 } else { &mut self.drawer_slides.1 };
+        slide.hold(from + way * dx / width);
+        let Some(speed) = released else { return };
+        let open = slide.let_go(way * speed / width);
+        let id = if left { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
+        self.run(id, json!({"value": open}));
+        if !open {
+            self.drawers_open = (false, false);
+        }
+    }
+
+    /// A computer's touch screen: a docked panel, which doesn't follow the finger, changes
+    /// once the finger let go far enough the way it went.
+    fn docked_swipe(&mut self, toward: crate::swipe::Toward, dx: f32) {
+        let far = match toward {
+            crate::swipe::Toward::Right => dx >= crate::swipe::DISTANCE,
+            crate::swipe::Toward::Left => dx <= -crate::swipe::DISTANCE,
+        };
+        if !far {
             return;
         }
-        if toward == crate::swipe::Toward::Down {
-            // The quick action (#35, M3): what the user chose, the palette at first.
-            let id = self.session.appearance.quick_action.clone();
-            self.run(&id, json!({}));
-            return;
-        }
-        // A drawer's file row the finger started to drag, sideways: it was a swipe.
-        egui::DragAndDrop::clear_payload(ctx);
-        // Docked, the panels change sides with a right-to-left interface; drawers don't.
-        let flipped = mirror::window() && !self.compact;
+        // Docked, the panels change sides with a right-to-left interface.
+        let flipped = mirror::window();
         let w = self.session.workspace;
         let on_screen = if flipped { (w.right_sidebar, w.left_sidebar) } else { (w.left_sidebar, w.right_sidebar) };
         let Some((left_on_screen, open)) = crate::swipe::panels(toward, on_screen) else { return };
         let id = if left_on_screen != flipped { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
         self.run(id, json!({"value": open}));
-        if !open {
-            self.drawers_open = (false, false);
-        }
     }
 
     /// Full screen on scroll (#35, M5), as Obsidian's on a phone: a narrow window's bars hide

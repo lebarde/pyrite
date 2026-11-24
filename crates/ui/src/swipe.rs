@@ -9,28 +9,54 @@
 
 use egui::{Event, Pos2, Rect, TouchId, TouchPhase};
 
-/// How far a finger travels sideways before it is a swipe, in points.
-const DISTANCE: f32 = 60.0;
-/// How far it may stray up or down before that: farther, it scrolls.
+/// How far a finger travels sideways before it is a swipe, in points: from there what it
+/// drags follows it.
+const SLOP: f32 = 16.0;
+/// How far a swipe goes before it changes a docked panel, which doesn't follow the finger.
+pub(crate) const DISTANCE: f32 = 60.0;
+/// How far it may stray up or down before it is sideways: farther, it scrolls.
 const DRIFT: f32 = 30.0;
 /// How far a finger pulls a note down before the quick action runs, in points.
 const PULL: f32 = 80.0;
 
-/// Which way the finger went, on the screen.
+/// Which way a finger went sideways, on the screen.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Toward {
     Left,
     Right,
-    /// Pulled down over a note at its top.
+}
+
+/// What a finger did, read at a frame.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) enum Gesture {
+    /// Pulled down over a note at its top (once per finger).
     Down,
+    /// Dragged sideways, at every frame from the moment it is a swipe until it lets go: which
+    /// way it first went, how far it is from where it started (points, toward the right
+    /// positive) and, at the frame it let go, how fast it went (points a second, the same way).
+    Side { toward: Toward, dx: f32, released: Option<f32> },
+}
+
+/// The finger that may still be a swipe.
+#[derive(Clone, Copy)]
+struct Track {
+    id: TouchId,
+    from: Pos2,
+    at: Pos2,
+    /// Whether it may pull the note down.
+    pulls: bool,
+    /// Sideways: the way it first went.
+    side: Option<Toward>,
+    /// Where it was sideways and when (seconds), and its speed then.
+    last: (f32, f64),
+    speed: f32,
 }
 
 /// The fingers on the screen, and the one that may still be a swipe.
 #[derive(Default)]
 pub(crate) struct Swipe {
     down: Vec<TouchId>,
-    /// The finger, where it started, and whether it may pull the note down.
-    track: Option<(TouchId, Pos2, bool)>,
+    track: Option<Track>,
     /// Where a swipe may start (a note, a side panel; not a canvas or a graph, which a finger
     /// pans): drawn at a frame, read at the next one's touches.
     pub rooms: Vec<Rect>,
@@ -39,46 +65,85 @@ pub(crate) struct Swipe {
 }
 
 impl Swipe {
-    /// This frame's touches; the swipe they finish, if any (once per finger).
-    pub fn read(&mut self, events: &[Event]) -> Option<Toward> {
-        let mut swiped = None;
+    /// This frame's touches (at `time`, in seconds): what the finger does.
+    pub fn read(&mut self, events: &[Event], time: f64) -> Option<Gesture> {
+        let mut pulled = false;
+        let mut released = None;
         for event in events {
             let Event::Touch { id, phase, pos, .. } = *event else { continue };
             match phase {
                 TouchPhase::Start => {
                     self.down.retain(|d| *d != id);
                     self.down.push(id);
+                    // A second finger: a pinch, and a swipe under way lets go where it is.
+                    if let Some(t) = self.track.take()
+                        && let Some(toward) = t.side
+                    {
+                        released = Some(Gesture::Side { toward, dx: t.at.x - t.from.x, released: Some(0.0) });
+                    }
                     let alone = self.down.len() == 1;
                     let pulls = self.pull_room.is_some_and(|r| r.contains(pos));
-                    self.track = (alone && self.rooms.iter().any(|r| r.contains(pos))).then_some((id, pos, pulls));
+                    self.track = (alone && self.rooms.iter().any(|r| r.contains(pos))).then_some(Track {
+                        id,
+                        from: pos,
+                        at: pos,
+                        pulls,
+                        side: None,
+                        last: (pos.x, time),
+                        speed: 0.0,
+                    });
                 }
                 TouchPhase::Move => {
-                    let Some((tracked, from, pulls)) = self.track else { continue };
-                    if tracked != id {
-                        continue;
-                    }
-                    let d = pos - from;
-                    if pulls && d.y > DRIFT && d.x.abs() <= DRIFT {
-                        if d.y >= PULL {
-                            self.track = None;
-                            swiped = Some(Toward::Down);
+                    let Some(t) = self.track.as_mut().filter(|t| t.id == id) else { continue };
+                    t.at = pos;
+                    let d = pos - t.from;
+                    if t.side.is_none() {
+                        // Down over a note at its top: it may become a pull.
+                        if t.pulls && d.y > 0.0 && d.x.abs() <= DRIFT {
+                            if d.y >= PULL {
+                                self.track = None;
+                                pulled = true;
+                            }
+                            continue;
                         }
-                    } else if d.y.abs() > DRIFT {
-                        self.track = None;
-                    } else if d.x.abs() >= DISTANCE {
-                        self.track = None;
-                        swiped = Some(if d.x > 0.0 { Toward::Right } else { Toward::Left });
+                        if d.y.abs() > DRIFT || d.y.abs() > d.x.abs() && d.y.abs() >= SLOP {
+                            // Up or down first: it scrolls.
+                            self.track = None;
+                            continue;
+                        }
+                        if d.x.abs() >= SLOP {
+                            t.side = Some(if d.x > 0.0 { Toward::Right } else { Toward::Left });
+                        }
+                    }
+                    let (x, then) = t.last;
+                    let dt = (time - then) as f32;
+                    if dt > 0.0 {
+                        // Smoothed over the last moves: a finger's points come unevenly.
+                        t.speed = 0.5 * t.speed + 0.5 * (pos.x - x) / dt;
+                        t.last = (pos.x, time);
                     }
                 }
                 TouchPhase::End | TouchPhase::Cancel => {
                     self.down.retain(|d| *d != id);
-                    if self.track.is_some_and(|(t, _, _)| t == id) {
+                    if let Some(t) = self.track.filter(|t| t.id == id) {
                         self.track = None;
+                        if let Some(toward) = t.side {
+                            // Still since its last move: no speed left.
+                            let speed = if time - t.last.1 > 0.1 { 0.0 } else { t.speed };
+                            let speed = if phase == TouchPhase::Cancel { 0.0 } else { speed };
+                            released = Some(Gesture::Side { toward, dx: pos.x - t.from.x, released: Some(speed) });
+                        }
                     }
                 }
             }
         }
-        swiped
+        if pulled {
+            return Some(Gesture::Down);
+        }
+        released.or_else(|| {
+            let t = self.track?;
+            Some(Gesture::Side { toward: t.side?, dx: t.at.x - t.from.x, released: None })
+        })
     }
 
     /// Whether a finger is on the screen.
@@ -96,7 +161,6 @@ pub(crate) fn panels(toward: Toward, (left, right): (bool, bool)) -> Option<(boo
     let (ahead, behind, ahead_is_left) = match toward {
         Toward::Right => (right, left, false),
         Toward::Left => (left, right, true),
-        Toward::Down => return None,
     };
     if ahead {
         Some((ahead_is_left, false))
@@ -120,47 +184,65 @@ mod tests {
         Swipe { rooms: vec![Rect::from_min_max(pos2(0.0, 0.0), pos2(400.0, 800.0))], ..Default::default() }
     }
 
+    fn side(toward: Toward, dx: f32, released: Option<f32>) -> Option<Gesture> {
+        Some(Gesture::Side { toward, dx, released })
+    }
+
     #[test]
-    fn a_finger_swiped_sideways_once() {
+    fn a_finger_dragged_sideways_is_followed_until_it_lets_go() {
         let mut s = swipe();
-        assert_eq!(s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0)]), None);
+        assert_eq!(s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0)], 0.0), None);
         assert!(s.finger_down());
-        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 140.0, 305.0)]), None);
-        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 170.0, 310.0)]), Some(Toward::Right));
-        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 260.0, 310.0)]), None, "once");
-        s.read(&[touch(1, TouchPhase::End, 260.0, 310.0)]);
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 110.0, 302.0)], 0.1), None, "not yet");
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 140.0, 305.0)], 0.2), side(Toward::Right, 40.0, None));
+        assert_eq!(s.read(&[], 0.25), side(Toward::Right, 40.0, None), "held, still");
+        // Back past where it started: it keeps the way it first went.
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 80.0, 310.0)], 0.3), side(Toward::Right, -20.0, None));
+        let Some(Gesture::Side { released: Some(speed), .. }) = s.read(&[touch(1, TouchPhase::End, 80.0, 310.0)], 0.32)
+        else {
+            panic!("let go")
+        };
+        assert!(speed < 0.0, "going left: {speed}");
         assert!(!s.finger_down());
-        s.read(&[touch(2, TouchPhase::Start, 300.0, 300.0)]);
-        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 230.0, 300.0)]), Some(Toward::Left));
+        assert_eq!(s.read(&[], 0.4), None, "once");
+        // Let go after a pause: no speed.
+        s.read(&[touch(2, TouchPhase::Start, 300.0, 300.0)], 1.0);
+        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 230.0, 300.0)], 1.1), side(Toward::Left, -70.0, None));
+        assert_eq!(s.read(&[touch(2, TouchPhase::End, 230.0, 300.0)], 2.0), side(Toward::Left, -70.0, Some(0.0)));
     }
 
     #[test]
     fn scrolling_pinching_or_starting_elsewhere_is_no_swipe() {
         let mut s = swipe();
-        s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0), touch(1, TouchPhase::Move, 105.0, 360.0)]);
-        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 200.0, 360.0)]), None, "it scrolled first");
-        s.read(&[touch(1, TouchPhase::End, 200.0, 360.0)]);
-        s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0), touch(2, TouchPhase::Start, 200.0, 300.0)]);
-        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 300.0, 300.0)]), None, "a pinch");
-        s.read(&[touch(1, TouchPhase::End, 0.0, 0.0), touch(2, TouchPhase::End, 0.0, 0.0)]);
-        s.read(&[touch(3, TouchPhase::Start, 500.0, 300.0)]);
-        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 600.0, 300.0)]), None, "outside the rooms");
+        s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0), touch(1, TouchPhase::Move, 105.0, 360.0)], 0.0);
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 200.0, 360.0)], 0.1), None, "it scrolled first");
+        s.read(&[touch(1, TouchPhase::End, 200.0, 360.0)], 0.2);
+        s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0), touch(2, TouchPhase::Start, 200.0, 300.0)], 0.3);
+        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 300.0, 300.0)], 0.4), None, "a pinch");
+        s.read(&[touch(1, TouchPhase::End, 0.0, 0.0), touch(2, TouchPhase::End, 0.0, 0.0)], 0.5);
+        s.read(&[touch(3, TouchPhase::Start, 500.0, 300.0)], 0.6);
+        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 600.0, 300.0)], 0.7), None, "outside the rooms");
+        s.read(&[touch(3, TouchPhase::End, 0.0, 0.0)], 0.8);
+        // A second finger while one swipes: it lets go there.
+        s.read(&[touch(4, TouchPhase::Start, 100.0, 300.0), touch(4, TouchPhase::Move, 150.0, 300.0)], 1.0);
+        assert_eq!(s.read(&[touch(5, TouchPhase::Start, 300.0, 300.0)], 1.1), side(Toward::Right, 50.0, Some(0.0)));
+        assert_eq!(s.read(&[touch(4, TouchPhase::Move, 250.0, 300.0)], 1.2), None);
     }
 
     #[test]
     fn a_note_at_its_top_is_pulled_down() {
         let mut s = swipe();
         s.pull_room = Some(Rect::from_min_max(pos2(0.0, 100.0), pos2(400.0, 800.0)));
-        s.read(&[touch(1, TouchPhase::Start, 200.0, 200.0), touch(1, TouchPhase::Move, 205.0, 250.0)]);
-        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 210.0, 290.0)]), Some(Toward::Down));
-        s.read(&[touch(1, TouchPhase::End, 210.0, 290.0)]);
+        s.read(&[touch(1, TouchPhase::Start, 200.0, 200.0), touch(1, TouchPhase::Move, 205.0, 250.0)], 0.0);
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 210.0, 290.0)], 0.1), Some(Gesture::Down));
+        s.read(&[touch(1, TouchPhase::End, 210.0, 290.0)], 0.2);
         // Sideways on the way, it is neither.
-        s.read(&[touch(2, TouchPhase::Start, 200.0, 200.0), touch(2, TouchPhase::Move, 205.0, 250.0)]);
-        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 260.0, 300.0)]), None);
-        s.read(&[touch(2, TouchPhase::End, 0.0, 0.0)]);
+        s.read(&[touch(2, TouchPhase::Start, 200.0, 200.0), touch(2, TouchPhase::Move, 205.0, 250.0)], 0.3);
+        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 260.0, 300.0)], 0.4), None);
+        s.read(&[touch(2, TouchPhase::End, 0.0, 0.0)], 0.5);
         // Scrolled down (no pull room there), it scrolls.
-        s.read(&[touch(3, TouchPhase::Start, 200.0, 50.0)]);
-        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 200.0, 150.0)]), None);
+        s.read(&[touch(3, TouchPhase::Start, 200.0, 50.0)], 0.6);
+        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 200.0, 150.0)], 0.7), None);
     }
 
     #[test]

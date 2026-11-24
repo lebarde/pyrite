@@ -4942,8 +4942,9 @@ fn swipe(h: &mut Harness<'static, App>, from: egui::Pos2, dx: f32) {
 }
 
 /// A finger swiped over the note (#35, M42), as in Obsidian on a phone: toward the right it
-/// pulls the left drawer out, swiped back it closes it; toward the left, the right drawer. On a
-/// computer's touch screen, the docked panels the same way.
+/// pulls the left drawer out, swiped back it closes it; toward the left, the right drawer. The
+/// drawer follows the finger (the owner's request, 2026-11-24): let go slowly before its middle,
+/// it goes back. On a computer's touch screen, the docked panels the same way.
 #[test]
 fn a_swipe_opens_and_closes_the_side_panels() {
     let (dir, mut s) = vault("swipe");
@@ -4954,13 +4955,15 @@ fn a_swipe_opens_and_closes_the_side_panels() {
         let w = h.state().session.workspace;
         (w.left_sidebar, w.right_sidebar)
     };
-    swipe(&mut h, egui::pos2(60.0, 400.0), 150.0);
+    swipe(&mut h, egui::pos2(60.0, 400.0), 100.0);
+    assert_eq!(sides(&h), (false, false), "not halfway: back");
+    swipe(&mut h, egui::pos2(60.0, 400.0), 200.0);
     assert_eq!(sides(&h), (true, false));
-    swipe(&mut h, egui::pos2(300.0, 400.0), -150.0);
+    swipe(&mut h, egui::pos2(300.0, 400.0), -200.0);
     assert_eq!(sides(&h), (false, false));
-    swipe(&mut h, egui::pos2(300.0, 400.0), -150.0);
+    swipe(&mut h, egui::pos2(300.0, 400.0), -200.0);
     assert_eq!(sides(&h), (false, true));
-    swipe(&mut h, egui::pos2(60.0, 400.0), 150.0);
+    swipe(&mut h, egui::pos2(60.0, 400.0), 200.0);
     assert_eq!(sides(&h), (false, false));
 
     // A computer's window: the docked panels, both open at first.
@@ -6431,5 +6434,44 @@ fn the_quick_switcher_creates_a_note_it_doesnt_find() {
     h.run();
     assert!(dir.join("Album/Idea.md").is_file());
     assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Album/Idea.md")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The drawer follows the finger (the owner's request, 2026-11-24), as in Obsidian on a phone:
+/// its edge stays under the finger while it holds it, out and back; let go, it goes where it is
+/// nearer.
+#[test]
+fn a_drawer_follows_the_finger() {
+    let (dir, mut s) = vault("drawer-follows");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    let touch = |phase, x: f32| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(0),
+        id: egui::TouchId(9),
+        phase,
+        pos: egui::pos2(x, 400.0),
+        force: None,
+    };
+    let edge = |h: &Harness<'_, App>| h.ctx.memory(|m| m.area_rect(egui::Id::new(("drawer", true)))).map(|r| r.right());
+    h.event(touch(egui::TouchPhase::Start, 40.0));
+    h.run();
+    for x in [80.0, 140.0] {
+        h.event(touch(egui::TouchPhase::Move, x));
+        h.run();
+        let e = edge(&h).expect("drawn while held");
+        assert!((e - (x - 40.0)).abs() < 2.0, "under the finger: {e} at {x}");
+    }
+    h.event(touch(egui::TouchPhase::Move, 100.0));
+    h.run();
+    assert!(edge(&h).is_some_and(|e| (e - 60.0).abs() < 2.0), "back with it");
+    assert!(!h.state().session.workspace.left_sidebar, "not open while held");
+    h.event(touch(egui::TouchPhase::End, 100.0));
+    for _ in 0..3 {
+        h.run();
+    }
+    assert!(!h.state().session.workspace.left_sidebar);
+    let drawer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new(("drawer", true)));
+    assert!(!h.ctx.memory(|m| m.areas().is_visible(&drawer)), "gone back");
     let _ = std::fs::remove_dir_all(&dir);
 }

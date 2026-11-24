@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-24 | A phone's drawers follow the finger, the owner's request (#35), as in Obsidian: swiped sideways, the side panel comes out or goes away under the finger, the note behind dimming as it comes; let go, it ends open or closed as the finger flung it, else the nearer, and slides there; its buttons slide it too. One motion for all that slides in from an edge (`Slide`); a computer's docked panels, which don't follow, change once the finger let go far enough |
 | 2026-11-24 | The palette and the Quick Switcher, as Obsidian's (#35, M14): the characters a query matched in bold (themes style them as `palette span.match`); in the Quick Switcher a name no note has offers a last row, "Create Idea", that makes the note (in `Album/` for `Album/Idea`) and opens it, the row Enter takes when it is alone |
 | 2026-11-24 | Fixed: on a touch screen, a finger dragged up or down the file explorer or the bookmarks scrolls them, as on every phone, instead of picking the row up (and, let go over a folder, opening or closing it). A file moves from its menu (Move file to…) |
 | 2026-11-22 | Menus as bottom sheets, as Obsidian's on a phone (#35, M9): on a narrow window every menu rises from the foot of the window, across it, over the window dimmed; a submenu takes its place, ‹ and its name on top leading back; a command chosen or a tap outside puts it away. Themes style it as `menu.sheet` |

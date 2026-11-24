@@ -57,6 +57,7 @@ mod remote;
 mod rows;
 pub mod settings;
 pub mod shell;
+mod slide;
 mod slides;
 pub mod sound;
 mod spelling;
@@ -202,6 +203,8 @@ pub struct App {
     drawers_open: (bool, bool),
     /// A finger swiped sideways opens and closes the side panels (#35, M42).
     swipe: swipe::Swipe,
+    /// The drawers (left, right) as they slide in and out, following a finger.
+    drawer_slides: (slide::Slide, slide::Slide),
     /// A message shown over the top of the window until a time (`now`), as a phone's toast.
     notice: Option<(String, f64)>,
     /// Where the active pane showed its content at this frame: the phone's navigation floats
@@ -326,6 +329,7 @@ impl App {
             compact: false,
             drawers_open: (false, false),
             swipe: swipe::Swipe::default(),
+            drawer_slides: Default::default(),
             notice: None,
             note_room: None,
             font_pinch: 1.0,

@@ -5314,3 +5314,7 @@ msgstr "Ustvari to datoteko"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Uredi povezavo"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Deli"

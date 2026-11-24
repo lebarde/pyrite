@@ -38,6 +38,9 @@ pub enum Shows {
     /// The system opens what the answer names under this key (a folder in its file manager, a
     /// file in its program).
     System(&'static str),
+    /// The answer's `text` (a note's, named `title`) goes to the system's share sheet, for
+    /// another app ([`crate::Session::share_sheet`]).
+    Share,
     /// The place the caret reached comes into view.
     Reveal,
     /// The new note's name is selected in its inline title: typing replaces it.

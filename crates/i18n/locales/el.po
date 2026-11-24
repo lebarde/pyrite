@@ -5312,3 +5312,7 @@ msgstr "Δημιουργία αυτού του αρχείου"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Επεξεργασία συνδέσμου"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Κοινοποίηση"

@@ -5287,3 +5287,7 @@ msgstr "このファイルを作成"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "リンクを編集"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "共有"

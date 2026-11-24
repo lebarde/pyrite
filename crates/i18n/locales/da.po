@@ -5300,3 +5300,7 @@ msgstr "Opret denne fil"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Rediger link"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Del"

@@ -5286,3 +5286,7 @@ msgstr "이 파일 만들기"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "링크 편집"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "공유"

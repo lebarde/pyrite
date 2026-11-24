@@ -5325,3 +5325,7 @@ msgstr "Cruthaigh an comhad seo"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Cuir an nasc in eagar"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Comhroinn"

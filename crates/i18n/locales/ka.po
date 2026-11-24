@@ -5303,3 +5303,7 @@ msgstr "ამ ფაილის შექმნა"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "ბმულის რედაქტირება"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "გაზიარება"

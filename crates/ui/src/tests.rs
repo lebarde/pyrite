@@ -5557,6 +5557,31 @@ fn without_the_systems_programs_their_commands_are_left_out() {
     }
 }
 
+/// Share (#35, M10): where the system has a share sheet (a phone), a note's menu and the
+/// palette offer Share, which hands the note's name and text to the app; elsewhere neither.
+#[test]
+fn a_note_is_shared_where_the_system_has_a_share_sheet() {
+    for sheet in [true, false] {
+        let (dir, mut s) = vault(if sheet { "share" } else { "no-share" });
+        s.share_sheet = sheet;
+        let mut h = harness(s);
+        h.run();
+        let listed = h.state().palette_commands("share").iter().any(|c| c.id == "file.share");
+        assert_eq!(listed, sheet, "palette");
+        h.get_by_label("A").click_secondary();
+        h.run();
+        assert_eq!(h.query_by_label("Share").is_some(), sheet, "menu");
+        if sheet {
+            h.get_by_label("Share").click();
+            h.run();
+            let shared = h.state_mut().take_share_request().expect("handed to the app");
+            assert_eq!(shared.title, "A");
+            assert!(h.state_mut().take_share_request().is_none(), "once");
+        }
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// A phone turned sideways keeps a phone's window (#32), as Obsidian: on a touch screen the
 /// shorter side of the window decides (a tablet's, 600 points or more, gets the computer's);
 /// with a mouse, the width.

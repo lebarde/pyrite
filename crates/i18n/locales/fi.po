@@ -5309,3 +5309,7 @@ msgstr "Luo tämä tiedosto"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Muokkaa linkkiä"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Jaa"

@@ -5309,3 +5309,7 @@ msgstr "Utwórz ten plik"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Edytuj link"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Udostępnij"

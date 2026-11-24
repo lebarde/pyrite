@@ -5304,3 +5304,7 @@ msgstr "Бұл файлды жасау"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Сілтемені өңдеу"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Бөлісу"

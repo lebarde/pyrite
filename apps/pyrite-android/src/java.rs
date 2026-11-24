@@ -1,6 +1,7 @@
 //! What NativeActivity can't do from Rust alone, asked of Android's Java side through JNI (the
 //! owner's decision of 2026-11-24): the access to all files, for a vault in the device's
-//! storage (#35, M35), as Obsidian asks for one, and where that storage keeps documents.
+//! storage (#35, M35), as Obsidian asks for one; where that storage keeps documents; the
+//! share sheet, handing a note to another app (M10).
 //!
 //! The `jni` crate does the calls, checked against their signatures; the one `unsafe` here
 //! takes the activity Android handed over as a Java object ([`with_activity`]).
@@ -29,7 +30,13 @@ fn with_activity<T>(
         // the `AndroidApp` lives (borrowed here), and it is not deleted through the cast, which
         // doesn't own it; `jni` checks it is an object.
         let activity = unsafe { env.as_cast_raw::<JObject>(&raw)? };
-        f(env, &activity)
+        match f(env, &activity) {
+            // Java threw: cleared (else every later call fails), and told by its name.
+            Err(jni::errors::Error::JavaException) => {
+                Err(env.exception_catch().err().unwrap_or(jni::errors::Error::JavaException))
+            }
+            done => done,
+        }
     })
 }
 
@@ -133,4 +140,53 @@ pub fn documents_folder(app: &AndroidApp) -> Option<PathBuf> {
         env.cast_local::<JString>(path)?.try_to_string(env)
     });
     found.map(PathBuf::from).map_err(|e| log::error!("couldn't find the documents folder: {e}")).ok()
+}
+
+/// Hand a note to another app through Android's share sheet (`ACTION_SEND`, as text): `title`
+/// as its subject, `text` as its body.
+pub fn share(app: &AndroidApp, title: &str, text: &str) {
+    let shared = with_activity(app, |env, activity| {
+        let action = env.new_string("android.intent.action.SEND")?;
+        let intent = env.new_object(
+            jni_str!("android/content/Intent"),
+            jni_sig!((action: JString) -> void),
+            &[JValue::Object(&action)],
+        )?;
+        let kind = env.new_string("text/plain")?;
+        env.call_method(
+            &intent,
+            jni_str!("setType"),
+            jni_sig!((kind: JString) -> android.content.Intent),
+            &[JValue::Object(&kind)],
+        )?;
+        for (key, value) in [("android.intent.extra.SUBJECT", title), ("android.intent.extra.TEXT", text)] {
+            let key = env.new_string(key)?;
+            let value = env.new_string(value)?;
+            env.call_method(
+                &intent,
+                jni_str!("putExtra"),
+                jni_sig!((key: JString, value: JString) -> android.content.Intent),
+                &[JValue::Object(&key), JValue::Object(&value)],
+            )?;
+        }
+        let heading = env.new_string(title)?;
+        let chooser = env
+            .call_static_method(
+                jni_str!("android/content/Intent"),
+                jni_str!("createChooser"),
+                jni_sig!((intent: android.content.Intent, title: java.lang.CharSequence) -> android.content.Intent),
+                &[JValue::Object(&intent), JValue::Object(&heading)],
+            )?
+            .l()?;
+        env.call_method(
+            activity,
+            jni_str!("startActivity"),
+            jni_sig!((intent: android.content.Intent) -> void),
+            &[JValue::Object(&chooser)],
+        )?;
+        Ok(())
+    });
+    if let Err(e) = shared {
+        log::error!("couldn't share the note: {e}");
+    }
 }

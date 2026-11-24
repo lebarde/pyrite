@@ -288,6 +288,11 @@ pub fn specs() -> Vec<CommandSpec> {
         .shows(Shows::System("folder"))
         .example(r#"{"path": "example.md"}"#)
         .keeps_document(),
+        CommandSpec::new("file.share", "Share", "File › Operations", share)
+            .shows(Shows::Share)
+            .note("a note, as its text, to the system's share sheet (a phone's): another app gets its name (`title`) and its Markdown (`text`), the open note's as it stands, unsaved changes included. Over 400 KiB (what Android carries), it is cut at a line's end and `cut` says so")
+            .example(r#"{"path": "example.md"}"#)
+            .keeps_document(),
         CommandSpec::new("files.showTrash", "Show the Trash", "File › Vault", show_trash)
             .note("the folder deleted files go to, in the system's file manager: the vault's .trash folder or the system's trash, as Settings › Files and links says")
             .shows(Shows::System("folder"))
@@ -889,6 +894,38 @@ fn show_trash(s: &mut Session, _: NoParams) -> CmdResult {
         return Err(CmdError::Disabled("the trash is empty".into()));
     }
     Ok(json!({"folder": folder}))
+}
+
+/// A note's name and Markdown, for another app (`file.share`): the open note's as it stands.
+fn share(s: &mut Session, v: OptPath) -> CmdResult {
+    use pyrite_formats::{Format, MAX_INPUT_BYTES};
+    let file = copied_file(s, v.path.as_deref())?;
+    let canon = s.access.check_read(&file)?;
+    if io::format_of(&canon).ok() != Some(Format::Markdown) {
+        return Err(CmdError::Params("only a note is shared, as its text".into()));
+    }
+    let open = s.tab.path.as_deref().and_then(|p| s.access.check_read(p).ok()).is_some_and(|p| p == canon);
+    let text = if open {
+        String::from_utf8_lossy(&pyrite_formats::write(Format::Markdown, &s.tab.doc)?).into_owned()
+    } else {
+        io::read_text(&s.access, &canon, MAX_INPUT_BYTES)?
+    };
+    let title = canon.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let shared = cut_at_line(&text, crate::desktop::SHARE_MAX);
+    Ok(json!({"title": title, "text": shared, "cut": shared.len() < text.len()}))
+}
+
+/// `text` cut to at most `max` bytes, at the end of a line when there is one.
+fn cut_at_line(text: &str, max: usize) -> &str {
+    if text.len() <= max {
+        return text;
+    }
+    let mut end = max;
+    while !text.is_char_boundary(end) {
+        end -= 1;
+    }
+    let head = text.get(..end).unwrap_or_default();
+    head.rfind('\n').and_then(|i| text.get(..=i)).unwrap_or(head)
 }
 
 fn show_in_system_explorer(s: &mut Session, v: OptPath) -> CmdResult {

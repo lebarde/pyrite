@@ -5303,3 +5303,7 @@ msgstr "Bu dosyayı oluştur"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Bağlantıyı düzenle"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Paylaş"

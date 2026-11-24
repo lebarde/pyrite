@@ -5408,3 +5408,7 @@ msgstr "Créer ce fichier"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Modifier le lien"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Partager"

@@ -18,6 +18,15 @@ pub const ICON_SVG: &str = include_str!("../../../assets/pyrite.svg");
 /// reaches them through Java.
 pub const SYSTEM_APPS: bool = cfg!(not(any(target_os = "android", target_os = "ios")));
 
+/// Whether the system has a share sheet, handing a note's text to another app (`file.share`):
+/// Android's, which the app reaches through Java.
+pub const SHARE_SHEET: bool = cfg!(target_os = "android");
+
+/// The most of a note's text handed to a share sheet, in bytes: Android carries it to the other
+/// app in a parcel of at most a megabyte, which a longer text overflows (the app would get
+/// nothing). A longer note goes cut at a line's end.
+pub const SHARE_MAX: usize = 400 * 1024;
+
 /// The user's data folder: `$XDG_DATA_HOME` when absolute, else `~/.local/share`.
 pub fn data_dir() -> Option<PathBuf> {
     std::env::var_os("XDG_DATA_HOME")

@@ -118,9 +118,14 @@ pub fn detail(ui: &mut egui::Ui, look: &mut Look, text: &str) {
 /// A command's row: its icon, and `label` (or its own label); greyed out with the reason on
 /// hover when the command can't run now. Whether it was clicked (and can run).
 /// Whether the window offers `spec`: not a command handing something to the system's programs
-/// where there are none (a phone).
+/// where there are none (a phone), nor to a share sheet where there is none (a computer).
 pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
-    s.system_apps || !matches!(spec.shows, Some(pyrite_engine::shows::Shows::System(_)))
+    use pyrite_engine::shows::Shows;
+    match spec.shows {
+        Some(Shows::System(_)) => s.system_apps,
+        Some(Shows::Share) => s.share_sheet,
+        _ => true,
+    }
 }
 
 pub fn command(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str, label: Option<&str>) -> bool {
@@ -530,6 +535,8 @@ pub enum NoteAsk {
     SystemExplorer,
     /// A copy beside it (`file.duplicate`).
     Duplicate,
+    /// To another app, through the system's share sheet (`file.share`).
+    Share,
 }
 
 /// A note's context menu (the file explorer, the graph view), as Obsidian's long press on a
@@ -555,6 +562,9 @@ pub fn note(ui: &mut egui::Ui, look: &mut Look, s: &Session, title_text: &str, p
     }
     if command(ui, look, s, "file.showInSystemExplorer", Some("Show in system explorer")) {
         ask = Some(NoteAsk::SystemExplorer);
+    }
+    if path.is_some_and(|p| p.ends_with(".md")) && command(ui, look, s, "file.share", Some("Share")) {
+        ask = Some(NoteAsk::Share);
     }
     ui.separator();
     if command(ui, look, s, "file.duplicate", Some("Make a copy")) {

@@ -5306,3 +5306,7 @@ msgstr "Krijo këtë skedar"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Redakto lidhjen"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Ndaj"

@@ -169,6 +169,9 @@ pub struct Session {
     /// The system has a program to hand a file to and a file manager
     /// ([`crate::desktop::SYSTEM_APPS`]): the window offers the commands that use them.
     pub system_apps: bool,
+    /// The system has a share sheet that hands text to another app
+    /// ([`crate::desktop::SHARE_SHEET`]): the window offers `file.share`.
+    pub share_sheet: bool,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
@@ -275,6 +278,7 @@ impl Session {
             links_left: Vec::new(),
             choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
+            share_sheet: crate::desktop::SHARE_SHEET,
             recent_vaults: None,
             sandbox: None,
             recent_commands: Vec::new(),

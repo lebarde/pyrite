@@ -638,6 +638,7 @@ fn command_traits_are_flags_matching_their_areas() {
             "file.copyUrl",
             "file.copyPath",
             "file.copySystemPath",
+            "file.share",
         ];
         let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id);
         assert_eq!(spec.touches_files, files, "{id}");

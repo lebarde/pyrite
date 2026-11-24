@@ -5299,3 +5299,7 @@ msgstr "Buat file ini"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Edit tautan"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Bagikan"

@@ -107,6 +107,15 @@ pub struct ControlRequest {
     pub reply: Sender<Value>,
 }
 
+/// A note for another app, through the system's share sheet ([`App::take_share_request`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Shared {
+    /// Its name (the subject of a mail, say).
+    pub title: String,
+    /// Its Markdown.
+    pub text: String,
+}
+
 /// How a request is answered (the desktop app passes the agent crate's `protocol::handle`).
 pub type Handler = fn(&mut Session, &Value) -> Value;
 
@@ -181,6 +190,8 @@ pub struct App {
     history: Option<History>,
     /// Text a command copied, for the system clipboard at the next frame.
     copied: Option<String>,
+    /// A note handed to the system's share sheet (`file.share`), waiting for the app to take it.
+    shared: Option<Shared>,
     /// A picture of the vault to copy to the clipboard (`embed.copyImage`).
     copy_picture: Option<String>,
     /// A note's pictures full screen (`embed.lightbox`).
@@ -319,6 +330,7 @@ impl App {
             picking: None,
             recent: Vec::new(),
             copied: None,
+            shared: None,
             copy_picture: None,
             lightbox: None,
             slides: slides::SlideView::default(),
@@ -407,6 +419,12 @@ impl App {
     /// access to all files (the app opens it).
     pub fn take_files_access_request(&mut self) -> bool {
         std::mem::take(&mut self.files_access.asked)
+    }
+
+    /// The note the user asked, since the last call, to share with another app (`file.share`):
+    /// the app hands it to the system's share sheet.
+    pub fn take_share_request(&mut self) -> Option<Shared> {
+        self.shared.take()
     }
 
     /// Whether the system's soft keyboard shows now (a phone's: the app tells it from the room
@@ -600,6 +618,12 @@ impl App {
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {
                     self.copied = Some(text.to_string());
+                }
+            }
+            Shows::Share => {
+                let field = |k| answer.get(k).and_then(Value::as_str).map(String::from);
+                if let (true, Some(title), Some(text)) = (self.session.share_sheet, field("title"), field("text")) {
+                    self.shared = Some(Shared { title, text });
                 }
             }
             Shows::CopyPicture => self.copy_picture = answer.get("path").and_then(Value::as_str).map(String::from),

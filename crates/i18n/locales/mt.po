@@ -5319,3 +5319,7 @@ msgstr "Oħloq dan il-fajl"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Editja l-link"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Aqsam"

@@ -212,6 +212,9 @@ impl eframe::App for Mobile {
         if self.app.take_files_access_request() {
             crate::java::ask_all_files_access(&self.activity);
         }
+        if let Some(note) = self.app.take_share_request() {
+            crate::java::share(&self.activity, &note.title, &note.text);
+        }
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);

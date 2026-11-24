@@ -64,6 +64,7 @@ impl Ask {
             NoteAsk::DefaultApp => Ask::Run("file.openInDefaultApp", json!({"path": path})),
             NoteAsk::SystemExplorer => Ask::Run("file.showInSystemExplorer", json!({"path": path})),
             NoteAsk::Duplicate => Ask::Run("file.duplicate", json!({"path": path})),
+            NoteAsk::Share => Ask::Run("file.share", json!({"path": path})),
         }
     }
 }

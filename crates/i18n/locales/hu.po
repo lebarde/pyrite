@@ -5307,3 +5307,7 @@ msgstr "Fájl létrehozása"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Hivatkozás szerkesztése"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Megosztás"

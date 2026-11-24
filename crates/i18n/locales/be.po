@@ -5309,3 +5309,7 @@ msgstr "Стварыць гэты файл"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Змяніць спасылку"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Падзяліцца"

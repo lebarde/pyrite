@@ -5297,3 +5297,7 @@ msgstr "Cipta fail ini"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Edit pautan"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Kongsi"

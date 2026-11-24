@@ -5308,3 +5308,7 @@ msgstr "Sortu fitxategi hau"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Editatu esteka"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Partekatu"

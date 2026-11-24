@@ -5311,3 +5311,7 @@ msgstr "Kreiraj ovu datoteku"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Uredi link"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Podijeli"

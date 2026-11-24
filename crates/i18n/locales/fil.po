@@ -5311,3 +5311,7 @@ msgstr "Gawin ang file na ito"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "I-edit ang link"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Ibahagi"

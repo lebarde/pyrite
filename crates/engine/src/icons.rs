@@ -420,6 +420,8 @@ pub const ICONS: &[(&str, &str)] = &[
          M10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
     ),
     ("external", "M14 3h7v7 M21 3l-9 9 M18 14v6H4V6h6"),
+    // An arrow rising out of an open tray: handed to another app.
+    ("share", "M12 15V3 M8 7l4-4 4 4 M5 11v9h14v-9"),
     ("fold", "M4 6h16 M8 11l4 4 4-4 M4 20h16"),
     ("fold-all", "M7 4l5 5 5-5 M7 20l5-5 5 5 M4 12h16"),
     ("unfold-all", "M7 9l5-5 5 5 M7 15l5 5 5-5 M4 12h16"),
@@ -758,6 +760,7 @@ pub fn for_command(id: &str) -> &'static str {
         "vault.rebuildCache" => "refresh",
         "file.revealInNavigation" => "locate",
         "file.showInSystemExplorer" => "external",
+        "file.share" => "share",
         "file.copyUrl" => "link",
         "file.addAttachment" | "files.setAttachmentFolder" => "image",
         "file.exportPdf" => "download",

@@ -5306,3 +5306,7 @@ msgstr "Búa til þessa skrá"
 #: crates/ui/src/editor/mod.rs
 msgid "Edit link"
 msgstr "Breyta tengli"
+
+#: crates/engine/src/cmd/file.rs
+msgid "Share"
+msgstr "Deila"

@@ -197,3 +197,33 @@ fn open_to_the_right_and_in_the_default_app() {
     assert!(r["path"].as_str().unwrap().ends_with("a.md"));
     assert!(s.run("file.openInDefaultApp", &json!({"path": "none.md"})).is_err());
 }
+
+/// Share (#35, M10): a note goes to another app as its name and its Markdown, the open one as
+/// it stands (unsaved changes included); a picture isn't shared; a very long note is cut at a
+/// line's end, and the answer says so.
+#[test]
+fn a_note_is_shared_as_its_name_and_text() {
+    let (dir, mut s) = temp_vault("files-share");
+    write(&dir, "Plan.md", "# Plan\n\nsaved");
+    write(&dir, "Other.md", "other text\n");
+    write(&dir, "photo.png", "not text");
+    refresh(&mut s);
+    s.run("file.open", &json!({"path": "Plan.md"})).unwrap();
+    s.run("text.insert", &json!({"text": "!"})).unwrap();
+    let open = s.run("file.share", &json!({})).unwrap();
+    assert_eq!(open["title"], "Plan");
+    let text = open["text"].as_str().unwrap();
+    assert!(text.contains("# Plan") && text.contains('!'), "as it stands: {text:?}");
+    assert_eq!(open["cut"], false);
+    let other = s.run("file.share", &json!({"path": "Other.md"})).unwrap();
+    assert_eq!((other["title"].as_str(), other["text"].as_str()), (Some("Other"), Some("other text\n")));
+    assert!(s.run("file.share", &json!({"path": "photo.png"})).is_err());
+
+    let line = "a line of the long note\n";
+    write(&dir, "Long.md", &line.repeat(crate::desktop::SHARE_MAX / line.len() + 10));
+    let long = s.run("file.share", &json!({"path": "Long.md"})).unwrap();
+    let text = long["text"].as_str().unwrap();
+    assert!(text.len() <= crate::desktop::SHARE_MAX && text.ends_with('\n'), "{}", text.len());
+    assert_eq!(long["cut"], true);
+    let _ = std::fs::remove_dir_all(&dir);
+}

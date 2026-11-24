@@ -112,6 +112,9 @@ struct Naming {
     focused: bool,
 }
 
+/// Between a row's label and its hint, at least.
+const HINT_GAP: f32 = 8.0;
+
 /// A row's height before one of its kind was drawn (corrected at the first one drawn).
 const ESTIMATED_PITCH: f32 = 26.0;
 
@@ -203,13 +206,21 @@ fn row_sensing(
         ui.painter().add(egui::Shape::convex_polygon(pts, color(style.color), egui::Stroke::NONE));
         x += way * 14.0;
     }
-    let (near, far) =
-        if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
-    ui.painter().text(egui::pos2(x, rect.center().y), near, label, look.font(&style), color(style.color));
+    let far = if rtl { Align2::LEFT_CENTER } else { Align2::RIGHT_CENTER };
+    // The hint at the end; the label up to it, cut with "…" when longer (a long file name in a
+    // narrow panel).
+    let mut room = (end - x).abs();
     if !hint.is_empty() {
         let faint = look.style(&[panel, Node::with("item", classes), Node::with("span", &["hint"])]);
-        ui.painter().text(egui::pos2(end, rect.center().y), far, hint, look.font(&faint), color(faint.color));
+        let shown =
+            ui.painter().text(egui::pos2(end, rect.center().y), far, hint, look.font(&faint), color(faint.color));
+        room -= shown.width() + HINT_GAP;
     }
+    let mut job = egui::text::LayoutJob::simple_singleline(label.to_string(), look.font(&style), color(style.color));
+    job.wrap = egui::text::TextWrapping::truncate_at_width(room.max(0.0));
+    let galley = ui.painter().layout_job(job);
+    let left = if rtl { x - galley.size().x } else { x };
+    ui.painter().galley(egui::pos2(left, rect.center().y - galley.size().y / 2.0), galley, color(style.color));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
     resp
 }

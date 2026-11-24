@@ -4894,13 +4894,31 @@ fn a_narrow_window_shows_the_side_panels_as_drawers() {
 #[test]
 fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     let (dir, s) = vault("drawers");
+    // Upright, a drawer takes the whole width (the owner's request, 2026-11-24).
     let mut h = narrow_harness(s);
     h.run();
     h.get_by_label("Toggle Left Sidebar").click();
     h.run();
+    let drawer = h.ctx.memory(|m| m.area_rect(egui::Id::new(("drawer", true)))).expect("shown");
+    assert_eq!(drawer.width(), 400.0);
+    let (dir2, s) = vault("drawers-sideways");
+    // Turned sideways, its share of the width, the note beside it.
+    let mut h = Harness::builder().with_size(egui::vec2(580.0, 400.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    );
+    h.run();
+    h.get_by_label("Toggle Left Sidebar").click();
+    h.run();
     assert!(h.state().session.workspace.left_sidebar);
+    let drawer = h.ctx.memory(|m| m.area_rect(egui::Id::new(("drawer", true)))).expect("shown");
+    assert_eq!(drawer.width(), 320.0);
     // Beside the drawer, at the window's right edge.
-    let at = egui::pos2(390.0, 400.0);
+    let at = egui::pos2(570.0, 200.0);
     h.hover_at(at);
     h.run();
     for pressed in [true, false] {
@@ -4920,6 +4938,7 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     let w = h.state().session.workspace;
     assert!(!w.left_sidebar && w.right_sidebar);
     let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&dir2);
 }
 
 /// A finger dragged from `from` by `dx` sideways, in steps, as a touch screen sends it.
@@ -4957,13 +4976,13 @@ fn a_swipe_opens_and_closes_the_side_panels() {
     };
     swipe(&mut h, egui::pos2(60.0, 400.0), 100.0);
     assert_eq!(sides(&h), (false, false), "not halfway: back");
-    swipe(&mut h, egui::pos2(60.0, 400.0), 200.0);
+    swipe(&mut h, egui::pos2(60.0, 400.0), 250.0);
     assert_eq!(sides(&h), (true, false));
-    swipe(&mut h, egui::pos2(300.0, 400.0), -200.0);
+    swipe(&mut h, egui::pos2(330.0, 400.0), -250.0);
     assert_eq!(sides(&h), (false, false));
-    swipe(&mut h, egui::pos2(300.0, 400.0), -200.0);
+    swipe(&mut h, egui::pos2(330.0, 400.0), -250.0);
     assert_eq!(sides(&h), (false, true));
-    swipe(&mut h, egui::pos2(60.0, 400.0), 200.0);
+    swipe(&mut h, egui::pos2(60.0, 400.0), 250.0);
     assert_eq!(sides(&h), (false, false));
 
     // A computer's window: the docked panels, both open at first.

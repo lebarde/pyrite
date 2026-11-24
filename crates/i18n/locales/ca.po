@@ -5184,3 +5184,7 @@ msgstr "Taula…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Plantilla…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Crea {name}"

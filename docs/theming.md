@@ -33,7 +33,7 @@ app (:root, .theme-light | .theme-dark)
                                                                   a canvas board
   graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
                                                                   the graph view
-  palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+  palette > input, item (.is-selected :hover :disabled) > kbd, span.location, span.match
   popover                                                         a link's page preview
   editor > span.misspelled                                       the wavy line under a misspelled word
   editor > span.indent-guide                                     the vertical lines marking indent levels

@@ -5179,3 +5179,7 @@ msgstr "ცხრილი…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "შაბლონი…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "{name}-ის შექმნა"

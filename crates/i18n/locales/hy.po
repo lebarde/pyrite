@@ -5182,3 +5182,7 @@ msgstr "Աղյուսակ…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Ձևանմուշ…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Ստեղծել {name}"

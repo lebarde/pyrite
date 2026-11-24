@@ -5195,3 +5195,7 @@ msgstr "Tabella…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Mudell…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Oħloq {name}"

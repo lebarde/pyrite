@@ -77,6 +77,8 @@ enum Pick {
     Command(&'static str),
     Note(String),
     Choice(String),
+    /// The Quick Switcher's query, a note to create (`folder/name` in that folder).
+    Create(String),
 }
 
 /// A row of the list.
@@ -392,7 +394,7 @@ impl App {
             pal.found = Some((q.to_string(), found));
         }
         let notes = pal.found.as_ref().map_or(&[][..], |(_, f)| f.as_slice());
-        notes
+        let mut items: Vec<Item> = notes
             .iter()
             .map(|path| {
                 let (folder, name) = pyrite_engine::model::split_folder(path);
@@ -402,7 +404,26 @@ impl App {
                     ..Item::new("file-text", Pick::Note(path.clone()))
                 }
             })
-            .collect()
+            .collect();
+        // A name no note has yet: a last row creates it, as Obsidian's "create" (the only row,
+        // Enter creates it).
+        let typed = pal.query.trim().trim_matches('/');
+        let exists = |i: &Item| match &i.pick {
+            Pick::Note(path) => path.strip_suffix(".md").unwrap_or(path).eq_ignore_ascii_case(typed),
+            _ => false,
+        };
+        if !typed.is_empty()
+            && self.session.vault_root.is_some()
+            && !items.iter().any(|i| i.label.eq_ignore_ascii_case(typed) || exists(i))
+        {
+            let (folder, name) = pyrite_engine::model::split_folder(typed);
+            items.push(Item {
+                label: tr("Create {name}").replace("{name}", name),
+                location: folder.trim_end_matches('/').to_string(),
+                ..Item::new("new", Pick::Create(typed.to_string()))
+            });
+        }
+        items
     }
 
     /// The commands' rows.
@@ -503,7 +524,7 @@ impl App {
                     skipped = 0.0;
                 }
                 let row_top = ui.cursor().min.y;
-                let Some(resp) = self.palette_row(ui, item, selected) else { continue };
+                let Some(resp) = self.palette_row(ui, item, selected, &pal.query) else { continue };
                 if selected && pal.reveal {
                     resp.scroll_to_me(None);
                 }
@@ -521,8 +542,9 @@ impl App {
         clicked
     }
 
-    /// One row: icon, label, where it lives, its key. `None`: the theme hides it.
-    fn palette_row(&mut self, ui: &mut egui::Ui, item: &Item, selected: bool) -> Option<egui::Response> {
+    /// One row: icon, label (the characters the query matched in bold, `span.match`), where it
+    /// lives, its key. `None`: the theme hides it.
+    fn palette_row(&mut self, ui: &mut egui::Ui, item: &Item, selected: bool, q: &str) -> Option<egui::Response> {
         let base = item_style(&mut self.look, selected, false, item.enabled);
         if base.hidden {
             return None;
@@ -554,7 +576,33 @@ impl App {
         icons::paint(item.icon, ui.painter(), icon_rect, look::tint(style.color, &style));
         let x = start + way * (side + ICON_GAP);
         let font = self.look.font(&style);
-        let galley = ui.painter().layout_no_wrap(item.label.clone(), font, color(style.color));
+        let matched = match item.pick {
+            Pick::Create(_) => Vec::new(),
+            _ => pyrite_engine::fuzzy::score(q, &item.label).map(|m| m.chars).unwrap_or_default(),
+        };
+        let galley = if matched.is_empty() {
+            ui.painter().layout_no_wrap(item.label.clone(), font, color(style.color))
+        } else {
+            let classes: &[&str] = if selected { &["is-selected"] } else { &[] };
+            let strong =
+                self.look.style(&[Node::new("palette"), Node::with("item", classes), Node::with("span", &["match"])]);
+            let plain = egui::TextFormat::simple(font, color(style.color));
+            let bold = egui::TextFormat::simple(self.look.font(&strong), color(strong.color));
+            // Runs of matched characters and of the others, each in its format.
+            let mut job = egui::text::LayoutJob::default();
+            let mut run = String::new();
+            let mut run_matched = false;
+            for (i, c) in item.label.chars().enumerate() {
+                let m = matched.contains(&i);
+                if m != run_matched && !run.is_empty() {
+                    job.append(&std::mem::take(&mut run), 0.0, if run_matched { bold.clone() } else { plain.clone() });
+                }
+                run_matched = m;
+                run.push(c);
+            }
+            job.append(&run, 0.0, if run_matched { bold } else { plain });
+            ui.painter().layout_job(job)
+        };
         let label_w = galley.size().x;
         let label_x = if rtl { x - label_w } else { x };
         ui.painter().galley(egui::pos2(label_x, mid - galley.size().y / 2.0), galley, Color32::PLACEHOLDER);
@@ -574,6 +622,15 @@ impl App {
     fn palette_pick(&mut self, pal: &mut Palette, item: &Item) -> bool {
         match &item.pick {
             Pick::Note(path) => self.run("file.open", json!({"path": path})),
+            Pick::Create(typed) => {
+                let (folder, name) = pyrite_engine::model::split_folder(typed);
+                let params = if folder.is_empty() {
+                    json!({"name": name, "newTab": false})
+                } else {
+                    json!({"name": name, "folder": folder.trim_end_matches('/'), "newTab": false})
+                };
+                self.run("file.new", params);
+            }
             Pick::Choice(value) => {
                 if let Some(c) = &pal.choices {
                     let mut params = c.base.clone();

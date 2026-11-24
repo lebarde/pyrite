@@ -5183,3 +5183,7 @@ msgstr "Táblázat…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Sablon…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "{name} létrehozása"

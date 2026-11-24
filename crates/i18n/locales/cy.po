@@ -5204,3 +5204,7 @@ msgstr "Tabl…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Templed…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Creu {name}"

@@ -13,7 +13,7 @@
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
- *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location
+ *     palette > input, item (.is-selected :hover :disabled) > kbd, span.location, span.match
  *     switch (.is-enabled :hover)                  an on/off setting
  *     menu (.sheet) > item (.title .detail .danger :hover :disabled)   a context menu (a phone's sheet)
  *     menu > cell (.is-selected)                    the table picker's squares
@@ -305,6 +305,7 @@ switch:hover { background: var(--text-muted); }
 switch.is-enabled { background: var(--accent); }
 palette kbd { color: var(--text-muted); font-family: var(--font-monospace); font-size: 0.85em; }
 palette span.location { color: var(--text-faint); font-size: 0.85em; }
+palette span.match { font-weight: bold; }
 
 /* The note */
 editor {

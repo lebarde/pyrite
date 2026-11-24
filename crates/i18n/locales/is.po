@@ -5182,3 +5182,7 @@ msgstr "Tafla…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Sniðmát…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Búa til {name}"

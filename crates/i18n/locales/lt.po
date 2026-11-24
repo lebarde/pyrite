@@ -5187,3 +5187,7 @@ msgstr "Lentelė…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Šablonas…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Sukurti {name}"

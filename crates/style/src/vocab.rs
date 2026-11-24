@@ -417,6 +417,7 @@ pub const NODES: &[NodeDef] = &[
             "footnote-backref",
             "hint",
             "location",
+            "match",
             "code-keyword",
             "code-string",
             "code-comment",

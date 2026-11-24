@@ -5190,3 +5190,7 @@ msgstr "Tabela…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Predloga…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Ustvari {name}"

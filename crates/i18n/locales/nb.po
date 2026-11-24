@@ -5177,3 +5177,7 @@ msgstr "Tabell…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Mal…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Opprett {name}"

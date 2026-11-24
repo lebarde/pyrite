@@ -5187,3 +5187,7 @@ msgstr "Talahanayan…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Template…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Gumawa ng {name}"

@@ -5201,3 +5201,7 @@ msgstr "Tábla…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Teimpléad…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Cruthaigh {name}"

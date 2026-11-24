@@ -5172,3 +5172,7 @@ msgstr "טבלה…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "תבנית…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "יצירת {name}"

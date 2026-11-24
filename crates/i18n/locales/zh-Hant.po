@@ -5161,3 +5161,7 @@ msgstr "表格…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "範本…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "建立 {name}"

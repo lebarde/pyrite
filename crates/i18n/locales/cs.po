@@ -5184,3 +5184,7 @@ msgstr "Tabulka…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Šablona…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Vytvořit {name}"

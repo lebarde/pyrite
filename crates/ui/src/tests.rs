@@ -6410,3 +6410,26 @@ fn a_finger_scrolls_the_explorers_drawer() {
     assert!(h.state().session.workspace.left_sidebar, "the drawer still open");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The Quick Switcher, as Obsidian's on a phone (#35, M14): a name no note has offers a last
+/// row that creates it (in the folder typed before a `/`), the only row Enter takes; a name
+/// that exists doesn't.
+#[test]
+fn the_quick_switcher_creates_a_note_it_doesnt_find() {
+    let (dir, s) = vault("switcher-create");
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::O);
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("A");
+    h.run();
+    assert!(h.query_by_label("Create A").is_none(), "A exists");
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("lbum/Idea");
+    h.run();
+    h.get_by_label("Create Idea");
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(dir.join("Album/Idea.md").is_file());
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Album/Idea.md")));
+    let _ = std::fs::remove_dir_all(&dir);
+}

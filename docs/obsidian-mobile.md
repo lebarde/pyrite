@@ -1,6 +1,6 @@
 # Obsidian on a phone: what Pyrite lacks or does otherwise
 
-> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-22 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M2, M3, M4, M5, M6, M9, M11, M15, M28, M36 and M42 (the owner's request) done; M14 under way (gap #35) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-22 · **Last updated:** 2026-11-24 · **Change:** batch 1 of what a desktop can test, under way: M23 to M26 done; M1, M2, M3, M4, M5, M6, M9, M11, M14, M15, M28, M36 and M42 (the owner's request) done (gap #35) · **Target:** Obsidian 1.15.1
 
 Observed on 2026-11-22 as a black box (the screen and its accessibility tree, over adb) on a
 Pixel 9 Pro: Obsidian 1.15.1 for Android (version code 404), French interface, in a vault of its
@@ -27,7 +27,7 @@ Status: open unless said.
 | M11 | Long press on a file | Header: name, "Last modified / Created"; then New tab · Duplicate, Move, Bookmark, Merge · Copy path › · History, Presentation · Share · Rename, Delete | done (2026-11-22): a long press (a right click) on a file in the explorer or the graph: its name, "Last modified at …" and "Created at …" (`.detail` rows), then open, Make a copy (`file.duplicate`, new: `Plan 1.md` beside it), Move, Bookmark, Copy path ›, local history, Rename, Delete. Left: Merge with another file from its menu, Presentation, Share (M10) | S | done |
 | M12 | Long press on a link | Selects the word; a sheet: the link's title, "Create this file", "Edit link" | the note's menu | S | 2 |
 | M13 | System selection handles and text bar | Android's handles; in Reading view the system's bar: Copy, Share, Select all, ⋮, Translate | no handles | L | 1 |
-| M14 | Input at the bottom | Palette and quick switcher: field at the bottom, results above, fuzzy matches in bold, recent first; the switcher has a "create" button | under way (2026-11-22): on a narrow window the palette and the Quick Switcher sit at the bottom, over the keyboard, their field under the list, the window's width; recent commands first (pinned ones before). Left: fuzzy matches in bold, the switcher's "create" button | S | 2 |
+| M14 | Input at the bottom | Palette and quick switcher: field at the bottom, results above, fuzzy matches in bold, recent first; the switcher has a "create" button | done (2026-11-24): on a narrow window the palette and the Quick Switcher sit at the bottom, over the keyboard, their field under the list, the window's width; recent commands first (pinned ones before); the characters a query matched in bold (`palette span.match`, as everywhere); a name no note has, a last row "Create …" (in the folder typed before a `/`), which Enter takes when it is alone | S | done |
 | M15 | Pinned commands in the palette | Settings › Command palette: Pinned commands, + Add | done (2026-11-22): Settings › Command palette › Pinned commands, an ordered list; the palette lists them first, then the recent ones (`workspace.setPinnedCommands`) | S | done |
 | M16 | Quick switcher options | Show existing only (off), Show attachments (on) | absent | S | 3 |
 | M17 | Page preview, per source | "Require Ctrl…"; one switch per source (Search/Backlinks/Outgoing ✓, Preview ✗, Editor ✓, Tab header ✓, Files ✓, Properties ✓, Bookmarks ✓, Outline ✓, Bases ✓, Graph ✓) | left aside (#19) | S | 3 |

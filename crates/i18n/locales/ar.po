@@ -5190,3 +5190,7 @@ msgstr "جدول…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "قالب…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "إنشاء {name}"

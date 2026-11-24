@@ -5173,3 +5173,7 @@ msgstr "Jadual…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Templat…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Cipta {name}"

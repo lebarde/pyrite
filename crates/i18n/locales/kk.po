@@ -5180,3 +5180,7 @@ msgstr "Кесте…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Үлгі…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "{name} жасау"

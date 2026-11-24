@@ -5171,3 +5171,7 @@ msgstr "Bảng…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "Mẫu…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "Tạo {name}"

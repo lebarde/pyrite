@@ -5162,3 +5162,7 @@ msgstr "표…"
 #: crates/ui/src/menu.rs
 msgid "Template…"
 msgstr "템플릿…"
+
+#: crates/ui/src/palette.rs
+msgid "Create {name}"
+msgstr "{name} 만들기"

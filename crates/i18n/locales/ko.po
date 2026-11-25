@@ -5386,3 +5386,11 @@ msgstr "“{from}”은(는) 삭제됩니다."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "병합"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "편집기에 포커스"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "키보드 표시/숨기기"

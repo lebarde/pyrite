@@ -5411,3 +5411,11 @@ msgstr "„{from}“ bus ištrintas."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Sujungti"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokusuoti redaktorių"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Rodyti/slėpti klaviatūrą"

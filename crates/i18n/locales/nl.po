@@ -5408,3 +5408,11 @@ msgstr "“{from}” wordt verwijderd."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Samenvoegen"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Focus op de editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Toetsenbord tonen/verbergen"

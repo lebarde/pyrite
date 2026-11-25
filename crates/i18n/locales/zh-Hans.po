@@ -5385,3 +5385,11 @@ msgstr "“{from}”将被删除。"
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "合并"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "聚焦编辑器"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "显示/隐藏键盘"

@@ -853,6 +853,8 @@ pub fn for_command(id: &str) -> &'static str {
         "find.replace" | "search.previewReplace" | "search.replaceAll" => "replace",
         "nav.quickSwitcher" => "file-search",
         "recovery.clear" => "trash",
+        "workspace.focusEditor" => "text-cursor",
+        "workspace.toggleKeyboard" => "type",
         "switcher.setExistingOnly" | "switcher.setShowAttachments" => "settings",
         "link.insertWikilink" | "link.suggest" | "link.completeWikilink" => "wikilink",
         "link.insertMarkdownLink" => "link",

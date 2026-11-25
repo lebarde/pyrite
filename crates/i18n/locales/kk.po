@@ -5404,3 +5404,11 @@ msgstr "«{from}» жойылады."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Біріктіру"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Редакторға назар аудару"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Пернетақтаны көрсету/жасыру"

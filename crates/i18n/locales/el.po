@@ -5412,3 +5412,11 @@ msgstr "Το «{from}» θα διαγραφεί."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Συγχώνευση"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Εστίαση στον επεξεργαστή"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Εμφάνιση/απόκρυψη πληκτρολογίου"

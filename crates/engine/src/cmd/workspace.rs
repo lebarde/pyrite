@@ -195,6 +195,14 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.splitHorizontal", "Split Horizontally", "View › Panes", split_horizontal)
             .note("a new pane under the focused one, with a new tab; at most 16 panes")
             .keeps_document(),
+        CommandSpec::new("workspace.focusEditor", "Focus on Editor", "View › Panes", nothing)
+            .shows(Shows::Editor)
+            .note("the open note takes the keyboard from a panel's field or a list; on a phone, its keyboard shows")
+            .keeps_document(),
+        CommandSpec::new("workspace.toggleKeyboard", "Toggle Keyboard", "View › Panes", nothing)
+            .shows(Shows::Keyboard)
+            .note("on a phone: the system's keyboard shows over the note, or hides")
+            .keeps_document(),
         CommandSpec::new("workspace.focusOtherPane", "Focus Next Pane", "View › Panes", focus_other_pane)
             .key("Mod+Alt+P")
             .note("the pane after the focused one; after the last: the first")
@@ -687,6 +695,11 @@ fn split_vertical(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn split_horizontal(s: &mut Session, _: NoParams) -> CmdResult {
     split(s, false)
+}
+
+/// A command the window does alone ([`Shows::Editor`], [`Shows::Keyboard`]).
+fn nothing(_: &mut Session, _: NoParams) -> CmdResult {
+    Ok(json!({}))
 }
 
 fn focus_other_pane(s: &mut Session, _: NoParams) -> CmdResult {

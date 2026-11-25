@@ -5387,3 +5387,11 @@ msgstr "「{from}」は削除されます。"
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "結合"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "エディタにフォーカス"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "キーボードの表示/非表示"

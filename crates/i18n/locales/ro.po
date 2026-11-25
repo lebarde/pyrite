@@ -5411,3 +5411,11 @@ msgstr "„{from}” va fi ștearsă."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Îmbină"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Focalizează editorul"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Arată/ascunde tastatura"

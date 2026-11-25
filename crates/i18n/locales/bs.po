@@ -5411,3 +5411,11 @@ msgstr "„{from}” će biti izbrisana."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Spoji"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokus na uređivač"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Prikaži/sakrij tastaturu"

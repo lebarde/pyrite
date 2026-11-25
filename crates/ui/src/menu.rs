@@ -124,6 +124,7 @@ pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
     match spec.shows {
         Some(Shows::System(_)) => s.system_apps,
         Some(Shows::Share) => s.share_sheet,
+        Some(Shows::Keyboard) => s.soft_keyboard,
         _ => true,
     }
 }

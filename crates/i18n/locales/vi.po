@@ -5395,3 +5395,11 @@ msgstr "“{from}” sẽ bị xóa."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Gộp"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Tập trung vào trình soạn thảo"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Hiện/ẩn bàn phím"

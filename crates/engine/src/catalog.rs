@@ -306,6 +306,8 @@ Embeds|Pictures|Copy a Picture|embed.copyImage
 Embeds|Pictures|Full-screen Picture Viewer|embed.lightbox
 View|Sidebars|Footnotes View|workspace.showFootnotes
 View|Panes|Focus a Neighbouring Tab Group|workspace.focusGroup
+View|Mobile|Focus on Editor|workspace.focusEditor
+View|Mobile|Toggle Keyboard|workspace.toggleKeyboard
 View|Panes|Move a Tab to a New Window|workspace.moveToWindow
 View|Window|Keep the Window on Top|window.toggleAlwaysOnTop
 View|Settings|Default Mode for New Tabs|editor.setDefaultMode

@@ -5406,3 +5406,11 @@ msgstr "”{from}” raderas."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Slå samman"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokusera redigeraren"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Visa/dölj tangentbord"

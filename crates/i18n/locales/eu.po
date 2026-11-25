@@ -5408,3 +5408,11 @@ msgstr "«{from}» ezabatu egingo da."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Batu"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokua editorean"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Erakutsi/ezkutatu teklatua"

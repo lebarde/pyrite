@@ -5409,3 +5409,11 @@ msgstr "”{from}” poistetaan."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Yhdistä"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Kohdista editoriin"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Näytä/piilota näppäimistö"

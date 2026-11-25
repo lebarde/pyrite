@@ -5402,3 +5402,11 @@ msgstr "“{from}” silinəcək."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Birləşdir"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Redaktora fokuslan"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Klaviaturanı göstər/gizlət"

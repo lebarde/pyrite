@@ -5414,3 +5414,11 @@ msgstr "سيُحذف «{from}»."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "دمج"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "التركيز على المحرر"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "إظهار/إخفاء لوحة المفاتيح"

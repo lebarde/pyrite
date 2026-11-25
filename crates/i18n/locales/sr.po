@@ -5410,3 +5410,11 @@ msgstr "„{from}” ће бити обрисана."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Спој"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Фокус на уређивач"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Прикажи/сакриј тастатуру"

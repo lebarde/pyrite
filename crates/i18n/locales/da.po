@@ -5400,3 +5400,11 @@ msgstr "“{from}” bliver slettet."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Flet"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokus på editoren"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Vis/skjul tastatur"

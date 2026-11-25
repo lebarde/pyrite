@@ -5425,3 +5425,11 @@ msgstr "Scriosfar “{from}”."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Cumaisc"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fócas ar an eagarthóir"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Taispeáin/folaigh an méarchlár"

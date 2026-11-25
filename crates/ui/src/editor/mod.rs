@@ -237,6 +237,27 @@ pub struct Editor {
 
 pub const EDITOR: Node<'static> = Node::new("editor");
 
+impl Editor {
+    /// The note takes the keyboard, as a touch on it would: on a phone, the system's keyboard
+    /// shows (again, if Back hid it); the caret comes into view.
+    pub fn take_keyboard(&mut self) {
+        self.touched = true;
+        self.touched_now = true;
+        self.reveal = true;
+    }
+
+    /// The system's keyboard on the screen (a phone's) shows for the note: Toggle Keyboard
+    /// hides it. Hidden (never asked, or Back hid it), the toggle shows it.
+    pub fn keyboard_asked(&self) -> bool {
+        self.keyboard_on_touch && self.touched && self.keyboard_shown && !self.keyboard_taken
+    }
+
+    /// The note gives the keyboard up: a phone's keyboard hides until the note is touched.
+    pub fn release_keyboard(&mut self) {
+        self.touched = false;
+    }
+}
+
 /// How much of the caret's colour a block caret takes: the character under it must still read.
 const BLOCK_CARET_OPACITY: f32 = 0.45;
 

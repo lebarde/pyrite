@@ -5851,6 +5851,48 @@ fn on_a_touch_screen_the_keyboard_waits_for_a_touch_on_the_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Obsidian's mobile commands (#35, M40): Toggle Keyboard shows the phone's keyboard over the
+/// note, and hides it; Focus on Editor takes the keyboard back from a panel's field. Toggle
+/// Keyboard is a phone's only.
+#[test]
+fn the_keyboard_is_toggled_and_the_editor_focused() {
+    let (dir, mut s) = vault("toggle-keyboard");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.soft_keyboard = true;
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    assert!(h.output().platform_output.ime.is_none());
+    h.state_mut().run("workspace.toggleKeyboard", json!({}));
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "shown");
+    h.state_mut().soft_keyboard_shown(true);
+    h.state_mut().run("workspace.toggleKeyboard", json!({}));
+    h.run();
+    assert!(h.output().platform_output.ime.is_none(), "hidden");
+    h.state_mut().soft_keyboard_shown(false);
+    // A field has the keyboard: Focus on Editor gives it to the note.
+    h.state_mut().run("find.find", json!({}));
+    h.run();
+    h.run();
+    assert!(h.ctx.memory(|m| m.focused().is_some()), "the search field has it");
+    h.state_mut().run("workspace.focusEditor", json!({}));
+    h.run();
+    h.run();
+    assert!(h.ctx.memory(|m| m.focused().is_none()));
+    assert!(h.output().platform_output.ime.is_some());
+    // A computer has no keyboard on its screen to toggle.
+    h.state_mut().session.soft_keyboard = false;
+    assert!(!h.state().palette_commands("keyboard").iter().any(|c| c.id == "workspace.toggleKeyboard"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The suggestions open for what is typed, not where the caret lands: at the end of a line
 /// ending with `/b` or `[[`, Down goes to the next line and Enter breaks the line (owner's bug
 /// of 2026-11-13).

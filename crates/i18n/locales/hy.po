@@ -5406,3 +5406,11 @@ msgstr "«{from}»-ը կջնջվի։"
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Միաձուլել"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Կենտրոնանալ խմբագրիչի վրա"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Ցույց տալ/թաքցնել ստեղնաշարը"

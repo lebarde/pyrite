@@ -5411,3 +5411,11 @@ msgstr "Mabubura ang “{from}”."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Pagsamahin"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Ituon sa editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Ipakita/itago ang keyboard"

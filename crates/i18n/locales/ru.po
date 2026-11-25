@@ -5411,3 +5411,11 @@ msgstr "«{from}» будет удалена."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Объединить"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Фокус на редакторе"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Показать/скрыть клавиатуру"

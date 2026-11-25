@@ -5408,3 +5408,11 @@ msgstr "„{from}“ bude smazána."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Sloučit"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Zaměřit editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Zobrazit/skrýt klávesnici"

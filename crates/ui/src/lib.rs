@@ -151,6 +151,9 @@ pub struct App {
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<Vec<String>>,
+    /// The note takes the keyboard at the next frame, from whatever field has it
+    /// (`workspace.focusEditor`).
+    focus_editor: bool,
     /// A merge waiting for the user to confirm it (Confirm file merge): the note it goes into.
     confirm_merge: Option<String>,
     /// The merge confirmed: the next `file.merge` runs without asking.
@@ -329,6 +332,7 @@ impl App {
             confirm_delete: None,
             confirm_replace: None,
             confirm_merge: None,
+            focus_editor: false,
             merge_confirmed: false,
             question: None,
             rename: None,
@@ -619,6 +623,14 @@ impl App {
             Shows::Help => self.help = Some(answer.clone()),
             Shows::ReleaseNotes => self.release_notes = Some(answer.clone()),
             Shows::CaretMenu => self.editor.caret_menu.open = true,
+            Shows::Editor => self.focus_editor = true,
+            Shows::Keyboard => {
+                if self.editor.keyboard_asked() {
+                    self.editor.release_keyboard();
+                } else {
+                    self.focus_editor = true;
+                }
+            }
             Shows::Agents => self.agent_window = true,
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),

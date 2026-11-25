@@ -22,6 +22,10 @@ pub const SYSTEM_APPS: bool = cfg!(not(any(target_os = "android", target_os = "i
 /// Android's, which the app reaches through Java.
 pub const SHARE_SHEET: bool = cfg!(target_os = "android");
 
+/// Whether the system's keyboard is one on the screen, which shows and hides
+/// (`workspace.toggleKeyboard`): a phone's.
+pub const SOFT_KEYBOARD: bool = cfg!(any(target_os = "android", target_os = "ios"));
+
 /// The most of a note's text handed to a share sheet, in bytes: Android carries it to the other
 /// app in a parcel of at most a megabyte, which a longer text overflows (the app would get
 /// nothing). A longer note goes cut at a line's end.

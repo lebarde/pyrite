@@ -5428,3 +5428,11 @@ msgstr "Caiff “{from}” ei ddileu."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Uno"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Ffocysu ar y golygydd"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Dangos/cuddio'r bysellfwrdd"

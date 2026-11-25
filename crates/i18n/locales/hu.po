@@ -5407,3 +5407,11 @@ msgstr "A(z) „{from}” törlődik."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Egyesítés"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fókusz a szerkesztőre"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Billentyűzet megjelenítése/elrejtése"

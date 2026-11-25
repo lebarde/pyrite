@@ -43,6 +43,10 @@ pub enum Shows {
     Share,
     /// The place the caret reached comes into view.
     Reveal,
+    /// The note takes the keyboard (on a phone, the system's keyboard shows).
+    Editor,
+    /// The system's keyboard on the screen shows, or hides ([`crate::Session::soft_keyboard`]).
+    Keyboard,
     /// The new note's name is selected in its inline title: typing replaces it.
     Title,
     /// The answer shows in a popover at the caret (a page preview).

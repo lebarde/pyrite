@@ -5411,3 +5411,11 @@ msgstr "„{from}“ gëtt geläscht."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Zesummeféieren"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokus op den Editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Tastatur weisen/verstoppen"

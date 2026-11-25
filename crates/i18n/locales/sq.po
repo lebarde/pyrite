@@ -5406,3 +5406,11 @@ msgstr "“{from}” do të fshihet."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Bashko"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokuso redaktuesin"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Shfaq/fshih tastierën"

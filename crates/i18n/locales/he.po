@@ -5396,3 +5396,11 @@ msgstr "„{from}” יימחק."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "מיזוג"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "מיקוד בעורך"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "הצגה/הסתרה של המקלדת"

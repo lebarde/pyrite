@@ -5419,3 +5419,11 @@ msgstr "“{from}” se titħassar."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Għaqqad"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Iffoka fuq l-editur"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Uri/aħbi t-tastiera"

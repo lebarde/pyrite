@@ -5408,3 +5408,11 @@ msgstr "«{from}» s'eliminarà."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Fusiona"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Focus a l'editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Mostra/amaga el teclat"

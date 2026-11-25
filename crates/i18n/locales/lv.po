@@ -5410,3 +5410,11 @@ msgstr "“{from}” tiks dzēsta."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Apvienot"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokusēt redaktoru"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Rādīt/slēpt tastatūru"

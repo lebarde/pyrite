@@ -100,6 +100,15 @@ impl App {
         self.resize_edges(&ctx);
         self.swipe(&ctx);
         self.quick_font_size(&ctx);
+        // Focus on Editor: a field that has the keyboard lets it go, and the note takes it.
+        if std::mem::take(&mut self.focus_editor) {
+            ctx.memory_mut(|m| {
+                if let Some(id) = m.focused() {
+                    m.surrender_focus(id);
+                }
+            });
+            self.editor.take_keyboard();
+        }
         // After the swipe, which may have opened the palette (the quick action).
         self.editor.keyboard_taken = !self.keyboard_is_free(&ctx);
 

@@ -5402,3 +5402,11 @@ msgstr "„{from}” kustutatakse."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Ühenda"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fookus redaktorile"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Näita/peida klaviatuur"

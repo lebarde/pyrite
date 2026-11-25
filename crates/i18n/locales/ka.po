@@ -5403,3 +5403,11 @@ msgstr "„{from}“ წაიშლება."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "გაერთიანება"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "რედაქტორზე ფოკუსი"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "კლავიატურის ჩვენება/დამალვა"

@@ -5399,3 +5399,11 @@ msgstr "“{from}” akan dihapus."
 #: crates/ui/src/dialogs.rs
 msgid "Merge"
 msgstr "Gabungkan"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Focus on Editor"
+msgstr "Fokus ke editor"
+
+#: crates/engine/src/cmd/workspace.rs
+msgid "Toggle Keyboard"
+msgstr "Tampilkan/sembunyikan keyboard"

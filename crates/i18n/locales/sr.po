@@ -5530,3 +5530,27 @@ msgstr "Још опција"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Подели избор"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Додај фонт…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Пронађи фонт…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Фонт фиксне ширине"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Фонт панела, трака и менија: први са листе који систем има"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Фонт белешке: први са листе који систем има (уграђени: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Фонт кода: први са листе који систем има"

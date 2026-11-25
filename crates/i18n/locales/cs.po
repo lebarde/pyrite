@@ -5528,3 +5528,27 @@ msgstr "Další možnosti"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Sdílet výběr"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Přidat písmo…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Najít písmo…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Neproporcionální písmo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Písmo panelů, lišt a nabídek: první ze seznamu, který systém má"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Písmo poznámky: první ze seznamu, který systém má (přibalená: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Písmo kódu: první ze seznamu, který systém má"

@@ -5539,3 +5539,27 @@ msgstr "Aktar għażliet"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Aqsam l-għażla"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Żid font…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Sib font…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Font ta' wisa' fiss"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Il-font tal-pannelli, tal-vireg u tal-menus: l-ewwel wieħed mil-lista li għandha s-sistema"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Il-font tan-nota: l-ewwel wieħed mil-lista li għandha s-sistema (inklużi: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Il-font tal-kodiċi: l-ewwel wieħed mil-lista li għandha s-sistema"

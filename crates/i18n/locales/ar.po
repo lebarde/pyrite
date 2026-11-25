@@ -5534,3 +5534,27 @@ msgstr "خيارات أخرى"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "مشاركة التحديد"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ إضافة خط…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "ابحث عن خط…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "خط ثابت العرض"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "خط اللوحات والأشرطة والقوائم: أول ما يتوفر في النظام من القائمة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "خط الملاحظة: أول ما يتوفر في النظام من القائمة (مضمنة: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "خط الشيفرة: أول ما يتوفر في النظام من القائمة"

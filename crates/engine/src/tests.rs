@@ -373,7 +373,12 @@ fn theme_settings_override_every_theme() {
     assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(20.0));
     let st = s.run("appearance.state", &json!({})).unwrap();
     assert_eq!(st["settings"]["accent"], json!("#663399"));
-    assert_eq!(st["settings"]["fonts"]["text"], json!("Liberation Serif"));
+    assert_eq!(st["settings"]["fonts"]["text"], json!(["Liberation Serif"]));
+    // A list (#35, M29, as Obsidian's): tried in its order, each family once.
+    s.run("appearance.setFont", &json!({"role": "text", "families": ["Charter", "Liberation Serif", "charter"]}))
+        .unwrap();
+    assert_eq!(inspect(&mut s, "editor > p")["font_family"], json!(["Charter", "Liberation Serif", "sans-serif"]));
+    assert_eq!(s.appearance.settings.fonts(crate::appearance::FontRole::Text), ["Charter", "Liberation Serif"]);
     let vars =
         s.run("appearance.inspect", &json!({"path": "editor", "vars": ["--selection", "--radius", "--nope"]})).unwrap();
     assert_eq!(vars["vars"], json!({"--selection": "#6633993d", "--radius": "4px", "--nope": null}));
@@ -398,6 +403,7 @@ fn theme_settings_override_every_theme() {
         ("appearance.setFontSize", json!({"size": "big"})),
         ("appearance.setFont", json!({"role": "text", "family": "x\"; } h1 { color: red"})),
         ("appearance.setFont", json!({"role": "headings", "family": "x"})),
+        ("appearance.setFont", json!({"role": "text", "families": ["Good", "x\"; } h1 { color: red"]})),
     ] {
         assert!(s.run(cmd, &params).is_err(), "{cmd} {params}");
     }

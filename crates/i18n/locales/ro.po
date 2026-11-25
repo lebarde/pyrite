@@ -5531,3 +5531,27 @@ msgstr "Mai multe opțiuni"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Partajează selecția"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Adaugă un font…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Caută un font…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Font monospațiat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Fontul panourilor, barelor și meniurilor: primul din listă pe care îl are sistemul"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Fontul notiței: primul din listă pe care îl are sistemul (incluse: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Fontul codului: primul din listă pe care îl are sistemul"

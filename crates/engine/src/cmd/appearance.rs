@@ -13,7 +13,7 @@ use pyrite_style::Scheme;
 use serde_json::{Value, json};
 
 use crate::appearance::{
-    Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, RIBBON, SchemeMode, Sheet, file_name, font_name, zoom_step,
+    Appearance, FONT_SIZES, FontRole, MAX_SNIPPETS, RIBBON, SchemeMode, Sheet, file_name, font_list, zoom_step,
 };
 use crate::params::{FilePath, NoParams, Schema, Toggle};
 use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
@@ -208,9 +208,12 @@ crate::choice! {
 
 params! {
     pub struct SetFont {
-        role: Role,
-        /// A font name.
+        /// None: the families of each role, unchanged (the palette opens the settings there).
+        role: Option<Role>,
+        /// A font name: the role's only family.
         family: Option<String>,
+        /// The role's families, in the order tried (the first the system has is used).
+        families: Option<Vec<String>>,
     }
 }
 
@@ -371,8 +374,9 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the families installed, by name: what `appearance.setFont` can use besides the bundled ones")
             .keeps_document(),
         CommandSpec::new("appearance.setFont", "Set Font", "Settings › Appearance", set_font)
-            .note("no family: the theme's own")
-            .example(r#"{"role": "text", "family": "Libertinus Serif"}"#)
+            .shows(Shows::SettingsAt("textFont"))
+            .note("`family`: the role's only one; `families`: its list, in the order tried (the first the system has is used, as CSS does); neither: the theme's own")
+            .example(r#"{"role": "text", "families": ["Charter", "Libertinus Serif"]}"#)
             .keeps_document(),
         CommandSpec::new(
             "appearance.toggleInlineTitle",
@@ -1055,17 +1059,23 @@ fn system_fonts(_: &mut Session, _: NoParams) -> CmdResult {
 }
 
 fn set_font(s: &mut Session, v: SetFont) -> CmdResult {
-    let role = FontRole::parse(v.role.as_str())
-        .ok_or_else(|| CmdError::Params("`role` is \"interface\", \"text\" or \"monospace\"".into()))?;
-    let family = match v.family.as_deref() {
-        None => None,
-        Some(f) => Some(font_name(f).ok_or_else(|| {
-            CmdError::Params("`family` is a font name: letters, digits, spaces, `-`, `_`, at most 64".into())
-        })?),
+    let Some(role) = v.role else {
+        let each: serde_json::Map<String, Value> =
+            FontRole::ALL.iter().map(|r| (r.name().to_string(), json!(s.appearance.settings.fonts(*r)))).collect();
+        return Ok(json!({"fonts": each}));
     };
-    s.appearance.settings.set_font(role, family.clone());
+    let role = FontRole::parse(role.as_str())
+        .ok_or_else(|| CmdError::Params("`role` is \"interface\", \"text\" or \"monospace\"".into()))?;
+    let names: Vec<String> = match (v.families, v.family) {
+        (Some(list), _) => list,
+        (None, family) => family.into_iter().collect(),
+    };
+    let families = font_list(&names).ok_or_else(|| {
+        CmdError::Params("a family is a font name: letters, digits, spaces, `-`, `_`, at most 64".into())
+    })?;
+    s.appearance.settings.set_fonts(role, families.clone());
     s.appearance.rebuild();
-    done(s, json!({"role": role.name(), "family": family}))
+    done(s, json!({"role": role.name(), "families": families, "family": families.first()}))
 }
 
 /// What a theme can select and change: the style tree's nodes, the built-in theme's variables,

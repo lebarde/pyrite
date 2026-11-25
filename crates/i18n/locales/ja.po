@@ -5507,3 +5507,27 @@ msgstr "その他のオプション"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "選択範囲を共有"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ フォントを追加…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "フォントを検索…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "等幅フォント"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "パネル、バー、メニューのフォント：リストのうちシステムにある最初のもの"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "ノートのフォント：リストのうちシステムにある最初のもの（同梱：Liberation Sans, Libertinus Serif, Liberation Mono）"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "コードのフォント：リストのうちシステムにある最初のもの"

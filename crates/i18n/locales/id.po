@@ -5519,3 +5519,27 @@ msgstr "Opsi lainnya"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Bagikan pilihan"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Tambah fon…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Cari fon…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Fon monospace"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Fon panel, bilah, dan menu: yang pertama dalam daftar yang dimiliki sistem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Fon catatan: yang pertama dalam daftar yang dimiliki sistem (bawaan: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Fon kode: yang pertama dalam daftar yang dimiliki sistem"

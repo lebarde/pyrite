@@ -5524,3 +5524,27 @@ msgstr "Басқа опциялар"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Таңдалғанды бөлісу"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Қаріп қосу…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Қаріп табу…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Біркелкі енді қаріп"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Панельдердің, жолақтардың және мәзірлердің қарпі: тізімдегі жүйеде бар біріншісі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Жазбаның қарпі: тізімдегі жүйеде бар біріншісі (кірістірілген: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Кодтың қарпі: тізімдегі жүйеде бар біріншісі"

@@ -80,13 +80,15 @@ fn appearance_settings_are_saved_in_the_vault() {
     assert_eq!(h1["color"], json!("#123456"));
     assert_eq!(
         st["settings"],
-        json!({"accent": "#8a4fff", "fontSize": 18.0, "fonts": {"interface": null, "text": null, "monospace": "Liberation Mono"}})
+        json!({"accent": "#8a4fff", "fontSize": 18.0, "fonts": {"interface": [], "text": [], "monospace": ["Liberation Mono"]}})
     );
     // A hand-edited settings file is checked like a command's parameters.
     let file = dir.join(".pyrite/appearance.json");
     std::fs::write(
         &file,
-        r#"{"accent": "nope", "fontSize": 900, "fontText": "a\"b", "fontInterface": "Liberation Sans"}"#,
+        // One name, as before 2026-11-25; a list, its bad names left out.
+        r#"{"accent": "nope", "fontSize": 900, "fontText": "a\"b", "fontInterface": "Liberation Sans",
+            "fontMonospace": ["Iosevka", "x\"; }", "Liberation Mono"]}"#,
     )
     .unwrap();
     let r = t.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
@@ -94,7 +96,7 @@ fn appearance_settings_are_saved_in_the_vault() {
     let st = t.run("appearance.state", &json!({})).unwrap();
     assert_eq!(
         st["settings"],
-        json!({"accent": null, "fontSize": null, "fonts": {"interface": "Liberation Sans", "text": null, "monospace": null}})
+        json!({"accent": null, "fontSize": null, "fonts": {"interface": ["Liberation Sans"], "text": [], "monospace": ["Iosevka", "Liberation Mono"]}})
     );
     // The settings folder is not part of the vault's notes.
     assert!(!r["tree"].to_string().contains(".pyrite"));
@@ -359,6 +361,12 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                         Some(choice) => other.push(choice["id"].clone()),
                         None => drop(other.pop()),
                     }
+                    vec![json!({ param: other }), json!({ param: set["value"] })]
+                }
+                // A role's fonts: one of its choices more, then what it was.
+                "fonts" => {
+                    let mut other = set["value"].as_array().unwrap().clone();
+                    other.push(set["choices"][0].clone());
                     vec![json!({ param: other }), json!({ param: set["value"] })]
                 }
                 k => panic!("unknown kind {k}"),

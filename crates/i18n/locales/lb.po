@@ -5531,3 +5531,27 @@ msgstr "Méi Optiounen"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Auswiel deelen"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Schrëft derbäisetzen…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Schrëft sichen…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Schrëft mat fixer Breet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "D'Schrëft vun de Panneauen, Leeschten a Menüen: déi éischt vun der Lëscht, déi de System huet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "D'Schrëft vun der Notiz: déi éischt vun der Lëscht, déi de System huet (matgeliwwert: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "D'Schrëft vum Code: déi éischt vun der Lëscht, déi de System huet"

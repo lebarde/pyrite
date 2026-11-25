@@ -5526,3 +5526,27 @@ msgstr "Fler alternativ"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Dela markering"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Lägg till typsnitt…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Hitta ett typsnitt…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Typsnitt med fast bredd"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Typsnittet i paneler, fält och menyer: det första i listan som systemet har"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Anteckningens typsnitt: det första i listan som systemet har (medföljande: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Kodens typsnitt: det första i listan som systemet har"

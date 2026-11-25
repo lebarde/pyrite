@@ -177,6 +177,49 @@ pub fn font_name(name: &str) -> Option<String> {
     ok.then(|| name.to_string())
 }
 
+/// Most families a font role lists.
+pub const MAX_FONTS: usize = 16;
+
+/// A role's families as a setting holds them: valid names ([`font_name`]), each once, at most
+/// [`MAX_FONTS`]. `None` when one isn't a name.
+pub fn font_list<S: AsRef<str>>(names: &[S]) -> Option<Vec<String>> {
+    let mut list: Vec<String> = Vec::new();
+    for name in names {
+        let name = font_name(name.as_ref())?;
+        if !list.iter().any(|f| f.eq_ignore_ascii_case(&name)) {
+            list.push(name);
+        }
+    }
+    list.truncate(MAX_FONTS);
+    Some(list)
+}
+
+/// A font setting as the settings file holds it: a list of families, first come first served
+/// (since 2026-11-25, as Obsidian's); one name before.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum SavedFonts {
+    One(String),
+    Many(Vec<String>),
+}
+
+impl SavedFonts {
+    fn of(list: &[String]) -> Option<SavedFonts> {
+        (!list.is_empty()).then(|| SavedFonts::Many(list.to_vec()))
+    }
+
+    /// The valid names it holds (the others left out).
+    fn names(saved: &Option<SavedFonts>) -> Vec<String> {
+        let names: &[String] = match saved {
+            None => &[],
+            Some(SavedFonts::One(name)) => std::slice::from_ref(name),
+            Some(SavedFonts::Many(names)) => names,
+        };
+        let valid: Vec<&str> = names.iter().filter_map(|n| font_name(n).map(|_| n.as_str())).collect();
+        font_list(&valid).unwrap_or_default()
+    }
+}
+
 /// The settings that change the theme's variables, whatever the theme: they are layered last,
 /// as `!important` custom properties on the root.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -184,27 +227,29 @@ pub struct ThemeSettings {
     pub accent: Option<Rgba>,
     /// The note's text size in pixels.
     pub font_size: Option<f32>,
-    pub font_interface: Option<String>,
-    pub font_text: Option<String>,
-    pub font_monospace: Option<String>,
+    /// The families of each role, in the order tried ([`font_list`]); none: the theme's.
+    pub font_interface: Vec<String>,
+    pub font_text: Vec<String>,
+    pub font_monospace: Vec<String>,
 }
 
 impl ThemeSettings {
-    pub fn font(&self, role: FontRole) -> Option<&str> {
+    /// The families a role lists, in the order tried (none: the theme's).
+    pub fn fonts(&self, role: FontRole) -> &[String] {
         match role {
-            FontRole::Interface => self.font_interface.as_deref(),
-            FontRole::Text => self.font_text.as_deref(),
-            FontRole::Monospace => self.font_monospace.as_deref(),
+            FontRole::Interface => &self.font_interface,
+            FontRole::Text => &self.font_text,
+            FontRole::Monospace => &self.font_monospace,
         }
     }
 
-    pub fn set_font(&mut self, role: FontRole, family: Option<String>) {
+    pub fn set_fonts(&mut self, role: FontRole, families: Vec<String>) {
         let slot = match role {
             FontRole::Interface => &mut self.font_interface,
             FontRole::Text => &mut self.font_text,
             FontRole::Monospace => &mut self.font_monospace,
         };
-        *slot = family;
+        *slot = families;
     }
 
     /// The stylesheet the settings make (empty when none is set).
@@ -217,8 +262,10 @@ impl ThemeSettings {
             decls.push(format!("--font-size: {px}px"));
         }
         for role in FontRole::ALL {
-            if let Some(f) = self.font(role).and_then(font_name) {
-                decls.push(format!("{}: \"{f}\", {}", role.var(), role.generic()));
+            let names: Vec<String> =
+                self.fonts(role).iter().filter_map(|f| font_name(f)).map(|f| format!("\"{f}\"")).collect();
+            if !names.is_empty() {
+                decls.push(format!("{}: {}, {}", role.var(), names.join(", "), role.generic()));
             }
         }
         if decls.is_empty() {
@@ -478,9 +525,9 @@ pub struct Settings {
     /// `#rrggbb(aa)`.
     pub accent: Option<String>,
     pub font_size: Option<f32>,
-    pub font_interface: Option<String>,
-    pub font_text: Option<String>,
-    pub font_monospace: Option<String>,
+    pub font_interface: Option<SavedFonts>,
+    pub font_text: Option<SavedFonts>,
+    pub font_monospace: Option<SavedFonts>,
     /// Whether the formatting bar shows (`None`: it does).
     pub format_bar: Option<bool>,
     /// Whether it shows under the note (`None`: above it).
@@ -652,9 +699,9 @@ impl Appearance {
             snippets: self.snippets.iter().map(|s| file_name(&s.name)).collect(),
             accent: self.settings.accent.map(|c| c.hex()),
             font_size: self.settings.font_size,
-            font_interface: self.settings.font_interface.clone(),
-            font_text: self.settings.font_text.clone(),
-            font_monospace: self.settings.font_monospace.clone(),
+            font_interface: SavedFonts::of(&self.settings.font_interface),
+            font_text: SavedFonts::of(&self.settings.font_text),
+            font_monospace: SavedFonts::of(&self.settings.font_monospace),
             format_bar: Some(self.format_bar),
             format_bar_bottom: Some(self.format_bar_bottom),
             inline_title: Some(self.inline_title),
@@ -802,13 +849,12 @@ impl Appearance {
         if settings.font_size.is_some() && size.is_none() {
             problems.push("fontSize is out of range".into());
         }
-        let font = |f: &Option<String>| f.as_deref().and_then(font_name);
         self.settings = ThemeSettings {
             accent: accent.and_then(|(_, c)| c),
             font_size: size,
-            font_interface: font(&settings.font_interface),
-            font_text: font(&settings.font_text),
-            font_monospace: font(&settings.font_monospace),
+            font_interface: SavedFonts::names(&settings.font_interface),
+            font_text: SavedFonts::names(&settings.font_text),
+            font_monospace: SavedFonts::names(&settings.font_monospace),
         };
         self.rebuild();
         json!({"loaded": true, "problems": problems})

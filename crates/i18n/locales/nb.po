@@ -5521,3 +5521,27 @@ msgstr "Flere alternativer"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Del utvalget"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Legg til skrift…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Finn en skrift…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Skrift med fast bredde"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Skriften i paneler, linjer og menyer: den første på listen som systemet har"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Notatets skrift: den første på listen som systemet har (medfølgende: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Kodens skrift: den første på listen som systemet har"

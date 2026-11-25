@@ -5505,3 +5505,27 @@ msgstr "更多选项"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "分享所选内容"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ 添加字体…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "查找字体…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "等宽字体"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "面板、栏和菜单的字体：列表中系统拥有的第一个"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "笔记的字体：列表中系统拥有的第一个（内置：Liberation Sans, Libertinus Serif, Liberation Mono）"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "代码的字体：列表中系统拥有的第一个"

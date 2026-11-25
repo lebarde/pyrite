@@ -5545,3 +5545,27 @@ msgstr "Tuilleadh roghanna"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Comhroinn an roghnúchán"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Cuir cló leis…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Aimsigh cló…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Cló aonleithid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Cló na bpainéal, na mbarraí agus na roghchlár: an chéad cheann den liosta atá ag an gcóras"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Cló an nóta: an chéad cheann den liosta atá ag an gcóras (san áireamh: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Cló an chóid: an chéad cheann den liosta atá ag an gcóras"

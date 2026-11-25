@@ -5548,3 +5548,27 @@ msgstr "Rhagor o ddewisiadau"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Rhannu'r dewis"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Ychwanegu ffont…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Dod o hyd i ffont…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Ffont unlled"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Ffont y paneli, y bariau a'r dewislenni: y cyntaf o'r rhestr sydd gan y system"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Ffont y nodyn: y cyntaf o'r rhestr sydd gan y system (wedi'u cynnwys: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Ffont y cod: y cyntaf o'r rhestr sydd gan y system"

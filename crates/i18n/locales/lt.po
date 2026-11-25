@@ -5531,3 +5531,27 @@ msgstr "Daugiau parinkčių"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Bendrinti pažymėtą"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Pridėti šriftą…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Rasti šriftą…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Lygiaplotis šriftas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Skydelių, juostų ir meniu šriftas: pirmasis sąraše, kurį turi sistema"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Užrašo šriftas: pirmasis sąraše, kurį turi sistema (pridedami: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Kodo šriftas: pirmasis sąraše, kurį turi sistema"

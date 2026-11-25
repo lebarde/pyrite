@@ -5506,3 +5506,27 @@ msgstr "추가 옵션"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "선택 영역 공유"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ 글꼴 추가…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "글꼴 찾기…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "고정폭 글꼴"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "패널, 막대, 메뉴의 글꼴: 목록에서 시스템에 있는 첫 번째 글꼴"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "노트의 글꼴: 목록에서 시스템에 있는 첫 번째 글꼴 (내장: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "코드의 글꼴: 목록에서 시스템에 있는 첫 번째 글꼴"

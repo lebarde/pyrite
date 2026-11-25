@@ -5530,3 +5530,27 @@ msgstr "Citas iespējas"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Kopīgot atlasi"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Pievienot fontu…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Meklēt fontu…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Vienplatuma fonts"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Paneļu, joslu un izvēlņu fonts: pirmais no saraksta, kas ir sistēmā"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Piezīmes fonts: pirmais no saraksta, kas ir sistēmā (iekļautie: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Koda fonts: pirmais no saraksta, kas ir sistēmā"

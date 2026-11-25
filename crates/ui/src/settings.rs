@@ -29,6 +29,8 @@ pub struct Dialog {
     adding: Option<(String, String)>,
     /// An action that asks for a second click (Clear history): its command, clicked once.
     armed: Option<String>,
+    /// Font names drawn in their font (the font lists).
+    previews: crate::font_preview::Previews,
 }
 
 impl Dialog {
@@ -359,6 +361,105 @@ fn setting(
     });
     if at(set, "kind").as_str() == Some("commands") {
         commands(ui, look, set, dialog, runs);
+    }
+    if at(set, "kind").as_str() == Some("fonts") {
+        fonts(ui, look, set, dialog, runs);
+    }
+}
+
+/// A role's fonts, in the order tried (`kind: "fonts"`, #35, M29, as Obsidian's): a row each,
+/// its name in its font, moved up or down or removed; under it, a family to add, found by its
+/// name. None: the theme's own, said. Each change runs the setting's command with the list.
+fn fonts(
+    ui: &mut egui::Ui,
+    look: &mut crate::look::Look,
+    set: &Value,
+    dialog: &mut Dialog,
+    runs: &mut Vec<(String, Value)>,
+) {
+    let id = at(set, "id").as_str().unwrap_or("").to_string();
+    let names = |key| -> Vec<String> {
+        at(set, key).as_array().into_iter().flatten().filter_map(Value::as_str).map(str::to_string).collect()
+    };
+    let list = names("value");
+    let mut changed: Option<Vec<String>> = None;
+    let side = look.target(22.0);
+    let context = pyrite_engine::style::Node::new("toolbar");
+    if list.is_empty()
+        && let Some(none) = at(set, "none").as_str()
+    {
+        ui.horizontal(|ui| {
+            ui.add_space(8.0);
+            ui.weak(tr(none));
+        });
+    }
+    for (i, family) in list.iter().enumerate() {
+        ui.horizontal(|ui| {
+            ui.add_space(8.0);
+            dialog.previews.name(ui, family);
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
+                let button = |icon, tip| crate::button::IconButton::new(context, icon, tip, side);
+                if button("x", tr("Remove")).show(ui, look).clicked() {
+                    changed = Some(list.iter().filter(|l| *l != family).cloned().collect());
+                }
+                if button("arrow-down", tr("Move down")).enabled(i + 1 < list.len()).show(ui, look).clicked() {
+                    let mut l = list.clone();
+                    l.swap(i, i + 1);
+                    changed = Some(l);
+                }
+                if button("arrow-up", tr("Move up")).enabled(i > 0).show(ui, look).clicked() {
+                    let mut l = list.clone();
+                    l.swap(i - 1, i);
+                    changed = Some(l);
+                }
+            });
+        });
+    }
+    match &mut dialog.adding {
+        Some((adding, filter)) if *adding == id => {
+            let field = ui.add(
+                crate::mirror::field(egui::TextEdit::singleline(filter))
+                    .hint_text(tr("Find a font…"))
+                    .desired_width(240.0),
+            );
+            // Only when lost: asking at every frame interrupts a phone's keyboard every frame.
+            if !field.has_focus() {
+                field.request_focus();
+            }
+            let wanted = pyrite_engine::query::loose(filter.trim());
+            let choices = names("choices");
+            let found = choices.iter().filter(|f| pyrite_engine::query::loose(f).contains(&wanted)).take(CHOICES_SHOWN);
+            let mut picked = None;
+            for family in found {
+                // The name in its font, the whole row a button.
+                let row = ui.horizontal(|ui| dialog.previews.name(ui, family)).response;
+                let row = ui.interact(row.rect, ui.id().with(("font-choice", family)), egui::Sense::click());
+                if row.hovered() {
+                    ui.painter().rect_filled(row.rect, 2.0, ui.visuals().widgets.hovered.weak_bg_fill);
+                }
+                if row.clicked() {
+                    picked = Some(family.clone());
+                }
+            }
+            if let Some(family) = picked {
+                let mut l = list.clone();
+                l.push(family);
+                changed = Some(l);
+                dialog.adding = None;
+            } else if ui.button(tr("Cancel")).clicked() {
+                dialog.adding = None;
+            }
+        }
+        _ => {
+            if ui.button(tr("+ Add font…")).clicked() {
+                dialog.adding = Some((id, String::new()));
+            }
+        }
+    }
+    if let Some(list) = changed {
+        let mut params = at(set, "params").as_object().cloned().unwrap_or_default();
+        params.insert(at(set, "param").as_str().unwrap_or("families").to_string(), json!(list));
+        runs.push((at(set, "command").as_str().unwrap_or("").to_string(), Value::Object(params)));
     }
 }
 

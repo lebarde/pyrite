@@ -5527,3 +5527,27 @@ msgstr "További lehetőségek"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Kijelölés megosztása"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Betűtípus hozzáadása…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Betűtípus keresése…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Rögzített szélességű betűtípus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "A panelek, sávok és menük betűtípusa: a lista első olyan eleme, amely megvan a rendszerben"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "A jegyzet betűtípusa: a lista első olyan eleme, amely megvan a rendszerben (beépített: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "A kód betűtípusa: a lista első olyan eleme, amely megvan a rendszerben"

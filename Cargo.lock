@@ -3004,8 +3004,10 @@ dependencies = [
  "pyrite-i18n",
  "pyrite-icon",
  "serde_json",
+ "skrifa 0.44.0",
  "unicode-bidi",
  "unicode-bidi-mirroring",
+ "vello_cpu 0.1.0",
 ]
 
 [[package]]

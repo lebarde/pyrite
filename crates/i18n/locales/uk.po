@@ -5529,3 +5529,27 @@ msgstr "Інші параметри"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Поділитися виділеним"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Додати шрифт…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Знайти шрифт…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Моноширинний шрифт"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Шрифт панелей, смуг і меню: перший зі списку, який є в системі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Шрифт нотатки: перший зі списку, який є в системі (вбудовані: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Шрифт коду: перший зі списку, який є в системі"

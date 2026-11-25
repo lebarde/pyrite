@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | Fonts as ordered lists, as Obsidian's (#35, M29): Settings › Appearance lists the interface, text and monospace (new) fonts, each family moved up, down or removed, "+ Add font…" finding one by its name; the first the system has is used; each name shows in its own font, drawn apart from the window's fonts (only those in view, none loaded for it). A settings file with one font name per role still reads |
 | 2026-11-25 | Selection by touch, as Android's (#35, M13): on a phone a handle under each end of the selection moves it (near the view's edge the note scrolls); a tap leaves a handle under the caret for a while, dragged to move it, tapped for Paste; over the selection the text bar: Cut, Copy, Paste, Share (`edit.shareSelection`, new), Select all, ⋮ for the note's menu. A long touch on a word selects it and shows the bar (on a link, its menu as before) |
 | 2026-11-25 | Slow startup alert, as Obsidian's (#35, M38: Settings › General, off): when starting took longer than 3 seconds to the first frame, the status bar says how long |
 | 2026-11-25 | Settings › Page preview, as Obsidian's (#35, M17): for each place a hovered link previews from (the editor, Reading view, the files, backlinks, outgoing links, bookmarks, the graph), whether Ctrl (⌘) must be held; Reading view needs none at first, the others do, as before |

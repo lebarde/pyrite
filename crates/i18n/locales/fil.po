@@ -5531,3 +5531,27 @@ msgstr "Higit pang opsyon"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Ibahagi ang napili"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Magdagdag ng font…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Maghanap ng font…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Monospace na font"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Ang font ng mga panel, bar at menu: ang una sa listahan na mayroon ang sistema"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Ang font ng tala: ang una sa listahan na mayroon ang sistema (kasama: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Ang font ng code: ang una sa listahan na mayroon ang sistema"

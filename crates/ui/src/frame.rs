@@ -239,9 +239,11 @@ impl App {
         }
         if self.look.fonts_ready {
             let settings = &self.session.appearance.settings;
+            // Every family the roles list: the first the system has is the one drawn.
             let wanted: Vec<&str> = FontRole::ALL
                 .iter()
-                .filter_map(|r| settings.font(*r))
+                .flat_map(|r| settings.fonts(*r))
+                .map(String::as_str)
                 .filter(|f| !pyrite_engine::system_fonts::BUNDLED.contains(f))
                 .collect();
             self.look.sync_fonts(ctx, &wanted);

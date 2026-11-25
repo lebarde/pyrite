@@ -37,6 +37,7 @@ mod canvas_menu;
 pub mod editor;
 pub mod embeds;
 pub mod film;
+pub mod font_preview;
 pub mod graph;
 pub mod icons;
 mod kinetic;
@@ -623,9 +624,9 @@ impl App {
             Shows::QuickSwitcher => self.open_switcher(),
             Shows::Settings => self.settings = Some(settings::Dialog::default()),
             Shows::SettingsAt(setting) => {
-                // Run to change the list or the command (from the settings), it leaves the
-                // window as it is.
-                if params.get("items").is_none() && params.get("command").is_none() {
+                // Run with what to change (from the settings), it leaves the window as it is;
+                // from the palette, with nothing, it opens the settings there.
+                if params.as_object().is_none_or(serde_json::Map::is_empty) {
                     self.settings = Some(settings::Dialog::at(&self.session, setting));
                 }
             }

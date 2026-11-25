@@ -5628,3 +5628,27 @@ msgstr "Plus d’options"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Partager la sélection"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Ajouter une police…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Trouver une police…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Police à chasse fixe"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "La police des panneaux, des barres et des menus : la première de la liste que le système possède"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "La police de la note : la première de la liste que le système possède (fournies : Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "La police du code : la première de la liste que le système possède"

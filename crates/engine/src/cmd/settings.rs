@@ -6,7 +6,7 @@
 use crate::shows::Shows;
 use serde_json::{Value, json};
 
-use crate::appearance::{FONT_SIZES, Sheet};
+use crate::appearance::{FONT_SIZES, FontRole, Sheet};
 use crate::options::AttachmentLocation;
 use crate::params::NoParams;
 use crate::{CmdResult, CommandSpec, Session};
@@ -76,17 +76,19 @@ pub fn describe(s: &Session) -> Value {
         .collect();
     let (light_theme, light_themes) = theme_choice(a.themes.light.as_ref(), Scheme::Light);
     let (dark_theme, dark_themes) = theme_choice(a.themes.dark.as_ref(), Scheme::Dark);
-    // The families a font role can use: the bundled ones, then the system's; "default": the
-    // theme's own.
-    let fonts = |role: &str| -> Vec<(String, String, Value)> {
-        let option = |family: &str, label: String| (family.to_string(), label, json!({"role": role, "family": family}));
-        let mut list = vec![("default".to_string(), "Theme default".to_string(), json!({"role": role}))];
-        for family in crate::system_fonts::BUNDLED {
-            let label = if family == "Liberation Mono" { "Liberation Mono (typewriter)" } else { family };
-            list.push(option(family, label.to_string()));
-        }
-        list.extend(crate::system_fonts::families().iter().map(|f| option(&f.name, f.name.clone())));
-        list
+    // A role's families, in the order tried; those it can add: the bundled ones, then the
+    // system's. None listed: the theme's own.
+    let fonts = |(id, label, doc): (&str, &str, &str), role: FontRole| -> Value {
+        let value = a.settings.fonts(role);
+        let listed = |f: &str| value.iter().any(|v| v.eq_ignore_ascii_case(f));
+        let bundled = crate::system_fonts::BUNDLED.iter().copied();
+        let system = crate::system_fonts::families().iter().map(|f| f.name.as_str());
+        let choices: Vec<&str> = bundled.chain(system).filter(|f| !listed(f)).collect();
+        json!({
+            "id": id, "label": label, "doc": doc, "kind": "fonts", "value": value, "choices": choices,
+            "none": "Theme default", "command": "appearance.setFont", "params": {"role": role.name()},
+            "param": "families",
+        })
     };
     let o = &s.options;
     let locations = [
@@ -303,8 +305,9 @@ pub fn describe(s: &Session) -> Value {
             {"id": "ribbon", "label": "Show ribbon", "doc": "The column of buttons down the left side of the window", "kind": "toggle", "value": a.ribbon, "command": "appearance.setRibbon", "param": "visible"},
             {"id": "inlineTitle", "label": "Show inline title", "doc": "The note's name on top of it, as its title; editing it renames the note", "kind": "toggle", "value": a.inline_title, "command": "appearance.toggleInlineTitle", "param": "value"},
             {"id": "accent", "label": "Accent color", "doc": "Links, tags, the caret and selections", "kind": "color", "value": a.settings.accent.map(|c| c.hex()), "command": "appearance.setAccentColor", "param": "color"},
-            choice("textFont", "Text font", "The note's font (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)", a.settings.font_text.as_deref().unwrap_or("default"), "appearance.setFont", fonts("text")),
-            choice("interfaceFont", "Interface font", "The panels', bars' and menus' font", a.settings.font_interface.as_deref().unwrap_or("default"), "appearance.setFont", fonts("interface")),
+            fonts(("interfaceFont", "Interface font", "The panels', bars' and menus' font: the first of the list the system has"), FontRole::Interface),
+            fonts(("textFont", "Text font", "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"), FontRole::Text),
+            fonts(("monospaceFont", "Monospace font", "The font of code: the first of the list the system has"), FontRole::Monospace),
             {"id": "fontSize", "label": "Font size", "doc": "The note's text size, in pixels", "kind": "number", "value": a.settings.font_size, "min": FONT_SIZES.start(), "max": FONT_SIZES.end(), "unit": "px", "reset": true, "command": "appearance.setFontSize", "param": "size"},
             {"id": "quickFontSize", "label": "Quick font size adjustment", "doc": "Ctrl+wheel, or two fingers pinched, over a note change its text's size", "kind": "toggle", "value": a.quick_font_size, "command": "appearance.toggleQuickFontSize", "param": "value"},
         ]},

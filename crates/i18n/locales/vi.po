@@ -5515,3 +5515,27 @@ msgstr "Tùy chọn khác"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Chia sẻ vùng chọn"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Thêm phông chữ…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Tìm phông chữ…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Phông chữ đơn cách"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Phông chữ của các bảng, thanh và menu: phông đầu tiên trong danh sách mà hệ thống có"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Phông chữ của ghi chú: phông đầu tiên trong danh sách mà hệ thống có (đi kèm: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Phông chữ của mã: phông đầu tiên trong danh sách mà hệ thống có"

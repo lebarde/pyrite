@@ -3282,6 +3282,51 @@ fn a_serif_text_font_is_painted_in_serif() {
     assert_eq!(family(&s, "editor > p"), named("serif"));
 }
 
+/// Settings › Appearance lists each role's fonts in the order tried (#35, M29, as Obsidian's):
+/// "+ Add font…" offers the families by name, a pick goes last in the list; none listed, the
+/// theme's own is said.
+#[test]
+fn the_fonts_are_ordered_lists() {
+    use pyrite_engine::appearance::FontRole;
+    // The system's fonts' names are drawn by a thread, each a repaint: steps, not runs.
+    let mut h = Harness::builder().with_size(egui::vec2(900.0, 600.0)).with_max_steps(64).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(Session::new(sample_document())),
+    );
+    let at = crate::settings::Dialog::at(&h.state().session, "textFont");
+    h.state_mut().settings = Some(at);
+    h.run();
+    assert_eq!(h.get_all_by_label("Theme default").count(), 3, "three roles, none listed");
+    let add = |h: &mut Harness<'static, App>, family: &str| {
+        // The text font's: the second list.
+        h.get_all_by_label("+ Add font…").nth(1).unwrap().scroll_to_me();
+        h.run();
+        h.get_all_by_label("+ Add font…").nth(1).unwrap().click();
+        h.run();
+        h.event(egui::Event::Text(family.to_string()));
+        h.run();
+        h.get_by_label(family).scroll_to_me();
+        h.run();
+        h.get_by_label(family).click();
+        h.run();
+    };
+    add(&mut h, "Libertinus Serif");
+    add(&mut h, "Liberation Mono");
+    let fonts = |h: &Harness<'static, App>| h.state().session.appearance.settings.fonts(FontRole::Text).to_vec();
+    assert_eq!(fonts(&h), ["Libertinus Serif", "Liberation Mono"]);
+    assert_eq!(h.get_all_by_label("Theme default").count(), 2);
+    // The second moved up: first.
+    h.get_all_by_label("Move up").last().unwrap().scroll_to_me();
+    h.run();
+    h.get_all_by_label("Move up").last().unwrap().click();
+    h.run();
+    assert_eq!(fonts(&h), ["Liberation Mono", "Libertinus Serif"]);
+}
+
 /// Settings › CSS snippets lists the files of the folder; a switch turns one on, which the
 /// theme shows, and off.
 #[test]

@@ -5526,3 +5526,27 @@ msgstr "Më shumë mundësi"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Ndaj përzgjedhjen"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Shto shkronja…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Gjej shkronja…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Shkronja me gjerësi fikse"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Shkronjat e paneleve, shiritave dhe menyve: e para e listës që ka sistemi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Shkronjat e shënimit: e para e listës që ka sistemi (të përfshira: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Shkronjat e kodit: e para e listës që ka sistemi"

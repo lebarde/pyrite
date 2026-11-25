@@ -5526,3 +5526,27 @@ msgstr "Այլ ընտրանքներ"
 #: crates/engine/src/cmd/edit.rs
 msgid "Share Selection"
 msgstr "Կիսվել ընտրվածով"
+
+#: crates/ui/src/settings.rs
+msgid "+ Add font…"
+msgstr "+ Ավելացնել տառատեսակ…"
+
+#: crates/ui/src/settings.rs
+msgid "Find a font…"
+msgstr "Գտնել տառատեսակ…"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Monospace font"
+msgstr "Հաստատուն լայնության տառատեսակ"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The panels', bars' and menus' font: the first of the list the system has"
+msgstr "Վահանակների, գոտիների և ընտրացանկերի տառատեսակը: ցանկի առաջինը, որը համակարգում կա"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note's font: the first of the list the system has (bundled: Liberation Sans, Libertinus Serif, Liberation Mono)"
+msgstr "Նշումի տառատեսակը: ցանկի առաջինը, որը համակարգում կա (ներառված: Liberation Sans, Libertinus Serif, Liberation Mono)"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The font of code: the first of the list the system has"
+msgstr "Կոդի տառատեսակը: ցանկի առաջինը, որը համակարգում կա"

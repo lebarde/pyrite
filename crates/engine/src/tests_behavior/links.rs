@@ -1187,3 +1187,38 @@ fn markdown_links_in_properties_lead_to_their_notes() {
     assert_eq!(links(&mut s)[3]["path"], json!("notes/C.md"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Note composer's template (#35, M34), as Obsidian's: the text extracted or merged is poured
+/// into it, `{{content}}`, `{{fromTitle}}`, `{{newTitle}}` and the date replaced.
+#[test]
+fn the_composer_template_wraps_what_is_extracted_or_merged() {
+    let (dir, mut s) = temp_vault("composer-template");
+    std::fs::create_dir_all(dir.join("Templates")).unwrap();
+    std::fs::write(
+        dir.join("Templates/Composed.md"),
+        "From [[{{fromTitle}}]] to {{newTitle}} on {{date:YYYY}}\n\n{{content}}",
+    )
+    .unwrap();
+    std::fs::write(dir.join("Source.md"), "keep\nmove me").unwrap();
+    std::fs::write(dir.join("Into.md"), "mine").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(s.run("composer.setOptions", &json!({"template": "Templates/Composed"})).is_ok());
+    s.run("file.open", &json!({"path": "Source.md"})).unwrap();
+    s.tab.sel = crate::Selection { anchor: Pos::new(1, 0), focus: Pos::new(1, 7) };
+    s.run("link.extractSelection", &json!({"title": "Moved"})).unwrap();
+    let year = crate::clock::format("YYYY", &crate::clock::now());
+    assert_eq!(
+        std::fs::read_to_string(dir.join("Moved.md")).unwrap(),
+        format!("From [[Source]] to Moved on {year}\n\nmove me")
+    );
+    s.run("file.save", &json!({})).unwrap();
+    s.run("file.merge", &json!({"path": "Into.md"})).unwrap();
+    let merged = std::fs::read_to_string(dir.join("Into.md")).unwrap();
+    assert!(merged.starts_with(&format!("mine\n\nFrom [[Source]] to Into on {year}\n\nkeep\n[[Moved]]")), "{merged}");
+    // A template that isn't there says so, and nothing moves.
+    s.run("composer.setOptions", &json!({"template": "Nope"})).unwrap();
+    s.run("file.open", &json!({"path": "Moved.md"})).unwrap();
+    assert!(s.run("file.merge", &json!({"path": "Into.md"})).is_err());
+    assert!(dir.join("Moved.md").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -5358,3 +5358,31 @@ msgstr "열린 노트의 스냅샷: 보거나 되돌리기"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "보관소의 모든 노트 스냅샷 삭제"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "병합하거나 추출한 텍스트가 들어갈 노트: {{content}} 텍스트, {{fromTitle}} 와 {{newTitle}} 노트 이름, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "파일 병합 확인"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "노트를 다른 노트에 병합하기 전에 묻기"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "노트 병합"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "“{from}”을(를) “{into}”에 병합할까요?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "“{from}”은(는) 삭제됩니다."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "병합"

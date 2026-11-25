@@ -5373,3 +5373,31 @@ msgstr "Øyeblikksbildene av det åpne notatet, til visning eller gjenoppretting
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Slett øyeblikksbildene av alle notatene i hvelvet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Notatet som flettet eller uttrukket tekst helles i: {{content}} teksten, {{fromTitle}} og {{newTitle}} notatenes navn, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Bekreft fletting av filer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Spør før et notat flettes inn i et annet"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Flett notater"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Flette «{from}» inn i «{into}»?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "«{from}» blir slettet."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Flett"

@@ -296,6 +296,7 @@ impl App {
         !(self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()
+            && self.confirm_merge.is_none()
             && self.confirm_replace.is_none()
             && self.question.is_none()
             && self.download.is_none()
@@ -865,6 +866,7 @@ impl App {
         self.slides_window(ctx);
         self.file_dialog_answer(ctx);
         self.confirm_delete(ctx);
+        self.confirm_merge(ctx);
         self.confirm_replace(ctx);
         self.question(ctx);
         self.files_access_dialog(ctx);

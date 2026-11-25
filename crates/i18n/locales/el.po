@@ -5384,3 +5384,31 @@ msgstr "Τα στιγμιότυπα της ανοιχτής σημείωσης, 
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Διαγραφή των στιγμιότυπων όλων των σημειώσεων της κρύπτης"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Η σημείωση όπου μπαίνει το συγχωνευμένο ή εξαγόμενο κείμενο: {{content}} το κείμενο, {{fromTitle}} και {{newTitle}} τα ονόματα των σημειώσεων, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Επιβεβαίωση συγχώνευσης αρχείων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Ερώτηση πριν μια σημείωση συγχωνευτεί σε άλλη"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Συγχώνευση σημειώσεων"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Συγχώνευση του «{from}» στο «{into}»;"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "Το «{from}» θα διαγραφεί."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Συγχώνευση"

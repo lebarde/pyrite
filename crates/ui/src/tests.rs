@@ -3315,6 +3315,29 @@ fn clear_history_asks_for_a_second_click() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Note composer's Confirm file merge (#35, M34), on as in Obsidian: the window asks first;
+/// Cancel keeps both notes, Merge merges.
+#[test]
+fn a_merge_is_confirmed_first() {
+    let (dir, mut s) = vault("confirm-merge");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.merge", json!({"path": "sub/B.md"}));
+    h.run();
+    h.get_by_label("Merge “A” into “B”?");
+    h.get_by_label("Cancel").click();
+    h.run();
+    assert!(dir.join("A.md").exists() && h.query_by_label("Merge “A” into “B”?").is_none());
+    h.state_mut().run("file.merge", json!({"path": "sub/B.md"}));
+    h.run();
+    h.get_by_label("Merge").click();
+    h.run();
+    assert!(!dir.join("A.md").exists());
+    assert!(std::fs::read_to_string(dir.join("sub/B.md")).unwrap().contains("alpha"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and
 /// the palette name them. Escape stops listening without closing the window; a key another
 /// command has is given only after asking.

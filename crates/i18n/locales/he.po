@@ -5368,3 +5368,31 @@ msgstr "תמונות המצב של הפתק הפתוח, לצפייה או לשח
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "מחיקת תמונות המצב של כל פתקי הכספת"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "הפתק שאליו נשפך הטקסט הממוזג או המחולץ: {{content}} הטקסט, {{fromTitle}} ו־{{newTitle}} שמות הפתקים, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "אישור מיזוג קבצים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "לשאול לפני שפתק ממוזג לפתק אחר"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "מיזוג פתקים"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "למזג את „{from}” לתוך „{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}” יימחק."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "מיזוג"

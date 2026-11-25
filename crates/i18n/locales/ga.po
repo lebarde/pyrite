@@ -5397,3 +5397,31 @@ msgstr "Grianghraif an nóta oscailte, le feiceáil nó le hathchur"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Scrios grianghraif gach nóta sa chruinneachán"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "An nóta ina gcuirtear téacs cumaiscthe nó asbhainte: {{content}} an téacs, {{fromTitle}} agus {{newTitle}} ainmneacha na nótaí, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Deimhnigh cumasc comhad"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Fiafraigh sula gcumascfar nóta le nóta eile"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Cumaisc nótaí"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Cumaisc “{from}” le “{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "Scriosfar “{from}”."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Cumaisc"

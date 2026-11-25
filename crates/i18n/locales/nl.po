@@ -5380,3 +5380,31 @@ msgstr "De momentopnamen van de open notitie, om te bekijken of terug te zetten"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "De momentopnamen van alle notities van de kluis verwijderen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "De notitie waarin samengevoegde of uitgenomen tekst komt: {{content}} de tekst, {{fromTitle}} en {{newTitle}} de namen van de notities, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Samenvoegen bevestigen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Vragen voordat een notitie in een andere wordt samengevoegd"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Notities samenvoegen"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "“{from}” samenvoegen met “{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "“{from}” wordt verwijderd."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Samenvoegen"

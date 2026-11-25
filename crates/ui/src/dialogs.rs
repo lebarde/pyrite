@@ -582,6 +582,46 @@ impl App {
         }
     }
 
+    /// Confirm before the open note merges into another (Note composer's Confirm file merge).
+    pub(crate) fn confirm_merge(&mut self, ctx: &egui::Context) {
+        let Some(into) = self.confirm_merge.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let from =
+            self.session.tab.path.as_deref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned());
+        let into_name =
+            std::path::Path::new(&into).file_stem().map_or_else(|| into.clone(), |n| n.to_string_lossy().into_owned());
+        egui::Window::new(tr("Merge notes"))
+            .id(egui::Id::new("confirm-merge"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    let from = from.as_deref().unwrap_or("");
+                    ui.label(fill(tr("Merge “{from}” into “{into}”?"), &[("from", &from), ("into", &into_name)]));
+                    ui.label(fill(tr("“{from}” will be deleted."), &[("from", &from)]));
+                    ui.horizontal(|ui| {
+                        // Merge has the focus: Enter confirms, Escape cancels.
+                        let merge = ui.button(tr("Merge"));
+                        self.dialog_focus.default_button("merge", &merge);
+                        if merge.clicked() {
+                            self.merge_confirmed = true;
+                            self.run("file.merge", json!({"path": into}));
+                            self.merge_confirmed = false;
+                            done = true;
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
+            });
+        if done {
+            self.dialog_focus.closed("merge");
+            self.confirm_merge = None;
+        }
+    }
+
     /// Whether the window asks for the access to all files: the system said no, the open
     /// vault is elsewhere than the app's own folders, and the user didn't say not now.
     pub(crate) fn files_access_asking(&self) -> bool {

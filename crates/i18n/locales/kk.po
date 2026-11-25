@@ -5376,3 +5376,31 @@ msgstr "Ашық жазбаның суреттері: көру немесе қа
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Қойманың барлық жазбаларының суреттерін жою"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Біріктірілген немесе бөлінген мәтін құйылатын жазба: {{content}} мәтін, {{fromTitle}} және {{newTitle}} жазбалардың атаулары, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Файлдарды біріктіруді растау"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Жазба басқасына біріктірілмес бұрын сұрау"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Жазбаларды біріктіру"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "«{from}» жазбасын «{into}» жазбасына біріктіру керек пе?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "«{from}» жойылады."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Біріктіру"

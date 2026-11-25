@@ -5359,3 +5359,31 @@ msgstr "開いているノートのスナップショットを表示・復元"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "保管庫のすべてのノートのスナップショットを削除"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "結合・抽出したテキストを流し込むノート：{{content}} テキスト、{{fromTitle}} と {{newTitle}} ノート名、{{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "ファイル結合を確認"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "ノートを別のノートに結合する前に確認する"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "ノートを結合"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "「{from}」を「{into}」に結合しますか？"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "「{from}」は削除されます。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "結合"

@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | Note composer as Obsidian's (#35, M34): a template (Settings › Note composer › Template file location) receives the text extracted or merged, `{{content}}`, `{{fromTitle}}`, `{{newTitle}}` and the dates replaced; Confirm file merge (on) asks in the window before a note merges into another, saying it will be deleted |
 | 2026-11-25 | File recovery as Obsidian's settings (#35, M33): Snapshots › View opens the open note's local history; Clear history deletes the snapshots of the vault's notes (`recovery.clear`), its button asking for a second click first ("Click again to clear"), another vault's history staying |
 | 2026-11-25 | The status bar's view is Obsidian's editing status (#35, M27): a click on it lists Live Preview, Source and Reading, the one shown checked, and shows the one picked |
 | 2026-11-25 | The Quick Switcher's options, as Obsidian's (#35, M16: Settings › Quick switcher): it lists the canvases and bases besides the notes, and the attachments (pictures, PDFs, sound, video) with Show attachments (on); with Show existing only off (the default), the names links give that no note has come last, "Not created yet": picked, the note is made |

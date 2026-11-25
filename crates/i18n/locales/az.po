@@ -5374,3 +5374,31 @@ msgstr "Açıq qeydin şəkilləri: baxmaq və ya bərpa etmək üçün"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Anbarın bütün qeydlərinin şəkillərini sil"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Birləşdirilən və ya çıxarılan mətnin töküldüyü qeyd: {{content}} mətn, {{fromTitle}} və {{newTitle}} qeydlərin adları, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Fayl birləşməsini təsdiqlə"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Qeyd başqasına birləşməzdən əvvəl soruş"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Qeydləri birləşdir"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "“{from}” “{into}” ilə birləşdirilsin?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "“{from}” silinəcək."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Birləşdir"

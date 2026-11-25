@@ -5383,3 +5383,31 @@ msgstr "Instantaneele notei deschise, pentru vizualizare sau restaurare"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Șterge instantaneele tuturor notelor din seif"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Nota în care se varsă textul îmbinat sau extras: {{content}} textul, {{fromTitle}} și {{newTitle}} numele notelor, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Confirmă îmbinarea fișierelor"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Întreabă înainte ca o notă să fie îmbinată în alta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Îmbină notele"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Îmbinați „{from}” în „{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}” va fi ștearsă."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Îmbină"

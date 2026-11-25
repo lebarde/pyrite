@@ -5383,3 +5383,31 @@ msgstr "D'Momentopnamen vun der oppener Notiz, fir ze kucken oder zeréckzesetze
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "D'Momentopnamen vun alle Notize vum Tresor läschen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "D'Notiz, an déi zesummegefouerten oder erausgeholten Text kënnt: {{content}} den Text, {{fromTitle}} an {{newTitle}} d'Nimm vun den Notizen, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Zesummeféiere vu Fichieren confirméieren"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Froen, ier eng Notiz mat enger anerer zesummegefouert gëtt"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Notize zesummeféieren"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "„{from}“ mat „{into}“ zesummeféieren?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}“ gëtt geläscht."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Zesummeféieren"

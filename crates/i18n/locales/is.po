@@ -5378,3 +5378,31 @@ msgstr "Skyndimyndir opnu glósunnar, til að skoða eða endurheimta"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Eyða skyndimyndum allra glósa hvelfingarinnar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Glósan sem sameinuðum eða útdregnum texta er hellt í: {{content}} textinn, {{fromTitle}} og {{newTitle}} nöfn glósanna, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Staðfesta sameiningu skráa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Spyrja áður en glósa sameinast annarri"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Sameina glósur"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Sameina „{from}“ við „{into}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}“ verður eytt."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Sameina"

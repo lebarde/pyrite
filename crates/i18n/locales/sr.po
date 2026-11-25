@@ -5382,3 +5382,31 @@ msgstr "Снимци отворене белешке, за преглед или
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Обриши снимке свих белешки трезора"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Белешка у коју иде спојени или издвојени текст: {{content}} текст, {{fromTitle}} и {{newTitle}} имена белешки, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Потврди спајање датотека"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Питај пре него што се белешка споји са другом"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Спој белешке"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Спојити „{from}” у „{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}” ће бити обрисана."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Спој"

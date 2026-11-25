@@ -5381,3 +5381,31 @@ msgstr "Migawki otwartej notatki, do obejrzenia lub przywrócenia"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Usuń migawki wszystkich notatek sejfu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Notatka, do której trafia scalony lub wyodrębniony tekst: {{content}} tekst, {{fromTitle}} i {{newTitle}} nazwy notatek, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Potwierdzaj scalanie plików"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Pytaj przed scaleniem notatki z inną"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Scal notatki"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Scalić „{from}” z „{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}” zostanie usunięta."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Scal"

@@ -5378,3 +5378,31 @@ msgstr "Den öppna anteckningens ögonblicksbilder, att visa eller återställa"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Radera ögonblicksbilderna av alla anteckningar i valvet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Anteckningen som sammanslagen eller utdragen text hälls i: {{content}} texten, {{fromTitle}} och {{newTitle}} anteckningarnas namn, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Bekräfta sammanslagning av filer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Fråga innan en anteckning slås samman med en annan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Slå samman anteckningar"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Slå samman ”{from}” med ”{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "”{from}” raderas."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Slå samman"

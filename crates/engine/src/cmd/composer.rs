@@ -30,6 +30,11 @@ params! {
         merge_at: Option<MergePlace>,
         /// What takes the place of extracted text.
         after_extract: Option<ExtractLeaves>,
+        /// The note the text is poured into ("" for none), with `{{content}}`, `{{fromTitle}}`,
+        /// `{{newTitle}}`, `{{date}}`, `{{time}}`, `{{date:FORMAT}}`.
+        template: Option<String>,
+        /// Whether the window asks before a merge.
+        confirm_merge: Option<bool>,
     }
 }
 
@@ -119,6 +124,9 @@ fn extract(s: &mut Session, title: &str, text: &str, a: Pos, b: Pos) -> CmdResul
     let dir = if folder.is_empty() { root.clone() } else { root.join(VaultPath::new(&folder)?.as_str()) };
     crate::io::ensure_folder(&s.access, &dir)?;
     let path = crate::io::free_name(&dir, title, "md");
+    let from = open_note(s).map(|n| n.note_name().to_string()).unwrap_or_default();
+    let new_title = path.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let text = &composed(s, text, &from, &new_title)?;
     crate::io::write_text(&s.access, &path, text)?;
     let note = crate::vault::note_path(s, &path)
         .ok_or_else(|| CmdError::Params("the new note is outside the vault".into()))?;
@@ -170,6 +178,7 @@ fn merge(s: &mut Session, v: Merge) -> CmdResult {
     let yaml = pyrite_formats::frontmatter_source(&merged);
     pyrite_formats::set_frontmatter_source(&mut merged, "")?;
     let body = crate::recovery::text_of(&merged).unwrap_or_default().trim_matches('\n').to_string();
+    let body = composed(s, &body, source.note_name(), target.note_name())?.trim_matches('\n').to_string();
     // What links to it, found while the index still knows it.
     let links = crate::relink::before(s, &source_file);
     let at_start = s.options.merge_at == MergePlace::Start;
@@ -183,6 +192,29 @@ fn merge(s: &mut Session, v: Merge) -> CmdResult {
     s.run("file.open", &json!({"path": target.as_str()}))?;
     s.loaded = true;
     Ok(json!({"merged": source.as_str(), "into": target.as_str(), "links": relinked}))
+}
+
+/// `content`, poured into Composer Options' template when there is one: `{{content}}`,
+/// `{{fromTitle}}` (the note it comes from), `{{newTitle}}` (the note it goes to) and the dates
+/// of Templates (`{{date}}`, `{{time}}`, `{{date:FORMAT}}`) replaced. A template without
+/// `{{content}}` gets the text after it: none is lost.
+fn composed(s: &Session, content: &str, from: &str, new_title: &str) -> Result<String, CmdError> {
+    let name = s.options.composer_template.as_str();
+    if name.is_empty() {
+        return Ok(content.to_string());
+    }
+    let root = s.vault_root.as_ref().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let file = root.join(VaultPath::new(&format!("{}.md", name.strip_suffix(".md").unwrap_or(name)))?.as_str());
+    let template = io::read_text(&s.access, &file, pyrite_model::MAX_DOC_BYTES)
+        .map_err(|_| CmdError::Params(format!("no template note `{name}` (Settings › Note composer)")))?;
+    let now = crate::clock::now();
+    let dated = super::tools::fill_template(&template, new_title, &now, &s.options.date_format, &s.options.time_format);
+    let titled = dated.replace("{{fromTitle}}", from).replace("{{newTitle}}", new_title);
+    Ok(if titled.contains("{{content}}") {
+        titled.replace("{{content}}", content)
+    } else {
+        format!("{}\n\n{content}", titled.trim_end())
+    })
 }
 
 /// `body` and the properties of `yaml` that `doc` lacks join `doc`.
@@ -241,9 +273,15 @@ fn set_options(s: &mut Session, v: ComposerOptions) -> CmdResult {
     if let Some(leaves) = v.after_extract {
         s.options.extract_leaves = leaves;
     }
+    if let Some(confirm) = v.confirm_merge {
+        s.options.confirm_merge = confirm;
+    }
+    if let Some(template) = v.template {
+        s.options.composer_template = template.trim().trim_matches('/').to_string();
+    }
     let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(
-        json!({"mergeAt": s.options.merge_at.as_str(), "afterExtract": s.options.extract_leaves.as_str(), "settings": report}),
+        json!({"mergeAt": s.options.merge_at.as_str(), "afterExtract": s.options.extract_leaves.as_str(), "template": s.options.composer_template, "confirmMerge": s.options.confirm_merge, "settings": report}),
     )
 }
 

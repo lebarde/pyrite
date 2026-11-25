@@ -250,6 +250,8 @@ pub fn describe(s: &Session) -> Value {
         ]},
         {"id": "composer", "label": "Note composer", "settings": [
             choice("mergeAt", "Text position when merging", "Where a merged note's text goes in the note it merges into", o.merge_at.as_str(), "composer.setOptions", merge_places),
+            text("composerTemplate", "Template file location", "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}", &o.composer_template, "composer.setOptions", "template", "Templates/Composed"),
+            {"id": "confirmMerge", "label": "Confirm file merge", "doc": "Ask before a note merges into another", "kind": "toggle", "value": o.confirm_merge, "command": "composer.setOptions", "param": "confirmMerge"},
             choice("afterExtract", "Text after extraction", "What takes the place of the text extracted to a new note", o.extract_leaves.as_str(), "composer.setOptions", extract_leaves),
         ]},
         {"id": "recovery", "label": "File recovery", "settings": [

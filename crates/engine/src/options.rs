@@ -310,6 +310,12 @@ pub struct Options {
     /// Note Composer: where a merged note's text goes, what an extraction leaves.
     pub merge_at: MergePlace,
     pub extract_leaves: ExtractLeaves,
+    /// Note Composer: the note (a vault path, `.md` optional) the merged or extracted text is
+    /// poured into (`{{content}}`, `{{fromTitle}}`, `{{newTitle}}`, `{{date}}`…); "" for none.
+    pub composer_template: String,
+    /// Note Composer: the window asks before a note merges into another (Obsidian's "Confirm
+    /// file merge"). Agents and the command line aren't asked.
+    pub confirm_merge: bool,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
     pub focus_dim: bool,
     /// Focus Mode: text can be deleted (off: only writing forward, like a writing sprint).
@@ -430,6 +436,8 @@ impl Default for Options {
             properties_display: PropertiesDisplay::Visible,
             merge_at: MergePlace::End,
             extract_leaves: ExtractLeaves::Link,
+            composer_template: String::new(),
+            confirm_merge: true,
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,

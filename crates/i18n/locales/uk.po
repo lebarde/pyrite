@@ -5381,3 +5381,31 @@ msgstr "Знімки відкритої нотатки: переглянути �
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Видалити знімки всіх нотаток сховища"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Нотатка, у яку потрапляє об'єднаний або винесений текст: {{content}} текст, {{fromTitle}} і {{newTitle}} назви нотаток, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Підтверджувати об'єднання файлів"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Питати перед об'єднанням нотатки з іншою"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Об'єднати нотатки"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Об'єднати «{from}» з «{into}»?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "«{from}» буде видалено."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Об'єднати"

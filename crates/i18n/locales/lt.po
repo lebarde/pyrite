@@ -5383,3 +5383,31 @@ msgstr "Atidaryto užrašo momentinės kopijos peržiūrai ar atkūrimui"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Ištrinti visų saugyklos užrašų momentines kopijas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Užrašas, į kurį supilamas sujungtas ar ištrauktas tekstas: {{content}} tekstas, {{fromTitle}} ir {{newTitle}} užrašų pavadinimai, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Patvirtinti failų sujungimą"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Klausti prieš sujungiant užrašą su kitu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Sujungti užrašus"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Sujungti „{from}“ į „{into}“?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}“ bus ištrintas."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Sujungti"

@@ -5367,3 +5367,31 @@ msgstr "Các bản chụp của ghi chú đang mở, để xem hoặc khôi ph�
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Xóa bản chụp của mọi ghi chú trong kho"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Ghi chú nhận văn bản được gộp hoặc trích: {{content}} văn bản, {{fromTitle}} và {{newTitle}} tên ghi chú, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Xác nhận gộp tệp"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Hỏi trước khi gộp một ghi chú vào ghi chú khác"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Gộp ghi chú"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Gộp “{from}” vào “{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "“{from}” sẽ bị xóa."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Gộp"

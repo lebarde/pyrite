@@ -5357,3 +5357,31 @@ msgstr "打开的笔记的快照，可查看或恢复"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "删除仓库中所有笔记的快照"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "合并或提取的文本所放入的笔记：{{content}} 为文本，{{fromTitle}} 和 {{newTitle}} 为笔记名称，{{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "确认合并文件"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "将笔记合并到另一篇之前询问"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "合并笔记"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "将“{from}”合并到“{into}”？"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "“{from}”将被删除。"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "合并"

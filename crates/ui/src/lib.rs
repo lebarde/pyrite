@@ -151,6 +151,10 @@ pub struct App {
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<Vec<String>>,
+    /// A merge waiting for the user to confirm it (Confirm file merge): the note it goes into.
+    confirm_merge: Option<String>,
+    /// The merge confirmed: the next `file.merge` runs without asking.
+    merge_confirmed: bool,
     /// A replace across the vault waiting for the user to confirm it.
     confirm_replace: Option<dialogs::ReplacePlan>,
     /// What a command's answer left to decide, being asked.
@@ -324,6 +328,8 @@ impl App {
             clipboard_html: None,
             confirm_delete: None,
             confirm_replace: None,
+            confirm_merge: None,
+            merge_confirmed: false,
             question: None,
             rename: None,
             picker: None,
@@ -517,6 +523,15 @@ impl App {
         // command line run every command (they don't go through here).
         if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
             return Err(self.reading_view());
+        }
+        // A note merging into another asks first (Note composer's Confirm file merge).
+        if id == "file.merge"
+            && let Some(into) = params.get("path").and_then(Value::as_str)
+            && self.session.options.confirm_merge
+            && !std::mem::take(&mut self.merge_confirmed)
+        {
+            self.confirm_merge = Some(into.to_string());
+            return Ok(Value::Null);
         }
         let before = self.session.tab.dirty;
         let view_before = self.session.tab.graph_view.as_ref().map(|v| v.local);

@@ -5378,3 +5378,31 @@ msgstr "Բաց նշման պատկերները՝ դիտելու կամ վերա�
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Ջնջել պահոցի բոլոր նշումների պատկերները"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Նշումը, որի մեջ լցվում է միաձուլված կամ հանված տեքստը. {{content}} տեքստը, {{fromTitle}} և {{newTitle}} նշումների անունները, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Հաստատել ֆայլերի միաձուլումը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Հարցնել, նախքան նշումը կմիաձուլվի մյուսին"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Միաձուլել նշումները"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Միաձուլե՞լ «{from}»-ը «{into}»-ի մեջ"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "«{from}»-ը կջնջվի։"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Միաձուլել"

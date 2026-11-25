@@ -5374,3 +5374,31 @@ msgstr "Avatud märkme hetktõmmised vaatamiseks või taastamiseks"
 #: crates/engine/src/cmd/settings.rs
 msgid "Delete the snapshots of every note of the vault"
 msgstr "Kustuta hoidla kõigi märkmete hetktõmmised"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}"
+msgstr "Märge, kuhu ühendatud või eraldatud tekst läheb: {{content}} tekst, {{fromTitle}} ja {{newTitle}} märkmete nimed, {{date}}"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Confirm file merge"
+msgstr "Kinnita failide ühendamine"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Ask before a note merges into another"
+msgstr "Küsi enne, kui märge ühendatakse teisega"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge notes"
+msgstr "Ühenda märkmed"
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge “{from}” into “{into}”?"
+msgstr "Kas ühendada „{from}” märkmega „{into}”?"
+
+#: crates/ui/src/dialogs.rs
+msgid "“{from}” will be deleted."
+msgstr "„{from}” kustutatakse."
+
+#: crates/ui/src/dialogs.rs
+msgid "Merge"
+msgstr "Ühenda"

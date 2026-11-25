@@ -455,7 +455,7 @@ impl GraphPane {
             && self.drag.is_none()
         {
             let around = egui::Rect::from_center_size(p, egui::vec2(24.0, 24.0));
-            crate::preview::hovering(ui.ctx(), n.id.clone(), around, true);
+            crate::preview::hovering(ui.ctx(), n.id.clone(), around, "graph");
         }
         if resp.drag_started() && !filming {
             self.drag = Some(match self.hover {

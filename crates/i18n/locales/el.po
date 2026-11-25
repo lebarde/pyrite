@@ -5496,3 +5496,15 @@ msgstr "Φάκελος για νέους καμβάδες"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Ρυθμίσεις › Καμβάς"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Απαίτηση Ctrl για προεπισκόπηση σελίδας"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Το πέρασμα πάνω από σύνδεσμο εδώ δείχνει προεπισκόπηση μόνο με πατημένο Ctrl (⌘ σε Mac)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Ρυθμίσεις › Προεπισκόπηση σελίδας"

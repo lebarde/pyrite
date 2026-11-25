@@ -854,6 +854,7 @@ pub fn for_command(id: &str) -> &'static str {
         "nav.quickSwitcher" => "file-search",
         "recovery.clear" => "trash",
         "canvas.setOptions" => "settings",
+        "link.setPreviewModifier" => "settings",
         "workspace.focusEditor" => "text-cursor",
         "workspace.toggleKeyboard" => "type",
         "switcher.setExistingOnly" | "switcher.setShowAttachments" => "settings",

@@ -5498,3 +5498,15 @@ msgstr "مجلد ملفات اللوحات الجديدة"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "الإعدادات › لوحة"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "طلب Ctrl لمعاينة الصفحة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "تمرير المؤشر فوق رابط هنا يُظهر معاينته فقط مع الضغط على Ctrl (⌘ على Mac)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "الإعدادات › معاينة الصفحة"

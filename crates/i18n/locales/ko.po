@@ -5470,3 +5470,15 @@ msgstr "새 캔버스 폴더"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "설정 › 캔버스"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "페이지 미리보기에 Ctrl 필요"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "여기서 링크 위에 올리면 Ctrl(Mac은 ⌘)을 누르고 있을 때만 미리보기가 표시됨"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "설정 › 페이지 미리보기"

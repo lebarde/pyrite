@@ -45,15 +45,20 @@ struct Hovered {
     target: String,
     /// What the popover keeps clear of.
     rect: Rect,
+    /// Where (one of [`pyrite_engine::cmd::preview::SOURCES`]): Settings › Page preview says
+    /// whether Mod must be held there.
+    source: &'static str,
+    /// Mod is held.
+    held: bool,
 }
 
-/// Tell the preview that the pointer is on a link to `target`, drawn at `rect`. `with_mod`:
-/// only while Mod is held, for what is hovered on the way to somewhere else (a note being
-/// edited, the rows of a panel).
-pub fn hovering(ctx: &egui::Context, target: String, rect: Rect, with_mod: bool) {
+/// Tell the preview that the pointer is on a link to `target`, drawn at `rect`, in `source`
+/// (`editor`, `reading`, `files`…): where the settings want Mod held, only while it is (what is
+/// hovered on the way to somewhere else: a note being edited, the rows of a panel).
+pub fn hovering(ctx: &egui::Context, target: String, rect: Rect, source: &'static str) {
     let (held, pressing) = ctx.input(|i| (i.modifiers.command, i.pointer.any_down()));
-    if (held || !with_mod) && !pressing {
-        ctx.data_mut(|d| d.insert_temp(egui::Id::new(HOVERED), Hovered { target, rect }));
+    if !pressing {
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new(HOVERED), Hovered { target, rect, source, held }));
     }
 }
 
@@ -142,6 +147,7 @@ impl Preview {
             d.remove::<Hovered>(id);
             found
         });
+        let hovered = hovered.filter(|h| h.held || !pyrite_engine::cmd::preview::needs_mod(s, h.source));
         self.wait(ctx, s, hovered.clone(), now);
         let (over, followed) = self.paint(ctx, look, s);
         let on_link = hovered.is_some_and(|h| self.open.as_ref().is_some_and(|o| o.target == h.target));

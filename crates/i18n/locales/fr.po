@@ -5592,3 +5592,15 @@ msgstr "Dossier des nouveaux canevas"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Réglages › Canevas"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Exiger Ctrl pour l’aperçu de page"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Survoler un lien ici n’en montre l’aperçu que si Ctrl (⌘ sur Mac) est enfoncé"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Réglages › Aperçu de page"

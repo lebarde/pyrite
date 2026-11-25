@@ -5492,3 +5492,15 @@ msgstr "Map voor nieuwe canvassen"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Instellingen › Canvas"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Ctrl vereisen voor paginavoorbeeld"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Over een link hier zweven toont het voorbeeld alleen terwijl Ctrl (⌘ op een Mac) is ingedrukt"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Instellingen › Paginavoorbeeld"

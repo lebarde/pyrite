@@ -5495,3 +5495,15 @@ msgstr "Folder ng mga bagong canvas"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Mga setting › Canvas"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Kailanganin ang Ctrl para sa page preview"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Ang pag-hover sa link dito ay nagpapakita ng preview habang pinipindot lamang ang Ctrl (⌘ sa Mac)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Mga setting › Preview ng pahina"

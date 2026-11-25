@@ -5483,3 +5483,15 @@ msgstr "Folder kanvas baru"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Pengaturan › Kanvas"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Wajibkan Ctrl untuk pratinjau halaman"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Mengarahkan kursor ke tautan di sini menampilkan pratinjau hanya saat Ctrl (⌘ di Mac) ditekan"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Pengaturan › Pratinjau halaman"

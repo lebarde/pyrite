@@ -5489,3 +5489,15 @@ msgstr "Cartafol dos lenzos novos"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Configuración › Lenzo"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Requirir Ctrl para a vista previa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Pasar sobre unha ligazón aquí amosa a vista previa só con Ctrl (⌘ no Mac) premido"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Configuración › Vista previa da páxina"

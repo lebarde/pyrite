@@ -3818,6 +3818,24 @@ fn a_link_in_a_note_being_edited_previews_with_mod() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Settings › Page preview (#35, M17), as Obsidian's: per source, Mod is needed or not; the
+/// editor set free, resting on a link there shows it; Reading view set to need it, it waits.
+#[test]
+fn page_preview_needs_mod_where_the_settings_say() {
+    let (dir, mut h) = preview_vault("preview-settings", pyrite_engine::render::Mode::LivePreview);
+    h.state_mut().session.run("link.setPreviewModifier", &json!({"source": "editor", "value": false})).unwrap();
+    rest_on_link(&mut h);
+    assert!(h.state().preview.shown().is_some(), "the editor, free");
+    let _ = std::fs::remove_dir_all(&dir);
+    let (dir, mut h) = preview_vault("preview-settings-read", pyrite_engine::render::Mode::Reading);
+    h.state_mut().session.run("link.setPreviewModifier", &json!({"source": "reading"})).unwrap();
+    assert!(pyrite_engine::cmd::preview::needs_mod(&h.state().session, "reading"));
+    rest_on_link(&mut h);
+    assert!(h.state().preview.shown().is_none(), "Reading view now waits for Mod");
+    assert!(h.state_mut().session.run("link.setPreviewModifier", &json!({"source": "nowhere"})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The palette's Preview Link: the link under the caret, until Escape.
 #[test]
 fn preview_link_shows_the_link_under_the_caret_until_escape() {

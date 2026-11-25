@@ -5492,3 +5492,15 @@ msgstr "Carpeta dels llenços nous"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Configuració › Llenç"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Requereix Ctrl per a la previsualització"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Passar per sobre d'un enllaç aquí en mostra la previsualització només amb Ctrl (⌘ al Mac) premut"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Configuració › Previsualització de la pàgina"

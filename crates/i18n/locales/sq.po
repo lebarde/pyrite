@@ -5490,3 +5490,15 @@ msgstr "Dosja e kanavacave të reja"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Rregullime › Kanavacë"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Kërko Ctrl për parapamjen e faqes"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Kalimi mbi një lidhje këtu shfaq parapamjen vetëm kur Ctrl (⌘ në Mac) është i shtypur"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Rregullime › Parapamje e faqes"

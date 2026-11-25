@@ -363,6 +363,9 @@ pub struct Options {
     /// The Quick Switcher lists the attachments too (pictures, PDFs, sound…), as Obsidian's
     /// "Show attachments".
     pub switcher_attachments: bool,
+    /// Page preview: where hovering a link shows its preview without Mod held (Obsidian's
+    /// "Require Ctrl to trigger page preview", off), by source ([`crate::cmd::preview::SOURCES`]).
+    pub preview_without_mod: Vec<String>,
     /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
     pub disabled_plugins: Vec<String>,
     /// How a new tab shows its note.
@@ -471,6 +474,7 @@ impl Default for Options {
             backlinks_in_document: false,
             switcher_existing_only: false,
             switcher_attachments: true,
+            preview_without_mod: vec!["reading".into()],
             disabled_plugins: Vec::new(),
             new_tab_mode: NewTabMode::Editing,
             remote_pictures: crate::remote::RemotePictures::Ask,

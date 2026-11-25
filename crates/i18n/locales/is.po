@@ -5490,3 +5490,15 @@ msgstr "Mappa fyrir nýja striga"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Stillingar › Strigi"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Krefjast Ctrl fyrir forskoðun síðu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Að sveima yfir tengli hér sýnir forskoðun aðeins meðan Ctrl (⌘ á Mac) er haldið niðri"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Stillingar › Forskoðun síðu"

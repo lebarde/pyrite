@@ -5490,3 +5490,15 @@ msgstr "Mapp för nya arbetsytor"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Inställningar › Kanvas"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Kräv Ctrl för sidförhandsvisning"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Att hovra över en länk här visar förhandsvisningen bara medan Ctrl (⌘ på Mac) hålls nere"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Inställningar › Förhandsvisning av sida"

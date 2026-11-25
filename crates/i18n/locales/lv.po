@@ -5494,3 +5494,15 @@ msgstr "Jauno audeklu mape"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Iestatījumi › Audekls"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Pieprasīt Ctrl lapas priekšskatījumam"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Uzvirzot uz saites šeit, priekšskatījums tiek rādīts tikai ar nospiestu Ctrl (Mac – ⌘)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Iestatījumi › Lapas priekšskatījums"

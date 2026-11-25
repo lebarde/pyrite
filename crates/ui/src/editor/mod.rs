@@ -1072,7 +1072,12 @@ impl Editor {
             {
                 // While writing, a link only gives way to its note on demand.
                 let around = Rect::from_center_size(p, vec2(16.0, 16.0));
-                crate::preview::hovering(ui.ctx(), link, around, mode != Mode::Reading);
+                crate::preview::hovering(
+                    ui.ctx(),
+                    link,
+                    around,
+                    if mode == Mode::Reading { "reading" } else { "editor" },
+                );
             }
             ui.ctx().set_cursor_icon(match target {
                 Some(

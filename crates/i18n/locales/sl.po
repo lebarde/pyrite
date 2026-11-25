@@ -5498,3 +5498,15 @@ msgstr "Mapa za nova platna"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Nastavitve › Platno"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Zahtevaj Ctrl za predogled strani"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Lebdenje nad povezavo tukaj pokaže predogled le, ko je Ctrl (⌘ na Macu) pritisnjen"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Nastavitve › Predogled strani"

@@ -5480,3 +5480,15 @@ msgstr "תיקייה לקנבסים חדשים"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "הגדרות › קנבס"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "לדרוש Ctrl לתצוגה מקדימה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "ריחוף מעל קישור כאן מציג תצוגה מקדימה רק כש־Ctrl (⌘ ב־Mac) לחוץ"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "הגדרות › תצוגה מקדימה של עמוד"

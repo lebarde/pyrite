@@ -5595,3 +5595,15 @@ msgstr "Ordner für neue Canvas-Dateien"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Einstellungen › Leinwand"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Strg für Seitenvorschau erforderlich"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Ein Link zeigt hier seine Vorschau beim Überfahren nur, solange Strg (⌘ auf dem Mac) gedrückt ist"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Einstellungen › Seitenvorschau"

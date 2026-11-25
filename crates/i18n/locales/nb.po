@@ -5485,3 +5485,15 @@ msgstr "Mappe for nye lerreter"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Innstillinger › Lerret"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Krev Ctrl for sideforhåndsvisning"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Å holde over en lenke her viser forhåndsvisningen bare mens Ctrl (⌘ på Mac) holdes nede"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Innstillinger › Forhåndsvisning av side"

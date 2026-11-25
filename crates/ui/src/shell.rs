@@ -226,10 +226,11 @@ fn row_sensing(
     resp
 }
 
-/// A click on a note opens it; Mod+click or a middle click opens it in a new tab.
-fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String) -> Option<Ask> {
+/// A click on a note opens it; Mod+click or a middle click opens it in a new tab. Hovered, its
+/// preview shows as Settings › Page preview says for `source`.
+fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String, source: &'static str) -> Option<Ask> {
     if resp.hovered() {
-        crate::preview::hovering(ui.ctx(), path.clone(), resp.rect, true);
+        crate::preview::hovering(ui.ctx(), path.clone(), resp.rect, source);
     }
     if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
         Some(Ask::OpenInNewTab(path))
@@ -670,7 +671,7 @@ impl Explorer {
                     && let Some(a) = self.selecting(ui, s, &key, rows)
                 {
                     *ask = Some(a);
-                } else if let Some(a) = open_ask(ui, &resp, key.clone()) {
+                } else if let Some(a) = open_ask(ui, &resp, key.clone(), "files") {
                     // A plain click opens the note and ends a selection.
                     if !s.explorer.selected.is_empty() {
                         *ask =
@@ -764,7 +765,7 @@ impl Backlinks {
                 let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
                 let (folder, name) = split_name(&path);
                 let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
-                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                if let Some(a) = open_ask(ui, &resp, path.clone(), "backlinks") {
                     ask = Some(a);
                 }
                 for line in note.get("lines").and_then(|l| l.as_array()).into_iter().flatten().take(8) {
@@ -802,7 +803,7 @@ impl Backlinks {
                 let path = note.get("path").and_then(|p| p.as_str()).unwrap_or("").to_string();
                 let (folder, name) = split_name(&path);
                 let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
-                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                if let Some(a) = open_ask(ui, &resp, path.clone(), "backlinks") {
                     ask = Some(a);
                 }
                 for line in note.get("lines").and_then(|l| l.as_array()).into_iter().flatten().take(8) {
@@ -866,7 +867,7 @@ impl Outgoing {
                     Some(path) => {
                         let (folder, name) = split_name(path);
                         let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
-                        if let Some(a) = open_ask(ui, &resp, path.to_string()) {
+                        if let Some(a) = open_ask(ui, &resp, path.to_string(), "outgoing") {
                             ask = Some(a);
                         }
                     }
@@ -884,7 +885,7 @@ impl Outgoing {
                 let num = |k: &str| m.get(k).and_then(serde_json::Value::as_u64).unwrap_or(0) as usize;
                 let (folder, name) = split_name(&path);
                 let resp = row(ui, look, BACKLINKS, &["note"], 0.0, &name, &folder, None);
-                if let Some(a) = open_ask(ui, &resp, path.clone()) {
+                if let Some(a) = open_ask(ui, &resp, path.clone(), "outgoing") {
                     ask = Some(a);
                 }
                 if row(ui, look, BACKLINKS, &["action"], 12.0, tr("Link"), "", None).clicked() {

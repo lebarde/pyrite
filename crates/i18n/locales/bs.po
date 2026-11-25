@@ -5495,3 +5495,15 @@ msgstr "Fascikla za nova platna"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Postavke › Platno"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Zahtijevaj Ctrl za pregled stranice"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Prelazak preko veze ovdje prikazuje pregled samo dok je Ctrl (⌘ na Macu) pritisnut"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Postavke › Pregled stranice"

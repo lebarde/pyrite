@@ -5495,3 +5495,15 @@ msgstr "Dossier fir nei Canvas-Fichieren"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Astellungen › Leinwand"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Ctrl fir d'Säitevirschau verlaangen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "E Link weist hei seng Virschau nëmmen, wann Ctrl (⌘ um Mac) gedréckt ass"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Astellungen › Säitevirschau"

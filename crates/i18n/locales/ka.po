@@ -5487,3 +5487,15 @@ msgstr "ახალი ტილოების საქაღალდე"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "პარამეტრები › ტილო"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "გვერდის გადახედვისთვის Ctrl-ის მოთხოვნა"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "აქ ბმულზე მიტანა გადახედვას აჩვენებს მხოლოდ Ctrl-ის (Mac-ზე ⌘) დაჭერისას"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "პარამეტრები › გვერდის გადახედვა"

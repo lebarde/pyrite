@@ -127,6 +127,11 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"wheel": v})))
         .collect();
+    // One switch per place a hovered link shows its preview: Mod needed there or not.
+    let preview_rows: Vec<Value> = crate::cmd::preview::SOURCES
+        .iter()
+        .map(|(id, name)| json!({"id": format!("previewMod-{id}"), "label": name, "doc": "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held", "kind": "toggle", "value": crate::cmd::preview::needs_mod(s, id), "command": "link.setPreviewModifier", "param": "value", "params": {"source": id}}))
+        .collect();
     let merge_places = [("end", "End of the note"), ("start", "Start of the note")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mergeAt": v})))
@@ -266,6 +271,7 @@ pub fn describe(s: &Session) -> Value {
             {"id": "snapGrid", "label": "Snap to grid", "doc": "A card moved or resized lines up with the grid", "kind": "toggle", "value": o.canvas_snap_grid, "command": "canvas.setSnap", "param": "grid"},
             {"id": "snapObjects", "label": "Snap to objects", "doc": "A card moved or resized lines up with the other cards' edges and centres", "kind": "toggle", "value": o.canvas_snap_objects, "command": "canvas.setSnap", "param": "objects"},
         ]},
+        {"id": "pagePreview", "label": "Page preview", "settings": preview_rows},
         {"id": "composer", "label": "Note composer", "settings": [
             choice("mergeAt", "Text position when merging", "Where a merged note's text goes in the note it merges into", o.merge_at.as_str(), "composer.setOptions", merge_places),
             text("composerTemplate", "Template file location", "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}", &o.composer_template, "composer.setOptions", "template", "Templates/Composed"),

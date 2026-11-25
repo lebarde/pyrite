@@ -5486,3 +5486,15 @@ msgstr "Yeni lövhə faylları üçün qovluq"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Parametrlər › Kətan"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Səhifə önizləməsi üçün Ctrl tələb et"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Buradakı keçidin üzərinə gəlmək önizləməni yalnız Ctrl (Mac-də ⌘) basılı olanda göstərir"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Parametrlər › Səhifə önizləməsi"

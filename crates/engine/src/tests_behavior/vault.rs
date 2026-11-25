@@ -363,7 +363,11 @@ fn every_setting_is_a_command_that_accepts_its_values() {
                 }
                 k => panic!("unknown kind {k}"),
             };
-            for t in tries {
+            for mut t in tries {
+                // A setting's own parameters go along, as the window sends them.
+                if let (Some(o), Some(more)) = (t.as_object_mut(), set["params"].as_object()) {
+                    o.extend(more.clone());
+                }
                 s.run(cmd, &t).unwrap_or_else(|e| panic!("{cmd} {t}: {e}"));
                 count += 1;
             }

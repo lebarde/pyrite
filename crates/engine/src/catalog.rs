@@ -292,6 +292,7 @@ File|Vault|Open the Sandbox Vault|vault.openSandbox
 File|Settings|Default File to Open|files.setDefaultFile
 File|Settings|Delete a Note's Attachments with It|files.setDeleteAttachments
 Links|Navigation|Backlinks at the Foot of the Note|link.setBacklinksInDocument
+Links|Page Preview|Require Ctrl to Trigger Page Preview|link.setPreviewModifier
 Links|URI|Unique Note by URI|uri.unique
 Links|URI|Choose a Vault by URI|uri.chooseVault
 Bookmarks|Edit|Bookmark a Heading|bookmark.addHeading

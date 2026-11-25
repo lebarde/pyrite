@@ -25,13 +25,71 @@ params! {
     }
 }
 
+/// Where the pointer resting on a link shows its preview, with their names: Obsidian's
+/// sources that Pyrite has.
+pub const SOURCES: &[(&str, &str)] = &[
+    ("editor", "Editor"),
+    ("reading", "Reading view"),
+    ("files", "Files"),
+    ("backlinks", "Backlinks"),
+    ("outgoing", "Outgoing links"),
+    ("bookmarks", "Bookmarks"),
+    ("graph", "Graph view"),
+];
+
+params! {
+    pub struct PreviewModifier {
+        /// Where: editor, reading, files, backlinks, outgoing, bookmarks or graph. Without it:
+        /// each, with whether it needs Mod.
+        source: Option<String>,
+        /// Whether Mod must be held for the preview to show (default: the other way).
+        value: Option<bool>,
+    }
+}
+
+/// Whether hovering a link in `source` shows its preview only while Mod is held.
+pub fn needs_mod(s: &Session, source: &str) -> bool {
+    !s.options.preview_without_mod.iter().any(|x| x == source)
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
+        CommandSpec::new(
+            "link.setPreviewModifier",
+            "Require Mod for Page Preview",
+            "Settings › Page preview",
+            set_modifier,
+        )
+        .note("per source: hovering a link there shows its preview only while Mod (Ctrl, ⌘) is held")
+        .shows(Shows::SettingsAt("previewMod-editor"))
+        .example(r#"{"source": "editor", "value": false}"#)
+        .keeps_document(),
         CommandSpec::new("link.preview", "Preview Link", "Links › Navigation", preview)
             .shows(Shows::Popover)
             .example(r#"{"target": "My Note#Heading"}"#)
             .keeps_document(),
     ]
+}
+
+fn set_modifier(s: &mut Session, v: PreviewModifier) -> CmdResult {
+    let Some(asked) = v.source else {
+        let each: serde_json::Map<String, Value> =
+            SOURCES.iter().map(|(id, _)| ((*id).to_string(), json!(needs_mod(s, id)))).collect();
+        return Ok(json!({"sources": each}));
+    };
+    let Some((source, _)) = SOURCES.iter().find(|(id, _)| *id == asked) else {
+        let names: Vec<&str> = SOURCES.iter().map(|(id, _)| *id).collect();
+        return Err(crate::CmdError::Params(format!("`source` is one of {}", names.join(", "))));
+    };
+    let needed = v.value.unwrap_or(!needs_mod(s, source));
+    let free = &mut s.options.preview_without_mod;
+    free.retain(|x| x != source);
+    if !needed {
+        free.push((*source).to_string());
+        free.sort();
+    }
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
+    Ok(json!({"source": source, "value": needed, "settings": report}))
 }
 
 fn preview(s: &mut Session, v: Preview) -> CmdResult {

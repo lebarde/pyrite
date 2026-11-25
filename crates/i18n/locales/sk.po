@@ -5493,3 +5493,15 @@ msgstr "Priečinok pre nové plátna"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Nastavenia › Plátno"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Vyžadovať Ctrl pre náhľad stránky"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Prejdenie nad odkazom tu ukáže náhľad len pri stlačenom Ctrl (⌘ na Macu)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Nastavenia › Náhľad stránky"

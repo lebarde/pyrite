@@ -5509,3 +5509,15 @@ msgstr "Fillteán do chanbháis nua"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Socruithe › Canbhás"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Éiligh Ctrl le haghaidh réamhamharc leathanaigh"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Taispeánann ainliú thar nasc anseo a réamhamharc ach amháin fad atá Ctrl (⌘ ar Mac) brúite"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Socruithe › Réamhamharc leathanaigh"

@@ -5587,3 +5587,15 @@ msgstr "Pasta dos novos arquivos de tela"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Configurações › Tela"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Exigir Ctrl para a pré-visualização"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Passar sobre um link aqui mostra a pré-visualização só com Ctrl (⌘ no Mac) pressionado"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Configurações › Pré-visualização da página"

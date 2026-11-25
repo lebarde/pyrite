@@ -5492,3 +5492,15 @@ msgstr "Oihal berrien karpeta"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Ezarpenak › Mihisea"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Eskatu Ctrl orriaren aurrebistarako"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Hemen esteka baten gainetik pasatzeak aurrebista erakusten du Ctrl (Mac-en ⌘) sakatuta dagoenean soilik"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Ezarpenak › Orriaren aurrebista"

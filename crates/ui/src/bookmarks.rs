@@ -165,7 +165,7 @@ impl BookmarksPane {
         }
         if r.field("type") == "file" && resp.hovered() {
             let target = format!("{}{}", r.field("path"), r.field("subpath"));
-            crate::preview::hovering(ui.ctx(), target, resp.rect, true);
+            crate::preview::hovering(ui.ctx(), target, resp.rect, "bookmarks");
         }
         crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
             ask = menu(ui, look, s, r, count).or(ask.take());

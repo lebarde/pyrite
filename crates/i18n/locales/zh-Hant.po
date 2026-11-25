@@ -5469,3 +5469,15 @@ msgstr "新畫布的資料夾"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "設定 › 畫布"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "頁面預覽需要 Ctrl"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "在此懸停連結時，僅在按住 Ctrl（Mac 上為 ⌘）時顯示預覽"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "設定 › 頁面預覽"

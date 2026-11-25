@@ -5471,3 +5471,15 @@ msgstr "新しいキャンバスのフォルダ"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "設定 › キャンバス"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "ページプレビューに Ctrl を必須にする"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "ここでリンクにポインタを置くと、Ctrl（Mac では ⌘）を押している間だけプレビューを表示"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "設定 › ページプレビュー"

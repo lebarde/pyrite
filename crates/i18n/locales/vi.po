@@ -5479,3 +5479,15 @@ msgstr "Thư mục cho canvas mới"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Cài đặt › Bảng vẽ"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Yêu cầu Ctrl để xem trước trang"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Di chuột qua liên kết ở đây chỉ hiện bản xem trước khi giữ Ctrl (⌘ trên Mac)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Cài đặt › Xem trước trang"

@@ -5495,3 +5495,15 @@ msgstr "Dosar pentru pânzele noi"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Setări › Pânză"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Cere Ctrl pentru previzualizare"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Trecerea peste o legătură aici arată previzualizarea doar cât timp Ctrl (⌘ pe Mac) e apăsat"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Setări › Previzualizare pagină"

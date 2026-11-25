@@ -5490,3 +5490,15 @@ msgstr "Նոր կտավների պանակ"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Կարգավորումներ › Կտավ"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Պահանջել Ctrl էջի նախադիտման համար"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Այստեղ հղման վրա սավառնելը ցույց է տալիս նախադիտումը միայն Ctrl (Mac-ում ⌘) սեղմած ժամանակ"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Կարգավորումներ › Էջի նախադիտում"

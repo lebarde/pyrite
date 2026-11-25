@@ -110,7 +110,7 @@ pub const CORE_PLUGINS: &[CorePlugin] = &[
         id: "page-preview",
         name: "Page preview",
         doc: "A link's note shown in a popover",
-        commands: &["link.preview"],
+        commands: &["link.preview", "link.setPreviewModifier"],
     },
     CorePlugin {
         id: "properties",

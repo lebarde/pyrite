@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | Settings › Page preview, as Obsidian's (#35, M17): for each place a hovered link previews from (the editor, Reading view, the files, backlinks, outgoing links, bookmarks, the graph), whether Ctrl (⌘) must be held; Reading view needs none at first, the others do, as before |
 | 2026-11-25 | Settings › Canvas, as Obsidian's (#35, M18): where a new canvas goes (the vault's root, the current file's folder, a folder chosen), what the wheel does over a board (zoom, or scroll it: Ctrl with the wheel then zooms), and the two snaps that were only commands (`canvas.setOptions`) |
 | 2026-11-25 | Settings › Hotkeys filters as Obsidian's (#35, M31): chips All, Assigned, Assigned by me and Unassigned; ⌨ then a key shows the commands that key runs (clicked again, all of them) |
 | 2026-11-25 | A core plugin turned on adds its ribbon button, as in Obsidian (#35, M41): Bases, Templates, Random note, Unique note creator, Audio recorder, Workspaces and Slides; a plugin turned off takes its button out of the ribbon (and of ≡'s menu on a phone). Settings › Toolbars offers them all |

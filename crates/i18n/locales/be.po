@@ -5493,3 +5493,15 @@ msgstr "Папка для новых палотнаў"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Налады › Палатно"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Патрабаваць Ctrl для папярэдняга прагляду"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Навядзенне на спасылку тут паказвае прагляд толькі з націснутым Ctrl (⌘ на Mac)"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Налады › Папярэдні прагляд старонкі"

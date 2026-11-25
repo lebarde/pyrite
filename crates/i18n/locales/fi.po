@@ -5493,3 +5493,15 @@ msgstr "Uusien kanvaasien kansio"
 #: crates/engine/src/cmd/canvas_arrange.rs
 msgid "Settings › Canvas"
 msgstr "Asetukset › Piirtoalusta"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Require Mod for Page Preview"
+msgstr "Vaadi Ctrl sivun esikatseluun"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Hovering a link here shows its preview only while Ctrl (⌘ on a Mac) is held"
+msgstr "Linkin päällä viipyminen näyttää täällä esikatselun vain, kun Ctrl (Macissa ⌘) on painettuna"
+
+#: crates/engine/src/cmd/preview.rs
+msgid "Settings › Page preview"
+msgstr "Asetukset › Sivun esikatselu"

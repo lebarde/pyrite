@@ -5443,3 +5443,55 @@ msgstr "No Tast sichen"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Dréckt eng Tast…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Canvas-Optiounen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Standuert fir nei Canvas-Fichieren"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Wou „Neie Canvas“ se hisetzt"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Standardverhale vum Rad"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Wat d'Mausrad iwwer engem Canvas mécht; mat Ctrl dat anert"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Um Gitter ausriichten"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Eng verréckelt oder skaléiert Kaart riicht sech um Gitter aus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Un Objeten ausriichten"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Eng verréckelt oder skaléiert Kaart riicht sech un de Kanten a Mëtte vun den aneren aus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoomen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Scrollen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Dossier fir nei Canvas-Fichieren"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Astellungen › Leinwand"

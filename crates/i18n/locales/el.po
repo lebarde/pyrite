@@ -5444,3 +5444,55 @@ msgstr "Αναζήτηση με πλήκτρο"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Πατήστε ένα πλήκτρο…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Επιλογές καμβά"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Προεπιλεγμένη θέση για νέους καμβάδες"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Πού τους βάζει η Δημιουργία νέου καμβά"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Προεπιλεγμένη συμπεριφορά τροχού"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Τι κάνει ο τροχός του ποντικιού σε καμβά· με Ctrl κάνει το άλλο"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Προσκόλληση στο πλέγμα"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Μια κάρτα που μετακινείται ή αλλάζει μέγεθος ευθυγραμμίζεται με το πλέγμα"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Προσκόλληση σε αντικείμενα"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Μια κάρτα που μετακινείται ή αλλάζει μέγεθος ευθυγραμμίζεται με άκρες και κέντρα των άλλων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Μεγέθυνση"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Κύλιση"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Φάκελος για νέους καμβάδες"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Ρυθμίσεις › Καμβάς"

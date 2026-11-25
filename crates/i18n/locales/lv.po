@@ -5442,3 +5442,55 @@ msgstr "Meklēt pēc taustiņa"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Nospiediet taustiņu…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Audekla opcijas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Jauno audeklu noklusējuma vieta"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Kur tos ievieto „Jauns audekls“"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Ritenīša noklusējuma darbība"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Ko peles ritenītis dara uz audekla; ar Ctrl – otru"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Piesaistīt režģim"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Pārvietota vai mainīta izmēra kartīte izlīdzinās pēc režģa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Piesaistīt objektiem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Pārvietota vai mainīta izmēra kartīte izlīdzinās pēc citu malām un centriem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Tālummaiņa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Ritināšana"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Jauno audeklu mape"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Iestatījumi › Audekls"

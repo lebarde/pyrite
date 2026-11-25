@@ -56,6 +56,8 @@ pub enum CanvasAsk {
 struct Rules {
     snap: pyrite_engine::canvas::layout::Snap,
     read_only: bool,
+    /// The wheel moves the board instead of zooming (Settings › Canvas).
+    wheel_pans: bool,
 }
 
 /// Pixels on screen within which a dragged card snaps to another's edge.
@@ -395,7 +397,11 @@ impl CanvasPane {
                 self.set_selection(f.select.iter().filter(|id| cards.contains_key(id.as_str())).cloned().collect());
             }
         }
-        let rules = Rules { snap: pyrite_engine::cmd::canvas_arrange::snap(s), read_only: view.read_only };
+        let rules = Rules {
+            snap: pyrite_engine::cmd::canvas_arrange::snap(s),
+            read_only: view.read_only,
+            wheel_pans: s.options.canvas_wheel == pyrite_engine::options::CanvasWheel::Pan,
+        };
         let resp = ui.allocate_rect(r, Sense::click_and_drag());
         let painter = ui.painter().with_clip_rect(r);
         let bg = look.style(&[CANVAS]);
@@ -499,7 +505,8 @@ impl CanvasPane {
     /// The mouse: a drag pans the board, moves a card, resizes it or draws an arrow (the
     /// command runs when it ends; until then only the picture moves); a click selects a card
     /// or an arrow; a double click writes in a text card, opens a note or a link, or adds a
-    /// card on the board; scrolling zooms around the pointer.
+    /// card on the board; scrolling zooms around the pointer (or moves the board: Settings ›
+    /// Canvas).
     fn mouse(
         &mut self,
         ui: &egui::Ui,
@@ -547,8 +554,15 @@ impl CanvasPane {
             }
         }
         if resp.hovered() {
-            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
-            let factor = (scroll * 0.0015).exp() * pinch;
+            // The wheel zooms, or moves the board (Settings › Canvas); Ctrl with it, which egui
+            // reads as a zoom, and two fingers pinched, zoom either way.
+            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta, i.zoom_delta()));
+            let factor = if rules.wheel_pans {
+                self.center -= scroll / self.zoom;
+                pinch
+            } else {
+                (scroll.y * 0.0015).exp() * pinch
+            };
             if (factor - 1.0).abs() > 1e-4
                 && let Some(p) = resp.hover_pos()
             {

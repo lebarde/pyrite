@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | Settings › Canvas, as Obsidian's (#35, M18): where a new canvas goes (the vault's root, the current file's folder, a folder chosen), what the wheel does over a board (zoom, or scroll it: Ctrl with the wheel then zooms), and the two snaps that were only commands (`canvas.setOptions`) |
 | 2026-11-25 | Settings › Hotkeys filters as Obsidian's (#35, M31): chips All, Assigned, Assigned by me and Unassigned; ⌨ then a key shows the commands that key runs (clicked again, all of them) |
 | 2026-11-25 | A core plugin turned on adds its ribbon button, as in Obsidian (#35, M41): Bases, Templates, Random note, Unique note creator, Audio recorder, Workspaces and Slides; a plugin turned off takes its button out of the ribbon (and of ≡'s menu on a phone). Settings › Toolbars offers them all |
 | 2026-11-25 | Obsidian's last mobile commands (#35, M40): Focus on Editor gives the keyboard back to the note from a panel's field (on a phone its keyboard shows); Toggle Keyboard, on a phone only, shows its keyboard over the note or hides it |

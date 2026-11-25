@@ -5535,3 +5535,55 @@ msgstr "Buscar por tecla"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Pressione uma tecla…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opções da tela"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Local padrão dos novos arquivos de tela"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Onde Criar nova tela os coloca"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Comportamento padrão da roda"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "O que a roda do mouse faz sobre uma tela; com Ctrl faz o outro"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Encaixar na grade"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Um cartão movido ou redimensionado se alinha à grade"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Encaixar nos objetos"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Um cartão movido ou redimensionado se alinha às bordas e centros dos outros"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Rolar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Pasta dos novos arquivos de tela"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Configurações › Tela"

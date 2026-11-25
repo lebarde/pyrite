@@ -5443,3 +5443,55 @@ msgstr "Maghanap ayon sa key"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Pumindot ng key…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Mga opsyon ng canvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Default na lokasyon ng mga bagong canvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Kung saan inilalagay ng Gumawa ng bagong canvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Default na kilos ng wheel"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Ano ang ginagawa ng mouse wheel sa canvas; kasama ang Ctrl, ang iba"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "I-snap sa grid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Ang inilipat o binagong card ay pumapantay sa grid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "I-snap sa mga object"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Ang inilipat o binagong card ay pumapantay sa gilid at gitna ng iba"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Scroll"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Folder ng mga bagong canvas"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Mga setting › Canvas"

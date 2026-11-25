@@ -87,6 +87,17 @@ params! {
 }
 
 params! {
+    pub struct CanvasOptions {
+        /// Where a new canvas goes: the vault's root, the open file's folder, or `folder`.
+        location: Option<crate::options::NewNoteLocation>,
+        /// With "folder": a folder of the vault ("" for its root).
+        folder: Option<String>,
+        /// What the mouse wheel does: "zoom" or "pan".
+        wheel: Option<crate::options::CanvasWheel>,
+    }
+}
+
+params! {
     pub struct SetReadOnly {
         /// Default: the other way.
         on: Option<bool>,
@@ -147,6 +158,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("spreadX and spreadY keep the first and last cards where they are")
             .example(r#"{"ids": ["abc", "def"], "how": "row"}"#)
             .when(editable)
+            .keeps_document(),
+        CommandSpec::new("canvas.setOptions", "Canvas Options", "Settings › Canvas", set_options)
+            .note("where a new canvas goes, what the wheel does over one (Ctrl with it does the other)")
+            .example(r#"{"location": "folder", "folder": "Boards", "wheel": "pan"}"#)
             .keeps_document(),
         CommandSpec::new("canvas.setSnap", "Snap to Grid and Cards", "Canvas", set_snap)
             .note("while a card is dragged or resized in the window; saved with the vault")
@@ -294,6 +309,42 @@ fn set_snap(s: &mut Session, v: SetSnap) -> CmdResult {
     let report =
         (v.grid.is_some() || v.objects.is_some()).then(|| s.options.save(&s.access, s.settings_dir().as_deref()));
     Ok(json!({"grid": s.options.canvas_snap_grid, "objects": s.options.canvas_snap_objects, "settings": report}))
+}
+
+fn set_options(s: &mut Session, v: CanvasOptions) -> CmdResult {
+    if let Some(folder) = &v.folder {
+        let folder = folder.trim().trim_matches('/');
+        if !folder.is_empty() {
+            pyrite_model::VaultPath::new(folder)?;
+        }
+        s.options.canvas_folder = folder.to_string();
+    }
+    if let Some(location) = v.location {
+        s.options.canvas_location = location;
+    }
+    if let Some(wheel) = v.wheel {
+        s.options.canvas_wheel = wheel;
+    }
+    let report = s.options.save(&s.access, s.settings_dir().as_deref());
+    let o = &s.options;
+    Ok(json!({"location": o.canvas_location, "folder": o.canvas_folder, "wheel": o.canvas_wheel, "settings": report}))
+}
+
+/// The folder a new canvas goes in, by Settings › Canvas (`""`: the vault's root).
+pub fn new_canvas_folder(s: &Session) -> String {
+    use crate::options::NewNoteLocation;
+    match s.options.canvas_location {
+        NewNoteLocation::Root => String::new(),
+        NewNoteLocation::Folder => s.options.canvas_folder.clone(),
+        NewNoteLocation::Current => s
+            .tab
+            .path
+            .as_deref()
+            .and_then(|p| crate::vault::note_path(s, p))
+            .and_then(|n| n.parent())
+            .map(|f| f.as_str().to_string())
+            .unwrap_or_default(),
+    }
 }
 
 /// Which snapping is on (the window's drags use it).

@@ -5440,3 +5440,55 @@ msgstr "Zoeken op toets"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Druk op een toets…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Canvasopties"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Standaardlocatie voor nieuwe canvasbestanden"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Waar Nieuw canvas ze neerzet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Standaardgedrag van het wieltje"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Wat het muiswiel doet boven een canvas; met Ctrl het andere"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Uitlijnen op raster"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Een verplaatste of aangepaste kaart lijnt uit op het raster"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Uitlijnen op objecten"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Een verplaatste of aangepaste kaart lijnt uit op randen en middens van de andere"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoomen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Scrollen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Map voor nieuwe canvassen"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Instellingen › Canvas"

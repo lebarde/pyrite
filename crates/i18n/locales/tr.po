@@ -5435,3 +5435,55 @@ msgstr "Tuşa göre ara"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Bir tuşa basın…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Tuval seçenekleri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Yeni tuval dosyalarının varsayılan konumu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Yeni tuval oluştur'un onları koyduğu yer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Tekerleğin varsayılan davranışı"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Fare tekerleğinin tuvalde yaptığı; Ctrl ile diğeri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Izgaraya yasla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Taşınan ya da boyutlandırılan kart ızgaraya hizalanır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Nesnelere yasla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Taşınan ya da boyutlandırılan kart diğerlerinin kenar ve merkezlerine hizalanır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Yakınlaştır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Kaydır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Yeni tuvaller için klasör"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Ayarlar › Tuval"

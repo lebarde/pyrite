@@ -5441,3 +5441,55 @@ msgstr "Пошук па клавішы"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Націсніце клавішу…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Параметры палатна"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Месца па змаўчанні для новых палотнаў"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Куды іх кладзе «Стварыць палатно»"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Паводзіны кола па змаўчанні"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Што робіць кола мышы над палатном; з Ctrl — іншае"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Прывязка да сеткі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Перасунутая ці зменшаная картка раўняецца па сетцы"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Прывязка да аб'ектаў"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Перасунутая ці зменшаная картка раўняецца па краях і цэнтрах іншых картак"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Маштаб"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Пракрутка"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Папка для новых палотнаў"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Налады › Палатно"

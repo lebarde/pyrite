@@ -5443,3 +5443,55 @@ msgstr "Caută după tastă"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Apăsați o tastă…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opțiuni pânză"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Locația implicită a pânzelor noi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Unde le pune Creează pânză nouă"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Comportamentul implicit al rotiței"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Ce face rotița mouse-ului pe o pânză; cu Ctrl face cealaltă"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Aliniere la grilă"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Un card mutat sau redimensionat se aliniază la grilă"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Aliniere la obiecte"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Un card mutat sau redimensionat se aliniază la marginile și centrele celorlalte"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Derulare"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Dosar pentru pânzele noi"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Setări › Pânză"

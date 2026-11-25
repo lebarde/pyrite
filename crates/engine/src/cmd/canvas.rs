@@ -318,7 +318,7 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
 
 fn new_canvas(s: &mut Session, v: NewCanvas) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
-    let default = crate::cmd::links::new_note_folder(s);
+    let default = crate::cmd::canvas_arrange::new_canvas_folder(s);
     let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
     let dir = if folder.is_empty() { root } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
     let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));

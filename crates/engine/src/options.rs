@@ -22,6 +22,17 @@ pub const MAX_SNAPSHOT_MINUTES: u32 = 1440;
 pub const MAX_SNAPSHOT_DAYS: u32 = 3650;
 
 crate::choice! {
+    /// What the mouse wheel does over a canvas (Obsidian's "Default wheel behavior"); Ctrl
+    /// with it, or two fingers pinched, does the other.
+    pub enum CanvasWheel default Zoom {
+        /// it zooms in and out
+        Zoom = "zoom",
+        /// it moves the board
+        Pan = "pan",
+    }
+}
+
+crate::choice! {
     /// Where a new note goes (Obsidian's "Default location for new notes").
     pub enum NewNoteLocation default Root {
         /// the vault's root folder
@@ -404,6 +415,12 @@ pub struct Options {
     pub canvas_snap_grid: bool,
     /// … and to the other cards' edges and centres.
     pub canvas_snap_objects: bool,
+    /// Where a new canvas goes (Obsidian's "Default location for new canvas files"): the
+    /// vault's root, the open file's folder, or `canvas_folder`.
+    pub canvas_location: NewNoteLocation,
+    pub canvas_folder: String,
+    /// What the wheel does over a canvas.
+    pub canvas_wheel: CanvasWheel,
     /// The search pane's options and recent searches.
     pub search: SearchOptions,
 }
@@ -478,6 +495,9 @@ impl Default for Options {
             keymap: crate::keymap::Keymap::Default,
             canvas_snap_grid: true,
             canvas_snap_objects: true,
+            canvas_location: NewNoteLocation::Root,
+            canvas_folder: String::new(),
+            canvas_wheel: CanvasWheel::Zoom,
             search: SearchOptions::default(),
         }
     }

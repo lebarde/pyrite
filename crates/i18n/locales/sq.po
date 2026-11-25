@@ -5438,3 +5438,55 @@ msgstr "Kërko sipas tastit"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Shtypni një tast…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opsionet e kanavacës"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Vendndodhja parazgjedhje e kanavacave të reja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Ku i vendos Krijo kanavacë të re"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Sjellja parazgjedhje e rrotës"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Çfarë bën rrota e miut mbi kanavacë; me Ctrl tjetrën"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Ngjit në rrjetë"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Një kartë e lëvizur ose e ripërmasuar rreshtohet me rrjetën"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Ngjit te objektet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Një kartë e lëvizur ose e ripërmasuar rreshtohet me skajet dhe qendrat e të tjerave"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zmadhim"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Rrëshqitje"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Dosja e kanavacave të reja"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Rregullime › Kanavacë"

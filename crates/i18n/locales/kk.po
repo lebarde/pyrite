@@ -5436,3 +5436,55 @@ msgstr "Перне бойынша іздеу"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Пернені басыңыз…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Кенеп параметрлері"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Жаңа кенептердің әдепкі орны"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "«Жаңа кенеп» оларды қайда қояды"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Дөңгелектің әдепкі әрекеті"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Тінтуір дөңгелегі кенепте не істейді; Ctrl-мен басқасын"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Торға тарту"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Жылжытылған не өлшемі өзгерген карта торға тураланады"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Нысандарға тарту"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Жылжытылған не өлшемі өзгерген карта басқалардың шеттері мен орталықтарына тураланады"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Айналдыру"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Жаңа кенептер қалтасы"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Баптаулар › Кенеп"

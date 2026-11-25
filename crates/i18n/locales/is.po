@@ -5438,3 +5438,55 @@ msgstr "Leita eftir lykli"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Ýttu á lykil…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Valkostir striga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Sjálfgefin staðsetning nýrra striga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Hvar Búa til nýjan striga setur þá"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Sjálfgefin hegðun hjólsins"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Hvað músarhjólið gerir á striga; með Ctrl hitt"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Festa við hnitanet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Spjald sem er fært eða breytt raðast að hnitanetinu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Festa við hluti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Spjald sem er fært eða breytt raðast að brúnum og miðjum hinna"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Aðdráttur"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Fletta"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Mappa fyrir nýja striga"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Stillingar › Strigi"

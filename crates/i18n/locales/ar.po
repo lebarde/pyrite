@@ -5446,3 +5446,55 @@ msgstr "البحث بالمفتاح"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "اضغط مفتاحًا…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "خيارات اللوحة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "الموقع الافتراضي لملفات اللوحات الجديدة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "حيث يضعها إنشاء لوحة جديدة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "سلوك العجلة الافتراضي"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "ما تفعله عجلة الفأرة فوق اللوحة؛ مع Ctrl تفعل الآخر"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "المحاذاة إلى الشبكة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "البطاقة المنقولة أو المُعاد تحجيمها تصطف مع الشبكة"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "المحاذاة إلى العناصر"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "البطاقة المنقولة أو المُعاد تحجيمها تصطف مع حواف البطاقات الأخرى ومراكزها"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "تكبير"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "تمرير"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "مجلد ملفات اللوحات الجديدة"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "الإعدادات › لوحة"

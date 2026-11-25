@@ -5438,3 +5438,55 @@ msgstr "Sök efter tangent"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Tryck på en tangent…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Arbetsyteinställningar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Standardplats för nya arbetsytor"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Var Skapa ny arbetsyta lägger dem"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Hjulets standardbeteende"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Vad mushjulet gör över en arbetsyta; med Ctrl det andra"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Fäst mot rutnät"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Ett flyttat eller storleksändrat kort riktas mot rutnätet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Fäst mot objekt"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Ett flyttat eller storleksändrat kort riktas mot de andras kanter och mitter"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Rulla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Mapp för nya arbetsytor"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Inställningar › Kanvas"

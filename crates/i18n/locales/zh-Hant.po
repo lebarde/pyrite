@@ -5417,3 +5417,55 @@ msgstr "依按鍵搜尋"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "請按一個鍵…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "畫布選項"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "新畫布檔案的預設位置"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "新增畫布時放置的位置"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "滾輪預設行為"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "滑鼠滾輪在畫布上的作用；按住 Ctrl 時為另一種"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "吸附到格線"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "移動或調整大小的卡片與格線對齊"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "吸附到物件"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "移動或調整大小的卡片與其他卡片的邊緣和中心對齊"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "縮放"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "捲動"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "新畫布的資料夾"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "設定 › 畫布"

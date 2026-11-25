@@ -5434,3 +5434,55 @@ msgstr "Düymə ilə axtar"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Düyməyə basın…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Lövhə seçimləri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Yeni lövhə fayllarının standart yeri"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Yeni lövhə yarat onu harada saxlayır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Təkərin standart davranışı"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Siçan təkəri lövhə üzərində nə edir; Ctrl ilə digərini edir"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Torla hizala"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Daşınan və ya ölçüsü dəyişən kart torla hizalanır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Obyektlərlə hizala"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Daşınan və ya ölçüsü dəyişən kart digər kartların kənarları və mərkəzləri ilə hizalanır"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Böyütmə"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Sürüşdürmə"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Yeni lövhə faylları üçün qovluq"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Parametrlər › Kətan"

@@ -5440,3 +5440,55 @@ msgstr "Bilatu teklaren arabera"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Sakatu tekla bat…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Oihalaren aukerak"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Oihal berrien kokapen lehenetsia"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Non jartzen dituen Sortu oihal berria aukerak"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Gurpilaren portaera lehenetsia"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Saguaren gurpilak zer egiten duen oihalaren gainean; Ctrl-ekin bestea"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Atxiki saretari"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Mugitutako edo tamainaz aldatutako txartela saretarekin lerrokatzen da"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Atxiki objektuei"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Mugitutako edo tamainaz aldatutako txartela besteen ertz eta erdiguneekin lerrokatzen da"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zooma"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Korritu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Oihal berrien karpeta"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Ezarpenak › Mihisea"

@@ -115,6 +115,18 @@ pub fn describe(s: &Session) -> Value {
     .filter(|(v, _)| *v != "system" || crate::system_trash::supported())
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let canvas_places = [
+        ("root", "Vault folder"),
+        ("current", "Same folder as current file"),
+        ("folder", "In the folder specified below"),
+    ]
+    .into_iter()
+    .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
+    .collect();
+    let wheels = [("zoom", "Zoom"), ("pan", "Scroll")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"wheel": v})))
+        .collect();
     let merge_places = [("end", "End of the note"), ("start", "Start of the note")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mergeAt": v})))
@@ -248,6 +260,12 @@ pub fn describe(s: &Session) -> Value {
             {"id": "existingOnly", "label": "Show existing only", "doc": "Only the vault's files: not the names links give that no note has yet", "kind": "toggle", "value": o.switcher_existing_only, "command": "switcher.setExistingOnly", "param": "value"},
             {"id": "showAttachments", "label": "Show attachments", "doc": "Pictures, PDFs, sound and video besides the notes, canvases and bases", "kind": "toggle", "value": o.switcher_attachments, "command": "switcher.setShowAttachments", "param": "value"},
         ]},
+        {"id": "canvas", "label": "Canvas", "settings": [
+            choice("canvasLocation", "Default location for new canvas files", "Where Create new canvas puts it", o.canvas_location.as_str(), "canvas.setOptions", canvas_places),
+            choice("canvasWheel", "Default wheel behavior", "What the mouse wheel does over a canvas; Ctrl with it does the other", o.canvas_wheel.as_str(), "canvas.setOptions", wheels),
+            {"id": "snapGrid", "label": "Snap to grid", "doc": "A card moved or resized lines up with the grid", "kind": "toggle", "value": o.canvas_snap_grid, "command": "canvas.setSnap", "param": "grid"},
+            {"id": "snapObjects", "label": "Snap to objects", "doc": "A card moved or resized lines up with the other cards' edges and centres", "kind": "toggle", "value": o.canvas_snap_objects, "command": "canvas.setSnap", "param": "objects"},
+        ]},
         {"id": "composer", "label": "Note composer", "settings": [
             choice("mergeAt", "Text position when merging", "Where a merged note's text goes in the note it merges into", o.merge_at.as_str(), "composer.setOptions", merge_places),
             text("composerTemplate", "Template file location", "The note merged or extracted text is poured into: {{content}} the text, {{fromTitle}} and {{newTitle}} the notes' names, {{date}}", &o.composer_template, "composer.setOptions", "template", "Templates/Composed"),
@@ -309,6 +327,26 @@ pub fn describe(s: &Session) -> Value {
         if let Some(o) = row.as_object_mut() {
             o.insert("params".into(), json!({"location": attachment_location.as_str()}));
         }
+        settings.insert(at.saturating_add(1), row);
+    }
+    // The folder for new canvases, under the choice that needs one.
+    if s.options.canvas_location == crate::options::NewNoteLocation::Folder
+        && let Some(canvas) = description
+            .pointer_mut("/sections")
+            .and_then(Value::as_array_mut)
+            .and_then(|s| s.iter_mut().find(|sec| sec["id"] == "canvas"))
+        && let Some(settings) = canvas.get_mut("settings").and_then(Value::as_array_mut)
+        && let Some(at) = settings.iter().position(|set| set["id"] == "canvasLocation")
+    {
+        let row = text(
+            "canvasFolder",
+            "Folder for new canvas files",
+            "A folder of the vault",
+            &s.options.canvas_folder,
+            "canvas.setOptions",
+            "folder",
+            "Boards",
+        );
         settings.insert(at.saturating_add(1), row);
     }
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {

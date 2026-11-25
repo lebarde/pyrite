@@ -5418,3 +5418,55 @@ msgstr "키로 검색"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "키를 누르세요…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "캔버스 옵션"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "새 캔버스 파일의 기본 위치"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "새 캔버스 만들기가 두는 곳"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "휠 기본 동작"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "캔버스 위에서 마우스 휠이 하는 일, Ctrl과 함께면 다른 쪽"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "격자에 맞추기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "옮기거나 크기를 바꾼 카드가 격자에 맞춰짐"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "개체에 맞추기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "옮기거나 크기를 바꾼 카드가 다른 카드의 가장자리와 중심에 맞춰짐"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "확대/축소"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "스크롤"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "새 캔버스 폴더"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "설정 › 캔버스"

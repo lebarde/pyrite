@@ -5435,3 +5435,55 @@ msgstr "ძიება კლავიშით"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "დააჭირეთ კლავიშს…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "ტილოს პარამეტრები"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "ახალი ტილოების ნაგულისხმევი ადგილი"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "სად დებს მათ „ახალი ტილო“"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "ბორბლის ნაგულისხმევი ქცევა"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "რას აკეთებს მაუსის ბორბალი ტილოზე; Ctrl-ით — მეორეს"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "ბადეზე მიმაგრება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "გადატანილი ან ზომაშეცვლილი ბარათი ბადეს ესწორება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "ობიექტებზე მიმაგრება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "გადატანილი ან ზომაშეცვლილი ბარათი სხვების კიდეებსა და ცენტრებს ესწორება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "მასშტაბი"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "გადახვევა"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "ახალი ტილოების საქაღალდე"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "პარამეტრები › ტილო"

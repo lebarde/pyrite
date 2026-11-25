@@ -5428,3 +5428,55 @@ msgstr "חיפוש לפי מקש"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "הקישו על מקש…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "אפשרויות קנבס"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "מיקום ברירת המחדל לקנבסים חדשים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "היכן ‚קנבס חדש’ שם אותם"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "התנהגות ברירת המחדל של הגלגלת"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "מה גלגלת העכבר עושה מעל קנבס; עם Ctrl את האחר"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "הצמדה לרשת"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "כרטיס שהוזז או ששונה גודלו מתיישר לרשת"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "הצמדה לעצמים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "כרטיס שהוזז או ששונה גודלו מתיישר לקצוות ולמרכזים של האחרים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "זום"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "גלילה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "תיקייה לקנבסים חדשים"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "הגדרות › קנבס"

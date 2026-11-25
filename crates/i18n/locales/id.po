@@ -5431,3 +5431,55 @@ msgstr "Cari berdasarkan tombol"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Tekan tombol…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opsi kanvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Lokasi bawaan kanvas baru"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Tempat Buat kanvas baru menaruhnya"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Perilaku roda bawaan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Apa yang dilakukan roda tetikus di kanvas; dengan Ctrl yang lainnya"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Tempel ke kisi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Kartu yang dipindah atau diubah ukurannya sejajar dengan kisi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Tempel ke objek"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Kartu yang dipindah atau diubah ukurannya sejajar dengan tepi dan pusat kartu lain"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Perbesar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Gulir"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Folder kanvas baru"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Pengaturan › Kanvas"

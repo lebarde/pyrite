@@ -5440,3 +5440,55 @@ msgstr "Hledat podle klávesy"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Stiskněte klávesu…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Možnosti plátna"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Výchozí umístění nových pláten"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Kam je ukládá Nové plátno"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Výchozí chování kolečka"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Co dělá kolečko myši nad plátnem; s Ctrl dělá to druhé"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Přichytávat k mřížce"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Přesunutá či zvětšená karta se zarovná k mřížce"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Přichytávat k objektům"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Přesunutá či zvětšená karta se zarovná k okrajům a středům ostatních"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Lupa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Posun"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Složka pro nová plátna"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Nastavení › Plátno"

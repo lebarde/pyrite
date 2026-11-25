@@ -5441,3 +5441,55 @@ msgstr "Hae näppäimellä"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Paina näppäintä…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Kanvaasin asetukset"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Uusien kanvaasien oletussijainti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Minne Luo uusi kanvaasi ne laittaa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Rullan oletustoiminto"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Mitä hiiren rulla tekee kanvaasilla; Ctrl:n kanssa toisen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Kohdista ruudukkoon"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Siirretty tai koon muuttanut kortti kohdistuu ruudukkoon"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Kohdista objekteihin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Siirretty tai koon muuttanut kortti kohdistuu muiden reunoihin ja keskikohtiin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zoomaus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Vieritys"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Uusien kanvaasien kansio"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Asetukset › Piirtoalusta"

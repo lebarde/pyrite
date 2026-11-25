@@ -5443,3 +5443,55 @@ msgstr "Искать по клавише"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Нажмите клавишу…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Параметры холста"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Расположение новых холстов по умолчанию"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Куда их кладёт «Новый холст»"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Поведение колёсика по умолчанию"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Что делает колёсико мыши над холстом; с Ctrl — другое"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Привязка к сетке"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Перемещённая или изменённая карточка выравнивается по сетке"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Привязка к объектам"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Перемещённая или изменённая карточка выравнивается по краям и центрам других"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Масштаб"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Прокрутка"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Папка для новых холстов"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Настройки › Холст"

@@ -5451,3 +5451,55 @@ msgstr "Fittex skont il-buttuna"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Agħfas buttuna…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Għażliet tal-kanvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Post default għal kanvases ġodda"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Fejn ipoġġihom Oħloq kanvas ġdid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Imġiba default tar-rota"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "X'tagħmel ir-rota tal-maws fuq kanvas; ma' Ctrl tagħmel l-oħra"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Waħħal mal-grilja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Karta mċaqalqa jew li nbidlilha d-daqs tallinja mal-grilja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Waħħal mal-oġġetti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Karta mċaqalqa jew li nbidlilha d-daqs tallinja mat-truf u ċ-ċentri tal-oħrajn"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Żum"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Iskrollja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Folder għal kanvases ġodda"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Settings › Kanvas"

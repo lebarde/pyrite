@@ -5438,3 +5438,55 @@ msgstr "Որոնել ըստ ստեղնի"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Սեղմեք ստեղն…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Կտավի ընտրանքներ"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Նոր կտավների լռելյայն տեղը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Որտեղ է դրանք դնում «Նոր կտավ»-ը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Անիվի լռելյայն վարքը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Ինչ է անում մկնիկի անիվը կտավի վրա. Ctrl-ով՝ մյուսը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Կպցնել ցանցին"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Տեղափոխված կամ չափափոխված քարտը հավասարվում է ցանցին"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Կպցնել օբյեկտներին"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Տեղափոխված կամ չափափոխված քարտը հավասարվում է մյուսների եզրերին և կենտրոններին"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Մեծացում"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Ոլորում"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Նոր կտավների պանակ"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Կարգավորումներ › Կտավ"

@@ -5434,3 +5434,55 @@ msgstr "Otsi klahvi järgi"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Vajutage klahvi…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Lõuendi valikud"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Uute lõuendifailide vaikeasukoht"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Kuhu „Uus lõuend“ need paneb"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Ratta vaikekäitumine"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Mida hiireratas lõuendil teeb; Ctrl-iga teeb teist"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Joonda ruudustikuga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Liigutatud või suurust muutnud kaart joondub ruudustikuga"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Joonda objektidega"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Liigutatud või suurust muutnud kaart joondub teiste servade ja keskkohtadega"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Suum"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Kerimine"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Uute lõuendite kaust"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Sätted › Lõuend"

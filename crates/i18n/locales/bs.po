@@ -5443,3 +5443,55 @@ msgstr "Traži po tipki"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Pritisnite tipku…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opcije platna"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Zadana lokacija za nova platna"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Gdje ih „Novo platno“ stavlja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Zadano ponašanje točkića"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Šta točkić miša radi nad platnom; s Ctrl radi drugo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Poravnaj s mrežom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Pomjerena ili promijenjena kartica poravnava se s mrežom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Poravnaj s objektima"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Pomjerena ili promijenjena kartica poravnava se s ivicama i središtima drugih"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Zumiranje"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Pomicanje"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Fascikla za nova platna"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Postavke › Platno"

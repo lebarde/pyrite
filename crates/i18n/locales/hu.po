@@ -5439,3 +5439,55 @@ msgstr "Keresés billentyű szerint"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Nyomjon meg egy billentyűt…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Vászonbeállítások"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Új vásznak alapértelmezett helye"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Hová teszi őket az Új vászon"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "A görgő alapértelmezett viselkedése"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Mit tesz az egérgörgő a vásznon; Ctrl-lel a másikat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Rácshoz igazítás"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Az áthelyezett vagy átméretezett kártya a rácshoz igazodik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Objektumokhoz igazítás"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Az áthelyezett vagy átméretezett kártya a többi szélihez és közepéhez igazodik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Nagyítás"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Görgetés"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Új vásznak mappája"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Beállítások › Vászon"

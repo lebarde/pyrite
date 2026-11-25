@@ -5441,3 +5441,55 @@ msgstr "Szukaj według klawisza"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Naciśnij klawisz…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Opcje płótna"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Domyślne położenie nowych płócien"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Gdzie umieszcza je Nowe płótno"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Domyślne działanie kółka"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Co robi kółko myszy nad płótnem; z Ctrl – to drugie"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Przyciągaj do siatki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Przesunięta lub zmieniona karta wyrównuje się do siatki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Przyciągaj do obiektów"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Przesunięta lub zmieniona karta wyrównuje się do krawędzi i środków innych"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Powiększenie"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Przewijanie"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Folder nowych płócien"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Ustawienia › Płótno"

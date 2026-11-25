@@ -1126,6 +1126,41 @@ fn drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
     h.run();
 }
 
+/// Settings › Canvas › Default wheel behavior (#35, M18): the wheel zooms, or moves the board,
+/// as chosen.
+#[test]
+fn the_canvas_wheel_zooms_or_pans_as_chosen() {
+    let (dir, mut s) = vault("canvas-wheel");
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let a = s.run("canvas.addCard", &json!({"text": "A", "x": 0, "y": 0})).unwrap()["id"].as_str().unwrap().to_string();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    let wheel = |h: &mut Harness<'static, App>| {
+        let at = h.state().board.screen_rect(&h.state().session, &a).unwrap().center() + egui::vec2(0.0, 150.0);
+        h.hover_at(at);
+        h.event(egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: egui::vec2(0.0, -120.0),
+            phase: egui::TouchPhase::Move,
+            modifiers: Modifiers::NONE,
+        });
+        for _ in 0..30 {
+            h.run();
+        }
+    };
+    let size = |h: &Harness<'static, App>| h.state().board.screen_rect(&h.state().session, &a).unwrap().size();
+    let before = size(&h);
+    wheel(&mut h);
+    assert!(size(&h).x < before.x - 1.0, "zoomed out: {before:?} → {:?}", size(&h));
+    h.state_mut().session.run("canvas.setOptions", &json!({"wheel": "pan"})).unwrap();
+    let (zoomed, center) = (size(&h), h.state().board.view_center());
+    wheel(&mut h);
+    assert!((size(&h).x - zoomed.x).abs() < 0.5, "the same zoom");
+    assert_ne!(h.state().board.view_center(), center, "the board moved");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Canvas: cards are moved by dragging, joined by dragging from a side dot, written in after
 /// a double-click on the board; Delete removes the selected card; Mod+Z undoes.
 #[test]

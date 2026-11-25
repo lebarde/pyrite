@@ -5460,3 +5460,55 @@ msgstr "Chwilio yn ôl bysell"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Pwyswch fysell…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Dewisiadau cynfas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Lleoliad rhagosodedig ffeiliau cynfas newydd"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Ble mae Creu cynfas newydd yn eu rhoi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Ymddygiad rhagosodedig yr olwyn"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Beth mae olwyn y llygoden yn ei wneud dros gynfas; gyda Ctrl mae'n gwneud y llall"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Snapio i'r grid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Mae cerdyn a symudwyd neu a newidiwyd ei faint yn alinio â'r grid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Snapio i wrthrychau"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Mae cerdyn a symudwyd neu a newidiwyd ei faint yn alinio ag ymylon a chanolau'r lleill"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Chwyddo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Sgrolio"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Ffolder ffeiliau cynfas newydd"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Gosodiadau › Cynfas"

@@ -258,3 +258,26 @@ fn the_quick_switcher_lists_attachments_and_names_not_created() {
     s.run("file.duplicate", &json!({"path": "pictures/plan.png"})).unwrap();
     assert!(list(&mut s, "notes").contains(&"pictures/plan 1.png".to_string()), "{:?}", list(&mut s, "notes"));
 }
+
+/// Settings › Canvas › Default location for new canvas files (#35, M18), as Obsidian's: the
+/// vault's root, the open file's folder, or a folder chosen.
+#[test]
+fn a_new_canvas_goes_where_the_setting_says() {
+    let (dir, mut s) = temp_vault("canvas-location");
+    write(&dir, "Projects/Plan.md", "plan");
+    refresh(&mut s);
+    let created = |s: &mut Session| s.run("canvas.new", &json!({})).unwrap()["created"].as_str().unwrap().to_string();
+    assert_eq!(created(&mut s), "Untitled.canvas");
+    s.run("file.open", &json!({"path": "Projects/Plan.md"})).unwrap();
+    s.run("canvas.setOptions", &json!({"location": "current"})).unwrap();
+    assert_eq!(created(&mut s), "Projects/Untitled.canvas");
+    s.run("canvas.setOptions", &json!({"location": "folder", "folder": "/Boards/"})).unwrap();
+    assert_eq!(created(&mut s), "Boards/Untitled.canvas");
+    assert!(s.run("canvas.setOptions", &json!({"folder": "../out"})).is_err());
+    let desc = s.run("workspace.openSettings", &json!({})).unwrap();
+    let canvas = desc["sections"].as_array().unwrap().iter().find(|x| x["id"] == "canvas").unwrap();
+    let ids: Vec<&str> = canvas["settings"].as_array().unwrap().iter().filter_map(|x| x["id"].as_str()).collect();
+    assert_eq!(ids, ["canvasLocation", "canvasFolder", "canvasWheel", "snapGrid", "snapObjects"]);
+    let saved = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
+    assert!(saved.contains("\"canvasFolder\": \"Boards\""), "{saved}");
+}

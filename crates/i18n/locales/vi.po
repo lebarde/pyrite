@@ -5427,3 +5427,55 @@ msgstr "Tìm theo phím"
 #: crates/ui/src/hotkeys.rs
 msgid "Press a key…"
 msgstr "Nhấn một phím…"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Canvas Options"
+msgstr "Tùy chọn canvas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default location for new canvas files"
+msgstr "Vị trí mặc định cho canvas mới"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Where Create new canvas puts it"
+msgstr "Nơi Tạo canvas mới đặt chúng"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Default wheel behavior"
+msgstr "Hành vi mặc định của con lăn"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the mouse wheel does over a canvas; Ctrl with it does the other"
+msgstr "Con lăn chuột làm gì trên canvas; với Ctrl thì làm việc kia"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to grid"
+msgstr "Bám lưới"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the grid"
+msgstr "Thẻ được di chuyển hoặc đổi cỡ sẽ thẳng hàng với lưới"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snap to objects"
+msgstr "Bám đối tượng"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "A card moved or resized lines up with the other cards' edges and centres"
+msgstr "Thẻ được di chuyển hoặc đổi cỡ sẽ thẳng hàng với cạnh và tâm của thẻ khác"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Zoom"
+msgstr "Thu phóng"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Scroll"
+msgstr "Cuộn"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Folder for new canvas files"
+msgstr "Thư mục cho canvas mới"
+
+#: crates/engine/src/cmd/canvas_arrange.rs
+msgid "Settings › Canvas"
+msgstr "Cài đặt › Bảng vẽ"

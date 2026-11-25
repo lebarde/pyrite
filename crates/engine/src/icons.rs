@@ -853,6 +853,7 @@ pub fn for_command(id: &str) -> &'static str {
         "find.replace" | "search.previewReplace" | "search.replaceAll" => "replace",
         "nav.quickSwitcher" => "file-search",
         "recovery.clear" => "trash",
+        "canvas.setOptions" => "settings",
         "workspace.focusEditor" => "text-cursor",
         "workspace.toggleKeyboard" => "type",
         "switcher.setExistingOnly" | "switcher.setShowAttachments" => "settings",

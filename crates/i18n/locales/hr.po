@@ -5419,3 +5419,27 @@ msgstr "Fokus na uređivač"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Prikaži/sakrij tipkovnicu"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Sve"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Dodijeljeni"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Dodijelio sam ja"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Nedodijeljeni"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Traži po tipki"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Pritisnite tipku…"

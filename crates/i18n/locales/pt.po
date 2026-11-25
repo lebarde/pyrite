@@ -5511,3 +5511,27 @@ msgstr "Focar no editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Mostrar/ocultar teclado"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Todos"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Atribuídos"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Atribuídos por mim"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Não atribuídos"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Buscar por tecla"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Pressione uma tecla…"

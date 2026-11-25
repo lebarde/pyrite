@@ -5419,3 +5419,27 @@ msgstr "Focalizează editorul"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Arată/ascunde tastatura"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Toate"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Atribuite"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Atribuite de mine"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Neatribuite"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Caută după tastă"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Apăsați o tastă…"

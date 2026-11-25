@@ -5427,3 +5427,27 @@ msgstr "Iffoka fuq l-editur"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Uri/aħbi t-tastiera"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Kollha"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Assenjati"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Assenjati minni"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Mhux assenjati"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Fittex skont il-buttuna"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Agħfas buttuna…"

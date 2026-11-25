@@ -5422,3 +5422,27 @@ msgstr "التركيز على المحرر"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "إظهار/إخفاء لوحة المفاتيح"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "الكل"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "مُعيَّنة"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "عيّنتُها"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "غير مُعيَّنة"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "البحث بالمفتاح"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "اضغط مفتاحًا…"

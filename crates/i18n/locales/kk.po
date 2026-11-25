@@ -5412,3 +5412,27 @@ msgstr "Редакторға назар аудару"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Пернетақтаны көрсету/жасыру"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Барлығы"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Тағайындалған"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Мен тағайындаған"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Тағайындалмаған"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Перне бойынша іздеу"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Пернені басыңыз…"

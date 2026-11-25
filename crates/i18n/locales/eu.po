@@ -5416,3 +5416,27 @@ msgstr "Fokua editorean"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Erakutsi/ezkutatu teklatua"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Guztiak"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Esleituak"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Nik esleituak"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Esleitu gabeak"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Bilatu teklaren arabera"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Sakatu tekla bat…"

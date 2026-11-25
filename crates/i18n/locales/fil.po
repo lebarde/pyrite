@@ -5419,3 +5419,27 @@ msgstr "Ituon sa editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Ipakita/itago ang keyboard"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Lahat"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Nakatalaga"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Itinalaga ko"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Hindi nakatalaga"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Maghanap ayon sa key"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Pumindot ng key…"

@@ -5414,3 +5414,27 @@ msgstr "Beina að ritlinum"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Sýna/fela lyklaborð"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Allt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Úthlutað"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Úthlutað af mér"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Óúthlutað"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Leita eftir lykli"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Ýttu á lykil…"

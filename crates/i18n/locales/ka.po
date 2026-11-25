@@ -5411,3 +5411,27 @@ msgstr "რედაქტორზე ფოკუსი"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "კლავიატურის ჩვენება/დამალვა"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "ყველა"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "მინიჭებული"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "ჩემ მიერ მინიჭებული"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "მიუნიჭებელი"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "ძიება კლავიშით"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "დააჭირეთ კლავიშს…"

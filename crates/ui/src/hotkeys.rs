@@ -27,10 +27,35 @@ struct Listening {
     adding: bool,
 }
 
+/// Which commands the list shows, by their keys (Obsidian's chips).
+#[derive(Clone, Copy, Default, PartialEq, Eq)]
+enum Shown {
+    #[default]
+    All,
+    /// Those with a key.
+    Assigned,
+    /// Those whose key the user chose.
+    Mine,
+    /// Those without a key.
+    Unassigned,
+}
+
+const CHIPS: [(Shown, &str); 4] = [
+    (Shown::All, "All"),
+    (Shown::Assigned, "Assigned"),
+    (Shown::Mine, "Assigned by me"),
+    (Shown::Unassigned, "Unassigned"),
+];
+
 /// The list's state while the settings are open.
 #[derive(Default)]
 pub struct Editor {
     filter: String,
+    shown: Shown,
+    /// The commands a key runs, pressed after a click on ⌨ (its name, as `Mod+F`).
+    key_filter: Option<String>,
+    /// ⌨ was clicked: the next key pressed filters the list.
+    key_listening: bool,
     /// The command waiting for a key.
     listening: Option<Listening>,
     answer: Option<Answer>,
@@ -45,18 +70,18 @@ impl Editor {
     /// Take the key pressed for the command waiting for one. Runs before anything else reads
     /// the keys: Escape only stops listening, it doesn't close the window.
     pub(crate) fn listen(&mut self, ctx: &egui::Context, s: &Session, runs: &mut Vec<(String, Value)>) {
-        let Some(Listening { command, adding }) = self.listening else { return };
-        let pressed = ctx.input_mut(|i| {
-            let found = i.events.iter().find_map(|e| match e {
-                Event::Key { key, pressed: true, modifiers, .. } => Some((*key, *modifiers)),
-                _ => None,
-            });
-            if found.is_some() {
-                i.events.clear();
+        if self.key_listening {
+            if let Some((key, modifiers)) = take_key(ctx) {
+                self.key_listening = false;
+                if key != Key::Escape {
+                    let (key, m) = mac_keys(key, modifiers);
+                    self.key_filter = Some(shortcut_name(key, m.command, m.shift, m.alt));
+                }
             }
-            found
-        });
-        let Some((key, modifiers)) = pressed else { return };
+            return;
+        }
+        let Some(Listening { command, adding }) = self.listening else { return };
+        let Some((key, modifiers)) = take_key(ctx) else { return };
         self.listening = None;
         if key != Key::Escape {
             let (key, m) = mac_keys(key, modifiers);
@@ -67,6 +92,7 @@ impl Editor {
     /// Stop what was going on (another section is shown).
     pub(crate) fn stop(&mut self) {
         self.listening = None;
+        self.key_listening = false;
         self.answer = None;
     }
 
@@ -83,11 +109,50 @@ impl Editor {
     }
 
     pub(crate) fn show(&mut self, ui: &mut egui::Ui, s: &Session, runs: &mut Vec<(String, Value)>) {
-        let filter =
-            crate::mirror::field(egui::TextEdit::singleline(&mut self.filter)).hint_text(tr("Filter commands…"));
-        ui.add(filter.desired_width(f32::INFINITY));
+        ui.horizontal(|ui| {
+            // ⌨: the next key pressed shows the commands it runs; clicked again, all of them.
+            let by_key = self.key_listening || self.key_filter.is_some();
+            let keyboard = ui.selectable_label(by_key, "⌨").on_hover_text(tr("Search by key"));
+            if keyboard.clicked() {
+                self.key_listening = !by_key;
+                self.key_filter = None;
+                self.listening = None;
+            }
+            let hint = if self.key_listening { tr("Press a key…") } else { tr("Filter commands…") };
+            match &self.key_filter {
+                Some(key) => {
+                    ui.label(egui::RichText::new(key_label(key)).strong());
+                }
+                None => {
+                    let filter = crate::mirror::field(egui::TextEdit::singleline(&mut self.filter)).hint_text(hint);
+                    ui.add(filter.desired_width(f32::INFINITY));
+                }
+            }
+        });
+        ui.horizontal_wrapped(|ui| {
+            for (shown, label) in CHIPS {
+                if ui.selectable_label(self.shown == shown, tr(label)).clicked() {
+                    self.shown = shown;
+                }
+            }
+        });
         ui.separator();
-        for hotkey in rows(s, &self.filter) {
+        let by_key = self.key_filter.clone();
+        let by_key = by_key.as_deref();
+        let wanted = self.shown;
+        let keep = |h: &Hotkey| {
+            let has_key = !h.key.is_empty() || !h.more.is_empty();
+            let shown = match wanted {
+                Shown::All => true,
+                Shown::Assigned => has_key,
+                Shown::Mine => h.custom || !h.more.is_empty(),
+                Shown::Unassigned => !has_key,
+            };
+            shown && by_key.is_none_or(|k| h.key == k || h.more.iter().any(|m| m == k))
+        };
+        let filter = if by_key.is_some() { String::new() } else { self.filter.clone() };
+        let list: Vec<Hotkey> = rows(s, &filter).into_iter().filter(keep).collect();
+        for hotkey in list {
             self.row(ui, s, &hotkey, runs);
             ui.separator();
         }
@@ -176,6 +241,20 @@ fn run(command: &str, key: &str, adding: bool, remove: bool) -> (String, Value) 
     } else {
         ("hotkeys.set".into(), json!({"command": command, "key": key}))
     }
+}
+
+/// The key pressed in this frame, if any: taken, no one else sees the keys of this frame.
+fn take_key(ctx: &egui::Context) -> Option<(Key, egui::Modifiers)> {
+    ctx.input_mut(|i| {
+        let found = i.events.iter().find_map(|e| match e {
+            Event::Key { key, pressed: true, modifiers, .. } => Some((*key, *modifiers)),
+            _ => None,
+        });
+        if found.is_some() {
+            i.events.clear();
+        }
+        found
+    })
 }
 
 /// How well a command matches what is typed: its name in the user's language first, then in

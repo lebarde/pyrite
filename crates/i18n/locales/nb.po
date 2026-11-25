@@ -5409,3 +5409,27 @@ msgstr "Fokus på redigeringsprogrammet"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Vis/skjul tastatur"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Alle"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Tildelt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Tildelt av meg"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Ikke tildelt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Søk etter tast"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Trykk på en tast…"

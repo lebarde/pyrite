@@ -5410,3 +5410,27 @@ msgstr "Fookus redaktorile"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Näita/peida klaviatuur"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Kõik"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Määratud"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Minu määratud"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Määramata"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Otsi klahvi järgi"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Vajutage klahvi…"

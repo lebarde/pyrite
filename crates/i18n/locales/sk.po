@@ -5417,3 +5417,27 @@ msgstr "Zamerať editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Zobraziť/skryť klávesnicu"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Všetky"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Priradené"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Priradené mnou"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Nepriradené"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Hľadať podľa klávesu"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Stlačte kláves…"

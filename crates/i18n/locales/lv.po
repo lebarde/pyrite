@@ -5418,3 +5418,27 @@ msgstr "Fokusēt redaktoru"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Rādīt/slēpt tastatūru"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Visi"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Piešķirtie"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Manis piešķirtie"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Nepiešķirtie"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Meklēt pēc taustiņa"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Nospiediet taustiņu…"

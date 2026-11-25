@@ -5417,3 +5417,27 @@ msgstr "Фокус на редакторі"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Показати/сховати клавіатуру"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Усі"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Призначені"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Призначені мною"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Не призначені"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Шукати за клавішею"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Натисніть клавішу…"

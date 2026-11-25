@@ -5394,3 +5394,27 @@ msgstr "편집기에 포커스"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "키보드 표시/숨기기"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "모두"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "할당됨"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "내가 할당함"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "할당 안 됨"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "키로 검색"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "키를 누르세요…"

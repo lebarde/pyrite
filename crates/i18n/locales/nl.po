@@ -5416,3 +5416,27 @@ msgstr "Focus op de editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Toetsenbord tonen/verbergen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Alle"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Toegewezen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Door mij toegewezen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Niet toegewezen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Zoeken op toets"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Druk op een toets…"

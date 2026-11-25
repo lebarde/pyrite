@@ -5414,3 +5414,27 @@ msgstr "Կենտրոնանալ խմբագրիչի վրա"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Ցույց տալ/թաքցնել ստեղնաշարը"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Բոլորը"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Նշանակված"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Ինձ կողմից նշանակված"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Չնշանակված"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Որոնել ըստ ստեղնի"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Սեղմեք ստեղն…"

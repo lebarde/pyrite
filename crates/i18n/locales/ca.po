@@ -5416,3 +5416,27 @@ msgstr "Focus a l'editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Mostra/amaga el teclat"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Totes"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Assignades"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Assignades per mi"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Sense assignar"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Cerca per tecla"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Premeu una tecla…"

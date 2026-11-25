@@ -5414,3 +5414,27 @@ msgstr "Fokuso redaktuesin"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Shfaq/fshih tastierën"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Të gjitha"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Të caktuara"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Të caktuara nga unë"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Të pacaktuara"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Kërko sipas tastit"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Shtypni një tast…"

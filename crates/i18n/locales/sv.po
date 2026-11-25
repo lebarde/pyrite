@@ -5414,3 +5414,27 @@ msgstr "Fokusera redigeraren"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Visa/dölj tangentbord"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Alla"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Tilldelade"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Tilldelade av mig"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Ej tilldelade"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Sök efter tangent"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Tryck på en tangent…"

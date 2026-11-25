@@ -5419,3 +5419,27 @@ msgstr "Fokus op den Editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Tastatur weisen/verstoppen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "All"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Zougewisen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Vu mir zougewisen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Net zougewisen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "No Tast sichen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Dréckt eng Tast…"

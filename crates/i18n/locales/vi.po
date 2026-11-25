@@ -5403,3 +5403,27 @@ msgstr "Tập trung vào trình soạn thảo"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Hiện/ẩn bàn phím"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Tất cả"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Đã gán"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Do tôi gán"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Chưa gán"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Tìm theo phím"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Nhấn một phím…"

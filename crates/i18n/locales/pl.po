@@ -5417,3 +5417,27 @@ msgstr "Skup się na edytorze"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Pokaż/ukryj klawiaturę"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Wszystkie"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Przypisane"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Przypisane przeze mnie"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Nieprzypisane"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Szukaj według klawisza"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Naciśnij klawisz…"

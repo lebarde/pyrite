@@ -3338,6 +3338,38 @@ fn a_merge_is_confirmed_first() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Settings › Hotkeys' filters, as Obsidian's (#35, M31): chips for the commands with a key,
+/// with one the user chose, without one; ⌨ then a key shows the commands that key runs.
+#[test]
+fn the_hotkeys_are_filtered_by_their_keys() {
+    let mut h = harness(no_properties());
+    h.state_mut().session.run("hotkeys.set", &json!({"command": "recovery.list", "key": "Mod+Alt+Shift+9"})).unwrap();
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.get_all_by_label("Hotkeys").next().unwrap().click();
+    h.run();
+    let shows = |h: &Harness<'static, App>, label: &str| h.query_all_by_label(label).next().is_some();
+    assert!(shows(&h, "Find in File") && shows(&h, "Open Local History"));
+    h.get_by_label("Assigned by me").click();
+    h.run();
+    assert!(shows(&h, "Open Local History") && !shows(&h, "Find in File"));
+    h.get_by_label("Unassigned").click();
+    h.run();
+    assert!(!shows(&h, "Find in File") && !shows(&h, "Open Local History"));
+    h.get_by_label("All").click();
+    h.run();
+    // By key: Mod+F runs Find in File.
+    h.get_by_label("⌨").click();
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::F);
+    h.run();
+    assert!(shows(&h, "Find in File") && !shows(&h, "Open Local History"), "only what the key runs");
+    assert!(h.state().settings.is_some(), "the key didn't close or run anything");
+    h.get_by_label("⌨").click();
+    h.run();
+    assert!(shows(&h, "Open Local History"));
+}
+
 /// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and
 /// the palette name them. Escape stops listening without closing the window; a key another
 /// command has is given only after asking.

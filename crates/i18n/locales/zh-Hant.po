@@ -5393,3 +5393,27 @@ msgstr "聚焦編輯器"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "顯示/隱藏鍵盤"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "全部"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "已指派"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "我指派的"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "未指派"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "依按鍵搜尋"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "請按一個鍵…"

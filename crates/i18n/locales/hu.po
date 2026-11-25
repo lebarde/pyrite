@@ -5415,3 +5415,27 @@ msgstr "Fókusz a szerkesztőre"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Billentyűzet megjelenítése/elrejtése"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Mind"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Hozzárendelt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Általam hozzárendelt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Hozzárendeletlen"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Keresés billentyű szerint"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Nyomjon meg egy billentyűt…"

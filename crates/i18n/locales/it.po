@@ -5514,3 +5514,27 @@ msgstr "Metti a fuoco l'editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Mostra/nascondi tastiera"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Tutti"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Assegnati"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Assegnati da me"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Non assegnati"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Cerca per tasto"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Premi un tasto…"

@@ -5404,3 +5404,27 @@ msgstr "מיקוד בעורך"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "הצגה/הסתרה של המקלדת"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "הכול"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "מוקצים"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "הוקצו על ידי"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "לא מוקצים"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "חיפוש לפי מקש"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "הקישו על מקש…"

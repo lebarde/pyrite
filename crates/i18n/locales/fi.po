@@ -5417,3 +5417,27 @@ msgstr "Kohdista editoriin"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Näytä/piilota näppäimistö"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Kaikki"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Määritetyt"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Itse määrittämäni"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Määrittämättömät"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Hae näppäimellä"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Paina näppäintä…"

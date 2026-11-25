@@ -5410,3 +5410,27 @@ msgstr "Redaktora fokuslan"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Klaviaturanı göstər/gizlət"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Hamısı"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Təyin edilmiş"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Mənim təyin etdiklərim"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Təyin edilməmiş"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Düymə ilə axtar"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Düyməyə basın…"

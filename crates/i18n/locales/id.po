@@ -5407,3 +5407,27 @@ msgstr "Fokus ke editor"
 #: crates/engine/src/cmd/workspace.rs
 msgid "Toggle Keyboard"
 msgstr "Tampilkan/sembunyikan keyboard"
+
+#: crates/ui/src/hotkeys.rs
+msgid "All"
+msgstr "Semua"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned"
+msgstr "Ditetapkan"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Assigned by me"
+msgstr "Ditetapkan oleh saya"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Unassigned"
+msgstr "Belum ditetapkan"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Search by key"
+msgstr "Cari berdasarkan tombol"
+
+#: crates/ui/src/hotkeys.rs
+msgid "Press a key…"
+msgstr "Tekan tombol…"

@@ -340,6 +340,12 @@ pub struct Options {
     pub uri_callbacks: bool,
     /// The notes that link to a note are listed at its foot, under its text.
     pub backlinks_in_document: bool,
+    /// The Quick Switcher lists only the vault's files (off: also the names links give that no
+    /// note has yet, which a pick creates), as Obsidian's "Show existing only".
+    pub switcher_existing_only: bool,
+    /// The Quick Switcher lists the attachments too (pictures, PDFs, sound…), as Obsidian's
+    /// "Show attachments".
+    pub switcher_attachments: bool,
     /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
     pub disabled_plugins: Vec<String>,
     /// How a new tab shows its note.
@@ -438,6 +444,8 @@ impl Default for Options {
             convert_html: true,
             uri_callbacks: false,
             backlinks_in_document: false,
+            switcher_existing_only: false,
+            switcher_attachments: true,
             disabled_plugins: Vec::new(),
             new_tab_mode: NewTabMode::Editing,
             remote_pictures: crate::remote::RemotePictures::Ask,

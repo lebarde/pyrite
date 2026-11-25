@@ -5329,3 +5329,39 @@ msgstr "Cuir an nasc in eagar"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Comhroinn"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Taispeáin na cinn atá ann amháin"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Taispeáin ceangaltáin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Malartóir tapa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Taispeáin na cinn atá ann amháin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Taispeáin ceangaltáin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Comhaid an chruinneacháin amháin: ní na hainmneacha ó naisc nach bhfuil nóta acu fós"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Pictiúir, PDFanna, fuaim agus físeán chomh maith leis na nótaí, na canbháis agus na bunachair"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Gan cruthú fós"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Socruithe › Malartóir tapa"

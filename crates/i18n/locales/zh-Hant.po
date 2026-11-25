@@ -5289,3 +5289,39 @@ msgstr "編輯連結"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "分享"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "僅顯示已存在的"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "顯示附件"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "快速切換"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "僅顯示已存在的"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "顯示附件"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "僅限儲存庫中的檔案：不含尚無筆記的連結名稱"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "除筆記、畫布和資料庫外，還有圖片、PDF、音訊和影片"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "尚未建立"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "設定 › 快速切換"

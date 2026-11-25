@@ -5313,3 +5313,39 @@ msgstr "Edytuj link"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Udostępnij"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Pokaż tylko istniejące"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Pokaż załączniki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Szybki przełącznik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Pokaż tylko istniejące"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Pokaż załączniki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Tylko pliki sejfu: nie nazwy z linków, które nie mają jeszcze notatki"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Obrazy, pliki PDF, dźwięk i wideo obok notatek, płócien i baz"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Jeszcze nie utworzono"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Ustawienia › Szybki przełącznik"

@@ -5318,3 +5318,39 @@ msgstr "Uredi povezavo"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Deli"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Prikaži samo obstoječe"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Prikaži priloge"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Hitri preklopnik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Prikaži samo obstoječe"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Prikaži priloge"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Samo datoteke trezorja: ne imena iz povezav, ki še nimajo zapiska"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Slike, PDF-ji, zvok in video poleg zapiskov, platen in baz"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Še ni ustvarjeno"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Nastavitve › Hitri preklopnik"

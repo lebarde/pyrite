@@ -6481,6 +6481,29 @@ fn the_quick_switcher_creates_a_note_it_doesnt_find() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The Quick Switcher lists the names links give that no note has (#35, M16, Show existing only
+/// off), as Obsidian: picked, the note is made; a picture shows with its own icon.
+#[test]
+fn the_quick_switcher_offers_a_linked_name_not_created() {
+    let (dir, mut s) = vault("switcher-unresolved");
+    std::fs::write(dir.join("Links.md"), "[[Zebra crossing]]").unwrap();
+    std::fs::write(dir.join("zebra.png"), "").unwrap();
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::O);
+    h.run();
+    h.get_by_role(egui::accesskit::Role::TextInput).type_text("zebra");
+    h.run();
+    // The picture: in the file explorer, and in the Quick Switcher.
+    assert_eq!(h.query_all_by_label("zebra.png").count(), 2);
+    assert!(h.query_by_label("Create zebra").is_some(), "the name typed is still offered");
+    h.get_by_label("Zebra crossing").click();
+    h.run();
+    assert!(dir.join("Zebra crossing.md").is_file());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The drawer follows the finger (the owner's request, 2026-11-24), as in Obsidian on a phone:
 /// its edge stays under the finger while it holds it, out and back; let go, it goes where it is
 /// nearer.

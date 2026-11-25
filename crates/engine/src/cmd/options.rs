@@ -183,6 +183,18 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("link.setBacklinksInDocument", "Backlinks in Document", |s, v| {
             toggled(s, v, "backlinksInDocument", |o| &mut o.backlinks_in_document)
         }),
+        CommandSpec::new("switcher.setExistingOnly", "Show Existing Only", "Settings › Quick Switcher", |s, v| {
+            toggled(s, v, "existingOnly", |o| &mut o.switcher_existing_only)
+        })
+        .note("off (the default), the Quick Switcher also lists the names links give that no note has yet: picking one creates it")
+        .example(r#"{"value": true}"#)
+        .keeps_document(),
+        CommandSpec::new("switcher.setShowAttachments", "Show Attachments", "Settings › Quick Switcher", |s, v| {
+            toggled(s, v, "showAttachments", |o| &mut o.switcher_attachments)
+        })
+        .note("on (the default), the Quick Switcher lists the vault's pictures, PDFs, sound and video besides its notes, canvases and bases")
+        .example(r#"{"value": false}"#)
+        .keeps_document(),
         editor_toggle("editor.setConvertHtml", "Convert Pasted HTML to Markdown", |s, v| {
             toggled(s, v, "convertHtml", |o| &mut o.convert_html)
         }),

@@ -5291,3 +5291,39 @@ msgstr "リンクを編集"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "共有"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "既存のもののみ表示"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "添付ファイルを表示"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "クイックスイッチャー"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "既存のもののみ表示"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "添付ファイルを表示"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "保管庫のファイルのみ：まだノートのないリンク名は含めない"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "ノート、キャンバス、ベースに加えて画像、PDF、音声、動画"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "未作成"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "設定 › クイックスイッチャー"

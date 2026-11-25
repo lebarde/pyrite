@@ -5301,3 +5301,39 @@ msgstr "Edit pautan"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Kongsi"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Tunjukkan yang wujud sahaja"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Tunjukkan lampiran"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Pengalih cepat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Tunjukkan yang wujud sahaja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Tunjukkan lampiran"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Fail peti besi sahaja: bukan nama daripada pautan yang belum ada nota"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Gambar, PDF, bunyi dan video selain nota, kanvas dan pangkalan"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Belum dicipta"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Tetapan › Pengalih cepat"

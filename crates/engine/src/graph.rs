@@ -169,6 +169,15 @@ impl LinkGraph {
             .collect()
     }
 
+    /// The targets links give that no note has, as written (without `.md`), sorted: the notes
+    /// a click on them would create, and the other files an embed names that aren't there.
+    pub fn unresolved(&self) -> Vec<&str> {
+        let mut out: Vec<&str> =
+            self.by_key.keys().map(String::as_str).filter(|k| !k.is_empty() && self.resolve(k).is_none()).collect();
+        out.sort_unstable();
+        out
+    }
+
     /// The note a link target names, if any.
     pub fn resolve(&self, target: &str) -> Option<&VaultPath> {
         let t = link_key(target);

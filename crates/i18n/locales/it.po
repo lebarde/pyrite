@@ -5410,3 +5410,39 @@ msgstr "Modifica collegamento"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Condividi"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Mostra solo gli esistenti"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Mostra gli allegati"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Selettore rapido"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Mostra solo gli esistenti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Mostra gli allegati"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Solo i file della cassaforte: non i nomi dei link che non hanno ancora una nota"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Immagini, PDF, audio e video oltre alle note, alle tele e alle basi"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Non ancora creata"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Impostazioni › Selettore rapido"

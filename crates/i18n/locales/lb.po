@@ -5315,3 +5315,39 @@ msgstr "Link änneren"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Deelen"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Nëmmen déi existéierend weisen"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Unhäng weisen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Séier Auswiel"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Nëmmen déi existéierend weisen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Unhäng weisen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Nëmmen d'Fichiere vum Tresor: net d'Nimm vu Linken, déi nach keng Notiz hunn"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Biller, PDFen, Toun a Video nieft den Notizen, Canvasen a Basen"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Nach net erstallt"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Astellungen › Séier Auswiel"

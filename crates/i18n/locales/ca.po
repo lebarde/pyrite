@@ -5312,3 +5312,39 @@ msgstr "Edita l'enllaç"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Comparteix"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Mostra només els existents"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Mostra els adjunts"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Selector ràpid"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Mostra només els existents"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Mostra els adjunts"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Només els fitxers de la volta: no els noms dels enllaços que encara no tenen nota"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Imatges, PDF, so i vídeo a més de les notes, els llenços i les bases"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Encara no creat"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Configuració › Selector ràpid"

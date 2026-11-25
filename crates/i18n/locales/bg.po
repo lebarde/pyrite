@@ -5313,3 +5313,39 @@ msgstr "Редактиране на връзката"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Споделяне"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Показване само на съществуващите"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Показване на прикачените файлове"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Бърз превключвател"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Показване само на съществуващите"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Показване на прикачените файлове"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Само файловете на хранилището: не имената от връзки, за които още няма бележка"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Изображения, PDF файлове, звук и видео освен бележките, платната и базите"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Още не е създадена"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Настройки › Бърз превключвател"

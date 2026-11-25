@@ -208,6 +208,10 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// The vault's files that aren't notes but which the Quick Switcher may list (canvases,
+    /// bases, attachments), as [`Session::files_version`] numbered them: read from the disk
+    /// once, not at each keystroke.
+    pub(crate) switcher_files: Option<(u64, Vec<pyrite_model::VaultPath>)>,
     /// The note being presented, one slide at a time (`slides.*`).
     pub presentation: Option<crate::cmd::slides::Presentation>,
     /// The notes whose pictures from the internet may load while the window is open
@@ -293,6 +297,7 @@ impl Session {
             config_folder: None,
             config_folders_file: None,
             files_version: 0,
+            switcher_files: None,
             presentation: None,
             sound: crate::sound::Sound::default(),
             recorder: crate::recorder::Recorder::default(),

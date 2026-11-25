@@ -5316,3 +5316,39 @@ msgstr "Επεξεργασία συνδέσμου"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Κοινοποίηση"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Εμφάνιση μόνο υπαρχόντων"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Εμφάνιση συνημμένων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Γρήγορη εναλλαγή"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Εμφάνιση μόνο υπαρχόντων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Εμφάνιση συνημμένων"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Μόνο τα αρχεία της κρύπτης: όχι τα ονόματα συνδέσμων που δεν έχουν ακόμη σημείωση"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Εικόνες, PDF, ήχος και βίντεο εκτός από τις σημειώσεις, τους καμβάδες και τις βάσεις"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Δεν έχει δημιουργηθεί ακόμη"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Ρυθμίσεις › Γρήγορη εναλλαγή"

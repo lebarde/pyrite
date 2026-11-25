@@ -5315,3 +5315,39 @@ msgstr "Redaguoti nuorodą"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Bendrinti"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Rodyti tik esamus"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Rodyti priedus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Greitasis perjungiklis"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Rodyti tik esamus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Rodyti priedus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Tik saugyklos failai: ne nuorodų vardai, kurie dar neturi užrašo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Paveikslai, PDF, garsas ir vaizdo įrašai šalia užrašų, drobių ir bazių"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Dar nesukurta"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Nustatymai › Greitasis perjungiklis"

@@ -96,6 +96,8 @@ Bookmarks|Navigation|Show Bookmarks|workspace.showBookmarks
 Bookmarks|Navigation|Open Bookmark|bookmark.open
 Navigation|Notes|Open Random Note|nav.openRandomNote
 Search|Quick Switcher|Open Quick Switcher|nav.quickSwitcher
+Search|Quick Switcher|Show Existing Only|switcher.setExistingOnly
+Search|Quick Switcher|Show Attachments|switcher.setShowAttachments
 Search|Vault|Search in Vault|search.global
 Search|In File|Find|find.find
 Search|In File|Replace|find.replace

@@ -227,3 +227,34 @@ fn a_note_is_shared_as_its_name_and_text() {
     assert_eq!(long["cut"], true);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The Quick Switcher's options, as Obsidian's (#35, M16): the attachments show with the notes
+/// (Show attachments, on), the canvases and bases always; the names links give that no note has
+/// come after them (Show existing only, off), not a missing picture.
+#[test]
+fn the_quick_switcher_lists_attachments_and_names_not_created() {
+    let (dir, mut s) = temp_vault("files-switcher-options");
+    write(&dir, "Plan.md", "[[Planning]] [[Draft/Plane]] ![[plant.png]]");
+    write(&dir, "Plan board.canvas", "{}");
+    write(&dir, "pictures/plan.png", "");
+    write(&dir, "plan.zip", "");
+    refresh(&mut s);
+    let list = |s: &mut Session, key: &str| -> Vec<String> {
+        let r = s.run("nav.quickSwitcher", &json!({"query": "plan"})).unwrap();
+        r[key].as_array().unwrap().iter().map(|v| v.as_str().unwrap().to_string()).collect()
+    };
+    assert_eq!(list(&mut s, "notes"), ["Plan.md", "pictures/plan.png", "Plan board.canvas"]);
+    assert_eq!(list(&mut s, "unresolved"), ["Draft/Plane", "Planning"]);
+
+    s.run("switcher.setShowAttachments", &json!({"value": false})).unwrap();
+    s.run("switcher.setExistingOnly", &json!({})).unwrap();
+    assert_eq!(list(&mut s, "notes"), ["Plan.md", "Plan board.canvas"]);
+    assert!(list(&mut s, "unresolved").is_empty());
+    let saved = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
+    assert!(saved.contains("\"switcherExistingOnly\": true") && saved.contains("\"switcherAttachments\": false"));
+
+    // A file added by a command is listed at once.
+    s.run("switcher.setShowAttachments", &json!({"value": true})).unwrap();
+    s.run("file.duplicate", &json!({"path": "pictures/plan.png"})).unwrap();
+    assert!(list(&mut s, "notes").contains(&"pictures/plan 1.png".to_string()), "{:?}", list(&mut s, "notes"));
+}

@@ -104,15 +104,21 @@ impl App {
                                 field.request_focus();
                             }
                             let searching = !dialog.query.trim().is_empty();
-                            for (i, sec) in sections.iter().enumerate() {
-                                let label = tr(at(sec, "label").as_str().unwrap_or(""));
-                                if ui.selectable_label(!searching && i == dialog.section, label).clicked() {
-                                    dialog.section = i;
-                                    dialog.query.clear();
-                                    dialog.dragging = None;
-                                    dialog.hotkeys.stop();
+                            // They scroll when the window is shorter than their list: they don't
+                            // hold its height.
+                            let list =
+                                egui::ScrollArea::vertical().id_salt("settings-sections").auto_shrink([false, false]);
+                            crate::kinetic::show(ui, list, |ui| {
+                                for (i, sec) in sections.iter().enumerate() {
+                                    let label = tr(at(sec, "label").as_str().unwrap_or(""));
+                                    if ui.selectable_label(!searching && i == dialog.section, label).clicked() {
+                                        dialog.section = i;
+                                        dialog.query.clear();
+                                        dialog.dragging = None;
+                                        dialog.hotkeys.stop();
+                                    }
                                 }
-                            }
+                            });
                         });
                         ui.separator();
                         // The settings take what the sections leave of the width, as it is resized,

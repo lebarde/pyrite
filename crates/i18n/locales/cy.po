@@ -5332,3 +5332,39 @@ msgstr "Golygu'r ddolen"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Rhannu"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Dangos y rhai sy'n bodoli yn unig"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Dangos atodiadau"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Newidiwr cyflym"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Dangos y rhai sy'n bodoli yn unig"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Dangos atodiadau"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Ffeiliau'r gladdgell yn unig: nid yr enwau a rydd dolenni nad oes nodyn iddynt eto"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Lluniau, PDFs, sain a fideo yn ogystal â'r nodiadau, y cynfasau a'r basau"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Heb ei greu eto"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Gosodiadau › Newidiwr cyflym"

@@ -20,8 +20,9 @@ pub(crate) const PALETTE_PAGE: usize = 8;
 pub(crate) struct Palette {
     /// The Quick Switcher (notes) instead of the commands.
     pub(crate) notes: bool,
-    /// The notes matching `query`, read once per query.
-    pub(crate) found: Option<(String, Vec<String>)>,
+    /// The Quick Switcher's files matching `query`, read once per query, and the names links
+    /// give that no note has.
+    pub(crate) found: Option<(String, Vec<String>, Vec<String>)>,
     pub(crate) query: String,
     pub(crate) selected: usize,
     /// Scroll the selected row into view at the next frame.
@@ -127,6 +128,19 @@ impl Item {
             params: false,
             enabled: true,
         }
+    }
+}
+
+/// The icon of a Quick Switcher's row, by its file's kind.
+fn file_icon(name: &str) -> &'static str {
+    match pyrite_engine::model::split_extension(name).1.to_ascii_lowercase().as_str() {
+        "md" => "file-text",
+        "canvas" => "canvas",
+        "base" => "base",
+        "png" | "jpg" | "jpeg" | "gif" | "webp" | "bmp" | "svg" => "image",
+        "mp3" | "wav" | "ogg" | "m4a" | "flac" => "music",
+        "mp4" | "webm" | "mov" | "mkv" => "film",
+        _ => "file-text",
     }
 }
 
@@ -444,22 +458,18 @@ impl App {
 
     /// The Quick Switcher's rows: the vault's notes, asked once per query.
     fn palette_notes(&mut self, pal: &mut Palette, q: &str) -> Vec<Item> {
-        if pal.found.as_ref().is_none_or(|(fq, _)| fq.as_str() != q) {
-            let found = if self.session.vault_root.is_some() {
-                self.session
-                    .run("nav.quickSwitcher", &json!({"query": q}))
-                    .ok()
-                    .and_then(|v| v.get("notes").and_then(|n| n.as_array()).cloned())
-                    .into_iter()
-                    .flatten()
-                    .filter_map(|v| v.as_str().map(str::to_string))
-                    .collect()
-            } else {
-                Vec::new()
+        if pal.found.as_ref().is_none_or(|(fq, _, _)| fq.as_str() != q) {
+            let answer = match self.session.vault_root {
+                Some(_) => self.session.run("nav.quickSwitcher", &json!({"query": q})).ok(),
+                None => None,
             };
-            pal.found = Some((q.to_string(), found));
+            let list = |key: &str| -> Vec<String> {
+                let values = answer.as_ref().and_then(|v| v.get(key)).and_then(Value::as_array);
+                values.into_iter().flatten().filter_map(|v| v.as_str().map(str::to_string)).collect()
+            };
+            pal.found = Some((q.to_string(), list("notes"), list("unresolved")));
         }
-        let notes = pal.found.as_ref().map_or(&[][..], |(_, f)| f.as_slice());
+        let (notes, missing) = pal.found.as_ref().map_or((&[][..], &[][..]), |(_, f, m)| (f.as_slice(), m.as_slice()));
         let mut items: Vec<Item> = notes
             .iter()
             .map(|path| {
@@ -467,15 +477,26 @@ impl App {
                 Item {
                     label: name.strip_suffix(".md").unwrap_or(name).to_string(),
                     location: folder.to_string(),
-                    ..Item::new("file-text", Pick::Note(path.clone()))
+                    ..Item::new(file_icon(name), Pick::Note(path.clone()))
                 }
             })
             .collect();
+        // The names links give that no note has (Show existing only off): picked, created.
+        items.extend(missing.iter().map(|name| {
+            let (folder, base) = pyrite_engine::model::split_folder(name);
+            Item {
+                label: base.to_string(),
+                location: folder.trim_end_matches('/').to_string(),
+                shortcut: tr("Not created yet").to_string(),
+                ..Item::new("new", Pick::Create(name.clone()))
+            }
+        }));
         // A name no note has yet: a last row creates it, as Obsidian's "create" (the only row,
         // Enter creates it).
         let typed = pal.query.trim().trim_matches('/');
         let exists = |i: &Item| match &i.pick {
             Pick::Note(path) => path.strip_suffix(".md").unwrap_or(path).eq_ignore_ascii_case(typed),
+            Pick::Create(name) => name.eq_ignore_ascii_case(typed),
             _ => false,
         };
         if !typed.is_empty()

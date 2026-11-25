@@ -5323,3 +5323,39 @@ msgstr "Editja l-link"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Aqsam"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Uri biss dawk eżistenti"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Uri l-annessi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Qalbien malajr"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Uri biss dawk eżistenti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Uri l-annessi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Il-fajls tal-kaxxa biss: mhux l-ismijiet mil-links li għad m'għandhomx nota"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Stampi, PDFs, ħoss u vidjo flimkien man-noti, il-kanvases u l-bażijiet"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Għadha ma nħolqitx"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Settings › Qalbien malajr"

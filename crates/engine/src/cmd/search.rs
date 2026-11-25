@@ -600,10 +600,18 @@ fn search_tags(s: &mut Session, v: Tags) -> CmdResult {
     }
 }
 
-/// The notes for the Quick Switcher, best fuzzy match first (the name counts more than the path).
+/// The files for the Quick Switcher, best fuzzy match first (the name counts more than the
+/// path): the notes, the canvases and bases, the attachments (Show attachments); then the names
+/// links give that no note has (unless Show existing only).
 fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
     let query = v.query.as_deref().unwrap_or("").trim().to_string();
-    let notes = vault_notes(s);
+    let mut notes = vault_notes(s);
+    let attachments = s.options.switcher_attachments;
+    notes.extend(
+        switcher_files(s)
+            .into_iter()
+            .filter(|f| attachments || matches!(pyrite_model::split_extension(f.file_name()).1, "canvas" | "base")),
+    );
     let fuzzy = crate::fuzzy::Query::new(&query);
     let mut found: Vec<(i32, &VaultPath)> = notes
         .iter()
@@ -622,9 +630,45 @@ fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
             .then_with(|| a.1.as_str().cmp(b.1.as_str()))
     });
     let filtered: Vec<String> = found.iter().map(|(_, p)| p.as_str().to_string()).collect();
+    // The notes links name that don't exist yet (not a missing picture an embed names).
+    let mut missing: Vec<(i32, &str)> = if s.options.switcher_existing_only || s.vault_root.is_none() {
+        Vec::new()
+    } else {
+        s.graph
+            .unresolved()
+            .into_iter()
+            .filter(|k| !crate::cmd::explorer::known_type(k))
+            .filter_map(|k| fuzzy.score_named(pyrite_model::split_folder(k).1, k).map(|sc| (sc, k)))
+            .collect()
+    };
+    missing.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(b.1)));
+    let unresolved: Vec<&str> = missing.into_iter().map(|(_, k)| k).collect();
     Ok(json!({
         "query": query,
         "count": filtered.len(),
         "notes": filtered,
+        "unresolved": unresolved,
     }))
+}
+
+/// The vault's files other than notes that the Quick Switcher may list: those of the kinds the
+/// explorer shows (canvases, bases, pictures, PDFs, sound, video, the formats Pyrite opens).
+/// Read again only when the vault's files changed.
+fn switcher_files(s: &mut Session) -> Vec<VaultPath> {
+    let Some(root) = s.vault_root.clone() else { return Vec::new() };
+    if let Some((version, files)) = &s.switcher_files
+        && *version == s.files_version
+    {
+        return files.clone();
+    }
+    let files: Vec<VaultPath> = io::scan_vault(&s.access, &root)
+        .map(|tree| {
+            tree.notes()
+                .filter(|p| !p.is_markdown() && crate::cmd::explorer::known_type(p.file_name()))
+                .cloned()
+                .collect()
+        })
+        .unwrap_or_default();
+    s.switcher_files = Some((s.files_version, files.clone()));
+    files
 }

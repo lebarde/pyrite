@@ -5311,3 +5311,39 @@ msgstr "Hivatkozás szerkesztése"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Megosztás"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Csak a létezők mutatása"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Mellékletek mutatása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Gyorsváltó"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Csak a létezők mutatása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Mellékletek mutatása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Csak a széf fájljai: nem a hivatkozások nevei, amelyekhez még nincs jegyzet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Képek, PDF-ek, hang és videó a jegyzetek, vásznak és bázisok mellett"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Még nincs létrehozva"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Beállítások › Gyorsváltó"

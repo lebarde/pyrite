@@ -5313,3 +5313,39 @@ msgstr "Muokkaa linkkiä"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Jaa"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Näytä vain olemassa olevat"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Näytä liitteet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Pikavalitsin"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Näytä vain olemassa olevat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Näytä liitteet"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Vain holvin tiedostot: ei linkkien nimiä, joilla ei vielä ole muistiinpanoa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Kuvat, PDF:t, ääni ja video muistiinpanojen, kanvaasien ja kantojen lisäksi"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Ei vielä luotu"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Asetukset › Pikavalitsin"

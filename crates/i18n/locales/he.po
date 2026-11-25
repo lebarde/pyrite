@@ -5300,3 +5300,39 @@ msgstr "עריכת הקישור"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "שיתוף"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "הצג קיימים בלבד"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "הצג קבצים מצורפים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "מחליף מהיר"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "הצג קיימים בלבד"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "הצג קבצים מצורפים"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "קובצי הכספת בלבד: לא שמות מקישורים שעדיין אין להם פתק"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "תמונות, קובצי PDF, שמע ווידאו בנוסף לפתקים, לקנבסים ולבסיסים"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "טרם נוצר"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "הגדרות › מחליף מהיר"

@@ -5303,3 +5303,39 @@ msgstr "Edit tautan"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Bagikan"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Tampilkan yang ada saja"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Tampilkan lampiran"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Pengalih cepat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Tampilkan yang ada saja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Tampilkan lampiran"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Hanya berkas brankas: bukan nama dari tautan yang belum punya catatan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Gambar, PDF, suara, dan video selain catatan, kanvas, dan basis"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Belum dibuat"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Pengaturan › Pengalih cepat"

@@ -5313,3 +5313,39 @@ msgstr "Змінити посилання"
 #: crates/engine/src/cmd/file.rs
 msgid "Share"
 msgstr "Поділитися"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Existing Only"
+msgstr "Показувати лише наявні"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Show Attachments"
+msgstr "Показувати вкладення"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Quick switcher"
+msgstr "Швидкий перехід"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show existing only"
+msgstr "Показувати лише наявні"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Show attachments"
+msgstr "Показувати вкладення"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Only the vault's files: not the names links give that no note has yet"
+msgstr "Лише файли сховища: не імена з посилань, для яких ще немає нотатки"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Pictures, PDFs, sound and video besides the notes, canvases and bases"
+msgstr "Зображення, PDF, звук і відео окрім нотаток, полотен і баз"
+
+#: crates/ui/src/palette.rs
+msgid "Not created yet"
+msgstr "Ще не створено"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Settings › Quick Switcher"
+msgstr "Налаштування › Швидкий перехід"

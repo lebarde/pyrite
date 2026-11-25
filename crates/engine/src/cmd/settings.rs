@@ -243,6 +243,10 @@ pub fn describe(s: &Session) -> Value {
             text("uniqueFolder", "New file location", "The folder they go in; empty: the vault's root", &o.unique_folder, "tools.setUniqueNote", "folder", "Inbox"),
             text("uniqueTemplate", "Template file location", "The note a new one starts from; empty: none", &o.unique_template, "tools.setUniqueNote", "template", "Templates/Unique"),
         ]},
+        {"id": "switcher", "label": "Quick switcher", "settings": [
+            {"id": "existingOnly", "label": "Show existing only", "doc": "Only the vault's files: not the names links give that no note has yet", "kind": "toggle", "value": o.switcher_existing_only, "command": "switcher.setExistingOnly", "param": "value"},
+            {"id": "showAttachments", "label": "Show attachments", "doc": "Pictures, PDFs, sound and video besides the notes, canvases and bases", "kind": "toggle", "value": o.switcher_attachments, "command": "switcher.setShowAttachments", "param": "value"},
+        ]},
         {"id": "composer", "label": "Note composer", "settings": [
             choice("mergeAt", "Text position when merging", "Where a merged note's text goes in the note it merges into", o.merge_at.as_str(), "composer.setOptions", merge_places),
             choice("afterExtract", "Text after extraction", "What takes the place of the text extracted to a new note", o.extract_leaves.as_str(), "composer.setOptions", extract_leaves),

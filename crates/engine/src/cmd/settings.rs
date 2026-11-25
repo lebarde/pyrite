@@ -49,7 +49,8 @@ fn choice(
 ///   means);
 /// - `color`: `value` is `#rrggbb` (or null: the theme's own), set with `{param: colour}`, reset
 ///   with `{}`;
-/// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`);
+/// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`; `confirm`:
+///   what the button says after a first click, which only arms it: a second one runs it);
 /// - `hotkeys`: no value: the list of [`Session::hotkeys`], changed with `hotkeys.set`.
 ///
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
@@ -254,6 +255,8 @@ pub fn describe(s: &Session) -> Value {
         {"id": "recovery", "label": "File recovery", "settings": [
             {"id": "snapshotMinutes", "label": "Snapshot interval", "doc": "Minutes between two snapshots of a note as it is saved (0: at every save); Open Local History lists them", "kind": "number", "value": o.snapshot_minutes, "min": 0, "max": crate::options::MAX_SNAPSHOT_MINUTES, "unit": "min", "command": "recovery.setInterval", "param": "minutes"},
             {"id": "snapshotDays", "label": "History length", "doc": "Days a snapshot is kept", "kind": "number", "value": o.snapshot_days, "min": 1, "max": crate::options::MAX_SNAPSHOT_DAYS, "unit": "days", "command": "recovery.setKeepDays", "param": "days"},
+            {"id": "snapshots", "label": "Snapshots", "kind": "actions", "doc": "The open note's snapshots, to see or put back", "actions": [{"label": "View", "command": "recovery.list", "enabled": s.snapshots.is_some() && s.tab.path.is_some()}]},
+            {"id": "clearHistory", "label": "Clear history", "kind": "actions", "doc": "Delete the snapshots of every note of the vault", "actions": [{"label": "Clear", "command": "recovery.clear", "confirm": "Click again to clear", "enabled": s.snapshots.is_some()}]},
         ]},
         {"id": "graph", "label": "Graph", "settings": [
             {"id": "localGraphDepth", "label": "Local graph depth", "doc": "How many links away from the open note the graph button reaches", "kind": "number", "value": o.local_graph_depth, "min": 1, "max": crate::graph_view::MAX_DEPTH, "command": "graph.setLocalDepth", "param": "depth"},

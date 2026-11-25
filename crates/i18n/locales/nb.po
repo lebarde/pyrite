@@ -5345,3 +5345,31 @@ msgstr "Innstillinger › Hurtigvelger"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Bytt visning"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Tøm historikk"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Tøm historikk"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Øyeblikksbilder"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Vis"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Klikk igjen for å tømme"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Øyeblikksbildene av det åpne notatet, til visning eller gjenoppretting"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Slett øyeblikksbildene av alle notatene i hvelvet"

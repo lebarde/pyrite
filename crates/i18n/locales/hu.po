@@ -5351,3 +5351,31 @@ msgstr "Beállítások › Gyorsváltó"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Nézet váltása"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Előzmények törlése"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Előzmények törlése"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Pillanatképek"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Megtekintés"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Kattintson újra a törléshez"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "A nyitott jegyzet pillanatképei, megtekintéshez vagy visszaállításhoz"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "A széf összes jegyzetének pillanatképeit törli"

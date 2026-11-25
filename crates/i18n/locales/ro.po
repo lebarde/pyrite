@@ -5355,3 +5355,31 @@ msgstr "Setări › Comutator rapid"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Schimbă vizualizarea"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Șterge istoricul"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Șterge istoricul"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Instantanee"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Vezi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Faceți clic din nou pentru a șterge"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Instantaneele notei deschise, pentru vizualizare sau restaurare"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Șterge instantaneele tuturor notelor din seif"

@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | File recovery as Obsidian's settings (#35, M33): Snapshots › View opens the open note's local history; Clear history deletes the snapshots of the vault's notes (`recovery.clear`), its button asking for a second click first ("Click again to clear"), another vault's history staying |
 | 2026-11-25 | The status bar's view is Obsidian's editing status (#35, M27): a click on it lists Live Preview, Source and Reading, the one shown checked, and shows the one picked |
 | 2026-11-25 | The Quick Switcher's options, as Obsidian's (#35, M16: Settings › Quick switcher): it lists the canvases and bases besides the notes, and the attachments (pictures, PDFs, sound, video) with Show attachments (on); with Show existing only off (the default), the names links give that no note has come last, "Not created yet": picked, the note is made |
 | 2026-11-25 | Deleted files on a phone, as Obsidian's (#35, M39): Android offers the vault's .trash folder and Delete for good only, having no system trash an app reaches; a vault set to the system's trash on a computer deletes into its .trash there (it refused), and the setting says so |

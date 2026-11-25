@@ -27,6 +27,8 @@ pub struct Dialog {
     focus_query: bool,
     /// A list of commands being added to: its setting and what the filter field holds.
     adding: Option<(String, String)>,
+    /// An action that asks for a second click (Clear history): its command, clicked once.
+    armed: Option<String>,
 }
 
 impl Dialog {
@@ -237,11 +239,23 @@ fn setting(
                 // Right to left: the first action at the left, as read.
                 for action in at(set, "actions").as_array().into_iter().flatten().rev() {
                     let enabled = at(action, "enabled").as_bool() == Some(true);
-                    let button = egui::Button::new(tr(at(action, "label").as_str().unwrap_or("")))
-                        .stroke(ui.visuals().widgets.noninteractive.bg_stroke);
+                    let command = at(action, "command").as_str().unwrap_or("").to_string();
+                    // One that can't be undone asks for a second click, its button saying so.
+                    let confirm = at(action, "confirm").as_str();
+                    let armed = confirm.is_some() && dialog.armed.as_deref() == Some(command.as_str());
+                    let label = match confirm {
+                        Some(text) if armed => text,
+                        _ => at(action, "label").as_str().unwrap_or(""),
+                    };
+                    let button = egui::Button::new(tr(label)).stroke(ui.visuals().widgets.noninteractive.bg_stroke);
                     if ui.add_enabled(enabled, button).clicked() {
+                        if confirm.is_some() && !armed {
+                            dialog.armed = Some(command);
+                            continue;
+                        }
+                        dialog.armed = None;
                         let params = at(action, "params").as_object().map_or_else(|| json!({}), |p| json!(p));
-                        runs.push((at(action, "command").as_str().unwrap_or("").to_string(), params));
+                        runs.push((command, params));
                     }
                 }
             }

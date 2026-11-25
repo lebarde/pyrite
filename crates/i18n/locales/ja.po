@@ -5331,3 +5331,31 @@ msgstr "設定 › クイックスイッチャー"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "表示を切り替える"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "履歴を消去"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "履歴を消去"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "スナップショット"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "表示"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "もう一度クリックすると消去"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "開いているノートのスナップショットを表示・復元"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "保管庫のすべてのノートのスナップショットを削除"

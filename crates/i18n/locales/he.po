@@ -5340,3 +5340,31 @@ msgstr "הגדרות › מחליף מהיר"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "שינוי התצוגה"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "ניקוי היסטוריה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "ניקוי היסטוריה"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "תמונות מצב"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "הצג"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "לחצו שוב לניקוי"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "תמונות המצב של הפתק הפתוח, לצפייה או לשחזור"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "מחיקת תמונות המצב של כל פתקי הכספת"

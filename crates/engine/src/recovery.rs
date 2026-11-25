@@ -133,6 +133,30 @@ pub(crate) fn saved(s: &Session, file: &Path) {
     }
 }
 
+/// Delete the snapshots of the files under `under` (a vault's folder), or of every file: how
+/// many files' histories went. Obsidian's Clear history.
+pub fn clear(s: &Session, under: Option<&Path>) -> Result<usize, CmdError> {
+    let Some(root) = s.snapshots.as_ref() else { return Ok(0) };
+    if !io::is_folder(&s.access, root) {
+        return Ok(0);
+    }
+    let mut cleared = 0;
+    for (_, dir) in io::list_folders(&s.access, root)? {
+        let file = io::read_text(&s.access, &dir.join(PATH_FILE), 64 * 1024).map(PathBuf::from);
+        // A folder that doesn't say whose it is goes only when every history goes.
+        let mine = match (under, &file) {
+            (None, _) => true,
+            (Some(under), Ok(file)) => file.starts_with(under),
+            (Some(_), Err(_)) => false,
+        };
+        if mine {
+            io::delete_path(&s.access, &dir)?;
+            cleared += 1;
+        }
+    }
+    Ok(cleared)
+}
+
 /// A file moved: its snapshots follow it.
 pub(crate) fn moved(s: &Session, from: &Path, to: &Path) {
     let (Some(a), Some(b)) = (dir_of(s, from), dir_of(s, to)) else { return };
@@ -158,6 +182,20 @@ mod tests {
         s.run("vault.open", &json!({"path": dir.join("vault").to_str().unwrap()})).unwrap();
         s.run("file.open", &json!({"path": "A.md"})).unwrap();
         (dir, s)
+    }
+
+    /// Clear history (#35, M33): the vault's notes' snapshots go, another vault's stay.
+    #[test]
+    fn clear_history_deletes_the_vaults_snapshots_only() {
+        let (dir, mut s) = setup("clear");
+        s.run("recovery.snapshot", &json!({})).unwrap();
+        let elsewhere = dir.join("other/B.md");
+        assert!(super::take(&s, &elsewhere, "b", true).is_some());
+        let r = s.run("recovery.clear", &json!({})).unwrap();
+        assert_eq!(r["cleared"], json!(1));
+        assert_eq!(s.run("recovery.list", &json!({})).unwrap()["snapshots"], json!([]));
+        assert_eq!(super::list(&s, &elsewhere).len(), 1);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// Gap #21: saves leave snapshots (one per interval, none for the same text); any of them

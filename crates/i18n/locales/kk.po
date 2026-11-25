@@ -5348,3 +5348,31 @@ msgstr "Баптаулар › Жылдам ауыстырғыш"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Көріністі өзгерту"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Тарихты тазалау"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Тарихты тазалау"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Суреттер"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Көру"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Тазалау үшін қайта басыңыз"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Ашық жазбаның суреттері: көру немесе қалпына келтіру үшін"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Қойманың барлық жазбаларының суреттерін жою"

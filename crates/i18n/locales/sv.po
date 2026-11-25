@@ -5350,3 +5350,31 @@ msgstr "Inställningar › Snabbväljare"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Byt vy"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Rensa historik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Rensa historik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Ögonblicksbilder"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Visa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Klicka igen för att rensa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Den öppna anteckningens ögonblicksbilder, att visa eller återställa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Radera ögonblicksbilderna av alla anteckningar i valvet"

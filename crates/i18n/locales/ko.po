@@ -5330,3 +5330,31 @@ msgstr "설정 › 빠른 전환기"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "보기 변경"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "기록 지우기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "기록 지우기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "스냅샷"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "보기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "지우려면 다시 클릭"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "열린 노트의 스냅샷: 보거나 되돌리기"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "보관소의 모든 노트 스냅샷 삭제"

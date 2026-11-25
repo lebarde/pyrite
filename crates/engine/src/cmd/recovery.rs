@@ -68,6 +68,10 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("of the open note, whatever the interval")
             .when(keeps)
             .keeps_document(),
+        CommandSpec::new("recovery.clear", "Clear History", "Settings › File recovery", clear)
+            .note("deletes the snapshots of the open vault's notes (without a vault: every snapshot); answers how many notes' histories went")
+            .when(keeps)
+            .keeps_document(),
         CommandSpec::new("recovery.setInterval", "Snapshot Interval", "Settings › File recovery", set_interval)
             .example(r#"{"minutes": 5}"#)
             .keeps_document(),
@@ -118,6 +122,11 @@ fn restore(s: &mut Session, v: Id) -> CmdResult {
     s.tab.doc.title = title;
     s.clamp_selection();
     Ok(json!({"restored": v.id}))
+}
+
+fn clear(s: &mut Session, _: NoParams) -> CmdResult {
+    let vault = s.vault_root.clone();
+    Ok(json!({"cleared": recovery::clear(s, vault.as_deref())?}))
 }
 
 fn snapshot(s: &mut Session, _: NoParams) -> CmdResult {

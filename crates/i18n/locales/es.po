@@ -5449,3 +5449,31 @@ msgstr "Ajustes › Selector rápido"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Cambiar la vista"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Borrar historial"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Borrar historial"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Instantáneas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Ver"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Haz clic de nuevo para borrar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Las instantáneas de la nota abierta, para verlas o recuperarlas"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Eliminar las instantáneas de todas las notas de la bóveda"

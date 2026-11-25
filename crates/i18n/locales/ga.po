@@ -5369,3 +5369,31 @@ msgstr "Socruithe › Malartóir tapa"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Athraigh an t-amharc"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Glan an stair"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Glan an stair"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Grianghraif"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Féach"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Cliceáil arís chun glanadh"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Grianghraif an nóta oscailte, le feiceáil nó le hathchur"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Scrios grianghraif gach nóta sa chruinneachán"

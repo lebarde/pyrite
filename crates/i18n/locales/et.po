@@ -5346,3 +5346,31 @@ msgstr "Sätted › Kiirvahetaja"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Muuda vaadet"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Tühjenda ajalugu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Tühjenda ajalugu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Hetktõmmised"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Vaata"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Tühjendamiseks klõpsake uuesti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Avatud märkme hetktõmmised vaatamiseks või taastamiseks"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Kustuta hoidla kõigi märkmete hetktõmmised"

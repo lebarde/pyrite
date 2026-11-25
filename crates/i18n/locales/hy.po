@@ -5350,3 +5350,31 @@ msgstr "Կարգավորումներ › Արագ փոխարկիչ"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Փոխել տեսքը"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Մաքրել պատմությունը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Մաքրել պատմությունը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Պատկերներ"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Դիտել"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Սեղմեք կրկին՝ մաքրելու համար"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Բաց նշման պատկերները՝ դիտելու կամ վերականգնելու համար"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Ջնջել պահոցի բոլոր նշումների պատկերները"

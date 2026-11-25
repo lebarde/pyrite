@@ -5351,3 +5351,31 @@ msgstr "Поставки › Брз избор"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Промени приказ"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Исчисти историја"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Исчисти историја"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Снимки"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Прикажи"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Кликнете повторно за бришење"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Снимките на отворената белешка, за преглед или враќање"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Избриши ги снимките на сите белешки од трезорот"

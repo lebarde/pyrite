@@ -44,7 +44,7 @@ Status: open unless said.
 | M29 | Fonts as ordered lists | Interface, text, monospace: a page each, the system's fonts, each name in its font | a menu | S | 3 |
 | M30 | Keychain (secrets) | Secrets (API keys) for plugins | absent (#14) | M | 3 |
 | M31 | Hotkey filters | Search, ⌨ (search by key), chips All / Assigned / Assigned by me / Unassigned | to check | S | 3 |
-| M33 | File recovery | 5 min / 7 days, [View], Clear history | check "clear" | S | 3 |
+| M33 | File recovery | 5 min / 7 days, [View], Clear history | done (2026-11-25): Settings › File recovery has Snapshots [View] (the open note's local history) and Clear history [Clear], which a second click confirms (`recovery.clear`: the open vault's notes' snapshots) | S | done |
 | M34 | Note composer template | `{{content}}`, `{{fromTitle}}`, `{{newTitle}}`, `{{date:…}}`; Confirm merge ✓ | template not done | S | 3 |
 | M35 | Manage vaults | Create: name + *Device storage* (recommended, seen by other apps) or *App storage*; open a folder as vault; set up Sync | done (2026-11-24): a vault in the device's storage is read once the access to all files is given, which Pyrite asks for (a window, then Android's setting); Manage vaults… › Create new vault…: a name, then Device storage (Documents, recommended; the access asked first) or App storage, the folder it makes said before Create; on a computer, in the folder the picker names (`vault.create`). Left: Sync's setup (no Sync) | M | done |
 | M36 | Empty tab | New note, New base, New canvas, "Go to file" | done (2026-11-22): on a touch screen, an empty tab offers a new note, a new base, a new canvas and Go to file, without shortcuts (a computer's: a new note, Go to file, Close, with them) | S | done |

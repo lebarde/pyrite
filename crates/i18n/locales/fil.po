@@ -5355,3 +5355,31 @@ msgstr "Mga setting › Quick switcher"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Palitan ang view"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "I-clear ang kasaysayan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "I-clear ang kasaysayan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Mga snapshot"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Tingnan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "I-click muli para i-clear"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Ang mga snapshot ng bukas na tala, para tingnan o ibalik"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Burahin ang mga snapshot ng lahat ng tala ng vault"

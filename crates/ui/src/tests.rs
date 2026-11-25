@@ -3294,6 +3294,27 @@ fn the_settings_are_searched_in_their_window() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Settings › File recovery › Clear history (#35, M33): the first click only arms the button,
+/// which says so; the second clears the vault's snapshots.
+#[test]
+fn clear_history_asks_for_a_second_click() {
+    let (dir, mut s) = vault("settings-clear-history");
+    s.snapshots = Some(dir.join(".cache/recovery"));
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("recovery.snapshot", &json!({})).unwrap();
+    let count = |h: &Harness<'static, App>| pyrite_engine::recovery::list(&h.state().session, &dir.join("A.md")).len();
+    let mut h = harness(s);
+    h.state_mut().run("workspace.searchSettings", json!({"query": "clear history"}));
+    h.run();
+    h.get_by_label("Clear").click();
+    h.run();
+    assert_eq!(count(&h), 1, "one click: nothing cleared yet");
+    h.get_by_label("Click again to clear").click();
+    h.run();
+    assert_eq!(count(&h), 0);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and
 /// the palette name them. Escape stops listening without closing the window; a key another
 /// command has is given only after asking.

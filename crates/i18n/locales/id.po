@@ -5343,3 +5343,31 @@ msgstr "Pengaturan › Pengalih cepat"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Ubah tampilan"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Hapus riwayat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Hapus riwayat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Cuplikan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Lihat"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Klik lagi untuk menghapus"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Cuplikan catatan yang terbuka, untuk dilihat atau dipulihkan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Hapus cuplikan semua catatan brankas"

@@ -5355,3 +5355,31 @@ msgstr "Nustatymai › Greitasis perjungiklis"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Keisti rodinį"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Išvalyti istoriją"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Išvalyti istoriją"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Momentinės kopijos"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Peržiūrėti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Spustelėkite dar kartą, kad išvalytumėte"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Atidaryto užrašo momentinės kopijos peržiūrai ar atkūrimui"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Ištrinti visų saugyklos užrašų momentines kopijas"

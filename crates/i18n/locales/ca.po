@@ -5352,3 +5352,31 @@ msgstr "Configuració › Selector ràpid"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Canvia la vista"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Esborra l'historial"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Esborra l'historial"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Instantànies"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Mostra"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Feu clic de nou per esborrar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Les instantànies de la nota oberta, per veure-les o recuperar-les"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Suprimeix les instantànies de totes les notes de la volta"

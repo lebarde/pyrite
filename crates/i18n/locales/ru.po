@@ -5355,3 +5355,31 @@ msgstr "Настройки › Быстрый переход"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Сменить вид"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Очистить историю"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Очистить историю"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Снимки"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Посмотреть"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Нажмите ещё раз, чтобы очистить"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Снимки открытой заметки: посмотреть или вернуть"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Удалить снимки всех заметок хранилища"

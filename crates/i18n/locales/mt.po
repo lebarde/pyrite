@@ -5363,3 +5363,31 @@ msgstr "Settings › Qalbien malajr"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Ibdel il-veduta"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Neħħi l-istorja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Neħħi l-istorja"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Ritratti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Ara"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Erġa' kklikkja biex tneħħi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "Ir-ritratti tan-nota miftuħa, biex tarahom jew tirrestawrahom"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "Ħassar ir-ritratti tan-noti kollha tal-kaxxa"

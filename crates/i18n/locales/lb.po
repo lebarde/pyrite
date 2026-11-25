@@ -5355,3 +5355,31 @@ msgstr "Astellungen › Séier Auswiel"
 #: crates/ui/src/frame.rs
 msgid "Change the view"
 msgstr "Usiicht wiesselen"
+
+#: crates/engine/src/cmd/recovery.rs
+msgid "Clear History"
+msgstr "Historique läschen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Clear history"
+msgstr "Historique läschen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Snapshots"
+msgstr "Momentopnamen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "View"
+msgstr "Weisen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Click again to clear"
+msgstr "Nach eng Kéier klicken fir ze läschen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "The open note's snapshots, to see or put back"
+msgstr "D'Momentopnamen vun der oppener Notiz, fir ze kucken oder zeréckzesetzen"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Delete the snapshots of every note of the vault"
+msgstr "D'Momentopnamen vun alle Notize vum Tresor läschen"

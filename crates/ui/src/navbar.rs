@@ -130,7 +130,7 @@ impl App {
             self.run(id, json!({}));
         }
         let mut chosen = None;
-        let items = self.session.appearance.ribbon_items.clone();
+        let items = pyrite_engine::plugins::ribbon(&self.session);
         crate::menu::show(egui::Popup::menu(&resp).open_memory(open), |ui| {
             for id in items.iter().map(String::as_str).chain(["workspace.openSettings"]) {
                 if crate::menu::command(ui, &mut self.look, &self.session, id, None) {

@@ -445,12 +445,21 @@ fn set_core_plugin(s: &mut Session, v: CorePluginSwitch) -> CmdResult {
     };
     let plugin = by_id(&id)
         .ok_or_else(|| CmdError::Params(format!("no core plugin `{}`", id.chars().take(60).collect::<String>())))?;
-    let on = v.on.unwrap_or(!is_on(s, plugin.id));
+    let was_on = is_on(s, plugin.id);
+    let on = v.on.unwrap_or(!was_on);
     let off = &mut s.options.disabled_plugins;
     off.retain(|d| d != plugin.id);
     if !on {
         off.push(plugin.id.to_string());
         off.sort();
+    }
+    // Turned on, it adds its ribbon button, as in Obsidian (the user may hide it again).
+    if on
+        && !was_on
+        && let Some(button) = crate::plugins::ribbon_button(plugin.id)
+        && !s.appearance.ribbon_items.iter().any(|b| b == button)
+    {
+        s.run("appearance.setRibbon", &json!({"button": button}))?;
     }
     done(s, json!({"plugin": plugin.id, "on": on}))
 }

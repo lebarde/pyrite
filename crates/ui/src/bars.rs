@@ -98,8 +98,11 @@ impl App {
         // The buttons the user keeps (`appearance.setRibbon`); the registry gives each its
         // `'static` id.
         let registry = self.session.registry();
-        let ids: Vec<&'static str> =
-            self.session.appearance.ribbon_items.iter().filter_map(|id| registry.get(id)).map(|spec| spec.id).collect();
+        let ids: Vec<&'static str> = pyrite_engine::plugins::ribbon(&self.session)
+            .iter()
+            .filter_map(|id| registry.get(id))
+            .map(|spec| spec.id)
+            .collect();
         ui.with_layout(egui::Layout::top_down(egui::Align::Center), |ui| {
             for id in &ids {
                 if *id == "graph.open" {

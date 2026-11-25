@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | A core plugin turned on adds its ribbon button, as in Obsidian (#35, M41): Bases, Templates, Random note, Unique note creator, Audio recorder, Workspaces and Slides; a plugin turned off takes its button out of the ribbon (and of ≡'s menu on a phone). Settings › Toolbars offers them all |
 | 2026-11-25 | Obsidian's last mobile commands (#35, M40): Focus on Editor gives the keyboard back to the note from a panel's field (on a phone its keyboard shows); Toggle Keyboard, on a phone only, shows its keyboard over the note or hides it |
 | 2026-11-25 | Note composer as Obsidian's (#35, M34): a template (Settings › Note composer › Template file location) receives the text extracted or merged, `{{content}}`, `{{fromTitle}}`, `{{newTitle}}` and the dates replaced; Confirm file merge (on) asks in the window before a note merges into another, saying it will be deleted |
 | 2026-11-25 | File recovery as Obsidian's settings (#35, M33): Snapshots › View opens the open note's local history; Clear history deletes the snapshots of the vault's notes (`recovery.clear`), its button asking for a second click first ("Click again to clear"), another vault's history staying |

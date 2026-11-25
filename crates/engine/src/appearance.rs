@@ -545,10 +545,22 @@ pub const RIBBON: &[&str] = &[
     "tools.openDailyNote",
     "canvas.new",
     "workspace.commandPalette",
+    // The buttons a core plugin adds when it is turned on (Obsidian's): not there at first.
+    "bases.new",
+    "tools.insertTemplate",
+    "nav.openRandomNote",
+    "tools.newUniqueNote",
+    "audio.toggleRecording",
+    "workspaces.load",
+    "slides.start",
 ];
 
+/// How many of [`RIBBON`]'s buttons the ribbon has at first; the others come with their core
+/// plugin, turned on ([`crate::plugins::ribbon_button`]).
+const RIBBON_AT_FIRST: usize = 8;
+
 fn default_ribbon() -> Vec<String> {
-    RIBBON.iter().map(|id| (*id).to_string()).collect()
+    RIBBON.iter().take(RIBBON_AT_FIRST).map(|id| (*id).to_string()).collect()
 }
 
 /// The buttons of `items` that are ribbon buttons, each once, in their order.

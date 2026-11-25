@@ -163,6 +163,26 @@ pub fn of_command(id: &str) -> Option<&'static CorePlugin> {
     CORE_PLUGINS.iter().find(|p| p.commands.iter().any(belongs))
 }
 
+/// The ribbon button a plugin adds when it is turned on, as Obsidian's: one of
+/// [`crate::appearance::RIBBON`].
+pub fn ribbon_button(id: &str) -> Option<&'static str> {
+    Some(match id {
+        "bases" => "bases.new",
+        "templates" => "tools.insertTemplate",
+        "random-note" => "nav.openRandomNote",
+        "unique-note" => "tools.newUniqueNote",
+        "audio-recorder" => "audio.toggleRecording",
+        "workspaces" => "workspaces.load",
+        "slides" => "slides.start",
+        _ => return None,
+    })
+}
+
+/// The ribbon's buttons as it shows them: those the user keeps, but a plugin's turned off.
+pub fn ribbon(s: &Session) -> Vec<String> {
+    s.appearance.ribbon_items.iter().filter(|id| !turned_off(s, id)).cloned().collect()
+}
+
 /// The plugin `id`.
 pub fn by_id(id: &str) -> Option<&'static CorePlugin> {
     CORE_PLUGINS.iter().find(|p| p.id == id)

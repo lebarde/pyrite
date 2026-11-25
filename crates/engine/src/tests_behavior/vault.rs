@@ -1065,7 +1065,10 @@ fn the_sandbox_vault_opens_with_its_sample_notes() {
 fn the_ribbon_is_shown_hidden_and_its_buttons_chosen() {
     let (dir, mut s) = temp_vault("ribbon");
     let r = s.run("appearance.setRibbon", &json!({})).unwrap();
-    assert_eq!((&r["visible"], &r["items"]), (&json!(true), &r["all"]));
+    assert_eq!(r["visible"], json!(true));
+    // At first, the buttons that aren't a plugin's own (those come with their plugin, M41).
+    assert_eq!(r["items"].as_array().map(Vec::len), Some(8));
+    assert!(r["all"].as_array().unwrap().contains(&json!("slides.start")));
     s.run("appearance.setRibbon", &json!({"button": "edit.undo", "shown": false})).unwrap();
     s.run("appearance.setRibbon", &json!({"button": "file.new", "shown": false})).unwrap();
     assert_eq!(s.appearance.ribbon_items.first().map(String::as_str), Some("edit.redo"));
@@ -1278,5 +1281,26 @@ fn a_new_vault_is_made_where_asked_and_opened() {
     let mut made_now: Vec<_> = std::fs::read_dir(&parent).unwrap().map(|e| e.unwrap().file_name()).collect();
     made_now.sort();
     assert_eq!(made_now, ["Projets"], "nothing else made");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A core plugin turned on adds its ribbon button, as Obsidian's (#35, M41); turned off, the
+/// button leaves the ribbon, and comes back with it.
+#[test]
+fn a_plugin_turned_on_adds_its_ribbon_button() {
+    let (dir, mut s) = temp_vault("ribbon-plugins");
+    assert!(!s.appearance.ribbon_items.iter().any(|b| b == "nav.openRandomNote"));
+    s.run("plugins.setCorePlugin", &json!({"plugin": "random-note", "on": false})).unwrap();
+    s.run("plugins.setCorePlugin", &json!({"plugin": "random-note", "on": true})).unwrap();
+    assert_eq!(s.appearance.ribbon_items.last().map(String::as_str), Some("nav.openRandomNote"));
+    // Off: not in the ribbon shown, kept in the user's list.
+    s.run("plugins.setCorePlugin", &json!({"plugin": "random-note", "on": false})).unwrap();
+    assert!(!crate::plugins::ribbon(&s).iter().any(|b| b == "nav.openRandomNote"));
+    s.run("plugins.setCorePlugin", &json!({"plugin": "random-note", "on": true})).unwrap();
+    assert_eq!(s.appearance.ribbon_items.iter().filter(|b| *b == "nav.openRandomNote").count(), 1);
+    // Turned on while already on: nothing comes back that the user hid.
+    s.run("appearance.setRibbon", &json!({"button": "nav.openRandomNote", "shown": false})).unwrap();
+    s.run("plugins.setCorePlugin", &json!({"plugin": "random-note", "on": true})).unwrap();
+    assert!(!s.appearance.ribbon_items.iter().any(|b| b == "nav.openRandomNote"));
     let _ = std::fs::remove_dir_all(&dir);
 }

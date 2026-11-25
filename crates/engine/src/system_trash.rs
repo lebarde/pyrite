@@ -6,16 +6,19 @@
 //! when, so the desktop's file manager can put it back. macOS's trash is `~/.Trash`: the file is
 //! moved there (the Finder lists it; Put Back, which needs the Finder's own records, doesn't know
 //! it). Windows' Recycle Bin is reached only through the system's API, which Pyrite doesn't
-//! bind: there the setting is refused.
+//! bind: there the setting is refused. Android and iOS have no trash an app moves files to:
+//! there the setting isn't offered (Obsidian's mobile app offers `.trash` and "for good"
+//! only), and a vault that chose it on a computer deletes into its `.trash`.
 
 use std::path::{Path, PathBuf};
 
 use crate::fsys as fs;
+use crate::options::DeletedLocation;
 use crate::{CmdError, FileAccess};
 
 /// The trash of the user's home, where this system has one Pyrite can use.
 pub fn home_trash() -> Option<PathBuf> {
-    if cfg!(any(target_arch = "wasm32", target_os = "windows")) {
+    if !supported() {
         return None;
     }
     let home = std::env::var_os("HOME").filter(|h| !h.is_empty()).map(PathBuf::from);
@@ -31,7 +34,16 @@ pub fn home_trash() -> Option<PathBuf> {
 
 /// Whether this platform has a trash Pyrite can move files to.
 pub fn supported() -> bool {
-    !cfg!(any(target_arch = "wasm32", target_os = "windows"))
+    !cfg!(any(target_arch = "wasm32", target_os = "windows", target_os = "android", target_os = "ios"))
+}
+
+/// Where a deleted file goes on this platform, by the setting: the vault's `.trash` for the
+/// system's trash where there is none (a vault set on a computer, opened on a phone).
+pub fn reachable(location: DeletedLocation) -> DeletedLocation {
+    match location {
+        DeletedLocation::System if !supported() => DeletedLocation::Vault,
+        other => other,
+    }
 }
 
 /// The most names tried in the trash before giving up (`name`, `name 1`, `name 2`…).

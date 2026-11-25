@@ -8,6 +8,7 @@ use std::path::{Path, PathBuf};
 use pyrite_model::Document;
 use serde_json::{Value, json};
 
+use crate::options::DeletedLocation;
 use crate::params::{FilePath, NoParams};
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
 
@@ -787,9 +788,9 @@ fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdEr
     if permanent {
         return Ok(Some(Bin::Gone));
     }
-    Ok(Some(match s.options.deleted_location {
-        crate::options::DeletedLocation::Permanent => Bin::Gone,
-        crate::options::DeletedLocation::System => match &s.system_trash {
+    Ok(Some(match crate::system_trash::reachable(s.options.deleted_location) {
+        DeletedLocation::Permanent => Bin::Gone,
+        DeletedLocation::System => match &s.system_trash {
             Some(t) => Bin::System(t.clone()),
             None => {
                 return Err(CmdError::Disabled(
@@ -797,7 +798,7 @@ fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdEr
                 ));
             }
         },
-        crate::options::DeletedLocation::Vault if s.vault_temporary => match &s.trash {
+        DeletedLocation::Vault if s.vault_temporary => match &s.trash {
             Some(t) => Bin::Folder(t.clone()),
             None => {
                 return Err(CmdError::Params(
@@ -805,7 +806,7 @@ fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdEr
                 ));
             }
         },
-        crate::options::DeletedLocation::Vault => Bin::Folder(root.join(".trash")),
+        DeletedLocation::Vault => Bin::Folder(root.join(".trash")),
     }))
 }
 

@@ -5507,3 +5507,19 @@ msgstr "Prelazak preko veze ovdje prikazuje pregled samo dok je Ctrl (⌘ na Mac
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Postavke › Pregled stranice"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Upozorenje na spor početak"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Upozorenje na spor početak"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Kad pokretanje traje duže od 3 sekunde, statusna traka kaže koliko"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite se pokretao {seconds} s"

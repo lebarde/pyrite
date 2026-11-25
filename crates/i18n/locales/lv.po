@@ -5506,3 +5506,19 @@ msgstr "Uzvirzot uz saites šeit, priekšskatījums tiek rādīts tikai ar nospi
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Iestatījumi › Lapas priekšskatījums"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Lēnas palaišanas brīdinājums"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Lēnas palaišanas brīdinājums"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Ja palaišana ilgst vairāk nekā 3 sekundes, statusa josla pasaka, cik ilgi"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite palaišana ilga {seconds} s"

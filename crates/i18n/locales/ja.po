@@ -5483,3 +5483,19 @@ msgstr "ここでリンクにポインタを置くと、Ctrl（Mac では ⌘）
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "設定 › ページプレビュー"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "起動が遅いときの通知"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "起動が遅いときの通知"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "起動に 3 秒以上かかったとき、ステータスバーに所要時間を表示"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite の起動に {seconds} 秒かかりました"

@@ -5496,3 +5496,19 @@ msgstr "At holde over et link her viser forhåndsvisningen kun mens Ctrl (⌘ p�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Indstillinger › Sideeksempel"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Advarsel om langsom opstart"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Advarsel om langsom opstart"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Når opstarten tager mere end 3 sekunder, siger statuslinjen hvor længe"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite tog {seconds} s om at starte"

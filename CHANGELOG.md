@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-25 | Slow startup alert, as Obsidian's (#35, M38: Settings › General, off): when starting took longer than 3 seconds to the first frame, the status bar says how long |
 | 2026-11-25 | Settings › Page preview, as Obsidian's (#35, M17): for each place a hovered link previews from (the editor, Reading view, the files, backlinks, outgoing links, bookmarks, the graph), whether Ctrl (⌘) must be held; Reading view needs none at first, the others do, as before |
 | 2026-11-25 | Settings › Canvas, as Obsidian's (#35, M18): where a new canvas goes (the vault's root, the current file's folder, a folder chosen), what the wheel does over a board (zoom, or scroll it: Ctrl with the wheel then zooms), and the two snaps that were only commands (`canvas.setOptions`) |
 | 2026-11-25 | Settings › Hotkeys filters as Obsidian's (#35, M31): chips All, Assigned, Assigned by me and Unassigned; ⌨ then a key shows the commands that key runs (clicked again, all of them) |

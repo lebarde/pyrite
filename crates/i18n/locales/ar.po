@@ -5510,3 +5510,19 @@ msgstr "تمرير المؤشر فوق رابط هنا يُظهر معاينته
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "الإعدادات › معاينة الصفحة"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "تنبيه بطء البدء"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "تنبيه بطء البدء"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "عندما يستغرق البدء أكثر من 3 ثوانٍ، يذكر شريط الحالة المدة"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "استغرق Pyrite {seconds} ث للبدء"

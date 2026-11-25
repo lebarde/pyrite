@@ -5505,3 +5505,19 @@ msgstr "Наведення на посилання тут показує пер�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Налаштування › Попередній перегляд сторінки"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Попередження про повільний запуск"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Попередження про повільний запуск"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Якщо запуск триває понад 3 секунди, рядок стану каже скільки"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite запускався {seconds} с"

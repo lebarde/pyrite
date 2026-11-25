@@ -5505,3 +5505,19 @@ msgstr "Linkin päällä viipyminen näyttää täällä esikatselun vain, kun C
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Asetukset › Sivun esikatselu"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Hitaan käynnistyksen hälytys"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Hitaan käynnistyksen hälytys"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Kun käynnistys kestää yli 3 sekuntia, tilarivi kertoo kauanko"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyriten käynnistys kesti {seconds} s"

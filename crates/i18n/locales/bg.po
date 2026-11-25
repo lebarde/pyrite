@@ -5505,3 +5505,19 @@ msgstr "Задържането над връзка тук показва пре�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Настройки › Преглед на страница"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Сигнал за бавно стартиране"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Сигнал за бавно стартиране"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Когато стартирането отнеме над 3 секунди, лентата за състояние казва колко"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite стартира за {seconds} с"

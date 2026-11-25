@@ -5503,3 +5503,19 @@ msgstr "Itt egy hivatkozás fölé állva csak lenyomott Ctrl (Macen ⌘) mellet
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Beállítások › Oldalelőnézet"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Lassú indulás jelzése"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Lassú indulás jelzése"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Ha az indulás 3 másodpercnél tovább tart, az állapotsor megmondja, mennyi ideig"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "A Pyrite {seconds} mp alatt indult el"

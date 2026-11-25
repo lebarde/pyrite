@@ -5502,3 +5502,19 @@ msgstr "Att hovra över en länk här visar förhandsvisningen bara medan Ctrl (
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Inställningar › Förhandsvisning av sida"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Varning vid långsam start"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Varning vid långsam start"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "När starten tar mer än 3 sekunder säger statusfältet hur länge"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite tog {seconds} s att starta"

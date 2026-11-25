@@ -5481,3 +5481,19 @@ msgstr "在此悬停链接时，仅在按住 Ctrl（Mac 上为 ⌘）时显示�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "设置 › 页面预览"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "启动缓慢提醒"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "启动缓慢提醒"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "启动超过 3 秒时，状态栏显示所用时间"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite 启动用时 {seconds} 秒"

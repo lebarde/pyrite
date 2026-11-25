@@ -5507,3 +5507,19 @@ msgstr "Наведение на ссылку здесь показывает п�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Настройки › Предпросмотр страницы"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Предупреждение о медленном запуске"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Предупреждение о медленном запуске"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Если запуск длится дольше 3 секунд, строка состояния сообщает сколько"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite запускался {seconds} с"

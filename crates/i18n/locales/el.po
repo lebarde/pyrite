@@ -5508,3 +5508,19 @@ msgstr "Το πέρασμα πάνω από σύνδεσμο εδώ δείχνε
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Ρυθμίσεις › Προεπισκόπηση σελίδας"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Ειδοποίηση αργής εκκίνησης"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Ειδοποίηση αργής εκκίνησης"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Όταν η εκκίνηση διαρκεί πάνω από 3 δευτερόλεπτα, η γραμμή κατάστασης λέει πόσο"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Το Pyrite χρειάστηκε {seconds} δ για να ξεκινήσει"

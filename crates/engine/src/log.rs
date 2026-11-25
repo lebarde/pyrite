@@ -85,6 +85,28 @@ pub fn params(v: &serde_json::Value) -> String {
     cut(&shown, MAX_PARAMS)
 }
 
+/// When the program started, as its `main` marked it ([`mark_start`]).
+#[cfg(not(target_arch = "wasm32"))]
+static STARTED: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+
+/// The program starts now: called first by `main` (the time to start is measured from here).
+pub fn mark_start() {
+    #[cfg(not(target_arch = "wasm32"))]
+    let _ = STARTED.set(std::time::Instant::now());
+}
+
+/// Seconds since [`mark_start`] (`None` before it, and on the web, which has no clock here).
+pub fn since_start() -> Option<f64> {
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        STARTED.get().map(|t| t.elapsed().as_secs_f64())
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        None
+    }
+}
+
 /// Time spent since it was made, in milliseconds (wasm has no clock: always `None`).
 pub struct Timer(#[cfg(not(target_arch = "wasm32"))] Option<std::time::Instant>);
 

@@ -5493,3 +5493,19 @@ msgstr "Melayang di atas pautan di sini menunjukkan pratonton hanya semasa Ctrl 
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Tetapan › Pratonton halaman"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Amaran permulaan perlahan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Amaran permulaan perlahan"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Apabila permulaan mengambil lebih 3 saat, bar status menyatakan berapa lama"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite mengambil {seconds} s untuk bermula"

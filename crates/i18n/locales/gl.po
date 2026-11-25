@@ -5501,3 +5501,19 @@ msgstr "Pasar sobre unha ligazón aquí amosa a vista previa só con Ctrl (⌘ n
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Configuración › Vista previa da páxina"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Aviso de inicio lento"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Aviso de inicio lento"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Cando o inicio leva máis de 3 segundos, a barra de estado di canto"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite tardou {seconds} s en iniciarse"

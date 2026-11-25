@@ -198,6 +198,7 @@ pub fn describe(s: &Session) -> Value {
             {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
             choice("defaultFileType", "Default file to open", "What the vault opens on, after the tabs that come back", o.startup().as_str(), "files.setDefaultFile", startup_files),
             text("defaultFile", "File to open", "Used when the choice above is a specific file", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
+            {"id": "slowStartupAlert", "label": "Slow startup alert", "doc": "When starting takes longer than 3 seconds, the status bar says how long", "kind": "toggle", "value": o.slow_startup_alert, "command": "app.setSlowStartupAlert", "param": "value"},
         ]},
         {"id": "editor", "label": "Editor", "settings": [
             choice("newTabMode", "Default view for new tabs", "How a new tab shows its note; each tab keeps its own view", o.new_tab_mode.as_str(), "editor.setDefaultMode", tab_modes),

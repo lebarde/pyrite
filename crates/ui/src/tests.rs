@@ -3373,6 +3373,22 @@ fn a_merge_is_confirmed_first() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Settings › General › Slow startup alert (#35, M38), off as in Obsidian: on, a start longer
+/// than 3 s says how long in the status bar; a quick one says nothing.
+#[test]
+fn a_slow_start_is_told_when_asked() {
+    let mut h = harness(no_properties());
+    h.run();
+    h.state_mut().session.status.clear();
+    h.state_mut().startup_alert(Some(4.25));
+    assert!(h.state().session.status.is_empty(), "off at first");
+    h.state_mut().session.run("app.setSlowStartupAlert", &json!({"value": true})).unwrap();
+    h.state_mut().startup_alert(Some(1.0));
+    assert!(h.state().session.status.is_empty(), "quick: nothing");
+    h.state_mut().startup_alert(Some(4.25));
+    assert_eq!(h.state().session.status, "Pyrite took 4.2 s to start");
+}
+
 /// Settings › Hotkeys' filters, as Obsidian's (#35, M31): chips for the commands with a key,
 /// with one the user chose, without one; ⌨ then a key shows the commands that key runs.
 #[test]

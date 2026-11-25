@@ -171,6 +171,10 @@ crate::choice! {
     }
 }
 
+/// Seconds from the program's start to its first frame beyond which starting is slow
+/// ([`Options::slow_startup_alert`]).
+pub const SLOW_STARTUP: f64 = 3.0;
+
 /// The subfolder for attachments, under the note's folder, until the user names one
 /// (Obsidian's).
 pub const ATTACHMENT_SUBFOLDER: &str = "attachments";
@@ -366,6 +370,9 @@ pub struct Options {
     /// Page preview: where hovering a link shows its preview without Mod held (Obsidian's
     /// "Require Ctrl to trigger page preview", off), by source ([`crate::cmd::preview::SOURCES`]).
     pub preview_without_mod: Vec<String>,
+    /// Starting took longer than [`SLOW_STARTUP`]: the status bar says how long (Obsidian's
+    /// "Slow startup alert", off).
+    pub slow_startup_alert: bool,
     /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
     pub disabled_plugins: Vec<String>,
     /// How a new tab shows its note.
@@ -475,6 +482,7 @@ impl Default for Options {
             switcher_existing_only: false,
             switcher_attachments: true,
             preview_without_mod: vec!["reading".into()],
+            slow_startup_alert: false,
             disabled_plugins: Vec::new(),
             new_tab_mode: NewTabMode::Editing,
             remote_pictures: crate::remote::RemotePictures::Ask,

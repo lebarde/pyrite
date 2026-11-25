@@ -5504,3 +5504,19 @@ msgstr "Passar per sobre d'un enllaç aquí en mostra la previsualització nomé
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Configuració › Previsualització de la pàgina"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Avís d'inici lent"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Avís d'inici lent"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Quan l'inici triga més de 3 segons, la barra d'estat diu quant"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite ha trigat {seconds} s a iniciar-se"

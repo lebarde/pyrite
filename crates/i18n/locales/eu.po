@@ -5504,3 +5504,19 @@ msgstr "Hemen esteka baten gainetik pasatzeak aurrebista erakusten du Ctrl (Mac-
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Ezarpenak › Orriaren aurrebista"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Abio motelaren abisua"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Abio motelaren abisua"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Abioak 3 segundo baino gehiago behar dituenean, egoera-barrak zenbat esaten du"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite-k {seconds} s behar izan ditu abiatzeko"

@@ -16,6 +16,7 @@ const FIRST_NOTE: &str = "Welcome.md";
 
 /// Start Pyrite in the activity Android hands over.
 pub fn run(android: AndroidApp) {
+    pyrite_engine::log::mark_start();
     android_logger::init_once(
         android_logger::Config::default().with_max_level(log::LevelFilter::Info).with_tag("pyrite"),
     );

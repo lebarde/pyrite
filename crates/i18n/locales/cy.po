@@ -5524,3 +5524,19 @@ msgstr "Mae hofran dros ddolen yma yn dangos ei ragolwg dim ond tra bo Ctrl (⌘
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Gosodiadau › Rhagolwg tudalen"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Rhybudd cychwyn araf"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Rhybudd cychwyn araf"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Pan fo cychwyn yn cymryd mwy na 3 eiliad, mae'r bar statws yn dweud pa mor hir"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Cymerodd Pyrite {seconds} e i gychwyn"

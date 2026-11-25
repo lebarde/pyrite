@@ -5482,3 +5482,19 @@ msgstr "여기서 링크 위에 올리면 Ctrl(Mac은 ⌘)을 누르고 있을 �
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "설정 › 페이지 미리보기"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "느린 시작 알림"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "느린 시작 알림"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "시작에 3초 넘게 걸리면 상태 표시줄에 걸린 시간을 표시"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite 시작에 {seconds}초 걸림"

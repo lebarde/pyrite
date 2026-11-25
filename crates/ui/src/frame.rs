@@ -100,6 +100,10 @@ impl App {
         self.resize_edges(&ctx);
         self.swipe(&ctx);
         self.quick_font_size(&ctx);
+        // The first frame: starting took this long (Settings › General › Slow startup alert).
+        if !std::mem::replace(&mut self.started, true) {
+            self.startup_alert(pyrite_engine::log::since_start());
+        }
         // Focus on Editor: a field that has the keyboard lets it go, and the note takes it.
         if std::mem::take(&mut self.focus_editor) {
             ctx.memory_mut(|m| {

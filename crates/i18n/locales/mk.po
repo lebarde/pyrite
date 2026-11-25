@@ -5503,3 +5503,19 @@ msgstr "Лебдењето над врска овде го прикажува п
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Поставки › Преглед на страница"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Предупредување за бавно стартување"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Предупредување за бавно стартување"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Кога стартувањето трае подолго од 3 секунди, лентата за статус кажува колку"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "На Pyrite му требаа {seconds} с да стартува"

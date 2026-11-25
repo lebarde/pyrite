@@ -113,6 +113,7 @@ usage: pyrite [options] [NOTE | FOLDER]...
 ";
 
 fn main() -> ExitCode {
+    pyrite_engine::log::mark_start();
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     // Diagnostics first, so that opening the vault is logged too.
     let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();

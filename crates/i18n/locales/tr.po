@@ -5499,3 +5499,19 @@ msgstr "Burada bir bağlantının üzerine gelmek önizlemeyi yalnızca Ctrl (Ma
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Ayarlar › Sayfa önizlemesi"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Yavaş başlatma uyarısı"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Yavaş başlatma uyarısı"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Başlatma 3 saniyeden uzun sürdüğünde durum çubuğu ne kadar sürdüğünü söyler"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite'ın başlaması {seconds} sn sürdü"

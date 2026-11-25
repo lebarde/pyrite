@@ -5500,3 +5500,19 @@ msgstr "Мұнда сілтеменің үстіне апару алдын ал�
 #: crates/engine/src/cmd/preview.rs
 msgid "Settings › Page preview"
 msgstr "Баптаулар › Бетті алдын ала қарау"
+
+#: crates/engine/src/cmd/options.rs
+msgid "Slow Startup Alert"
+msgstr "Баяу іске қосылу ескертуі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Slow startup alert"
+msgstr "Баяу іске қосылу ескертуі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "When starting takes longer than 3 seconds, the status bar says how long"
+msgstr "Іске қосылу 3 секундтан ұзақ болса, күй жолағы қанша уақыт екенін айтады"
+
+#: crates/ui/src/lib.rs
+msgid "Pyrite took {seconds} s to start"
+msgstr "Pyrite {seconds} с ішінде іске қосылды"

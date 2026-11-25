@@ -151,6 +151,8 @@ pub struct App {
     settings: Option<settings::Dialog>,
     /// A note waiting for the user to confirm its deletion.
     confirm_delete: Option<Vec<String>>,
+    /// The first frame was drawn: the time to start is known (Slow startup alert).
+    started: bool,
     /// The note takes the keyboard at the next frame, from whatever field has it
     /// (`workspace.focusEditor`).
     focus_editor: bool,
@@ -333,6 +335,7 @@ impl App {
             confirm_replace: None,
             confirm_merge: None,
             focus_editor: false,
+            started: false,
             merge_confirmed: false,
             question: None,
             rename: None,
@@ -499,6 +502,16 @@ impl App {
             parts.push(tr(&self.session.status).to_string());
         }
         parts
+    }
+
+    /// Say in the status bar how long starting took, when it was slow and the user asked
+    /// (Settings › General › Slow startup alert). `seconds`: since the program started.
+    pub(crate) fn startup_alert(&mut self, seconds: Option<f64>) {
+        let Some(seconds) = seconds else { return };
+        if self.session.options.slow_startup_alert && seconds > pyrite_engine::options::SLOW_STARTUP {
+            self.session.status =
+                fill(tr("Pyrite took {seconds} s to start"), &[("seconds", &format!("{seconds:.1}"))]);
+        }
     }
 
     /// Run a command; errors land in the status bar (`Session::run` already put them there).

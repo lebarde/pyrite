@@ -183,6 +183,12 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("link.setBacklinksInDocument", "Backlinks in Document", |s, v| {
             toggled(s, v, "backlinksInDocument", |o| &mut o.backlinks_in_document)
         }),
+        CommandSpec::new("app.setSlowStartupAlert", "Slow Startup Alert", "Settings › General", |s, v| {
+            toggled(s, v, "slowStartupAlert", |o| &mut o.slow_startup_alert)
+        })
+        .note("when starting took longer than 3 s (to the first frame), the status bar says how long")
+        .example(r#"{"value": true}"#)
+        .keeps_document(),
         CommandSpec::new("switcher.setExistingOnly", "Show Existing Only", "Settings › Quick Switcher", |s, v| {
             toggled(s, v, "existingOnly", |o| &mut o.switcher_existing_only)
         })

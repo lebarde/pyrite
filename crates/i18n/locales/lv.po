@@ -5522,3 +5522,11 @@ msgstr "Ja palaišana ilgst vairāk nekā 3 sekundes, statusa josla pasaka, cik 
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite palaišana ilga {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Citas iespējas"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Kopīgot atlasi"

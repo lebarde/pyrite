@@ -5519,3 +5519,11 @@ msgstr "Ha az indulás 3 másodpercnél tovább tart, az állapotsor megmondja, 
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "A Pyrite {seconds} mp alatt indult el"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "További lehetőségek"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Kijelölés megosztása"

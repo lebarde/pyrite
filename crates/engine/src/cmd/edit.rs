@@ -49,6 +49,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Clipboard)
             .key("Mod+X")
             .when(crate::cmd::text::deletes),
+        CommandSpec::new("edit.shareSelection", "Share Selection", "Edit › Clipboard", share_selection)
+            .shows(Shows::Share)
+            .note("the selected text, to the system's share sheet (a phone's): another app gets the note's name (`title`) and the text (`text`), cut as Share cuts a note")
+            .keeps_document()
+            .when(|s| if s.tab.sel.is_collapsed() { Some("nothing is selected") } else { None }),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
             .at_each_cursor()
             .key("Mod+V")
@@ -114,6 +119,17 @@ fn copy(s: &mut Session, _: NoParams) -> CmdResult {
         s.clipboard = text.clone();
     }
     Ok(json!({"text": text}))
+}
+
+/// The selected text, for the share sheet (`Shows::Share`), as `file.share` hands a note.
+fn share_selection(s: &mut Session, _: NoParams) -> CmdResult {
+    let text = s.selected_text();
+    if text.is_empty() {
+        return Err(CmdError::Disabled("nothing is selected".into()));
+    }
+    let title = s.tab.path.as_deref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned());
+    let shared = crate::cmd::file::cut_at_line(&text, crate::desktop::SHARE_MAX);
+    Ok(json!({"title": title.unwrap_or_default(), "text": shared, "cut": shared.len() < text.len()}))
 }
 
 fn cut(s: &mut Session, _: NoParams) -> CmdResult {

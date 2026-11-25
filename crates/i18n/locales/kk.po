@@ -5516,3 +5516,11 @@ msgstr "Іске қосылу 3 секундтан ұзақ болса, күй �
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite {seconds} с ішінде іске қосылды"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Басқа опциялар"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Таңдалғанды бөлісу"

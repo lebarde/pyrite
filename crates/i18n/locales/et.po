@@ -5514,3 +5514,11 @@ msgstr "Kui käivitus võtab üle 3 sekundi, ütleb olekuriba, kui kaua"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite käivitus {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Rohkem valikuid"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Jaga valikut"

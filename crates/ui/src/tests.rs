@@ -5702,6 +5702,110 @@ fn a_finger_scrolls_the_note_and_a_long_touch_selects_a_word() {
     }
     let sel = h.state().session.tab.sel;
     assert_eq!((sel.anchor.block, sel.anchor.off, sel.focus.off), (line.0, 0, "Paragraph".len()), "{sel:?}");
+    // Not on a link: the text bar shows over the word (#35, M13), not the menu.
+    assert!(h.query_by_label("Cut").is_some(), "the text bar");
+    assert!(h.query_by_label("Copy link to block").is_none(), "no menu");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A phone (`touch_screen`) showing `text` as a note, 400 × 800.
+fn on_a_phone(name: &str, text: &str) -> (std::path::PathBuf, Harness<'static, App>) {
+    let (dir, mut s) = vault(name);
+    std::fs::write(dir.join("Note.md"), text).unwrap();
+    s.run("file.open", &json!({"path": "Note.md"})).unwrap();
+    let h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    (dir, h)
+}
+
+/// The selection by touch (#35, M13), as Android's: a handle under each end of the selection,
+/// dragged, moves that end; the text bar over it cuts, copies, pastes, selects all; used, it
+/// goes away. With a mouse, neither shows.
+#[test]
+fn a_phone_selects_with_handles_and_a_text_bar() {
+    use pyrite_engine::Selection;
+    use pyrite_engine::model::Pos;
+    let (dir, mut h) = on_a_phone("touch-select", "alpha beta gamma delta epsilon\n");
+    h.state_mut().session.tab.sel = Selection { anchor: Pos::new(0, 6), focus: Pos::new(0, 10) };
+    h.run();
+    let knobs = h.state().editor.touch_handles().to_vec();
+    assert_eq!(knobs.len(), 2, "two handles: {knobs:?}");
+    assert!(knobs[0].x < knobs[1].x, "start left of end: {knobs:?}");
+    for label in ["Cut", "Copy", "Paste", "Select All"] {
+        assert!(h.query_by_label(label).is_some(), "{label}");
+    }
+    // The end's handle dragged right, over "gamma": the selection grows to it.
+    let end = knobs[1];
+    let to = end + egui::vec2(50.0, 0.0);
+    drag(&mut h, end, to);
+    let sel = h.state().session.tab.sel;
+    assert_eq!(sel.anchor, Pos::new(0, 6), "{sel:?}");
+    assert!(sel.focus.off > 10, "grew: {sel:?}");
+    // The start's handle dragged past the end: the end stays, the start follows the finger.
+    let knobs = h.state().editor.touch_handles().to_vec();
+    drag(&mut h, knobs[0], knobs[0] - egui::vec2(40.0, 0.0));
+    let after = h.state().session.tab.sel;
+    assert_eq!(after.ordered().1, sel.focus, "the end stays: {after:?}");
+    assert!(after.ordered().0.off < 6, "the start moved left: {after:?}");
+    // Copy: the text on the clipboard, the bar put away.
+    let text = h.state().session.selected_text();
+    h.get_by_label("Copy").click();
+    h.run();
+    assert_eq!(h.state().session.clipboard, text);
+    assert!(h.query_by_label("Cut").is_none(), "put away");
+    // Select All brings it back with the whole note.
+    h.state_mut().session.tab.sel = Selection { anchor: Pos::new(0, 0), focus: Pos::new(0, 5) };
+    h.run();
+    h.get_by_label("Select All").click();
+    h.run();
+    assert_eq!(h.state().session.selected_text(), "alpha beta gamma delta epsilon");
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // With a mouse: no handles, no bar.
+    let (dir, mut s) = vault("mouse-select");
+    std::fs::write(dir.join("Note.md"), "alpha beta\n").unwrap();
+    s.run("file.open", &json!({"path": "Note.md"})).unwrap();
+    s.tab.sel = Selection { anchor: Pos::new(0, 0), focus: Pos::new(0, 5) };
+    let mut h = harness(s);
+    h.run();
+    assert!(h.state().editor.touch_handles().is_empty());
+    assert!(h.query_by_label("Select All").is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A tap on a phone places the caret with its handle under it (#35, M13); dragged, the caret
+/// follows; tapped, the bar offers Paste; typing puts the handle away.
+#[test]
+fn a_phone_moves_the_caret_by_its_handle() {
+    let (dir, mut h) = on_a_phone("touch-caret", "alpha beta gamma delta epsilon\n");
+    h.run();
+    let line = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.screen_rect()).unwrap();
+    click(&mut h, egui::pos2(line.left() + 2.0, line.center().y));
+    h.run();
+    let knobs = h.state().editor.touch_handles().to_vec();
+    assert_eq!(knobs.len(), 1, "the caret's handle: {knobs:?}");
+    let before = h.state().session.tab.sel;
+    assert!(before.is_collapsed());
+    drag(&mut h, knobs[0], knobs[0] + egui::vec2(60.0, 0.0));
+    let moved = h.state().session.tab.sel;
+    assert!(moved.is_collapsed() && moved.focus.off > before.focus.off, "{before:?} → {moved:?}");
+    // Tapped, the bar: Paste, but nothing to cut.
+    let knob = h.state().editor.touch_handles()[0];
+    click(&mut h, knob);
+    h.run();
+    assert!(h.query_by_label("Paste").is_some(), "the bar at the caret");
+    assert!(h.query_by_label("Cut").is_none());
+    // Typing: the handle and the bar go.
+    h.state_mut().session.run("text.insert", &json!({"text": "x"})).unwrap();
+    h.run();
+    assert!(h.state().editor.touch_handles().is_empty(), "put away");
+    assert!(h.query_by_label("Paste").is_none());
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -917,7 +917,7 @@ fn share(s: &mut Session, v: OptPath) -> CmdResult {
 }
 
 /// `text` cut to at most `max` bytes, at the end of a line when there is one.
-fn cut_at_line(text: &str, max: usize) -> &str {
+pub(crate) fn cut_at_line(text: &str, max: usize) -> &str {
     if text.len() <= max {
         return text;
     }

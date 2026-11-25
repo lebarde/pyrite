@@ -5515,3 +5515,11 @@ msgstr "Başlatma 3 saniyeden uzun sürdüğünde durum çubuğu ne kadar sürd�
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite'ın başlaması {seconds} sn sürdü"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Diğer seçenekler"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Seçimi paylaş"

@@ -5519,3 +5519,11 @@ msgstr "Кога стартувањето трае подолго од 3 сек�
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "На Pyrite му требаа {seconds} с да стартува"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Повеќе опции"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Сподели го избраното"

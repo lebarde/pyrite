@@ -5615,3 +5615,11 @@ msgstr "Quando a inicialização leva mais de 3 segundos, a barra de status diz 
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "O Pyrite levou {seconds} s para iniciar"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Mais opções"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Partilhar seleção"

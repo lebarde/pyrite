@@ -5620,3 +5620,11 @@ msgstr "Quand le démarrage prend plus de 3 secondes, la barre d’état dit com
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite a mis {seconds} s à démarrer"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Plus d’options"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Partager la sélection"

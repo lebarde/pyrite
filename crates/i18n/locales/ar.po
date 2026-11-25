@@ -5526,3 +5526,11 @@ msgstr "عندما يستغرق البدء أكثر من 3 ثوانٍ، يذكر
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "استغرق Pyrite {seconds} ث للبدء"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "خيارات أخرى"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "مشاركة التحديد"

@@ -5526,3 +5526,11 @@ msgstr "Ko zagon traja več kot 3 sekunde, vrstica stanja pove, koliko"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Zagon Pyrite je trajal {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Več možnosti"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Deli izbor"

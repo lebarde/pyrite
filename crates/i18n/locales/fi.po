@@ -5521,3 +5521,11 @@ msgstr "Kun käynnistys kestää yli 3 sekuntia, tilarivi kertoo kauanko"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyriten käynnistys kesti {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Lisää vaihtoehtoja"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Jaa valinta"

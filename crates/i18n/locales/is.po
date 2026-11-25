@@ -5518,3 +5518,11 @@ msgstr "Þegar ræsing tekur meira en 3 sekúndur segir stöðustikan hve lengi"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite tók {seconds} s að ræsa"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Fleiri valkostir"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Deila vali"

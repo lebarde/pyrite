@@ -5521,3 +5521,11 @@ msgstr "Gdy uruchamianie trwa ponad 3 sekundy, pasek stanu podaje, jak długo"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Uruchomienie Pyrite trwało {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Więcej opcji"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Udostępnij zaznaczenie"

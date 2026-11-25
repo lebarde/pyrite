@@ -5531,3 +5531,11 @@ msgstr "Meta l-bidu jieħu aktar minn 3 sekondi, il-bar tal-istatus jgħid kemm"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite ħa {seconds} s biex jibda"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Aktar għażliet"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Aqsam l-għażla"

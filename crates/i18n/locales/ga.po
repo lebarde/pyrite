@@ -5537,3 +5537,11 @@ msgstr "Nuair a thógann tosú níos mó ná 3 soicind, insíonn an barra stáda
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Thóg Pyrite {seconds} s le tosú"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Tuilleadh roghanna"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Comhroinn an roghnúchán"

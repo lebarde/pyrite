@@ -5498,3 +5498,11 @@ msgstr "시작에 3초 넘게 걸리면 상태 표시줄에 걸린 시간을 표
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite 시작에 {seconds}초 걸림"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "추가 옵션"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "선택 영역 공유"

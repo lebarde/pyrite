@@ -5623,3 +5623,11 @@ msgstr "Dauert der Start länger als 3 Sekunden, nennt die Statusleiste die Daue
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite brauchte {seconds} s zum Starten"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Weitere Optionen"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Auswahl teilen"

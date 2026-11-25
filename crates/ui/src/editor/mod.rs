@@ -13,6 +13,7 @@ mod paint;
 mod resize;
 mod spelling;
 mod structure;
+mod touch;
 mod ways;
 
 pub use paint::{markdown_job, snippet_job};
@@ -233,6 +234,8 @@ pub struct Editor {
     /// system for the keyboard. Asked by both the note and the palette, the phone's keyboard
     /// came and went at every frame.
     pub keyboard_taken: bool,
+    /// The handles and the text bar of a touch screen.
+    touch: touch::Touch,
 }
 
 pub const EDITOR: Node<'static> = Node::new("editor");
@@ -498,6 +501,10 @@ impl Editor {
                     self.caret(ui, &lines, view, content, &editor_style);
                 }
                 self.mouse(ui, look, s, &resp, &lines, &st, view, mode, &at, &mut asked);
+                let menu = egui::Popup::default_response_id(&resp);
+                if let Some(action) = self.touch(ui, s, &lines, view, mode, resp.clicked(), menu) {
+                    asked = Some(action);
+                }
                 if view.active {
                     self.caret_menu(ui, look, s, &lines, view, &mut asked);
                 }
@@ -1183,7 +1190,21 @@ impl Editor {
                 *asked = Some(Action::Select(Selection::caret(pos)));
             }
         }
-        crate::menu::show(egui::Popup::context_menu(resp), |ui| {
+        // On a touch screen, a long touch elsewhere than on a link shows the text bar over the
+        // word it selected, not the menu (its ⋮ opens it), as Android's.
+        let bar_instead = self.keyboard_on_touch
+            && resp.long_touched()
+            && !resp.interact_pointer_pos().or_else(|| resp.hover_pos()).is_some_and(|p| {
+                matches!(target_at(lines, doc, p, false, mode, st.notes.as_ref()), Some(Target::Link(..)))
+            });
+        let open = if resp.secondary_clicked() && !bar_instead {
+            Some(egui::SetOpenCommand::Bool(true))
+        } else if resp.clicked() {
+            Some(egui::SetOpenCommand::Bool(false))
+        } else {
+            None
+        };
+        crate::menu::show(egui::Popup::menu(resp).open_memory(open).at_pointer_fixed(), |ui| {
             if let Some(action) = link_rows(ui, look, s) {
                 *asked = Some(action);
                 ui.close();

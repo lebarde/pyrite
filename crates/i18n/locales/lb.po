@@ -5523,3 +5523,11 @@ msgstr "Wann de Start méi wéi 3 Sekonnen dauert, seet d'Statusleescht wéi laa
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite huet {seconds} s gebraucht fir ze starten"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Méi Optiounen"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Auswiel deelen"

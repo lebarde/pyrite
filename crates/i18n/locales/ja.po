@@ -5499,3 +5499,11 @@ msgstr "起動に 3 秒以上かかったとき、ステータスバーに所要
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite の起動に {seconds} 秒かかりました"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "その他のオプション"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "選択範囲を共有"

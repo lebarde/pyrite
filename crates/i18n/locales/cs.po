@@ -5520,3 +5520,11 @@ msgstr "Když spuštění trvá déle než 3 sekundy, stavový řádek řekne ja
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Spuštění Pyrite trvalo {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Další možnosti"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Sdílet výběr"

@@ -5515,3 +5515,11 @@ msgstr "როცა გაშვებას 3 წამზე მეტი ს
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite-ის გაშვებას {seconds} წმ დასჭირდა"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "მეტი პარამეტრი"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "მონიშნულის გაზიარება"

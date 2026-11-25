@@ -5518,3 +5518,11 @@ msgstr "Kur nisja zgjat më shumë se 3 sekonda, shiriti i gjendjes thotë sa"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite-it iu deshën {seconds} s për t'u nisur"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Më shumë mundësi"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Ndaj përzgjedhjen"

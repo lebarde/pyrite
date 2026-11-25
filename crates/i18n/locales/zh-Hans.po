@@ -5497,3 +5497,11 @@ msgstr "启动超过 3 秒时，状态栏显示所用时间"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite 启动用时 {seconds} 秒"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "更多选项"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "分享所选内容"

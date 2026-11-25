@@ -5518,3 +5518,11 @@ msgstr "Երբ մեկնարկը տևում է 3 վայրկյանից ավելի,
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite-ը մեկնարկեց {seconds} վ-ում"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Այլ ընտրանքներ"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Կիսվել ընտրվածով"

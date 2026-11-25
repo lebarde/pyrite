@@ -5511,3 +5511,11 @@ msgstr "Saat memulai lebih dari 3 detik, bilah status menyebut berapa lama"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite butuh {seconds} dtk untuk mulai"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Opsi lainnya"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Bagikan pilihan"

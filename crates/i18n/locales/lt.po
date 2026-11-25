@@ -5523,3 +5523,11 @@ msgstr "Kai paleidimas trunka ilgiau nei 3 sekundes, būsenos juosta pasako kiek
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite paleidimas truko {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Daugiau parinkčių"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Bendrinti pažymėtą"

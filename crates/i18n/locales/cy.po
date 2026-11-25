@@ -5540,3 +5540,11 @@ msgstr "Pan fo cychwyn yn cymryd mwy na 3 eiliad, mae'r bar statws yn dweud pa m
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Cymerodd Pyrite {seconds} e i gychwyn"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Rhagor o ddewisiadau"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Rhannu'r dewis"

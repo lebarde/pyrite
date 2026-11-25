@@ -5523,3 +5523,11 @@ msgstr "Kapag lumampas sa 3 segundo ang pagsisimula, sinasabi ng status bar kung
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Inabot ng {seconds} s ang pagsisimula ng Pyrite"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Higit pang opsyon"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Ibahagi ang napili"

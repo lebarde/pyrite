@@ -5520,3 +5520,11 @@ msgstr "Quan l'inici triga més de 3 segons, la barra d'estat diu quant"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite ha trigat {seconds} s a iniciar-se"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Més opcions"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Comparteix la selecció"

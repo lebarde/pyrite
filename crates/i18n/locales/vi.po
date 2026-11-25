@@ -5507,3 +5507,11 @@ msgstr "Khi khởi động mất hơn 3 giây, thanh trạng thái cho biết ba
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite mất {seconds} giây để khởi động"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Tùy chọn khác"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Chia sẻ vùng chọn"

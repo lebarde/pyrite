@@ -5514,3 +5514,11 @@ msgstr "Başlanğıc 3 saniyədən uzun çəkəndə vəziyyət sətri nə qədə
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite {seconds} san-də başladı"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Digər seçimlər"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Seçiləni paylaş"

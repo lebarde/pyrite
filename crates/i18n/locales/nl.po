@@ -5520,3 +5520,11 @@ msgstr "Duurt het starten langer dan 3 seconden, dan zegt de statusbalk hoe lang
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite deed {seconds} s over het starten"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Meer opties"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Selectie delen"

@@ -5509,3 +5509,11 @@ msgstr "Apabila permulaan mengambil lebih 3 saat, bar status menyatakan berapa l
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite mengambil {seconds} s untuk bermula"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Lagi pilihan"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Kongsi pilihan"

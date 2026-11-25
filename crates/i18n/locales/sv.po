@@ -5518,3 +5518,11 @@ msgstr "När starten tar mer än 3 sekunder säger statusfältet hur länge"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite tog {seconds} s att starta"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Fler alternativ"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Dela markering"

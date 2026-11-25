@@ -5524,3 +5524,11 @@ msgstr "Όταν η εκκίνηση διαρκεί πάνω από 3 δευτε
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Το Pyrite χρειάστηκε {seconds} δ για να ξεκινήσει"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Περισσότερες επιλογές"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Κοινοποίηση επιλογής"

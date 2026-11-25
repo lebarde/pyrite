@@ -5523,3 +5523,11 @@ msgstr "Când pornirea durează peste 3 secunde, bara de stare spune cât"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite a pornit în {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Mai multe opțiuni"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Partajează selecția"

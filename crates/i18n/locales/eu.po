@@ -5520,3 +5520,11 @@ msgstr "Abioak 3 segundo baino gehiago behar dituenean, egoera-barrak zenbat esa
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite-k {seconds} s behar izan ditu abiatzeko"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Aukera gehiago"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Partekatu hautapena"

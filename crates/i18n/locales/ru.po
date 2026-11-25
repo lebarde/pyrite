@@ -5523,3 +5523,11 @@ msgstr "Если запуск длится дольше 3 секунд, стро
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite запускался {seconds} с"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Другие параметры"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Поделиться выделенным"

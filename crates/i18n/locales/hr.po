@@ -5523,3 +5523,11 @@ msgstr "Kad pokretanje traje dulje od 3 sekunde, traka stanja kaže koliko"
 #: crates/ui/src/lib.rs
 msgid "Pyrite took {seconds} s to start"
 msgstr "Pyrite se pokretao {seconds} s"
+
+#: crates/ui/src/editor/touch.rs
+msgid "More options"
+msgstr "Više mogućnosti"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Share Selection"
+msgstr "Podijeli odabir"

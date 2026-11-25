@@ -5326,3 +5326,7 @@ msgstr "아직 만들어지지 않음"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "설정 › 빠른 전환기"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "보기 변경"

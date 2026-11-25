@@ -5336,3 +5336,7 @@ msgstr "טרם נוצר"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "הגדרות › מחליף מהיר"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "שינוי התצוגה"

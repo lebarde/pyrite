@@ -5368,3 +5368,7 @@ msgstr "Heb ei greu eto"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Gosodiadau › Newidiwr cyflym"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Newid yr olwg"

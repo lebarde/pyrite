@@ -5351,3 +5351,7 @@ msgstr "Još nije kreirano"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Postavke › Brzi meni"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Promijeni prikaz"

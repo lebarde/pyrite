@@ -5340,3 +5340,7 @@ msgstr "Ikke oprettet endnu"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Indstillinger › Hurtigvælger"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Skift visning"

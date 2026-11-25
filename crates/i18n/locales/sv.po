@@ -5346,3 +5346,7 @@ msgstr "Inte skapad än"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Inställningar › Snabbväljare"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Byt vy"

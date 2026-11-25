@@ -5341,3 +5341,7 @@ msgstr "Ikke opprettet ennå"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Innstillinger › Hurtigvelger"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Bytt visning"

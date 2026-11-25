@@ -5343,3 +5343,7 @@ msgstr "Henüz oluşturulmadı"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Ayarlar › Hızlı geçiş"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Görünümü değiştir"

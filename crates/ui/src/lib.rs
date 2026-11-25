@@ -483,14 +483,7 @@ impl App {
             }
             let words = self.words.borrow_mut().count(&tab.doc);
             parts.push(fill(trn("{n} word", "{n} words", words as u64), &[("n", &words)]));
-            parts.push(
-                match self.session.appearance.mode {
-                    Mode::Source => tr("Source"),
-                    Mode::LivePreview => tr("Live Preview"),
-                    Mode::Reading => tr("Reading"),
-                }
-                .to_string(),
-            );
+            parts.push(mode_label(self.session.appearance.mode).to_string());
         }
         if !self.session.status.trim().is_empty() {
             parts.push(tr(&self.session.status).to_string());
@@ -1074,3 +1067,12 @@ pub fn stroke(c: Color32) -> Stroke {
 mod bench;
 #[cfg(test)]
 mod tests;
+
+/// The name of the note's view (`mode`), as the status bar shows it.
+pub(crate) fn mode_label(mode: Mode) -> &'static str {
+    match mode {
+        Mode::Source => tr("Source"),
+        Mode::LivePreview => tr("Live Preview"),
+        Mode::Reading => tr("Reading"),
+    }
+}

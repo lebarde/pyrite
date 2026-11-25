@@ -5351,3 +5351,7 @@ msgstr "Nach net erstallt"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Astellungen › Séier Auswiel"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Usiicht wiesselen"

@@ -5325,3 +5325,7 @@ msgstr "尚未创建"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "设置 › 快速切换"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "切换视图"

@@ -5342,3 +5342,7 @@ msgstr "Pole veel loodud"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Sätted › Kiirvahetaja"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Muuda vaadet"

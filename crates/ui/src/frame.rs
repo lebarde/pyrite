@@ -8,6 +8,7 @@
 
 use egui::Color32;
 use pyrite_engine::appearance::FontRole;
+use pyrite_engine::render::Mode;
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{LeftView, RightView};
 use pyrite_i18n::tr;
@@ -403,11 +404,21 @@ impl App {
                 ui.horizontal(|ui| {
                     let (c, f) = (color(style.color), self.look.font(&style));
                     self.recording_status(ui, f.clone());
+                    let mode = crate::mode_label(self.session.appearance.mode);
+                    let mut mode_shown = false;
                     for (i, part) in self.status_parts().into_iter().enumerate() {
                         if i > 0 {
                             ui.separator();
                         }
-                        ui.label(egui::RichText::new(part).color(c).font(f.clone()));
+                        let label = egui::Label::new(egui::RichText::new(&part).color(c).font(f.clone()));
+                        // The view's name, once (as Obsidian's editing status): a click picks another.
+                        if part == mode && !mode_shown {
+                            mode_shown = true;
+                            let r = ui.add(label.selectable(false).sense(egui::Sense::click()));
+                            self.mode_menu(&r.on_hover_text(tr("Change the view")));
+                        } else {
+                            ui.label(egui::RichText::new(part).color(c).font(f.clone()));
+                        }
                     }
                     // A touch screen has no keyboard to teach.
                     if self.session.appearance.hints && !self.look.finger {
@@ -417,6 +428,27 @@ impl App {
             });
         });
         borders(ctx, &r.response, &style);
+    }
+
+    /// The status bar's view menu: Live Preview, Source, Reading, the one shown checked.
+    fn mode_menu(&mut self, r: &egui::Response) {
+        let now = self.session.appearance.mode;
+        let mut chosen = None;
+        crate::menu::show(egui::Popup::menu(r), |ui| {
+            for (mode, name, icon) in [
+                (Mode::LivePreview, "livePreview", "edit"),
+                (Mode::Source, "source", "code"),
+                (Mode::Reading, "reading", "read"),
+            ] {
+                let hint = if mode == now { "✓" } else { "" };
+                if crate::menu::item(ui, &mut self.look, icon, crate::mode_label(mode), hint, &[], true).clicked() {
+                    chosen = Some(name);
+                }
+            }
+        });
+        if let Some(name) = chosen {
+            self.run("workspace.setViewMode", json!({"mode": name}));
+        }
     }
 
     /// The ribbon, under the left panel's toggle; it stays when the panel is collapsed.

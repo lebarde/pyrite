@@ -5349,3 +5349,7 @@ msgstr "Яшчэ не створана"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Налады › Хуткі пераход"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Змяніць выгляд"

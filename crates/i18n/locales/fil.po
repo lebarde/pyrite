@@ -5351,3 +5351,7 @@ msgstr "Hindi pa nagagawa"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Mga setting › Quick switcher"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Palitan ang view"

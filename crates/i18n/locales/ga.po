@@ -5365,3 +5365,7 @@ msgstr "Gan cruthú fós"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Socruithe › Malartóir tapa"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Athraigh an t-amharc"

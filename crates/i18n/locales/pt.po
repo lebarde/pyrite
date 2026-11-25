@@ -5443,3 +5443,7 @@ msgstr "Ainda não criada"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Configurações › Seletor rápido"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Mudar a visualização"

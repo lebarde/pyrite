@@ -5335,3 +5335,7 @@ msgstr "Chưa được tạo"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Cài đặt › Bộ chuyển nhanh"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Đổi chế độ xem"

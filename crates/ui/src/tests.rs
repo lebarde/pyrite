@@ -1617,6 +1617,28 @@ fn the_status_bar_shows_what_belongs_to_the_tab() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The status bar's view is Obsidian's editing status (#35, M27): a click lists the views, the
+/// one shown checked, and the one picked shows.
+#[test]
+fn the_status_bar_changes_the_view() {
+    let (dir, mut s) = vault("status-mode");
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.get_by_label("Live Preview").click();
+    h.run();
+    h.get_by_label("Source").click();
+    h.run();
+    assert_eq!(h.state().session.appearance.mode, Mode::Source);
+    assert!(h.state().status_parts().iter().any(|p| p == "Source"), "{:?}", h.state().status_parts());
+    h.get_by_label("Source").click();
+    h.run();
+    h.get_by_label("Reading").click();
+    h.run();
+    assert_eq!(h.state().session.appearance.mode, Mode::Reading);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The palette, nothing typed: the commands last run from it first, and not the keyboard's
 /// own and the agents' (Move Left, Set Selection…), which a search still finds (owner's
 /// review, 2026-11-04).

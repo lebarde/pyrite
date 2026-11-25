@@ -5348,3 +5348,7 @@ msgstr "Encara no creat"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Configuració › Selector ràpid"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Canvia la vista"

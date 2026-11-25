@@ -5339,3 +5339,7 @@ msgstr "Belum dibuat"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Pengaturan › Pengalih cepat"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Ubah tampilan"

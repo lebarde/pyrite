@@ -5354,3 +5354,7 @@ msgstr "لم تُنشأ بعد"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "الإعدادات › المبدّل السريع"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "تغيير العرض"

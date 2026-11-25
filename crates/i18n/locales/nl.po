@@ -5348,3 +5348,7 @@ msgstr "Nog niet aangemaakt"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Instellingen › Snelkiezer"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Weergave wijzigen"

@@ -5359,3 +5359,7 @@ msgstr "Għadha ma nħolqitx"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Settings › Qalbien malajr"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Ibdel il-veduta"

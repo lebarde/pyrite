@@ -5343,3 +5343,7 @@ msgstr "ჯერ არ შექმნილა"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "პარამეტრები › სწრაფი გადამრთველი"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "ხედის შეცვლა"

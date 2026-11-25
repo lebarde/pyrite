@@ -5350,3 +5350,7 @@ msgstr "Vēl nav izveidota"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Iestatījumi › Ātrais pārslēdzējs"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Mainīt skatu"

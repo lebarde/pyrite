@@ -5351,3 +5351,7 @@ msgstr "Încă necreată"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Setări › Comutator rapid"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Schimbă vizualizarea"

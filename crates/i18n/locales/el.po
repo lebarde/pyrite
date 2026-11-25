@@ -5352,3 +5352,7 @@ msgstr "Δεν έχει δημιουργηθεί ακόμη"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Ρυθμίσεις › Γρήγορη εναλλαγή"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Αλλαγή προβολής"

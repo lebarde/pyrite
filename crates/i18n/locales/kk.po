@@ -5344,3 +5344,7 @@ msgstr "Әлі жасалмаған"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Баптаулар › Жылдам ауыстырғыш"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Көріністі өзгерту"

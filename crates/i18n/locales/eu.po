@@ -5348,3 +5348,7 @@ msgstr "Oraindik sortu gabe"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Ezarpenak › Aldatzaile azkarra"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Aldatu ikuspegia"

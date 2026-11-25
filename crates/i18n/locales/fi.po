@@ -5349,3 +5349,7 @@ msgstr "Ei vielä luotu"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Asetukset › Pikavalitsin"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Vaihda näkymää"

@@ -5354,3 +5354,7 @@ msgstr "Še ni ustvarjeno"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Nastavitve › Hitri preklopnik"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Spremeni pogled"

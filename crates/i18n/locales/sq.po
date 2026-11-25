@@ -5346,3 +5346,7 @@ msgstr "Ende e pakrijuar"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Rregullime › Ndërrues i shpejtë"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Ndrysho pamjen"

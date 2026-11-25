@@ -5351,3 +5351,7 @@ msgstr "Dar nesukurta"
 #: crates/engine/src/cmd/options.rs
 msgid "Settings › Quick Switcher"
 msgstr "Nustatymai › Greitasis perjungiklis"
+
+#: crates/ui/src/frame.rs
+msgid "Change the view"
+msgstr "Keisti rodinį"

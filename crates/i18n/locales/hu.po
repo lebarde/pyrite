@@ -5551,3 +5551,11 @@ msgstr "A jegyzet betűtípusa: a lista első olyan eleme, amely megvan a rendsz
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "A kód betűtípusa: a lista első olyan eleme, amely megvan a rendszerben"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Kijelölés küldése egy alkalmazásnak"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Válasszon alkalmazást…"

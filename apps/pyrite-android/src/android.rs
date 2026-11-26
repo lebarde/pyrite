@@ -116,6 +116,8 @@ fn session(android: &AndroidApp, shared: Option<&Path>) -> Session {
     session.remember_workspace();
     session.remember_language(language(android).as_deref());
     session.remember_spell();
+    // Translate, and the other apps that act on a selected text: in the text bar.
+    session.text_apps = crate::java::text_apps(android);
     if session.run("vault.openLast", &json!({})).is_err() {
         match shared.map(first_vault) {
             Some(Ok(vault)) => {
@@ -216,6 +218,9 @@ impl eframe::App for Mobile {
         self.focused = focused;
         if self.app.take_files_access_request() {
             crate::java::ask_all_files_access(&self.activity);
+        }
+        if let Some(asked) = self.app.take_text_action() {
+            crate::java::process_text(&self.activity, asked.app, &asked.text, !asked.editable);
         }
         if let Some(note) = self.app.take_share_request() {
             crate::java::share(&self.activity, &note.title, &note.text);

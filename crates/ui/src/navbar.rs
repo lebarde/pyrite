@@ -51,8 +51,10 @@ impl App {
         }
         let room = room.unwrap_or_else(|| ctx.content_rect());
         let at = egui::pos2(room.center().x, room.bottom() - FLOAT_GAP);
+        // Over the note, under what opens over it (a menu, a window, a drawer): above them, it
+        // hid a menu's rows (seen on a phone, 2026-11-26).
         egui::Area::new(egui::Id::new("navbar"))
-            .order(egui::Order::Foreground)
+            .order(egui::Order::Middle)
             .pivot(egui::Align2::CENTER_BOTTOM)
             .fixed_pos(at)
             .show(ctx, |ui| {

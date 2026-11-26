@@ -516,6 +516,16 @@ impl Default for Options {
 }
 
 impl Options {
+    /// A new note's name: the one chosen, else "Untitled" in the interface's language, as
+    /// Obsidian names it ("Sans titre" in French).
+    pub fn new_note_name(&self) -> String {
+        if self.new_note_name == DEFAULT_NOTE_NAME {
+            pyrite_i18n::tr(DEFAULT_NOTE_NAME).to_string()
+        } else {
+            self.new_note_name.clone()
+        }
+    }
+
     /// What the vault opens on: the choice, else (a file saved before it existed) the default
     /// file when one was given.
     pub fn startup(&self) -> StartupFile {

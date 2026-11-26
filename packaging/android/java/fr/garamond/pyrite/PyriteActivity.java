@@ -8,11 +8,18 @@
 // the caret, what was written), through `typed`, which Rust registers. The text is forgotten
 // when the caret moves elsewhere (a touch), so the keyboard never acts on a stale copy.
 //
+// It also lists the apps that act on a selected text (Translate…), as Android's own text bar
+// offers them, and hands them the selection; what they give back replaces it.
+//
 // Compiled by `cargo xtask android` (javac, then d8): see docs/android.md.
 package fr.garamond.pyrite;
 
 import android.app.NativeActivity;
+import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -22,13 +29,20 @@ import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputMethodManager;
+import java.util.ArrayList;
+import java.util.List;
 
 public class PyriteActivity extends NativeActivity {
     /** Rust's (registered by it): the keyboard removed `before` just before the caret and
      *  `after` just after it, then wrote `text` there. */
     static native void typed(String before, String after, String text);
 
+    /** A request to an app acting on a text (`processText`), told apart from others. */
+    private static final int PROCESS_TEXT = 1;
+
     private Field field;
+    /** The apps acting on a text, in the order `textApps` named them. */
+    private final List<ResolveInfo> textApps = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -55,6 +69,58 @@ public class PyriteActivity extends NativeActivity {
                 field.forget();
             }
         });
+    }
+
+    /** From Rust: the names of the apps that act on a selected text (Translate…), as Android's
+     *  text bar lists them. */
+    public String[] textApps() {
+        Intent intent = new Intent(Intent.ACTION_PROCESS_TEXT).setType("text/plain");
+        PackageManager manager = getPackageManager();
+        textApps.clear();
+        textApps.addAll(manager.queryIntentActivities(intent, 0));
+        String[] names = new String[textApps.size()];
+        for (int i = 0; i < names.length; i++) {
+            names[i] = textApps.get(i).loadLabel(manager).toString();
+        }
+        return names;
+    }
+
+    /** From Rust: hand `text` to the app `app` of `textApps`; when `readOnly` is false, the
+     *  text it gives back replaces the selection (`onActivityResult`). */
+    public void processText(final int app, final String text, final boolean readOnly) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (app < 0 || app >= textApps.size()) {
+                    return;
+                }
+                ResolveInfo info = textApps.get(app);
+                Intent intent = new Intent(Intent.ACTION_PROCESS_TEXT)
+                        .setType("text/plain")
+                        .setComponent(new ComponentName(info.activityInfo.packageName, info.activityInfo.name))
+                        .putExtra(Intent.EXTRA_PROCESS_TEXT, text)
+                        .putExtra(Intent.EXTRA_PROCESS_TEXT_READONLY, readOnly);
+                try {
+                    startActivityForResult(intent, PROCESS_TEXT);
+                } catch (RuntimeException e) {
+                    // Gone since it was listed, or refusing: nothing happens, as in Android's bar.
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PROCESS_TEXT || result != RESULT_OK || data == null) {
+            return;
+        }
+        CharSequence back = data.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT);
+        if (back != null) {
+            // Typed over the selection, which is still there.
+            field.forget();
+            typed("", "", back.toString());
+        }
     }
 
     /** The view the keyboard writes in: never seen (one pixel, drawn over by Rust). */

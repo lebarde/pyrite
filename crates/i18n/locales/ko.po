@@ -5530,3 +5530,11 @@ msgstr "노트의 글꼴: 목록에서 시스템에 있는 첫 번째 글꼴 (�
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "코드의 글꼴: 목록에서 시스템에 있는 첫 번째 글꼴"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "선택 영역을 앱으로 보내기"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "앱 선택…"

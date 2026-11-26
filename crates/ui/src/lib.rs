@@ -441,6 +441,13 @@ impl App {
         self.shared.take()
     }
 
+    /// The selected text the user handed, since the last call, to one of the apps that act on
+    /// a text (`edit.selectionToApp`): the app passes it on; what comes back is typed over the
+    /// selection.
+    pub fn take_text_action(&mut self) -> Option<pyrite_engine::TextAction> {
+        self.session.text_action.take()
+    }
+
     /// Whether the system's soft keyboard shows now (a phone's: the app tells it from the room
     /// the keyboard takes).
     pub fn soft_keyboard_shown(&mut self, shown: bool) {
@@ -710,6 +717,7 @@ impl App {
             List::Conversions => "Choose what to convert in every note…",
             List::Plugins => "Turn a core plugin on or off…",
             List::Colors => "Choose a colour…",
+            List::TextApps => "Choose an app…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",

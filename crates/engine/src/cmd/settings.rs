@@ -233,7 +233,7 @@ pub fn describe(s: &Session) -> Value {
         {"id": "files", "label": "Files and links", "settings": [
             choice("newNoteLocation", "Default location for new notes", "Where New Note and links to missing notes create notes", o.new_note_location.as_str(), "files.setNewNoteLocation", locations),
             text("newNoteFolder", "Folder to create new notes in", "Used when the location above is a folder", &o.new_note_folder, "files.setNewNoteFolder", "folder", "Vault folder"),
-            text("newNoteName", "Name of new notes", "New Note names its file so (then adds 1, 2… when taken)", &o.new_note_name, "files.setNewNoteName", "name", "Untitled"),
+            text("newNoteName", "Name of new notes", "New Note names its file so (then adds 1, 2… when taken)", &o.new_note_name(), "files.setNewNoteName", "name", "Untitled"),
             choice("attachmentLocation", "Default location for new attachments", "Where dropped, pasted or recorded files go", attachment_location.as_str(), "files.setAttachmentFolder", attachment_locations),
             choice("newLinkFormat", "New link format", "How a link written for you names its note", o.new_link_format.as_str(), "files.setNewLinkFormat", link_formats),
             {"id": "useWikilinks", "label": "Use [[Wikilinks]]", "doc": "Off: new links are written as Markdown links, which other tools read", "kind": "toggle", "value": o.use_wikilinks, "command": "files.setUseWikilinks", "param": "value"},

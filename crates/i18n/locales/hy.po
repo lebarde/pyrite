@@ -5550,3 +5550,11 @@ msgstr "Նշումի տառատեսակը: ցանկի առաջինը, որը հ�
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Կոդի տառատեսակը: ցանկի առաջինը, որը համակարգում կա"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Ուղարկել ընտրվածը հավելվածին"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Ընտրեք հավելված…"

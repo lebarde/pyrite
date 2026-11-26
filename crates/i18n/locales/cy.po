@@ -5572,3 +5572,11 @@ msgstr "Ffont y nodyn: y cyntaf o'r rhestr sydd gan y system (wedi'u cynnwys: Li
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Ffont y cod: y cyntaf o'r rhestr sydd gan y system"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Anfon y dewis i ap"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Dewiswch ap…"

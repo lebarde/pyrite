@@ -5551,3 +5551,11 @@ msgstr "Фонтот на белешката: првиот од листата �
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Фонтот на кодот: првиот од листата што го има системот"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Испрати го избраното во апликација"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Изберете апликација…"

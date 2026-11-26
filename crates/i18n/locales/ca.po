@@ -5552,3 +5552,11 @@ msgstr "El tipus de lletra de la nota: el primer de la llista que tingui el sist
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "El tipus de lletra del codi: el primer de la llista que tingui el sistema"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Envia la selecció a una aplicació"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Trieu una aplicació…"

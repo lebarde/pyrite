@@ -5558,3 +5558,11 @@ msgstr "Pisava zapiska: prva s seznama, ki jo sistem ima (priložene: Liberation
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Pisava kode: prva s seznama, ki jo sistem ima"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Pošlji izbor v aplikacijo"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Izberite aplikacijo…"

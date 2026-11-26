@@ -5554,3 +5554,11 @@ msgstr "Фонт белешке: први са листе који систем 
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Фонт кода: први са листе који систем има"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Пошаљи изабрано апликацији"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Изаберите апликацију…"

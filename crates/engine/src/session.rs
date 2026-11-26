@@ -117,6 +117,17 @@ struct Rollback {
     workspace: Workspace,
 }
 
+/// A selected text handed to an app ([`Session::text_action`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TextAction {
+    /// Its place in [`Session::text_apps`].
+    pub app: usize,
+    /// The text.
+    pub text: String,
+    /// Whether the app may give back a text to replace it (the note can be edited).
+    pub editable: bool,
+}
+
 pub struct Session {
     /// The active tab: its note (`tab.doc`, `tab.sel`, `tab.path`, `tab.dirty`), undo and redo,
     /// or the graph or canvas it shows ([`crate::tabs`]).
@@ -172,6 +183,12 @@ pub struct Session {
     /// The system has a share sheet that hands text to another app
     /// ([`crate::desktop::SHARE_SHEET`]): the window offers `file.share`.
     pub share_sheet: bool,
+    /// The apps that act on a selected text, by their names (a phone's: Translate, and what
+    /// else is installed, as Android's text bar offers them): `edit.selectionToApp`.
+    pub text_apps: Vec<String>,
+    /// The selected text the user handed to one of [`Session::text_apps`], for the window to
+    /// pass on (`edit.selectionToApp`); what the app gives back replaces the selection.
+    pub text_action: Option<TextAction>,
     /// The keyboard is the system's on the screen ([`crate::desktop::SOFT_KEYBOARD`]): the
     /// window offers `workspace.toggleKeyboard`.
     pub soft_keyboard: bool,
@@ -286,6 +303,8 @@ impl Session {
             choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
             share_sheet: crate::desktop::SHARE_SHEET,
+            text_apps: Vec::new(),
+            text_action: None,
             soft_keyboard: crate::desktop::SOFT_KEYBOARD,
             recent_vaults: None,
             sandbox: None,

@@ -5550,3 +5550,11 @@ msgstr "Shkronjat e shënimit: e para e listës që ka sistemi (të përfshira: 
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Shkronjat e kodit: e para e listës që ka sistemi"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Dërgo përzgjedhjen te një aplikacion"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Zgjidhni një aplikacion…"

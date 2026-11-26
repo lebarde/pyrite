@@ -461,7 +461,7 @@ fn new(s: &mut Session, v: New) -> CmdResult {
         let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
         let dir =
             if folder.is_empty() { root.clone() } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-        let name = crate::appearance::file_name(v.name.as_deref().unwrap_or(&s.options.new_note_name));
+        let name = crate::appearance::file_name(&v.name.clone().unwrap_or_else(|| s.options.new_note_name()));
         let name = name.strip_suffix(".md").unwrap_or(&name).to_string();
         let path = io::free_name(&dir, &name, "md");
         // Check first that the current note can be left, then create.

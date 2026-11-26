@@ -23,6 +23,13 @@ params! {
 }
 
 params! {
+    pub struct SelectionToApp {
+        /// The app's name, among `apps` (none: the names).
+        app: Option<String>,
+    }
+}
+
+params! {
     pub struct MoveTo {
         /// Where the text goes.
         to: Pos,
@@ -54,6 +61,20 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the selected text, to the system's share sheet (a phone's): another app gets the note's name (`title`) and the text (`text`), cut as Share cuts a note")
             .keeps_document()
             .when(|s| if s.tab.sel.is_collapsed() { Some("nothing is selected") } else { None }),
+        CommandSpec::new("edit.selectionToApp", "Send Selection to an App", "Edit › Clipboard", selection_to_app)
+            .shows(Shows::Picks("app", crate::shows::List::TextApps))
+            .note("the selected text, to an app that acts on it, by its name among `apps` (a phone's: Translate, and the others installed, as its text bar offers them); what the app gives back replaces the selection. Without `app`, the names")
+            .example(r#"{"app": "Translate"}"#)
+            .keeps_document()
+            .when(|s| {
+                if s.text_apps.is_empty() {
+                    Some("no app here acts on a text")
+                } else if s.tab.sel.is_collapsed() {
+                    Some("nothing is selected")
+                } else {
+                    None
+                }
+            }),
         CommandSpec::new("edit.paste", "Paste", "Edit › Clipboard", paste)
             .at_each_cursor()
             .key("Mod+V")
@@ -130,6 +151,24 @@ fn share_selection(s: &mut Session, _: NoParams) -> CmdResult {
     let title = s.tab.path.as_deref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned());
     let shared = crate::cmd::file::cut_at_line(&text, crate::desktop::SHARE_MAX);
     Ok(json!({"title": title.unwrap_or_default(), "text": shared, "cut": shared.len() < text.len()}))
+}
+
+/// Hand the selection to one of the apps that act on a text (`Session::text_action`), or name
+/// them.
+fn selection_to_app(s: &mut Session, v: SelectionToApp) -> CmdResult {
+    let Some(name) = v.app else { return Ok(json!({"apps": s.text_apps})) };
+    let app = s
+        .text_apps
+        .iter()
+        .position(|a| *a == name)
+        .ok_or_else(|| CmdError::Params(format!("no app named {name:?} acts on a text here")))?;
+    let text = s.selected_text();
+    if text.is_empty() {
+        return Err(CmdError::Disabled("nothing is selected".into()));
+    }
+    let editable = s.appearance.mode != crate::render::Mode::Reading;
+    s.text_action = Some(crate::session::TextAction { app, text, editable });
+    Ok(json!({"app": name}))
 }
 
 fn cut(s: &mut Session, _: NoParams) -> CmdResult {

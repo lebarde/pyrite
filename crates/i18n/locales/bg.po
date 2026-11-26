@@ -5553,3 +5553,11 @@ msgstr "Шрифтът на бележката: първият от списък
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Шрифтът на кода: първият от списъка, който системата има"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Изпращане на избраното към приложение"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Изберете приложение…"

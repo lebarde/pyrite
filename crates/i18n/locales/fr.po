@@ -5652,3 +5652,11 @@ msgstr "La police de la note : la première de la liste que le système possède
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "La police du code : la première de la liste que le système possède"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Envoyer la sélection à une application"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Choisissez une application…"

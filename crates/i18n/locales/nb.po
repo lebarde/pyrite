@@ -5545,3 +5545,11 @@ msgstr "Notatets skrift: den første på listen som systemet har (medfølgende: 
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Kodens skrift: den første på listen som systemet har"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Send merket tekst til en app"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Velg en app…"

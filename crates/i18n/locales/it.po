@@ -5650,3 +5650,11 @@ msgstr "Il carattere della nota: il primo dell'elenco presente nel sistema (incl
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Il carattere del codice: il primo dell'elenco presente nel sistema"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Invia la selezione a un'app"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Scegli un'app…"

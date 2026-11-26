@@ -5553,3 +5553,11 @@ msgstr "Шрифт нотатки: перший зі списку, який є �
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Шрифт коду: перший зі списку, який є в системі"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Надіслати виділене в застосунок"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Виберіть застосунок…"

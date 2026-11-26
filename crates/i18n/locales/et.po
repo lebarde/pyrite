@@ -5546,3 +5546,11 @@ msgstr "Märkme font: esimene loendist, mis süsteemil on (kaasas: Liberation Sa
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Koodi font: esimene loendist, mis süsteemil on"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Saada valik rakendusse"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Valige rakendus…"

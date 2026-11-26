@@ -200,8 +200,8 @@ fn new_note_place(s: &Session, v: &NewNote) -> Result<(String, String), CmdError
         let folder = path.parent().map(|f| f.as_str().to_string()).unwrap_or_default();
         return Ok((folder, path.note_name().to_string()));
     }
-    let name = v.name.as_deref().filter(|n| !n.trim().is_empty()).unwrap_or(&s.options.new_note_name);
-    Ok((crate::cmd::links::new_note_folder(s), name.to_string()))
+    let name = v.name.clone().filter(|n| !n.trim().is_empty()).unwrap_or_else(|| s.options.new_note_name());
+    Ok((crate::cmd::links::new_note_folder(s), name))
 }
 
 /// Always a new file, under a free name: a link never replaces a note.

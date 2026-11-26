@@ -5555,3 +5555,11 @@ msgstr "Font bilješke: prvi s liste koji sistem ima (ugrađeni: Liberation Sans
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Font koda: prvi s liste koji sistem ima"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Pošalji odabir aplikaciji"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Odaberite aplikaciju…"

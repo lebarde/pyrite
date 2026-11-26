@@ -266,3 +266,38 @@ pub fn forget_typed(app: &AndroidApp) {
         log::error!("couldn't restart the keyboard: {e}");
     }
 }
+
+/// The names of the apps that act on a selected text (Translate…), as Android's text bar lists
+/// them.
+pub fn text_apps(app: &AndroidApp) -> Vec<String> {
+    let found = with_activity(app, |env, activity| {
+        let names = env.call_method(activity, jni_str!("textApps"), jni_sig!(() -> java.lang.String[]), &[])?.l()?;
+        let names = env.cast_local::<jni::objects::JObjectArray<JString>>(names)?;
+        let mut out = Vec::new();
+        for i in 0..names.len(env)? {
+            let name = names.get_element(env, i)?;
+            out.push(name.try_to_string(env)?);
+        }
+        Ok(out)
+    });
+    found.map_err(|e| log::error!("couldn't list the apps that act on a text: {e}")).unwrap_or_default()
+}
+
+/// Hand `text` to the app `index` of [`text_apps`]; unless `read_only`, what it gives back is
+/// typed over the selection.
+pub fn process_text(app: &AndroidApp, index: usize, text: &str, read_only: bool) {
+    let done = with_activity(app, |env, activity| {
+        let text = env.new_string(text)?;
+        let index = i32::try_from(index).unwrap_or(i32::MAX);
+        env.call_method(
+            activity,
+            jni_str!("processText"),
+            jni_sig!((app: jint, text: JString, read_only: jboolean) -> void),
+            &[JValue::Int(index), JValue::Object(&text), JValue::Bool(read_only)],
+        )
+        .map(|_| ())
+    });
+    if let Err(e) = done {
+        log::error!("couldn't hand the text to the app: {e}");
+    }
+}

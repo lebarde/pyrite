@@ -62,6 +62,8 @@ pub(super) struct Touch {
     tapped: bool,
     /// Where the handles' round parts were drawn, in the order shown (tests drag them).
     knobs: Vec<Pos2>,
+    /// The bar's ⋮ list (the apps that act on a text) is open, for this selection.
+    overflow: Option<Selection>,
 }
 
 impl Touch {
@@ -310,6 +312,17 @@ impl Editor {
             rows.push((tr("Share"), run("edit.shareSelection")));
         }
         rows.push((tr("Select All"), run("select.all")));
+        // The apps that act on a text (a phone's: Translate…), by their own names, under ⋮ as
+        // in Android's bar (too many for its row), then the note's menu.
+        let apps: Vec<(&str, Action)> = if selected {
+            s.text_apps
+                .iter()
+                .map(|app| (app.as_str(), Action::Run("edit.selectionToApp", serde_json::json!({"app": app}))))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        let overflow = self.touch.overflow == Some(sel) && !apps.is_empty();
         let ctx = ui.ctx().clone();
         let area = egui::Area::new(ui.id().with("text-bar"))
             .order(egui::Order::Foreground)
@@ -319,35 +332,69 @@ impl Editor {
             .show(&ctx, |ui| {
                 egui::Frame::menu(ui.style())
                     .show(ui, |ui| {
+                        let mut chosen = None;
                         ui.horizontal(|ui| {
-                            let mut chosen = None;
                             for (label, action) in rows {
                                 let button = egui::Button::new(label).frame(false).min_size(vec2(FINGER, FINGER));
                                 if ui.add(button).clicked() {
-                                    chosen = Some(action);
+                                    chosen = Some(action.map_or(Pick::Menu, Pick::Run));
                                 }
                             }
-                            // ⋮: the note's menu (drawn: the bundled fonts have no such character).
+                            // ⋮ (drawn: the bundled fonts have no such character).
                             let (r, resp) = ui.allocate_exact_size(Vec2::splat(FINGER), Sense::click());
                             let ink = ui.visuals().text_color();
                             for dy in [-6.0, 0.0, 6.0] {
                                 ui.painter().circle_filled(r.center() + vec2(0.0, dy), 2.0, ink);
                             }
+                            // Read aloud, and found by the tests, by its name.
+                            resp.widget_info(|| {
+                                egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("More options"))
+                            });
                             if resp.on_hover_text(tr("More options")).clicked() {
-                                chosen = Some(None);
+                                chosen = Some(if apps.is_empty() { Pick::Menu } else { Pick::More });
                             }
-                            chosen
-                        })
-                        .inner
+                        });
+                        if overflow {
+                            ui.separator();
+                            for (label, action) in &apps {
+                                let button = egui::Button::new(*label).frame(false).min_size(vec2(FINGER, FINGER));
+                                if ui.add(button).clicked() {
+                                    chosen = Some(Pick::Run(action.clone()));
+                                }
+                            }
+                            let button =
+                                egui::Button::new(tr("More options")).frame(false).min_size(vec2(FINGER, FINGER));
+                            if ui.add(button).clicked() {
+                                chosen = Some(Pick::Menu);
+                            }
+                        }
+                        chosen
                     })
                     .inner
             });
         let chosen = area.inner?;
+        if let Pick::More = chosen {
+            self.touch.overflow = if overflow { None } else { Some(sel) };
+            return None;
+        }
+        self.touch.overflow = None;
         self.touch.dismissed = Some(sel);
         self.touch.caret_bar = None;
-        if chosen.is_none() {
-            egui::Popup::open_id(&ctx, menu);
+        match chosen {
+            Pick::Run(action) => Some(action),
+            _ => {
+                egui::Popup::open_id(&ctx, menu);
+                None
+            }
         }
-        chosen
     }
+}
+
+/// What the text bar's touch chose.
+enum Pick {
+    Run(Action),
+    /// The note's menu.
+    Menu,
+    /// ⋮: the apps that act on a text, shown or put away.
+    More,
 }

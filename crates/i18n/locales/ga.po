@@ -5569,3 +5569,11 @@ msgstr "Cló an nóta: an chéad cheann den liosta atá ag an gcóras (san áire
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Cló an chóid: an chéad cheann den liosta atá ag an gcóras"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Seol an roghnúchán chuig aip"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Roghnaigh aip…"

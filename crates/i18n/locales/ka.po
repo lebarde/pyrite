@@ -5547,3 +5547,11 @@ msgstr "ჩანაწერის შრიფტი: სიიდან პ�
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "კოდის შრიფტი: სიიდან პირველი, რომელიც სისტემაშია"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "მონიშნულის გაგზავნა აპში"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "აირჩიეთ აპი…"

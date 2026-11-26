@@ -103,6 +103,8 @@ pub enum List {
     Plugins,
     /// A highlight's colours (`colors`), their names translated.
     Colors,
+    /// The apps that act on a selected text (`apps`, [`crate::Session::text_apps`]).
+    TextApps,
 }
 
 impl List {
@@ -122,6 +124,7 @@ impl List {
             List::Conversions => "conversions",
             List::Plugins => "plugins",
             List::Colors => "colors",
+            List::TextApps => "apps",
         }
     }
 }

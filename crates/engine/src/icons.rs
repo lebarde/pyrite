@@ -556,6 +556,7 @@ pub fn for_command(id: &str) -> &'static str {
         "edit.copy" => "copy",
         "edit.cut" => "cut",
         "edit.shareSelection" => "share",
+        "edit.selectionToApp" => "external",
         "edit.paste" => "paste",
         "edit.repeat" => "repeat",
         "caret.left" => "arrow-left",

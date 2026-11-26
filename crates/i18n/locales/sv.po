@@ -5550,3 +5550,11 @@ msgstr "Anteckningens typsnitt: det första i listan som systemet har (medfölja
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Kodens typsnitt: det första i listan som systemet har"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Skicka markeringen till en app"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Välj en app…"

@@ -5649,3 +5649,11 @@ msgstr "La fuente de la nota: la primera de la lista que tenga el sistema (inclu
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "La fuente del código: la primera de la lista que tenga el sistema"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Enviar la selección a una aplicación"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Elige una aplicación…"

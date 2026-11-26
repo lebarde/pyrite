@@ -5539,3 +5539,11 @@ msgstr "Phông chữ của ghi chú: phông đầu tiên trong danh sách mà h�
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Phông chữ của mã: phông đầu tiên trong danh sách mà hệ thống có"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Gửi phần chọn tới ứng dụng"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Chọn một ứng dụng…"

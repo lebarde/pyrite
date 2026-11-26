@@ -5547,3 +5547,11 @@ msgstr "Notun yazı tipi: listede sistemde bulunan ilki (yerleşik: Liberation S
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Kodun yazı tipi: listede sistemde bulunan ilki"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Seçimi bir uygulamaya gönder"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Bir uygulama seçin…"

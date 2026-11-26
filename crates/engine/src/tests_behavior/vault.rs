@@ -659,6 +659,11 @@ fn new_notes_take_the_name_setting() {
     assert_eq!(t.options.new_note_name, "Idée");
     t.run("files.setNewNoteName", &json!({"name": ""})).unwrap();
     assert_eq!(t.options.new_note_name, "Untitled");
+    // Untitled is said in the interface's language, as Obsidian's (on this thread only).
+    pyrite_i18n::set_language(pyrite_i18n::Lang::Fr);
+    t.run("file.new", &json!({})).unwrap();
+    pyrite_i18n::set_language(pyrite_i18n::Lang::En);
+    assert!(dir.join("Sans titre.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
 

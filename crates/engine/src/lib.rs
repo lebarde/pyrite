@@ -123,7 +123,7 @@ pub use pyrite_i18n as i18n;
 pub use pyrite_model as model;
 pub use pyrite_render as render;
 pub use pyrite_style as style;
-pub use session::{LeftView, RightView, Selection, Session, UNDO_MAX, Workspace};
+pub use session::{LeftView, RightView, Selection, Session, TextAction, UNDO_MAX, Workspace};
 pub use tabs::TabInfo;
 
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]

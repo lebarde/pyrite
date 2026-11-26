@@ -5553,3 +5553,11 @@ msgstr "Písmo poznámky: prvé zo zoznamu, ktoré má systém (pribalené: Libe
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Písmo kódu: prvé zo zoznamu, ktoré má systém"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Odoslať výber do aplikácie"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Vyberte aplikáciu…"

@@ -7250,3 +7250,24 @@ fn a_touch_under_a_short_note_writes_at_its_end() {
     assert!(h.state().editor.touched, "the keyboard may show");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// On a phone, the apps that act on a selected text (Translate…) are under the text bar's ⋮, as
+/// in Android's: one touched gets the selection (the app hands it on), then the note's menu.
+#[test]
+fn a_phone_hands_a_selection_to_an_app() {
+    use pyrite_engine::Selection;
+    use pyrite_engine::model::Pos;
+    let (dir, mut h) = on_a_phone("text-apps", "alpha beta gamma\n");
+    h.state_mut().session.text_apps = vec!["Translate".into(), "Read aloud".into()];
+    h.state_mut().session.tab.sel = Selection { anchor: Pos::new(0, 6), focus: Pos::new(0, 10) };
+    h.run();
+    assert!(h.query_by_label("Translate").is_none(), "under ⋮");
+    h.get_by_label("More options").click();
+    h.run();
+    h.get_by_label("Translate").click();
+    h.run();
+    let asked = h.state_mut().take_text_action().expect("handed");
+    assert_eq!((asked.app, asked.text.as_str(), asked.editable), (0, "beta", true));
+    assert!(h.query_by_label("Read aloud").is_none(), "the bar put away");
+    let _ = std::fs::remove_dir_all(&dir);
+}

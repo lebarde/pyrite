@@ -5556,3 +5556,11 @@ msgstr "Η γραμματοσειρά της σημείωσης: η πρώτη �
 #: crates/engine/src/cmd/settings.rs
 msgid "The font of code: the first of the list the system has"
 msgstr "Η γραμματοσειρά του κώδικα: η πρώτη της λίστας που έχει το σύστημα"
+
+#: crates/engine/src/cmd/edit.rs
+msgid "Send Selection to an App"
+msgstr "Αποστολή επιλογής σε εφαρμογή"
+
+#: crates/ui/src/lib.rs
+msgid "Choose an app…"
+msgstr "Επιλέξτε εφαρμογή…"

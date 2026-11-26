@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-26 | On a phone, the text bar's ⋮ lists the apps that act on a selected text, as Android's (Translate, Read aloud…): one touched gets the selection, and what it gives back replaces it (`edit.selectionToApp`). The floating navigation bar no longer covers an open menu; a new note is named in the interface's language ("Sans titre") |
 | 2026-11-26 | On Android, the soft keyboard writes in a real text field (one small Java class over NativeActivity): a word glided over Gboard, a suggestion picked, dictation now reach the note, the palette and the title, and the keyboard capitalises and suggests as in any app |
 | 2026-11-26 | A build number beside the version (Help, Release Notes, Debug Information, `--version`): the commit it was built from, `-dirty` when files were changed since (`crates/build`; the Nix flake names it from its own revision) |
 | 2026-11-26 | On a phone, the blank room under a short note is the note's, as in Obsidian: touched anywhere there, the caret goes to its end and the keyboard shows |

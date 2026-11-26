@@ -114,6 +114,11 @@ pub struct BasePane {
     pictures_version: Option<(u64, u64)>,
     /// A map view: where it looks.
     pub(crate) map: crate::map::MapView,
+    /// A narrow window's (a phone's): the bar as Obsidian's on a phone, one row (the view ▾,
+    /// ⚙ for the rest, 🔍, +).
+    pub compact: bool,
+    /// On a phone, the search field shows (🔍 touched).
+    search_open: bool,
 }
 
 fn label_of(c: &Column) -> String {
@@ -275,6 +280,10 @@ impl BasePane {
         r: &Results,
         asks: &mut Vec<BaseAsk>,
     ) {
+        if self.compact {
+            self.phone_toolbar(ui, look, s, b, r, asks);
+            return;
+        }
         let bar = look.style(&[BASE, Node::new("bar")]);
         let frame = crate::look::frame(&bar);
         frame.show(ui, |ui| {
@@ -317,6 +326,99 @@ impl BasePane {
                 }
             });
         });
+    }
+
+    /// The bar on a phone (#35, M20), as Obsidian's: the view's name ▾ (its views), then ⚙ the
+    /// display's settings (sort, filter, group, properties, results), 🔍 the search field under
+    /// the bar, + a new item.
+    fn phone_toolbar(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        b: &BaseView,
+        r: &Results,
+        asks: &mut Vec<BaseAsk>,
+    ) {
+        let bar = look.style(&[BASE, Node::new("bar")]);
+        let side = look.target(crate::bars::BUTTON);
+        let searching = !b.search.is_empty();
+        crate::look::frame(&bar).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let row = vec2(ui.available_width(), side);
+            ui.allocate_ui_with_layout(row, egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                let name = b.current().map(|v| v.name.clone()).unwrap_or_default();
+                // The name, then a chevron drawn (the bundled fonts have no ▾), one button.
+                let label = ui.add(egui::Button::new(name).frame(false).min_size(vec2(0.0, side)));
+                let (at, chevron) = ui.allocate_exact_size(vec2(16.0, side), Sense::click());
+                let ink = ui.visuals().text_color();
+                crate::icons::paint(
+                    "chevron-down",
+                    ui.painter(),
+                    Rect::from_center_size(at.center(), vec2(14.0, 14.0)),
+                    ink,
+                );
+                let views = (label | chevron).on_hover_text(tr("Views"));
+                crate::menu::show(egui::Popup::menu(&views), |ui| self.views_menu(ui, look, s, b, asks));
+                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                    if crate::button::IconButton::new(BASE, "plus", tr("New Item"), side).show(ui, look).clicked() {
+                        asks.push(BaseAsk::Run("bases.addItem", json!({})));
+                    }
+                    let open = self.search_open || searching;
+                    if crate::button::IconButton::new(BASE, "search", tr("Search"), side)
+                        .on(Some(open))
+                        .show(ui, look)
+                        .clicked()
+                    {
+                        self.search_open = !open;
+                        if searching {
+                            asks.push(BaseAsk::Run("bases.search", json!({"text": ""})));
+                            self.search = Some((s.tab.id, String::new()));
+                        }
+                    }
+                    let shaped = !b.current().is_none_or(|v| v.sort.is_empty())
+                        || b.base.filters.is_some()
+                        || b.current().is_some_and(|v| v.filters.is_some() || v.group_by.is_some());
+                    let gear = crate::button::IconButton::new(BASE, "settings", tr("Display"), side)
+                        .on(Some(shaped))
+                        .show(ui, look);
+                    crate::menu::show(egui::Popup::menu(&gear), |ui| self.display_menu(ui, look, s, b, r, asks));
+                });
+            });
+        });
+        if self.search_open || searching {
+            ui.horizontal(|ui| {
+                ui.add_space(8.0);
+                self.search_field(ui, s, b, asks);
+            });
+        }
+    }
+
+    /// ⚙ on a phone: what shapes the view, each opening its own menu.
+    fn display_menu(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        b: &BaseView,
+        r: &Results,
+        asks: &mut Vec<BaseAsk>,
+    ) {
+        crate::menu::submenu(ui, look, "sort", tr("Sort"), |ui, look| self.sort_menu(ui, look, s, b, asks));
+        if crate::menu::item(ui, look, "filter", tr("Filter"), "›", &[], true).clicked() {
+            self.open_filter(b, false);
+            ui.close();
+        }
+        crate::menu::submenu(ui, look, "stack", tr("Group By"), |ui, look| self.group_menu(ui, look, s, b, asks));
+        let shown = b.current().map_or(0, |v| v.order.len());
+        let properties = format!("{} ({shown})", tr("Properties"));
+        crate::menu::submenu(ui, look, "table", &properties, |ui, look| self.properties_menu(ui, look, s, b, asks));
+        let count = fill(trn("{n} result", "{n} results", r.total as u64), &[("n", &r.total)]);
+        if crate::menu::item(ui, look, "hash", &count, "›", &[], true).on_hover_text(tr("Limit Results")).clicked() {
+            let text = b.current().and_then(|v| v.limit).map(|l| l.to_string()).unwrap_or_default();
+            self.dialog = Some(Dialog::Prompt { what: Prompt::Limit, text, focused: false });
+            ui.close();
+        }
     }
 
     fn search_field(&mut self, ui: &mut egui::Ui, s: &Session, b: &BaseView, asks: &mut Vec<BaseAsk>) {

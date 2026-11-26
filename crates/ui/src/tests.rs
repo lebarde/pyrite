@@ -7327,3 +7327,31 @@ fn a_canvas_by_touch() {
     assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.is_empty(), "removed");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A base on a phone (#35, M20), as Obsidian's: one row, the view's name ▾, ⚙ (sort, filter,
+/// group, properties, results), 🔍 (the search field shows), +.
+#[test]
+fn a_base_on_a_phone() {
+    let (dir, mut s) = vault("base-phone");
+    s.run("bases.new", &json!({"name": "Books"})).unwrap();
+    let mut h = narrow_harness(s);
+    h.run();
+    h.run();
+    assert!(h.query_by_label("Search").is_some(), "🔍");
+    assert!(h.query_by_label("Sort").is_none(), "sorting is under ⚙");
+    let row = h.get_by_label("Display").rect().center().y;
+    assert!((h.get_by_label("New Item").rect().center().y - row).abs() < 1.0, "one row");
+    let rows = h.get_by_label("Display").rect().bottom();
+    assert!(rows < 200.0, "the bar is a row, the table right under it: {rows}");
+    h.get_by_label("Display").click();
+    h.run();
+    for label in ["Sort", "Filter", "Group By"] {
+        assert!(h.query_by_label_contains(label).is_some(), "{label} under ⚙");
+    }
+    h.key_press(egui::Key::Escape);
+    h.run();
+    h.get_by_label("Search").click();
+    h.run();
+    assert!(h.query_by_label_contains("Search").is_some());
+    let _ = std::fs::remove_dir_all(&dir);
+}

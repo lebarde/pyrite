@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-26 | A base on a phone, as Obsidian's (#35, M20): its bar one row, the view ▾, ⚙ (sort, filter, group, properties, results), 🔍 the search field, + a new item |
 | 2026-11-26 | A canvas by touch, as Obsidian's on a phone (#35, M19): the board's buttons in a column at the right, clear of the navigation bar; an empty board says how to use it; a long touch opens its menu with what to add (card, note, media, group); a card touched gets a bar (remove, zoom, write, ⋮); a tap selects the card it touched (a lifted finger left no pointer to find it). A new canvas or base is named in the interface's language |
 | 2026-11-26 | A table while typing, as Obsidian (#35, M21): Enter at the end of a lone header row (`| Name | Age |`) adds its delimiter row and an empty row, the caret in its first cell |
 | 2026-11-26 | On a phone, the text bar's ⋮ lists the apps that act on a selected text, as Android's (Translate, Read aloud…): one touched gets the selection, and what it gives back replaces it (`edit.selectionToApp`). The floating navigation bar no longer covers an open menu; a new note is named in the interface's language ("Sans titre") |

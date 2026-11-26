@@ -88,6 +88,7 @@ impl App {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }
         if self.session.tab.base.is_some() {
+            self.base_view.compact = self.compact;
             for ask in self.base_view.show(ui, &mut self.look, &self.session) {
                 self.base_ask(ask);
             }

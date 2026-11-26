@@ -1,15 +1,18 @@
 //! What NativeActivity can't do from Rust alone, asked of Android's Java side through JNI (the
 //! owner's decision of 2026-11-24): the access to all files, for a vault in the device's
 //! storage (#35, M35), as Obsidian asks for one; where that storage keeps documents; the
-//! share sheet, handing a note to another app (M10).
+//! share sheet, handing a note to another app (M10); the soft keyboard's text, which Pyrite's
+//! one Java class (`packaging/android/java`, the owner's decision of 2026-11-26) hands over.
 //!
-//! The `jni` crate does the calls, checked against their signatures; the one `unsafe` here
-//! takes the activity Android handed over as a Java object ([`with_activity`]).
+//! The `jni` crate does the calls, checked against their signatures; the two `unsafe` here take
+//! the activity Android handed over as a Java object ([`with_activity`]), and register the
+//! function the Java class calls with what the keyboard wrote ([`start_typing`]).
 
 use std::path::PathBuf;
+use std::sync::{Mutex, OnceLock};
 
-use jni::objects::{JObject, JString, JValue};
-use jni::{Env, JavaVM, jni_sig, jni_str};
+use jni::objects::{JClass, JObject, JString, JValue};
+use jni::{Env, JavaVM, NativeMethod, jni_sig, jni_str, native_method};
 use winit::platform::android::activity::AndroidApp;
 
 /// Android 11 (API 30): from it, the access to all files is a setting the user turns on
@@ -188,5 +191,78 @@ pub fn share(app: &AndroidApp, title: &str, text: &str) {
     });
     if let Err(e) = shared {
         log::error!("couldn't share the note: {e}");
+    }
+}
+
+/// What the keyboard wrote since the last frame, as the editor's events.
+static TYPED: Mutex<Vec<egui::Event>> = Mutex::new(Vec::new());
+/// The window, woken when the keyboard wrote.
+static WINDOW: OnceLock<egui::Context> = OnceLock::new();
+
+/// `PyriteActivity.typed`, which the Java class calls on Android's main thread. (The macro's
+/// code calls `fetch_update`, which this toolchain names `try_update`.)
+#[allow(deprecated)]
+const TYPED_METHOD: NativeMethod = native_method! {
+    static fn typed(before: JString, after: JString, text: JString) -> void,
+};
+
+/// The keyboard removed `before` just before the caret and `after` just after it, then wrote
+/// `text` there: the keys that do it, for the next frame.
+fn typed<'local>(
+    env: &mut Env<'local>,
+    _class: JClass<'local>,
+    before: JString<'local>,
+    after: JString<'local>,
+    text: JString<'local>,
+) -> jni::errors::Result<()> {
+    let (before, after, text) = (before.try_to_string(env)?, after.try_to_string(env)?, text.try_to_string(env)?);
+    let events = pyrite_ui::keys::from_keyboard(&before, &after, &text);
+    if let Ok(mut typed) = TYPED.lock() {
+        typed.extend(events);
+    }
+    if let Some(ctx) = WINDOW.get() {
+        ctx.request_repaint();
+    }
+    Ok(())
+}
+
+/// What the keyboard wrote since the last call.
+pub fn take_typed() -> Vec<egui::Event> {
+    TYPED.lock().map(|mut t| std::mem::take(&mut *t)).unwrap_or_default()
+}
+
+/// Let the Java class hand over what the keyboard writes, waking `ctx`.
+#[allow(unsafe_code)]
+pub fn start_typing(app: &AndroidApp, ctx: &egui::Context) {
+    let _ = WINDOW.set(ctx.clone());
+    let registered = with_activity(app, |env, activity| {
+        let class = env.get_object_class(activity)?;
+        // SAFETY: `native_method!` checked `typed` against the signature it registers, the one
+        // `PyriteActivity.typed` declares.
+        unsafe { env.register_native_methods(&class, &[TYPED_METHOD]) }
+    });
+    if let Err(e) = registered {
+        log::error!("the keyboard's text won't reach Pyrite: {e}");
+    }
+}
+
+/// Show or hide the soft keyboard, over the Java class's field.
+pub fn keyboard(app: &AndroidApp, show: bool) {
+    let done = with_activity(app, |env, activity| {
+        env.call_method(activity, jni_str!("keyboard"), jni_sig!((show: jboolean) -> void), &[JValue::Bool(show)])
+            .map(|_| ())
+    });
+    if let Err(e) = done {
+        log::error!("couldn't show or hide the keyboard: {e}");
+    }
+}
+
+/// The caret moved elsewhere (a touch): the keyboard starts afresh, its text forgotten.
+pub fn forget_typed(app: &AndroidApp) {
+    let done = with_activity(app, |env, activity| {
+        env.call_method(activity, jni_str!("forget"), jni_sig!(() -> void), &[]).map(|_| ())
+    });
+    if let Err(e) = done {
+        log::error!("couldn't restart the keyboard: {e}");
     }
 }

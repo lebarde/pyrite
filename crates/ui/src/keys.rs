@@ -395,3 +395,53 @@ pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> S
     s.push_str(if punct { symbol } else { key.name() });
     s
 }
+
+/// The editor's events for an edit of a phone's soft keyboard (Android's, which writes in a
+/// text field of its own): a Backspace for each character removed
+/// before the caret, a Delete for each after, then the text written, a line break as Enter (so
+/// a list goes on, as when the key is pressed).
+pub fn from_keyboard(before: &str, after: &str, text: &str) -> Vec<egui::Event> {
+    let key = |key| egui::Event::Key {
+        key,
+        physical_key: None,
+        pressed: true,
+        repeat: false,
+        modifiers: egui::Modifiers::NONE,
+    };
+    let mut events: Vec<egui::Event> = before.chars().map(|_| key(egui::Key::Backspace)).collect();
+    events.extend(after.chars().map(|_| key(egui::Key::Delete)));
+    for (i, line) in text.split('\n').enumerate() {
+        if i > 0 {
+            events.push(key(egui::Key::Enter));
+        }
+        if !line.is_empty() {
+            events.push(egui::Event::Text(line.to_string()));
+        }
+    }
+    events
+}
+
+#[cfg(test)]
+mod keyboard_tests {
+    use super::from_keyboard;
+
+    /// A word glided replaces the one being written; a line break is Enter.
+    #[test]
+    fn a_keyboards_edit_is_the_editors_keys() {
+        let keys = |e: &[egui::Event]| -> Vec<String> {
+            e.iter()
+                .map(|e| match e {
+                    egui::Event::Key { key, .. } => format!("{key:?}"),
+                    egui::Event::Text(t) => t.clone(),
+                    _ => "?".into(),
+                })
+                .collect()
+        };
+        assert_eq!(
+            keys(&from_keyboard("sabl", "", "sablé")),
+            ["Backspace"; 4].iter().chain(&["sablé"]).copied().collect::<Vec<_>>()
+        );
+        assert_eq!(keys(&from_keyboard("", "x", "a\nb")), ["Delete", "a", "Enter", "b"]);
+        assert_eq!(keys(&from_keyboard("é😀", "", "")), ["Backspace", "Backspace"]);
+    }
+}

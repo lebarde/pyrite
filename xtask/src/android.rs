@@ -1,12 +1,15 @@
-//! `cargo xtask android`: Pyrite's APK, without Gradle, Java or Kotlin. The app starts from
-//! Android's own `NativeActivity` (`apps/pyrite-android`), so the APK is the manifest, the icon
-//! and the library, put together by the SDK's tools:
+//! `cargo xtask android`: Pyrite's APK, without Gradle. The app starts from Android's own
+//! `NativeActivity` (`apps/pyrite-android`), with one small Java class over it for the soft
+//! keyboard (`packaging/android/java`), so the APK is the manifest, the icon, that class and
+//! the library, put together by the SDK's tools:
 //!
 //! 1. `cargo build` of `pyrite-android` for each ABI, linked by the NDK's `clang`;
 //! 2. the library stripped (`llvm-strip`) into `lib/<abi>/`;
 //! 3. the icon drawn at each density (`pyrite-icon`) and the theme
 //!    (`packaging/android/res/values/themes.xml`), compiled by `aapt2 compile`;
-//! 4. `aapt2 link`: the manifest (`packaging/android/AndroidManifest.xml`) and the icon;
+//! 4. `aapt2 link`: the manifest (`packaging/android/AndroidManifest.xml`) and the icon; then
+//!    the Java class compiled (`javac`, against the platform's `android.jar`) and made Dalvik
+//!    code (`d8`, its jar run by `java`): `classes.dex`, added to the APK;
 //! 5. the libraries added uncompressed (`zip -0`), so Android maps them in place;
 //! 6. `zipalign -P 16`: aligned to 16 KiB pages (Android 15 and after);
 //! 7. `apksigner` (its jar, run by `java`): signed with the debug key (`~/.android/debug.keystore`, made by `keytool`
@@ -14,7 +17,7 @@
 //!    repository: its password is read from `PYRITE_ANDROID_KEYSTORE_PASS`).
 //!
 //! The tools come from `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) and `ANDROID_NDK_HOME`, which
-//! `nix develop path:nix/android` sets; `zip` and a JDK (`keytool`, `java`) from `PATH`.
+//! `nix develop path:nix/android` sets; `zip` and a JDK (`keytool`, `java`, `javac`) from `PATH`.
 
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -252,6 +255,12 @@ fn build(sdk: &Sdk, abis: &[Abi], release: bool) -> Result<PathBuf, String> {
     c.arg("-R").arg(&compiled).arg("--auto-add-overlay");
     crate::run(c, "aapt2 link")?;
 
+    // 4b: the Java class, as Dalvik code.
+    dex(sdk, &root.join("packaging/android/java"), &work)?;
+    let mut c = Command::new("zip");
+    c.current_dir(&work).args(["-q"]).arg(&unsigned).arg("classes.dex");
+    crate::run(c, "zip the Java code")?;
+
     // 5: the libraries, stored as they are.
     let mut c = Command::new("zip");
     c.current_dir(&work).args(["-0", "-r", "-q"]).arg(&unsigned).arg("lib");
@@ -268,6 +277,47 @@ fn build(sdk: &Sdk, abis: &[Abi], release: bool) -> Result<PathBuf, String> {
     let apk = out.join(format!("pyrite-{version}-{}.apk", names.join("+")));
     sign(sdk, &aligned, &apk)?;
     Ok(apk)
+}
+
+/// The Java sources under `src` compiled into `work/classes.dex`.
+fn dex(sdk: &Sdk, src: &Path, work: &Path) -> Result<(), String> {
+    let mut sources = Vec::new();
+    let mut dirs = vec![src.to_path_buf()];
+    while let Some(dir) = dirs.pop() {
+        for e in std::fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))?.flatten() {
+            let path = e.path();
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|x| x == "java") {
+                sources.push(path);
+            }
+        }
+    }
+    sources.sort();
+    let classes = work.join("classes");
+    std::fs::create_dir_all(&classes).map_err(|e| format!("{}: {e}", classes.display()))?;
+    // Java 11's language and class files, which d8 reads; Android's classes, not the JDK's.
+    let mut c = Command::new("javac");
+    c.args(["--release", "11", "-Xlint:all", "-Werror", "-encoding", "UTF-8", "-classpath"]);
+    c.arg(&sdk.platform).arg("-d").arg(&classes).args(&sources);
+    crate::run(c, "javac")?;
+    let mut compiled = Vec::new();
+    let mut dirs = vec![classes];
+    while let Some(dir) = dirs.pop() {
+        for e in std::fs::read_dir(&dir).map_err(|e| format!("{}: {e}", dir.display()))?.flatten() {
+            let path = e.path();
+            if path.is_dir() {
+                dirs.push(path);
+            } else if path.extension().is_some_and(|x| x == "class") {
+                compiled.push(path);
+            }
+        }
+    }
+    let mut c = Command::new("java");
+    c.arg("-cp").arg(sdk.build_tools.join("lib").join("d8.jar")).arg("com.android.tools.r8.D8");
+    c.args(["--release", "--min-api", &MIN_SDK.to_string(), "--lib"]).arg(&sdk.platform);
+    c.arg("--output").arg(work).args(&compiled);
+    crate::run(c, "d8")
 }
 
 /// Sign with the owner's key when `PYRITE_ANDROID_KEYSTORE` names one, else the debug key.

@@ -266,7 +266,7 @@ fn without_lints(meta: &Value) -> Vec<Violation> {
 /// lift it: Android's entry point, an exported `android_main` that `#[unsafe(no_mangle)]` makes
 /// (the owner's decision, 2026-11-12).
 pub const UNSAFE_ALLOWED: &[(&str, usize)] =
-    &[("apps/pyrite-android/src/lib.rs", 1), ("apps/pyrite-android/src/java.rs", 1)];
+    &[("apps/pyrite-android/src/lib.rs", 1), ("apps/pyrite-android/src/java.rs", 2)];
 
 /// How many attributes of `source` allow `unsafe_code` (`allow` or `expect`, on an item or a
 /// whole module, through `cfg_attr` too).

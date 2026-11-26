@@ -72,7 +72,7 @@ pub mod titlebar;
 mod dialogs;
 mod frame;
 mod hotkeys;
-mod keys;
+pub mod keys;
 mod palette;
 mod panes;
 mod preview;

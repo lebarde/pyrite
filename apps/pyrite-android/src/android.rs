@@ -44,12 +44,13 @@ pub fn run(android: AndroidApp) {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let drawn = Arc::new(Mutex::new(None));
             watch_the_room(activity.clone(), cc.egui_ctx.clone(), Arc::clone(&drawn));
+            crate::java::start_typing(&activity, &cc.egui_ctx);
             // A new vault: in the device's Documents (recommended, as Obsidian), or the app's.
             let places = (crate::java::documents_folder(&activity), activity.external_data_path());
             let mut app =
                 App::new(session).fonts_installed().touch_screen().own_folders(own).vault_places(places.0, places.1);
             app.files_access_granted(crate::java::all_files_access(&activity));
-            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn }))
+            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None }))
         }),
     );
     if let Err(e) = result {
@@ -168,6 +169,8 @@ struct Mobile {
     safe: Option<egui::SafeAreaInsets>,
     /// The room the last frame was drawn in, for [`watch_the_room`].
     drawn: Arc<Mutex<Option<Room>>>,
+    /// Whether the window last wanted the soft keyboard (`None`: not asked yet).
+    keyboard: Option<bool>,
 }
 
 /// The margins, in points, that the system's bars and the soft keyboard take from a window of
@@ -220,6 +223,13 @@ impl eframe::App for Mobile {
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
+        // The keyboard over the Java class's field, which the keyboard writes in: NativeActivity
+        // would show it over its own view, which takes no text (winit asks it too, in vain).
+        let wants = ui.ctx().output(|o| o.ime.is_some());
+        if self.keyboard != Some(wants) {
+            self.keyboard = Some(wants);
+            crate::java::keyboard(&self.activity, wants);
+        }
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
         if let Some(window) = self.activity.native_window() {
@@ -238,6 +248,19 @@ impl eframe::App for Mobile {
             }
             self.app.soft_keyboard_shown(keyboard_shown(window.height(), &content));
         }
+        // A touch may move the caret: the keyboard forgets the text it wrote before, so it
+        // won't correct it where the caret no longer is.
+        let touched = raw_input.events.iter().any(|e| {
+            matches!(
+                e,
+                egui::Event::PointerButton { pressed: true, .. }
+                    | egui::Event::Touch { phase: egui::TouchPhase::Start, .. }
+            )
+        });
+        if touched {
+            crate::java::forget_typed(&self.activity);
+        }
+        raw_input.events.extend(crate::java::take_typed());
         self.app.raw_input(ctx, raw_input);
     }
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {

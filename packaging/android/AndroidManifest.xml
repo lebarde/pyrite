@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Pyrite's Android manifest: `cargo xtask android` fills in the placeholders (xtask/src/android.rs).
-     No code of its own (hasCode="false"): Android's NativeActivity loads the library named
-     below. No network permission: Pyrite uses no network. The storage's, for a vault in the
+     Android's NativeActivity loads the library named below; one small class over it
+     (packaging/android/java) gives the soft keyboard a text field. No network permission: Pyrite uses no network. The storage's, for a vault in the
      device's storage (Documents, a folder another app syncs), as Obsidian: from Android 11 the
      access to all files, which the user turns on in its setting; before, the storage
      permission (and the legacy storage on Android 10). -->
@@ -20,13 +20,13 @@
     <application
         android:label="Pyrite"
         android:icon="@mipmap/ic_launcher"
-        android:hasCode="false"
+        android:hasCode="true"
         android:extractNativeLibs="false"
         android:allowBackup="true"
         android:requestLegacyExternalStorage="true"
         android:resizeableActivity="true">
         <activity
-            android:name="android.app.NativeActivity"
+            android:name="fr.garamond.pyrite.PyriteActivity"
             android:exported="true"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|locale|layoutDirection"

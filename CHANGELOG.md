@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-11-26 | A build number beside the version (Help, Release Notes, Debug Information, `--version`): the commit it was built from, `-dirty` when files were changed since (`crates/build`; the Nix flake names it from its own revision) |
 | 2026-11-26 | On a phone, the blank room under a short note is the note's, as in Obsidian: touched anywhere there, the caret goes to its end and the keyboard shows |
 | 2026-11-26 | On a phone, a window opened from a drawer (Help, Settings) shows: the drawer gives way to it, where it used to hide it and leave the app unanswering |
 | 2026-11-25 | Fonts as ordered lists, as Obsidian's (#35, M29): Settings › Appearance lists the interface, text and monospace (new) fonts, each family moved up, down or removed, "+ Add font…" finding one by its name; the first the system has is used; each name shows in its own font, drawn apart from the window's fonts (only those in view, none loaded for it). A settings file with one font name per role still reads |

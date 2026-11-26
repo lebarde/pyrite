@@ -1,0 +1,9 @@
+[package]
+name = "pyrite-build"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L0: the build's identifier (its commit, and whether files were changed since), for the apps only"
+
+[lints]
+workspace = true

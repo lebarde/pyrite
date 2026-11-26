@@ -437,8 +437,7 @@ impl App {
             .anchor(Align2::LEFT_BOTTOM, [self.ribbon_width() + 12.0, -48.0])
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    let version = at(&help, "version").as_str().unwrap_or("");
-                    ui.strong(format!("Pyrite {version}"));
+                    ui.strong(shown_version(&help));
                     ui.add_space(4.0);
                     egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
                         for c in at(&help, "commands").as_array().into_iter().flatten() {
@@ -476,12 +475,12 @@ impl App {
     pub(crate) fn release_notes_window(&mut self, ctx: &egui::Context) {
         let Some(notes) = self.release_notes.as_ref() else { return };
         let mut open = !ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
-        let version = at(notes, "version").as_str().unwrap_or("");
+        let version = shown_version(notes);
         let rows = at(notes, "notes").as_array().cloned().unwrap_or_default();
         egui::Window::new(tr("Release Notes")).open(&mut open).collapsible(false).default_size([560.0, 480.0]).show(
             ctx,
             |ui| {
-                ui.strong(format!("Pyrite {version}"));
+                ui.strong(version);
                 ui.add_space(4.0);
                 crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
                     for row in &rows {
@@ -573,5 +572,14 @@ impl App {
             ctx.send_viewport_cmd(egui::ViewportCommand::BeginResize(dir));
             self.grabbed = true;
         }
+    }
+}
+
+/// `Pyrite 0.6.1 (3f2a9c1d4e)`, from an answer's `version` and `build` (none: the version alone).
+fn shown_version(answer: &Value) -> String {
+    let version = at(answer, "version").as_str().unwrap_or("");
+    match at(answer, "build").as_str() {
+        Some(build) => format!("Pyrite {version} ({build})"),
+        None => format!("Pyrite {version}"),
     }
 }

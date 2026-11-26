@@ -14,6 +14,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 |---|---|---|
 | L0 | `geom` | units, measurement parsing, clamping helpers |
 | L0 | `icon` | the application icon drawn from `assets/pyrite.svg`, and its files for the packages (PNG, ICO, ICNS) |
+| L0 | `build` | the build's identifier (its commit, `-dirty` when files were changed since), shown beside the version; the apps only depend on it, since it is built again whenever a source changes |
 | L1 | `model` | document model (`Arc`-shared blocks), edit primitives with checked positions |
 | L2 | `formats` | Markdown (lossless), native JSON and plain-text readers/writers (bytes in, bytes out) |
 | L2 | `style` | themes in a CSS subset: parser with diagnostics, property table, cascade over a style tree, the tree's vocabulary, cache ([theming.md](theming.md)) |

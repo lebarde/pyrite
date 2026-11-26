@@ -2864,6 +2864,7 @@ dependencies = [
  "eframe",
  "egui",
  "pyrite-agent",
+ "pyrite-build",
  "pyrite-engine",
  "pyrite-icon",
  "pyrite-ui",
@@ -2892,6 +2893,7 @@ dependencies = [
  "egui",
  "jni",
  "log",
+ "pyrite-build",
  "pyrite-engine",
  "pyrite-ui",
  "serde_json",
@@ -2899,10 +2901,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pyrite-build"
+version = "0.6.1"
+
+[[package]]
 name = "pyrite-cli"
 version = "0.6.1"
 dependencies = [
  "pyrite-agent",
+ "pyrite-build",
  "pyrite-engine",
  "serde_json",
  "sys-locale",
@@ -3016,6 +3023,7 @@ version = "0.6.1"
 dependencies = [
  "eframe",
  "egui",
+ "pyrite-build",
  "pyrite-engine",
  "pyrite-ui",
  "serde_json",

@@ -85,6 +85,7 @@ enum Failure {
 }
 
 fn main() -> ExitCode {
+    pyrite_engine::cmd::about::set_build(pyrite_build::ID);
     let mut args: Vec<OsString> = std::env::args_os().skip(1).collect();
     let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
     pyrite_engine::log::set_verbose(verbose);
@@ -144,7 +145,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
     let Some(first) = args.first() else { return Err(Failure::Usage(tr("no command").into())) };
     match utf8(first)? {
         "--version" | "-V" => {
-            println!("pyrite-cli {}", env!("CARGO_PKG_VERSION"));
+            println!("pyrite-cli {}", pyrite_engine::cmd::about::version());
             Ok(())
         }
         "-h" | "--help" | "help" => {

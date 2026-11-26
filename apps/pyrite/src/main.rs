@@ -114,6 +114,7 @@ usage: pyrite [options] [NOTE | FOLDER]...
 
 fn main() -> ExitCode {
     pyrite_engine::log::mark_start();
+    pyrite_engine::cmd::about::set_build(pyrite_build::ID);
     let mut args: Vec<String> = std::env::args().skip(1).collect();
     // Diagnostics first, so that opening the vault is logged too.
     let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
@@ -239,7 +240,7 @@ fn open_as_asked(session: &mut Session, args: &[String]) -> Result<Option<u16>, 
                 }
             }
             "--version" => {
-                println!("pyrite {}", env!("CARGO_PKG_VERSION"));
+                println!("pyrite {}", pyrite_engine::cmd::about::version());
                 return Err(ExitCode::SUCCESS);
             }
             "--install-desktop" => return Err(install_desktop()),

@@ -1,6 +1,8 @@
 //! What Pyrite says about itself: the information a bug report needs, what each version brought
 //! (its changelog), and the vault read again from the disk.
 
+use std::sync::OnceLock;
+
 use serde_json::{Value, json};
 
 use crate::params::NoParams;
@@ -12,6 +14,28 @@ const CHANGELOG: &str = include_str!("../../../../CHANGELOG.md");
 /// Release notes shown by default, and at most.
 const NOTES: usize = 30;
 const MAX_NOTES: usize = 500;
+
+/// The build's identifier, given by the app at its start (`pyrite_build::ID`).
+static BUILD: OnceLock<String> = OnceLock::new();
+
+/// The app names its build (its commit, `-dirty` if files changed since): shown beside the
+/// version. Once; later calls change nothing.
+pub fn set_build(id: Option<&str>) {
+    if let Some(id) = id {
+        let _ = BUILD.set(id.to_string());
+    }
+}
+
+/// The build's identifier, if the app named it.
+pub fn build() -> Option<&'static str> {
+    BUILD.get().map(String::as_str)
+}
+
+/// The version and the build, as shown: `0.6.1 (3f2a9c1d4e)`, or `0.6.1` alone.
+pub fn version() -> String {
+    let v = env!("CARGO_PKG_VERSION");
+    build().map_or_else(|| v.to_string(), |b| format!("{v} ({b})"))
+}
 
 /// The sandbox vault's folder, in the user's cache folder.
 pub const SANDBOX_DIR: &str = "sandbox";
@@ -84,7 +108,7 @@ fn release_notes(_: &mut Session, v: ReleaseNotes) -> CmdResult {
     let count = v.count.unwrap_or(NOTES).min(MAX_NOTES);
     let notes: Vec<Value> =
         changelog_rows(CHANGELOG).take(count).map(|(date, text)| json!({"date": date, "text": text})).collect();
-    Ok(json!({"version": env!("CARGO_PKG_VERSION"), "notes": notes}))
+    Ok(json!({"version": env!("CARGO_PKG_VERSION"), "build": build(), "notes": notes}))
 }
 
 /// The changelog's rows, `| YYYY-MM-DD | text |`, the text in plain words: no `**`, a link's
@@ -142,6 +166,7 @@ fn debug_info(s: &mut Session, _: NoParams) -> CmdResult {
     let a = &s.appearance;
     let info = json!({
         "version": env!("CARGO_PKG_VERSION"),
+        "build": build(),
         "system": format!("{} {}", std::env::consts::OS, std::env::consts::ARCH),
         "language": s.shown_language().code(),
         "theme": a.current_theme().map_or("default", |t| t.name.as_str()),

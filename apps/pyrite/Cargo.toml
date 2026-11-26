@@ -7,6 +7,7 @@ description = "Pyrite desktop application"
 
 [dependencies]
 pyrite-engine = { workspace = true }
+pyrite-build = { workspace = true }
 pyrite-agent = { workspace = true }
 pyrite-icon = { workspace = true }
 pyrite-ui = { path = "../../crates/ui" }

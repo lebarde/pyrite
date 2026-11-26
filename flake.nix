@@ -35,6 +35,12 @@
                 ];
               };
               strictDeps = true;
+              # The build's identifier (crates/build): the source copied here has no `.git`.
+              # Git's 10 digits, as there; `-dirty` when built from changed files.
+              PYRITE_BUILD =
+                if self ? rev then builtins.substring 0 10 self.rev
+                else if self ? dirtyRev then "${builtins.substring 0 10 self.dirtyRev}-dirty"
+                else "";
               cargoExtraArgs = "-p pyrite -p pyrite-cli";
               doCheck = false;
               nativeBuildInputs = [ pkgs.pkg-config pkgs.installShellFiles ];

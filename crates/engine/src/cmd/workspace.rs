@@ -336,6 +336,7 @@ fn open_help(s: &mut Session, _: NoParams) -> CmdResult {
         .collect();
     Ok(json!({
         "version": env!("CARGO_PKG_VERSION"),
+        "build": super::about::build(),
         "commands": commands,
         "more": "Every command is in the command palette (Mod+P), with its shortcut.",
     }))

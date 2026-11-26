@@ -123,6 +123,7 @@ mod web {
     }
 
     pub async fn start() {
+        pyrite_engine::cmd::about::set_build(pyrite_build::ID);
         let canvas = web_sys::window()
             .and_then(|w| w.document())
             .and_then(|d| d.get_element_by_id("pyrite"))

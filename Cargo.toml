@@ -13,6 +13,7 @@ rust-version = "1.88"
 pyrite-geom = { path = "crates/geom" }
 pyrite-i18n = { path = "crates/i18n" }
 pyrite-icon = { path = "crates/icon" }
+pyrite-build = { path = "crates/build" }
 pyrite-model = { path = "crates/model" }
 pyrite-formats = { path = "crates/formats" }
 pyrite-style = { path = "crates/style" }

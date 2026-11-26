@@ -5563,3 +5563,19 @@ msgstr "Ipadala ang napili sa isang app"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Pumili ng app…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Magdagdag ng card"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Gumawa ng grupo"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "I-drag para gumalaw, i-pinch para mag-zoom, pindutin nang matagal para magdagdag ng card"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "I-double-click para magdagdag ng card; right-click para sa iba pa"

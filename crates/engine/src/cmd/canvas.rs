@@ -13,7 +13,7 @@ use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
 
 params! {
     pub struct NewCanvas {
-        /// Default "Untitled".
+        /// Default "Untitled", in the interface's language.
         name: Option<String>,
         /// Default: the location for new notes.
         folder: Option<String>,
@@ -321,7 +321,8 @@ fn new_canvas(s: &mut Session, v: NewCanvas) -> CmdResult {
     let default = crate::cmd::canvas_arrange::new_canvas_folder(s);
     let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
     let dir = if folder.is_empty() { root } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-    let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));
+    let untitled = pyrite_i18n::tr(crate::options::DEFAULT_NOTE_NAME);
+    let name = crate::appearance::file_name(v.name.as_deref().unwrap_or(untitled));
     let name = name.strip_suffix(".canvas").unwrap_or(&name).to_string();
     io::ensure_folder(&s.access, &dir)?;
     let path = io::free_name(&dir, &name, "canvas");

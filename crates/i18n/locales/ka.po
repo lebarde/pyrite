@@ -5555,3 +5555,19 @@ msgstr "მონიშნულის გაგზავნა აპში"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "აირჩიეთ აპი…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "ბარათის დამატება"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "ჯგუფის შექმნა"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "გადაათრიეთ გადასაადგილებლად, მოჭერით მასშტაბისთვის, ხანგრძლივად შეეხეთ ბარათის დასამატებლად"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "ორჯერ დააწკაპუნეთ ბარათის დასამატებლად; მარჯვენა დაწკაპუნება — მეტი"

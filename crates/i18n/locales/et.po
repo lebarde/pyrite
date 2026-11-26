@@ -5554,3 +5554,19 @@ msgstr "Saada valik rakendusse"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Valige rakendus…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Lisa kaart"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Loo rühm"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Lohista liikumiseks, näpista suumimiseks, hoia all kaardi lisamiseks"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Topeltklõps lisab kaardi; paremklõps rohkemaks"

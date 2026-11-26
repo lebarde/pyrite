@@ -5563,3 +5563,19 @@ msgstr "Pošalji odabir aplikaciji"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Odaberite aplikaciju…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Dodaj karticu"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Stvori grupu"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Povucite za pomicanje, stisnite za zumiranje, držite za dodavanje kartice"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Dvaput kliknite za dodavanje kartice; desni klik za više"

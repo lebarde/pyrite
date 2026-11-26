@@ -5558,3 +5558,19 @@ msgstr "Senda val í forrit"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Veldu forrit…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Bæta við spjaldi"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Búa til hóp"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Dragðu til að færa þig, klíptu til að þysja, haltu inni til að bæta við spjaldi"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Tvísmelltu til að bæta við spjaldi; hægrismelltu fyrir meira"

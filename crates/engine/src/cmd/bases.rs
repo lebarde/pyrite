@@ -82,7 +82,7 @@ fn layout_of(l: LayoutName) -> Layout {
 
 params! {
     pub struct NewBase {
-        /// Default "Untitled".
+        /// Default "Untitled", in the interface's language.
         name: Option<String>,
         /// Default: the location for new notes.
         folder: Option<String>,
@@ -305,7 +305,7 @@ params! {
 
 params! {
     pub struct AddItem {
-        /// Default "Untitled".
+        /// Default "Untitled", in the interface's language.
         name: Option<String>,
         /// Default: a folder the filters ask for, else the location for new notes.
         folder: Option<String>,
@@ -638,7 +638,8 @@ fn new_base(s: &mut Session, v: NewBase) -> CmdResult {
     let default = crate::cmd::links::new_note_folder(s);
     let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
     let dir = if folder.is_empty() { root } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-    let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));
+    let name =
+        crate::appearance::file_name(v.name.as_deref().unwrap_or(pyrite_i18n::tr(crate::options::DEFAULT_NOTE_NAME)));
     let name = name.strip_suffix(".base").unwrap_or(&name).to_string();
     io::ensure_folder(&s.access, &dir)?;
     let path = io::free_name(&dir, &name, "base");
@@ -1424,7 +1425,8 @@ fn add_item(s: &mut Session, v: AddItem) -> CmdResult {
     let folder = v.folder.clone().or(wanted_folder).unwrap_or(default);
     let folder = folder.trim_matches('/');
     let dir = if folder.is_empty() { root.clone() } else { root.join(pyrite_model::VaultPath::new(folder)?.as_str()) };
-    let name = crate::appearance::file_name(v.name.as_deref().unwrap_or("Untitled"));
+    let name =
+        crate::appearance::file_name(v.name.as_deref().unwrap_or(pyrite_i18n::tr(crate::options::DEFAULT_NOTE_NAME)));
     let name = name.strip_suffix(".md").unwrap_or(&name).to_string();
     io::ensure_folder(&s.access, &dir)?;
     let path = io::free_name(&dir, &name, "md");

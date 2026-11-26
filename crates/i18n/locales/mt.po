@@ -5571,3 +5571,19 @@ msgstr "Ibgħat l-għażla lil app"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Agħżel app…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Żid karta"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Oħloq grupp"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Kaxkar biex tiċċaqlaq, oqros biex iżżum, żomm biex iżżid karta"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Ikklikkja darbtejn biex iżżid karta; ikklikkja bil-lemin għal aktar"

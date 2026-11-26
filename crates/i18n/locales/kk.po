@@ -5556,3 +5556,19 @@ msgstr "Таңдалғанды қолданбаға жіберу"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Қолданбаны таңдаңыз…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Карта қосу"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Топ құру"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Жылжу үшін сүйреңіз, масштаб үшін қысыңыз, карта қосу үшін басып тұрыңыз"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Карта қосу үшін екі рет басыңыз; көбірек үшін оң жақ батырма"

@@ -7271,3 +7271,59 @@ fn a_phone_hands_a_selection_to_an_app() {
     assert!(h.query_by_label("Read aloud").is_none(), "the bar put away");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A canvas by touch (#35, M19), as Obsidian's on a phone: its buttons in a column at the
+/// right edge, clear of the navigation bar; a long touch opens its menu with what to add; a
+/// card touched gets a bar (remove, zoom, write, ⋮).
+#[test]
+fn a_canvas_by_touch() {
+    let (dir, mut s) = vault("canvas-touch");
+    s.run("canvas.new", &json!({"name": "Board"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    h.run();
+    let fit = h.get_by_label("Zoom to fit").rect();
+    let undo = h.get_by_label("Undo (Mod+Z)").rect();
+    assert!(
+        fit.right() > 340.0 && (undo.center().x - fit.center().x).abs() < 1.0,
+        "a column at the right: {fit:?} {undo:?}"
+    );
+    // The board's menu has what to add: a card, here.
+    let press = |h: &mut Harness<'static, App>, pos, button| {
+        h.hover_at(pos);
+        h.run();
+        for pressed in [true, false] {
+            h.event(egui::Event::PointerButton { pos, button, pressed, modifiers: Modifiers::NONE });
+            if !pressed {
+                // A finger lifted: no pointer left over the board.
+                h.event(egui::Event::PointerGone);
+            }
+            h.run();
+        }
+    };
+    // (A long touch is a secondary click to egui.)
+    press(&mut h, egui::pos2(150.0, 300.0), egui::PointerButton::Secondary);
+    h.get_by_label("Add card").click();
+    h.run();
+    h.run();
+    let board = h.state().session.tab.canvas.as_ref().unwrap();
+    assert_eq!(board.canvas.nodes.len(), 1, "a card added");
+    // Selected, the card gets its bar.
+    h.key_press(egui::Key::Escape);
+    h.run();
+    let id = h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes[0].id.clone();
+    let at = h.state().board.screen_rect(&h.state().session, &id).unwrap().center();
+    press(&mut h, at, egui::PointerButton::Primary);
+    h.get_by_label("Zoom to Selection");
+    h.get_by_label("Remove Cards").click();
+    h.run();
+    assert!(h.state().session.tab.canvas.as_ref().unwrap().canvas.nodes.is_empty(), "removed");
+    let _ = std::fs::remove_dir_all(&dir);
+}

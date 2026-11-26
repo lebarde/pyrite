@@ -5577,3 +5577,19 @@ msgstr "Seol an roghnúchán chuig aip"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Roghnaigh aip…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Cuir cárta leis"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Cruthaigh grúpa"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Tarraing chun bogadh, liomóg chun zúmáil, coinnigh brúite chun cárta a chur leis"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Déchliceáil chun cárta a chur leis; deaschliceáil le haghaidh tuilleadh"

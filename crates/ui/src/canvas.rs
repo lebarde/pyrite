@@ -143,6 +143,9 @@ pub struct CanvasPane {
     rect: Rect,
     /// The last place a command asked to show ([`pyrite_engine::canvas::Focus`]), shown once.
     seen_focus: Option<u64>,
+    /// A narrow window's (a phone's): the board's buttons in a column at its right edge, as
+    /// Obsidian's on a phone, clear of the navigation bar at the bottom.
+    pub column: bool,
 }
 
 impl Default for CanvasPane {
@@ -167,6 +170,7 @@ impl Default for CanvasPane {
             embeds: crate::embeds::Embeds::default(),
             rect: Rect::NOTHING,
             seen_focus: None,
+            column: false,
         }
     }
 }
@@ -427,9 +431,96 @@ impl CanvasPane {
         if let Some(edited) = self.write_in_card(ui, r, &cards) {
             ask = Some(edited);
         }
-        // The board's buttons, at the bottom.
+        // An empty board says how to use it (by touch: Obsidian's help card on a phone).
+        if board.nodes.is_empty() {
+            self.empty_hint(ui, look, r);
+        }
+        // A finger has no right click at hand: the selected cards get a bar of their own.
+        let mut card_bar = None;
+        if look.finger && self.editing.is_none() && self.drag.is_none() {
+            card_bar = self.card_bar(ui, look, r, &cards, &resp, rules.read_only);
+        }
+        // The board's buttons, at the bottom (in a column at the right on a phone).
         let bar = self.buttons(ui, look, s, r, rules.read_only);
-        ask.or(bar)
+        ask.or(card_bar).or(bar)
+    }
+
+    /// How to use an empty board, in its middle.
+    fn empty_hint(&self, ui: &egui::Ui, look: &mut Look, r: Rect) {
+        let text = if look.finger {
+            tr("Drag to move around, pinch to zoom, touch and hold to add a card")
+        } else {
+            tr("Double-click to add a card; right-click for more")
+        };
+        let style = look.style(&[CANVAS]);
+        let colour = crate::look::color(style.color).gamma_multiply(0.6);
+        let font = egui::TextStyle::Body.resolve(ui.style());
+        // Clear of the buttons' column at the right, on a phone.
+        let room = if self.column { r.with_max_x(r.right() - COLUMN_ROOM) } else { r };
+        let wrap = (room.width() - 48.0).clamp(120.0, 360.0);
+        let mut job = LayoutJob::simple(text.to_string(), font, colour, wrap);
+        job.halign = egui::Align::Center;
+        let galley = ui.painter().layout_job(job);
+        let at = pos2(room.center().x, room.center().y - galley.size().y / 2.0);
+        ui.painter().with_clip_rect(r).galley(at, galley, colour);
+    }
+
+    /// Over the selected cards, by touch: remove them, zoom to them, write in a text card, ⋮
+    /// their menu (colours, alignment…), as Obsidian's floating bar on a phone.
+    fn card_bar(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        r: Rect,
+        cards: &HashMap<&str, &Card>,
+        resp: &egui::Response,
+        read_only: bool,
+    ) -> Option<CanvasAsk> {
+        let ids = self.selected_cards();
+        let around = ids
+            .iter()
+            .filter_map(|id| cards.get(id.as_str()))
+            .map(|c| self.to_screen_rect(r, self.rect_of(c)))
+            .reduce(|a, b| a.union(b))?;
+        let text_card = match ids.as_slice() {
+            [one] => cards.get(one.as_str()).filter(|c| c.kind == "text").map(|c| (one.clone(), c.text.clone())),
+            _ => None,
+        };
+        let side = BOARD_BUTTON.min(36.0);
+        let count = if text_card.is_some() { 4.0 } else { 3.0 };
+        let gap = ui.spacing().item_spacing.x;
+        let size = vec2(count * (side + gap) + 12.0, side + 12.0);
+        // Above the cards, else under them, clear of their side handles; inside the board.
+        let gap = HANDLE * 2.0 + 4.0;
+        let above = around.top() - size.y - gap > r.top();
+        let y = if above { around.top() - size.y - gap } else { (around.bottom() + gap).min(r.bottom() - size.y) };
+        let x = (around.center().x - size.x / 2.0).clamp(r.left(), (r.right() - size.x).max(r.left()));
+        let area = Rect::from_min_size(pos2(x, y), size);
+        let frame_style = look.style(&[Node::new("palette")]);
+        let mut ask = None;
+        ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| {
+            let shown = crate::look::frame(&frame_style).show(ui, |ui| {
+                ui.horizontal(|ui| {
+                    if icon_button(ui, look, "trash", tr("Remove Cards"), !read_only, side).clicked() && !read_only {
+                        ask = Some(CanvasAsk::Run("canvas.removeCards", json!({"ids": ids})));
+                    }
+                    if icon_button(ui, look, "zoom-in", tr("Zoom to Selection"), true, side).clicked() {
+                        ask = Some(CanvasAsk::Run("canvas.zoomToSelection", json!({"ids": ids})));
+                    }
+                    if let Some((id, text)) = &text_card
+                        && icon_button(ui, look, "edit", tr("Edit"), !read_only, side).clicked()
+                        && !read_only
+                    {
+                        self.start_edit(id.clone(), text.clone().unwrap_or_default());
+                    }
+                    if icon_button(ui, look, "menu", tr("More options"), true, side).clicked() {
+                        egui::Popup::open_id(ui.ctx(), egui::Popup::default_response_id(resp));
+                    }
+                });
+            });
+            crate::look::paint_borders(ui.painter(), shown.response.rect, &frame_style);
+        });
+        ask
     }
 
     /// The dotted plane under the board (no dots when zoomed out too far).
@@ -466,8 +557,10 @@ impl CanvasPane {
     ) -> Pointer {
         // A drag starts where the button went down, not where the pointer is once it moved.
         let pressed_at = if resp.drag_started() { ui.input(|i| i.pointer.press_origin()) } else { None };
+        // A finger lifted has no hover any more: where it touched, for the tap's click.
         let screen = pressed_at
             .or(resp.hover_pos())
+            .or_else(|| resp.interact_pointer_pos().filter(|_| resp.clicked() || resp.secondary_clicked()))
             .filter(|_| self.editing.is_none() || self.drag.is_some() || pressed_at.is_some());
         let at = screen.map(|p| self.to_canvas(r, p));
         let hovered = at.and_then(|p| self.card_at(board, p)).map(|c| c.id.clone());
@@ -1109,15 +1202,29 @@ impl CanvasPane {
         let frame_style = look.style(&[Node::new("palette")]);
         let pad = frame_style.padding.left + frame_style.padding.right + frame_style.border_width.left * 2.0;
         let gap = ui.spacing().item_spacing.x;
-        // Big buttons, smaller on a narrow board so that the six fit.
-        let side = ((r.width() - 20.0 - pad) / 6.0 - gap).clamp(20.0, BOARD_BUTTON);
-        let w = 6.0 * (side + gap) + pad;
-        let h = side + frame_style.padding.top + frame_style.padding.bottom + 4.0;
-        let area = Rect::from_min_size(pos2(r.center().x - w / 2.0, r.bottom() - h - 12.0), vec2(w, h));
+        // Big buttons, smaller on a narrow board so that the six fit; on a phone, in a column
+        // at the right edge, in the middle of its height.
+        let area = if self.column {
+            let side = ((r.height() - 20.0 - pad) / 6.0 - gap).clamp(20.0, COLUMN_BUTTON);
+            let w = side + frame_style.padding.left + frame_style.padding.right + 4.0;
+            let h = 6.0 * (side + gap) + frame_style.padding.top + frame_style.padding.bottom;
+            (Rect::from_min_size(pos2(r.right() - w - 8.0, r.center().y - h / 2.0), vec2(w, h)), side)
+        } else {
+            let side = ((r.width() - 20.0 - pad) / 6.0 - gap).clamp(20.0, BOARD_BUTTON);
+            let w = 6.0 * (side + gap) + pad;
+            let h = side + frame_style.padding.top + frame_style.padding.bottom + 4.0;
+            (Rect::from_min_size(pos2(r.center().x - w / 2.0, r.bottom() - h - 12.0), vec2(w, h)), side)
+        };
+        let (area, side) = area;
+        let layout = if self.column {
+            egui::Layout::top_down(egui::Align::Center)
+        } else {
+            egui::Layout::left_to_right(egui::Align::Center)
+        };
         let mut ask = None;
         ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| {
             let shown = crate::look::frame(&frame_style).show(ui, |ui| {
-                ui.horizontal(|ui| {
+                ui.with_layout(layout, |ui| {
                     let (cx, cy) = self.view_center();
                     for (icon, tip, what) in [
                         ("card-plus", "Add card (double-click the board)", 0),
@@ -1168,6 +1275,11 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, icon: &str, tip: &str, enable
     let button = crate::button::IconButton::new(Node::new("toolbar"), icon, tip, side);
     button.inset(side / 8.0).enabled(enabled).show(ui, look)
 }
+
+/// The side of a button of the board's column on a phone (a finger's, smaller than a
+/// computer's bar), and the room the column takes at the right.
+const COLUMN_BUTTON: f32 = 40.0;
+const COLUMN_ROOM: f32 = COLUMN_BUTTON + 32.0;
 
 /// More arrows in view than this are drawn as straight pieces in one mesh ([`LineBatch`]).
 const MANY_ARROWS: usize = 300;

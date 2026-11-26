@@ -5537,3 +5537,19 @@ msgstr "将所选内容发送到应用"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "选择应用…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "添加卡片"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "创建分组"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "拖动以移动，双指缩放，长按以添加卡片"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "双击添加卡片；右键查看更多"

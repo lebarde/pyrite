@@ -5563,3 +5563,19 @@ msgstr "Отправить выделенное в приложение"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Выберите приложение…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Добавить карточку"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Создать группу"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Перетаскивайте для перемещения, сводите пальцы для масштаба, удерживайте, чтобы добавить карточку"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Двойной щелчок добавляет карточку; правый щелчок — ещё"

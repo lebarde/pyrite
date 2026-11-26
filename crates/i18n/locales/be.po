@@ -5561,3 +5561,19 @@ msgstr "Адправіць вылучэнне ў праграму"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Выберыце праграму…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Дадаць картку"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Стварыць групу"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Цягніце, каб перамяшчацца, звядзіце пальцы, каб змяніць маштаб, утрымлівайце, каб дадаць картку"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Двойчы пстрыкніце, каб дадаць картку; правая кнопка — больш"

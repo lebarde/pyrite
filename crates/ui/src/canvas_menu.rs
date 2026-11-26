@@ -107,7 +107,7 @@ impl CanvasPane {
                 let edge = board.edges.iter().find(|e| e.id == id)?.clone();
                 self.arrow_menu(ui, look, &edge, read_only)
             }
-            None => board_menu(ui, look, s),
+            None => board_menu(ui, look, s, self.view_center()),
         };
         if ask.is_some() {
             ui.close();
@@ -256,8 +256,32 @@ impl CanvasPane {
 
 /// The board's own menu (nothing selected): a group to jump to, the whole board in view,
 /// snapping, read-only, the picture.
-fn board_menu(ui: &mut egui::Ui, look: &mut Look, s: &pyrite_engine::Session) -> Option<CanvasAsk> {
+/// The board's menu (a right click on it, or a long touch): what to add, then the board's
+/// options. `(cx, cy)`: the middle of the view, where what is added goes.
+fn board_menu(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &pyrite_engine::Session,
+    (cx, cy): (i64, i64),
+) -> Option<CanvasAsk> {
     let mut ask = None;
+    // What to add, first, as Obsidian's menu on a phone has it (where the board has no button
+    // bar of its own, it is the way to add).
+    let editable = s.tab.canvas.as_ref().is_some_and(|c| !c.read_only);
+    if crate::menu::item(ui, look, "card-plus", tr("Add card"), "", &[], editable).clicked() {
+        ask = Some(CanvasAsk::AddAndEdit(cx - 125, cy - 30));
+    }
+    if crate::menu::item(ui, look, "file-text", tr("Add note"), "", &[], editable).clicked() {
+        ask = Some(CanvasAsk::PickNote(cx - 200, cy - 200));
+    }
+    if crate::menu::item(ui, look, "image", tr("Add media from vault"), "", &[], editable).clicked() {
+        ask = Some(CanvasAsk::PickMedia(cx - 200, cy - 150));
+    }
+    if crate::menu::item(ui, look, "stack", tr("Create group"), "", &[], editable).clicked() {
+        ask =
+            Some(CanvasAsk::Run("canvas.addGroup", json!({"x": cx - 250, "y": cy - 200, "width": 500, "height": 400})));
+    }
+    ui.separator();
     let has_groups = s.tab.canvas.as_ref().is_some_and(|c| c.canvas.nodes.iter().any(|n| n.kind == "group"));
     if crate::menu::item(ui, look, "stack", tr("Jump to Group"), "…", &[], has_groups).clicked() {
         ask = Some(CanvasAsk::Choose("canvas.jumpToGroup", json!({})));

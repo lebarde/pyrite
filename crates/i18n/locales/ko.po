@@ -5538,3 +5538,19 @@ msgstr "선택 영역을 앱으로 보내기"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "앱 선택…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "카드 추가"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "그룹 만들기"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "드래그해 이동하고, 핀치해 확대/축소하고, 길게 눌러 카드를 추가하세요"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "두 번 클릭해 카드 추가, 오른쪽 클릭으로 더 보기"

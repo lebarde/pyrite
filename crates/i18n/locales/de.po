@@ -5663,3 +5663,19 @@ msgstr "Auswahl an eine App senden"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "App auswählen…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Karte hinzufügen"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Gruppe erstellen"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Ziehen zum Verschieben, Zusammenziehen zum Zoomen, gedrückt halten, um eine Karte hinzuzufügen"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Doppelklick fügt eine Karte hinzu; Rechtsklick für mehr"

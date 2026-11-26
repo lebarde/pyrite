@@ -5549,3 +5549,19 @@ msgstr "Hantar pilihan ke aplikasi"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Pilih aplikasi…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Tambah kad"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Cipta kumpulan"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Seret untuk bergerak, cubit untuk zum, tahan untuk menambah kad"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Klik dua kali untuk menambah kad; klik kanan untuk lagi"

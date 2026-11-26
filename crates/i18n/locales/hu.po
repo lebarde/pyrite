@@ -5559,3 +5559,19 @@ msgstr "Kijelölés küldése egy alkalmazásnak"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Válasszon alkalmazást…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Kártya hozzáadása"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Csoport létrehozása"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Húzza a mozgáshoz, csippentsen a nagyításhoz, tartsa nyomva kártya hozzáadásához"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Dupla kattintással kártyát ad hozzá; jobb kattintás a többihez"

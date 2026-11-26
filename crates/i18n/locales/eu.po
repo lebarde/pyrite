@@ -5560,3 +5560,19 @@ msgstr "Bidali hautapena aplikazio batera"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Aukeratu aplikazio bat…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Gehitu txartela"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Sortu taldea"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Arrastatu mugitzeko, atximurkatu zooma egiteko, eutsi sakatuta txartel bat gehitzeko"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Egin klik bikoitza txartel bat gehitzeko; eskuineko klik gehiagorako"

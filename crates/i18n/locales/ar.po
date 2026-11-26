@@ -5566,3 +5566,19 @@ msgstr "إرسال التحديد إلى تطبيق"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "اختر تطبيقًا…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "إضافة بطاقة"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "إنشاء مجموعة"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "اسحب للتنقل، وقرّب بإصبعين للتكبير، والمس مطولًا لإضافة بطاقة"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "انقر نقرًا مزدوجًا لإضافة بطاقة، وانقر بزر الفأرة الأيمن للمزيد"

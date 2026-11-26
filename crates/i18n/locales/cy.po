@@ -5580,3 +5580,19 @@ msgstr "Anfon y dewis i ap"
 #: crates/ui/src/lib.rs
 msgid "Choose an app…"
 msgstr "Dewiswch ap…"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Add card"
+msgstr "Ychwanegu cerdyn"
+
+#: crates/ui/src/canvas_menu.rs
+msgid "Create group"
+msgstr "Creu grŵp"
+
+#: crates/ui/src/canvas.rs
+msgid "Drag to move around, pinch to zoom, touch and hold to add a card"
+msgstr "Llusgwch i symud, pinsiwch i chwyddo, daliwch i ychwanegu cerdyn"
+
+#: crates/ui/src/canvas.rs
+msgid "Double-click to add a card; right-click for more"
+msgstr "Cliciwch ddwywaith i ychwanegu cerdyn; de-gliciwch am fwy"

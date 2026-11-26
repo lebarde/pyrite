@@ -100,6 +100,7 @@ impl App {
             return (None, None);
         }
         if self.session.tab.canvas.is_some() {
+            self.board.column = self.compact;
             if let Some(ask) = self.board.show(ui, &mut self.look, &self.session) {
                 self.canvas_ask(ctx, ask);
             }

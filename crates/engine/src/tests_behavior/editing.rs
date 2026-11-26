@@ -1532,3 +1532,28 @@ fn a_highlight_takes_a_colour() {
     assert_eq!(line(&s, 2), "warm");
     assert!(s.run("format.highlightColor", &json!({"color": "pink"})).is_err());
 }
+
+/// A header row typed alone, then Enter at its end, makes a table, as Obsidian does (#35, M21):
+/// its delimiter row, an empty row, the caret in its first cell. Within a table, or a line
+/// that isn't a row, Enter is Enter.
+#[test]
+fn enter_after_a_header_row_makes_a_table() {
+    let mut s = Session::new(Document::from_text("| Name | Age |").unwrap());
+    s.tab.sel = crate::Selection::caret(Pos::new(0, 14));
+    let r = s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(r["table"], true);
+    assert_eq!(s.tab.doc.plain_text(), "| Name | Age |\n| --- | --- |\n|  |  |");
+    assert_eq!(s.tab.sel.focus, Pos::new(2, 2));
+    s.run("text.insert", &json!({"text": "Ada"})).unwrap();
+    assert_eq!(s.tab.doc.block(2).unwrap().text, "| Ada |  |");
+    // At the end of a body row, no second delimiter.
+    let end = s.tab.doc.block(2).unwrap().text.len();
+    s.tab.sel = crate::Selection::caret(Pos::new(2, end));
+    let r = s.run("text.enter", &json!({})).unwrap();
+    assert!(r.get("table").is_none());
+    // Not a row: a plain line break.
+    let mut s = Session::new(Document::from_text("a | b").unwrap());
+    s.tab.sel = crate::Selection::caret(Pos::new(0, 5));
+    s.run("text.enter", &json!({})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "a | b\n");
+}

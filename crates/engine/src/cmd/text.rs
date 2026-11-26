@@ -4,7 +4,7 @@ use pyrite_model::{BlockKind, Pos, line};
 use serde_json::json;
 
 use crate::params::NoParams;
-use crate::{CmdResult, CommandSpec, Selection, Session, params};
+use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
 
 params! {
     pub struct Text {
@@ -100,6 +100,10 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
         s.tab.sel = Selection::caret(Pos::new(at.block, 0));
         return Ok(json!({"caret": s.tab.sel.focus, "ended": info.kind}));
     }
+    if let Some(caret) = starts_table(s, at, &block.text)? {
+        s.tab.sel = Selection::caret(caret);
+        return Ok(json!({"caret": caret, "table": true}));
+    }
     let mut end = s.tab.doc.insert_text(at, "\n")?;
     let carry = match info.kind {
         _ if !markup => None,
@@ -117,6 +121,30 @@ fn enter(s: &mut Session, _: NoParams) -> CmdResult {
     s.tab.doc.reclassify_range(at.block..end.block.saturating_add(1));
     crate::cmd::smart_lists::renumber(s, end.block, false)?;
     Ok(json!({"caret": s.tab.sel.focus}))
+}
+
+/// A header row typed alone (`| a | b |`, the caret at its end, no table there yet): Enter
+/// makes it a table, as Obsidian does, its delimiter row and an empty row after it, the caret
+/// in that row's first cell. Where the caret lands, if it did.
+fn starts_table(s: &mut Session, at: Pos, text: &str) -> Result<Option<Pos>, CmdError> {
+    let row = text.trim();
+    let alone =
+        |b: Option<usize>| b.and_then(|b| s.tab.doc.block(b)).is_none_or(|b| !b.text.trim_start().starts_with('|'));
+    let is_row = row.len() >= 2 && row.starts_with('|') && row.ends_with('|') && !row.ends_with("\\|");
+    let header = is_row
+        && at.off == text.len()
+        && s.tab.doc.block(at.block).is_some_and(|b| b.kind == BlockKind::Normal)
+        && alone(at.block.checked_sub(1))
+        && alone(at.block.checked_add(1));
+    if !header {
+        return Ok(None);
+    }
+    let columns = pyrite_render::table::cells(text).len().clamp(1, pyrite_render::table::MAX_COLUMNS);
+    let delimiter = format!("|{}", " --- |".repeat(columns));
+    let empty = format!("|{}", "  |".repeat(columns));
+    let end = s.tab.doc.insert_text(at, &format!("\n{delimiter}\n{empty}"))?;
+    s.tab.doc.reclassify_range(at.block..end.block.saturating_add(1));
+    Ok(Some(Pos::new(end.block, 2)))
 }
 
 fn backspace(s: &mut Session, _: NoParams) -> CmdResult {

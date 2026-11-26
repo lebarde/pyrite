@@ -433,10 +433,10 @@ impl Editor {
                 // The backlinks at the note's foot take the room they took at the last frame.
                 let footer = backlinks_at_foot(s, view);
                 let footer_room = if footer.is_some() { FOOTER_GAP + self.footer_height } else { 0.0 };
-                let content = Rect::from_min_max(
-                    pos2(ui.max_rect().left(), top),
-                    pos2(ui.max_rect().right(), bottom + footer_room + pad.bottom + room),
-                );
+                // At least the view's height: the blank room under a short note is the note's
+                // too, a touch there writes at its end (as in Obsidian).
+                let end = (bottom + footer_room + pad.bottom + room).max(top + viewport.height());
+                let content = Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), end));
                 // On a touch screen, a finger dragged scrolls the note (the scroll area gets
                 // the drag): it doesn't select.
                 let sense =

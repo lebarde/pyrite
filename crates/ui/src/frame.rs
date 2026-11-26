@@ -602,6 +602,20 @@ impl App {
     /// the note beside it, or Escape, closes it, and so does opening a note from it.
     fn drawers(&mut self, ctx: &egui::Context) {
         let w = self.session.workspace;
+        // A window opened (Help or Settings from the drawer's foot, a question about a file):
+        // the drawer, over everything, would hide it, and the swipes wait for it to close
+        // (owner's bug on a phone, 2026-11-26). It goes, as in Obsidian.
+        if self.dialog_open() && (w.left_sidebar || w.right_sidebar) {
+            for (open, id) in
+                [(w.left_sidebar, "workspace.toggleLeftSidebar"), (w.right_sidebar, "workspace.toggleRightSidebar")]
+            {
+                if open {
+                    self.run(id, json!({"value": false}));
+                }
+            }
+            self.drawers_open = (false, false);
+        }
+        let w = self.session.workspace;
         if w.left_sidebar && w.right_sidebar {
             // The one open before gives way.
             let close =

@@ -123,8 +123,14 @@ pub(super) fn target_at(
         .map(|l| Target::Link(Pos::new(line.block, l.range.start.max(off).min(l.range.end)), line.rendered))
 }
 
-/// The source position under a screen point: the line whose box is nearest vertically.
+/// The source position under a screen point: the line whose box is nearest vertically; below
+/// the note's last line, the note's end (as in Obsidian: a short note's blank room under it,
+/// touched, writes at its end).
 pub(super) fn hit_lines(lines: &[Line], doc: &Document, p: Pos2) -> Option<Pos> {
+    let lowest = lines.iter().max_by(|a, b| a.rect().bottom().total_cmp(&b.rect().bottom()));
+    if lowest.is_some_and(|l| l.block + 1 == doc.blocks.len() && p.y > l.rect().bottom()) {
+        return Some(doc.end());
+    }
     let line = line_at(lines, p).or_else(|| {
         lines.iter().min_by(|a, b| {
             let d = |l: &Line| {

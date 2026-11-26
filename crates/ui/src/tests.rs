@@ -2890,6 +2890,10 @@ fn strict_line_breaks_join_lines_in_reading_view() {
             pressed,
             modifiers: Modifiers::default(),
         });
+        if !pressed {
+            // Gone: resting on B's own link, it would open its preview.
+            h.input_mut().events.push(egui::Event::PointerGone);
+        }
         h.run();
     }
     let path = h.state().session.tab.path.clone();
@@ -7188,5 +7192,61 @@ fn a_links_menu_opens_creates_or_edits_it() {
     h.get_by_label("Open link").click();
     h.run();
     assert!(h.state().session.tab.path.as_deref().is_some_and(|p| p.ends_with("A.md")));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A window opened from a drawer (Help, Settings) shows: the drawer, over everything, gives way
+/// to it, else it hid the window and the swipes it waits for (owner's bug on a phone,
+/// 2026-11-26: Help opened from the drawer, nothing showed and nothing answered).
+#[test]
+fn a_window_opened_from_a_drawer_shows() {
+    let (dir, s) = vault("drawer-window");
+    let mut h = narrow_harness(s);
+    h.run();
+    for id in ["workspace.openHelp", "workspace.openSettings"] {
+        h.get_by_label("Toggle Left Sidebar").click();
+        h.run();
+        assert!(h.state().session.workspace.left_sidebar);
+        let label = h.state().session.registry().get(id).unwrap().label;
+        h.get_by_label(label).click();
+        h.run();
+        h.run();
+        assert!(!h.state().session.workspace.left_sidebar, "{id}: the drawer gave way");
+        let drawer = egui::LayerId::new(egui::Order::Foreground, egui::Id::new(("drawer", true)));
+        assert!(!h.ctx.memory(|m| m.areas().is_visible(&drawer)), "{id}: the drawer gone");
+        if id == "workspace.openHelp" {
+            let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(400.0, 800.0));
+            let close = h.get_all_by_label("Close").map(|n| n.rect());
+            for shown in close.chain([h.get_by_label_contains("Pyrite ").rect()]) {
+                assert!(screen.contains_rect(shown), "{shown:?}");
+            }
+        }
+        h.key_press(egui::Key::Escape);
+        h.run();
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// On a phone, the blank room under a short note is the note's (owner's request, 2026-11-26),
+/// as in Obsidian: touched anywhere there, the caret goes to the note's end and the keyboard
+/// may show.
+#[test]
+fn a_touch_under_a_short_note_writes_at_its_end() {
+    use pyrite_engine::model::Pos;
+    let (dir, mut h) = on_a_phone("touch-below", "alpha\nbeta");
+    h.run();
+    let at = egui::pos2(60.0, 600.0);
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+        h.run();
+    }
+    let sel = h.state().session.tab.sel;
+    assert!(sel.is_collapsed() && sel.focus == Pos::new(1, 4), "{sel:?}");
+    assert!(h.state().editor.touched, "the keyboard may show");
     let _ = std::fs::remove_dir_all(&dir);
 }

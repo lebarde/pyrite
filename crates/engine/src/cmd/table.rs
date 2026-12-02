@@ -64,7 +64,7 @@ pub fn specs() -> Vec<CommandSpec> {
     let in_table = |s: &Session| if at(s).is_some() { None } else { Some("the caret is not in a table") };
     vec![
         CommandSpec::new("table.nextCell", "Next Cell", "Editor › Table", next_cell)
-            .note("the cell after the caret's; at the last one, a new row")
+            .note("the cell after the caret's, its text selected; at the last one, a new row")
             .when(in_table),
         CommandSpec::new("table.prevCell", "Previous Cell", "Editor › Table", prev_cell).when(in_table),
         CommandSpec::new("table.nextRow", "Next Row", "Editor › Table", next_row)
@@ -176,6 +176,15 @@ fn cell_pos(s: &Session, row: usize, cell: usize, end: bool) -> Option<Pos> {
     Some(Pos::new(row, if end { r.end } else { r.start }))
 }
 
+/// Select a cell's text, the caret at its end (Tab and Shift+Tab, as a word processor's or a
+/// spreadsheet's: typing replaces it; owner's request, 2026-12-02); in an empty cell, the caret.
+fn select(s: &mut Session, row: usize, cell: usize) -> CmdResult {
+    let start = cell_pos(s, row, cell, false).ok_or_else(|| CmdError::Failed("no such cell".into()))?;
+    let end = cell_pos(s, row, cell, true).unwrap_or(start);
+    s.tab.sel = crate::Selection { anchor: start, focus: end };
+    Ok(json!({"row": row, "cell": cell, "caret": end}))
+}
+
 fn go(s: &mut Session, row: usize, cell: usize, end: bool) -> CmdResult {
     let p = cell_pos(s, row, cell, end).ok_or_else(|| CmdError::Failed("no such cell".into()))?;
     s.tab.sel = crate::Selection::caret(p);
@@ -221,7 +230,7 @@ fn next_cell(s: &mut Session, _: NoParams) -> CmdResult {
     let n = a.table.aligns.len();
     if a.cell.saturating_add(1) < n {
         fill_row(s, a.row, n)?;
-        return go(s, a.row, a.cell + 1, true);
+        return select(s, a.row, a.cell + 1);
     }
     let rows = rows(&a.table);
     let next = rows.iter().position(|r| *r == a.row).and_then(|i| rows.get(i.saturating_add(1)).copied());
@@ -229,22 +238,22 @@ fn next_cell(s: &mut Session, _: NoParams) -> CmdResult {
         Some(r) => r,
         None => add_row(s, a.row, n)?,
     };
-    go(s, row, 0, true)
+    select(s, row, 0)
 }
 
 fn prev_cell(s: &mut Session, _: NoParams) -> CmdResult {
     let a = at(s).ok_or_else(|| CmdError::Disabled("the caret is not in a table".into()))?;
     if a.cell > 0 {
-        return go(s, a.row, a.cell - 1, true);
+        return select(s, a.row, a.cell - 1);
     }
     let rows = rows(&a.table);
     let prev = rows.iter().position(|r| *r == a.row).and_then(|i| i.checked_sub(1)).and_then(|i| rows.get(i));
     match prev.copied() {
         Some(r) => {
             let last = cells_of(s, r).len().saturating_sub(1);
-            go(s, r, last, true)
+            select(s, r, last)
         }
-        None => go(s, a.row, 0, false),
+        None => select(s, a.row, 0),
     }
 }
 
@@ -273,7 +282,18 @@ fn caret_left(s: &mut Session, _: NoParams) -> CmdResult {
     if s.tab.sel.focus.off > start {
         return s.run("caret.left", &json!({}));
     }
-    prev_cell(s, NoParams {})
+    if a.cell > 0 {
+        return go(s, a.row, a.cell - 1, true);
+    }
+    let rows = rows(&a.table);
+    match rows.iter().position(|r| *r == a.row).and_then(|i| i.checked_sub(1)).and_then(|i| rows.get(i)).copied() {
+        Some(r) => {
+            let last = cells_of(s, r).len().saturating_sub(1);
+            go(s, r, last, true)
+        }
+        // The table's first cell: out of the table, to the line before's end.
+        None => leave(s, Pos::new(a.row, 0), "caret.left"),
+    }
 }
 
 fn caret_right(s: &mut Session, _: NoParams) -> CmdResult {
@@ -289,8 +309,25 @@ fn caret_right(s: &mut Session, _: NoParams) -> CmdResult {
     let rows = rows(&a.table);
     match rows.iter().position(|r| *r == a.row).and_then(|i| rows.get(i.saturating_add(1)).copied()) {
         Some(r) => go(s, r, 0, false),
-        None => Ok(json!({"caret": s.tab.sel.focus})),
+        // The table's last cell: out of the table, to the line after's start (the caret used to
+        // stay there).
+        None => {
+            let len = s.tab.doc.block(a.row).map_or(0, |b| b.text.len());
+            leave(s, Pos::new(a.row, len), "caret.right")
+        }
     }
+}
+
+/// Out of the table by one step of `caret` from `edge`, the row's start or end; at the note's
+/// start or end the caret stays in its cell.
+fn leave(s: &mut Session, edge: Pos, caret: &str) -> CmdResult {
+    let back = s.tab.sel;
+    s.tab.sel = crate::Selection::caret(edge);
+    let r = s.run(caret, &json!({}))?;
+    if s.tab.sel.focus.block == edge.block {
+        s.tab.sel = back;
+    }
+    Ok(r)
 }
 
 fn row_below(s: &mut Session, _: NoParams) -> CmdResult {

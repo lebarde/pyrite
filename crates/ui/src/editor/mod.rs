@@ -321,6 +321,13 @@ impl Editor {
         line.layout.icons.iter().map(|ic| (ic.name, icon_rect(line, ic).center())).collect()
     }
 
+    /// Where the caret at `p` is drawn on screen (tests).
+    pub fn caret_on_screen(&self, doc: &Document, p: Pos) -> Option<Rect> {
+        let line = self.lines.iter().find(|l| l.block == p.block)?;
+        let r = line.caret_rect(doc.block(p.block).map_or("", |b| b.text.as_str()), p.off);
+        Some(r.translate(line.origin.to_vec2()))
+    }
+
     /// A rendered table row's cells on screen, and its frame (tests).
     pub fn table_cells(&self, block: usize) -> Option<(Vec<Rect>, Rect)> {
         let line = self.lines.iter().find(|l| l.block == block)?;

@@ -34,6 +34,11 @@ fn row(h: &Harness<'static, App>, block: usize) -> String {
     h.state().session.tab.doc.block(block).map(|b| b.text.clone()).unwrap_or_default()
 }
 
+fn shown_caret(h: &Harness<'static, App>) -> Option<egui::Pos2> {
+    let st = h.state();
+    st.editor.caret_on_screen(&st.session.tab.doc, st.session.tab.sel.focus).map(|r| r.center())
+}
+
 fn caret(h: &Harness<'static, App>) -> (usize, usize) {
     let f = h.state().session.tab.sel.focus;
     (f.block, f.off)
@@ -82,8 +87,8 @@ fn typing_after_a_padded_cells_text() {
     type_keys(&mut h, " verum");
     assert_eq!(row(&h, 2), "| Ave verum          | 3min  |");
     key(&mut h, Key::Tab);
-    type_keys(&mut h, " 45s");
-    assert_eq!(row(&h, 2), "| Ave verum          | 3min 45s  |");
+    type_keys(&mut h, "3min45s");
+    assert_eq!(row(&h, 2), "| Ave verum          | 3min45s  |", "Tab selected the cell's text: typing replaced it");
 }
 
 /// A space first in an empty cell, then a word.
@@ -111,14 +116,19 @@ fn enter_in_the_last_row_adds_a_row() {
     assert_eq!(row(&h, 3), "| un deux | trois quatre | cinq six |");
 }
 
-/// Shift+Tab goes back to the cell before, at its text's end, and typing appends there.
+/// Shift+Tab goes back to the cell before, its text selected (owner's request, 2026-12-02):
+/// typing replaces it; End then types after it.
 #[test]
-fn shift_tab_then_typing_appends_to_the_cell_before() {
-    let mut h = table_at(SMALL, 2, 7);
+fn shift_tab_selects_the_cell_before() {
+    let mut h = table_at("| A | B | C |\n| --- | --- | --- |\n| un | 2 | 3 |", 2, 8);
     key_with(&mut h, Modifiers::SHIFT, Key::Tab);
-    assert_eq!(caret(&h), (2, 3));
-    type_keys(&mut h, " a");
-    assert_eq!(row(&h, 2), "| 1 a | 2 | 3 |");
+    assert_eq!(h.state().session.selected_text(), "un");
+    type_keys(&mut h, "un mot");
+    assert_eq!(row(&h, 2), "| un mot | 2 | 3 |");
+    key(&mut h, Key::Tab);
+    key(&mut h, Key::End);
+    type_keys(&mut h, " et");
+    assert_eq!(row(&h, 2), "| un mot | 2 et | 3 |");
 }
 
 /// Home and End stay in the caret's cell (Obsidian's cell editor).
@@ -197,7 +207,7 @@ fn a_paste_of_lines_into_a_cell_keeps_the_table() {
 }
 
 /// After Insert Table, the first header cell is selected: typing replaces it, with spaces;
-/// Tab goes to the next cell, its text's end.
+/// Tab selects the next cell's text, which typing replaces too (owner's request, 2026-12-02).
 #[test]
 fn typing_over_an_inserted_tables_header() {
     let mut s = Session::new(pyrite_engine::model::Document::from_text("").unwrap());
@@ -206,8 +216,8 @@ fn typing_over_an_inserted_tables_header() {
     h.run();
     type_keys(&mut h, "Nom complet");
     key(&mut h, Key::Tab);
-    type_keys(&mut h, " et âge");
-    assert_eq!(row(&h, 0), "| Nom complet | Column 2 et âge |");
+    type_keys(&mut h, "Âge en ans");
+    assert_eq!(row(&h, 0), "| Nom complet | Âge en ans |");
     key(&mut h, Key::Tab);
     type_keys(&mut h, "Jean Dupont");
     assert_eq!(row(&h, 2), "| Jean Dupont |  |");
@@ -240,8 +250,8 @@ fn typing_in_a_table_without_spaces() {
     let mut h = table_at("|A|B|\n|-|-|\n|1|2|", 2, 2);
     type_keys(&mut h, " un");
     key(&mut h, Key::Tab);
-    type_keys(&mut h, " deux");
-    assert_eq!(row(&h, 2), "|1 un|2 deux|");
+    type_keys(&mut h, "deux");
+    assert_eq!(row(&h, 2), "|1 un|deux|");
 }
 
 /// Delete at the end of a typed space deletes nothing past the cell.
@@ -254,4 +264,163 @@ fn delete_after_a_typed_space_keeps_the_pipe() {
     type_keys(&mut h, "z");
     let text = row(&h, 2);
     assert!(text.starts_with("| 1 z") && text.ends_with("| 2 | 3 |"), "{text}");
+}
+
+/// The arrows move a caret at a line's end, whatever the line ends with and whatever is around
+/// it (owner's bug, 2026-12-02: "dans certaines conditions" the caret stayed; the case wasn't
+/// found among these, but a table's last cell was one: Right stayed there). The caret moves on
+/// screen, not only in the source (hidden syntax could swallow a step).
+#[test]
+fn the_arrows_move_a_caret_at_a_lines_end() {
+    let lines = [
+        "texte simple",
+        "du **gras**",
+        "un [[lien]]",
+        "un [lien](https://x.fr)",
+        "un %%commentaire%%",
+        "du `code`",
+        "des maths $x^2$",
+        "un #tag",
+        "- élément",
+        "- [ ] tâche",
+        "# Titre",
+        "> citation",
+        "a | b",
+        "https://x.fr",
+        "==surligné==",
+        "![[image.png]]",
+        "texte ^bloc",
+        "note[^1]",
+        "<b>html</b>",
+        "texte  ",
+        "été 🎵",
+        "قبل النص",
+        "> [!note] Titre",
+        "*italique*",
+        "~~barré~~",
+        "1. numéro",
+        "    - sous-élément",
+        "",
+        "une ligne très longue qui va devoir se replier sur plusieurs lignes à l'écran parce qu'elle dépasse largement la largeur de la fenêtre de neuf cents pixels que le harnais utilise pour les tests",
+    ];
+    let contexts: [(&str, &str); 4] = [
+        ("avant\n", "\naprès"),
+        ("| A | B |\n| --- | --- |\n| 1 | 2 |\n", "\naprès"),
+        ("avant\n", "\n| A | B |\n| --- | --- |\n| 1 | 2 |"),
+        ("avant\n", ""),
+    ];
+    let mut stuck = Vec::new();
+    for (ci, (pre, post)) in contexts.iter().enumerate() {
+        for line in lines {
+            let text = format!("{pre}{line}{post}");
+            let block = pre.matches('\n').count();
+            for k in [Key::ArrowLeft, Key::ArrowRight, Key::ArrowUp, Key::ArrowDown] {
+                let mut h = table_at(&text, block, line.len());
+                let before = shown_caret(&h);
+                key(&mut h, k);
+                h.run();
+                let after = shown_caret(&h);
+                let can = match k {
+                    Key::ArrowRight | Key::ArrowDown => !post.is_empty(),
+                    _ => true,
+                };
+                // A right-to-left line: Left goes on, and there is nothing after the note's end.
+                let rtl_at_end = line.starts_with('ق') && post.is_empty() && k == Key::ArrowLeft;
+                if can && after == before && !rtl_at_end {
+                    stuck.push(format!("ctx{ci} {line:?} {k:?} at {before:?}"));
+                }
+            }
+        }
+    }
+    assert!(stuck.is_empty(), "{}", stuck.join("\n"));
+}
+
+/// The same after something was typed at the line's end (a suggestion opened by it, a pair).
+#[test]
+fn the_arrows_move_after_typing_at_a_lines_end() {
+    let typed =
+        ["x", "#ta", "[[A", "/", "/code", ":", "@", "$", "**", "a ", "- ", "[", "(", "`", "==", "%%", "#", "> "];
+    let mut stuck = Vec::new();
+    for t in typed {
+        for k in [Key::ArrowLeft, Key::ArrowRight, Key::ArrowUp, Key::ArrowDown] {
+            let mut h = table_at("avant\nligne\naprès", 1, 5);
+            type_keys(&mut h, t);
+            let before = shown_caret(&h);
+            key(&mut h, k);
+            h.run();
+            let after = shown_caret(&h);
+            if after == before {
+                stuck.push(format!("{t:?} {k:?} at {before:?} suggest={}", h.state().suggest.is_open()));
+            }
+        }
+    }
+    assert!(stuck.is_empty(), "{}", stuck.join("\n"));
+}
+
+/// The same next to blocks shown otherwise (code, formulas, embeds, callouts, properties), in
+/// Live Preview and Source mode.
+#[test]
+fn the_arrows_move_next_to_blocks() {
+    let blocks = [
+        "```\ncode\n```",
+        "$$\nx^2\n$$",
+        "![[image.png]]",
+        "---",
+        "> [!note]\n> corps",
+        "```mermaid\ngraph TD\nA-->B\n```",
+        "%%\ncommentaire\n%%",
+        "[^1]: note",
+        "",
+        "\n",
+        "- a\n- b",
+        "# Titre",
+        "<div>\nhtml\n</div>",
+        "***",
+        "- [x] fait",
+    ];
+    let mut stuck = Vec::new();
+    for b in blocks {
+        // the block after the line, then before it; and the note starting with properties
+        for (text, block) in [
+            (format!("avant\nligne\n{b}\naprès"), 1usize),
+            (format!("avant\n{b}\nligne\naprès"), 2 + b.matches('\n').count()),
+            (format!("---\ntitre: x\n---\nligne\n{b}\naprès"), 3),
+        ] {
+            for k in [Key::ArrowLeft, Key::ArrowRight, Key::ArrowUp, Key::ArrowDown] {
+                for mode in ["livePreview", "source"] {
+                    let mut h = table_at(&text, block, 5);
+                    h.state_mut().session.run("workspace.setViewMode", &json!({"mode": mode})).unwrap();
+                    h.run();
+                    let before = (caret(&h), shown_caret(&h));
+                    key(&mut h, k);
+                    h.run();
+                    let after = (caret(&h), shown_caret(&h));
+                    if after.0 == before.0 || after.1 == before.1 {
+                        stuck.push(format!("{mode} {text:?} {k:?} {before:?} -> {after:?}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(stuck.is_empty(), "{}", stuck.join("\n"));
+}
+
+/// Left and Right at a table's edges leave it (the caret stayed in the last cell); inside it,
+/// they step over the pipes without selecting (Tab selects).
+#[test]
+fn the_arrows_leave_a_table_at_its_edges() {
+    let text = "avant\n| A | B |\n| --- | --- |\n| 1 | 2 |\naprès";
+    let mut h = table_at(text, 3, 7);
+    key(&mut h, Key::ArrowRight);
+    assert_eq!(caret(&h), (4, 0), "out of the last cell, to the line after");
+    let mut h = table_at(text, 1, 2);
+    key(&mut h, Key::ArrowLeft);
+    assert_eq!(caret(&h), (0, 5), "out of the first cell, to the line before");
+    let mut h = table_at(text, 3, 6);
+    key(&mut h, Key::ArrowLeft);
+    assert_eq!(caret(&h), (3, 3), "the cell before's end");
+    assert!(h.state().session.tab.sel.is_collapsed(), "nothing selected");
+    let mut h = table_at("| A | B |\n| --- | --- |\n| 1 | 2 |", 2, 7);
+    key(&mut h, Key::ArrowRight);
+    assert_eq!(caret(&h), (2, 7), "the note's end: the caret stays");
 }

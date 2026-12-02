@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-02 | Tab and Shift+Tab in a table select the next or previous cell's text, which typing replaces (owner's request); Left and Right leave a table at its first or last cell (the caret stayed in the last one) |
 | 2026-12-02 | `Mod+P` opens the palette from the note's title (where a new note puts the keyboard), a panel's search or a property, as do the other shortcuts that leave the note as it is (Quick Switcher, Settings, New Note…); the name typed in the title is kept (owner's bug) |
 | 2026-12-02 | Tables typed in as in Obsidian (owner's bugs): a space typed after a cell's text stays in its cell and shows (the next character went to the next column); Home and End stay in the cell; Tab or Enter into a row lacking cells adds them (Tab used to make a new row); lines pasted into a cell are joined, so the table holds |
 | 2026-11-26 | A base on a phone, as Obsidian's (#35, M20): its bar one row, the view ▾, ⚙ (sort, filter, group, properties, results), 🔍 the search field, + a new item |

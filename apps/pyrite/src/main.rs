@@ -144,6 +144,7 @@ fn main() -> ExitCode {
                 app.recorder = Some(Box::new(record::MicIn::default()));
             }
             app.clipboard_html = Some(clipboard_html);
+            app.copy_html = Some(copy_html);
             app.frameless = true;
             app.own_frame = true;
             let (rgba, side) = pyrite_icon::rgba(256);
@@ -174,6 +175,26 @@ fn main() -> ExitCode {
 fn clipboard_html() -> Option<String> {
     let html = arboard::Clipboard::new().ok()?.get().html().ok()?;
     (html.len() <= pyrite_engine::html_paste::MAX_HTML_BYTES).then_some(html)
+}
+
+thread_local! {
+    /// The clipboard written to: on X11 what is copied is served by it, kept for the app's life.
+    static CLIPBOARD: std::cell::RefCell<Option<arboard::Clipboard>> = const { std::cell::RefCell::new(None) };
+}
+
+/// A text and its HTML on the system clipboard: a mail pastes the HTML, a text editor the text.
+/// Not under Wayland, where arboard writes to X11 only (egui writes the text there).
+fn copy_html(text: &str, html: &str) -> bool {
+    if std::env::var_os("WAYLAND_DISPLAY").is_some_and(|d| !d.is_empty()) {
+        return false;
+    }
+    CLIPBOARD.with(|c| {
+        let mut c = c.borrow_mut();
+        if c.is_none() {
+            *c = arboard::Clipboard::new().ok();
+        }
+        c.as_mut().is_some_and(|c| c.set().html(html, Some(text)).is_ok())
+    })
 }
 
 /// A session with what the last ones left: vaults, commands, snapshots, workspace, language

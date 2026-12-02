@@ -158,8 +158,12 @@ impl App {
         if let Some(url) = self.session.pending_url.take() {
             ctx.open_url(egui::OpenUrl::new_tab(url));
         }
-        if let Some(text) = self.copied.take() {
-            ctx.copy_text(text);
+        if let Some((text, html)) = self.copied.take() {
+            // With its HTML where the app can put both; else the text alone.
+            let both = html.zip(self.copy_html).is_some_and(|(html, copy)| copy(&text, &html));
+            if !both {
+                ctx.copy_text(text);
+            }
         }
         if let Some(path) = self.copy_picture.take() {
             match lightbox::picture(&self.session, &path, COPIED_SIDE) {

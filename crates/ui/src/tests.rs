@@ -4590,6 +4590,35 @@ fn the_clipboard_html_goes_with_a_paste_but_not_a_plain_one() {
     assert_eq!(h.state().session.tab.doc.plain_text(), "x");
 }
 
+/// Owner's request (2026-12-02): a copy puts the selection on the clipboard as its Markdown and
+/// as HTML (a webmail pastes it formatted); pasted back into Pyrite, its Markdown comes back.
+#[test]
+fn a_copy_carries_html_and_pyrite_pastes_its_markdown() {
+    thread_local! {
+        static COPIED: std::cell::RefCell<Option<(String, String)>> = const { std::cell::RefCell::new(None) };
+    }
+    let doc = pyrite_engine::model::Document::from_text("Un **gras** et [[Note|lien]]").unwrap();
+    let mut h = harness(Session::new(doc));
+    h.state_mut().copy_html = Some(|text, html| {
+        COPIED.with(|c| *c.borrow_mut() = Some((text.to_string(), html.to_string())));
+        true
+    });
+    h.state_mut().clipboard_html = Some(|| COPIED.with(|c| c.borrow().as_ref().map(|(_, html)| html.clone())));
+    h.run();
+    h.state_mut().run("select.all", json!({}));
+    h.event(egui::Event::Copy);
+    h.run();
+    h.run();
+    let (text, html) = COPIED.with(|c| c.borrow().clone()).expect("copied with its HTML");
+    assert_eq!(text, "Un **gras** et [[Note|lien]]");
+    assert!(html.contains("Un <strong>gras</strong> et lien"), "{html}");
+    // Pasted into Pyrite: the Markdown, not the HTML read back.
+    h.state_mut().run("caret.docEnd", json!({}));
+    h.event(egui::Event::Paste(text));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "Un **gras** et [[Note|lien]]Un **gras** et [[Note|lien]]");
+}
+
 /// The explorer (#28): Alt+click selects, a row dragged onto a folder moves into it (with the
 /// rows selected with it), deleting asks only when the setting says so.
 #[test]

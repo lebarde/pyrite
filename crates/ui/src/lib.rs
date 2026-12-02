@@ -190,6 +190,9 @@ pub struct App {
     picking_file: Option<(&'static str, std::sync::mpsc::Receiver<Option<std::path::PathBuf>>)>,
     /// Reads the HTML on the system clipboard, where the desktop app can.
     pub clipboard_html: Option<fn() -> Option<String>>,
+    /// Puts a text and its HTML on the system clipboard, where the desktop app can: whether
+    /// it did.
+    pub copy_html: Option<fn(&str, &str) -> bool>,
     /// The link suggestions while a `[[` is being typed.
     suggest: suggest::Suggest,
     /// The vaults the picker offers first (`vault.recent`), read when it opens.
@@ -198,8 +201,8 @@ pub struct App {
     agent_window: bool,
     /// The Local History window (File recovery), while it is open.
     history: Option<History>,
-    /// Text a command copied, for the system clipboard at the next frame.
-    copied: Option<String>,
+    /// Text a command copied, and its HTML, for the system clipboard at the next frame.
+    copied: Option<(String, Option<String>)>,
     /// A note handed to the system's share sheet (`file.share`), waiting for the app to take it.
     shared: Option<Shared>,
     /// A picture of the vault to copy to the clipboard (`embed.copyImage`).
@@ -332,6 +335,7 @@ impl App {
             remote_count: remote::RemoteCount::default(),
             picking_file: None,
             clipboard_html: None,
+            copy_html: None,
             confirm_delete: None,
             confirm_replace: None,
             confirm_merge: None,
@@ -658,7 +662,8 @@ impl App {
             Shows::SearchField => self.search.focus(),
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {
-                    self.copied = Some(text.to_string());
+                    let html = answer.get("html").and_then(Value::as_str).map(String::from);
+                    self.copied = Some((text.to_string(), html));
                 }
             }
             Shows::Share => {

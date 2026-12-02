@@ -49,6 +49,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .no_history()
             .when(|s| if s.can_redo() { None } else { Some("nothing to redo") }),
         CommandSpec::new("edit.copy", "Copy", "Edit › Clipboard", copy)
+            .note("the selected Markdown; the window puts it on the clipboard as its text and as HTML (`html`, as Reading view shows it), which a mail or a word processor pastes formatted. Pasted into Pyrite, the Markdown")
             .shows(Shows::Clipboard)
             .key("Mod+C")
             .keeps_document(),
@@ -139,7 +140,19 @@ fn copy(s: &mut Session, _: NoParams) -> CmdResult {
     if !text.is_empty() {
         s.clipboard = text.clone();
     }
-    Ok(json!({"text": text}))
+    let html = copied_html(s, &text);
+    Ok(json!({"text": text, "html": html}))
+}
+
+/// The selection as HTML too, for the clipboard (`html_copy`): a webmail pastes it formatted.
+/// Code is copied as its text alone.
+fn copied_html(s: &Session, text: &str) -> Option<String> {
+    let (a, _) = s.tab.sel.ordered();
+    let in_code = s.tab.doc.block(a.block).is_some_and(|b| b.kind == pyrite_model::BlockKind::CodeBlock);
+    if in_code {
+        return None;
+    }
+    crate::html_copy::to_html(text, s.options.strict_line_breaks)
 }
 
 /// The selected text, for the share sheet (`Shows::Share`), as `file.share` hands a note.
@@ -177,15 +190,18 @@ fn cut(s: &mut Session, _: NoParams) -> CmdResult {
         return Err(CmdError::Disabled("nothing is selected".into()));
     }
     s.clipboard = text.clone();
+    let html = copied_html(s, &text);
     let (a, b) = s.tab.sel.ordered();
     let at = s.tab.doc.delete_range(a, b)?;
     s.tab.sel = Selection::caret(at);
-    Ok(json!({"text": text}))
+    Ok(json!({"text": text, "html": html}))
 }
 
 /// Insert `text` (or the clipboard) over the selection, like typing it.
 fn paste(s: &mut Session, a: Paste) -> CmdResult {
-    let converted = a.html.as_deref().filter(|_| converts_html(s)).map(crate::html_paste::to_markdown);
+    // Pyrite's own HTML: its Markdown is beside it.
+    let html = a.html.as_deref().filter(|h| !crate::html_copy::is_ours(h));
+    let converted = html.filter(|_| converts_html(s)).map(crate::html_paste::to_markdown);
     let text = converted.filter(|m| !m.is_empty()).or(a.text).unwrap_or_else(|| s.clipboard.clone());
     let text = link_over_selection(s, &text).unwrap_or(text);
     paste_text(s, text)

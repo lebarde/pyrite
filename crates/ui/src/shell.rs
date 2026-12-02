@@ -103,6 +103,9 @@ pub struct Explorer {
     seen: Option<(f32, f32)>,
     /// A row whose name is edited in place (a folder just made, as Obsidian's).
     naming: Option<Naming>,
+    /// The frame the list was last drawn in: a list not drawn the frame before comes back
+    /// (its view chosen again, the sidebar shown again), on the open note.
+    drawn: Option<u64>,
 }
 
 /// A name edited in its row: the row's vault path, the name typed, whether the field took the
@@ -312,12 +315,14 @@ impl Explorer {
         Some(Ask::Run("file.rename", json!({"from": n.path, "to": to})))
     }
 
-    /// Reload the tree when the vault's files changed.
-    fn sync(&mut self, s: &mut Session) {
-        if self.current.as_ref().is_none_or(|(p, _)| *p != s.tab.path) {
+    /// Reload the tree when the vault's files changed. `back`: the list wasn't drawn the frame
+    /// before, and comes back on the open note.
+    fn sync(&mut self, s: &mut Session, back: bool) {
+        if back || self.current.as_ref().is_none_or(|(p, _)| *p != s.tab.path) {
             let rel =
                 s.tab.path.clone().and_then(|p| pyrite_engine::vault::note_path(s, &p)).map(|p| p.as_str().to_string());
-            // Auto-reveal: the explorer follows the note opened, without taking the sidebar.
+            // Auto-reveal: the explorer follows the note opened, without taking the sidebar, and
+            // comes back to it when shown again (owner's request, 2026-12-02).
             if s.options.auto_reveal
                 && let Some(rel) = &rel
             {
@@ -347,7 +352,10 @@ impl Explorer {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
-        self.sync(s);
+        let frame = ui.ctx().cumulative_frame_nr();
+        let back = self.drawn.is_none_or(|f| f.saturating_add(1) < frame);
+        self.drawn = Some(frame);
+        self.sync(s, back);
         let mut ask = None;
         let Some(tree) = self.tree.clone() else {
             heading(ui, look, EXPLORER, tr("Files"));
@@ -437,10 +445,13 @@ impl Explorer {
         // A row revealed (Reveal in Navigation, Auto-reveal) scrolls into view, a third of the
         // way down: its place is the pitches of the rows above it. A row already in view stays
         // where it is (a row clicked doesn't move under the pointer).
+        // A row not in the tree yet (a file just made, the tree read again a frame later)
+        // waits for it.
         let mut area = egui::ScrollArea::vertical().auto_shrink([false, false]);
-        if let Some(target) = s.explorer.revealed.take()
+        if let Some(target) = s.explorer.revealed.as_deref()
             && let Some(i) = rows.iter().position(|(_, item)| item.path().as_str() == target)
         {
+            s.explorer.revealed = None;
             let pitch = |item: &VaultItem| {
                 self.pitch.get(row_kind(item, current.as_deref())).copied().unwrap_or(ESTIMATED_PITCH)
             };

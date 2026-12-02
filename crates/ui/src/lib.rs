@@ -1117,6 +1117,8 @@ mod bench;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+mod tests_explorer;
+#[cfg(test)]
 mod tests_tables;
 
 /// The name of the note's view (`mode`), as the status bar shows it.

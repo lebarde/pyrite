@@ -272,14 +272,18 @@ fn paragraph_down(s: &mut Session, v: Extend) -> CmdResult {
     place(s, &v, to)
 }
 
+/// Home: the line's start; in a table's cell, its text's start.
 fn home(s: &mut Session, v: Extend) -> CmdResult {
-    let to = pyrite_model::Pos::new(s.tab.sel.focus.block, 0);
+    let focus = s.tab.sel.focus;
+    let to = crate::cmd::table::cell_edge(s, focus, false).unwrap_or(Pos::new(focus.block, 0));
     place(s, &v, to)
 }
 
+/// End: the line's end; in a table's cell, its text's end.
 fn end(s: &mut Session, v: Extend) -> CmdResult {
-    let b = s.tab.sel.focus.block;
-    let to = pyrite_model::Pos::new(b, s.tab.doc.block(b).map_or(0, |x| x.text.len()));
+    let focus = s.tab.sel.focus;
+    let line_end = Pos::new(focus.block, s.tab.doc.block(focus.block).map_or(0, |x| x.text.len()));
+    let to = crate::cmd::table::cell_edge(s, focus, true).unwrap_or(line_end);
     place(s, &v, to)
 }
 

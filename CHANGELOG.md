@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-02 | Tables typed in as in Obsidian (owner's bugs): a space typed after a cell's text stays in its cell and shows (the next character went to the next column); Home and End stay in the cell; Tab or Enter into a row lacking cells adds them (Tab used to make a new row); lines pasted into a cell are joined, so the table holds |
 | 2026-11-26 | A base on a phone, as Obsidian's (#35, M20): its bar one row, the view ▾, ⚙ (sort, filter, group, properties, results), 🔍 the search field, + a new item |
 | 2026-11-26 | A canvas by touch, as Obsidian's on a phone (#35, M19): the board's buttons in a column at the right, clear of the navigation bar; an empty board says how to use it; a long touch opens its menu with what to add (card, note, media, group); a card touched gets a bar (remove, zoom, write, ⋮); a tap selects the card it touched (a lifted finger left no pointer to find it). A new canvas or base is named in the interface's language |
 | 2026-11-26 | A table while typing, as Obsidian (#35, M21): Enter at the end of a lone header row (`| Name | Age |`) adds its delimiter row and an empty row, the caret in its first cell |

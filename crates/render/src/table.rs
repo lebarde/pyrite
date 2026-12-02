@@ -52,6 +52,21 @@ impl Table {
 /// The cells of a row: source ranges of their content, trimmed, without the pipes. A `|`
 /// escaped as `\|` or inside a code span doesn't split.
 pub fn cells(text: &str) -> Vec<Range<usize>> {
+    rooms(text)
+        .into_iter()
+        .map(|room| {
+            let cell = text.get(room.clone()).unwrap_or("");
+            let start = room.start.saturating_add(cell.len().saturating_sub(cell.trim_start().len()));
+            let end = room.start.saturating_add(cell.trim_end().len()).max(start);
+            start..end
+        })
+        .collect()
+}
+
+/// Each cell's room in a row: everything between the pipe before it and the pipe after it,
+/// spaces included. What is typed after a cell's text, a space first, is still in its room
+/// (its [`cells`] range, trimmed, ends before that space).
+pub fn rooms(text: &str) -> Vec<Range<usize>> {
     let mut pipes = Vec::new();
     let mut code: Option<usize> = None;
     let mut chars = text.char_indices().peekable();
@@ -87,19 +102,16 @@ pub fn cells(text: &str) -> Vec<Range<usize>> {
         bounds.push(*p);
     }
     let ends_with_pipe = trimmed_end > 0 && pipes.last() == Some(&trimmed_end.saturating_sub(1));
+    // Without a closing pipe, the last room goes to the line's end (a space typed there too).
     if !ends_with_pipe {
-        bounds.push(trimmed_end);
+        bounds.push(text.len());
     }
     let mut out = Vec::new();
     for w in bounds.windows(2) {
         let (Some(&a), Some(&b)) = (w.first(), w.get(1)) else { continue };
         // Skip the pipe at `a` (when it is one).
         let start = if text.get(a..a.saturating_add(1)) == Some("|") { a.saturating_add(1) } else { a };
-        let cell = text.get(start..b).unwrap_or("");
-        let lead = cell.len().saturating_sub(cell.trim_start().len());
-        let s = start.saturating_add(lead);
-        let e = start.saturating_add(cell.trim_end().len()).max(s);
-        out.push(s..e);
+        out.push(start..b.max(start));
         if out.len() >= MAX_COLUMNS {
             break;
         }

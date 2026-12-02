@@ -550,7 +550,9 @@ fn table_row(block: &Block, role: table::Role, mode: Mode, reveal: Option<Range<
     let cell_elem = if role == table::Role::Header { Elem::new("th", &[]) } else { Elem::new("td", &[]) };
     let mut links = Vec::new();
     let mut at = 0usize;
+    let rooms = table::rooms(text);
     for (k, cell) in table::cells(text).into_iter().enumerate() {
+        let cell = with_typed_spaces(cell, rooms.get(k), reveal.as_ref());
         if cell.start > at {
             runs.push(Run { range: at..cell.start, nodes: vec![MARKER], display: syntax, cell: None });
         }
@@ -580,6 +582,17 @@ fn table_row(block: &Block, role: table::Role, mode: Mode, reveal: Option<Range<
         runs.push(Run { range: at..text.len(), nodes: vec![MARKER], display: syntax, cell: None });
     }
     RenderLine { elem, runs, links, math: None }
+}
+
+/// A cell's text and, when the caret is after it in the cell's room, the spaces up to the caret:
+/// a space just typed after a word shows, the caret after it.
+fn with_typed_spaces(cell: Range<usize>, room: Option<&Range<usize>>, caret: Option<&Range<usize>>) -> Range<usize> {
+    match (room, caret) {
+        (Some(room), Some(c)) if c.is_empty() && !cell.is_empty() && c.start > cell.end && c.start <= room.end => {
+            cell.start..c.start
+        }
+        _ => cell,
+    }
 }
 
 /// Split `text[from..]` at every mark boundary; each piece gets the nodes of the marks that
@@ -863,6 +876,15 @@ let x
         // The empty second cell still exists.
         let body = render_table_row(&b(2), table::Role::Body, Mode::LivePreview, false);
         assert!(body.runs.iter().any(|r| r.cell == Some(1)));
+        // A space typed after a cell's text shows while the caret is after it (owner's bug,
+        // 2026-12-02); the padding before the pipe stays hidden otherwise.
+        let typed = Block::new("| Ave  | b |");
+        let shown = |caret: Option<Range<usize>>| {
+            render_table_row_at(&typed, table::Role::Body, Mode::LivePreview, caret).shown(&typed.text).0
+        };
+        assert_eq!(shown(Some(6..6)), "Ave b");
+        assert_eq!(shown(Some(5..5)), "Aveb");
+        assert_eq!(shown(None), "Aveb");
     }
 
     #[test]

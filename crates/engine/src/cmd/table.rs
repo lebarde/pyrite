@@ -133,11 +133,13 @@ struct At {
     cell: usize,
 }
 
-/// The cell holding `off` in a row's text (the pipe before a cell belongs to it).
+/// The cell holding `off` in a row's text: the one whose room ([`table::rooms`]) it is in, up to
+/// the pipe after it (a space typed after a cell's text stays in that cell; the pipe before a
+/// cell belongs to it).
 fn cell_of(text: &str, off: usize) -> Option<usize> {
-    let cells = table::cells(text);
-    let last = cells.len().checked_sub(1)?;
-    Some(cells.iter().position(|c| off <= c.end).unwrap_or(last))
+    let rooms = table::rooms(text);
+    let last = rooms.len().checked_sub(1)?;
+    Some(rooms.iter().position(|r| off <= r.end).unwrap_or(last))
 }
 
 /// The table cell the caret is in (not on a delimiter row).
@@ -202,10 +204,23 @@ fn add_row(s: &mut Session, after: usize, columns: usize) -> Result<usize, CmdEr
     Ok(after.saturating_add(1))
 }
 
+/// Give a row that has fewer cells than its table's columns the missing ones, empty, at its end
+/// (a row typed by hand, `| 1 |` under three columns).
+fn fill_row(s: &mut Session, row: usize, columns: usize) -> Result<(), CmdError> {
+    let Some(text) = s.tab.doc.block(row).map(|b| b.text.trim_end().to_string()) else { return Ok(()) };
+    let missing = columns.saturating_sub(table::cells(&text).len());
+    if missing == 0 {
+        return Ok(());
+    }
+    let close = if text.ends_with('|') { "" } else { " |" };
+    replace_row(s, row, format!("{text}{close}{}", "  |".repeat(missing)))
+}
+
 fn next_cell(s: &mut Session, _: NoParams) -> CmdResult {
     let a = at(s).ok_or_else(|| CmdError::Disabled("the caret is not in a table".into()))?;
     let n = a.table.aligns.len();
-    if a.cell.saturating_add(1) < cells_of(s, a.row).len().min(n) {
+    if a.cell.saturating_add(1) < n {
+        fill_row(s, a.row, n)?;
         return go(s, a.row, a.cell + 1, true);
     }
     let rows = rows(&a.table);
@@ -241,6 +256,10 @@ fn next_row(s: &mut Session, _: NoParams) -> CmdResult {
         Some(r) => r,
         None => add_row(s, a.row, a.table.aligns.len())?,
     };
+    // The same column in a row that lacks it: the row gets its missing cells.
+    if a.cell < a.table.aligns.len() {
+        fill_row(s, row, a.cell.saturating_add(1))?;
+    }
     let cell = a.cell.min(cells_of(s, row).len().saturating_sub(1));
     go(s, row, cell, true)
 }
@@ -451,7 +470,9 @@ fn delete_backward(s: &mut Session, v: Delete) -> CmdResult {
     if r.is_empty() || off <= r.start {
         return Ok(json!({"changed": false}));
     }
-    let to = Pos::new(a.row, off.min(r.end));
+    // A space typed after the text is still the cell's: deleted like its text.
+    let room_end = s.tab.doc.block(a.row).and_then(|b| table::rooms(&b.text).get(a.cell).map(|m| m.end));
+    let to = Pos::new(a.row, off.min(room_end.unwrap_or(r.end)));
     let from = if v.word.unwrap_or(false) {
         let w = crate::cmd::caret::word_start(&s.tab.doc, to);
         if w.block == a.row { Pos::new(a.row, w.off.max(r.start)) } else { Pos::new(a.row, r.start) }
@@ -611,8 +632,44 @@ fn delete_table(s: &mut Session, _: NoParams) -> CmdResult {
 }
 
 /// The cell a position falls in, as `(row block, cell)`, when it is in a table's row: the
-/// window snaps a click on the syntax between cells into a cell.
+/// window snaps a click on the syntax between cells into a cell, at the end of its text when
+/// the click is after it.
 pub fn snap(s: &Session, p: Pos) -> Option<Pos> {
+    let (cell, r, _) = cell_at(s, p)?;
+    if p.off >= r.start && p.off <= r.end && !r.is_empty() {
+        return Some(p);
+    }
+    cell_pos(s, p.block, cell, p.off > r.end)
+}
+
+/// Where what is typed at `p` goes in a table's row: `p` itself when it is in a cell's text or
+/// after it in the cell's room (after a space just typed: owner's bug, 2026-12-02, the next
+/// character went to the next column); on the syntax before a cell's text, that text's start.
+pub fn snap_typing(s: &Session, p: Pos) -> Option<Pos> {
+    let (cell, r, room) = cell_at(s, p)?;
+    let from = if r.is_empty() { room.start } else { r.start };
+    if p.off >= from && p.off <= room.end {
+        return Some(p);
+    }
+    cell_pos(s, p.block, cell, p.off > r.end)
+}
+
+/// Where Home and End go in a table shown as one (Live Preview): the start or the end of the
+/// caret's cell's text, as in Obsidian, where each cell is edited on its own; `None` elsewhere
+/// (the line's start or end). Spaces typed after the text are kept by End.
+pub fn cell_edge(s: &Session, p: Pos, end: bool) -> Option<Pos> {
+    if s.appearance.mode != pyrite_render::Mode::LivePreview {
+        return None;
+    }
+    let (cell, r, _) = cell_at(s, p)?;
+    if end && p.off > r.end {
+        return Some(p);
+    }
+    cell_pos(s, p.block, cell, end)
+}
+
+/// The cell `p` is in (not on a delimiter row): its index, its text's range and its room.
+fn cell_at(s: &Session, p: Pos) -> Option<(usize, Range<usize>, Range<usize>)> {
     let t = table::table_at(&s.tab.doc, p.block)?;
     if t.role(p.block) == Some(Role::Delimiter) {
         return None;
@@ -620,8 +677,6 @@ pub fn snap(s: &Session, p: Pos) -> Option<Pos> {
     let text = &s.tab.doc.block(p.block)?.text;
     let cell = cell_of(text, p.off)?;
     let r = table::cells(text).get(cell)?.clone();
-    if p.off >= r.start && p.off <= r.end && !r.is_empty() {
-        return Some(p);
-    }
-    cell_pos(s, p.block, cell, p.off > r.end)
+    let room = table::rooms(text).get(cell)?.clone();
+    Some((cell, r, room))
 }

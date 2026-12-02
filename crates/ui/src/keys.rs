@@ -144,16 +144,23 @@ impl App {
         self.editor.reset_goal();
         self.editor.reveal = true;
         let mut params = params;
-        // In a table shown as one, what is typed goes into a cell, and a `|` is text there.
-        if self.session.appearance.mode == Mode::LivePreview && self.session.tab.sel.is_collapsed() {
-            let focus = self.session.tab.sel.focus;
-            if let Some(p) = pyrite_engine::cmd::table::snap(&self.session, focus) {
-                if p != focus {
-                    self.run("select.set", json!({"anchor": p, "focus": p}));
-                }
-                if let Some(t) = params.get("text").and_then(Value::as_str).filter(|t| t.contains('|')) {
-                    params = json!({"text": t.replace('|', "\\|")});
-                }
+        // In a table shown as one, what is typed or pasted goes into a cell: a caret on the
+        // syntax between cells goes into one, a `|` is text there, and the lines of a paste are
+        // joined (a line break would end the table); a paste's HTML, which would become
+        // Markdown on several lines, is left for its text.
+        let live = self.session.appearance.mode == Mode::LivePreview;
+        let focus = self.session.tab.sel.focus;
+        if let Some(p) = live.then(|| pyrite_engine::cmd::table::snap_typing(&self.session, focus)).flatten() {
+            if p != focus && self.session.tab.sel.is_collapsed() {
+                self.run("select.set", json!({"anchor": p, "focus": p}));
+            }
+            if let Some(text) = params.get_mut("text")
+                && let Some(t) = text.as_str()
+            {
+                *text = Value::String(cell_text(t));
+            }
+            if let Some(html) = params.get_mut("html") {
+                *html = Value::Null;
             }
         }
         self.run(id, params);
@@ -419,6 +426,17 @@ pub fn from_keyboard(before: &str, after: &str, text: &str) -> Vec<egui::Event> 
         }
     }
     events
+}
+
+/// What is typed or pasted into a table's cell, made to fit in it: its lines joined with a space
+/// (a cell is on its row's line), a `|` written `\\|` (text, not a new cell).
+fn cell_text(text: &str) -> String {
+    let line = if text.contains(['\n', '\r']) {
+        text.lines().map(str::trim).filter(|l| !l.is_empty()).collect::<Vec<_>>().join(" ")
+    } else {
+        text.to_string()
+    };
+    line.replace('|', "\\|")
 }
 
 #[cfg(test)]

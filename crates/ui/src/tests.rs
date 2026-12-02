@@ -11,7 +11,7 @@ use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use pyrite_engine::sample::sample_document;
 
-fn harness(s: Session) -> Harness<'static, App> {
+pub(crate) fn harness(s: Session) -> Harness<'static, App> {
     Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(
         |ui, app: &mut App| {
             let ctx = ui.ctx().clone();

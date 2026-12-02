@@ -215,6 +215,8 @@ pub struct Editor {
     pub edit_title: bool,
     /// Where the inline title was placed last (tests click it).
     pub title_rect: Option<Rect>,
+    /// The inline title's field as drawn last, and the note's name it showed.
+    title_drawn: Option<(egui::Id, String)>,
     /// The last footnote jump (tests).
     jumped: Option<Jump>,
     /// A touch screen's (a phone's): the soft keyboard waits for the note to be touched, not
@@ -1338,6 +1340,7 @@ impl Editor {
             .margin(egui::Margin::ZERO);
         let resp = ui.put(rect, edit);
         self.title_rect = Some(rect);
+        self.title_drawn = Some((id, name.to_string()));
         // bugs/Nom de fichier : a character a name can't hold never enters the field (it used
         // to, and the rename then failed and the title went back to the old name).
         // Only what is typed: a name that already holds one (made elsewhere) shows as it is.
@@ -1368,6 +1371,21 @@ impl Editor {
             }
         }
         None
+    }
+
+    /// The inline title, while it has the keyboard, lets it go as when it is left: the new name
+    /// typed in it, if any, to rename the note with. A shortcut run from the title takes it first
+    /// (the palette would take the keyboard without the field seeing it go, and the name typed
+    /// was lost).
+    pub fn leave_title(&mut self, ctx: &egui::Context) -> Option<String> {
+        let (id, name) = self.title_drawn.clone()?;
+        if !ctx.memory(|m| m.has_focus(id)) {
+            return None;
+        }
+        ctx.memory_mut(|m| m.surrender_focus(id));
+        self.title_notice = None;
+        let new = std::mem::replace(&mut self.title.1, name.clone()).trim().to_string();
+        (!new.is_empty() && new != name).then_some(new)
     }
 
     /// The position one visual row up or down from `from` (or a page, `page: true`), keeping

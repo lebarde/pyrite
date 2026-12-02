@@ -2652,6 +2652,33 @@ fn a_new_note_selects_its_title() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The window's shortcuts from the title (owner's bug, 2026-12-02: a new note puts the keyboard
+/// in its title, and Mod+P did nothing there): Mod+P opens the palette, the name typed is kept;
+/// a key that would change the note (Mod+B) doesn't reach it, and the field's own keys stay
+/// the field's (Mod+A selects its text).
+#[test]
+fn the_palette_opens_from_the_title() {
+    let (dir, s) = vault("title-palette");
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::N);
+    h.run();
+    h.run();
+    h.input_mut().events.push(egui::Event::Text("Plan".into()));
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND, Key::B);
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "", "Mod+B left the note alone");
+    assert!(h.state().palette.is_none());
+    h.key_press_modifiers(Modifiers::COMMAND, Key::P);
+    h.run();
+    h.run();
+    assert!(h.state().palette.is_some(), "Mod+P opens the palette from the title");
+    let path = h.state().session.tab.path.clone();
+    assert!(path.as_ref().is_some_and(|p| p.ends_with("Plan.md")), "the name typed is kept: {path:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Owner's bug (2026-11-03): after switching vaults the notes painted garbage glyphs. egui
 /// rebuilds its glyph atlas when it is 80 % full (a new vault's text fills it) or the scale
 /// changes; the editor kept galleys pointing into the old atlas. A rebuilt atlas now lays

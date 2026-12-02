@@ -95,6 +95,8 @@ impl App {
         self.back_button(&ctx);
         if self.keyboard_is_free(&ctx) {
             self.keyboard(&ctx);
+        } else if !self.dialog_open() {
+            self.field_shortcuts(&ctx);
         }
         self.window_request(&ctx);
         self.resize_edges(&ctx);

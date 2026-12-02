@@ -56,6 +56,38 @@ impl App {
         }
     }
 
+    /// While a text field outside a dialog has the keyboard (the note's title, a panel's search,
+    /// a property), the window's shortcuts that leave the note as it is still run: the palette,
+    /// the Quick Switcher, the settings, a new note… (owner's bug, 2026-12-02: Mod+P did nothing
+    /// in the title, where a new note puts the keyboard). Those that change the note or move its
+    /// caret stay away (they'd act on a note the person isn't typing in), and so do the keys
+    /// the field uses itself (`FIELD_KEYS`).
+    pub(crate) fn field_shortcuts(&mut self, ctx: &egui::Context) {
+        let events = ctx.input(|i| i.events.clone());
+        for e in events {
+            let egui::Event::Key { key, pressed: true, modifiers, .. } = e else { continue };
+            let (key, modifiers) = mac_keys(key, modifiers);
+            if !modifiers.command {
+                continue;
+            }
+            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+            if FIELD_KEYS.contains(&name.as_str()) {
+                continue;
+            }
+            let Some(spec) = self.session.by_shortcut(&name).filter(|s| !s.mutates && !s.moves_caret) else { continue };
+            let (id, example, asks) = (spec.id, spec.example, params::needs_params(spec.shape.as_ref()));
+            if let Some(name) = self.editor.leave_title(ctx) {
+                self.act(ctx, crate::editor::Action::Rename(name));
+            }
+            if asks {
+                self.ask_params(id, example);
+            } else {
+                self.run(id, json!({}));
+            }
+            ctx.request_repaint();
+        }
+    }
+
     fn walk_the_road(&mut self, back: bool) {
         let id = if back { "nav.back" } else { "nav.forward" };
         if self.session.registry().get(id).is_some_and(|spec| self.session.why_off(spec).is_none()) {
@@ -427,6 +459,29 @@ pub fn from_keyboard(before: &str, after: &str, text: &str) -> Vec<egui::Event> 
     }
     events
 }
+
+/// The keys with Mod a text field uses itself: select all, the clipboard, undo and redo, moving
+/// and deleting by words.
+const FIELD_KEYS: &[&str] = &[
+    "Mod+A",
+    "Mod+C",
+    "Mod+X",
+    "Mod+V",
+    "Mod+Shift+V",
+    "Mod+Z",
+    "Mod+Shift+Z",
+    "Mod+Y",
+    "Mod+Left",
+    "Mod+Right",
+    "Mod+Shift+Left",
+    "Mod+Shift+Right",
+    "Mod+Home",
+    "Mod+End",
+    "Mod+Shift+Home",
+    "Mod+Shift+End",
+    "Mod+Backspace",
+    "Mod+Delete",
+];
 
 /// What is typed or pasted into a table's cell, made to fit in it: its lines joined with a space
 /// (a cell is on its row's line), a `|` written `\\|` (text, not a new cell).

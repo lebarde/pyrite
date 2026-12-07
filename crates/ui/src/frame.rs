@@ -149,6 +149,7 @@ impl App {
         if let Some((target, new_tab)) = self.preview.frame(&ctx, &mut self.look, &mut self.session, self.now) {
             self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
         }
+        self.title_left(&ctx, false);
         self.notice(&ctx);
         self.windows(&ctx);
         self.separate_windows(&ctx);
@@ -313,7 +314,7 @@ impl App {
     }
 
     /// Whether one of the window's dialogs is open (the palette, the settings, a question…).
-    fn dialog_open(&self) -> bool {
+    pub(crate) fn dialog_open(&self) -> bool {
         !(self.palette.is_none()
             && self.settings.is_none()
             && self.confirm_delete.is_none()

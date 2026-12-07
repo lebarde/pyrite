@@ -66,6 +66,15 @@ struct Placed {
     misspelled: spelling::Words,
 }
 
+/// A name typed in a note's title: its field, the note's file and name, the text typed.
+#[derive(Clone, Debug)]
+struct TypedTitle {
+    id: egui::Id,
+    path: Option<std::path::PathBuf>,
+    name: String,
+    typed: String,
+}
+
 /// A document to paint: the active tab's, or another pane's.
 #[derive(Clone, Copy)]
 pub struct View<'a> {
@@ -121,8 +130,6 @@ pub enum Action {
     OpenNote(String, bool),
     /// A command chosen in the editor's context menu, with its parameters.
     Run(&'static str, serde_json::Value),
-    /// The title on top of the note was edited: rename the note to this name.
-    Rename(String),
     /// A misspelled word chosen in the menu: put this one in its place.
     ReplaceWord(Selection, String),
 }
@@ -206,8 +213,8 @@ pub struct Editor {
     diagrams: crate::mermaid::Diagrams,
     /// Embedded searches, laid out.
     queries: crate::query_block::Queries,
-    /// The inline title being edited: its tab, its text.
-    title: (u64, String),
+    /// The inline title being edited: its field, its text.
+    title: (Option<egui::Id>, String),
     /// Why a character typed in the title was left out (shown under it while it has the focus).
     title_notice: Option<String>,
     /// The inline title takes the focus at the next frame, its name selected (a new note:
@@ -215,8 +222,9 @@ pub struct Editor {
     pub edit_title: bool,
     /// Where the inline title was placed last (tests click it).
     pub title_rect: Option<Rect>,
-    /// The inline title's field as drawn last, and the note's name it showed.
-    title_drawn: Option<(egui::Id, String)>,
+    /// A name typed in the inline title, until the field lets the keyboard go: then the note
+    /// it was typed for is renamed ([`Editor::title_left`]).
+    title_typed: Option<TypedTitle>,
     /// The last footnote jump (tests).
     jumped: Option<Jump>,
     /// A touch screen's (a phone's): the soft keyboard waits for the note to be touched, not
@@ -451,10 +459,8 @@ impl Editor {
                 let sense =
                     if self.keyboard_on_touch || self.finger_down { Sense::click() } else { Sense::click_and_drag() };
                 let resp = ui.allocate_rect(content, sense);
-                if let (Some(name), Some(rect)) = (view.title, title_rect)
-                    && let Some(new) = self.title_field(ui, look, &title_style, rect, view.tab, name)
-                {
-                    asked = Some(new);
+                if let (Some(name), Some(rect)) = (view.title, title_rect) {
+                    self.title_field(ui, look, &title_style, rect, &view, name);
                 }
                 if let Some(as_yaml) = block {
                     let room = Rect::from_min_size(pos2(left, block_top), vec2(wrap, f32::INFINITY));
@@ -1322,13 +1328,15 @@ impl Editor {
         look: &mut Look,
         style: &pyrite_engine::style::ComputedStyle,
         rect: Rect,
-        tab: u64,
+        view: &View,
         name: &str,
-    ) -> Option<Action> {
-        let id = ui.id().with(("inline-title", tab));
+    ) {
+        // A field per note: another note shown in the tab gets a field of its own, and the one
+        // left loses the keyboard with what was typed in it.
+        let id = ui.id().with(("inline-title", view.tab, view.path));
         let editing = ui.memory(|m| m.has_focus(id));
-        if !editing || self.title.0 != tab {
-            self.title = (tab, name.to_string());
+        if !editing || self.title.0 != Some(id) {
+            self.title = (Some(id), name.to_string());
         }
         if std::mem::take(&mut self.edit_title) {
             use egui::text::{CCursor, CCursorRange};
@@ -1347,7 +1355,6 @@ impl Editor {
             .margin(egui::Margin::ZERO);
         let resp = ui.put(rect, edit);
         self.title_rect = Some(rect);
-        self.title_drawn = Some((id, name.to_string()));
         // bugs/Nom de fichier : a character a name can't hold never enters the field (it used
         // to, and the rename then failed and the title went back to the old name).
         // Only what is typed: a name that already holds one (made elsewhere) shows as it is.
@@ -1368,31 +1375,42 @@ impl Editor {
                 },
             );
         }
+        // What is typed is kept until the field lets the keyboard go, whatever takes it (a
+        // click in the note or the explorer, Enter, another note shown): the field, drawn again,
+        // shows the note's name then (owner's bugs, 2026-12-07: the name typed was lost).
+        if resp.has_focus() || resp.lost_focus() {
+            self.title_typed = Some(TypedTitle {
+                id,
+                path: view.path.map(std::path::Path::to_path_buf),
+                name: name.to_string(),
+                typed: self.title.1.clone(),
+            });
+        }
         if resp.lost_focus() {
             self.title_notice = None;
-            let escaped = ui.input(|i| i.key_pressed(egui::Key::Escape));
-            let new = self.title.1.trim().to_string();
-            self.title = (tab, name.to_string());
-            if !escaped && !new.is_empty() && new != name {
-                return Some(Action::Rename(new));
+            self.title = (Some(id), name.to_string());
+            if ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                self.title_typed = None;
             }
         }
-        None
     }
 
-    /// The inline title, while it has the keyboard, lets it go as when it is left: the new name
-    /// typed in it, if any, to rename the note with. A shortcut run from the title takes it first
-    /// (the palette would take the keyboard without the field seeing it go, and the name typed
-    /// was lost).
-    pub fn leave_title(&mut self, ctx: &egui::Context) -> Option<String> {
-        let (id, name) = self.title_drawn.clone()?;
-        if !ctx.memory(|m| m.has_focus(id)) {
-            return None;
+    /// The name typed in a note's title, once its field has let the keyboard go (`leave`: let
+    /// it go now, a shortcut being run from it): the note's file and its new name, if it
+    /// changed. The note may no longer be the one shown (another note was opened).
+    pub fn title_left(&mut self, ctx: &egui::Context, leave: bool) -> Option<(std::path::PathBuf, String)> {
+        let id = self.title_typed.as_ref()?.id;
+        if ctx.memory(|m| m.has_focus(id)) {
+            if !leave {
+                return None;
+            }
+            ctx.memory_mut(|m| m.surrender_focus(id));
         }
-        ctx.memory_mut(|m| m.surrender_focus(id));
+        let t = self.title_typed.take()?;
         self.title_notice = None;
-        let new = std::mem::replace(&mut self.title.1, name.clone()).trim().to_string();
-        (!new.is_empty() && new != name).then_some(new)
+        self.title.1.clone_from(&t.name);
+        let new = t.typed.trim();
+        (!new.is_empty() && new != t.name).then(|| t.path.map(|p| (p, new.to_string()))).flatten()
     }
 
     /// The position one visual row up or down from `from` (or a page, `page: true`), keeping

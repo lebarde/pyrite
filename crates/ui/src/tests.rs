@@ -2679,6 +2679,49 @@ fn the_palette_opens_from_the_title() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Owner's bugs (2026-12-07): a name typed in the note's title, then a click elsewhere (a note
+/// of the explorer, the note's own text) renames the note it was typed for.
+#[test]
+fn a_name_typed_in_the_title_is_kept_on_a_click_elsewhere() {
+    let (dir, mut s) = vault("title-click");
+    // Notes no link names (a renamed note named by a link asks about its links).
+    std::fs::write(dir.join("C.md"), "# C\ngamma\n").unwrap();
+    std::fs::write(dir.join("D.md"), "delta\n").unwrap();
+    s.run("vault.rebuildCache", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "C.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.run();
+    let retitle = |h: &mut Harness<'static, App>, name: &str| {
+        let title = h.state().editor.title_rect.expect("a title");
+        click(h, title.center());
+        h.run();
+        h.key_press_modifiers(Modifiers::COMMAND, Key::A);
+        h.run();
+        h.input_mut().events.push(egui::Event::Text(name.into()));
+        h.run();
+    };
+    // A click on the note's own text.
+    retitle(&mut h, "C2");
+    let text = h.state().editor.caret_on_screen(&h.state().session.tab.doc, pyrite_engine::model::Pos::new(1, 2));
+    click(&mut h, text.expect("on screen").center());
+    h.run();
+    h.run();
+    assert!(dir.join("C2.md").exists(), "renamed on a click in its text");
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("C2.md")));
+    // A click on another note of the explorer.
+    retitle(&mut h, "C3");
+    let row = h.query_all_by_label("D").map(|n| n.rect()).find(|r| r.left() < 260.0).expect("D's row");
+    click(&mut h, row.center());
+    h.run();
+    h.run();
+    assert!(dir.join("C3.md").exists(), "renamed on a click in the explorer");
+    assert!(dir.join("D.md").exists(), "the note opened keeps its name");
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("D.md")), "and is open");
+    assert!(!h.state().dialog_open());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Owner's bug (2026-11-03): after switching vaults the notes painted garbage glyphs. egui
 /// rebuilds its glyph atlas when it is 80 % full (a new vault's text fills it) or the scale
 /// changes; the editor kept galleys pointing into the old atlas. A rebuilt atlas now lays
@@ -7304,6 +7347,42 @@ fn a_touch_under_a_short_note_writes_at_its_end() {
     let sel = h.state().session.tab.sel;
     assert!(sel.is_collapsed() && sel.focus == Pos::new(1, 4), "{sel:?}");
     assert!(h.state().editor.touched, "the keyboard may show");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (2026-12-07): on a phone, a new note is empty and its title has the keyboard; a
+/// touch anywhere under it puts the caret in the note, and what is typed goes there. A finger's
+/// touch: moved there and pressed in one frame, lifted the next, then gone.
+#[test]
+fn a_touch_in_a_new_notes_blank_room_writes_in_it() {
+    let (dir, mut h) = on_a_phone("touch-new", "x");
+    h.run();
+    h.state_mut().run("file.new", json!({}));
+    h.state_mut().soft_keyboard_shown(true);
+    h.run();
+    h.run();
+    for y in [300.0, 600.0] {
+        let p = egui::pos2(200.0, y);
+        let button = |pressed| egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        };
+        h.event(egui::Event::PointerMoved(p));
+        h.event(button(true));
+        h.step();
+        h.event(button(false));
+        h.event(egui::Event::PointerGone);
+        h.step();
+        h.step();
+        assert!(h.state().editor.touched, "the note touched at {y}");
+        assert!(h.output().platform_output.ime.is_some(), "the keyboard asked for at {y}");
+        assert!(h.ctx.memory(|m| m.focused()).is_none(), "the title left at {y}");
+    }
+    h.input_mut().events.push(egui::Event::Text("Bonjour".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "Bonjour");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

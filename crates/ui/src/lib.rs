@@ -588,6 +588,20 @@ impl App {
         result
     }
 
+    /// A name typed in a note's title, once the field let the keyboard go (each frame; `leave`:
+    /// a shortcut run from the title takes the keyboard first): the note it was typed for is
+    /// renamed, though another one may be shown by now.
+    pub(crate) fn title_left(&mut self, ctx: &egui::Context, leave: bool) {
+        let Some((from, name)) = self.editor.title_left(ctx, leave) else { return };
+        if let Some(c) = pyrite_engine::model::forbidden_name_char(&name) {
+            self.session.status = fill(tr("A note's name can't contain {c}."), &[("c", &c)]);
+            return;
+        }
+        let ext = from.extension().and_then(|e| e.to_str()).unwrap_or("md");
+        let to = from.with_file_name(format!("{name}.{ext}"));
+        self.run("file.rename", json!({"from": from, "to": to}));
+    }
+
     /// Ask with `dialog` for what a command run from the window lacks ([`Shows::Asks`]).
     fn ask(&mut self, id: &'static str, dialog: Dialog, params: &Value) -> Result<(), CmdError> {
         match dialog {
@@ -1069,14 +1083,6 @@ impl App {
             // Nothing selected: nothing to copy (nor to put on the clipboard).
             Action::Run("edit.copy" | "edit.cut", _) if self.session.selected_text().is_empty() => {}
             Action::Run(id, params) => self.run(id, params),
-            Action::Rename(name) => {
-                if let Some(c) = pyrite_engine::model::forbidden_name_char(&name) {
-                    self.session.status = fill(tr("A note's name can't contain {c}."), &[("c", &c)]);
-                } else if let Some(path) = self.session.tab.path.clone() {
-                    let to = path.with_file_name(format!("{name}.md"));
-                    self.run("file.rename", json!({"to": to}));
-                }
-            }
             // Only a pane without the focus asks for it (see `pane`).
             Action::ReplaceWord(word, with) => {
                 self.run("select.set", json!({"anchor": word.anchor, "focus": word.focus}));

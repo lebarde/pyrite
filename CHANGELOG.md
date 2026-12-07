@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-07 | A name typed in a note's title renames it however the field is left (owner's bugs): a click in the note's text, or another note opened from the explorer (the name was lost; the note opened in the same tab even took it) |
 | 2026-12-02 | Copy and Cut put the selection on the clipboard as its Markdown and as HTML, as Reading view shows it (owner's request): a webmail or a word processor pastes it formatted, a text editor the Markdown, and Pyrite pastes its own Markdown back (desktop app, X11, Windows and macOS) |
 | 2026-12-02 | The file explorer shown again (its view chosen in the left sidebar, the sidebar shown again) comes back to the open note, though its list was scrolled away (owner's request); a note's row not yet in the explorer's list (the list read again a frame later) is scrolled to when it arrives |
 | 2026-12-02 | Tab and Shift+Tab in a table select the next or previous cell's text, which typing replaces (owner's request); Left and Right leave a table at its first or last cell (the caret stayed in the last one) |

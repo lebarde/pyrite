@@ -76,9 +76,7 @@ impl App {
             }
             let Some(spec) = self.session.by_shortcut(&name).filter(|s| !s.mutates && !s.moves_caret) else { continue };
             let (id, example, asks) = (spec.id, spec.example, params::needs_params(spec.shape.as_ref()));
-            if let Some(name) = self.editor.leave_title(ctx) {
-                self.act(ctx, crate::editor::Action::Rename(name));
-            }
+            self.title_left(ctx, true);
             if asks {
                 self.ask_params(id, example);
             } else {

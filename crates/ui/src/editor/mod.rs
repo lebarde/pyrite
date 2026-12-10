@@ -1469,6 +1469,22 @@ impl Editor {
         }
         hit_lines(&self.lines, doc, pos2(x, y))
     }
+
+    /// The row on screen the caret at `at` is on, as where it starts and ends in its line
+    /// (bytes): Home and End go to its ends (`caret.lineStart`, `caret.lineEnd`). The first
+    /// row starts at the line's start and the last ends at its end, whatever marks the view
+    /// hides there. `None` if the line isn't laid out.
+    pub fn caret_row(&self, doc: &Document, at: Pos) -> Option<std::ops::Range<usize>> {
+        let line = self.lines.iter().find(|l| l.block == at.block)?;
+        let text = doc.block(at.block)?.text.as_str();
+        let galley = line.galley();
+        let (start, row) = crate::rows::caret_row(galley, line.cursor_of(text, at.off))?;
+        let first = std::ptr::eq(row, galley.rows.first()?);
+        let last = std::ptr::eq(row, galley.rows.last()?);
+        let from = if first { 0 } else { line.offset_of(text, start) };
+        let to = if last { text.len() } else { line.offset_of(text, start.saturating_add(row.row.glyphs.len())) };
+        Some(from..to)
+    }
 }
 
 /// The way a rendered table goes: its first header cell's (its first strong character's; a

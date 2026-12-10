@@ -30,7 +30,7 @@ use pyrite_engine::model::line::Direction;
 pub(crate) use order::has_rtl;
 pub(crate) use shape::{Request, lay_out};
 
-use crate::rows::{covered, rows};
+use crate::rows::{caret_row, covered, rows};
 
 /// How a line laid out by [`lay_out`] shows its characters: what its caret needs.
 #[derive(Clone, Debug, Default)]
@@ -174,15 +174,6 @@ impl Bidi {
     pub(crate) fn rtl(&self, c: usize) -> bool {
         self.rtl.get(c).copied().unwrap_or(self.base_rtl)
     }
-}
-
-/// The row of `galley` the caret before character `c` is on, and its first character.
-fn caret_row(galley: &Galley, c: usize) -> Option<(usize, &PlacedRow)> {
-    let last = galley.rows.len().saturating_sub(1);
-    rows(galley).enumerate().find_map(|(i, (start, row))| {
-        let end = start.saturating_add(row.row.glyphs.len());
-        (c < end || (c == end && (row.ends_with_newline || i == last))).then_some((start, row))
-    })
 }
 
 /// The caret before character `c` (zero wide, the row's height), from the galley's top-left.

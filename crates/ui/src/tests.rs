@@ -2092,6 +2092,45 @@ fn up_and_down_move_the_caret_between_lines() {
     assert_eq!(h.state().session.tab.sel.focus.off, 3);
 }
 
+/// Owner's request (2026-12-10): Home and End go to the ends of the caret's row on screen
+/// in a line shown on several; on its first row, Home goes to the first word past the list's
+/// mark, then to the line's start.
+#[test]
+fn home_and_end_go_to_the_ends_of_the_row_on_screen() {
+    let line = format!("- {}end", "word ".repeat(80));
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(&line).unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let off = |h: &Harness<'static, App>| h.state().session.tab.sel.focus.off;
+    let press = |h: &mut Harness<'static, App>, key| {
+        h.key_press(key);
+        h.run();
+    };
+    press(&mut h, Key::End);
+    let row_end = off(&h);
+    assert!(row_end < line.len(), "the first row's end, not the line's: {row_end}");
+    assert_eq!(line.get(row_end..=row_end), Some(" "), "before the space the row breaks after");
+    press(&mut h, Key::End);
+    assert_eq!(off(&h), row_end, "End again stays");
+    press(&mut h, Key::Home);
+    assert_eq!(off(&h), 2, "the first word");
+    press(&mut h, Key::Home);
+    assert_eq!(off(&h), 0, "the line's start");
+    h.key_press_modifiers(Modifiers::COMMAND, Key::End);
+    h.run();
+    press(&mut h, Key::Home);
+    let row_start = off(&h);
+    assert!(
+        row_start > row_end && line.get(row_start - 1..row_start) == Some(" "),
+        "the last row's start: {row_start}"
+    );
+    press(&mut h, Key::Home);
+    assert_eq!(off(&h), row_start, "Home again stays on the row");
+    press(&mut h, Key::End);
+    assert_eq!(off(&h), line.len(), "the last row ends with the line");
+}
+
 /// BUGS.md: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
 /// and Ctrl+Delete delete a word.
 #[test]

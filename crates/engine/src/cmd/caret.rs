@@ -2,8 +2,8 @@
 
 use serde_json::json;
 
-use pyrite_model::line::Direction;
-use pyrite_model::{Document, Pos};
+use pyrite_model::line::{self, Direction};
+use pyrite_model::{BlockKind, Document, Pos};
 
 use crate::params::NoParams;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
@@ -12,6 +12,18 @@ params! {
     pub struct Extend {
         /// Move the selection's end only (Shift).
         extend: Option<bool>,
+    }
+}
+
+params! {
+    pub struct LineEdge {
+        /// Move the selection's end only (Shift).
+        extend: Option<bool>,
+        /// Where the caret's row on screen starts in its line, in bytes, when the line wraps
+        /// (the window knows it, from its layout). Default: the line's start.
+        row_start: Option<usize>,
+        /// Where that row ends: where the next one starts. Default: the line's end.
+        row_end: Option<usize>,
     }
 }
 
@@ -272,19 +284,61 @@ fn paragraph_down(s: &mut Session, v: Extend) -> CmdResult {
     place(s, &v, to)
 }
 
-/// Home: the line's start; in a table's cell, its text's start.
-fn home(s: &mut Session, v: Extend) -> CmdResult {
+/// Home: the start of the caret's row on screen. On a line's first row, the start of its
+/// first word, past its marks (heading, list, to-do, quote, callout: [`line::text_start`]),
+/// or the line's real start when the caret is there or before; in a code block, past the
+/// indent. In a table's cell, its text's start.
+fn home(s: &mut Session, v: LineEdge) -> CmdResult {
     let focus = s.tab.sel.focus;
-    let to = crate::cmd::table::cell_edge(s, focus, false).unwrap_or(Pos::new(focus.block, 0));
-    place(s, &v, to)
+    let to = match crate::cmd::table::cell_edge(s, focus, false) {
+        Some(cell) => cell,
+        None => {
+            let row = caret_row(&s.tab.doc, focus, &v);
+            let first = if row.start > 0 { row.start } else { first_word(&s.tab.doc, focus.block) };
+            Pos::new(focus.block, if focus.off > first { first } else { row.start })
+        }
+    };
+    place(s, &v.into(), to)
 }
 
-/// End: the line's end; in a table's cell, its text's end.
-fn end(s: &mut Session, v: Extend) -> CmdResult {
+/// End: the end of the caret's row on screen; a wrapped row's, before the character it
+/// breaks after (the caret past it would show on the next row). In a table's cell, its
+/// text's end.
+fn end(s: &mut Session, v: LineEdge) -> CmdResult {
     let focus = s.tab.sel.focus;
-    let line_end = Pos::new(focus.block, s.tab.doc.block(focus.block).map_or(0, |x| x.text.len()));
-    let to = crate::cmd::table::cell_edge(s, focus, true).unwrap_or(line_end);
-    place(s, &v, to)
+    let to = match crate::cmd::table::cell_edge(s, focus, true) {
+        Some(cell) => cell,
+        None => {
+            let row = caret_row(&s.tab.doc, focus, &v);
+            let line_len = s.tab.doc.block(focus.block).map_or(0, |b| b.text.len());
+            let end = Pos::new(focus.block, row.end);
+            if row.end < line_len { s.tab.doc.prev(end).filter(|p| p.off >= row.start).unwrap_or(end) } else { end }
+        }
+    };
+    place(s, &v.into(), to)
+}
+
+/// The caret's row in its line, in bytes: the one the window gives, if it holds the caret
+/// (an agent's, or another cursor's, may not), else the whole line.
+fn caret_row(doc: &Document, focus: Pos, v: &LineEdge) -> std::ops::Range<usize> {
+    let line_len = doc.block(focus.block).map_or(0, |b| b.text.len());
+    let start = doc.clamp(Pos::new(focus.block, v.row_start.unwrap_or(0))).off;
+    let end = doc.clamp(Pos::new(focus.block, v.row_end.unwrap_or(line_len))).off;
+    if start <= focus.off && focus.off <= end { start..end } else { 0..line_len }
+}
+
+/// Where the first word of block `b` starts: past its marks, or a code block's indent.
+fn first_word(doc: &Document, b: usize) -> usize {
+    doc.block(b).map_or(0, |x| {
+        let blank = x.text.len().saturating_sub(x.text.trim_start().len());
+        if x.kind == BlockKind::CodeBlock { blank } else { line::text_start(&x.text) }
+    })
+}
+
+impl From<LineEdge> for Extend {
+    fn from(v: LineEdge) -> Self {
+        Extend { extend: v.extend }
+    }
 }
 
 fn doc_start(s: &mut Session, v: Extend) -> CmdResult {

@@ -312,6 +312,25 @@ impl App {
             self.editor.reveal = true;
             return;
         }
+        // Home and End go to the ends of the caret's row on screen, which only the layout
+        // knows: the commands get it. Several cursors each go to their line's ends.
+        let edge = match key {
+            Key::Home => Some("caret.lineStart"),
+            Key::End => Some("caret.lineEnd"),
+            _ => None,
+        };
+        if let Some(id) = edge.filter(|_| !modifiers.command && !modifiers.alt) {
+            let focus = self.session.tab.sel.focus;
+            let alone = self.session.tab.others.is_empty();
+            let params = match self.editor.caret_row(&self.session.tab.doc, focus).filter(|_| alone) {
+                Some(row) => json!({"extend": modifiers.shift, "rowStart": row.start, "rowEnd": row.end}),
+                None => json!({"extend": modifiers.shift}),
+            };
+            self.editor.reset_goal();
+            self.run(id, params);
+            self.editor.reveal = true;
+            return;
+        }
         // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
         // registry shortcuts.
         if modifiers.ctrl && !modifiers.alt && key == Key::Tab {

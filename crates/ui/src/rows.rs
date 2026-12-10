@@ -21,6 +21,16 @@ pub(crate) fn row_holding(galley: &Galley, c: usize) -> Option<(usize, &PlacedRo
     rows(galley).find(|(start, row)| c >= *start && c < start.saturating_add(row.row.glyphs.len()))
 }
 
+/// The row the caret before character `c` is on, and its first character: a row's end is
+/// the next row's start, but the last row's (or one ending with a line break) its own.
+pub(crate) fn caret_row(galley: &Galley, c: usize) -> Option<(usize, &PlacedRow)> {
+    let last = galley.rows.len().saturating_sub(1);
+    rows(galley).enumerate().find_map(|(i, (start, row))| {
+        let end = start.saturating_add(row.row.glyphs.len());
+        (c < end || (c == end && (row.ends_with_newline || i == last))).then_some((start, row))
+    })
+}
+
 /// What characters `chars` cover of `row` (whose first character is `start`): from the row's
 /// left, one part for each run of them going the same way (`rtl` says which go right to
 /// left), parts that touch made one. Left-to-right text gives one part, from its first

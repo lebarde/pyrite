@@ -288,9 +288,66 @@ fn typing_markdown_at_a_line_start_changes_its_kind() {
     let mut s = session("");
     s.run("text.insert", &json!({"text": "## Plan"})).unwrap();
     assert_eq!(kinds(&s), vec![BlockKind::Heading2]);
+    // Home goes to the title's first word, then, again, to the line's start.
+    s.run("caret.lineStart", &json!({})).unwrap();
     s.run("caret.lineStart", &json!({})).unwrap();
     s.run("text.delete", &json!({})).unwrap();
     assert_eq!(kinds(&s), vec![BlockKind::Heading1]);
+}
+
+#[test]
+fn home_goes_to_the_first_word_then_to_the_line_start() {
+    let p = pyrite_model::Pos::new;
+    for (line, word) in [("## Plan of the week", 3), ("  - [ ] call back", 8), ("> [!note] Title", 10), ("plain", 0)] {
+        let mut s = session(line);
+        s.run("caret.lineEnd", &json!({})).unwrap();
+        s.run("caret.lineStart", &json!({})).unwrap();
+        assert_eq!(s.tab.sel, crate::Selection::caret(p(0, word)), "{line:?}: the first word");
+        s.run("caret.lineStart", &json!({})).unwrap();
+        assert_eq!(s.tab.sel.focus, p(0, 0), "{line:?}: from the first word, the line's start");
+        s.run("caret.lineStart", &json!({})).unwrap();
+        assert_eq!(s.tab.sel.focus, p(0, 0), "{line:?}: the line's start stays");
+    }
+    // From inside the marks, the line's start; Shift selects up to the first word.
+    let mut s = session("- item");
+    s.run("select.set", &json!({"anchor": p(0, 1)})).unwrap();
+    s.run("caret.lineStart", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 0));
+    s.run("caret.lineEnd", &json!({})).unwrap();
+    s.run("caret.lineStart", &json!({"extend": true})).unwrap();
+    assert_eq!(s.tab.sel, crate::Selection { anchor: p(0, 6), focus: p(0, 2) });
+    // In a code block, past the indent only.
+    let mut s = session("```\n    # not a title\n```");
+    s.run("select.set", &json!({"anchor": p(1, 12)})).unwrap();
+    s.run("caret.lineStart", &json!({})).unwrap();
+    assert_eq!(s.tab.sel.focus, p(1, 4));
+}
+
+#[test]
+fn home_and_end_go_to_the_ends_of_the_row_on_screen() {
+    let p = pyrite_model::Pos::new;
+    // "- one two three four": the window shows it on two rows, "- one two " and "three four".
+    let line = "- one two three four";
+    let (first, second) = (json!({"rowStart": 0, "rowEnd": 10}), json!({"rowStart": 10, "rowEnd": 20}));
+    let mut s = session(line);
+    s.run("select.set", &json!({"anchor": p(0, 13)})).unwrap();
+    s.run("caret.lineStart", &second).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 10), "the second row's start, not the first word's");
+    s.run("caret.lineEnd", &second).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 20), "the last row ends with the line");
+    s.run("select.set", &json!({"anchor": p(0, 4)})).unwrap();
+    s.run("caret.lineEnd", &first).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 9), "a wrapped row's end: before the space it breaks after");
+    s.run("caret.lineEnd", &first).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 9), "and there it stays");
+    s.run("caret.lineStart", &first).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 2), "the first row: its first word");
+    // A row that doesn't hold the caret (another cursor's, an agent's mistake): the whole line.
+    s.run("select.set", &json!({"anchor": p(0, 4)})).unwrap();
+    s.run("caret.lineEnd", &second).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 20));
+    s.run("caret.lineStart", &json!({"rowStart": 99, "rowEnd": 7})).unwrap();
+    assert_eq!(s.tab.sel.focus, p(0, 2));
 }
 
 #[test]

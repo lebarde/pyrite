@@ -1,8 +1,12 @@
 # Notes for the user guide
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-20 · **Change:** new (multiple cursors under XFCE)
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-10 · **Change:** minor (Home and End)
 
 Pyrite has no guide for the public yet. This page gathers what that guide must say when it is written (the owner's requests), section by section. Write it in the users' words, not the code's; then this page can go.
+
+## Home and End
+
+- Home and End go to the ends of the row the caret is on, as it shows on screen, not of the whole paragraph (owner's request, 2026-12-10). On a heading, a list item, a to-do or a quote, Home first goes to where the text starts, past the `#`, the bullet or the box; pressed again, to the very start of the line.
 
 ## Multiple cursors
 

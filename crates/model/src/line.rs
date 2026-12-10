@@ -254,6 +254,38 @@ pub const fn canonical_prefix(kind: BlockKind) -> Option<&'static str> {
     })
 }
 
+/// Where the first word of `line` starts, past its Markdown marks: the indent, then every
+/// prefix [`classify`] finds, nested ones included (`> - [ ] `: a to-do item in a quote), a
+/// callout's `[!type]` and its fold sign, and the spaces after them. A line of a code fence
+/// is not classified: see [`indent_len`]. A line of marks only gives its length.
+pub fn text_start(line: &str) -> usize {
+    let mut start = 0usize;
+    // Each turn strips one prefix, at least a byte: the loop ends within the line's length.
+    while let Some(rest) = line.get(start..) {
+        let info = classify(rest);
+        let mut step = info.prefix_len;
+        if info.kind == BlockKind::Quote {
+            step = step.saturating_add(rest.get(step..).map_or(0, callout_mark_len));
+        }
+        if step == 0 {
+            break;
+        }
+        start = start.saturating_add(step);
+    }
+    let rest = line.get(start..).unwrap_or("");
+    start.saturating_add(rest.len().saturating_sub(rest.trim_start().len()))
+}
+
+/// The length of a callout's mark at the start of a quote's content: `[!type]`, then `+` or
+/// `-` (folded or not); 0 if it doesn't start one.
+fn callout_mark_len(content: &str) -> usize {
+    let Some(after) = content.strip_prefix("[!") else { return 0 };
+    let Some(close) = after.find(']').filter(|i| *i > 0) else { return 0 };
+    let mark = "[!".len().saturating_add(close).saturating_add(1);
+    let fold = content.get(mark..).is_some_and(|r| r.starts_with(['+', '-']));
+    mark.saturating_add(usize::from(fold))
+}
+
 /// The text of a heading's content: without closing `#`s or the spaces around it.
 pub fn heading_title(content: &str) -> &str {
     content.trim().trim_end_matches('#').trim_end()
@@ -337,6 +369,31 @@ mod tests {
     }
 
     #[test]
+    fn the_text_starts_past_every_mark() {
+        let cases = [
+            ("plain words", 0),
+            ("   indented", 3),
+            ("## Plan", 3),
+            ("- item", 2),
+            ("\t* item", 3),
+            ("12. twelfth", 4),
+            ("- [ ] to do", 6),
+            ("- [x]  done", 7),
+            ("> quoted", 2),
+            ("> > - [ ] deep", 10),
+            ("> [!note]- Title", 11),
+            ("> [!tip] Title", 9),
+            ("> [x] not a callout", 2),
+            ("#tag first", 0),
+            ("- ", 2),
+            ("", 0),
+        ];
+        for (line, start) in cases {
+            assert_eq!(text_start(line), start, "{line:?}");
+        }
+    }
+
+    #[test]
     fn kinds_and_prefixes() {
         assert_eq!(classify("# Title"), LineInfo { kind: BlockKind::Heading1, indent: 0, prefix_len: 2 });
         assert_eq!(kind("###### six"), BlockKind::Heading6);
@@ -393,13 +450,15 @@ mod tests {
     proptest! {
         /// Any line: no panic, and the prefix ends at a character boundary inside the line.
         #[test]
-        fn hostile_lines_never_panic(line in "[ \\t#>*+\\-0-9.)\\[\\]xX`~é a]{0,24}") {
+        fn hostile_lines_never_panic(line in "[ \\t#>*+\\-0-9.)\\[\\]!xX`~é a]{0,24}") {
             let info = classify(&line);
             prop_assert!(info.prefix_len <= line.len());
             prop_assert!(line.is_char_boundary(info.prefix_len));
             prop_assert!(info.indent <= info.prefix_len);
             let _ = fence_open(&line);
             let _ = continuation(&line);
+            let start = text_start(&line);
+            prop_assert!(start <= line.len() && line.is_char_boundary(start));
         }
     }
 }

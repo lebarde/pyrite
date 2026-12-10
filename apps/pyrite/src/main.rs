@@ -16,6 +16,48 @@ struct Desktop {
     app: App,
     /// Where the window is (read each frame), saved when it closes.
     window: Option<WindowState>,
+    /// The state it was left in, asked of the window system again once the window shows.
+    reopen: Reopen,
+}
+
+/// Maximized or full screen as the window was left, asked again once it shows. eframe makes
+/// the window hidden until its first frame is painted, and the builder's request reaches the
+/// window system before that: on X11 it is a `_NET_WM_STATE` message, which a window manager
+/// such as xfwm4 (XFCE) ignores for a window not yet mapped, so the window opened at its
+/// normal size (owner's bug, XFCE). The second frame comes after the window is shown.
+#[derive(Clone, Copy, Debug, Default)]
+struct Reopen {
+    maximized: bool,
+    fullscreen: bool,
+    frames: u32,
+}
+
+impl Reopen {
+    fn new(saved: Option<&WindowState>) -> Reopen {
+        let (maximized, fullscreen) = saved.map_or((false, false), |w| (w.maximized, w.fullscreen));
+        Reopen { maximized, fullscreen, frames: 0 }
+    }
+
+    /// The commands for this frame (each asked once, on the second frame), and whether another
+    /// frame is still needed for them.
+    fn commands(&mut self) -> (Vec<egui::ViewportCommand>, bool) {
+        if !self.maximized && !self.fullscreen {
+            return (Vec::new(), false);
+        }
+        self.frames = self.frames.saturating_add(1);
+        if self.frames < 2 {
+            return (Vec::new(), true);
+        }
+        let mut cmds = Vec::new();
+        if self.maximized {
+            cmds.push(egui::ViewportCommand::Maximized(true));
+        }
+        if self.fullscreen {
+            cmds.push(egui::ViewportCommand::Fullscreen(true));
+        }
+        *self = Reopen::default();
+        (cmds, false)
+    }
 }
 
 impl Desktop {
@@ -58,6 +100,13 @@ mod sound;
 impl eframe::App for Desktop {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.app.logic(ctx);
+        let (cmds, again) = self.reopen.commands();
+        for cmd in cmds {
+            ctx.send_viewport_cmd(cmd);
+        }
+        if again {
+            ctx.request_repaint();
+        }
         self.track(ctx);
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
@@ -159,7 +208,7 @@ fn main() -> ExitCode {
                     }
                 });
             }
-            Ok(Box::new(Desktop { app, window: saved }))
+            Ok(Box::new(Desktop { app, window: saved, reopen: Reopen::new(saved.as_ref()) }))
         }),
     );
     match result {
@@ -469,4 +518,30 @@ fn pick_folder(start: Option<&std::path::Path>) -> Option<std::path::PathBuf> {
         dialog = dialog.set_directory(dir);
     }
     dialog.pick_folder()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Owner's bug (XFCE): a window left maximized opened at its normal size, xfwm4 ignoring
+    /// the request made while the window was still hidden. It is asked again on the second
+    /// frame, once, after the window is shown.
+    #[test]
+    fn a_window_left_maximized_is_maximized_again_once_shown() {
+        let left = WindowState { maximized: true, width: 800.0, height: 600.0, ..WindowState::default() };
+        let mut reopen = Reopen::new(Some(&left));
+        assert_eq!(reopen.commands(), (Vec::new(), true), "first frame: still hidden");
+        assert_eq!(reopen.commands(), (vec![egui::ViewportCommand::Maximized(true)], false));
+        assert_eq!(reopen.commands(), (Vec::new(), false), "asked once");
+        // Full screen too; a window left at its size, or no file, asks nothing.
+        let full = WindowState { fullscreen: true, ..left };
+        let mut reopen = Reopen::new(Some(&full));
+        reopen.commands();
+        let (cmds, _) = reopen.commands();
+        assert!(cmds.contains(&egui::ViewportCommand::Fullscreen(true)));
+        let normal = WindowState { maximized: false, ..left };
+        assert_eq!(Reopen::new(Some(&normal)).commands(), (Vec::new(), false));
+        assert_eq!(Reopen::new(None).commands(), (Vec::new(), false));
+    }
 }

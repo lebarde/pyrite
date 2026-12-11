@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-11 · **Change:** minor (version 0.7.0) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-11 · **Change:** minor (version 0.7.1) · **Target:** Obsidian 1.15.1
 
-**Stage: alpha** (version 0.7.0, asked for by the owner on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
+**Stage: alpha** (version 0.7.1, asked for by the owner on 2026-12-12; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
 Pyrite aims for the workflow of Obsidian 1.15.1 (1.8.10 until 2026-11-20), then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -1,5 +1,5 @@
 //! Fuzzy matching for the command palette, the Quick Switcher and the link suggestions: the
-//! query's characters must appear in order (case and accents of ASCII letters ignored); runs of
+//! query's characters must appear in order (case and Latin letters' accents ignored); runs of
 //! consecutive characters, word starts and an early first match score higher. Original scoring,
 //! linear in the candidate's length.
 
@@ -14,8 +14,20 @@ pub struct Match {
     pub chars: Vec<usize>,
 }
 
+/// The letter `c` is compared as: in lowercase, and without its accent when it is a Latin one
+/// (`É`, `e`). Only those: a Korean syllable decomposes too, into its own letters.
 fn fold(c: char) -> char {
-    c.to_lowercase().next().unwrap_or(c)
+    if c.is_ascii() {
+        return c.to_ascii_lowercase();
+    }
+    let mut base = None;
+    unicode_normalization::char::decompose_canonical(c, |d| {
+        base.get_or_insert(d);
+    });
+    match base {
+        Some(letter) if letter.is_ascii_alphabetic() => letter.to_ascii_lowercase(),
+        _ => c.to_lowercase().next().unwrap_or(c),
+    }
 }
 
 fn is_word_start(prev: Option<char>, c: char) -> bool {
@@ -32,7 +44,9 @@ pub struct Query(Vec<char>);
 
 impl Query {
     pub fn new(query: &str) -> Query {
-        Query(query.chars().filter(|c| !c.is_whitespace()).take(MAX_QUERY).map(fold).collect())
+        // (An accent typed apart from its letter isn't one to find.)
+        let told = |c: &char| !c.is_whitespace() && !unicode_normalization::char::is_combining_mark(*c);
+        Query(query.chars().filter(told).take(MAX_QUERY).map(fold).collect())
     }
 
     /// How well `text` matches, or `None` when it doesn't. An empty query matches everything
@@ -102,6 +116,20 @@ pub fn score_named(query: &str, name: &str, full: &str) -> Option<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn accents_dont_matter() {
+        for (q, text) in [
+            ("modele", "Choisir le modèle"),
+            ("modèle", "Choisir le modele"),
+            ("ETE", "Été"),
+            ("ete", "e\u{301}te\u{301}"),
+            ("e\u{301}te", "été"),
+        ] {
+            assert!(score(q, text).is_some(), "{q} in {text}");
+        }
+        assert_eq!(score("한", "하"), None, "a Korean syllable is a letter of its own");
+    }
 
     #[test]
     fn letters_in_order_match_and_better_matches_score_higher() {

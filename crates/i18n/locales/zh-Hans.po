@@ -5637,3 +5637,7 @@ msgstr "助手已经在回答"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "此窗口没有助手"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "询问助手"

@@ -5653,3 +5653,7 @@ msgstr "assistenten holder allerede på å svare"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "dette vinduet har ingen assistent"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Spør assistenten"

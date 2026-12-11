@@ -5654,3 +5654,7 @@ msgstr "assistent juba vastab"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "selles aknas pole assistenti"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Küsi assistendilt"

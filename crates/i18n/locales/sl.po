@@ -5666,3 +5666,7 @@ msgstr "pomočnik že odgovarja"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "v tem oknu ni pomočnika"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Vprašaj pomočnika"

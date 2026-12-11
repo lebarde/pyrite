@@ -5663,3 +5663,7 @@ msgstr "den Assistent ass schonn um Äntweren"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "an dëser Fënster gëtt et keen Assistent"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Den Assistent froen"

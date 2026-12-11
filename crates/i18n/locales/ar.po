@@ -5666,3 +5666,7 @@ msgstr "المساعد يجيب بالفعل"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "لا يوجد مساعد في هذه النافذة"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "اسأل المساعد"

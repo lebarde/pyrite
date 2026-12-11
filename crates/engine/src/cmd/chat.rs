@@ -4,7 +4,7 @@ use serde_json::json;
 
 use crate::chat::{Model, Request};
 use crate::params::NoParams;
-use crate::shows::Shows;
+use crate::shows::{Dialog, Shows};
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
 /// Characters of one message.
@@ -45,8 +45,7 @@ pub fn specs() -> Vec<CommandSpec> {
             .note("the conversation goes on with it")
             .example(r#"{"address": "http://127.0.0.1:11434/v1", "model": "gemma4:12b"}"#)
             .when(available)
-            .shows(Shows::ChatModel)
-            .not_in_palette()
+            .shows(Shows::Asks(&["address", "model"], Dialog::ChatModel))
             .keeps_document(),
     ]
 }

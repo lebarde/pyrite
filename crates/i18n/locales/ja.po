@@ -5639,3 +5639,7 @@ msgstr "アシスタントはすでに回答中です"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "このウィンドウにはアシスタントがありません"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "アシスタントに質問する"

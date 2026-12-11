@@ -4,6 +4,8 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-11 | The palette, the Quick Switcher and the link suggestions find words typed without their accents (`modele` finds *modèle*) |
+| 2026-12-11 | The command palette and the chat share one place, at the right (owner's request): `Mod+P` opens the commands there, over the note, which doesn't move; Tab goes to the chat and back with the text typed; what no command matches is asked to the assistant; the chat widens the panel, and Escape gives the note its room back |
 | 2026-12-11 | A chat with an AI assistant, in the right panel (owner's request): it lists, searches and reads the vault's notes to answer, and can't change them. It talks to the model you name, on your machine or elsewhere, in OpenAI's format; its answers show as a note whose links open the notes ([harness](docs/harness/README.md)) |
 | 2026-12-10 | Home and End by the row on screen (owner's request): in a paragraph shown on several rows they go to the ends of the caret's row, not of the whole paragraph; on a heading, a list item, a to-do, a quote or a callout, Home goes first to the start of the text, past its marks, then, pressed again, to the line's real start |
 | 2026-12-07 | A name typed in a note's title renames it however the field is left (owner's bugs): a click in the note's text, or another note opened from the explorer (the name was lost; the note opened in the same tab even took it) |

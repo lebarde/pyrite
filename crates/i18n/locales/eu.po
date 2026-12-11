@@ -5660,3 +5660,7 @@ msgstr "laguntzailea dagoeneko erantzuten ari da"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "leiho honek ez du laguntzailerik"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Galdetu laguntzaileari"

@@ -5659,3 +5659,7 @@ msgstr "az asszisztens már éppen válaszol"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "ebben az ablakban nincs asszisztens"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Kérdezd az asszisztenst"

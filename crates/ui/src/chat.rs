@@ -16,10 +16,11 @@ use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
 use crate::App;
+use crate::dock::{Mode, modes};
 use crate::editor::{Action, Editor, View};
 use crate::look::{Look, color};
 use crate::panels::{hint, icon_button};
-use crate::shell::{Ask, BACKLINKS, heading};
+use crate::shell::{Ask, BACKLINKS};
 
 /// The id of the conversation's scroll position: no tab has it (nor the page preview).
 const CHAT_TAB: u64 = u64::MAX - 1;
@@ -46,7 +47,17 @@ pub struct ChatPane {
     known: Option<Model>,
     /// The field takes the keyboard at the next frame.
     focus: bool,
+    /// What it wants of its place in the window.
+    pub(crate) asked: Option<ChatAsk>,
     page: Page,
+}
+
+/// What the chat asks of its place ([`crate::dock`]).
+pub(crate) enum ChatAsk {
+    /// Go to the commands.
+    Commands,
+    /// The keyboard goes back to the note, the panel to its width.
+    Leave,
 }
 
 struct Talk {
@@ -93,6 +104,25 @@ impl ChatPane {
         self.focus = true;
     }
 
+    /// Add to what the person is writing.
+    pub(crate) fn write(&mut self, text: &str) {
+        let text = text.trim();
+        if !self.draft.is_empty() && !text.is_empty() {
+            self.draft.push(' ');
+        }
+        self.draft.push_str(text);
+    }
+
+    /// Take what the person is writing, when it is a single line: several wouldn't come back.
+    pub(crate) fn take_line(&mut self) -> String {
+        if self.draft.contains('\n') { String::new() } else { std::mem::take(&mut self.draft) }
+    }
+
+    #[cfg(test)]
+    pub fn draft(&self) -> &str {
+        &self.draft
+    }
+
     /// Where the conversation's lines of text were drawn.
     #[cfg(test)]
     pub fn lines(&self) -> Vec<egui::Pos2> {
@@ -112,7 +142,9 @@ impl ChatPane {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
-        heading(ui, look, BACKLINKS, tr("Chat"));
+        if modes(ui, look, Mode::Chat).is_some() {
+            self.asked = Some(ChatAsk::Commands);
+        }
         if !s.chat.available {
             hint(ui, look, BACKLINKS, "this window has no assistant");
             return None;
@@ -120,7 +152,7 @@ impl ChatPane {
         // Chosen meanwhile, here or by an agent: the form has no more use.
         if self.known != s.chat.model {
             self.known = s.chat.model.clone();
-            self.choosing = None;
+            self.focus |= self.choosing.take().is_some();
         }
         if s.vault_root.is_none() {
             hint(ui, look, BACKLINKS, "Open a vault");
@@ -147,6 +179,12 @@ impl ChatPane {
             let edit = egui::TextEdit::singleline(text).hint_text(example);
             let r = boxed(ui, look, egui::Id::new(("chat-model", example)), edit);
             ui.add_space(6.0);
+            if std::mem::take(&mut self.focus) {
+                r.request_focus();
+            }
+            if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
+                self.asked = Some(ChatAsk::Leave);
+            }
             r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))
         };
         let mut save = field(ui, tr("Server address"), &mut model.address, EXAMPLE_ADDRESS);
@@ -165,7 +203,9 @@ impl ChatPane {
             save |= ui.button(text(tr("Save"))).clicked();
             cancel = s.chat.model.is_some() && ui.button(text(tr("Cancel"))).clicked();
         });
-        if cancel {
+        // Saved as it was: there is nothing to do.
+        if cancel || save && s.chat.model.as_ref() == Some(&model) {
+            self.focus = true;
             return None;
         }
         let params = json!({"address": model.address, "model": model.model});
@@ -174,9 +214,9 @@ impl ChatPane {
         save.then_some(Ask::Run("chat.setModel", params))
     }
 
-    /// Close the model's form: its choice was taken.
-    pub fn chosen(&mut self) {
-        self.choosing = None;
+    /// Ask for the model, in its form.
+    pub fn ask_model(&mut self, s: &Session) {
+        self.choosing = Some(s.chat.model.clone().unwrap_or_default());
         self.focus = true;
     }
 
@@ -187,12 +227,20 @@ impl ChatPane {
         if s.chat.busy && !matches!(self.records().last(), Some(Record::Assistant(_))) {
             hint(ui, look, BACKLINKS, "Thinking…");
         }
-        // Enter sends; with Shift, a new line.
+        let id = egui::Id::new("chat-field");
+        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
+            self.asked = Some(ChatAsk::Commands);
+        }
+        // Enter sends; with Shift, a new line. Tab isn't egui's, to go to the next widget.
         let edit = egui::TextEdit::multiline(&mut self.draft)
             .return_key(KeyboardShortcut::new(Modifiers::SHIFT, Key::Enter))
             .hint_text(tr("Ask about your notes"))
-            .desired_rows(FIELD_ROWS);
-        let field = boxed(ui, look, egui::Id::new("chat-field"), edit);
+            .desired_rows(FIELD_ROWS)
+            .lock_focus(true);
+        let field = boxed(ui, look, id, edit);
+        if field.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
+            self.asked = Some(ChatAsk::Leave);
+        }
         if std::mem::take(&mut self.focus) {
             field.request_focus();
         }
@@ -217,7 +265,7 @@ impl ChatPane {
                 ask = Some(Ask::Run("chat.new", json!({})));
             }
             if button("chat.setModel") {
-                self.choosing = s.chat.model.clone();
+                self.ask_model(s);
             }
             if let Some(model) = &s.chat.model {
                 let style = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
@@ -230,16 +278,19 @@ impl ChatPane {
 }
 
 /// A field in the theme's box.
-fn boxed(ui: &mut egui::Ui, look: &mut Look, id: egui::Id, edit: egui::TextEdit<'_>) -> egui::Response {
+pub(crate) fn boxed(ui: &mut egui::Ui, look: &mut Look, id: egui::Id, edit: egui::TextEdit<'_>) -> egui::Response {
     let state = if ui.memory(|m| m.has_focus(id)) { State::FOCUS } else { 0 };
     let style = look.style(&[BACKLINKS, Node::with("input", &["plain"]).state(state)]);
     let edit = crate::mirror::field(edit)
         .id(id)
-        .frame(egui::Frame::NONE)
+        // The field's own, so that a click in the box's margin is a click in the field.
+        .frame(crate::look::frame(&style))
         .font(look.font(&style))
         .text_color(color(style.color))
         .desired_width(f32::INFINITY);
-    crate::look::frame(&style).show(ui, |ui| ui.add(edit)).inner
+    let field = ui.add(edit);
+    crate::look::paint_borders(ui.painter(), field.rect, &style);
+    field
 }
 
 /// The conversation as a note in Reading view.
@@ -347,10 +398,28 @@ fn said_of(call: &Call) -> Option<String> {
 
 fn said_of_failure(failure: &Failure) -> String {
     match failure {
-        Failure::Model(error) => fill(tr("The model gave no answer: {error}"), &[("error", &literal(error))]),
+        Failure::Model(error) => fill(tr("The model gave no answer: {error}"), &[("error", &verbatim(&reason(error)))]),
         Failure::TooManyCalls => tr("The model called its tools too many times").to_string(),
         Failure::TooLong => tr("The model's answer is too long").to_string(),
     }
+}
+
+/// What a server's error says, without the JSON it says it in.
+fn reason(error: &str) -> String {
+    let json = error.find('{').and_then(|at| error.get(at..));
+    let said = json.and_then(|j| serde_json::from_str::<Value>(j).ok());
+    let message = said.as_ref().and_then(|v| v.pointer("/error/message").or_else(|| v.get("message")));
+    message.and_then(Value::as_str).unwrap_or(error).to_string()
+}
+
+/// A text on one line, as code: every sign of it shows.
+fn verbatim(text: &str) -> String {
+    let sign = |c: char| match c {
+        '`' => '\'',
+        c if c.is_whitespace() => ' ',
+        c => c,
+    };
+    format!("`{}`", text.chars().take(MAX_SHOWN).map(sign).collect::<String>().trim())
 }
 
 /// A text on one line, whose Markdown signs mean nothing.
@@ -383,7 +452,17 @@ mod tests {
         ]);
         let expected = "> When?\n> Where?\n\n*Searches for “\\*concert\\*”*\n\n*Reads [[Choir/Spring]]*\n\n\
             *Reads a\\]\\]b*\n\nIn May.\n```rust\nlet a = vec![1];\n```\n\n\
-            > [!failure] The model gave no answer: no answer\n\n";
+            > [!failure] The model gave no answer: `no answer`\n\n";
         assert_eq!(text, expected);
+    }
+
+    #[test]
+    fn a_servers_error_says_what_is_wrong() {
+        let busy = r#"ProviderResponseError: status 503: {"error":{"code":"closed","message":"no `card` is free"}}"#;
+        assert_eq!(verbatim(&reason(busy)), "`no 'card' is free`");
+        assert_eq!(reason(r#"status 400: {"message": "wrong model"}"#), "wrong model");
+        for whole in ["connection refused", "status 500: {not json", "{}", ""] {
+            assert_eq!(reason(whole), whole);
+        }
     }
 }

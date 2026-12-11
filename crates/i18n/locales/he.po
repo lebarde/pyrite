@@ -5648,3 +5648,7 @@ msgstr "העוזר כבר משיב"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "אין עוזר בחלון הזה"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "לשאול את העוזר"

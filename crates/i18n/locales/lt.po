@@ -5663,3 +5663,7 @@ msgstr "asistentas jau atsakinėja"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "šiame lange nėra asistento"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Klausti asistento"

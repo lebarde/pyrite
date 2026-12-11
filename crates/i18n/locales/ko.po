@@ -5638,3 +5638,7 @@ msgstr "어시스턴트가 이미 답변하고 있습니다"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "이 창에는 어시스턴트가 없습니다"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "어시스턴트에게 물어보기"

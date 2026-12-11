@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (the reading chat, built)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (the palette and the chat, one place)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -8,11 +8,12 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 
 | | |
 |---|---|
-| Open it | the palette's *Show Chat*, or the speech bubble at the top of the right panel |
+| Open it | `Mod+P` then `Tab`; *Show Chat*; or the speech bubble at the top of the right panel |
 | First time | it asks for a server (OpenAI's format: Ollama, SoloLM, llama.cpp…) and a model's name, kept in `assistant.json` in the user's cache folder |
 | Write | Enter sends, Shift+Enter goes to the line |
 | The answer | shown as a note in Reading view: its links open the notes |
 | What it can do | list the notes, search them, read one. **It can't change anything** (`Mode::Plan`, and no tool that would) |
+| Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
 | Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel` |
 
 Four guards:
@@ -24,12 +25,23 @@ Four guards:
 
 Not yet: a key (so no hosted model), conversations kept after closing, the notes of several folders, the web.
 
+## One place for the commands and the chat
+
+Chosen by the owner on 2026-12-11, among four ways (four modes with `Tab`, a `>` prefix, no mode at all, this one): `Tab` goes between **Commands** and **Chat**, with the text typed; what the assistant may do is set apart from that, later, with `Shift+Tab`. Who acts and what it may do are two questions: turning through both with one key would pass by Auto on the way back to the commands.
+
+- **The commands pass over the note**, at its right, and the text doesn't move: one is there a second. **The chat pushes it**: one stays. Both have the same width, dragged by the chat's edge.
+- **The bridge**: *Ask the assistant* is the commands' last row, so Enter takes it only when no command matches. A command is never sent to a model by mistake, nor a question run.
+- A list or a form a command asks for shows where the command was run: at the right from there, else in the middle. The Quick Switcher (`Mod+O`) stays in the middle.
+- On a phone the palette stays at the bottom, over the keyboard; the chat is the right drawer. Without an assistant (the web), only the commands are there.
+
+The code is `ui/src/dock.rs`, over `palette.rs` and `chat.rs`.
+
 ## Not a microbe
 
 The owner's condition: the harness must not spread through Pyrite's code.
 
 1. **The engine doesn't know there is an assistant.** It holds a mailbox of plain data (`engine::chat`), as for the audio recorder: `chat.send` puts a message in it, the window takes it at the next frame.
-2. **The window knows `pyrite-assistant` and `pyrite-harness`**, in one file, `ui/src/chat.rs`; it never knows Rig. The app hands it a function that reaches a model (`App::connect`).
+2. **The window knows `pyrite-assistant` and `pyrite-harness`** in one file, `ui/src/chat.rs`; it never knows Rig. The app hands it a function that reaches a model (`App::connect`).
 3. **Without that function, there is no chat**: the web version has none, and its commands are disabled.
 
 The test of it: remove the three crates, the mailbox, `cmd/chat.rs` and `ui/src/chat.rs`, and Pyrite builds but for the lines that name them.
@@ -92,7 +104,7 @@ The spring concert. Write in French. The programme is in [[Programme]].
 
 ## Modes
 
-| In Pyrite (`Tab`) | In the harness |
+| In Pyrite | In the harness |
 |---|---|
 | Commands | none: the palette as it is |
 | Chat · thinking | `Plan`: the one built |

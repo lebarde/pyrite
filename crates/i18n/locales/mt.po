@@ -5671,3 +5671,7 @@ msgstr "l-assistent diġà qed jirrispondi"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "din it-tieqa m’għandhiex assistent"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Staqsi lill-assistent"

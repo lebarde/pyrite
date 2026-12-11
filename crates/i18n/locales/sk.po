@@ -5661,3 +5661,7 @@ msgstr "asistent už odpovedá"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "v tomto okne nie je asistent"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Opýtať sa asistenta"

@@ -5664,3 +5664,7 @@ msgstr "ο βοηθός απαντά ήδη"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "αυτό το παράθυρο δεν έχει βοηθό"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Ρωτήστε τον βοηθό"

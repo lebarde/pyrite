@@ -5656,3 +5656,7 @@ msgstr "көмекші қазір жауап беріп жатыр"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "бұл терезеде көмекші жоқ"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Көмекшіден сұрау"

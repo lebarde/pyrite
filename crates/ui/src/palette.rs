@@ -5,10 +5,12 @@
 use std::sync::Arc;
 
 use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, vec2};
+use pyrite_engine::shows::Shows;
 use pyrite_engine::style::{ComputedStyle, Node, State};
 use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
+use crate::dock::{Mode, modes};
 use crate::look::{Look, color};
 use crate::{App, icons, look, params};
 
@@ -20,6 +22,8 @@ pub(crate) const PALETTE_PAGE: usize = 8;
 pub(crate) struct Palette {
     /// The Quick Switcher (notes) instead of the commands.
     pub(crate) notes: bool,
+    /// In its place at the right, with the chat ([`crate::dock`]), not in a window of its own.
+    pub(crate) docked: bool,
     /// The Quick Switcher's files matching `query`, read once per query, and the names links
     /// give that no note has.
     pub(crate) found: Option<(String, Vec<String>, Vec<String>)>,
@@ -41,6 +45,8 @@ pub(crate) struct Palette {
     pub(crate) caret_to_end: bool,
     /// A folder typed that doesn't exist yet, to create once confirmed.
     pub(crate) confirm: Option<String>,
+    /// The chat was asked for, by its name.
+    pub(crate) to_chat: bool,
 }
 /// What a command answered with a list: choosing an item runs `command` with `{param: item}`
 /// added to `base`.
@@ -89,6 +95,9 @@ const LIST_HEIGHT: f32 = 360.0;
 const PHONE_MARGIN: f32 = 8.0;
 /// On a narrow window: the room the palette leaves above it, and its field takes.
 const PHONE_ROOM: f32 = 140.0;
+/// In a command's form: the room left to the names, and a field's width at most.
+const PARAM_NAMES: f32 = 130.0;
+const PARAM_FIELD: f32 = 320.0;
 /// Between a row's icon and its label, and its label and where the command lives.
 const ICON_GAP: f32 = 8.0;
 const LOCATION_GAP: f32 = 12.0;
@@ -102,6 +111,8 @@ enum Pick {
     Create(String),
     /// A folder typed in a list of folders, to create (once confirmed) and choose.
     CreateFolder(String),
+    /// What was typed, a question to the assistant.
+    Ask(String),
 }
 
 /// A row of the list.
@@ -358,8 +369,13 @@ impl App {
                 self.dialog_focus.closed("palette-confirm");
             } else if pal.params.take().is_none() {
                 open = false;
+                self.wide &= !pal.docked;
             }
             pal.error = None;
+        }
+        if open && self.has_two_modes(&pal) && ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
+            ctx.request_repaint();
+            return self.go_to_chat(&pal.query);
         }
         let enter = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Enter));
 
@@ -433,7 +449,16 @@ impl App {
                 items
             }
             None if pal.notes => self.palette_notes(pal, &q),
-            None => self.palette_rows_of_commands(&q),
+            None => {
+                let mut items = self.palette_rows_of_commands(&q);
+                // Last, so that Enter takes it only when no command matches.
+                let typed = pal.query.trim();
+                if self.has_two_modes(pal) && self.session.vault_root.is_some() && !typed.is_empty() {
+                    let label = tr("Ask the assistant").to_string();
+                    items.push(Item { label, ..Item::new("chat", Pick::Ask(typed.to_string())) });
+                }
+                items
+            }
         };
         let before = pal.selected;
         palette_keys(ctx, pal, items.len().saturating_sub(1));
@@ -450,6 +475,10 @@ impl App {
         }
         let chosen = self.palette_window(ctx, pal, &items).or(enter.then_some(pal.selected));
         pal.reveal = false;
+        if pal.to_chat {
+            self.go_to_chat(&pal.query);
+            return false;
+        }
         match chosen.and_then(|i| items.get(i)) {
             Some(item) if item.enabled => self.palette_pick(pal, item),
             _ => true,
@@ -536,10 +565,42 @@ impl App {
         let mut clicked = None;
         let phone = self.compact;
         let room = ctx.content_rect();
-        let (width, anchor) = self.palette_place(ctx);
         // The list takes what the window leaves it, the field and margins aside.
         let list = if phone { LIST_HEIGHT.min(room.height() - PHONE_ROOM).max(80.0) } else { LIST_HEIGHT };
-        egui::Window::new(tr("Commands"))
+        let beside = pal.docked && !phone;
+        let two_modes = self.has_two_modes(pal);
+        let mut to_chat = false;
+        self.palette_frame(ctx, pal.docked, tr("Commands"), |app, ui| {
+            if two_modes {
+                to_chat = modes(ui, &mut app.look, Mode::Commands).is_some();
+            }
+            if phone {
+                clicked = app.palette_rows(ui, pal, items, list);
+                app.palette_field(ui, pal);
+            } else {
+                app.palette_field(ui, pal);
+                let height = if beside { ui.available_height() } else { list };
+                clicked = app.palette_rows(ui, pal, items, height);
+            }
+        });
+        pal.to_chat = to_chat;
+        clicked
+    }
+
+    /// `add` where the palette shows: at the right over the note when `docked`, else (and on a
+    /// phone) in a window named `id`.
+    fn palette_frame(
+        &mut self,
+        ctx: &egui::Context,
+        docked: bool,
+        id: &str,
+        add: impl FnOnce(&mut Self, &mut egui::Ui),
+    ) {
+        if docked && !self.compact {
+            return self.over_the_note(ctx, add);
+        }
+        let (width, anchor) = self.palette_place(ctx);
+        egui::Window::new(id)
             .title_bar(false)
             .collapsible(false)
             .resizable(false)
@@ -547,18 +608,7 @@ impl App {
             .min_width(width)
             .max_width(width)
             .anchor(anchor.0, anchor.1)
-            .show(ctx, |ui| {
-                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    if phone {
-                        clicked = self.palette_rows(ui, pal, items, list);
-                        self.palette_field(ui, pal);
-                    } else {
-                        self.palette_field(ui, pal);
-                        clicked = self.palette_rows(ui, pal, items, list);
-                    }
-                })
-            });
-        clicked
+            .show(ctx, |ui| crate::mirror::from_right(ui, crate::mirror::window(), |ui| add(self, ui)));
     }
 
     /// The palette's width and where it stands: under the top of the window; on a narrow one,
@@ -578,43 +628,31 @@ impl App {
     fn palette_confirm(&mut self, ctx: &egui::Context, pal: &mut Palette, enter: bool) -> bool {
         let Some(folder) = pal.confirm.clone() else { return true };
         let moving = pal.choices.as_ref().and_then(|c| moved(&c.base));
-        let (width, anchor) = self.palette_place(ctx);
         let mut create = enter;
         let mut cancel = false;
-        egui::Window::new(tr("Create folder"))
-            .id(egui::Id::new("palette-confirm"))
-            .title_bar(false)
-            .collapsible(false)
-            .resizable(false)
-            .default_width(width)
-            .min_width(width)
-            .max_width(width)
-            .anchor(anchor.0, anchor.1)
-            .show(ctx, |ui| {
-                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    let question = match &moving {
-                        Some(Some(name)) => fill(tr("Create this folder and move {name} into it?"), &[("name", name)]),
-                        Some(None) => tr("Create this folder and move the selection into it?").to_string(),
-                        None => tr("Create this folder?").to_string(),
-                    };
-                    ui.label(question);
-                    ui.add_space(4.0);
-                    ui.horizontal(|ui| {
-                        let side = ui.text_style_height(&egui::TextStyle::Body);
-                        let (rect, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
-                        icons::paint("folder-plus", ui.painter(), rect, ui.visuals().text_color());
-                        ui.label(egui::RichText::new(format!("{folder}/")).strong());
-                    });
-                    ui.add_space(4.0);
-                    ui.horizontal(|ui| {
-                        let label = if moving.is_some() { tr("Create and move") } else { tr("Create") };
-                        let yes = ui.button(label);
-                        self.dialog_focus.default_button("palette-confirm", &yes);
-                        create |= yes.clicked();
-                        cancel = ui.button(tr("Cancel")).clicked();
-                    });
-                })
+        self.palette_frame(ctx, pal.docked, "palette-confirm", |app, ui| {
+            let question = match &moving {
+                Some(Some(name)) => fill(tr("Create this folder and move {name} into it?"), &[("name", name)]),
+                Some(None) => tr("Create this folder and move the selection into it?").to_string(),
+                None => tr("Create this folder?").to_string(),
+            };
+            ui.label(question);
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                let side = ui.text_style_height(&egui::TextStyle::Body);
+                let (rect, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
+                icons::paint("folder-plus", ui.painter(), rect, ui.visuals().text_color());
+                ui.label(egui::RichText::new(format!("{folder}/")).strong());
             });
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                let label = if moving.is_some() { tr("Create and move") } else { tr("Create") };
+                let yes = ui.button(label);
+                app.dialog_focus.default_button("palette-confirm", &yes);
+                create |= yes.clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
         if cancel {
             pal.confirm = None;
             self.dialog_focus.closed("palette-confirm");
@@ -640,13 +678,17 @@ impl App {
             None if pal.notes => tr("Type a note name…"),
             None => tr("Type a command…"),
         };
-        let edit = ui.add(
-            crate::mirror::field(egui::TextEdit::singleline(&mut pal.query))
-                .font(self.look.font(&input))
-                .margin(look::inset(&input))
-                .hint_text(hint)
-                .desired_width(f32::INFINITY),
-        );
+        // With two modes, Tab isn't egui's, to go to the next widget.
+        let two_modes = self.has_two_modes(pal);
+        let field = egui::TextEdit::singleline(&mut pal.query).hint_text(hint).lock_focus(two_modes);
+        let edit = if pal.docked {
+            let edit = crate::chat::boxed(ui, &mut self.look, egui::Id::new("palette-field"), field);
+            ui.add_space(6.0);
+            edit
+        } else {
+            let field = crate::mirror::field(field).font(self.look.font(&input)).margin(look::inset(&input));
+            ui.add(field.desired_width(f32::INFINITY))
+        };
         // Taken back only when lost: asked at every frame, it interrupted the keyboard at every
         // frame (a phone's came and went).
         if !edit.has_focus() {
@@ -735,8 +777,6 @@ impl App {
         let rtl = crate::mirror::window();
         let way = if rtl { -1.0 } else { 1.0 };
         let (start, end) = if rtl { (inner.right(), inner.left()) } else { (inner.left(), inner.right()) };
-        let (near, far) =
-            if rtl { (Align2::RIGHT_CENTER, Align2::LEFT_CENTER) } else { (Align2::LEFT_CENTER, Align2::RIGHT_CENTER) };
         let mid = inner.center().y;
         let side = style.font_size * 1.1;
         let icon_rect = egui::Rect::from_center_size(egui::pos2(start + way * side / 2.0, mid), vec2(side, side));
@@ -744,11 +784,19 @@ impl App {
         let x = start + way * (side + ICON_GAP);
         let font = self.look.font(&style);
         let matched = match item.pick {
-            Pick::Create(_) => Vec::new(),
+            Pick::Create(_) | Pick::Ask(_) => Vec::new(),
             _ => pyrite_engine::fuzzy::score(q, &item.label).map(|m| m.chars).unwrap_or_default(),
         };
-        let galley = if matched.is_empty() {
-            ui.painter().layout_no_wrap(item.label.clone(), font, color(style.color))
+        // The keys keep their room; the label gives way to them.
+        let kbd = self.look.style(&[Node::new("palette"), Node::new("item"), Node::new("kbd")]);
+        let keys = if item.shortcut.is_empty() { String::new() } else { crate::bars::key_label(&item.shortcut) };
+        let keys = ui.painter().layout_no_wrap(keys, self.look.font(&kbd), color(kbd.color));
+        let keys_w = keys.size().x;
+        let keys_x = if rtl { end } else { end - keys_w };
+        ui.painter().galley(egui::pos2(keys_x, mid - keys.size().y / 2.0), keys, Color32::PLACEHOLDER);
+        let room = ((end - x) * way - keys_w - LOCATION_GAP).max(0.0);
+        let mut job = if matched.is_empty() {
+            egui::text::LayoutJob::simple_singleline(item.label.clone(), font, color(style.color))
         } else {
             let classes: &[&str] = if selected { &["is-selected"] } else { &[] };
             let strong =
@@ -768,18 +816,20 @@ impl App {
                 run.push(c);
             }
             job.append(&run, 0.0, if run_matched { bold } else { plain });
-            ui.painter().layout_job(job)
+            job
         };
+        job.wrap = egui::text::TextWrapping::truncate_at_width(room);
+        let galley = ui.painter().layout_job(job);
         let label_w = galley.size().x;
         let label_x = if rtl { x - label_w } else { x };
         ui.painter().galley(egui::pos2(label_x, mid - galley.size().y / 2.0), galley, Color32::PLACEHOLDER);
+        // Where it lives, when there is room left.
         let loc = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
-        let at = egui::pos2(x + way * (label_w + LOCATION_GAP), mid);
-        ui.painter().text(at, near, &item.location, self.look.font(&loc), color(loc.color));
-        if !item.shortcut.is_empty() {
-            let kbd = self.look.style(&[Node::new("palette"), Node::new("item"), Node::new("kbd")]);
-            let keys = crate::bars::key_label(&item.shortcut);
-            ui.painter().text(egui::pos2(end, mid), far, keys, self.look.font(&kbd), color(kbd.color));
+        let place = ui.painter().layout_no_wrap(item.location.clone(), self.look.font(&loc), color(loc.color));
+        if label_w + LOCATION_GAP + place.size().x <= room {
+            let left = x + way * (label_w + LOCATION_GAP);
+            let left = if rtl { left - place.size().x } else { left };
+            ui.painter().galley(egui::pos2(left, mid - place.size().y / 2.0), place, Color32::PLACEHOLDER);
         }
         Some(resp)
     }
@@ -787,7 +837,20 @@ impl App {
     /// Act on the row chosen. `false` when something ran (the palette closes); `true` when it
     /// stays, to ask for the command's parameters.
     fn palette_pick(&mut self, pal: &mut Palette, item: &Item) -> bool {
+        let stays = self.palette_do(pal, item);
+        if !stays {
+            // A command that lists what to choose from lists it where it was run.
+            if let Some(next) = self.palette.as_mut().filter(|p| !p.notes) {
+                next.docked = pal.docked;
+            }
+            self.editor.reveal = true;
+        }
+        stays
+    }
+
+    fn palette_do(&mut self, pal: &mut Palette, item: &Item) -> bool {
         match &item.pick {
+            Pick::Ask(text) => self.ask_assistant(text),
             Pick::Note(path) => self.run("file.open", json!({"path": path})),
             Pick::CreateFolder(folder) => {
                 pal.confirm = Some(folder.clone());
@@ -804,6 +867,7 @@ impl App {
             }
             Pick::Choice(value) => {
                 if let Some(c) = &pal.choices {
+                    self.wide &= !pal.docked;
                     let mut params = c.base.clone();
                     let option = c.items.iter().position(|i| i == value).and_then(|i| c.options.get(i));
                     if let Some(o) = params.as_object_mut() {
@@ -820,8 +884,9 @@ impl App {
             Pick::Command(id) => {
                 let id = *id;
                 self.session.command_ran(id);
-                // Rename has its own dialog (App::run opens it).
-                if item.params && id != "file.rename" {
+                // Some have a dialog of their own (App::run opens it).
+                let own = self.session.registry().get(id).and_then(|s| s.shows);
+                if item.params && !matches!(own, Some(Shows::Asks(..))) {
                     // A setting's choice: its options, as the settings show them.
                     if let Some(choices) = self.palette_choices(id) {
                         pal.choices = Some(choices);
@@ -834,10 +899,11 @@ impl App {
                     pal.error = None;
                     return true;
                 }
+                // Before it runs: it may be the one that shows the chat.
+                self.wide &= !pal.docked;
                 self.run(id, json!({}));
             }
         }
-        self.editor.reveal = true;
         false
     }
 
@@ -850,92 +916,85 @@ impl App {
         form: &mut [params::Field],
         enter: bool,
     ) -> bool {
-        let (label, doc) = self.session.registry().get(id).map_or(("", ""), |s| (s.label, s.params.as_str()));
+        let (label, doc) =
+            self.session.registry().get(id).map_or(("", String::new()), |s| (tr(s.label), s.params.clone()));
         let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
         let mut run = enter;
-        egui::Window::new(tr("Command parameters"))
-            .title_bar(false)
-            .collapsible(false)
-            .resizable(false)
-            .default_width(480.0)
-            .min_width(480.0)
-            .anchor(Align2::CENTER_TOP, [0.0, 60.0])
-            .show(ctx, |ui| {
-                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    ui.label(egui::RichText::new(label).strong());
-                    let faint_text = |t: &str| {
-                        egui::RichText::new(t.to_string()).font(self.look.font(&faint)).color(color(faint.color))
-                    };
-                    if form.is_empty() {
-                        ui.label(faint_text(doc));
-                    }
-                    egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-                        for (i, f) in form.iter_mut().enumerate() {
-                            let name = params::label(&f.name);
-                            ui.label(if f.required { name } else { format!("{name} (optional)") });
-                            ui.with_layout(crate::mirror::column(), |ui| {
-                                let resp = match &f.kind {
-                                    params::Kind::Bool => {
-                                        let mut on = f.value == "true";
-                                        let r = ui.checkbox(&mut on, "");
-                                        if r.changed() {
-                                            f.value = on.to_string();
-                                        }
-                                        r
-                                    }
-                                    params::Kind::Choice(options) => {
-                                        let shown =
-                                            if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
-                                        egui::ComboBox::from_id_salt(("param", i))
-                                            .selected_text(shown)
-                                            .show_ui(ui, |ui| {
-                                                if !f.required {
-                                                    ui.selectable_value(&mut f.value, String::new(), "(default)");
-                                                }
-                                                for o in options {
-                                                    ui.selectable_value(&mut f.value, o.clone(), o.as_str());
-                                                }
-                                            })
-                                            .response
-                                    }
-                                    params::Kind::Text
-                                    | params::Kind::Path
-                                    | params::Kind::Integer
-                                    | params::Kind::Number
-                                    | params::Kind::Json => {
-                                        let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
-                                        let mut edit = crate::mirror::field(egui::TextEdit::singleline(&mut f.value))
-                                            .desired_width(320.0)
-                                            .hint_text(f.default.as_str());
-                                        if mono {
-                                            edit = edit.font(FontId::monospace(13.0));
-                                        }
-                                        ui.add(edit)
-                                    }
-                                };
-                                // The first field takes the keyboard when the form opens.
-                                if i == 0 && !pal.form_focused {
-                                    resp.request_focus();
-                                    pal.form_focused = true;
+        self.palette_frame(ctx, pal.docked, "palette-params", |app, ui| {
+            // The fields take what their names leave them.
+            let field = (ui.available_width() - PARAM_NAMES).clamp(80.0, PARAM_FIELD);
+            ui.label(egui::RichText::new(label).strong());
+            let faint_text =
+                |t: &str| egui::RichText::new(t.to_string()).font(app.look.font(&faint)).color(color(faint.color));
+            if form.is_empty() {
+                ui.label(faint_text(&doc));
+            }
+            egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
+                for (i, f) in form.iter_mut().enumerate() {
+                    let name = params::label(&f.name);
+                    ui.label(if f.required { name } else { format!("{name} (optional)") });
+                    ui.with_layout(crate::mirror::column(), |ui| {
+                        ui.set_max_width(field);
+                        let resp = match &f.kind {
+                            params::Kind::Bool => {
+                                let mut on = f.value == "true";
+                                let r = ui.checkbox(&mut on, "");
+                                if r.changed() {
+                                    f.value = on.to_string();
                                 }
-                                if !f.note.is_empty() {
-                                    ui.label(faint_text(&f.note));
+                                r
+                            }
+                            params::Kind::Choice(options) => {
+                                let shown = if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
+                                egui::ComboBox::from_id_salt(("param", i))
+                                    .selected_text(shown)
+                                    .show_ui(ui, |ui| {
+                                        if !f.required {
+                                            ui.selectable_value(&mut f.value, String::new(), "(default)");
+                                        }
+                                        for o in options {
+                                            ui.selectable_value(&mut f.value, o.clone(), o.as_str());
+                                        }
+                                    })
+                                    .response
+                            }
+                            params::Kind::Text
+                            | params::Kind::Path
+                            | params::Kind::Integer
+                            | params::Kind::Number
+                            | params::Kind::Json => {
+                                let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
+                                let mut edit = crate::mirror::field(egui::TextEdit::singleline(&mut f.value))
+                                    .desired_width(field)
+                                    .hint_text(f.default.as_str());
+                                if mono {
+                                    edit = edit.font(FontId::monospace(13.0));
                                 }
-                            });
-                            ui.end_row();
+                                ui.add(edit)
+                            }
+                        };
+                        // The first field takes the keyboard when the form opens.
+                        if i == 0 && !pal.form_focused {
+                            resp.request_focus();
+                            pal.form_focused = true;
+                        }
+                        if !f.note.is_empty() {
+                            ui.label(faint_text(&f.note));
                         }
                     });
-                    if let Some(err) = &pal.error {
-                        ui.colored_label(ui.visuals().error_fg_color, err);
-                    }
-                    ui.horizontal(|ui| {
-                        if ui.button(label).clicked() {
-                            run = true;
-                        }
-                        ui.label(faint_text(tr("Enter runs it · Escape goes back")));
-                    });
-                })
+                    ui.end_row();
+                }
             });
+            if let Some(err) = &pal.error {
+                ui.colored_label(ui.visuals().error_fg_color, err);
+            }
+            ui.horizontal(|ui| {
+                if ui.button(label).clicked() {
+                    run = true;
+                }
+                ui.label(faint_text(tr("Enter runs it · Escape goes back")));
+            });
+        });
         if !run {
             return true;
         }
@@ -948,6 +1007,7 @@ impl App {
         };
         match self.run_with(id, params) {
             Ok(_) => {
+                self.wide &= !pal.docked;
                 self.editor.reveal = true;
                 false
             }

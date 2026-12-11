@@ -5677,3 +5677,7 @@ msgstr "tá an cúntóir ag freagairt cheana féin"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "níl aon chúntóir san fhuinneog seo"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Fiafraigh den chúntóir"

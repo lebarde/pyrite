@@ -31,8 +31,6 @@ pub enum Shows {
     SearchField,
     /// The chat's field takes the keyboard.
     ChatField,
-    /// The chat's model was chosen: its form closes.
-    ChatModel,
     /// The answer's `text` goes to the system clipboard.
     Clipboard,
     /// The picture at the answer's `path` (in the vault) goes to the system clipboard.
@@ -76,6 +74,8 @@ pub enum Dialog {
     Download,
     /// A file of the computer, in the system's file dialog (its `path`).
     OpenFile,
+    /// The chat's model, in the chat.
+    ChatModel,
 }
 
 /// A list the window picks from ([`Shows::Picks`]).

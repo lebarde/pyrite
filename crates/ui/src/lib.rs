@@ -71,6 +71,7 @@ pub mod tabs;
 pub mod titlebar;
 
 mod dialogs;
+mod dock;
 mod frame;
 mod hotkeys;
 pub mod keys;
@@ -185,6 +186,10 @@ pub struct App {
     /// Reaches a model for the chat's assistant, when the window has one.
     pub connect: Option<chat::Connect>,
     pub chat: chat::ChatPane,
+    /// The right panel is wide, for the chat to be talked with ([`dock`]).
+    wide: bool,
+    /// The room between the window's bars, its side panels included.
+    side_room: egui::Rect,
     /// The picture of the video playing (`embed.video`).
     video_texture: Option<egui::TextureHandle>,
     /// The active note's pictures from the internet, counted for their banner.
@@ -337,6 +342,8 @@ impl App {
             recorder: None,
             connect: None,
             chat: chat::ChatPane::default(),
+            wide: false,
+            side_room: egui::Rect::NOTHING,
             video_texture: None,
             remote_count: remote::RemoteCount::default(),
             picking_file: None,
@@ -621,6 +628,10 @@ impl App {
                     self.rename = Some(Rename::new(&from));
                 }
             }
+            Dialog::ChatModel => {
+                self.run("workspace.showChat", json!({}));
+                self.chat.ask_model(&self.session);
+            }
             // A dictionary to download: the dialog says what it means first.
             Dialog::Download => self.ask_download(),
             // A file of the computer: the system's dialog, on its own thread.
@@ -651,7 +662,7 @@ impl App {
     /// What the window does with the `answer` of the command `id`, run with `params`.
     fn show(&mut self, id: &'static str, shows: Shows, params: &Value, answer: &Value) {
         match shows {
-            Shows::Palette => self.palette = Some(Palette::default()),
+            Shows::Palette => self.open_commands(),
             Shows::QuickSwitcher => self.open_switcher(),
             Shows::Settings => self.settings = Some(settings::Dialog::default()),
             Shows::SettingsAt(setting) => {
@@ -680,8 +691,7 @@ impl App {
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),
             Shows::SearchField => self.search.focus(),
-            Shows::ChatField => self.chat.focus(),
-            Shows::ChatModel => self.chat.chosen(),
+            Shows::ChatField => self.chat_opened(),
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {
                     let html = answer.get("html").and_then(Value::as_str).map(String::from);
@@ -1137,6 +1147,8 @@ mod bench;
 mod tests;
 #[cfg(test)]
 mod tests_chat;
+#[cfg(test)]
+mod tests_dock;
 #[cfg(test)]
 mod tests_explorer;
 #[cfg(test)]

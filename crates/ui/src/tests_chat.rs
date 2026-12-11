@@ -13,7 +13,7 @@ use crate::App;
 use crate::tests::{click, harness};
 
 /// A window on a vault of one note, whose assistant gives these answers.
-fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
+pub(crate) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
     let dir = std::env::temp_dir().join(format!("pyrite-ui-chat-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
@@ -154,5 +154,22 @@ fn a_picture_from_the_internet_never_loads_in_the_chat() {
     say(&mut h, "hello");
     assert!(h.state().chat.lines().len() > 1, "the answer shows");
     assert_eq!(h.state().chat.pictures_fetched(), 0);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// From the palette, the model is chosen in the chat's own form.
+#[test]
+fn the_palette_opens_the_models_form() {
+    let (dir, mut h) = window("form", vec![]);
+    h.key_press_modifiers(egui::Modifiers::COMMAND, Key::P);
+    h.run();
+    h.event(egui::Event::Text("set the chat's model".into()));
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.query_by_label("Server address").is_some());
+    h.get_by_label("Save").click();
+    h.run();
+    assert!(h.query_by_label("Server address").is_none(), "as it was: the form closes");
     std::fs::remove_dir_all(dir).unwrap();
 }

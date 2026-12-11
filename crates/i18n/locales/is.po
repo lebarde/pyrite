@@ -5658,3 +5658,7 @@ msgstr "aðstoðarmaðurinn er þegar að svara"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "enginn aðstoðarmaður er í þessum glugga"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Spyrja aðstoðarmanninn"

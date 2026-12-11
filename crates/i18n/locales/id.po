@@ -5651,3 +5651,7 @@ msgstr "asisten masih sedang menjawab"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "jendela ini tidak memiliki asisten"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Tanya asisten"

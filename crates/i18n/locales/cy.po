@@ -5680,3 +5680,7 @@ msgstr "mae’r cynorthwyydd eisoes yn ateb"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "does dim cynorthwyydd yn y ffenestr hon"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Gofyn i’r cynorthwyydd"

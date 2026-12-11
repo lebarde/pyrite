@@ -5755,3 +5755,7 @@ msgstr "o assistente já está respondendo"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "esta janela não tem assistente"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Perguntar ao assistente"

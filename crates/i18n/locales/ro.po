@@ -5663,3 +5663,7 @@ msgstr "asistentul răspunde deja"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "această fereastră nu are asistent"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Întreabă asistentul"

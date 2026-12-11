@@ -5659,3 +5659,7 @@ msgstr "асистентот веќе одговара"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "овој прозорец нема асистент"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Прашај го асистентот"

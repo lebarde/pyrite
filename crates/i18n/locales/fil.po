@@ -5663,3 +5663,7 @@ msgstr "sumasagot na ang assistant"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "walang assistant ang window na ito"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Tanungin ang assistant"

@@ -18,7 +18,7 @@ use crate::look::{self, color};
 use crate::mirror;
 use crate::panes::PaneAsks;
 use crate::shell::{self, Ask};
-use crate::{App, TabAsk, graph, lightbox, panels, tabs, titlebar};
+use crate::{App, TabAsk, dock, graph, lightbox, panels, tabs, titlebar};
 
 /// The width a side panel opens with, and the least it can be dragged to.
 const LEFT_PANEL: f32 = 230.0;
@@ -128,6 +128,7 @@ impl App {
             self.status_bar(ui, &ctx);
             self.docked_navbar(ui);
         }
+        self.side_room = ui.available_rect_before_wrap();
         if !focus && !self.compact {
             self.ribbon(ui, &ctx);
             self.side_panels(ui, &ctx);
@@ -501,6 +502,7 @@ impl App {
         if let Some(ask) = graph_ask {
             self.graph_ask(ask);
         }
+        self.chat_ask();
     }
 
     fn left_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) -> Option<Ask> {
@@ -548,9 +550,11 @@ impl App {
         if style.hidden {
             return None;
         }
-        let r = panel(mirror::side("backlinks", false))
+        let (id, width) =
+            if self.chat_is_wide() { (dock::WIDE, self.wide_width(ctx)) } else { ("backlinks", RIGHT_PANEL) };
+        let r = panel(mirror::side(id, false))
             .resizable(true)
-            .default_size(RIGHT_PANEL)
+            .default_size(width)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
             .show(ui, |ui| self.right_contents(ui, graph_ask));

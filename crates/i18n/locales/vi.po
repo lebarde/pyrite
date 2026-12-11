@@ -5647,3 +5647,7 @@ msgstr "trợ lý đang trả lời rồi"
 #: crates/ui/src/chat.rs
 msgid "this window has no assistant"
 msgstr "cửa sổ này không có trợ lý"
+
+#: crates/ui/src/palette.rs
+msgid "Ask the assistant"
+msgstr "Hỏi trợ lý"

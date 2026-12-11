@@ -5779,3 +5779,19 @@ msgstr "Pašalinti raktą"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Serveris nepateikė sąrašo ({error}): įveskite modelio pavadinimą."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Samprotavimas"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Įrankio klaida:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Neleidžiama"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Atšaukta prieš paleidžiant"

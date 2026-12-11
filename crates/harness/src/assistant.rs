@@ -10,7 +10,7 @@ use crate::{Agent, Call, Event, Failure, Outcome, Record, Returned, ToolSpec, Tu
 /// Tools run in one turn, at most, whatever the engine allows.
 const MAX_CALLS: usize = 200;
 
-/// Bytes the model may say in one turn.
+/// Bytes the model may say, and think, in one turn.
 const MAX_SAID: usize = 4 * 1024 * 1024;
 
 /// What calling a tool risks. When in doubt, the more severe.
@@ -185,7 +185,7 @@ impl<S> Assistant<S> {
                         self.open.remove(i);
                     }
                 }
-                Record::User(_) | Record::Assistant(_) | Record::Failed(_) => {}
+                Record::User(_) | Record::Assistant(_) | Record::Thought(_) | Record::Failed(_) => {}
             }
         }
         self.records = records;
@@ -217,16 +217,17 @@ impl<S> Assistant<S> {
     fn listen(&mut self) {
         while let Some(event) = self.agent.poll() {
             match event {
-                Event::Said(text) => {
-                    self.said = self.said.saturating_add(text.len().max(1));
-                    if self.said > MAX_SAID {
-                        return self.give_up(Failure::TooLong);
-                    }
-                    match self.records.last_mut() {
-                        Some(Record::Assistant(said)) => said.push_str(&text),
-                        _ => self.records.push(Record::Assistant(text)),
-                    }
+                Event::Said(text) | Event::Thought(text) if self.too_long(&text) => {
+                    return self.give_up(Failure::TooLong);
                 }
+                Event::Said(text) => match self.records.last_mut() {
+                    Some(Record::Assistant(said)) => said.push_str(&text),
+                    _ => self.records.push(Record::Assistant(text)),
+                },
+                Event::Thought(text) => match self.records.last_mut() {
+                    Some(Record::Thought(thought)) => thought.push_str(&text),
+                    _ => self.records.push(Record::Thought(text)),
+                },
                 Event::Call(call) => {
                     self.calls = self.calls.saturating_add(1);
                     if self.calls > MAX_CALLS {
@@ -239,6 +240,12 @@ impl<S> Assistant<S> {
                 Event::Failed(failure) => return self.fail(failure),
             }
         }
+    }
+
+    /// Count what the model says or thinks: past [`MAX_SAID`] in a turn, it is too much.
+    fn too_long(&mut self, text: &str) -> bool {
+        self.said = self.said.saturating_add(text.len().max(1));
+        self.said > MAX_SAID
     }
 
     fn run_calls(&mut self, state: &mut S) {

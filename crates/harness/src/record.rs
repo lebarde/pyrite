@@ -11,6 +11,9 @@ pub enum Record {
     User(String),
     /// The model spoke (the last one grows while it speaks).
     Assistant(String),
+    /// The model thought, before it spoke or called (it grows the same way). Never given back
+    /// to a model.
+    Thought(String),
     /// The model wants a tool run.
     Called(Call),
     /// How that ended. Every call gets one, or the models refuse what follows.

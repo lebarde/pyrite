@@ -92,7 +92,8 @@ pub struct View<'a> {
     pub path: Option<&'a std::path::Path>,
     /// A page preview: in Reading view, whatever the note's mode, without the page's margins.
     pub preview: bool,
-    /// A click on a link follows it, though the tab isn't the active one.
+    /// A click on a link follows it, and one on a callout's title folds it, though the tab isn't
+    /// the active one.
     pub links: bool,
 }
 
@@ -1137,6 +1138,9 @@ impl Editor {
                 resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
                     match target_at(lines, doc, p, mods.command, mode, st.notes.as_ref()) {
                         Some(Target::Link(at, _)) => Some(Action::FollowLink(at, mods.command)),
+                        Some(Target::Fold(block)) => {
+                            Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
+                        }
                         _ => None,
                     }
                 });

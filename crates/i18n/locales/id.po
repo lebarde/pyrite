@@ -5767,3 +5767,19 @@ msgstr "Hapus kunci"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Server tidak memberi daftar ({error}): ketik nama model."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Penalaran"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Alat gagal:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Tidak diizinkan"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Dibatalkan sebelum dijalankan"

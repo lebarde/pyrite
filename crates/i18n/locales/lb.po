@@ -5779,3 +5779,19 @@ msgstr "Schlëssel ewechhuelen"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "De Server huet keng Lëscht ginn ({error}): gitt den Numm vum Modell an."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Iwwerleeung"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "D’Tool huet net funktionéiert:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Net erlaabt"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Ofgebrach ier et gelaf ass"

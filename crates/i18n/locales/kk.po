@@ -5772,3 +5772,19 @@ msgstr "Кілтті алып тастау"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Сервер тізім бермеді ({error}): модель атауын теріңіз."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Пайымдау"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Құрал сәтсіз аяқталды:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Рұқсат етілмеген"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Іске қосылмай тұрып тоқтатылды"

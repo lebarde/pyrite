@@ -5764,3 +5764,19 @@ msgstr "הסרת המפתח"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "השרת לא נתן רשימה ({error}): הקלידו את שם המודל."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "חשיבה"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "הכלי נכשל:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "לא מותר"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "בוטל לפני שרץ"

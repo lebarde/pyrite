@@ -5776,3 +5776,19 @@ msgstr "Treu la clau"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "El servidor no ha donat cap llista ({error}): escriu el nom del model."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Raonament"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "L’eina ha fallat:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "No permès"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Cancel·lat abans d’executar-se"

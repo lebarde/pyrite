@@ -5777,3 +5777,19 @@ msgstr "Poista avain"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Palvelin ei antanut luetteloa ({error}): kirjoita kielimallin nimi."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Päättely"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Työkalu epäonnistui:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Ei sallittu"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Peruttu ennen suoritusta"

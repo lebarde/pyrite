@@ -5782,3 +5782,19 @@ msgstr "Odstrani ključ"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Strežnik ni dal seznama ({error}): vnesite ime modela."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Razmišljanje"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Orodje ni uspelo:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Ni dovoljeno"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Preklicano pred zagonom"

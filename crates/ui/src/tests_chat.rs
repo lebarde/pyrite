@@ -101,6 +101,37 @@ fn a_question_is_answered_from_the_notes() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// What the model thought, and each call whole, show at a click on their title; the note open
+/// beside isn't touched.
+#[test]
+fn a_click_shows_what_the_model_thought_and_what_its_tools_gave() {
+    let read = calls("read_note", json!({"path": "Choir/Spring.md"})).after_thinking("Look in the notes.");
+    let (dir, mut h) = window("thoughts", vec![read, says("In May.")]);
+    say(&mut h, "When is the concert?");
+    assert!(matches!(&h.state().chat.records()[1], Record::Thought(t) if t == "Look in the notes."));
+    // What was asked, the thought's title, the call's, the answer.
+    assert_eq!(h.state().chat.lines().len(), 4, "folded");
+    let before = h.state().session.tab.doc.blocks.clone();
+
+    let title = |h: &Harness<'static, App>, n: usize| h.state().chat.lines()[n] + egui::vec2(40.0, 8.0);
+    let at = title(&h, 1);
+    click(&mut h, at);
+    settle(&mut h);
+    assert_eq!(h.state().chat.lines().len(), 5, "the thought shows");
+    // Under its title, the parameters (`{`, the path, `}`) and the note it read, as code.
+    let at = title(&h, 3);
+    click(&mut h, at);
+    settle(&mut h);
+    assert_eq!(h.state().chat.lines().len(), 9, "the call shows whole");
+    assert_eq!(title(&h, 3), at, "where it was clicked");
+    let at = title(&h, 3);
+    click(&mut h, at);
+    settle(&mut h);
+    assert_eq!(h.state().chat.lines().len(), 5, "and folds again");
+    assert_eq!(h.state().session.tab.doc.blocks, before);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn shift_enter_writes_on_the_next_line() {
     let (dir, mut h) = window("lines", vec![says("Yes.")]);

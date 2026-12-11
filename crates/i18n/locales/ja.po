@@ -5755,3 +5755,19 @@ msgstr "キーを削除"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "サーバーから一覧を取得できませんでした（{error}）。モデル名を入力してください。"
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "推論"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "ツールが失敗しました："
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "許可されていません"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "実行前にキャンセルされました"

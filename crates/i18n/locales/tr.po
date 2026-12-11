@@ -5771,3 +5771,19 @@ msgstr "Anahtarı kaldır"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Sunucu liste vermedi ({error}): modelin adını yazın."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Akıl yürütme"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Araç başarısız oldu:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "İzin verilmiyor"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Çalışmadan önce iptal edildi"

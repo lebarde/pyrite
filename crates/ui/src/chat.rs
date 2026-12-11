@@ -4,6 +4,8 @@
 //! The conversation itself is `pyrite_harness`'s, over Pyrite's tools (`pyrite_assistant`). The
 //! window is handed what reaches a model ([`Connect`]) by the app: here nobody knows what it is.
 
+use std::collections::BTreeSet;
+use std::ops::Range;
 use std::path::PathBuf;
 
 use egui::{Key, KeyboardShortcut, Modifiers};
@@ -11,7 +13,7 @@ use pyrite_engine::Session;
 use pyrite_engine::chat::{Model, Request};
 use pyrite_engine::model::Document;
 use pyrite_engine::style::{Node, State};
-use pyrite_harness::{Agent, Assistant, Call, Failure, Record};
+use pyrite_harness::{Agent, Assistant, Call, Failure, Outcome, Record};
 use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
@@ -170,7 +172,7 @@ impl ChatPane {
             crate::mirror::from_right(ui, crate::mirror::window(), |ui| ask = self.foot(ui, look, s));
         });
         let records = self.talk.as_ref().map_or(&[][..], |t| t.assistant.records());
-        self.page.show(ui, look, s, records).or(ask)
+        self.page.show(ui, look, s, records, s.chat.busy).or(ask)
     }
 
     /// Before there is a model: what the assistant is, and where to set one.
@@ -261,9 +263,6 @@ impl ChatPane {
     fn foot(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
         let mut ask = None;
         ui.add_space(4.0);
-        if s.chat.busy && !matches!(self.records().last(), Some(Record::Assistant(_))) {
-            hint(ui, look, BACKLINKS, "Thinking…");
-        }
         let id = egui::Id::new(FIELD);
         if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
             self.asked = Some(ChatAsk::Commands);
@@ -375,28 +374,41 @@ pub(crate) fn boxed(ui: &mut egui::Ui, look: &mut Look, id: egui::Id, edit: egui
 /// The conversation as a note in Reading view.
 #[derive(Default)]
 struct Page {
-    /// What `doc` was made of.
-    key: (usize, usize),
+    /// What `doc` was made of: the records, the last one's length, whether a turn is under way.
+    key: Option<(usize, usize, bool)>,
     doc: Document,
     editor: Editor,
+    /// The callouts that fold, as `doc` has them: their lines, and the record each shows.
+    folds: Vec<(Range<usize>, usize)>,
+    /// The records whose callout the person unfolded.
+    open: BTreeSet<usize>,
+    /// A fold changed at the last frame.
+    folded_now: bool,
 }
 
 impl Page {
-    fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, records: &[Record]) -> Option<Ask> {
+    fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, records: &[Record], busy: bool) -> Option<Ask> {
         // Records are only added, and the last one grows; a new conversation has fewer.
         let last = match records.last() {
-            Some(Record::Assistant(text)) => text.len(),
+            Some(Record::Assistant(text) | Record::Thought(text)) => text.len(),
             _ => 0,
         };
-        if self.key != (records.len(), last) {
-            self.key = (records.len(), last);
-            self.doc = Document::from_text(&markdown(records)).unwrap_or_default();
+        let key = Some((records.len(), last, busy));
+        if self.key.is_some_and(|(n, ..)| records.len() < n) {
+            self.open.clear();
+        }
+        if self.key != key {
+            self.key = key;
+            let (text, folds) = markdown(records, &self.open, busy);
+            self.doc = Document::from_text(&text).unwrap_or_default();
+            self.folds = folds;
         }
         if records.is_empty() {
             return None;
         }
-        // What is said stays in view, unless the person scrolled back.
-        self.editor.follows_end = true;
+        // What is said stays in view, unless the person scrolled back; what they unfold
+        // shows where they clicked.
+        self.editor.follows_end = !std::mem::take(&mut self.folded_now);
         // Whatever the vault's setting: a note the model read could have it send, in a
         // picture's address, what is in another.
         self.editor.keep_offline();
@@ -422,15 +434,43 @@ impl Page {
                 }
                 Some(Ask::Run("link.followLink", json!({"target": target, "newTab": new_tab})))
             }
+            // The conversation's own: no note's fold changes.
+            Action::Run("format.toggleCalloutFold", params) => {
+                let block = params.get("block").and_then(Value::as_u64)?;
+                let block = usize::try_from(block).ok()?;
+                let &(_, record) = self.folds.iter().find(|(lines, _)| lines.contains(&block))?;
+                if !self.open.remove(&record) {
+                    self.open.insert(record);
+                }
+                self.key = None;
+                self.folded_now = true;
+                ui.ctx().request_repaint();
+                None
+            }
             _ => None,
         }
     }
 }
 
-/// The conversation, written as a note.
-fn markdown(records: &[Record]) -> String {
+/// The conversation, written as a note, with the callouts that fold: their lines, and the
+/// record each shows. What the model thought, and each call with what it gave back, fold; those
+/// in `open` show unfolded (a call's parameters and result then follow its title). While a turn
+/// is under way, its end says the model thinks: where it will speak.
+fn markdown(records: &[Record], open: &BTreeSet<usize>, busy: bool) -> (String, Vec<(Range<usize>, usize)>) {
     let mut out = String::new();
-    for record in records {
+    let mut folds = Vec::new();
+    let mut fold = |out: &mut String, record: usize, kind: &str, title: &str, body: &str| {
+        let first = out.matches('\n').count();
+        let sign = if open.contains(&record) { '+' } else { '-' };
+        out.push_str(&format!("> [!{kind}]{sign} {title}\n"));
+        for line in body.trim_end().lines() {
+            out.push_str(&format!("> {line}\n"));
+        }
+        folds.push((first..out.matches('\n').count(), record));
+        out.push('\n');
+    };
+    let thinking = busy.then(|| records.len().saturating_sub(1));
+    for (i, record) in records.iter().enumerate() {
         match record {
             Record::User(text) => {
                 let quote: Vec<String> = text.lines().map(|l| format!("> {l}")).collect();
@@ -438,24 +478,82 @@ fn markdown(records: &[Record]) -> String {
                 out.push_str("\n\n");
             }
             Record::Assistant(text) => {
-                out.push_str(text.trim());
-                // A block of code left open (the answer was cut) would take in all that follows.
-                if text.lines().filter(|l| l.trim_start().starts_with("```")).count() % 2 == 1 {
-                    out.push_str("\n```");
-                }
+                out.push_str(&closed(text.trim()));
                 out.push_str("\n\n");
             }
+            Record::Thought(text) => {
+                let title = if thinking == Some(i) { tr("Thinking…") } else { tr("Reasoning") };
+                fold(&mut out, i, "quote", title, &closed(text.trim()));
+            }
             Record::Called(call) => {
-                if let Some(line) = said_of(call) {
-                    out.push_str(&format!("*{line}*\n\n"));
+                let title = said_of(call).unwrap_or_else(|| verbatim(&call.tool));
+                let returned = records.iter().skip(i).find_map(|r| match r {
+                    Record::Returned(r) if r.id == call.id => Some(&r.outcome),
+                    _ => None,
+                });
+                fold(&mut out, i, "example", &title, "");
+                // Under the title, not in the callout, whose lines take no block of code.
+                if open.contains(&i) {
+                    out.push_str(&call_body(call, returned));
+                    out.push_str("\n\n");
                 }
             }
-            // The model is told, and goes on.
+            // Shown with its call.
             Record::Returned(_) => {}
             Record::Failed(failure) => out.push_str(&format!("> [!failure] {}\n\n", said_of_failure(failure))),
         }
     }
-    out
+    // Nothing said yet, or a call done: the next words come here.
+    if busy && !matches!(records.last(), Some(Record::Assistant(_) | Record::Thought(_))) {
+        out.push_str(&format!("*{}*\n\n", tr("Thinking…")));
+    }
+    (out, folds)
+}
+
+/// What the model said: a block of code left open (the answer was cut) would take in all that
+/// follows.
+fn closed(text: &str) -> String {
+    let mut text = text.to_string();
+    if text.lines().filter(|l| l.trim_start().starts_with("```")).count() % 2 == 1 {
+        text.push_str("\n```");
+    }
+    text
+}
+
+/// A call whole: what the model gave the tool, and what the tool gave back.
+fn call_body(call: &Call, returned: Option<&Outcome>) -> String {
+    let parameters = serde_json::to_string_pretty(&call.parameters).unwrap_or_default();
+    let mut body = code(&parameters, "json");
+    let said = |text: &str| format!("\n*{text}*");
+    match returned {
+        Some(Outcome::Done(text)) => body.push_str(&format!("\n{}", result(text))),
+        Some(Outcome::Failed(text)) => {
+            body.push_str(&said(tr("The tool failed:")));
+            body.push_str(&format!("\n{}", code(text, "")));
+        }
+        Some(Outcome::Refused) => body.push_str(&said(tr("Not allowed"))),
+        Some(Outcome::Cancelled) => body.push_str(&said(tr("Cancelled before it ran"))),
+        None => {}
+    }
+    body
+}
+
+/// What a tool gave back, as code: JSON laid out on lines, to be read.
+fn result(text: &str) -> String {
+    match serde_json::from_str::<Value>(text) {
+        Ok(json @ (Value::Object(_) | Value::Array(_))) => {
+            code(&serde_json::to_string_pretty(&json).unwrap_or_default(), "json")
+        }
+        _ => code(text, ""),
+    }
+}
+
+/// `text` as a block of code, whatever it holds: its fence is longer than any run of backticks
+/// in it.
+fn code(text: &str, language: &str) -> String {
+    let longest = text.split(|c| c != '`').map(str::len).max().unwrap_or(0);
+    let fence = "`".repeat(longest.max(2) + 1);
+    format!("{fence}{language}\n{}\n{fence}", text.trim_end())
 }
 
 /// What a call does, in a line.
@@ -520,20 +618,44 @@ mod tests {
 
     #[test]
     fn the_conversation_is_written_as_a_note() {
-        let call = |tool: &str, parameters| Record::Called(Call { id: "1".into(), tool: tool.into(), parameters });
-        let text = markdown(&[
+        let call =
+            |id: &str, tool: &str, parameters| Record::Called(Call { id: id.into(), tool: tool.into(), parameters });
+        let returned = |id: &str, outcome| Record::Returned(pyrite_harness::Returned { id: id.into(), outcome });
+        let records = [
             Record::User("When?\nWhere?".into()),
-            call("search", json!({"query": "*concert*"})),
-            call("read_note", json!({"path": "Choir/Spring.md"})),
-            call("read_note", json!({"path": "a]]b.md"})),
-            call("other", json!(null)),
+            Record::Thought("Look in the notes.".into()),
+            call("1", "search", json!({"query": "*concert*"})),
+            returned("1", Outcome::Done("Choir/Spring.md\n```x".into())),
+            call("2", "read_note", json!({"path": "a]]b.md"})),
+            returned("2", Outcome::Failed("no note".into())),
+            call("3", "other", json!(null)),
+            returned("3", Outcome::Cancelled),
             Record::Assistant("In May.\n```rust\nlet a = vec![1];".into()),
             Record::Failed(Failure::Model("no\nanswer".into())),
-        ]);
-        let expected = "> When?\n> Where?\n\n*Searches for “\\*concert\\*”*\n\n*Reads [[Choir/Spring]]*\n\n\
-            *Reads a\\]\\]b*\n\nIn May.\n```rust\nlet a = vec![1];\n```\n\n\
+        ];
+        let (text, folds) = markdown(&records, &BTreeSet::from([2, 4]), false);
+        let expected = "> When?\n> Where?\n\n\
+            > [!quote]- Reasoning\n> Look in the notes.\n\n\
+            > [!example]+ Searches for “\\*concert\\*”\n\n\
+            ```json\n{\n  \"query\": \"*concert*\"\n}\n```\n````\nChoir/Spring.md\n```x\n````\n\n\
+            > [!example]+ Reads a\\]\\]b\n\n\
+            ```json\n{\n  \"path\": \"a]]b.md\"\n}\n```\n*The tool failed:*\n```\nno note\n```\n\n\
+            > [!example]- `other`\n\n\
+            In May.\n```rust\nlet a = vec![1];\n```\n\n\
             > [!failure] The model gave no answer: `no answer`\n\n";
         assert_eq!(text, expected);
+        // A call's title alone folds: a click in what it gave back selects it.
+        assert_eq!(folds, [(3..5, 1), (6..7, 2), (18..19, 4), (30..31, 6)]);
+        assert_eq!(result(r#"{"count":1}"#), "```json\n{\n  \"count\": 1\n}\n```");
+        assert_eq!(result("3"), "```\n3\n```");
+        let cancelled = markdown(&records, &BTreeSet::from([6]), false).0;
+        assert!(cancelled.contains("> [!example]+ `other`\n\n```json\nnull\n```\n*Cancelled before it ran*\n\n"));
+
+        // Under way: the model thinks where it will speak.
+        let thinking = markdown(&records[..2], &BTreeSet::new(), true).0;
+        assert!(thinking.ends_with("> [!quote]- Thinking…\n> Look in the notes.\n\n"), "{thinking}");
+        let waiting = markdown(&records[..4], &BTreeSet::new(), true).0;
+        assert!(waiting.ends_with("> [!example]- Searches for “\\*concert\\*”\n\n*Thinking…*\n\n"), "{waiting}");
     }
 
     #[test]

@@ -5793,3 +5793,19 @@ msgstr "Bain an eochair"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Níor thug an freastalaí liosta ({error}): clóscríobh ainm na samhla."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Réasúnaíocht"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Theip ar an uirlis:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Níl sé ceadaithe"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Cealaithe sular ritheadh é"

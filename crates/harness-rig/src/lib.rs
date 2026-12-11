@@ -62,6 +62,7 @@ impl RigAgent {
         if let Some(hearing) = &turn.hearing {
             match hearing.heard.try_recv() {
                 Ok(Heard::Text(text)) => self.events.push_back(Event::Said(text)),
+                Ok(Heard::Thought(text)) => self.events.push_back(Event::Thought(text)),
                 Ok(Heard::Done(reply)) => {
                     let reply = ModelTurn::from_policy(&reply, hearing.policy.clone());
                     turn.hearing = None;
@@ -221,6 +222,7 @@ fn tool_result(outcome: &Outcome) -> ToolResult {
 /// What comes from the thread that reads the model.
 enum Heard {
     Text(String),
+    Thought(String),
     Done(Box<CompletionResponse>),
     Failed(String),
 }
@@ -245,10 +247,13 @@ async fn read(
 ) -> Result<Heard, String> {
     let mut reply = model.stream(request).map_err(|e| e.to_string())?;
     while let Some(item) = reply.next().await {
-        if let Item::Event(StreamEvent::Text { text, .. }) = item.map_err(|e| e.to_string())? {
-            say.send(Heard::Text(text)).map_err(|_| "cancelled".to_string())?;
-            wake();
-        }
+        let heard = match item.map_err(|e| e.to_string())? {
+            Item::Event(StreamEvent::Text { text, .. }) => Heard::Text(text),
+            Item::Event(StreamEvent::Reasoning { text, .. }) => Heard::Thought(text),
+            _ => continue,
+        };
+        say.send(heard).map_err(|_| "cancelled".to_string())?;
+        wake();
     }
     reply.finish().await.map(|r| Heard::Done(Box::new(r))).map_err(|e| e.to_string())
 }

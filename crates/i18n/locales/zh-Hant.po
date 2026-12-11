@@ -5753,3 +5753,19 @@ msgstr "移除金鑰"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "伺服器沒有給出清單（{error}）：請輸入模型名稱。"
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "推理"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "工具失敗："
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "不允許"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "執行前已取消"

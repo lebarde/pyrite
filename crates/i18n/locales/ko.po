@@ -5754,3 +5754,19 @@ msgstr "키 제거"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "서버가 목록을 제공하지 않았습니다({error}). 모델 이름을 입력하세요."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "추론"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "도구가 실패했습니다:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "허용되지 않음"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "실행 전에 취소됨"

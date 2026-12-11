@@ -5775,3 +5775,19 @@ msgstr "Отстрани го клучот"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Серверот не даде список ({error}): внесете го името на моделот."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Размислување"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Алатката не успеа:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Не е дозволено"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Откажано пред извршување"

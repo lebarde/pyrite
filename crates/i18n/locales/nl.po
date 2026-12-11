@@ -5776,3 +5776,19 @@ msgstr "Sleutel verwijderen"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "De server gaf geen lijst ({error}): typ de naam van het model."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Redenering"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Het hulpmiddel is mislukt:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Niet toegestaan"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Geannuleerd voordat het liep"

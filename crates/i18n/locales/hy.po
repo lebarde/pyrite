@@ -5774,3 +5774,19 @@ msgstr "Հեռացնել բանալին"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Սերվերը ցանկ չտվեց ({error}). մուտքագրեք մոդելի անունը։"
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Դատողություն"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Գործիքը ձախողվեց:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Թույլատրված չէ"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Չեղարկվեց մինչև կատարվելը"

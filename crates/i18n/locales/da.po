@@ -5768,3 +5768,19 @@ msgstr "Fjern nøglen"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Serveren gav ingen liste ({error}): Skriv modellens navn."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Ræsonnement"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Værktøjet mislykkedes:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Ikke tilladt"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Annulleret før kørsel"

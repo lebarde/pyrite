@@ -5775,3 +5775,19 @@ msgstr "Kulcs eltávolítása"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "A kiszolgáló nem adott listát ({error}): írd be a modell nevét."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Gondolatmenet"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Az eszköz hibát jelzett:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Nem engedélyezett"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Futtatás előtt megszakítva"

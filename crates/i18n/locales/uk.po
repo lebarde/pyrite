@@ -5777,3 +5777,19 @@ msgstr "Вилучити ключ"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Сервер не дав списку ({error}): введіть назву моделі."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Міркування"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Інструмент не спрацював:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Не дозволено"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Скасовано до запуску"

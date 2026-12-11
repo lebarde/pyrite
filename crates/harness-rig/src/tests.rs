@@ -131,6 +131,10 @@ fn request(stream: &TcpStream) -> Value {
 /// A streamed answer, as OpenAI's Chat Completions gives it.
 fn answer(n: usize, reply: &Reply) -> String {
     let mut deltas = Vec::new();
+    // As Ollama gives it, behind SoloLM.
+    if !reply.thought.is_empty() {
+        deltas.push(json!({"content": "", "reasoning": reply.thought}));
+    }
     // In two pieces, as a model speaks.
     let (head, tail) = reply.text.split_at(reply.text.len() / 2);
     deltas.extend([head, tail].iter().filter(|t| !t.is_empty()).map(|t| json!({"content": t})));

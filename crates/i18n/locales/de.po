@@ -5879,3 +5879,19 @@ msgstr "Schlüssel entfernen"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Der Server hat keine Liste geliefert ({error}): Gib den Namen des Modells ein."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Überlegung"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Das Werkzeug ist fehlgeschlagen:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Nicht erlaubt"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Vor der Ausführung abgebrochen"

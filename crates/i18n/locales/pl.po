@@ -5777,3 +5777,19 @@ msgstr "Usuń klucz"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Serwer nie podał listy ({error}): wpisz nazwę modelu."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Rozumowanie"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Narzędzie zawiodło:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Niedozwolone"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Anulowano przed uruchomieniem"

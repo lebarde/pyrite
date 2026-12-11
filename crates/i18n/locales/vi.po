@@ -5763,3 +5763,19 @@ msgstr "Gỡ bỏ khóa"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Máy chủ không cung cấp danh sách ({error}): hãy nhập tên mô hình."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Suy luận"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Công cụ bị lỗi:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Không được phép"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Đã hủy trước khi chạy"

@@ -14,13 +14,15 @@ const PATIENCE: Duration = Duration::from_secs(10);
 /// One answer of the model.
 #[derive(Clone, Debug, Default)]
 pub struct Reply {
+    /// What it thinks first.
+    pub thought: String,
     pub text: String,
     /// The tools it calls, with their parameters.
     pub calls: Vec<(String, Value)>,
 }
 
 pub fn says(text: &str) -> Reply {
-    Reply { text: text.to_string(), calls: Vec::new() }
+    Reply { text: text.to_string(), ..Reply::default() }
 }
 
 pub fn calls(tool: &str, parameters: Value) -> Reply {
@@ -28,6 +30,12 @@ pub fn calls(tool: &str, parameters: Value) -> Reply {
 }
 
 impl Reply {
+    /// It thinks this before.
+    pub fn after_thinking(mut self, thought: &str) -> Reply {
+        self.thought = thought.to_string();
+        self
+    }
+
     /// Another call in the same answer.
     pub fn and_calls(mut self, tool: &str, parameters: Value) -> Reply {
         self.calls.push((tool.to_string(), parameters));
@@ -54,6 +62,9 @@ impl Script {
         let Some(reply) = self.replies.pop_front() else {
             return self.events.push_back(Event::Done);
         };
+        if !reply.thought.is_empty() {
+            self.events.push_back(Event::Thought(reply.thought));
+        }
         if !reply.text.is_empty() {
             self.events.push_back(Event::Said(reply.text));
         }
@@ -113,11 +124,17 @@ pub fn check(agent: impl Fn(Vec<Reply>) -> Box<dyn Agent>) {
     settle(&mut a, &mut tasks);
     assert_eq!(texts(&a), ["Hello.", "Again."]);
 
-    // A tool that reads runs at once, and the model goes on.
-    let (mut a, mut tasks) = begin(Mode::Plan, vec![calls("list", json!({})), says("None.")]);
+    // A tool that reads runs at once, and the model goes on; what it thought is kept apart,
+    // before what it did.
+    let list = calls("list", json!({})).after_thinking("Look first.");
+    let (mut a, mut tasks) = begin(Mode::Plan, vec![list, says("None.").after_thinking("Empty.")]);
     settle(&mut a, &mut tasks);
     assert_eq!(outcomes(&a), [&Outcome::Done("[]".into())]);
     assert_eq!(texts(&a), ["None."]);
+    let thoughts: Vec<&str> =
+        a.records().iter().filter_map(|r| if let Record::Thought(t) = r { Some(t.as_str()) } else { None }).collect();
+    assert_eq!(thoughts, ["Look first.", "Empty."]);
+    assert!(matches!(a.records().get(1), Some(Record::Thought(_))), "{:?}", a.records());
 
     // A change waits for a yes; two calls of one answer get an answer each.
     let both = add_milk().and_calls("add", json!({"title": "bread"}));

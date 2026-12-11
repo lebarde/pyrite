@@ -5771,3 +5771,19 @@ msgstr "გასაღების წაშლა"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "სერვერმა სია არ მოგვცა ({error}): აკრიფეთ მოდელის სახელი."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "მსჯელობა"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "ხელსაწყომ ვერ იმუშავა:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "არ არის დაშვებული"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "გაუქმდა გაშვებამდე"

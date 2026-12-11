@@ -5774,3 +5774,19 @@ msgstr "Ta bort nyckeln"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Servern gav ingen lista ({error}): skriv modellens namn."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Resonemang"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Verktyget misslyckades:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Inte tillåtet"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Avbröts innan det kördes"

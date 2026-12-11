@@ -5776,3 +5776,19 @@ msgstr "Odebrat klíč"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Server nevrátil seznam ({error}): napište název modelu."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Úvaha"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Nástroj selhal:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Nepovoleno"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Zrušeno před spuštěním"

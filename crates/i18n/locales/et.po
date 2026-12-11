@@ -5770,3 +5770,19 @@ msgstr "Eemalda võti"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Server ei andnud loendit ({error}): kirjuta mudeli nimi."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Arutlus"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Tööriist ebaõnnestus:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Pole lubatud"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Tühistati enne käivitamist"

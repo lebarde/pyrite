@@ -5770,3 +5770,19 @@ msgstr "Açarı sil"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Server siyahı vermədi ({error}): modelin adını yazın."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Düşüncə"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Alət uğursuz oldu:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "İcazə verilmir"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "İcra olunmadan ləğv edildi"

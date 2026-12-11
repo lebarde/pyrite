@@ -5871,3 +5871,19 @@ msgstr "Remover a chave"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "O servidor não deu uma lista ({error}): digite o nome do modelo."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Raciocínio"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "A ferramenta falhou:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Não permitido"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Cancelado antes de ser executado"

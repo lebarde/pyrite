@@ -5780,3 +5780,19 @@ msgstr "Αφαίρεση κλειδιού"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Ο διακομιστής δεν έδωσε λίστα ({error}): πληκτρολογήστε το όνομα του μοντέλου."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Συλλογισμός"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Το εργαλείο απέτυχε:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Δεν επιτρέπεται"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Ακυρώθηκε πριν εκτελεστεί"

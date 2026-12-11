@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (connectors, models and keys)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** minor (the model's reasoning and its calls shown whole)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -12,7 +12,8 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | First time | it leads to Settings › Assistant: a connector, then a model ([below](#connectors-models-and-keys)) |
 | Write | Enter sends, Shift+Enter goes to the line, ↑ in an empty field brings the last message back; the status bar shows these keys |
 | The model | in the menu under the field: a click on a name uses it now, its *Default* tick makes it the one conversations begin with |
-| The answer | shown as a note in Reading view: its links open the notes |
+| The answer | shown as a note in Reading view: its links open the notes. While the model works, *Thinking…* stands where its next words will come |
+| How it got there | what the model thought (if its server sends it: `reasoning_content`, `reasoning`) and each call of a tool, folded under a title: a click unfolds it, the call with its parameters and all the tool gave back. What it thought is never sent back to a model |
 | What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"). **It can't change anything** (`Mode::Plan`, and no tool that would) |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
 | Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |

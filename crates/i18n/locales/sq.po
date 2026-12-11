@@ -5774,3 +5774,19 @@ msgstr "Hiq kyçin"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Shërbyesi s’dha listë ({error}): shkruani emrin e modelit."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Arsyetimi"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Mjeti dështoi:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Nuk lejohet"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "U anulua para se të ekzekutohej"

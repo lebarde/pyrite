@@ -5796,3 +5796,19 @@ msgstr "Tynnu’r allwedd"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "Ni roddodd y gweinydd restr ({error}): teipiwch enw’r model."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "Rhesymu"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "Methodd yr offeryn:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "Heb ei ganiatáu"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "Wedi’i ganslo cyn rhedeg"

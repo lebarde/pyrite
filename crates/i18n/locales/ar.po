@@ -5782,3 +5782,19 @@ msgstr "إزالة المفتاح"
 #: crates/ui/src/models.rs
 msgid "The server gave no list ({error}): type the model's name."
 msgstr "لم يقدّم الخادم قائمة ({error}): اكتب اسم النموذج."
+
+#: crates/ui/src/chat.rs
+msgid "Reasoning"
+msgstr "التفكير"
+
+#: crates/ui/src/chat.rs
+msgid "The tool failed:"
+msgstr "فشلت الأداة:"
+
+#: crates/ui/src/chat.rs
+msgid "Not allowed"
+msgstr "غير مسموح"
+
+#: crates/ui/src/chat.rs
+msgid "Cancelled before it ran"
+msgstr "أُلغي قبل تنفيذه"

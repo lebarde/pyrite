@@ -51,6 +51,9 @@ pub struct ToolSpec {
 pub enum Event {
     /// More of what the model is saying.
     Said(String),
+    /// More of what the model thinks before it speaks or calls, when the engine hears it: the
+    /// person may read it; the model isn't given it back.
+    Thought(String),
     Call(Call),
     Done,
     Failed(Failure),

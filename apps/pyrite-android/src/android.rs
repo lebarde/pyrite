@@ -5,6 +5,7 @@ use std::sync::{Arc, Mutex};
 
 use pyrite_engine::model::Document;
 use pyrite_engine::{FileAccess, Session};
+use pyrite_harness_rig::RigAgent;
 use pyrite_ui::App;
 use serde_json::json;
 use winit::platform::android::activity::{AndroidApp, Rect};
@@ -50,6 +51,11 @@ pub fn run(android: AndroidApp) {
             let mut app =
                 App::new(session).fonts_installed().touch_screen().own_folders(own).vault_places(places.0, places.1);
             app.files_access_granted(crate::java::all_files_access(&activity));
+            app.connect = Some(Box::new(|model, ctx| {
+                let ctx = ctx.clone();
+                // No key: a model at home. (A hosted one's waits for a safe place to keep it.)
+                Box::new(RigAgent::open_ai(&model.address, "none", &model.model, move || ctx.request_repaint()))
+            }));
             Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None }))
         }),
     );
@@ -116,6 +122,7 @@ fn session(android: &AndroidApp, shared: Option<&Path>) -> Session {
     session.remember_workspace();
     session.remember_language(language(android).as_deref());
     session.remember_spell();
+    session.remember_chat();
     // Translate, and the other apps that act on a selected text: in the text bar.
     session.text_apps = crate::java::text_apps(android);
     if session.run("vault.openLast", &json!({})).is_err() {

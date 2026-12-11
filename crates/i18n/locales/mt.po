@@ -5587,3 +5587,87 @@ msgstr "Kaxkar biex tiċċaqlaq, oqros biex iżżum, żomm biex iżżid karta"
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Ikklikkja darbtejn biex iżżid karta; ikklikkja bil-lemin għal aktar"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Uri ċ-chat"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Ibgħat messaġġ"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Waqqaf ir-risposta"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Konverżazzjoni ġdida"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Agħżel il-mudell taċ-chat"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Staqsi dwar in-noti tiegħek"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Qed jaħseb…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Indirizz tas-server"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Isem il-mudell"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "L-assistent jaqra n-noti tiegħek u ma jistax jibdilhom. Dak li jaqra jintbagħat lis-server li tindika hawn."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Jaqra {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Ifittex “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Jara l-lista tan-noti"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Il-mudell ma ta l-ebda risposta: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Il-mudell uża l-għodod tiegħu wisq drabi"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Ir-risposta tal-mudell hija twila wisq"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "agħżel mudell l-ewwel"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "l-assistent mhux qed jirrispondi"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "l-assistent diġà qed jirrispondi"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "din it-tieqa m’għandhiex assistent"

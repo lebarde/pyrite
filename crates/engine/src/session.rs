@@ -64,6 +64,8 @@ pub enum RightView {
     LocalGraph,
     /// The open note's footnotes.
     Footnotes,
+    /// The chat with the assistant.
+    Chat,
 }
 
 /// The window's layout, as commands see it.
@@ -242,6 +244,8 @@ pub struct Session {
     pub remote_cache: Option<PathBuf>,
     /// The sound playing or paused (`embed.audio`).
     pub sound: crate::sound::Sound,
+    /// The chat with the window's assistant (`chat.*`).
+    pub chat: crate::chat::Chat,
     /// The audio recorder (`audio.toggleRecording`).
     pub recorder: crate::recorder::Recorder,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
@@ -323,6 +327,7 @@ impl Session {
             switcher_files: None,
             presentation: None,
             sound: crate::sound::Sound::default(),
+            chat: crate::chat::Chat::default(),
             recorder: crate::recorder::Recorder::default(),
             remote_shown: std::collections::BTreeSet::new(),
             remote_cache: None,

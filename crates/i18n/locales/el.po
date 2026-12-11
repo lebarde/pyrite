@@ -5580,3 +5580,87 @@ msgstr "Σύρετε για μετακίνηση, τσιμπήστε για ζο
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Διπλό κλικ για προσθήκη κάρτας· δεξί κλικ για περισσότερα"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Εμφάνιση συνομιλίας"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Συνομιλία"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Αποστολή μηνύματος"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Διακοπή απάντησης"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Νέα συνομιλία"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Επιλογή μοντέλου συνομιλίας"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Ρωτήστε για τις σημειώσεις σας"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Σκέφτεται…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Διεύθυνση διακομιστή"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Όνομα μοντέλου"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν μπορεί να τις αλλάξει. Ό,τι διαβάζει στέλνεται στον διακομιστή που ορίζετε εδώ."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Διαβάζει τη σημείωση {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Αναζητά «{words}»"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Βλέπει τη λίστα των σημειώσεων"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Το μοντέλο δεν έδωσε απάντηση: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Το μοντέλο χρησιμοποίησε τα εργαλεία του πάρα πολλές φορές"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Η απάντηση του μοντέλου είναι υπερβολικά μεγάλη"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "επιλέξτε πρώτα ένα μοντέλο"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "ο βοηθός δεν απαντά αυτή τη στιγμή"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "ο βοηθός απαντά ήδη"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "αυτό το παράθυρο δεν έχει βοηθό"

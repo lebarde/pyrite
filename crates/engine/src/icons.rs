@@ -442,6 +442,10 @@ pub const ICONS: &[(&str, &str)] = &[
     ("embed", "M6 4H4v16h2 M18 4h2v16h-2 M8 15l3-3 2 2 3-4"),
     // An arrow into a sheet: the notes that link here.
     ("backlinks", "M6 3h8l4 4v14H6z M14 3v4h4 M2 14h9 M8 11l3 3-3 3"),
+    // A speech bubble.
+    ("chat", "M4 5h16v11h-9l-5 4v-4H4z"),
+    // A sheet of paper folded into a plane.
+    ("send", "M21 3L3 10l7 3 3 7z M21 3L10 13"),
     // A ribbon hanging from a bar, notched at the bottom.
     ("bookmark", "M7 3h10v18l-5-4-5 4z"),
     // A padlock: a body and its shackle.
@@ -704,6 +708,11 @@ pub fn for_command(id: &str) -> &'static str {
         "tools.pickDailyFormat" => "calendar",
         "tools.convertFormats" => "refresh",
         "workspace.showFootnotes" => "footnotes",
+        "workspace.showChat" => "chat",
+        "chat.send" => "send",
+        "chat.stop" => "x",
+        "chat.new" => "plus",
+        "chat.setModel" => "settings",
         "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints"

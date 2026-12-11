@@ -5579,3 +5579,87 @@ msgstr "Trageți pentru a vă deplasa, ciupiți pentru zoom, țineți apăsat pe
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Dublu clic pentru a adăuga un card; clic dreapta pentru mai mult"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Arată chatul"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Trimite un mesaj"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Oprește răspunsul"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Conversație nouă"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Alege modelul chatului"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Întreabă despre notele tale"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Se gândește…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Adresa serverului"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Numele modelului"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Asistentul îți citește notele și nu le poate modifica. Ce citește ajunge la serverul pe care îl indici aici."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Citește {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Caută „{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Parcurge lista notelor"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Modelul nu a dat niciun răspuns: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Modelul și-a folosit instrumentele de prea multe ori"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Răspunsul modelului este prea lung"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "alege mai întâi un model"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "asistentul nu răspunde acum"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "asistentul răspunde deja"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "această fereastră nu are asistent"

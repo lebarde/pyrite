@@ -5577,3 +5577,87 @@ msgstr "Цягніце, каб перамяшчацца, звядзіце пал
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Двойчы пстрыкніце, каб дадаць картку; правая кнопка — больш"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Паказаць чат"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Чат"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Адправіць паведамленне"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Спыніць адказ"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Новая размова"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Выбраць мадэль чата"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Спытайце пра свае нататкі"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Думае…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Адрас сервера"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Назва мадэлі"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Памочнік чытае вашы нататкі і не можа іх змяняць. Тое, што ён чытае, адпраўляецца на сервер, які вы тут укажаце."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Чытае {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Шукае «{words}»"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Праглядае спіс нататак"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Мадэль не дала адказу: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Мадэль занадта шмат разоў выкарыстала свае інструменты"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Адказ мадэлі занадта доўгі"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "спачатку выберыце мадэль"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "памочнік зараз не адказвае"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "памочнік ужо адказвае"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "у гэтым акне няма памочніка"

@@ -29,6 +29,10 @@ pub enum Shows {
     VaultPicker,
     /// The search pane takes the keyboard.
     SearchField,
+    /// The chat's field takes the keyboard.
+    ChatField,
+    /// The chat's model was chosen: its form closes.
+    ChatModel,
     /// The answer's `text` goes to the system clipboard.
     Clipboard,
     /// The picture at the answer's `path` (in the vault) goes to the system clipboard.

@@ -5579,3 +5579,87 @@ msgstr "I-drag para gumalaw, i-pinch para mag-zoom, pindutin nang matagal para m
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "I-double-click para magdagdag ng card; right-click para sa iba pa"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Ipakita ang chat"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Magpadala ng mensahe"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Ihinto ang sagot"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Bagong usapan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Pumili ng modelo ng chat"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Magtanong tungkol sa mga tala mo"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Nag-iisip…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Address ng server"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Pangalan ng modelo"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Binabasa ng assistant ang mga tala mo pero hindi nito mababago ang mga iyon. Ang binabasa nito ay napupunta sa server na ilalagay mo rito."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Binabasa ang {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Hinahanap ang “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Tinitingnan ang listahan ng mga tala"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Walang ibinigay na sagot ang modelo: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Masyadong maraming beses ginamit ng modelo ang mga tool nito"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Masyadong mahaba ang sagot ng modelo"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "pumili muna ng modelo"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "walang sinasagot ngayon ang assistant"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "sumasagot na ang assistant"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "walang assistant ang window na ito"

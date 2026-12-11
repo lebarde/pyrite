@@ -92,6 +92,8 @@ pub struct View<'a> {
     pub path: Option<&'a std::path::Path>,
     /// A page preview: in Reading view, whatever the note's mode, without the page's margins.
     pub preview: bool,
+    /// A click on a link follows it, though the tab isn't the active one.
+    pub links: bool,
 }
 
 /// What a drawn fence shows.
@@ -177,6 +179,8 @@ pub struct Editor {
     spelling: spelling::Spelling,
     /// The selection is being dragged somewhere.
     dragging_text: bool,
+    /// The end stays in view as the text grows, unless it was scrolled away.
+    pub follows_end: bool,
     /// The visible height (for Page Up / Page Down).
     viewport_h: f32,
     /// The note shows from its top (not scrolled): pulled down there, it runs the quick action.
@@ -361,6 +365,17 @@ impl Editor {
         Some(line.caret_rect(text, at.off).center())
     }
 
+    /// Never load a picture from the internet, even if the vault's setting lets them.
+    pub fn keep_offline(&mut self) {
+        self.embeds.offline = true;
+    }
+
+    /// The pictures from the internet it asked for.
+    #[cfg(test)]
+    pub fn pictures_fetched(&self) -> usize {
+        self.embeds.fetched()
+    }
+
     /// Paint the document (only the visible lines); returns what the mouse asks for, if any.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Action> {
         // The title on top: the note's file name, without `.md` (Settings › Show inline title).
@@ -376,6 +391,7 @@ impl Editor {
             title,
             path,
             preview: false,
+            links: false,
         };
         self.show_view(ui, look, s, view)
     }
@@ -403,9 +419,11 @@ impl Editor {
         self.ways.follow(view.doc);
         let mut asked = None;
         // Each tab keeps its own scroll position.
-        let scroll = egui::ScrollArea::vertical().id_salt(view.tab).auto_shrink([false, false]).show_viewport(
-            ui,
-            |ui, viewport| {
+        let scroll = egui::ScrollArea::vertical()
+            .id_salt(view.tab)
+            .stick_to_bottom(self.follows_end)
+            .auto_shrink([false, false])
+            .show_viewport(ui, |ui, viewport| {
                 let full = ui.available_width();
                 let readable = !view.preview && s.options.readable_length;
                 let width = editor_style.max_width.filter(|_| readable).map_or(full, |m| m.min(full));
@@ -524,8 +542,7 @@ impl Editor {
                     self.caret_menu(ui, look, s, &lines, view, &mut asked);
                 }
                 self.lines = lines;
-            },
-        );
+            });
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
         self.at_top = scroll.state.offset.y <= 0.5;
@@ -1116,7 +1133,16 @@ impl Editor {
         }
         // Another pane: a click makes it the active one.
         if !view.active {
-            if resp.clicked() || resp.drag_started() {
+            let link =
+                resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
+                    match target_at(lines, doc, p, mods.command, mode, st.notes.as_ref()) {
+                        Some(Target::Link(at, _)) => Some(Action::FollowLink(at, mods.command)),
+                        _ => None,
+                    }
+                });
+            if link.is_some() {
+                *asked = link;
+            } else if resp.clicked() || resp.drag_started() {
                 *asked = Some(Action::Focus);
             }
             return;

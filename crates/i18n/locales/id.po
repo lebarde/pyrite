@@ -5567,3 +5567,87 @@ msgstr "Seret untuk bergerak, cubit untuk memperbesar, tahan untuk menambah kart
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Klik dua kali untuk menambah kartu; klik kanan untuk lainnya"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Tampilkan obrolan"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Obrolan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Kirim pesan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Hentikan jawaban"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Percakapan baru"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Pilih model obrolan"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Tanyakan tentang catatan Anda"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Sedang berpikir…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Alamat server"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Nama model"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Asisten membaca catatan Anda dan tidak dapat mengubahnya. Apa yang dibacanya dikirim ke server yang Anda sebutkan di sini."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Membaca {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Mencari “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Melihat daftar catatan"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Model tidak memberi jawaban: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Model terlalu sering menggunakan alatnya"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Jawaban model terlalu panjang"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "pilih model terlebih dahulu"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "asisten sedang tidak menjawab"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "asisten masih sedang menjawab"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "jendela ini tidak memiliki asisten"

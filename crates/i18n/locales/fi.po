@@ -5577,3 +5577,87 @@ msgstr "Vedä liikkuaksesi, nipistä zoomataksesi, pidä painettuna lisätäkses
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Kaksoisnapsauta lisätäksesi kortin; hiiren oikealla lisää"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Näytä keskustelu"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Keskustelu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Lähetä viesti"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Pysäytä vastaus"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Uusi keskustelu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Valitse keskustelun kielimalli"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Kysy muistiinpanoistasi"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Ajattelee…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Palvelimen osoite"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Kielimallin nimi"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Avustaja lukee muistiinpanojasi eikä voi muuttaa niitä. Kaikki sen lukema lähetetään palvelimelle, jonka annat tässä."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Lukee muistiinpanoa {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Hakee sanoilla ”{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Katsoo muistiinpanojen luetteloa"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Kielimalli ei antanut vastausta: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Kielimalli käytti työkalujaan liian monta kertaa"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Kielimallin vastaus on liian pitkä"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "valitse ensin kielimalli"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "avustaja ei ole vastaamassa"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "avustaja vastaa jo"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "tässä ikkunassa ei ole avustajaa"

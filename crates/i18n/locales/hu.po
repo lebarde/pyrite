@@ -5575,3 +5575,87 @@ msgstr "Húzza a mozgáshoz, csippentsen a nagyításhoz, tartsa nyomva kártya 
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Dupla kattintással kártyát ad hozzá; jobb kattintás a többihez"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Csevegés megjelenítése"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Csevegés"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Üzenet küldése"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Válasz leállítása"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Új beszélgetés"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Csevegés modelljének kiválasztása"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Kérdezz a jegyzeteidről"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Gondolkodás…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Kiszolgáló címe"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Modell neve"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Az asszisztens olvassa a jegyzeteidet, de nem módosíthatja őket. Amit elolvas, az itt megadott kiszolgálóra kerül."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Elolvassa: {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Keresi: „{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Megnézi a jegyzetek listáját"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "A modell nem adott választ: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "A modell túl sokszor használta az eszközeit"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "A modell válasza túl hosszú"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "előbb válassz modellt"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "az asszisztens éppen nem válaszol"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "az asszisztens már éppen válaszol"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "ebben az ablakban nincs asszisztens"

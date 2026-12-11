@@ -5579,3 +5579,87 @@ msgstr "Vilkite judėti, suspauskite mastelį keisti, palaikykite kortelei prid�
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Dukart spustelėkite kortelei pridėti; dešinysis spustelėjimas – daugiau"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Rodyti pokalbį"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Pokalbis"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Siųsti žinutę"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Sustabdyti atsakymą"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Naujas pokalbis"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Pasirinkti pokalbio modelį"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Klauskite apie savo pastabas"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Mąstoma…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Serverio adresas"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Modelio pavadinimas"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Asistentas skaito jūsų pastabas, bet negali jų keisti. Tai, ką jis perskaito, siunčiama į čia nurodytą serverį."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Skaito pastabą {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Ieško „{words}“"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Peržiūri pastabų sąrašą"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Modelis nepateikė atsakymo: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Modelis per daug kartų naudojo savo įrankius"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Modelio atsakymas per ilgas"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "pirmiausia pasirinkite modelį"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "asistentas šiuo metu neatsakinėja"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "asistentas jau atsakinėja"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "šiame lange nėra asistento"

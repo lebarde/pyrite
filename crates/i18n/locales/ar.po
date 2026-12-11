@@ -5582,3 +5582,87 @@ msgstr "اسحب للتنقل، وقرّب بإصبعين للتكبير، وا�
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "انقر نقرًا مزدوجًا لإضافة بطاقة، وانقر بزر الفأرة الأيمن للمزيد"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "إظهار الدردشة"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "الدردشة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "إرسال رسالة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "إيقاف الإجابة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "محادثة جديدة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "اختيار نموذج الدردشة"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "اسأل عن ملاحظاتك"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "جارٍ التفكير…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "عنوان الخادم"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "اسم النموذج"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "يقرأ المساعد ملاحظاتك ولا يمكنه تغييرها. وما يقرؤه يُرسَل إلى الخادم الذي تحدده هنا."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "يقرأ {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "يبحث عن «{words}»"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "يستعرض قائمة الملاحظات"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "لم يقدّم النموذج أي إجابة: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "استخدم النموذج أدواته مرات كثيرة جدًا"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "إجابة النموذج طويلة جدًا"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "اختر نموذجًا أولًا"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "المساعد لا يجيب الآن"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "المساعد يجيب بالفعل"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "لا يوجد مساعد في هذه النافذة"

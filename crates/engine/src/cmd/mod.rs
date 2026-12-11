@@ -11,6 +11,7 @@ pub mod canvas_arrange;
 pub mod canvas_edit;
 pub mod canvas_files;
 pub mod caret;
+pub mod chat;
 pub mod composer;
 pub mod convert;
 pub mod cursors;
@@ -111,6 +112,7 @@ pub fn registry() -> Registry {
     v.extend(windows::specs());
     v.extend(sound::specs());
     v.extend(recorder::specs());
+    v.extend(chat::specs());
     v.extend(remote::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());

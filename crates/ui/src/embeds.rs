@@ -91,6 +91,8 @@ const MAX_REMOTE: usize = 64;
 /// Decoded pictures and read notes, by target, for one version of the vault's files.
 #[derive(Default)]
 pub struct Embeds {
+    /// Pictures from the internet never load here, whatever the vault's setting.
+    pub offline: bool,
     cache: HashMap<String, Loaded>,
     /// Pictures from the internet, by address (kept when the vault's files change).
     remote: HashMap<String, Remote>,
@@ -217,7 +219,7 @@ impl Embeds {
     ) -> Option<Shown> {
         s.vault_root.as_ref()?;
         if remote::is_remote(target) {
-            return Some(self.remote(ui, look, s, s.remote_allowed(note), target, width));
+            return Some(self.remote(ui, look, s, !self.offline && s.remote_allowed(note), target, width));
         }
         let version = (s.files_version, s.graph.version());
         if self.version != Some(version) {
@@ -276,6 +278,11 @@ impl Embeds {
 }
 
 impl Embeds {
+    #[cfg(test)]
+    pub fn fetched(&self) -> usize {
+        self.remote.len()
+    }
+
     /// A picture from the internet: its address until it may load and has loaded.
     fn remote(
         &mut self,

@@ -1,39 +1,44 @@
-# Longe in Pyrite
+# The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (first version)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (the reading chat, built)
 
-How Pyrite takes in the [harness](README.md). This file stays in Pyrite when the others leave. The interface itself (the chat in the right panel, its two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1, and isn't repeated here.
+What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
+
+## The chat, as built
+
+| | |
+|---|---|
+| Open it | the palette's *Show Chat*, or the speech bubble at the top of the right panel |
+| First time | it asks for a server (OpenAI's format: Ollama, SoloLM, llama.cpp…) and a model's name, kept in `assistant.json` in the user's cache folder |
+| Write | Enter sends, Shift+Enter goes to the line |
+| The answer | shown as a note in Reading view: its links open the notes |
+| What it can do | list the notes, search them, read one. **It can't change anything** (`Mode::Plan`, and no tool that would) |
+| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel` |
+
+Four guards:
+
+- **What it reads leaves the machine** when the model is elsewhere. The form says so, before the first message.
+- **No picture from the internet loads in an answer**, whatever the vault's setting: a note the model read could otherwise have it send, in a picture's address, what is in another note.
+- **Another vault begins another conversation**: what was said of one isn't sent about the next.
+- **The agents of the control channel** can write in the chat, not answer its questions (it has none yet).
+
+Not yet: a key (so no hosted model), conversations kept after closing, the notes of several folders, the web.
 
 ## Not a microbe
 
-The owner's condition: the harness must not spread through Pyrite's code. Three rules, the first two checked by `cargo xtask layers`:
+The owner's condition: the harness must not spread through Pyrite's code.
 
-1. **One crate knows Longe**: `pyrite-assistant` (L5). No other manifest names a `longe*` crate.
-2. **The engine doesn't know there is an assistant.** It holds a mailbox of plain data, as it already does for agents (`engine::agents`).
-3. **The window knows `pyrite-assistant`'s types only**: entries to draw, and commands to run.
+1. **The engine doesn't know there is an assistant.** It holds a mailbox of plain data (`engine::chat`), as for the audio recorder: `chat.send` puts a message in it, the window takes it at the next frame.
+2. **The window knows `pyrite-assistant` and `pyrite-harness`**, in one file, `ui/src/chat.rs`; it never knows Rig. The app hands it a function that reaches a model (`App::connect`).
+3. **Without that function, there is no chat**: the web version has none, and its commands are disabled.
 
-The test of it: remove the crate, its mailbox and the chat's view, and Pyrite builds. Each is one folder or one file.
-
-```mermaid
-flowchart TB
-    U["ui (L6): the chat's view"] -->|"runs chat.send, chat.answer…"| E["engine (L4): Session<br/>+ the mailbox"]
-    U -->|"reads what to draw"| A["pyrite-assistant (L5)"]
-    A -->|"takes the messages,<br/>runs commands"| E
-    A --> L["longe, longe-http"]
-    L -->|"HTTP"| M["SoloLM, Ollama, Claude…"]
-```
+The test of it: remove the three crates, the mailbox, `cmd/chat.rs` and `ui/src/chat.rs`, and Pyrite builds but for the lines that name them.
 
 ## How it runs
 
-Pyrite already does this for the control channel: a request arrives on a thread, waits in a queue, and `App::logic` answers it on the window's thread once per frame. The assistant is a second such queue.
-
-1. A key, the palette or an agent runs `chat.send {"text": …}`. The command puts it in the mailbox, `session.assistant`.
-2. At the next frame, `pyrite_assistant::tick(&mut session)` empties the mailbox, then `Assistant::tick` runs what may run.
-3. A thread of `longe-http` hears the model; `on_wake` is `ctx.request_repaint()`.
-
-So `chat.send`, `chat.answer`, `chat.stop`, `chat.setMode`, `chat.new` and `chat.resume` are ordinary commands: they have shortcuts, they are in the palette, and they are tested without a window, with Longe's scripted model.
-
-One of them is closed to agents: **`chat.answer` is refused from the control channel and MCP.** An agent that could say yes in the person's place would undo the whole of the permissions.
+1. A key, the palette or an agent runs `chat.send {"text": …}`.
+2. At the next frame, `App::follow_chat` gives it to the assistant, which runs one step: hears what the model said, runs the tools it asked for, on the window's thread.
+3. The model is heard on another thread, which asks the window for a frame when something comes.
 
 ## Tools, not all the commands
 
@@ -45,7 +50,7 @@ The owner's note proposed that the model call any command through `execute`. Rea
 
 **333 commands are too many to choose from**, for a local model above all.
 
-So eight tools, which name the note they act on and never move the caret:
+So eight tools in the end (the first three are built), which name the note they act on and never move the caret:
 
 | Tool | Effect | Does |
 |---|---|---|
@@ -87,10 +92,10 @@ The spring concert. Write in French. The programme is in [[Programme]].
 
 ## Modes
 
-| In Pyrite (`Tab`) | In Longe |
+| In Pyrite (`Tab`) | In the harness |
 |---|---|
 | Commands | none: the palette as it is |
-| Chat · thinking | `Plan` |
+| Chat · thinking | `Plan`: the one built |
 | Chat · writing | `Ask` |
 | Chat · auto | `Auto` |
 
@@ -109,25 +114,19 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 
 ## Rules of Pyrite's to change
 
-When the code comes, not before:
-
-- `AGENTS.md`: "Only `engine::dictionaries` goes on the network" becomes "only `engine::dictionaries` and `pyrite-assistant`". The owner agreed to a second door on 2026-12-11. It contacts the addresses the person typed, after a message they sent or a task they scheduled; no telemetry.
-- `xtask/src/layers.rs`: `pyrite-assistant` at L5, and the rule on `longe*`.
-- **Keys**: `<profile>/model-keys.json`, mode 0600, as the control channel's key. Never in the vault, which may be synchronised.
-- **Every text** of the chat through `pyrite_i18n`, from the values Longe gives.
+- **Done:** `AGENTS.md` (the network, the layers), `xtask/src/layers.rs`, every text of the chat through `pyrite_i18n`.
+- **Keys**, when they come: `<profile>/model-keys.json`, mode 0600, as the control channel's key. Never in the vault, which may be synchronised, nor in a command's parameters, which `--verbose` prints.
 
 ## Steps
 
-| # | What | Longe |
+| # | What | State |
 |---|---|---|
-| A1 | `note.read`, `note.edit`, `note.create`, and `links`: commands with tests. **Useful at once**, for Claude Code through MCP | — |
-| A2 | `pyrite-assistant` with the scripted model; the mailbox; `chat.*`; the layers' rule | L0 |
-| A3 | the chat in the right panel; a real model; Plan mode, `Read` tools only | L1 |
-| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | L2 |
-| A5 | projects; Auto mode; `pyrite-cli acp` | L4 |
-| A6 | the dream and the review list | L6 |
-
-A1 depends on nothing, A3 is safe by construction: it can't change a note.
+| A1 | `note.read`, `note.edit`, `note.create`, and `links`: commands with tests; useful to Claude Code too, through MCP | to do |
+| A2 | `pyrite-assistant` with a scripted model; the mailbox; `chat.*`; the layers' rule | **done** |
+| A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
+| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed; a key | next |
+| A5 | projects; Auto mode; `pyrite-cli acp` | |
+| A6 | the dream and the review list | |
 
 ## Left to the owner
 

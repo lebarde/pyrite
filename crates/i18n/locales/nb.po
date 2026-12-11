@@ -5569,3 +5569,87 @@ msgstr "Dra for å flytte deg, knip for å zoome, hold inne for å legge til et 
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Dobbeltklikk for å legge til et kort; høyreklikk for mer"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Vis chatten"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Send en melding"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Stopp svaret"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Ny samtale"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Velg modell for chatten"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Spør om notatene dine"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Tenker…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Serveradresse"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Modellnavn"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Assistenten leser notatene dine og kan ikke endre dem. Det den leser, sendes til serveren du oppgir her."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Leser {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Søker etter «{words}»"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Ser på listen over notater"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Modellen ga ikke noe svar: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Modellen brukte verktøyene sine for mange ganger"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Svaret fra modellen er for langt"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "velg en modell først"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "assistenten holder ikke på å svare"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "assistenten holder allerede på å svare"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "dette vinduet har ingen assistent"

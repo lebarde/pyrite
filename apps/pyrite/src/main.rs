@@ -9,6 +9,7 @@ use std::time::Duration;
 use pyrite_engine::Session;
 use pyrite_engine::model::Document;
 use pyrite_engine::window::{self, WindowState};
+use pyrite_harness_rig::RigAgent;
 use pyrite_ui::{App, ControlRequest};
 use serde_json::{Value, json};
 
@@ -192,6 +193,11 @@ fn main() -> ExitCode {
                 app.player = Some(Box::new(sound::SoundOut::default()));
                 app.recorder = Some(Box::new(record::MicIn::default()));
             }
+            app.connect = Some(Box::new(|model, ctx| {
+                let ctx = ctx.clone();
+                // No key: a model at home. (A hosted one's waits for a safe place to keep it.)
+                Box::new(RigAgent::open_ai(&model.address, "none", &model.model, move || ctx.request_repaint()))
+            }));
             app.clipboard_html = Some(clipboard_html);
             app.copy_html = Some(copy_html);
             app.frameless = true;
@@ -256,6 +262,7 @@ fn remembered_session() -> Session {
     session.remember_workspace();
     session.remember_language(sys_locale::get_locale().as_deref());
     session.remember_spell();
+    session.remember_chat();
     session
 }
 

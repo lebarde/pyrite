@@ -5576,3 +5576,87 @@ msgstr "Arrastatu mugitzeko, atximurkatu zooma egiteko, eutsi sakatuta txartel b
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Egin klik bikoitza txartel bat gehitzeko; eskuineko klik gehiagorako"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Erakutsi txata"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Txata"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Bidali mezu bat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Gelditu erantzuna"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Elkarrizketa berria"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Aukeratu txataren eredua"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Galdetu zure oharrei buruz"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Pentsatzen…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Zerbitzariaren helbidea"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Ereduaren izena"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Laguntzaileak zure oharrak irakurtzen ditu, eta ezin ditu aldatu. Irakurtzen duena hemen adierazten duzun zerbitzarira doa."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "{note} oharra irakurtzen du"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "«{words}» bilatzen du"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Oharren zerrenda ikusten du"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Ereduak ez du erantzunik eman: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Ereduak gehiegitan erabili ditu bere tresnak"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Ereduaren erantzuna luzeegia da"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "aukeratu lehenik eredu bat"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "laguntzailea ez da erantzuten ari"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "laguntzailea dagoeneko erantzuten ari da"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "leiho honek ez du laguntzailerik"

@@ -189,6 +189,7 @@ impl App {
         self.follow_app_icon(ctx);
         self.follow_sound(ctx);
         self.follow_recording(ctx);
+        self.follow_chat(ctx);
         self.follow_system_scheme(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);
@@ -573,6 +574,7 @@ impl App {
                 RightView::Properties => self.properties.show(ui, look, s),
                 RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
                 RightView::Footnotes => panels::footnotes(ui, look, s),
+                RightView::Chat => self.chat.show(ui, look, s),
                 RightView::LocalGraph => {
                     *graph_ask = self.side_graph.show_side(ui, look, s);
                     None

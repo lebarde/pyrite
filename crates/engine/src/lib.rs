@@ -60,6 +60,7 @@ pub mod bases;
 pub mod bookmarks;
 pub mod canvas;
 pub mod catalog;
+pub mod chat;
 pub mod clock;
 pub mod cmd;
 pub mod completions;

@@ -9,6 +9,8 @@ description = "Pyrite L6: the egui front end (thin: reads the Session, runs comm
 pyrite-i18n = { workspace = true }
 pyrite-icon = { workspace = true }
 pyrite-engine = { workspace = true }
+pyrite-harness = { workspace = true }
+pyrite-assistant = { workspace = true }
 egui = "0.36"
 unicode-bidi = { workspace = true }
 # Which characters a right-to-left line shows mirrored: `(` as `)` (MIT/Apache-2.0, no dependency).
@@ -22,6 +24,7 @@ skrifa = { version = "0.44", default-features = false, features = ["std"] }
 vello_cpu = { version = "0.1", default-features = false, features = ["std", "u8_pipeline", "f32_pipeline"] }
 
 [dev-dependencies]
+pyrite-harness = { workspace = true, features = ["testing"] }
 egui_kittest = "0.36"
 
 [lints]

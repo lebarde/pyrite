@@ -83,6 +83,7 @@ impl SlideView {
                     title: None,
                     path: None,
                     preview: true,
+                    links: false,
                 };
                 self.editor.show_view(ui, look, s, view);
             });

@@ -83,7 +83,7 @@ fn clicking_bold_runs_format_bold() {
     assert!(h.state().session.can_undo());
 }
 
-fn click(h: &mut Harness<'static, App>, p: egui::Pos2) {
+pub(crate) fn click(h: &mut Harness<'static, App>, p: egui::Pos2) {
     h.hover_at(p);
     h.run();
     for pressed in [true, false] {

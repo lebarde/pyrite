@@ -4,11 +4,15 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Pyrite desktop application"
+# The assistant's engine's (Rig).
+rust-version = "1.97.1"
 
 [dependencies]
 pyrite-engine = { workspace = true }
 pyrite-build = { workspace = true }
 pyrite-agent = { workspace = true }
+# The engine of the chat's assistant: chosen here, and here only (docs/harness).
+pyrite-harness-rig = { workspace = true }
 pyrite-icon = { workspace = true }
 pyrite-ui = { path = "../../crates/ui" }
 eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "accesskit", "wayland", "x11"] }

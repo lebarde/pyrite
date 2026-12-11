@@ -107,20 +107,18 @@ pub fn left_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<
 /// The right panel's buttons.
 pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let v = s.workspace.right_view;
-    switcher(
-        ui,
-        look,
-        s,
-        BACKLINKS,
-        &[
-            ("workspace.showBacklinks", v == RightView::Backlinks),
-            ("workspace.showOutline", v == RightView::Outline),
-            ("workspace.showProperties", v == RightView::Properties),
-            ("workspace.showOutgoing", v == RightView::Outgoing),
-            ("workspace.showLocalGraph", v == RightView::LocalGraph),
-            ("workspace.showFootnotes", v == RightView::Footnotes),
-        ],
-    )
+    let views = [
+        ("workspace.showBacklinks", v == RightView::Backlinks),
+        ("workspace.showOutline", v == RightView::Outline),
+        ("workspace.showProperties", v == RightView::Properties),
+        ("workspace.showOutgoing", v == RightView::Outgoing),
+        ("workspace.showLocalGraph", v == RightView::LocalGraph),
+        ("workspace.showFootnotes", v == RightView::Footnotes),
+        ("workspace.showChat", v == RightView::Chat),
+    ];
+    // A window without an assistant doesn't offer the chat, last of them.
+    let shown = views.len() - usize::from(!s.chat.available);
+    switcher(ui, look, s, BACKLINKS, views.get(..shown).unwrap_or(&views))
 }
 
 pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {

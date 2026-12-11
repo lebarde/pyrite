@@ -5596,3 +5596,87 @@ msgstr "Llusgwch i symud, pinsiwch i chwyddo, daliwch i ychwanegu cerdyn"
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Cliciwch ddwywaith i ychwanegu cerdyn; de-gliciwch am fwy"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Dangos sgwrs"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Sgwrs"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Anfon neges"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Atal yr ateb"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Sgwrs newydd"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Dewis model y sgwrs"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Gofynnwch am eich nodiadau"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Yn meddwl…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Cyfeiriad y gweinydd"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Enw’r model"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Mae’r cynorthwyydd yn darllen eich nodiadau ac ni all eu newid. Mae’r hyn y mae’n ei ddarllen yn mynd i’r gweinydd rydych chi’n ei enwi yma."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Yn darllen {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Yn chwilio am “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Yn rhestru’r nodiadau"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Ni roddodd y model ateb: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Defnyddiodd y model ei offer ormod o weithiau"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Mae ateb y model yn rhy hir"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "dewiswch fodel yn gyntaf"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "nid yw’r cynorthwyydd yn ateb"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "mae’r cynorthwyydd eisoes yn ateb"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "does dim cynorthwyydd yn y ffenestr hon"

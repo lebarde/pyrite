@@ -1,10 +1,33 @@
-# Longe: an AI harness any application can take in (specification)
+# Pyrite's AI harness
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (first version)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (Rig adopted, the first chat built)
 
-Status: **specification, nothing is built.** This folder is written to leave Pyrite: every file but [pyrite.md](pyrite.md) moves to Longe's own repository. The origin is the owner's note of 2026-12-10 (`bugs/2026-12-10_harnais-ia.md`) and the owner's request of 2026-12-11.
+The assistant in Pyrite's chat, and the harness under it. The origin is the owner's note of 2026-12-10 (`bugs/2026-12-10_harnais-ia.md`).
 
-*Longe* is a working name: the long rein a horse is trained on. It moves by itself, within the length you hold. The name is the owner's to choose (see [Decisions](#decisions-for-the-owner)).
+**Built:** the chat in the right panel, which reads the vault's notes and can't change them, over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)). **Next:** editing notes after a yes ([pyrite.md](pyrite.md#steps), A4).
+
+The rest of this page and [interface.md](interface.md) are the **specification written before**, for a harness of our own named *Longe*. Its ideas are the ones built; its crates, its formats and its milestones L0 and L1 gave way to Rig. What isn't built yet (ACP, WASM, other hosts) still stands as a plan.
+
+## What is built
+
+```mermaid
+flowchart TB
+    P["apps/pyrite, pyrite-android<br/>choose the engine"] --> UI["ui (L6)<br/>the chat's panel"]
+    P --> HR
+    UI --> A["pyrite-assistant (L5)<br/>Pyrite's tools: list, search, read"]
+    A --> H["pyrite-harness (L4)<br/>conversation, permissions,<br/>and the <b>port</b>: trait Agent"]
+    HR["pyrite-harness-rig (L5)<br/>the only one that knows Rig"] -->|"fits"| H
+    HR --> M["Model: Ollama, SoloLM…"]
+```
+
+The dependency is turned round: the harness says what it needs of an engine (`Agent`: `start`, `poll`, `result`, `stop`), and Rig is fitted to it. To change engines, write another crate that fits the port, make it pass `pyrite_harness::testing::check`, and name it in the two apps.
+
+| What | Where | Who checks |
+|---|---|---|
+| `rig*` is named by `pyrite-harness-rig` alone | `xtask/src/layers.rs`, `CONFINED` | `cargo xtask layers` |
+| `pyrite-harness-rig` is named by the apps alone | `xtask/src/layers.rs`, `PLUGS` | `cargo xtask layers` |
+| the harness doesn't know Pyrite, nor the engine (`pyrite-engine`) the harness | both at L4 | `cargo xtask layers` |
+| any engine keeps the same rules | `crates/harness/src/testing.rs` | `cargo test` (a scripted engine, and Rig against a local server) |
 
 ## What it is
 
@@ -56,8 +79,8 @@ flowchart LR
 | [interface.md](interface.md) | the Rust interface, the rules it keeps, the test kit: **the normative part** |
 | [doors.md](doors.md) | the same thing through ACP and through WASM |
 | [hosts.md](hosts.md) | Zed, Rustick, Home Assistant and others: how each would use it, what each one changed in the design |
-| [rig.md](rig.md) | the trial of Rig: what it gives, what it lacks, what is proposed |
-| [pyrite.md](pyrite.md) | how Pyrite takes it in, and how it stays out of the rest of Pyrite |
+| [rig.md](rig.md) | Rig: why it was taken, and its limits |
+| [pyrite.md](pyrite.md) | the chat in Pyrite: what is built, what comes next |
 
 ## What exists already
 
@@ -66,11 +89,9 @@ Checked on 2026-12-11. The need is seen by others: it is worth doing, and not al
 | Project | What it is | Why not simply that one |
 |---|---|---|
 | [io-harness](https://github.com/initorigin/io-harness) | the nearest idea: an embeddable agent in Rust, with permissions, sessions, MCP | asynchronous on Tokio in its examples, a store in SQLite (C code), a workspace that is a folder on disk; its documentation mentions neither the browser nor ACP |
-| [Rig](https://github.com/0xPlaygrounds/rig) | a library of models and agents, MIT, whose agent loop is the state machine this specification describes | **tried on 2026-12-11, and it suits: see [rig.md](rig.md)**, which proposes it in place of `longe`'s core |
+| [Rig](https://github.com/0xPlaygrounds/rig) | a library of models and agents, MIT, whose agent loop is the state machine this specification describes | **adopted on 2026-12-11: see [rig.md](rig.md)** |
 | [Goose](https://github.com/aaif-goose/goose/discussions/9848) | a full agent, being cut into crates | about 700 crates in its graph ([a project that tried](https://github.com/block/buzz/pull/3262)) |
 | OpenCode, Claude Code, Codex | full agents, run beside the application | nothing on a telephone or in a browser; a second program to install |
-
-**Rig first, half a day.** Before L0, the same small assistant is tried in Rustick with Rig. If it stays clear, works in a frame loop without Tokio and on Android, Longe is built on Rig's models or isn't built. That answer costs half a day; finding it out at L3 would cost weeks.
 
 ## Milestones
 
@@ -96,7 +117,4 @@ L1 and L2 are the proof. If at the end of L2 Pyrite's own code for the assistant
 
 ## Decisions for the owner
 
-1. **The name.** Free on crates.io on 2026-12-11: `longe`, `attelage`, `sangle`, `licol`, `harnais`, `surcingle`. Taken: `bridle`, `hitch`, `sidekick`. Trademarks and other registries not checked. Proposed: `longe`.
-2. **The first host after Pyrite.** Proposed: Rustick, whose copy-and-paste to a language model ([hosts.md](hosts.md#rustick)) becomes one field.
-3. **The licence.** Proposed: MIT, as Pyrite. SoloLM's GPL would keep most applications from using it.
-4. **The half-day with Rig** before L0. Proposed: yes.
+Settled on 2026-12-11: the harness goes on the network; Rig is adopted, behind an interface of ours. Open: the first host after Pyrite (proposed: Rustick), and so whether the harness leaves Pyrite's workspace, under what name.

@@ -117,10 +117,10 @@ pub const NODES: &[NodeDef] = &[
     node("h2", &[], &[], &["sidebar"], "a panel's heading"),
     node(
         "input",
-        &[],
+        &["plain"],
         &["focus"],
         &["sidebar"],
-        "a panel's search field: its box (a magnifier is drawn in its left padding, in `--text-faint`)",
+        "a panel's field: its box (a search's has a magnifier in its left padding, in `--text-faint`; `.plain` has none)",
     ),
     node(
         "item",

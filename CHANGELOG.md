@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-11 | A chat with an AI assistant, in the right panel (owner's request): it lists, searches and reads the vault's notes to answer, and can't change them. It talks to the model you name, on your machine or elsewhere, in OpenAI's format; its answers show as a note whose links open the notes ([harness](docs/harness/README.md)) |
 | 2026-12-10 | Home and End by the row on screen (owner's request): in a paragraph shown on several rows they go to the ends of the caret's row, not of the whole paragraph; on a heading, a list item, a to-do, a quote or a callout, Home goes first to the start of the text, past its marks, then, pressed again, to the line's real start |
 | 2026-12-07 | A name typed in a note's title renames it however the field is left (owner's bugs): a click in the note's text, or another note opened from the explorer (the name was lost; the note opened in the same tab even took it) |
 | 2026-12-02 | Copy and Cut put the selection on the clipboard as its Markdown and as HTML, as Reading view shows it (owner's request): a webmail or a word processor pastes it formatted, a text editor the Markdown, and Pyrite pastes its own Markdown back (desktop app, X11, Windows and macOS) |

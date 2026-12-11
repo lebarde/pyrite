@@ -21,6 +21,7 @@ pyrite-render = { path = "crates/render" }
 pyrite-engine = { path = "crates/engine" }
 pyrite-agent = { path = "crates/agent" }
 pyrite-harness = { path = "crates/harness" }
+pyrite-harness-rig = { path = "crates/harness-rig" }
 pyrite-assistant = { path = "crates/assistant" }
 
 # foundation (every new dependency: pure Rust, permissive licence, recorded in the PR)

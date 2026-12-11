@@ -231,6 +231,7 @@ impl Preview {
                         title: None,
                         path: None,
                         preview: true,
+                        links: false,
                     };
                     asked = open.editor.show_view(ui, look, s, view);
                 });

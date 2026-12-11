@@ -5563,3 +5563,87 @@ msgstr "Kéo để di chuyển, chụm để thu phóng, nhấn giữ để thê
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Nhấp đúp để thêm thẻ; nhấp chuột phải để xem thêm"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Hiện trò chuyện"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Trò chuyện"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Gửi tin nhắn"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Dừng trả lời"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Cuộc trò chuyện mới"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Chọn mô hình trò chuyện"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Hỏi về các ghi chú của bạn"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Đang suy nghĩ…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Địa chỉ máy chủ"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Tên mô hình"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Trợ lý đọc các ghi chú của bạn nhưng không thể thay đổi chúng. Những gì trợ lý đọc sẽ được gửi đến máy chủ bạn nhập ở đây."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Đọc {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Tìm “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Xem danh sách ghi chú"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Mô hình không trả lời: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Mô hình đã dùng công cụ quá nhiều lần"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Câu trả lời của mô hình quá dài"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "hãy chọn một mô hình trước"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "trợ lý hiện không soạn câu trả lời nào"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "trợ lý đang trả lời rồi"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "cửa sổ này không có trợ lý"

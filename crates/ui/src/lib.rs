@@ -34,6 +34,7 @@ mod bookmarks;
 pub mod button;
 pub mod canvas;
 mod canvas_menu;
+pub mod chat;
 pub mod editor;
 pub mod embeds;
 pub mod film;
@@ -181,6 +182,9 @@ pub struct App {
     pub player: Option<Box<dyn sound::Player>>,
     /// What records the microphone, when the window has it (`audio.toggleRecording`).
     pub recorder: Option<Box<dyn record::Recorder>>,
+    /// Reaches a model for the chat's assistant, when the window has one.
+    pub connect: Option<chat::Connect>,
+    pub chat: chat::ChatPane,
     /// The picture of the video playing (`embed.video`).
     video_texture: Option<egui::TextureHandle>,
     /// The active note's pictures from the internet, counted for their banner.
@@ -331,6 +335,8 @@ impl App {
             pick_file: None,
             player: None,
             recorder: None,
+            connect: None,
+            chat: chat::ChatPane::default(),
             video_texture: None,
             remote_count: remote::RemoteCount::default(),
             picking_file: None,
@@ -674,6 +680,8 @@ impl App {
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),
             Shows::SearchField => self.search.focus(),
+            Shows::ChatField => self.chat.focus(),
+            Shows::ChatModel => self.chat.chosen(),
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {
                     let html = answer.get("html").and_then(Value::as_str).map(String::from);
@@ -1127,6 +1135,8 @@ pub fn stroke(c: Color32) -> Stroke {
 mod bench;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_chat;
 #[cfg(test)]
 mod tests_explorer;
 #[cfg(test)]

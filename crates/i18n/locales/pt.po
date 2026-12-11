@@ -5671,3 +5671,87 @@ msgstr "Arraste para se mover, belisque para ampliar, mantenha premido para adic
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Clique duas vezes para adicionar um cartão; clique direito para mais"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Mostrar o chat"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Enviar uma mensagem"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Parar a resposta"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Nova conversa"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Escolher o modelo do chat"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Pergunte sobre suas notas"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Pensando…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Endereço do servidor"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Nome do modelo"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "O assistente lê suas notas e não pode alterá-las. O que ele lê vai para o servidor que você indicar aqui."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Lê {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Pesquisa “{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Lista as notas"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "O modelo não deu resposta: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "O modelo usou suas ferramentas vezes demais"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "A resposta do modelo é longa demais"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "escolha um modelo primeiro"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "o assistente não está respondendo"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "o assistente já está respondendo"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "esta janela não tem assistente"

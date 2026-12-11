@@ -5574,3 +5574,87 @@ msgstr "Dragðu til að færa þig, klíptu til að þysja, haltu inni til að b
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Tvísmelltu til að bæta við spjaldi; hægrismelltu fyrir meira"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Sýna spjall"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Spjall"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Senda skilaboð"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Stöðva svarið"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Nýtt samtal"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Velja líkan spjallsins"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Spurðu um minnispunktana þína"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Hugsar…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Vistfang þjóns"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Nafn líkans"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Aðstoðarmaðurinn les minnispunktana þína en getur ekki breytt þeim. Það sem hann les er sent á þjóninn sem þú tilgreinir hér."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Les {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Leitar að „{words}“"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Skoðar listann yfir minnispunktana"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Líkanið gaf ekkert svar: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Líkanið notaði verkfærin sín of oft"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Svar líkansins er of langt"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "veldu fyrst líkan"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "aðstoðarmaðurinn er ekki að svara"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "aðstoðarmaðurinn er þegar að svara"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "enginn aðstoðarmaður er í þessum glugga"

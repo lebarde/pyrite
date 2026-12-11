@@ -5570,3 +5570,87 @@ msgstr "Lohista liikumiseks, näpista suumimiseks, hoia all kaardi lisamiseks"
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Topeltklõps lisab kaardi; paremklõps rohkemaks"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Näita vestlust"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Vestlus"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Saada sõnum"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Peata vastus"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Uus vestlus"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Vali vestluse mudel"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Küsi oma märkmete kohta"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Mõtleb…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Serveri aadress"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Mudeli nimi"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Assistent loeb sinu märkmeid ega saa neid muuta. Loetu saadetakse serverisse, mille siin määrad."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Loeb märget {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Otsib „{words}“"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Vaatab märkmete loendit"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "Mudel ei andnud vastust: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "Mudel kasutas oma tööriistu liiga palju kordi"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "Mudeli vastus on liiga pikk"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "vali kõigepealt mudel"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "assistent ei vasta praegu"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "assistent juba vastab"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "selles aknas pole assistenti"

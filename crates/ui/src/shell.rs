@@ -244,7 +244,7 @@ fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String, source: &'static
     }
 }
 
-fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
+pub(crate) fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
     let style = look.style(&[panel, Node::new("h2")]);
     if style.hidden {
         return;

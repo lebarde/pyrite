@@ -9,7 +9,7 @@
  *     formatbar (.top .bottom) > button (:hover :active :disabled)
  *     banner (.remote) > button                        a question at the top of the note
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
- *     sidebar (.explorer | .backlinks) > h2, input (:focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
+ *     sidebar (.explorer | .backlinks) > h2, input (.plain :focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
@@ -187,6 +187,7 @@ sidebar.explorer { border-right: 1px solid var(--border); }
 sidebar.backlinks { border-left: 1px solid var(--border); }
 sidebar h2 { font-size: 0.85em; font-weight: bold; color: var(--text-muted); margin: 4px 0 6px 0; }
 sidebar input { color: var(--text); background: var(--background); border: 1px solid var(--border); border-radius: var(--radius); padding: 5px 8px 5px 26px; }
+sidebar input.plain { padding: 5px 8px; }
 sidebar input:focus { border-color: var(--accent); }
 sidebar item { padding: 2px 6px; border-radius: var(--radius); }
 sidebar item:hover { background: var(--background-hover); }

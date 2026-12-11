@@ -336,7 +336,17 @@ impl App {
         }
         self.swipe.rooms.push(ui.max_rect());
         let path = self.session.parked_path(id);
-        let view = editor::View { doc, sel, others: &[], tab: id, active: false, title: None, path, preview: false };
+        let view = editor::View {
+            doc,
+            sel,
+            others: &[],
+            tab: id,
+            active: false,
+            title: None,
+            path,
+            preview: false,
+            links: false,
+        };
         let ed = self.pane_editors.entry(pane).or_default();
         matches!(ed.show_view(ui, &mut self.look, &self.session, view), Some(Action::Focus))
     }

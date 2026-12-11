@@ -5554,3 +5554,87 @@ msgstr "드래그해 이동하고, 핀치해 확대/축소하고, 길게 눌러 
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "두 번 클릭해 카드 추가, 오른쪽 클릭으로 더 보기"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "채팅 표시"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "채팅"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "메시지 보내기"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "답변 중지"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "새 대화"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "채팅 모델 선택"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "노트에 대해 물어보세요"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "생각 중…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "서버 주소"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "모델 이름"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "어시스턴트는 노트를 읽을 뿐 바꿀 수는 없습니다. 읽은 내용은 여기에 지정한 서버로 전송됩니다."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "{note} 읽기"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "“{words}” 검색"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "노트 목록 확인"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "모델이 답변하지 않았습니다: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "모델이 도구를 너무 많이 사용했습니다"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "모델의 답변이 너무 깁니다"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "먼저 모델을 선택하세요"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "어시스턴트가 답변하고 있지 않습니다"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "어시스턴트가 이미 답변하고 있습니다"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "이 창에는 어시스턴트가 없습니다"

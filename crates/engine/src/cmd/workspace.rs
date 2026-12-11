@@ -189,6 +189,11 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("workspace.showFootnotes", "Show Footnotes", "View › Sidebars", show_footnotes)
             .note("the open note's footnotes in the right panel, numbered as Reading view numbers them; a click goes to one")
             .keeps_document(),
+        CommandSpec::new("workspace.showChat", "Show Chat", "View › Sidebars", show_chat)
+            .note("the chat with the assistant, in the right panel")
+            .shows(Shows::ChatField)
+            .when(super::chat::available)
+            .keeps_document(),
         CommandSpec::new("workspace.splitVertical", "Split Vertically", "View › Panes", split_vertical)
             .note("a new pane beside the focused one, with a new tab; at most 16 panes")
             .keeps_document(),
@@ -641,6 +646,10 @@ fn show_backlinks(s: &mut Session, _: NoParams) -> CmdResult {
 
 fn show_outline(s: &mut Session, _: NoParams) -> CmdResult {
     right(s, crate::RightView::Outline)
+}
+
+fn show_chat(s: &mut Session, _: NoParams) -> CmdResult {
+    right(s, crate::RightView::Chat)
 }
 
 fn show_properties(s: &mut Session, _: NoParams) -> CmdResult {

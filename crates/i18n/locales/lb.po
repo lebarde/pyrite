@@ -5579,3 +5579,87 @@ msgstr "Zitt fir ze beweegen, kneift fir ze zoomen, haalt gedréckt fir eng Kaar
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "Duebelklick setzt eng Kaart derbäi; Rietsklick fir méi"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "Chat weisen"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "Chat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "Message schécken"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "Äntwert stoppen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "Neit Gespréich"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "Modell vum Chat auswielen"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "Stellt eng Fro iwwer Är Notizen"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "Denkt no…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "Serveradress"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "Numm vum Modell"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "Den Assistent liest Är Notizen a kann se net änneren. Wat hie liest, geet un de Server, deen Dir hei ugitt."
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "Liest {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "Sicht no „{words}“"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "Kuckt d’Lëscht vun den Notizen"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "De Modell huet keng Äntwert ginn: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "De Modell huet seng Outilen ze dacks benotzt"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "D’Äntwert vum Modell ass ze laang"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "wielt fir d’éischt e Modell"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "den Assistent äntwert grad net"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "den Assistent ass schonn um Äntweren"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "an dëser Fënster gëtt et keen Assistent"

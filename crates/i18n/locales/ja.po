@@ -5555,3 +5555,87 @@ msgstr "ドラッグで移動、ピンチで拡大縮小、長押しでカード
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "ダブルクリックでカードを追加、右クリックでその他"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "チャットを表示"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "チャット"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "メッセージを送信"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "回答を停止"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "新しい会話"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "チャットのモデルを選択"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "ノートについて質問する"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "考え中…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "サーバーのアドレス"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "モデル名"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "アシスタントはノートを読みますが、変更はできません。読んだ内容は、ここで指定したサーバーに送信されます。"
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "{note} を閲覧"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "「{words}」を検索"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "ノートの一覧を確認"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "モデルから回答がありませんでした: {error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "モデルがツールを使用した回数が多すぎます"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "モデルの回答が長すぎます"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "先にモデルを選択してください"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "アシスタントは回答中ではありません"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "アシスタントはすでに回答中です"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "このウィンドウにはアシスタントがありません"

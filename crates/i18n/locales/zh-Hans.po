@@ -5553,3 +5553,87 @@ msgstr "拖动以移动，双指缩放，长按以添加卡片"
 #: crates/ui/src/canvas.rs
 msgid "Double-click to add a card; right-click for more"
 msgstr "双击添加卡片；右键查看更多"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Show Chat"
+msgstr "显示聊天"
+
+#: crates/ui/src/chat.rs
+msgid "Chat"
+msgstr "聊天"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Send a Message"
+msgstr "发送消息"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Stop the Answer"
+msgstr "停止回答"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "New Conversation"
+msgstr "新建对话"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set the Chat's Model"
+msgstr "选择聊天模型"
+
+#: crates/ui/src/chat.rs
+msgid "Ask about your notes"
+msgstr "就你的笔记提问"
+
+#: crates/ui/src/chat.rs
+msgid "Thinking…"
+msgstr "思考中…"
+
+#: crates/ui/src/chat.rs
+msgid "Server address"
+msgstr "服务器地址"
+
+#: crates/ui/src/chat.rs
+msgid "Model name"
+msgstr "模型名称"
+
+#: crates/ui/src/chat.rs
+msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
+msgstr "助手会读取你的笔记，但无法修改。它读取的内容会发送到你在此处填写的服务器。"
+
+#: crates/ui/src/chat.rs
+msgid "Reads {note}"
+msgstr "读取笔记 {note}"
+
+#: crates/ui/src/chat.rs
+msgid "Searches for “{words}”"
+msgstr "搜索“{words}”"
+
+#: crates/ui/src/chat.rs
+msgid "Lists the notes"
+msgstr "查看笔记列表"
+
+#: crates/ui/src/chat.rs
+msgid "The model gave no answer: {error}"
+msgstr "模型没有给出回答：{error}"
+
+#: crates/ui/src/chat.rs
+msgid "The model called its tools too many times"
+msgstr "模型使用工具的次数过多"
+
+#: crates/ui/src/chat.rs
+msgid "The model's answer is too long"
+msgstr "模型的回答太长"
+
+#: crates/ui/src/chat.rs
+msgid "choose a model first"
+msgstr "请先选择一个模型"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant isn't answering"
+msgstr "助手当前没有在回答"
+
+#: crates/ui/src/chat.rs
+msgid "the assistant is already answering"
+msgstr "助手已经在回答"
+
+#: crates/ui/src/chat.rs
+msgid "this window has no assistant"
+msgstr "此窗口没有助手"

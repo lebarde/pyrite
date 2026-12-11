@@ -284,3 +284,20 @@ fn the_field_is_at_the_bottom_for_both_and_a_slash_goes_to_the_commands() {
     assert!(pal.query.is_empty() && h.state().chat.draft().is_empty());
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// On a phone the chat is the right drawer and the commands are at the bottom, over the
+/// keyboard: going from one to the other closes the drawer, which hid them.
+#[test]
+fn on_a_phone_the_commands_close_the_chats_drawer() {
+    let (dir, mut h) = window("phone", vec![says("Hello.")]);
+    h.set_size(egui::vec2(400.0, 800.0));
+    h.run();
+    h.state_mut().run("workspace.showChat", json!({}));
+    h.run();
+    assert!(h.state().session.workspace.right_sidebar);
+    h.get_by_label("Commands").click();
+    h.run();
+    assert!(h.state().palette.is_some(), "the commands");
+    assert!(!h.state().session.workspace.right_sidebar, "the drawer closed");
+    std::fs::remove_dir_all(dir).unwrap();
+}

@@ -44,7 +44,9 @@ pub(crate) fn modes(ui: &mut egui::Ui, look: &mut Look, shown: Mode) -> Option<M
             let classes: &[&str] = if on { &["is-active"] } else { &[] };
             let rest = look.style(&[BACKLINKS, Node::with("item", classes)]);
             let galley = ui.painter().layout_no_wrap(name.to_string(), look.font(&rest), color(rest.color));
-            let (rect, resp) = ui.allocate_exact_size(galley.size() + look::inset(&rest).sum(), Sense::click());
+            // As tall as a finger needs, on a touch screen.
+            let size = galley.size() + look::inset(&rest).sum();
+            let (rect, resp) = ui.allocate_exact_size(vec2(size.x, look.target(size.y)), Sense::click());
             resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, on, name));
             let state = if resp.hovered() { State::HOVER } else { 0 };
             let style = look.style(&[BACKLINKS, Node::with("item", classes).state(state)]);
@@ -68,9 +70,13 @@ pub(crate) fn modes(ui: &mut egui::Ui, look: &mut Look, shown: Mode) -> Option<M
 }
 
 impl App {
-    /// Open the commands, in their place at the right.
+    /// Open the commands, in their place at the right. On a phone they are at the bottom, over
+    /// the keyboard: the chat's drawer, which would hide them, closes.
     pub(crate) fn open_commands(&mut self) {
         self.palette = Some(Palette { docked: true, ..Palette::default() });
+        if self.compact && self.session.workspace.right_sidebar {
+            self.run("workspace.toggleRightSidebar", json!({"value": false}));
+        }
     }
 
     /// Whether the palette `pal` is the commands, with the chat beside them: not a list, a form

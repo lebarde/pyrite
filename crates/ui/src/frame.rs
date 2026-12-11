@@ -772,6 +772,8 @@ impl App {
         if let Some(ask) = graph_ask {
             self.graph_ask(ask);
         }
+        // The chat's own asks: the commands (which close the drawer), back to the note.
+        self.chat_ask();
         if close || opens {
             let id = if left { "workspace.toggleLeftSidebar" } else { "workspace.toggleRightSidebar" };
             self.run(id, json!({"value": false}));

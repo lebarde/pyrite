@@ -7552,3 +7552,27 @@ fn a_phones_settings_show_one_page_at_a_time() {
     h.run();
     assert!(h.state().settings.is_none(), "then closed");
 }
+
+/// On a phone the Quick Switcher's field is at the bottom, over the keyboard, and its rows go
+/// up from it: the best one nearest the field, as the commands' at the right (owner's request,
+/// 2026-12-12); Up goes on to the next.
+#[test]
+fn a_phones_switcher_puts_the_best_row_by_its_field() {
+    let (dir, s) = vault("phone-switcher");
+    let mut h = narrow_harness(s);
+    h.run();
+    h.key_press_modifiers(egui::Modifiers::COMMAND, egui::Key::O);
+    h.run();
+    let field = h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().rect();
+    let pal = h.state().palette.as_ref().expect("the switcher");
+    assert_eq!(pal.selected, 0);
+    let (a, b) = (h.get_by_label("A").rect(), h.get_by_label("B").rect());
+    assert!(a.bottom() <= field.top() && b.bottom() <= field.top(), "over the field");
+    // The first row is nearest the field.
+    let (first, second) = if a.top() > b.top() { (a, b) } else { (b, a) };
+    assert!(first.top() > second.top() && field.top() - first.bottom() < 20.0, "{first:?} {field:?}");
+    h.key_press(egui::Key::ArrowUp);
+    h.run();
+    assert_eq!(h.state().palette.as_ref().map(|p| p.selected), Some(1));
+    std::fs::remove_dir_all(dir).unwrap();
+}

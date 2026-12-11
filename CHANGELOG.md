@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | On a phone, the palette's and the Quick Switcher's rows go up from their field, the best one nearest it (as the commands' at the right), and are as tall as a finger |
 | 2026-12-12 | Android: the drawer's Commands tab opens the commands at the bottom, over the keyboard, and closes the drawer that hid them (a phone's drawers never passed on the chat's asks: Commands, `/`, Escape); the Commands and Chat tabs as tall as a finger |
 | 2026-12-12 | Android: the chat on the phone (the network permission, for the assistant alone; tried in the emulator with SoloLM); the settings fill a phone's screen one page at a time (Back from a section to the list, then closes), their sections' rows as wide as the list and as tall as a finger; a touch screen's menus without the keys' hints; the chat's first button as tall as a finger |
 | 2026-12-12 | The commands' field at the bottom, as the chat's (owner's request): in their place at the right, the commands go up from the field, the best one nearest it (Up goes on to the next), so the field stays put when Tab goes to the chat and back; in the chat, `/` to begin with brings the commands back |

@@ -566,10 +566,11 @@ impl App {
             .collect()
     }
 
-    /// Whether the rows go up from the field: in their place at the right, where the field is at
-    /// the bottom, as the chat's is (owner's request, 2026-12-12), the best row nearest it.
+    /// Whether the rows go up from the field, the best row nearest it: wherever the field is at
+    /// the bottom, in their place at the right as the chat's is (owner's request, 2026-12-12),
+    /// and on a phone, over the keyboard.
     fn upward(&self, pal: &Palette) -> bool {
-        pal.docked && !self.compact
+        pal.docked || self.compact
     }
 
     /// The window: the field, then the rows. The row clicked, if any.
@@ -590,7 +591,7 @@ impl App {
             if two_modes {
                 to_chat = modes(ui, &mut app.look, Mode::Commands).is_some();
             }
-            if upward {
+            if upward && !phone {
                 let foot = crate::frame::panel(egui::Panel::bottom("palette-foot")).frame(egui::Frame::NONE);
                 foot.show(ui, |ui| {
                     ui.add_space(4.0);
@@ -598,7 +599,7 @@ impl App {
                 });
                 clicked = app.palette_rows(ui, pal, items, ui.available_height(), true);
             } else if phone {
-                clicked = app.palette_rows(ui, pal, items, list, false);
+                clicked = app.palette_rows(ui, pal, items, list, true);
                 app.palette_field(ui, pal);
             } else {
                 app.palette_field(ui, pal);
@@ -747,12 +748,14 @@ impl App {
         let mut pitch: Option<f32> = None;
         let mut area = egui::ScrollArea::vertical().max_height(height);
         if upward {
-            // Fewer rows than room: they stand at the bottom, by the room their height at the
-            // last frame leaves.
+            // Fewer rows than room: they stand at the bottom of the panel, by the room their
+            // height at the last frame leaves (a phone's window is only as tall as they are).
             let last = ui.data(|d| d.get_temp::<f32>(egui::Id::new(ROW_PITCH))).unwrap_or(0.0);
             let rows = last * items.len() as f32;
-            if rows < height {
-                ui.add_space(height - rows);
+            if last > 0.0 && rows < height {
+                if !self.compact {
+                    ui.add_space(height - rows);
+                }
                 area = area.max_height(rows);
             }
             area = area.stick_to_bottom(true);
@@ -806,7 +809,8 @@ impl App {
             return None;
         }
         let (pad, border) = (base.padding, base.border_width);
-        let h = base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom;
+        // As tall as a finger needs, on a touch screen (Obsidian's rows are, on a phone).
+        let h = self.look.target(base.font_size * base.line_height + pad.top + pad.bottom + border.top + border.bottom);
         let (rect, resp) = ui.allocate_exact_size(vec2(ui.available_width(), h), Sense::click());
         // Named, for a screen reader: the row's label, selected or not.
         let label = item.label.clone();

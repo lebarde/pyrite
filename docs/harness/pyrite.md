@@ -55,7 +55,7 @@ Chosen by the owner on 2026-12-11, among four ways (four modes with `Tab`, a `>`
 - The panel's buttons (backlinks, outline…) stay on top of both.
 - **The bridge**: *Ask the assistant* is the commands' last row, so Enter takes it only when no command matches. A command is never sent to a model by mistake, nor a question run.
 - A list or a form a command asks for shows where the command was run: at the right from there, else in the middle. The Quick Switcher (`Mod+O`) stays in the middle.
-- On a phone the palette stays at the bottom, over the keyboard; the chat is the right drawer. Without an assistant (the web), only the commands are there.
+- On a phone the palette stays at the bottom, over the keyboard, its rows going up from the field as well; the chat is the right drawer, and its Commands tab closes it to show them. Without an assistant (the web), only the commands are there.
 
 The code is `ui/src/dock.rs`, over `palette.rs` and `chat.rs`.
 

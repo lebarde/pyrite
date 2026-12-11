@@ -38,6 +38,8 @@ pub fn item(
     enabled: bool,
 ) -> egui::Response {
     let menu = menu_node(ui.ctx());
+    // A touch screen has no keyboard to teach: its rows keep only the submenu's `›`.
+    let hint = if look.finger && hint != "›" { "" } else { hint };
     let base = look.style(&[menu, Node::with("item", classes)]);
     let font = look.font(&base);
     let (pad, border) = (base.padding, base.border_width);

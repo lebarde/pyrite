@@ -399,13 +399,14 @@ mod tests {
         assert!(m.contains(r#"package="fr.garamond.pyrite""#), "{m}");
         assert!(m.contains(r#"android:versionCode="600""#), "{m}");
         assert!(m.contains(r#"android:value="pyrite_android""#), "{m}");
-        // Zero network: the app asks for the storage's permissions only (a vault in the
-        // device's storage), never the network's.
+        // The network for the chat's assistant alone (AGENTS.md, the owner's decision of
+        // 2026-12-11), and the storage's (a vault in the device's storage): nothing else.
         let permissions: Vec<&str> =
             m.split("<uses-permission android:name=\"").skip(1).filter_map(|p| p.split('"').next()).collect();
         assert_eq!(
             permissions,
             [
+                "android.permission.INTERNET",
                 "android.permission.MANAGE_EXTERNAL_STORAGE",
                 "android.permission.WRITE_EXTERNAL_STORAGE",
                 "android.permission.READ_EXTERNAL_STORAGE"

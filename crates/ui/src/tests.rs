@@ -1817,7 +1817,7 @@ fn a_text_setting_runs_its_command_on_enter() {
     h.run();
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
-    h.get_by_label("Files and links").click();
+    h.get_all_by_label("Files and links").next().unwrap().click();
     h.run();
     // The first text field of the section (after the settings' search): the folder for new
     // notes.
@@ -1841,7 +1841,7 @@ fn the_attachments_subfolder_is_named_under_its_choice() {
     h.state_mut().run("files.setAttachmentFolder", json!({"location": "subfolder"}));
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
-    h.get_by_label("Files and links").click();
+    h.get_all_by_label("Files and links").next().unwrap().click();
     h.run();
     h.get_by_label("Subfolder name");
     // After the settings' search, the folder and the name of new notes: the subfolder's name.
@@ -7528,4 +7528,27 @@ fn a_base_on_a_phone() {
     h.run();
     assert!(h.query_by_label_contains("Search").is_some());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// On a phone the settings fill the screen, one page at a time, as Obsidian's: the sections,
+/// then the one touched under a line that goes back; Back goes to the list, then closes.
+#[test]
+fn a_phones_settings_show_one_page_at_a_time() {
+    let mut h = narrow_harness(Session::new(pyrite_engine::model::Document::new()));
+    h.run();
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    let search = h.get_by_role(egui::accesskit::Role::TextInput).rect();
+    assert!(search.width() > 300.0, "the list takes the width: {search:?}");
+    assert!(h.query_by_label("Readable line length").is_none(), "no section's settings yet");
+    h.get_all_by_label("Files and links").next().unwrap().click();
+    h.run();
+    assert!(h.query_all_by_label("Files and links").next().is_some(), "its title");
+    assert!(h.query_by_label("General").is_none(), "the list is gone");
+    h.key_press(egui::Key::Escape);
+    h.run();
+    assert!(h.state().settings.is_some() && h.query_by_label("General").is_some(), "back to the list");
+    h.key_press(egui::Key::Escape);
+    h.run();
+    assert!(h.state().settings.is_none(), "then closed");
 }

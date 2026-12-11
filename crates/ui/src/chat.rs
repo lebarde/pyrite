@@ -193,7 +193,9 @@ impl ChatPane {
         let id = if s.chat.connectors().is_empty() { "chat.setConnector" } else { "chat.addModel" };
         let spec = s.registry().get(id)?;
         let act = look.style(&[BACKLINKS, Node::with("item", &["action"])]);
-        let button = ui.button(egui::RichText::new(tr(spec.label)).color(color(act.color)));
+        // As wide as its words; as tall as a finger needs, on a touch screen.
+        let label = egui::RichText::new(tr(spec.label)).color(color(act.color));
+        let button = ui.add(egui::Button::new(label).min_size(egui::vec2(0.0, look.target(0.0))));
         // The keyboard comes here: Enter begins, Escape leaves, Tab goes to the commands.
         if std::mem::take(&mut self.focus) {
             button.request_focus();

@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Pyrite's Android manifest: `cargo xtask android` fills in the placeholders (xtask/src/android.rs).
      Android's NativeActivity loads the library named below; one small class over it
-     (packaging/android/java) gives the soft keyboard a text field. No network permission: Pyrite uses no network. The storage's, for a vault in the
+     (packaging/android/java) gives the soft keyboard a text field. The network's for the chat's
+     assistant alone (the owner's decision of 2026-12-11): it reaches the model the person names,
+     when they send a message; nothing else goes out. The storage's, for a vault in the
      device's storage (Documents, a folder another app syncs), as Obsidian: from Android 11 the
      access to all files, which the user turns on in its setting; before, the storage
      permission (and the legacy storage on Android 10). -->
@@ -11,6 +13,7 @@
     android:versionName="{{VERSION}}">
 
     <uses-sdk android:minSdkVersion="{{MIN_SDK}}" android:targetSdkVersion="{{TARGET_SDK}}" />
+    <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="29" />

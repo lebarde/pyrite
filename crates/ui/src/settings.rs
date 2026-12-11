@@ -33,6 +33,8 @@ pub struct Dialog {
     previews: crate::font_preview::Previews,
     /// The assistant's connectors and models.
     models: crate::models::Editor,
+    /// On a phone, a section's page shows, not the list of them.
+    page: bool,
 }
 
 impl Dialog {
@@ -47,9 +49,18 @@ impl Dialog {
         let holds =
             |sec: &Value| at(sec, "settings").as_array().is_some_and(|set| set.iter().any(|x| at(x, "id") == id));
         let section = at(&desc, "sections").as_array().and_then(|secs| secs.iter().position(holds)).unwrap_or(0);
-        let mut dialog = Dialog { section, ..Dialog::default() };
+        let mut dialog = Dialog { section, page: true, ..Dialog::default() };
         dialog.models.open_at(s, id);
         dialog
+    }
+
+    /// Back from a section's page, or from what the search found, to the list of sections:
+    /// `false` when the list showed.
+    fn leave_page(&mut self) -> bool {
+        let left = self.page || !self.query.trim().is_empty();
+        self.page = false;
+        self.query.clear();
+        left
     }
 }
 
@@ -64,6 +75,8 @@ const TOP: f32 = 60.0;
 pub(crate) const WINDOW_ID: &str = "settings";
 /// The column of sections.
 const SECTIONS_WIDTH: f32 = 160.0;
+/// Room left around the window on a phone, which it fills.
+const PHONE_MARGIN: f32 = 4.0;
 
 /// `#rrggbb` as bytes.
 fn rgb(hex: &str) -> Option<[u8; 3]> {
@@ -76,100 +89,54 @@ impl App {
         let mut runs: Vec<(String, Value)> = Vec::new();
         dialog.hotkeys.listen(ctx, &self.session, &mut runs);
         dialog.models.follow(ctx, &self.session, self.offered.as_ref());
-        let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let phone = self.compact;
+        let mut open = true;
+        if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
+            // On a phone, Back goes from a section to the list, then closes.
+            open = phone && dialog.leave_page();
+        }
         let desc = pyrite_engine::cmd::settings::describe(&self.session);
         let sections = at(&desc, "sections").as_array().cloned().unwrap_or_default();
         dialog.section = dialog.section.min(sections.len().saturating_sub(1));
         // The theme's own accent, shown when no accent is set.
         let accent = self.look.style(&[]).var("--accent").and_then(|c| rgb(&c)).unwrap_or([128, 128, 128]);
-        // Large by default, within the window; moved by its title, resized by its edges
-        // (egui keeps both while Pyrite runs).
         let screen = ctx.content_rect();
-        let size = egui::vec2(
-            DEFAULT_SIZE.x.min(screen.width() - 2.0 * MARGIN).max(MIN_SIZE.x),
-            DEFAULT_SIZE.y.min(screen.height() - 2.0 * MARGIN - TOP).max(MIN_SIZE.y),
-        );
-        egui::Window::new(tr("Settings"))
-            .id(egui::Id::new(WINDOW_ID))
-            .open(&mut open)
-            .collapsible(false)
-            .resizable(true)
-            .movable(true)
-            .min_size(MIN_SIZE)
-            .default_size(size)
-            .pivot(Align2::CENTER_TOP)
-            .default_pos(egui::pos2(screen.center().x, screen.top() + TOP))
-            .show(ctx, |ui| {
-                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+        let window = egui::Window::new(tr("Settings")).id(egui::Id::new(WINDOW_ID)).open(&mut open).collapsible(false);
+        let window = if phone {
+            // The whole screen, as Obsidian's on a phone.
+            window.resizable(false).movable(false).fixed_rect(screen.shrink(PHONE_MARGIN))
+        } else {
+            // Large by default, within the window; moved by its title, resized by its edges
+            // (egui keeps both while Pyrite runs).
+            let size = egui::vec2(
+                DEFAULT_SIZE.x.min(screen.width() - 2.0 * MARGIN).max(MIN_SIZE.x),
+                DEFAULT_SIZE.y.min(screen.height() - 2.0 * MARGIN - TOP).max(MIN_SIZE.y),
+            );
+            window
+                .resizable(true)
+                .movable(true)
+                .min_size(MIN_SIZE)
+                .default_size(size)
+                .pivot(Align2::CENTER_TOP)
+                .default_pos(egui::pos2(screen.center().x, screen.top() + TOP))
+        };
+        let mut page = Page { desc: &desc, sections: &sections, accent, runs: &mut runs };
+        window.show(ctx, |ui| {
+            crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                if phone {
+                    self.settings_on_a_phone(ui, &mut dialog, &mut page);
+                } else {
                     ui.horizontal_top(|ui| {
                         ui.with_layout(crate::mirror::column(), |ui| {
                             ui.set_width(SECTIONS_WIDTH);
-                            let field = ui.add(
-                                egui::TextEdit::singleline(&mut dialog.query)
-                                    .hint_text(tr("Search settings…"))
-                                    .desired_width(SECTIONS_WIDTH),
-                            );
-                            if std::mem::take(&mut dialog.focus_query) {
-                                field.request_focus();
-                            }
-                            let searching = !dialog.query.trim().is_empty();
-                            // They scroll when the window is shorter than their list: they don't
-                            // hold its height.
-                            let list =
-                                egui::ScrollArea::vertical().id_salt("settings-sections").auto_shrink([false, false]);
-                            crate::kinetic::show(ui, list, |ui| {
-                                for (i, sec) in sections.iter().enumerate() {
-                                    let label = tr(at(sec, "label").as_str().unwrap_or(""));
-                                    if ui.selectable_label(!searching && i == dialog.section, label).clicked() {
-                                        dialog.section = i;
-                                        dialog.query.clear();
-                                        dialog.dragging = None;
-                                        dialog.hotkeys.stop();
-                                    }
-                                }
-                            });
+                            sections_list(ui, &mut dialog, &sections, SECTIONS_WIDTH, self.look.target(0.0));
                         });
                         ui.separator();
-                        // The settings take what the sections leave of the width, as it is resized,
-                        // and scroll when they don't fit. One under the other: the scroll area alone
-                        // would lay them out in a row, as its parent does.
-                        let rest = ui.available_width().max(0.0);
-                        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
-                            ui.with_layout(crate::mirror::column(), |ui| {
-                                ui.set_width(rest);
-                                if !dialog.query.trim().is_empty() {
-                                    let query = dialog.query.clone();
-                                    let found =
-                                        pyrite_engine::cmd::settings::matching(&desc, &query, |t| tr(t).to_string());
-                                    if found.is_empty() {
-                                        ui.label(tr("No setting matches."));
-                                    }
-                                    let mut shown_section = None;
-                                    for (i, set) in found {
-                                        if shown_section != Some(i) {
-                                            shown_section = Some(i);
-                                            let label =
-                                                sections.get(i).and_then(|s| at(s, "label").as_str()).unwrap_or("");
-                                            ui.label(egui::RichText::new(tr(label)).weak());
-                                        }
-                                        setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
-                                        ui.separator();
-                                    }
-                                    return;
-                                }
-                                let settings = sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
-                                for set in settings.into_iter().flatten() {
-                                    setting(ui, &mut self.look, set, accent, &mut dialog, &mut runs);
-                                    ui.separator();
-                                    if at(set, "kind").as_str() == Some("hotkeys") {
-                                        dialog.hotkeys.show(ui, &self.session, &mut runs);
-                                    }
-                                }
-                            });
-                        });
+                        self.settings_page(ui, &mut dialog, &mut page);
                     });
-                })
-            });
+                }
+            })
+        });
         for (id, params) in runs {
             self.run(&id, params);
         }
@@ -177,6 +144,108 @@ impl App {
             self.settings = Some(dialog);
         }
     }
+
+    /// On a phone, one page at a time: the sections, then the one touched, under a line that
+    /// goes back to them; what the search finds, under the field.
+    fn settings_on_a_phone(&mut self, ui: &mut egui::Ui, dialog: &mut Dialog, page: &mut Page<'_>) {
+        if dialog.page || !dialog.query.trim().is_empty() {
+            let title = page.sections.get(dialog.section).and_then(|s| at(s, "label").as_str()).unwrap_or("");
+            let title = if dialog.query.trim().is_empty() { tr(title) } else { tr("Search settings…") };
+            let icon = if crate::mirror::window() { "chevron-right" } else { "chevron-left" };
+            ui.horizontal(|ui| {
+                let back =
+                    crate::panels::icon_button(ui, &mut self.look, crate::shell::BACKLINKS, icon, title, "", None);
+                if back.clicked() {
+                    dialog.leave_page();
+                }
+                ui.heading(title);
+            });
+            ui.separator();
+            self.settings_page(ui, dialog, page);
+        } else {
+            let width = ui.available_width();
+            if sections_list(ui, dialog, page.sections, width, self.look.target(0.0)) {
+                dialog.page = true;
+            }
+        }
+    }
+
+    /// The settings of the section chosen, or those the search finds, taking the width left and
+    /// scrolling when they don't fit.
+    fn settings_page(&mut self, ui: &mut egui::Ui, dialog: &mut Dialog, page: &mut Page<'_>) {
+        // One under the other: the scroll area alone would lay them out in a row, as its parent
+        // does.
+        let rest = ui.available_width().max(0.0);
+        crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {
+            ui.with_layout(crate::mirror::column(), |ui| {
+                ui.set_width(rest);
+                if !dialog.query.trim().is_empty() {
+                    let query = dialog.query.clone();
+                    let found = pyrite_engine::cmd::settings::matching(page.desc, &query, |t| tr(t).to_string());
+                    if found.is_empty() {
+                        ui.label(tr("No setting matches."));
+                    }
+                    let mut shown_section = None;
+                    for (i, set) in found {
+                        if shown_section != Some(i) {
+                            shown_section = Some(i);
+                            let label = page.sections.get(i).and_then(|s| at(s, "label").as_str()).unwrap_or("");
+                            ui.label(egui::RichText::new(tr(label)).weak());
+                        }
+                        setting(ui, &mut self.look, set, page.accent, dialog, page.runs);
+                        ui.separator();
+                    }
+                    return;
+                }
+                let settings = page.sections.get(dialog.section).and_then(|s| at(s, "settings").as_array());
+                for set in settings.into_iter().flatten() {
+                    setting(ui, &mut self.look, set, page.accent, dialog, page.runs);
+                    ui.separator();
+                    if at(set, "kind").as_str() == Some("hotkeys") {
+                        dialog.hotkeys.show(ui, &self.session, page.runs);
+                    }
+                }
+            });
+        });
+    }
+}
+
+/// What a page of settings is drawn from, and the commands it asks for.
+struct Page<'a> {
+    desc: &'a Value,
+    sections: &'a [Value],
+    accent: [u8; 3],
+    runs: &'a mut Vec<(String, Value)>,
+}
+
+/// The search field, then the sections, `width` wide, each row at least `height` tall (a
+/// finger's, on a touch screen): `true` when one was chosen.
+fn sections_list(ui: &mut egui::Ui, dialog: &mut Dialog, sections: &[Value], width: f32, height: f32) -> bool {
+    let field =
+        ui.add(egui::TextEdit::singleline(&mut dialog.query).hint_text(tr("Search settings…")).desired_width(width));
+    if std::mem::take(&mut dialog.focus_query) {
+        field.request_focus();
+    }
+    let searching = !dialog.query.trim().is_empty();
+    let mut chosen = false;
+    // They scroll when the window is shorter than their list: they don't hold its height.
+    let list = egui::ScrollArea::vertical().id_salt("settings-sections").auto_shrink([false, false]);
+    crate::kinetic::show(ui, list, |ui| {
+        for (i, sec) in sections.iter().enumerate() {
+            let label = tr(at(sec, "label").as_str().unwrap_or(""));
+            // The whole row is touched, not only its words.
+            let row = egui::Button::selectable(!searching && i == dialog.section, (label, egui::Atom::grow()))
+                .min_size(egui::vec2(width, height));
+            if ui.add(row).clicked() {
+                dialog.section = i;
+                dialog.query.clear();
+                dialog.dragging = None;
+                dialog.hotkeys.stop();
+                chosen = true;
+            }
+        }
+    });
+    chosen
 }
 
 /// The room a setting's control takes at the right: a list or a text field (180), a slider

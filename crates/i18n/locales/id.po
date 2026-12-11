@@ -5783,3 +5783,7 @@ msgstr "Tidak diizinkan"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Dibatalkan sebelum dijalankan"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Teks terpilih:"

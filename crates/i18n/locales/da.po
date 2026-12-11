@@ -5784,3 +5784,7 @@ msgstr "Ikke tilladt"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Annulleret før kørsel"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Markeret tekst:"

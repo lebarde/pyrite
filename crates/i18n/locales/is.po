@@ -5790,3 +5790,7 @@ msgstr "Ekki leyft"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Hætt við áður en það keyrði"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Valinn texti:"

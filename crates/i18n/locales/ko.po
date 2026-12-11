@@ -5770,3 +5770,7 @@ msgstr "허용되지 않음"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "실행 전에 취소됨"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "선택한 텍스트:"

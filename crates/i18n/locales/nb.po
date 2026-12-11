@@ -5785,3 +5785,7 @@ msgstr "Ikke tillatt"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Avbrutt før kjøring"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Merket tekst:"

@@ -5779,3 +5779,7 @@ msgstr "Không được phép"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Đã hủy trước khi chạy"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Văn bản đã chọn:"

@@ -5803,3 +5803,7 @@ msgstr "Mhux permess"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Ikkanċellat qabel ma ħadem"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Test magħżul:"

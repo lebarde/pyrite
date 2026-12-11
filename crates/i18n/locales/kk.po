@@ -5788,3 +5788,7 @@ msgstr "Рұқсат етілмеген"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Іске қосылмай тұрып тоқтатылды"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Таңдалған мәтін:"

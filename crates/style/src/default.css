@@ -10,6 +10,7 @@
  *     banner (.remote) > button                        a question at the top of the note
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (.plain :focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
+ *     sidebar.backlinks > div.chat-waiting > span.chat-waiting-icon (.wait-star .wait-crystal .wait-ring .wait-dots), span.chat-waiting-label
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
@@ -81,6 +82,8 @@
   --caret-width: 2px;
   --focus-dim: 0.35;
   --transition-fast: 120ms;
+  --chat-waiting-icon: wait-star;
+  --chat-waiting-gold: color-mix(in srgb, var(--accent) 25%, #c9a227);
 
   /* Graph view */
   --graph-node: var(--text-muted);
@@ -205,6 +208,29 @@ sidebar item.action { color: var(--accent); }
 sidebar button { padding: 3px; color: var(--text-muted); }
 sidebar button.is-active { color: var(--accent); background: var(--active); }
 span.hint { color: var(--text-faint); font-size: 0.85em; }
+
+/* The assistant at work, where its next words will come: an icon that moves while it waits,
+ * going from the accent to pyrite's gold and back, and a word that breathes. Each icon moves
+ * its own way; `--chat-waiting-icon` picks one. */
+@keyframes wait-turn {
+  from { rotate: 0deg; scale: 1; }
+  50%  { rotate: 180deg; scale: 0.7; color: var(--chat-waiting-gold); }
+  to   { rotate: 360deg; scale: 1; }
+}
+@keyframes wait-rock {
+  from, to { rotate: -20deg; }
+  50%      { rotate: 20deg; scale: 0.85; color: var(--chat-waiting-gold); }
+}
+@keyframes wait-spin { to { rotate: 1turn; } }
+@keyframes wait-hue { 50% { color: var(--chat-waiting-gold); } }
+@keyframes wait-blink { 50% { opacity: 0.25; } }
+@keyframes wait-breathe { 50% { opacity: 0.45; } }
+span.chat-waiting-icon { color: var(--accent); font-size: 18px; }
+span.chat-waiting-icon.wait-star { animation: wait-turn 2.4s ease-in-out infinite; }
+span.chat-waiting-icon.wait-crystal { animation: wait-rock 1.8s ease-in-out infinite; }
+span.chat-waiting-icon.wait-ring { animation: wait-spin 900ms linear infinite, wait-hue 3s ease-in-out infinite; }
+span.chat-waiting-icon.wait-dots { animation: wait-blink 1.2s steps(2, jump-none) infinite, wait-hue 3s ease-in-out infinite; }
+span.chat-waiting-label { color: var(--text-muted); animation: wait-breathe 1.6s ease-in-out infinite; }
 
 graph { background: var(--background); color: var(--text-muted); font-size: 12px; }
 node { background: var(--graph-node); padding: 4px; }

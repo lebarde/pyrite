@@ -5792,3 +5792,7 @@ msgstr "Ez da onartzen"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Exekutatu aurretik bertan behera utzia"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Hautatutako testua:"

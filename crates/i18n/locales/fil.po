@@ -5795,3 +5795,7 @@ msgstr "Hindi pinapayagan"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Kinansela bago tumakbo"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Napiling teksto:"

@@ -5795,3 +5795,7 @@ msgstr "Net erlaabt"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Ofgebrach ier et gelaf ass"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Ausgewielten Text:"

@@ -5771,3 +5771,7 @@ msgstr "許可されていません"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "実行前にキャンセルされました"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "選択したテキスト："

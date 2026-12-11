@@ -537,6 +537,19 @@ pub const ICONS: &[(&str, &str)] = &[
     ("callout-example", "M9.5 3h5 M10.5 3v6L5 19.5C4.6 20.3 5 21 6 21h12C19 21 19.4 20.3 19 19.5L13.5 9V3 M7.5 15h9"),
     // A speech bubble with two ticks.
     ("callout-quote", "M4 5h16v11H11l-4 4v-4H4z M9 8.5v3 M12.5 8.5v3"),
+    // Waiting for the assistant: the theme picks one (`--chat-waiting-icon`) and moves it.
+    // A star of six branches, turned as it waits.
+    ("wait-star", "M12 3v18 M4.2 7.5l15.6 9 M4.2 16.5l15.6-9"),
+    // A cube of pyrite, seen from a corner.
+    ("wait-crystal", "M12 2.5l8.5 4.9v9.8L12 22.1l-8.5-4.9V7.4z M12 12v10.1 M12 12l8.5-4.6 M12 12L3.5 7.4"),
+    // Three quarters of a ring, a spinner's.
+    ("wait-ring", "M12 3a9 9 0 1 1 -9 9"),
+    // Three dots.
+    (
+        "wait-dots",
+        "M4 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 \
+         M17 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
+    ),
     // A callout's fold: open (down) or folded (right).
     // A menu: three lines.
     ("menu", "M4 6h16 M4 12h16 M4 18h16"),

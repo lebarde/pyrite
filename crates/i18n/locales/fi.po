@@ -5793,3 +5793,7 @@ msgstr "Ei sallittu"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Peruttu ennen suoritusta"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Valittu teksti:"

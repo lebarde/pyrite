@@ -5769,3 +5769,7 @@ msgstr "不允許"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "執行前已取消"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "所選文字："

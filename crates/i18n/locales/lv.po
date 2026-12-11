@@ -5794,3 +5794,7 @@ msgstr "Nav atļauts"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Atcelts pirms palaišanas"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Atlasītais teksts:"

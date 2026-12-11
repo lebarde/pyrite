@@ -5790,3 +5790,7 @@ msgstr "Inte tillåtet"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Avbröts innan det kördes"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Markerad text:"

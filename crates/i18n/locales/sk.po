@@ -5793,3 +5793,7 @@ msgstr "Nepovolené"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Zrušené pred spustením"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Vybraný text:"

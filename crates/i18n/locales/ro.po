@@ -5795,3 +5795,7 @@ msgstr "Nepermis"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Anulat înainte de rulare"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Text selectat:"

@@ -5812,3 +5812,7 @@ msgstr "Heb ei ganiatáu"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Wedi’i ganslo cyn rhedeg"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Testun a ddewiswyd:"

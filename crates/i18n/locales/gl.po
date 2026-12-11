@@ -5789,3 +5789,7 @@ msgstr "Non permitido"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Cancelado antes de executarse"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Texto seleccionado:"

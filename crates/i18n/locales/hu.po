@@ -5791,3 +5791,7 @@ msgstr "Nem engedélyezett"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Futtatás előtt megszakítva"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Kijelölt szöveg:"

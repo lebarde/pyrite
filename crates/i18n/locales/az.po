@@ -5786,3 +5786,7 @@ msgstr "İcazə verilmir"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "İcra olunmadan ləğv edildi"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Seçilmiş mətn:"

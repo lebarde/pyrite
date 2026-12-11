@@ -138,6 +138,12 @@ impl ChatPane {
         self.page.editor.lines.iter().filter(|l| written(l.block)).map(|l| l.origin).collect()
     }
 
+    /// Where what shows the model at work was drawn, if it was.
+    #[cfg(test)]
+    pub fn waiting(&self) -> Option<egui::Rect> {
+        self.page.waiting.and_then(|block| self.page.editor.line_frame(block))
+    }
+
     /// The pictures from the internet the conversation loaded.
     #[cfg(test)]
     pub fn pictures_fetched(&self) -> usize {
@@ -380,6 +386,8 @@ struct Page {
     editor: Editor,
     /// The callouts that fold, as `doc` has them: their lines, and the record each shows.
     folds: Vec<(Range<usize>, usize)>,
+    /// The line kept for what shows the model at work.
+    waiting: Option<usize>,
     /// The records whose callout the person unfolded.
     open: BTreeSet<usize>,
     /// A fold changed at the last frame.
@@ -399,9 +407,9 @@ impl Page {
         }
         if self.key != key {
             self.key = key;
-            let (text, folds) = markdown(records, &self.open, busy);
-            self.doc = Document::from_text(&text).unwrap_or_default();
-            self.folds = folds;
+            let written = markdown(records, &self.open, busy);
+            self.doc = Document::from_text(&written.text).unwrap_or_default();
+            (self.folds, self.waiting) = (written.folds, written.waiting);
         }
         if records.is_empty() {
             return None;
@@ -423,7 +431,12 @@ impl Page {
             preview: true,
             links: true,
         };
-        match self.editor.show_view(ui, look, s, view)? {
+        let area = ui.available_rect_before_wrap();
+        let action = self.editor.show_view(ui, look, s, view);
+        // Nothing said yet, or a call done: it says what it does; else the icon alone.
+        let silent = !matches!(records.last(), Some(Record::Assistant(_) | Record::Thought(_)));
+        self.waiting(ui, look, area, silent);
+        match action? {
             Action::FollowLink(at, new_tab) => {
                 let block = self.doc.block(at.block)?;
                 let (target, external) = pyrite_engine::cmd::links::link_in(s, block, at.off, None)?;
@@ -452,11 +465,52 @@ impl Page {
     }
 }
 
+impl Page {
+    /// While the model works, where its next words will come: an icon and, when `label`, what
+    /// it is doing. The theme draws and moves both (`.chat-waiting`, its icon chosen by
+    /// `--chat-waiting-icon`).
+    fn waiting(&self, ui: &egui::Ui, look: &mut Look, area: egui::Rect, label: bool) {
+        let Some(line) = self.waiting.and_then(|block| self.editor.line_frame(block)) else { return };
+        let id = egui::Id::new("chat-waiting");
+        let root = Node::with("div", &["chat-waiting"]);
+        let chosen = look.style(&[BACKLINKS, root]).var("--chat-waiting-icon").unwrap_or_default();
+        let name = match chosen.trim() {
+            name @ ("wait-crystal" | "wait-ring" | "wait-dots") => name,
+            _ => "wait-star",
+        };
+        let classes = ["chat-waiting-icon", name];
+        let icon = look.style_of(id.with("icon"), &[BACKLINKS, root, Node::with("span", &classes)]);
+        let painter = ui.painter_at(area);
+        let size = icon.font_size;
+        let rtl = crate::mirror::window();
+        let x = if rtl { line.right() - size / 2.0 } else { line.left() + size / 2.0 };
+        let at = egui::Rect::from_center_size(egui::pos2(x, line.center().y), egui::Vec2::splat(size));
+        crate::icons::paint_styled(name, &painter, at, &icon);
+        if label {
+            let path = [BACKLINKS, root, Node::with("span", &["chat-waiting-label"])];
+            let style = look.style_of(id.with("label"), &path);
+            let galley = painter.layout_no_wrap(
+                tr("Thinking…").to_string(),
+                look.font(&style),
+                crate::look::tint(style.color, &style),
+            );
+            let gap = size / 2.0;
+            let left = if rtl { at.left() - gap - galley.size().x } else { at.right() + gap };
+            painter.galley(
+                egui::pos2(left, line.center().y - galley.size().y / 2.0),
+                galley,
+                egui::Color32::PLACEHOLDER,
+            );
+        }
+    }
+}
+
 /// The conversation, written as a note, with the callouts that fold: their lines, and the
 /// record each shows. What the model thought, and each call with what it gave back, fold; those
 /// in `open` show unfolded (a call's parameters and result then follow its title). While a turn
-/// is under way, its end says the model thinks: where it will speak.
-fn markdown(records: &[Record], open: &BTreeSet<usize>, busy: bool) -> (String, Vec<(Range<usize>, usize)>) {
+/// is under way, a line at its end is kept for what shows the model at work: where it will
+/// speak.
+fn markdown(records: &[Record], open: &BTreeSet<usize>, busy: bool) -> Written {
     let mut out = String::new();
     let mut folds = Vec::new();
     let mut fold = |out: &mut String, record: usize, kind: &str, title: &str, body: &str| {
@@ -503,11 +557,22 @@ fn markdown(records: &[Record], open: &BTreeSet<usize>, busy: bool) -> (String, 
             Record::Failed(failure) => out.push_str(&format!("> [!failure] {}\n\n", said_of_failure(failure))),
         }
     }
-    // Nothing said yet, or a call done: the next words come here.
-    if busy && !matches!(records.last(), Some(Record::Assistant(_) | Record::Thought(_))) {
-        out.push_str(&format!("*{}*\n\n", tr("Thinking…")));
+    // The next words come here: room for what shows the model at work (`Page::waiting`).
+    let waiting = busy.then(|| out.matches('\n').count());
+    if waiting.is_some() {
+        out.push_str("\u{a0}\n");
     }
-    (out, folds)
+    Written { text: out, folds, waiting }
+}
+
+/// The conversation as a note.
+#[derive(Debug, Default, PartialEq)]
+struct Written {
+    text: String,
+    /// The callouts that fold: their lines, and the record each shows.
+    folds: Vec<(Range<usize>, usize)>,
+    /// While a turn is under way, the line kept for what shows the model at work.
+    waiting: Option<usize>,
 }
 
 /// What the model said: a block of code left open (the answer was cut) would take in all that
@@ -520,32 +585,116 @@ fn closed(text: &str) -> String {
     text
 }
 
-/// A call whole: what the model gave the tool, and what the tool gave back.
+/// A call whole, to be read: what the model gave the tool (on a line when it is short), and
+/// what the tool gave back, laid out as fits the tool. The model is given the same, as it came.
 fn call_body(call: &Call, returned: Option<&Outcome>) -> String {
-    let parameters = serde_json::to_string_pretty(&call.parameters).unwrap_or_default();
-    let mut body = code(&parameters, "json");
-    let said = |text: &str| format!("\n*{text}*");
-    match returned {
-        Some(Outcome::Done(text)) => body.push_str(&format!("\n{}", result(text))),
-        Some(Outcome::Failed(text)) => {
-            body.push_str(&said(tr("The tool failed:")));
-            body.push_str(&format!("\n{}", code(text, "")));
+    let mut body = parameters(&call.parameters);
+    let mut add = |part: &str| {
+        if !body.is_empty() && !part.is_empty() {
+            body.push('\n');
         }
-        Some(Outcome::Refused) => body.push_str(&said(tr("Not allowed"))),
-        Some(Outcome::Cancelled) => body.push_str(&said(tr("Cancelled before it ran"))),
+        body.push_str(part);
+    };
+    let said = |text: &str| format!("*{text}*");
+    match returned {
+        Some(Outcome::Done(text)) => add(&result(&call.tool, text)),
+        Some(Outcome::Failed(text)) => {
+            add(&said(tr("The tool failed:")));
+            add(&code(text, ""));
+        }
+        Some(Outcome::Refused) => add(&said(tr("Not allowed"))),
+        Some(Outcome::Cancelled) => add(&said(tr("Cancelled before it ran"))),
         None => {}
     }
     body
 }
 
-/// What a tool gave back, as code: JSON laid out on lines, to be read.
-fn result(text: &str) -> String {
-    match serde_json::from_str::<Value>(text) {
-        Ok(json @ (Value::Object(_) | Value::Array(_))) => {
+/// Parameters of a few words on one line (`path: Choir/Spring.md`), others laid out as JSON;
+/// none, nothing.
+fn parameters(parameters: &Value) -> String {
+    const SHORT: usize = 80;
+    let scalar = |v: &Value| match v {
+        Value::String(text) if !text.contains('\n') => Some(text.clone()),
+        Value::Number(_) | Value::Bool(_) => Some(v.to_string()),
+        _ => None,
+    };
+    match parameters {
+        Value::Null => String::new(),
+        Value::Object(map) if map.is_empty() => String::new(),
+        Value::Object(map) => {
+            let line: Option<Vec<String>> = map.iter().map(|(k, v)| scalar(v).map(|v| format!("{k}: {v}"))).collect();
+            match line.map(|l| l.join(", ")).filter(|l| l.chars().count() <= SHORT) {
+                Some(line) => verbatim(&line),
+                None => code(&serde_json::to_string_pretty(parameters).unwrap_or_default(), "json"),
+            }
+        }
+        other => code(&serde_json::to_string_pretty(other).unwrap_or_default(), "json"),
+    }
+}
+
+/// What a tool gave back, as fits it: the notes found or listed as links, a note's text as
+/// it is, other JSON laid out on lines.
+fn result(tool: &str, text: &str) -> String {
+    let json = serde_json::from_str::<Value>(text).ok();
+    let laid_out = match (tool, &json) {
+        ("list_notes", _) => Some(text.lines().map(listed).collect::<Vec<_>>().join("\n")),
+        ("search", Some(found)) => found_notes(found),
+        ("open_note", Some(note)) => open_note(note),
+        _ => None,
+    };
+    laid_out.unwrap_or_else(|| match json {
+        Some(json @ (Value::Object(_) | Value::Array(_))) => {
             code(&serde_json::to_string_pretty(&json).unwrap_or_default(), "json")
         }
         _ => code(text, ""),
+    })
+}
+
+/// A line of `list_notes`: a note, or where the list was cut.
+fn listed(line: &str) -> String {
+    if line.starts_with("[cut at ") { format!("*{}*", literal(line)) } else { format!("- {}", note_link(line)) }
+}
+
+/// A search's notes, one a line: its link, then the first line found in it.
+fn found_notes(found: &Value) -> Option<String> {
+    let results = found.get("results")?.as_array()?;
+    let lines: Vec<String> = results
+        .iter()
+        .map(|r| {
+            let link = note_link(r.get("path").and_then(Value::as_str).unwrap_or_default());
+            let matches = r.get("matches").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+            let first = matches.first().and_then(|m| m.get("text")).and_then(Value::as_str).unwrap_or_default();
+            let more = match matches.len() {
+                0 | 1 => String::new(),
+                n => format!(" (+{})", n.saturating_sub(1)),
+            };
+            if first.trim().is_empty() {
+                format!("- {link}")
+            } else {
+                format!("- {link}: {}{more}", literal(first.trim()))
+            }
+        })
+        .collect();
+    Some(if lines.is_empty() { format!("*{}*", tr("No results")) } else { lines.join("\n") })
+}
+
+/// The open note: its link, what is selected in it, and its text.
+fn open_note(note: &Value) -> Option<String> {
+    let text = note.get("text")?.as_str()?;
+    let mut out = note.get("path").and_then(Value::as_str).map(note_link).unwrap_or_default();
+    let selected = note.get("selected").and_then(Value::as_str).unwrap_or_default();
+    if !selected.trim().is_empty() {
+        out.push_str(&format!("\n*{}*\n{}", tr("Selected text:"), code(selected, "")));
     }
+    out.push_str(&format!("\n{}", code(text, "")));
+    Some(out.trim_start().to_string())
+}
+
+/// A link to a note of the vault, or its name when a link couldn't hold it.
+fn note_link(path: &str) -> String {
+    let name = path.strip_suffix(".md").unwrap_or(path);
+    let plain = !name.is_empty() && !name.contains(['[', ']', '|', '#', '^', '*', '\n']);
+    if plain { format!("[[{name}]]") } else { literal(name) }
 }
 
 /// `text` as a block of code, whatever it holds: its fence is longer than any run of backticks
@@ -560,13 +709,7 @@ fn code(text: &str, language: &str) -> String {
 fn said_of(call: &Call) -> Option<String> {
     let text = |name: &str| call.parameters.get(name).and_then(Value::as_str).unwrap_or_default();
     Some(match call.tool.as_str() {
-        "read_note" => {
-            let path = text("path");
-            let name = path.strip_suffix(".md").unwrap_or(path);
-            let plain = !name.contains(['[', ']', '|', '#', '^', '*', '\n']);
-            let note = if plain { format!("[[{name}]]") } else { literal(name) };
-            fill(tr("Reads {note}"), &[("note", &note)])
-        }
+        "read_note" => fill(tr("Reads {note}"), &[("note", &note_link(text("path")))]),
         "search" => fill(tr("Searches for “{words}”"), &[("words", &literal(text("query")))]),
         "open_note" => tr("Reads the open note").to_string(),
         "list_notes" => tr("Lists the notes").to_string(),
@@ -633,29 +776,58 @@ mod tests {
             Record::Assistant("In May.\n```rust\nlet a = vec![1];".into()),
             Record::Failed(Failure::Model("no\nanswer".into())),
         ];
-        let (text, folds) = markdown(&records, &BTreeSet::from([2, 4]), false);
+        let Written { text, folds, waiting } = markdown(&records, &BTreeSet::from([2, 4]), false);
         let expected = "> When?\n> Where?\n\n\
             > [!quote]- Reasoning\n> Look in the notes.\n\n\
             > [!example]+ Searches for “\\*concert\\*”\n\n\
-            ```json\n{\n  \"query\": \"*concert*\"\n}\n```\n````\nChoir/Spring.md\n```x\n````\n\n\
+            `query: *concert*`\n````\nChoir/Spring.md\n```x\n````\n\n\
             > [!example]+ Reads a\\]\\]b\n\n\
-            ```json\n{\n  \"path\": \"a]]b.md\"\n}\n```\n*The tool failed:*\n```\nno note\n```\n\n\
+            `path: a]]b.md`\n*The tool failed:*\n```\nno note\n```\n\n\
             > [!example]- `other`\n\n\
             In May.\n```rust\nlet a = vec![1];\n```\n\n\
             > [!failure] The model gave no answer: `no answer`\n\n";
         assert_eq!(text, expected);
         // A call's title alone folds: a click in what it gave back selects it.
-        assert_eq!(folds, [(3..5, 1), (6..7, 2), (18..19, 4), (30..31, 6)]);
-        assert_eq!(result(r#"{"count":1}"#), "```json\n{\n  \"count\": 1\n}\n```");
-        assert_eq!(result("3"), "```\n3\n```");
-        let cancelled = markdown(&records, &BTreeSet::from([6]), false).0;
-        assert!(cancelled.contains("> [!example]+ `other`\n\n```json\nnull\n```\n*Cancelled before it ran*\n\n"));
+        assert_eq!(folds, [(3..5, 1), (6..7, 2), (14..15, 4), (22..23, 6)]);
+        assert_eq!(waiting, None);
+        let cancelled = markdown(&records, &BTreeSet::from([6]), false).text;
+        assert!(cancelled.contains("> [!example]+ `other`\n\n*Cancelled before it ran*\n\n"), "{cancelled}");
 
-        // Under way: the model thinks where it will speak.
-        let thinking = markdown(&records[..2], &BTreeSet::new(), true).0;
-        assert!(thinking.ends_with("> [!quote]- Thinking…\n> Look in the notes.\n\n"), "{thinking}");
-        let waiting = markdown(&records[..4], &BTreeSet::new(), true).0;
-        assert!(waiting.ends_with("> [!example]- Searches for “\\*concert\\*”\n\n*Thinking…*\n\n"), "{waiting}");
+        // Under way: the model thinks where it will speak; a line is kept there for it.
+        let thinking = markdown(&records[..2], &BTreeSet::new(), true);
+        assert!(thinking.text.ends_with("> [!quote]- Thinking…\n> Look in the notes.\n\n\u{a0}\n"), "{thinking:?}");
+        assert_eq!(thinking.waiting, Some(6));
+    }
+
+    /// What a tool gave back reads as fits it, never as raw JSON when it can be helped.
+    #[test]
+    fn a_calls_result_is_laid_out_to_be_read() {
+        assert_eq!(parameters(&json!({"path": "Choir/Spring.md"})), "`path: Choir/Spring.md`");
+        assert_eq!(parameters(&json!({})), "");
+        let long = json!({"query": "x".repeat(90)});
+        assert!(parameters(&long).starts_with("```json\n{\n"), "{}", parameters(&long));
+        assert!(parameters(&json!({"a": [1]})).starts_with("```json"));
+
+        let listed = result("list_notes", "Choir/Spring.md\na]]b.md\n[cut at 3 characters]");
+        assert_eq!(listed, "- [[Choir/Spring]]\n- a\\]\\]b\n*\\[cut at 3 characters\\]*");
+
+        let found = json!({"count": 2, "results": [
+            {"path": "Choir/Spring.md", "matches": [{"text": "The *concert*"}, {"text": "again"}]},
+            {"path": "Old.md", "matches": []},
+        ]});
+        assert_eq!(result("search", &found.to_string()), "- [[Choir/Spring]]: The \\*concert\\* (+1)\n- [[Old]]");
+        assert_eq!(result("search", r#"{"results": []}"#), "*No results*");
+
+        let open = json!({"path": "Choir/Spring.md", "selected": "May", "text": "# Spring\nIn May."});
+        assert_eq!(
+            result("open_note", &open.to_string()),
+            "[[Choir/Spring]]\n*Selected text:*\n```\nMay\n```\n```\n# Spring\nIn May.\n```"
+        );
+
+        // Another tool's JSON laid out on lines; text as it is; JSON cut short as text.
+        assert_eq!(result("other", r#"{"count":1}"#), "```json\n{\n  \"count\": 1\n}\n```");
+        assert_eq!(result("read_note", "# Spring\n```x"), "````\n# Spring\n```x\n````");
+        assert_eq!(result("search", "{\"results\": [\n[cut"), "```\n{\"results\": [\n[cut\n```");
     }
 
     #[test]

@@ -5787,3 +5787,7 @@ msgstr "არ არის დაშვებული"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "გაუქმდა გაშვებამდე"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "მონიშნული ტექსტი:"

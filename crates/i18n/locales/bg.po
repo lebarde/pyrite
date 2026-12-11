@@ -5793,3 +5793,7 @@ msgstr "Не е разрешено"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Отменено преди изпълнение"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Избран текст:"

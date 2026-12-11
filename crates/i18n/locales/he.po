@@ -5780,3 +5780,7 @@ msgstr "לא מותר"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "בוטל לפני שרץ"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "טקסט נבחר:"

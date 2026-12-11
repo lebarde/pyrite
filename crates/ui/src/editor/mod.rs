@@ -256,6 +256,11 @@ pub struct Editor {
 pub const EDITOR: Node<'static> = Node::new("editor");
 
 impl Editor {
+    /// Where line `block` was placed at the last frame, on screen; `None` out of view.
+    pub(crate) fn line_frame(&self, block: usize) -> Option<Rect> {
+        self.lines.iter().find(|l| l.block == block).map(|l| l.frame)
+    }
+
     /// The note takes the keyboard, as a touch on it would: on a phone, the system's keyboard
     /// shows (again, if Back hid it); the caret comes into view.
     pub fn take_keyboard(&mut self) {

@@ -279,9 +279,17 @@ toolbar button:active { animation: pop 200ms ease-out; }
 
 As in CSS: a property no keyframe sets at `from` or `to` takes the node's own value there; of two `@keyframes` of one name, the later counts (a later sheet's, or the one in `@media (prefers-color-scheme: …)` for that scheme); a name no `@keyframes` has animates nothing, without a message; of two animations of one node, the later wins on what both animate. Anything else in a keyframe is reported and skipped (another property is a warning, as `!important` is: valid CSS that changes nothing there), as are a list of more than 16 and more than 32 keyframes.
 
+**The assistant at work.** The built-in theme's only animations: while the chat's model works, where its next words will come, an icon moves and, when nothing is said yet, a word says it thinks (`div.chat-waiting > span.chat-waiting-icon, span.chat-waiting-label`). `--chat-waiting-icon` picks the icon, given to it as a class, each moving its own way: `wait-star` turns and shrinks (the default), `wait-crystal`, a cube of pyrite, rocks, `wait-ring` spins, `wait-dots` blinks; all go from the accent to pyrite's gold (`--chat-waiting-gold`) and back, the word breathes.
+
+```css
+/* Another icon, slower. */
+:root { --chat-waiting-icon: wait-crystal; }
+span.chat-waiting-icon.wait-crystal { animation-duration: 3s; }
+```
+
 **When it starts.** An animation starts when its node is shown with it: when the window opens, when the pointer comes over a button whose `:hover` has it, when a menu opens. It starts again when the node shows again after it was gone, or names other keyframes; another duration or easing goes on from where it is. A new theme with the same name goes on too. A right-to-left node turns the other way.
 
-**What moves** is what transitions move: buttons, tabs, panels' rows, menus' items, switches. `rotate` and `scale` turn and size the icon of a button (in the ribbon, the bars, the panels, the title bar, a phone's navigation): boxes, text and the icons of rows and menus' items don't turn. An animation that never ends keeps the window drawing all the time, as in a browser: a laptop's battery pays for it.
+**What moves** is what transitions move: buttons, tabs, panels' rows, menus' items, switches. `rotate` and `scale` turn and size the icon of a button (in the ribbon, the bars, the panels, the title bar, a phone's navigation) and the chat's waiting icon: boxes, text and the icons of rows and menus' items don't turn. An animation that never ends keeps the window drawing all the time, as in a browser: a laptop's battery pays for it.
 
 **None at all.** Pyrite has no setting for reduced motion yet. One snippet stops every animation, whatever the theme's selectors:
 

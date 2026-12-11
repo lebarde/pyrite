@@ -5809,3 +5809,7 @@ msgstr "Níl sé ceadaithe"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "Cealaithe sular ritheadh é"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Téacs roghnaithe:"

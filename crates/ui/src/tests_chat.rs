@@ -118,17 +118,63 @@ fn a_click_shows_what_the_model_thought_and_what_its_tools_gave() {
     click(&mut h, at);
     settle(&mut h);
     assert_eq!(h.state().chat.lines().len(), 5, "the thought shows");
-    // Under its title, the parameters (`{`, the path, `}`) and the note it read, as code.
+    // Under its title, the path it was given and the note it read.
     let at = title(&h, 3);
     click(&mut h, at);
     settle(&mut h);
-    assert_eq!(h.state().chat.lines().len(), 9, "the call shows whole");
+    assert_eq!(h.state().chat.lines().len(), 7, "the call shows whole");
     assert_eq!(title(&h, 3), at, "where it was clicked");
     let at = title(&h, 3);
     click(&mut h, at);
     settle(&mut h);
     assert_eq!(h.state().chat.lines().len(), 5, "and folds again");
     assert_eq!(h.state().session.tab.doc.blocks, before);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// An engine that never answers: the model works for ever.
+struct Works;
+
+impl pyrite_harness::Agent for Works {
+    fn start(&mut self, _: pyrite_harness::Turn<'_>) {}
+    fn poll(&mut self) -> Option<pyrite_harness::Event> {
+        None
+    }
+    fn result(&mut self, _: &pyrite_harness::Returned) {}
+    fn stop(&mut self) {}
+}
+
+/// While the model works, where its words will come, an icon moves as the theme says (the
+/// built-in one turns a star), and says it thinks; the window keeps drawing until it is done.
+#[test]
+fn the_model_at_work_shows_where_it_will_speak() {
+    use crate::tests_transition::{at_rest, frame_at, lines_in};
+    let (dir, mut h) = window("works", Vec::new());
+    h.state_mut().connect = Some(Box::new(|_, _| Box::new(Works)));
+    // Another model: a conversation with the engine that works.
+    connect(&mut h, "Slow", &["slow"]);
+    h.state_mut().run("chat.setModel", json!({"model": "Slow/slow"}));
+    h.run();
+    // A few frames each: the window won't rest while the model works.
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text("When?");
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert!(h.state().session.chat.busy);
+    frame_at(&mut h, 100.0);
+    let at = h.state().chat.waiting().expect("drawn");
+    let asked = *h.state().chat.lines().first().unwrap();
+    assert!(at.top() > asked.y, "under what was asked");
+    let icon = egui::Rect::from_min_size(at.left_top(), egui::vec2(at.height(), at.height()));
+    let still = lines_in(&h, icon);
+    frame_at(&mut h, 100.6);
+    let turned = lines_in(&h, icon);
+    assert!(!still.is_empty() && still != turned, "it moves: {still:?}");
+    assert!(!at_rest(&h), "the window keeps drawing");
+
+    h.state_mut().run("chat.stop", json!({}));
+    h.run_steps(3);
+    assert_eq!(h.state().chat.waiting(), None, "gone with the turn");
     std::fs::remove_dir_all(dir).unwrap();
 }
 

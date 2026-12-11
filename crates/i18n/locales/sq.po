@@ -5790,3 +5790,7 @@ msgstr "Nuk lejohet"
 #: crates/ui/src/chat.rs
 msgid "Cancelled before it ran"
 msgstr "U anulua para se të ekzekutohej"
+
+#: crates/ui/src/chat.rs
+msgid "Selected text:"
+msgstr "Teksti i përzgjedhur:"

@@ -91,6 +91,9 @@ pub(crate) const SEARCHED_ONLY: &[&str] = pyrite_engine::hotkeys::KEY_LOCATIONS;
 const WIDTH: f32 = 560.0;
 const TOP: f32 = 60.0;
 const LIST_HEIGHT: f32 = 360.0;
+/// Where the height of a row at the last frame is kept: rows that go up from their field stand
+/// on it by that.
+const ROW_PITCH: &str = "palette-row-pitch";
 /// On a narrow window: between the palette and the window's edges.
 const PHONE_MARGIN: f32 = 8.0;
 /// On a narrow window: the room the palette leaves above it, and its field takes.
@@ -189,15 +192,16 @@ fn choice_items(c: &Choices, q: &str) -> Vec<Item> {
     ranked.into_iter().map(row).collect()
 }
 
-/// Up, Down, Page Up and Page Down move the selection, within `last`.
-fn palette_keys(ctx: &egui::Context, pal: &mut Palette, last: usize) {
-    let page = PALETTE_PAGE as isize;
+/// Up, Down, Page Up and Page Down move the selection, within `last`. In a list that goes
+/// `upward` from its field, Up goes on to the next row.
+fn palette_keys(ctx: &egui::Context, pal: &mut Palette, last: usize, upward: bool) {
+    let (page, down) = (PALETTE_PAGE as isize, if upward { -1isize } else { 1 });
     let moves = ctx.input_mut(|i| {
         [
-            (i.consume_key(Modifiers::NONE, Key::ArrowDown), 1isize),
-            (i.consume_key(Modifiers::NONE, Key::ArrowUp), -1),
-            (i.consume_key(Modifiers::NONE, Key::PageDown), page),
-            (i.consume_key(Modifiers::NONE, Key::PageUp), -page),
+            (i.consume_key(Modifiers::NONE, Key::ArrowDown), down),
+            (i.consume_key(Modifiers::NONE, Key::ArrowUp), -down),
+            (i.consume_key(Modifiers::NONE, Key::PageDown), page * down),
+            (i.consume_key(Modifiers::NONE, Key::PageUp), -page * down),
         ]
     });
     for (pressed, by) in moves {
@@ -465,7 +469,7 @@ impl App {
             }
         };
         let before = pal.selected;
-        palette_keys(ctx, pal, items.len().saturating_sub(1));
+        palette_keys(ctx, pal, items.len().saturating_sub(1), self.upward(pal));
         // In a list of folders, the arrows write the folder reached in the field, the list
         // staying as it was filtered: from there one types on, a new folder in it.
         let folders = pal.choices.as_ref().is_some_and(|c| c.folders);
@@ -562,29 +566,43 @@ impl App {
             .collect()
     }
 
+    /// Whether the rows go up from the field: in their place at the right, where the field is at
+    /// the bottom, as the chat's is (owner's request, 2026-12-12), the best row nearest it.
+    fn upward(&self, pal: &Palette) -> bool {
+        pal.docked && !self.compact
+    }
+
     /// The window: the field, then the rows. The row clicked, if any.
     /// Under the top of the window; on a narrow one (a phone's, #35, M14), as Obsidian's: at the
-    /// bottom, over the keyboard, its field under the list, where the thumb is.
+    /// bottom, over the keyboard, its field under the list, where the thumb is. In its place at
+    /// the right, beside the chat: the field at the bottom, as the chat's, the rows going up
+    /// from it.
     fn palette_window(&mut self, ctx: &egui::Context, pal: &mut Palette, items: &[Item]) -> Option<usize> {
         let mut clicked = None;
         let phone = self.compact;
         let room = ctx.content_rect();
         // The list takes what the window leaves it, the field and margins aside.
         let list = if phone { LIST_HEIGHT.min(room.height() - PHONE_ROOM).max(80.0) } else { LIST_HEIGHT };
-        let beside = pal.docked && !phone;
+        let upward = self.upward(pal);
         let two_modes = self.has_two_modes(pal);
         let mut to_chat = false;
         self.palette_frame(ctx, pal.docked, tr("Commands"), |app, ui| {
             if two_modes {
                 to_chat = modes(ui, &mut app.look, Mode::Commands).is_some();
             }
-            if phone {
-                clicked = app.palette_rows(ui, pal, items, list);
+            if upward {
+                let foot = crate::frame::panel(egui::Panel::bottom("palette-foot")).frame(egui::Frame::NONE);
+                foot.show(ui, |ui| {
+                    ui.add_space(4.0);
+                    app.palette_field(ui, pal);
+                });
+                clicked = app.palette_rows(ui, pal, items, ui.available_height(), true);
+            } else if phone {
+                clicked = app.palette_rows(ui, pal, items, list, false);
                 app.palette_field(ui, pal);
             } else {
                 app.palette_field(ui, pal);
-                let height = if beside { ui.available_height() } else { list };
-                clicked = app.palette_rows(ui, pal, items, height);
+                clicked = app.palette_rows(ui, pal, items, list, false);
             }
         });
         pal.to_chat = to_chat;
@@ -715,14 +733,36 @@ impl App {
 
     /// Only the rows in view are drawn (the Quick Switcher lists every note: 20,000 rows took
     /// 90 ms a frame); the others are skipped over by the height of the rows drawn, and the
-    /// selected row is always drawn so it can be scrolled to.
-    fn palette_rows(&mut self, ui: &mut egui::Ui, pal: &Palette, items: &[Item], height: f32) -> Option<usize> {
+    /// selected row is always drawn so it can be scrolled to. `upward`: the first row at the
+    /// bottom, the rows standing on it.
+    fn palette_rows(
+        &mut self,
+        ui: &mut egui::Ui,
+        pal: &Palette,
+        items: &[Item],
+        height: f32,
+        upward: bool,
+    ) -> Option<usize> {
         let mut clicked = None;
         let mut pitch: Option<f32> = None;
-        crate::kinetic::show_viewport(ui, egui::ScrollArea::vertical().max_height(height), |ui, view| {
+        let mut area = egui::ScrollArea::vertical().max_height(height);
+        if upward {
+            // Fewer rows than room: they stand at the bottom, by the room their height at the
+            // last frame leaves.
+            let last = ui.data(|d| d.get_temp::<f32>(egui::Id::new(ROW_PITCH))).unwrap_or(0.0);
+            let rows = last * items.len() as f32;
+            if rows < height {
+                ui.add_space(height - rows);
+                area = area.max_height(rows);
+            }
+            area = area.stick_to_bottom(true);
+        }
+        let order: Box<dyn Iterator<Item = (usize, &Item)>> =
+            if upward { Box::new(items.iter().enumerate().rev()) } else { Box::new(items.iter().enumerate()) };
+        crate::kinetic::show_viewport(ui, area, |ui, view| {
             let mut skipped = 0.0f32;
             let mut y = 0.0f32;
-            for (idx, item) in items.iter().enumerate() {
+            for (idx, item) in order {
                 let selected = idx == pal.selected;
                 if let Some(p) = pitch
                     && (y + p < view.min.y || y > view.max.y)
@@ -752,6 +792,9 @@ impl App {
                 ui.add_space(skipped);
             }
         });
+        if let Some(p) = pitch {
+            ui.data_mut(|d| d.insert_temp(egui::Id::new(ROW_PITCH), p));
+        }
         clicked
     }
 

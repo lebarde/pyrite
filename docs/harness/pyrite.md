@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** minor (the steps on a faint line that unfolds; what a turn cost; waiting for the model)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-12 · **Change:** minor (the commands' field at the bottom, as the chat's)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -51,6 +51,7 @@ It isn't encrypted: whoever reads the user's files reads it, as with most progra
 Chosen by the owner on 2026-12-11, among four ways (four modes with `Tab`, a `>` prefix, no mode at all, this one): `Tab` goes between **Commands** and **Chat**, with the text typed; what the assistant may do is set apart from that, later, with `Shift+Tab`. Who acts and what it may do are two questions: turning through both with one key would pass by Auto on the way back to the commands.
 
 - **The commands pass over the note**, at its right, and the text doesn't move: one is there a second. **The chat pushes it**: one stays. Both have the same width, dragged by the chat's edge.
+- **The field is at the bottom for both** (owner's choice, 2026-12-12, as in the chat apps, fzf, Slack's or Claude Code's `/`): the commands go up from it, the best one nearest it, so Up goes on to the next; the eye and the caret stay where they were when `Tab` changes the mode. In the chat, `/` to begin with brings the commands back.
 - The panel's buttons (backlinks, outline…) stay on top of both.
 - **The bridge**: *Ask the assistant* is the commands' last row, so Enter takes it only when no command matches. A command is never sent to a model by mistake, nor a question run.
 - A list or a form a command asks for shows where the command was run: at the right from there, else in the middle. The Quick Switcher (`Mod+O`) stays in the middle.

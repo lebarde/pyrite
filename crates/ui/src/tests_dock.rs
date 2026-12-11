@@ -261,3 +261,26 @@ fn the_chat_ends_focus_mode() {
     assert_eq!(h.state().session.workspace.right_view, RightView::Chat);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// The commands' field is at the bottom, as the chat's (owner's request, 2026-12-12): the rows
+/// go up from it, Up going on to the next; in the chat, `/` brings the commands back.
+#[test]
+fn the_field_is_at_the_bottom_for_both_and_a_slash_goes_to_the_commands() {
+    let (dir, mut h) = chat_beside_a_note("bottom");
+    let chat = h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().rect();
+    open_commands(&mut h);
+    let field = h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().rect();
+    let window = h.ctx.content_rect();
+    assert!(field.bottom() > window.height() * 0.8, "at the bottom: {field:?} in {window:?}");
+    assert!((field.top() - chat.top()).abs() < 80.0, "where the chat's is: {field:?}, {chat:?}");
+    press(&mut h, Key::ArrowUp);
+    assert_eq!(h.state().palette.as_ref().map(|p| p.selected), Some(1), "up, to the next row");
+
+    press(&mut h, Key::Tab);
+    assert!(h.state().palette.is_none());
+    type_text(&mut h, "/");
+    h.run();
+    let pal = h.state().palette.as_ref().expect("the commands");
+    assert!(pal.query.is_empty() && h.state().chat.draft().is_empty());
+    std::fs::remove_dir_all(dir).unwrap();
+}

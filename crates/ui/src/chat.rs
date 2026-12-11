@@ -287,6 +287,11 @@ impl ChatPane {
             .desired_rows(FIELD_ROWS)
             .lock_focus(true);
         let field = boxed(ui, look, id, edit);
+        // `/` to begin with: the commands, as in Slack or Claude Code.
+        if field.changed() && self.draft == "/" {
+            self.draft.clear();
+            self.asked = Some(ChatAsk::Commands);
+        }
         if field.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
             self.asked = Some(ChatAsk::Leave);
         }

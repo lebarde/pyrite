@@ -1,6 +1,6 @@
 # UI parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-20 · **Change:** minor (a right-to-left window) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-12-12 · **Change:** minor (the docked palette's field at the bottom) · **Target:** Obsidian 1.8.10
 
 The interface of Obsidian 1.8.10 (menus, toolbars, panels, dialogs, shortcuts), compared with
 Pyrite's. Compared side by side with headless screenshots; never with copied assets.
@@ -16,7 +16,7 @@ Pyrite's. Compared side by side with headless screenshots; never with copied ass
 | Page preview | a note shown on hovering its link | a popover in Reading view's rendering (`link.preview`): on resting on a link in Reading view, with Mod in a note being edited, on a panel's row or a graph dot; from the palette on the link under the caret; a click opens the note, Escape closes it; no settings for where it needs Mod | 🟡 |
 | Random note | opens a random note | `nav.openRandomNote` (palette), never the open note | ✅ |
 | Shortcuts | | `CommandSpec::shortcut` | 🟡 |
-| Command palette | fuzzy search, arrows, Enter | at the right of the window, over the note, with the chat (Tab goes from one to the other; Pyrite's own); fuzzy search (accents aside) with each command's icon; nothing typed: the five commands last run from it first (kept between sessions, in the user's cache folder), and not the keys' and agents' own (Move Left, Set Selection…), which a search finds; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
+| Command palette | fuzzy search, arrows, Enter | at the right of the window, over the note, with the chat (Tab goes from one to the other; Pyrite's own), its field at the bottom as the chat's, the rows going up from it, the best nearest (Up goes on to the next; `/` in the chat brings them back); fuzzy search (accents aside) with each command's icon; nothing typed: the five commands last run from it first (kept between sessions, in the user's cache folder), and not the keys' and agents' own (Move Left, Set Selection…), which a search finds; arrows, Page Up/Down scroll to the selection; Enter runs; required parameters asked for (JSON, prefilled with the example) | 🟡 |
 | Editor: Live Preview | syntax hidden except on the caret's line | same, from `crates/render` runs (headings, emphasis, links and aliases, embeds, lists, to-dos drawn in code, quotes, code fences, comments, math as code) | 🟡 |
 | Editor: Source mode, Reading view | `Mod+E` toggles Reading view | `workspace.toggleSourceMode`, `workspace.togglePreviewMode` (`Mod+E`); Reading view takes no typing | 🟡 |
 | Editor: caret, selection, mouse | | caret and multi-line selection painted from the layout; click, Shift+click, drag; click a checkbox toggles it; click a rendered link (or Mod+click) follows it; Up/Down/Page Up/Page Down by visual rows; copy, cut, paste; IME commit | 🟡 |

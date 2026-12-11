@@ -1563,7 +1563,7 @@ fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Li
             let style = look.style_of(resp.id, &[EDITOR, Node::with("button", &["table-add"]).state(state)]);
             paint_box(ui.painter(), r, &style);
             let icon = Rect::from_center_size(r.center(), vec2(side - 4.0, side - 4.0));
-            crate::icons::paint("plus", ui.painter(), icon, tint(style.color, &style));
+            crate::icons::paint_styled("plus", ui.painter(), icon, &style);
             if resp.on_hover_text(pyrite_i18n::tr(label)).clicked() {
                 asked = Some(Action::Run(id, serde_json::json!({"block": block})));
             }

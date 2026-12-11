@@ -15,8 +15,9 @@ use std::sync::Arc;
 
 use serde::Serialize;
 
+use crate::animation::{self, Animation};
 use crate::transition::{self, Transition};
-use crate::value::{Ctx, Rgba, length, number, number_or_length, parse_color, sides, split_top};
+use crate::value::{Ctx, Rgba, angle, length, number, number_or_length, parse_color, sides, split_top};
 use crate::{ComputedStyle, LineStyle, Sides, VerticalAlign};
 
 /// A property of the subset.
@@ -62,6 +63,20 @@ const BORDER_ALL: &[&str] = &[
 
 const LENGTH: &str = "<length>: px em rem pt pc in cm mm q, 0, calc() min() max() clamp()";
 const LINE: &str = "<width> || <style> || <color>; style: none hidden solid dashed dotted double (drawn solid)";
+const EASINGS: &str = "linear | ease | ease-in | ease-out | ease-in-out | cubic-bezier(x1, y1, x2, y2), x1 and x2 \
+                       from 0 to 1 | steps(n[, jump-start | jump-end | jump-none | jump-both | start | end]) | \
+                       step-start | step-end";
+const ANIMATION_LONGHANDS: &[&str] = &[
+    "animation-name",
+    "animation-duration",
+    "animation-timing-function",
+    "animation-delay",
+    "animation-iteration-count",
+    "animation-direction",
+    "animation-fill-mode",
+];
+/// The largest `scale`, either way: more is a theme that wants to be a nuisance.
+const MAX_SCALE: f32 = 10.0;
 
 /// Every property of the subset (custom properties `--*` are always accepted).
 pub const PROPERTIES: &[Prop] = &[
@@ -124,26 +139,39 @@ pub const PROPERTIES: &[Prop] = &[
     long("max-width", false, "none | <length>"),
     long("display", false, "none | block | inline | inline-block | flex | grid | … (only `none` changes anything)"),
     long("opacity", false, "<number> | <percentage>"),
+    long("rotate", false, "none | <angle>: deg turn rad grad, clockwise (turns an icon a painter draws)"),
+    long("scale", false, "none | <number> | <percentage>, -10 to 10 (sizes an icon a painter draws)"),
     short(
         "transition",
         false,
         &["transition-property", "transition-duration", "transition-timing-function", "transition-delay"],
         "none | [<property> || <duration> || <easing> || <delay>]#; property: all color background border-color \
-         border-radius opacity width translate; duration: 120ms, 0.12s, up to 10s; easing: linear ease ease-in \
-         ease-out ease-in-out cubic-bezier(x1, y1, x2, y2)",
+         border-radius opacity rotate scale width translate; duration: 120ms, 0.12s, up to 10s; easing: linear \
+         ease ease-in ease-out ease-in-out cubic-bezier(x1, y1, x2, y2) steps(n, jump) step-start step-end",
     ),
     long(
         "transition-property",
         false,
-        "none | [all | color | background | border-color | border-radius | opacity | width | translate]#",
+        "none | [all | color | background | border-color | border-radius | opacity | rotate | scale | width | \
+         translate]#",
     ),
     long("transition-duration", false, "<time>#: 120ms, 0.12s, up to 10s"),
-    long(
-        "transition-timing-function",
-        false,
-        "[linear | ease | ease-in | ease-out | ease-in-out | cubic-bezier(x1, y1, x2, y2)]#, x1 and x2 from 0 to 1",
-    ),
+    long("transition-timing-function", false, EASINGS),
     long("transition-delay", false, "<time>#, up to 10s; negative: it starts part of the way"),
+    short(
+        "animation",
+        false,
+        ANIMATION_LONGHANDS,
+        "none | [<name> || <duration> || <easing> || <delay> || <count> || <direction> || <fill>]#; name: a \
+         `@keyframes`; duration and delay: up to 10s; count: a number up to 1000 | infinite",
+    ),
+    long("animation-name", false, "none | [none | <name>]#: a `@keyframes`, a word or a string"),
+    long("animation-duration", false, "<time>#: 1s, 800ms, up to 10s"),
+    long("animation-timing-function", false, EASINGS),
+    long("animation-delay", false, "<time>#, up to 10s; negative: it starts part of the way"),
+    long("animation-iteration-count", false, "[<number> up to 1000 | infinite]#"),
+    long("animation-direction", false, "[normal | reverse | alternate | alternate-reverse]#"),
+    long("animation-fill-mode", false, "[none | forwards | backwards | both]#"),
 ];
 
 /// The property called `name`.
@@ -254,10 +282,19 @@ fn copy(s: &mut ComputedStyle, from: &ComputedStyle, longhand: &str) {
         "max-width" => s.max_width = from.max_width,
         "display" => s.hidden = from.hidden,
         "opacity" => s.opacity = from.opacity,
+        "rotate" => s.rotate = from.rotate,
+        "scale" => s.scale = from.scale,
         "transition-property" => s.transition_mut().properties = from.transition.properties.clone(),
         "transition-duration" => s.transition_mut().durations = from.transition.durations.clone(),
         "transition-timing-function" => s.transition_mut().easings = from.transition.easings.clone(),
         "transition-delay" => s.transition_mut().delays = from.transition.delays.clone(),
+        "animation-name" => s.animation_mut().names = from.animation.names.clone(),
+        "animation-duration" => s.animation_mut().durations = from.animation.durations.clone(),
+        "animation-timing-function" => s.animation_mut().easings = from.animation.easings.clone(),
+        "animation-delay" => s.animation_mut().delays = from.animation.delays.clone(),
+        "animation-iteration-count" => s.animation_mut().iterations = from.animation.iterations.clone(),
+        "animation-direction" => s.animation_mut().directions = from.animation.directions.clone(),
+        "animation-fill-mode" => s.animation_mut().fills = from.animation.fills.clone(),
         l => {
             let Some(i) = side_of(l) else { return };
             if l.starts_with("padding") {
@@ -616,11 +653,31 @@ pub fn apply(s: &mut ComputedStyle, parent: &ComputedStyle, name: &str, v: &str,
             };
             set(n, |n| s.opacity = n.clamp(0.0, 1.0))
         }
+        ("rotate", _) => {
+            let degrees = if v.eq_ignore_ascii_case("none") { Some(0.0) } else { angle(v) };
+            set(degrees, |d| s.rotate = d)
+        }
+        ("scale", _) => {
+            let factor = match v.strip_suffix('%') {
+                _ if v.eq_ignore_ascii_case("none") => Some(1.0),
+                Some(p) => number(p).map(|x| x / 100.0),
+                None => number(v),
+            };
+            set(factor, |f| s.scale = f.clamp(-MAX_SCALE, MAX_SCALE))
+        }
         ("transition", _) => set(Transition::parse(v), |t| s.transition = Arc::new(t)),
         ("transition-property", _) => set(transition::parse_properties(v), |x| s.transition_mut().properties = x),
         ("transition-duration", _) => set(transition::parse_durations(v), |x| s.transition_mut().durations = x),
         ("transition-timing-function", _) => set(transition::parse_easings(v), |x| s.transition_mut().easings = x),
         ("transition-delay", _) => set(transition::parse_delays(v), |x| s.transition_mut().delays = x),
+        ("animation", _) => set(Animation::parse(v), |a| s.animation = Arc::new(a)),
+        ("animation-name", _) => set(animation::parse_names(v), |x| s.animation_mut().names = x),
+        ("animation-duration", _) => set(transition::parse_durations(v), |x| s.animation_mut().durations = x),
+        ("animation-timing-function", _) => set(transition::parse_easings(v), |x| s.animation_mut().easings = x),
+        ("animation-delay", _) => set(transition::parse_delays(v), |x| s.animation_mut().delays = x),
+        ("animation-iteration-count", _) => set(animation::parse_iterations(v), |x| s.animation_mut().iterations = x),
+        ("animation-direction", _) => set(animation::parse_directions(v), |x| s.animation_mut().directions = x),
+        ("animation-fill-mode", _) => set(animation::parse_fills(v), |x| s.animation_mut().fills = x),
         (l, _) => match side_of(l) {
             Some(i) if l.starts_with("padding-") => set(length(v, ctx).filter(|p| *p >= 0.0), |x| s.padding.set(i, x)),
             Some(i) if l.starts_with("margin-") => set(length(v, ctx), |x| s.margin.set(i, x)),
@@ -683,8 +740,14 @@ mod tests {
                 "opacity" => "0.5",
                 "vertical-align" => "super",
                 "transition-property" => "none",
-                "transition-duration" | "transition-delay" => "7s",
-                "transition-timing-function" => "linear",
+                "transition-duration" | "transition-delay" | "animation-duration" | "animation-delay" => "7s",
+                "transition-timing-function" | "animation-timing-function" => "linear",
+                "rotate" => "7deg",
+                "scale" => "7",
+                "animation-name" => "seven",
+                "animation-iteration-count" => "infinite",
+                "animation-direction" => "reverse",
+                "animation-fill-mode" => "both",
                 _ => "7px",
             };
             for pass in 0..3 {
@@ -722,6 +785,28 @@ mod tests {
             ("transition-property", "border-color, WIDTH"),
             ("transition-duration", "0s, 10s"),
             ("transition-delay", "-100ms"),
+            ("transition", "color 1s steps(3)"),
+            ("transition", "rotate 200ms, scale 1s step-end"),
+            ("rotate", "45deg"),
+            ("rotate", "-0.25turn"),
+            ("rotate", "calc(1turn / 8)"),
+            ("rotate", "none"),
+            ("scale", "1.5"),
+            ("scale", "50%"),
+            ("scale", "none"),
+            ("animation", "none"),
+            ("animation", "spin 1s linear infinite"),
+            ("animation", "pulse 800ms ease-in-out -200ms 3 alternate both, \"glow\" 2s steps(4, jump-none)"),
+            ("animation", "infinite 1s reverse forwards spin"),
+            ("animation", "ease ease"),
+            ("animation", "none, 1s spin"),
+            ("animation-name", "spin, none, 'two words'"),
+            ("animation-duration", "1s, 0s"),
+            ("animation-timing-function", "steps(8), step-start, cubic-bezier(0, 1, 1, 0)"),
+            ("animation-delay", "-1s"),
+            ("animation-iteration-count", "infinite, 2.5, 0"),
+            ("animation-direction", "alternate-reverse, normal"),
+            ("animation-fill-mode", "backwards"),
         ] {
             assert_eq!(validate(name, ok), Ok(()), "{name}: {ok}");
         }
@@ -744,7 +829,10 @@ mod tests {
             ("transition", "none, color 1s"),
             ("transition", "color 1s 1s 1s"),
             ("transition", "color 0"),
-            ("transition", "color 1s steps(3)"),
+            ("transition", "color 1s steps(0)"),
+            ("transition", "color 1s steps(1, jump-none)"),
+            ("transition", "color 1s steps(2.5)"),
+            ("transition", "color 1s steps(2, sideways)"),
             ("transition-property", "color, none"),
             ("transition-duration", "-1s"),
             ("transition-duration", "10.1s"),
@@ -758,6 +846,29 @@ mod tests {
             ("transition-timing-function", "cubic-bezier(0, 1e9, 1, 1)"),
             ("color", "1s"),
             ("padding", "1ms"),
+            ("padding", "1deg"),
+            ("rotate", "45"),
+            ("rotate", "0"),
+            ("rotate", "x 45deg"),
+            ("rotate", "45px"),
+            ("scale", "1 2"),
+            ("scale", "1px"),
+            ("animation", "spin 1s 1s 1s"),
+            ("animation", "spin pulse"),
+            ("animation", "spin 1s paused"),
+            ("animation", "spin -1s"),
+            ("animation", "spin 11s"),
+            ("animation", "spin 1s -2"),
+            ("animation", "spin 1s 1001"),
+            ("animation", "1spin"),
+            ("animation-name", "inherit, spin"),
+            ("animation-name", "2x"),
+            ("animation-name", "\"\""),
+            ("animation-iteration-count", "-1"),
+            ("animation-iteration-count", "forever"),
+            ("animation-direction", "backwards"),
+            ("animation-fill-mode", "alternate"),
+            ("animation-duration", "-1s"),
         ] {
             assert!(validate(name, bad).is_err(), "{name}: {bad}");
         }

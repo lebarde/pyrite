@@ -1,5 +1,7 @@
 //! The theme's transitions in the window (owner's request): what is hovered or chosen goes to its
-//! new look little by little, then the window rests.
+//! new look little by little, then the window rests. And its animations (owner's request): what
+//! the theme animates goes through its keyframes by the window's time, the window awake while it
+//! does.
 
 use std::time::Duration;
 
@@ -311,4 +313,82 @@ fn a_switch_slides() {
     assert!(on - off > 8.0, "{off} then {on}");
     assert!(start - off < 2.0, "it starts slowly: {off} then {start}");
     assert!(way > start && way < on, "{start}, {way}, {on}");
+}
+
+/// The ribbon's buttons, from black to white in a second, forever.
+const PULSE: &str = "@keyframes pulse { from { background: #000000 } to { background: #ffffff } } \
+                     toolbar button { animation: pulse 1s linear infinite }";
+
+/// A window at rest given the theme `css`, whose next frame will be its first.
+fn animated(css: &str) -> Harness<'static, App> {
+    let mut h = harness(note());
+    h.state_mut().session.run("appearance.setTheme", &json!({"css": css})).unwrap();
+    h
+}
+
+/// The frame at egui's `time`.
+fn frame_at(h: &mut Harness<'_, App>, time: f64) {
+    h.input_mut().time = Some(time);
+    h.step();
+}
+
+/// How white Open Graph is in the frame at `time`.
+fn white_at(h: &mut Harness<'_, App>, time: f64) -> u8 {
+    frame_at(h, time);
+    white(h)
+}
+
+/// An animation goes through its keyframes by the window's time, from the frame its node is
+/// first shown in, and keeps asking for frames.
+#[test]
+fn an_animation_follows_the_window_time() {
+    let mut h = animated(PULSE);
+    assert_eq!(white_at(&mut h, 10.0), 0, "its first keyframe");
+    assert_eq!(white_at(&mut h, 10.25), 64);
+    assert_eq!(white_at(&mut h, 10.5), 128);
+    assert_eq!(white_at(&mut h, 12.75), 191, "again and again");
+    assert!(!at_rest(&h), "a loop keeps the window awake");
+}
+
+/// An animation played twice stays where it ended, and the window rests.
+#[test]
+fn an_animation_that_ended_lets_the_window_rest() {
+    let mut h = animated(&PULSE.replace("infinite", "2 forwards"));
+    assert_eq!(white_at(&mut h, 10.0), 0);
+    assert_eq!(white_at(&mut h, 11.5), 128);
+    assert!(!at_rest(&h));
+    assert_eq!(white_at(&mut h, 12.5), 255, "where its second time ended");
+    for _ in 0..3 {
+        h.step();
+        assert!(at_rest(&h), "nothing moves any more");
+    }
+    assert_eq!(white(&h), 255);
+}
+
+/// The points of the lines drawn in `r`.
+fn lines_in(h: &Harness<'_, App>, r: egui::Rect) -> Vec<egui::Pos2> {
+    let inside = |p: &egui::epaint::PathShape| p.points.iter().all(|q| r.expand(1.0).contains(*q));
+    let paths = shapes(h).into_iter().filter_map(|s| match s {
+        Shape::Path(p) if inside(&p) => Some(p.points),
+        _ => None,
+    });
+    paths.flatten().collect()
+}
+
+/// A button's icon turns as its `rotate` goes: a spinner of quarter turns.
+#[test]
+fn an_icon_turns_as_its_animation_says() {
+    let mut h =
+        animated("@keyframes spin { to { rotate: 1turn } } toolbar button { animation: spin 1s steps(4) infinite }");
+    let button = h.get_by_label("Open Graph").rect();
+    frame_at(&mut h, 10.0);
+    let still = lines_in(&h, button);
+    frame_at(&mut h, 10.3);
+    let turned = lines_in(&h, button);
+    assert!(!still.is_empty() && still.len() == turned.len(), "{still:?}, {turned:?}");
+    let c = button.center();
+    let quarter = |p: egui::Pos2| c + egui::vec2(c.y - p.y, p.x - c.x);
+    for (from, to) in still.iter().zip(&turned) {
+        assert!(quarter(*from).distance(*to) < 0.01, "{from:?} turned a quarter is not {to:?}");
+    }
 }

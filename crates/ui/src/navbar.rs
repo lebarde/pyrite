@@ -120,7 +120,7 @@ impl App {
         let style = self.look.style_of(resp.id, &[Node::new(NAVBAR), Node::new("button").state(state)]);
         look::paint_box(ui.painter(), rect, &style);
         let icon = quick.as_deref().map_or("menu", pyrite_engine::icons::for_command);
-        crate::icons::paint(icon, ui.painter(), rect.shrink(side / 4.0), look::tint(style.color, &style));
+        crate::icons::paint_styled(icon, ui.painter(), rect.shrink(side / 4.0), &style);
         let open = if resp.secondary_clicked() {
             Some(egui::SetOpenCommand::Bool(true))
         } else if resp.clicked() && quick.is_none() {

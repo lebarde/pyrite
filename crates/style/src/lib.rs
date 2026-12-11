@@ -19,6 +19,8 @@
 //! style, one path step at a time; [`props::apply`] writes one declaration into a
 //! [`ComputedStyle`]; [`value`] reads colours and lengths, with `calc()` and `var()`.
 //! [`vocab`] is the list of what can be selected, and the warnings about what never will be.
+//! What moves is in [`transition`] (from one look to the next) and [`animation`] (through the
+//! looks of `@keyframes`, which the cascade reads for each node).
 //!
 //! # Why a path and not a tree
 //!
@@ -36,6 +38,7 @@
 
 #![warn(missing_docs)]
 
+pub mod animation;
 pub mod parse;
 pub mod props;
 pub mod transition;
@@ -48,9 +51,10 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 use serde::Serialize;
 
-use parse::{Combinator, Compound, Declaration, FilterKind, Selector};
+use animation::{Animation, Painted, Stop};
+use parse::{Combinator, Compound, Declaration, FilterKind, Keyframe, Keyframes, Selector};
 pub use parse::{Diagnostic, Level, Scheme, Stylesheet, Variants, parse};
-use transition::Transition;
+use transition::{Animated, Easing, Paint, Transition};
 pub use value::Rgba;
 use value::substitute;
 
@@ -328,8 +332,16 @@ pub struct ComputedStyle {
     pub hidden: bool,
     /// The node's opacity times its ancestors' (what a painter multiplies alpha by).
     pub opacity: f32,
+    /// How far what the node draws is turned, in degrees, clockwise (`rotate`). Only icons a
+    /// painter draws turn; a box or a text doesn't.
+    pub rotate: f32,
+    /// How large what the node draws is, its own size being 1 (`scale`). Only icons a painter
+    /// draws grow or shrink.
+    pub scale: f32,
     /// How what the node shows goes from one style to the next.
     pub transition: Arc<Transition>,
+    /// What the node's look does by itself, with the keyframes the theme has for it.
+    pub animation: Arc<Animation>,
     /// Custom properties in scope (inherited), for painters that read theme variables.
     #[serde(skip)]
     pub vars: Arc<BTreeMap<String, String>>,
@@ -360,23 +372,31 @@ impl Default for ComputedStyle {
             max_width: None,
             hidden: false,
             opacity: 1.0,
+            rotate: 0.0,
+            scale: 1.0,
             transition: Arc::default(),
+            animation: Arc::default(),
             vars: Arc::new(BTreeMap::new()),
         }
     }
 }
 
 impl ComputedStyle {
-    /// The same style with its left and right sides swapped (padding, margins, borders): the
-    /// box of a right-to-left line, its quote bar and its indent on the right.
+    /// The same style with its left and right sides swapped (padding, margins, borders) and
+    /// turned the other way: the box of a right-to-left line, its quote bar and its indent on
+    /// the right. Its animation's looks are turned too.
     #[must_use]
     pub fn mirrored(&self) -> ComputedStyle {
+        let animation =
+            if self.animation.animates() { Arc::new(self.animation.mirrored()) } else { Arc::clone(&self.animation) };
         ComputedStyle {
             padding: self.padding.mirrored(),
             margin: self.margin.mirrored(),
             border_width: self.border_width.mirrored(),
             border_style: self.border_style.mirrored(),
             border_color: self.border_color.mirrored(),
+            rotate: -self.rotate,
+            animation,
             ..self.clone()
         }
     }
@@ -413,6 +433,11 @@ impl ComputedStyle {
     /// Its transition, to be changed.
     fn transition_mut(&mut self) -> &mut Transition {
         Arc::make_mut(&mut self.transition)
+    }
+
+    /// Its animation, to be changed.
+    fn animation_mut(&mut self) -> &mut Animation {
+        Arc::make_mut(&mut self.animation)
     }
 
     /// What CSS resolves at computed-value time: borders without a style have no width;
@@ -464,6 +489,9 @@ pub struct Theme {
     sheets: Vec<(String, Arc<Stylesheet>)>,
     scheme: Scheme,
     version: u64,
+    /// The `@keyframes` of the scheme by name: of two with one name, the later (in a later
+    /// sheet, or later in one), as in CSS.
+    keyframes: HashMap<String, Keyframes>,
 }
 
 impl Default for Theme {
@@ -475,7 +503,13 @@ impl Default for Theme {
 impl Theme {
     /// A theme of these stylesheets, later ones over earlier ones, in this scheme.
     pub fn new(sheets: Vec<(String, Arc<Stylesheet>)>, scheme: Scheme) -> Theme {
-        Theme { sheets, scheme, version: VERSION.fetch_add(1, Ordering::Relaxed) }
+        let mut keyframes = HashMap::new();
+        for (_, sheet) in &sheets {
+            for k in sheet.keyframes.iter().filter(|k| k.scheme.is_none_or(|s| s == scheme)) {
+                keyframes.insert(k.name.clone(), k.clone());
+            }
+        }
+        Theme { sheets, scheme, version: VERSION.fetch_add(1, Ordering::Relaxed), keyframes }
     }
 
     /// The scheme it answers for.
@@ -563,9 +597,36 @@ impl Theme {
                 }
             }
         }
+        if !s.animation.names.is_empty() {
+            let found = |name: &str| self.keyframes.get(name);
+            let resolved = s.animation.resolve(found, |keyframe| stop(&s, parent, keyframe, root));
+            s.animation = Arc::new(resolved);
+        }
         s.finish(parent);
         s
     }
+}
+
+/// What `keyframe` shows on the node styled `s` (not yet finished; its parent styled
+/// `parent`): the node's style with the keyframe's declarations, read as the cascade reads
+/// them (`var()`, `em`, `currentColor`). A declaration that `var()` makes invalid sets nothing.
+fn stop(s: &ComputedStyle, parent: &ComputedStyle, keyframe: &Keyframe, root: f32) -> Stop {
+    let mut shown = s.clone();
+    let (mut sets, mut easing) = (Painted::default(), None);
+    for pass in 0..3u8 {
+        for d in keyframe.declarations.iter().filter(|d| props::in_pass(&d.name, pass)) {
+            let Some(v) = substitute(&d.value, &s.vars) else { continue };
+            if d.name == "animation-timing-function" {
+                easing = Easing::parse(&v).or(easing);
+            } else if props::apply(&mut shown, parent, &d.name, &v, root, pass)
+                && let Some(property) = Animated::parse(&d.name)
+            {
+                sets = sets.with(property);
+            }
+        }
+    }
+    shown.finish(parent);
+    Stop { offset: keyframe.offset, paint: Paint::of(&shown), sets, easing }
 }
 
 fn matches_compound(c: &Compound, node: &Node<'_>, index: usize) -> bool {
@@ -727,6 +788,21 @@ mod tests {
                 prop_assert!(t.progress(elapsed).is_finite() || elapsed.is_nan());
                 prop_assert_eq!(t.progress(t.end() + 1.0), 1.0);
             }
+        }
+
+        /// Whatever a theme asks of an animation and its keyframes, what shows is a look, at
+        /// any time.
+        #[test]
+        fn hostile_animations_show_a_look(
+            value in "(a|b|none|infinite|alternate|reverse|both|forwards|, |[0-9]{1,4}(\\.[0-9])? |-?[0-9]{1,3}m?s |steps\\([0-9,a-z -]{0,12}\\) |ease-in |var\\(--x\\) ){0,8}",
+            frames in "((from|to|[0-9]{1,3}%|-1%)(, ?[0-9]{1,3}%)?\\{ ?((opacity|rotate|scale|color|border-radius|padding|animation-timing-function): ?(-?[0-9]{1,4}(\\.[0-9])?(deg|turn|px|%)?|red|steps\\([0-9]\\)|var\\(--x\\)|inherit) ?;? ?){0,3}\\} ?){0,6}",
+            elapsed in proptest::num::f64::ANY,
+        ) {
+            let css = format!(":root {{ --x: 2 }} @keyframes a {{ {frames} }} @keyframes b {{ to {{ rotate: 1turn }} }} p {{ animation: {value} }}");
+            let s = theme(&css).compute(&[Node::new("app"), Node::new("p")]);
+            let shown = s.animation.at(elapsed, Paint::of(&s)).paint.over(&s);
+            prop_assert!(shown.opacity.is_finite() && (0.0..=1.0).contains(&shown.opacity));
+            prop_assert!(shown.rotate.is_finite() && shown.scale.is_finite() && shown.border_radius.is_finite());
         }
     }
 
@@ -902,6 +978,70 @@ mod tests {
         assert!(ends(&with("")).iter().all(|e| e.is_some_and(|s| s <= 0.2)), "quick, everywhere");
         assert!(ends(&with("* { transition: none }")).iter().all(Option::is_none));
         assert!(ends(&with(":root { --transition-fast: 0ms }")).iter().all(Option::is_none));
+    }
+
+    /// The cascade finds each name's keyframes in the theme: of two with one name the later,
+    /// in the scheme shown; and reads them for the node, its variables and its colour.
+    #[test]
+    fn animations_find_their_keyframes_in_the_theme() {
+        let sheets = |css: &[&str]| -> Vec<(String, Arc<Stylesheet>)> {
+            css.iter().map(|c| ("t".to_string(), Arc::new(parse(c)))).collect()
+        };
+        let base = "@keyframes glow { to { color: var(--glow); border-color: currentColor } } \
+                    @keyframes fade { to { opacity: 0 } } @keyframes fade { to { opacity: 0.5 } } \
+                    :root { --glow: #0000ff } p { color: #ff0000; animation: glow 1s linear forwards, fade 1s linear forwards } \
+                    em { --glow: #00ff00 } \
+                    @media (prefers-color-scheme: dark) { @keyframes glow { to { color: #ffffff } } }";
+        let end = |t: &Theme, path: &[Node<'_>]| {
+            let s = t.compute(path);
+            s.animation.at(1.0, Paint::of(&s)).paint.over(&s)
+        };
+        let light = Theme::new(sheets(&[base]), Scheme::Light);
+        let p = end(&light, &[Node::new("app"), Node::new("p")]);
+        assert_eq!((p.color, p.opacity), (Rgba::rgb(0, 0, 255), 0.5), "the later `fade`");
+        assert_eq!(p.border_color.top, Rgba::rgb(0, 0, 255), "`currentColor` is the keyframe's colour");
+        let em = end(&light, &[Node::new("app"), Node::new("p"), Node::new("em")]);
+        assert_eq!(em.color, Rgba::rgb(255, 0, 0), "not inherited");
+        let em = end(&light, &[Node::new("app"), Node::with("em", &[])]);
+        assert!(!em.animation.animates());
+        let t = theme(&format!("{base} em {{ animation: glow 1s linear forwards }}"));
+        let em = end(&t, &[Node::new("app"), Node::new("em")]);
+        assert_eq!(em.color, Rgba::rgb(0, 255, 0), "the node's own `--glow`");
+        let dark = Theme::new(sheets(&[base]), Scheme::Dark);
+        assert_eq!(end(&dark, &[Node::new("app"), Node::new("p")]).color, Rgba::rgb(255, 255, 255));
+        let later = Theme::new(sheets(&[base, "@keyframes fade { to { opacity: 0.25 } }"]), Scheme::Light);
+        assert_eq!(end(&later, &[Node::new("app"), Node::new("p")]).opacity, 0.25, "a later sheet's");
+        let none = Theme::new(sheets(&[base, "p { animation: none }"]), Scheme::Light);
+        assert!(!none.compute(&[Node::new("app"), Node::new("p")]).animation.animates());
+    }
+
+    /// A right-to-left box turns the other way, and so does its animation.
+    #[test]
+    fn a_turned_style_turns_its_animation() {
+        let t =
+            theme("@keyframes tilt { to { rotate: 90deg } } p { rotate: 30deg; animation: tilt 1s linear forwards }");
+        let s = t.compute(&[Node::new("p")]).mirrored();
+        assert_eq!(s.rotate, -30.0);
+        assert_eq!(s.animation.at(1.0, Paint::of(&s)).paint.over(&s).rotate, -90.0);
+        let mut cache = StyleCache::new();
+        assert_eq!(*cache.get(&t, &[Node::new("p")]), t.compute(&[Node::new("p")]), "the cache keeps it");
+    }
+
+    /// `* { animation: none !important }` stops every animation a theme asks for, whatever its
+    /// selector.
+    #[test]
+    fn one_line_stops_every_animation() {
+        let css = "@keyframes spin { to { rotate: 1turn } } sidebar item.is-active { animation: spin 1s infinite }";
+        let path = [Node::new("app"), Node::new("sidebar"), Node::with("item", &["is-active"])];
+        assert!(theme(css).compute(&path).animation.animates());
+        let off = Theme::new(
+            vec![
+                ("t".into(), Arc::new(parse(css))),
+                ("snippet".into(), Arc::new(parse("* { animation: none !important }"))),
+            ],
+            Scheme::Light,
+        );
+        assert!(!off.compute(&path).animation.animates());
     }
 
     #[test]

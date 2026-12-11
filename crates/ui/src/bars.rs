@@ -79,7 +79,7 @@ impl App {
         let inset = style.padding.top.max(style.padding.left) + 2.0;
         // For a finger, the button grows around its icon.
         let inset = inset.min(BUTTON / 3.0) + (side - BUTTON) / 2.0;
-        icons::paint(icon, ui.painter(), rect.shrink(inset), look::tint(style.color, &style));
+        icons::paint_styled(icon, ui.painter(), rect.shrink(inset), &style);
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),

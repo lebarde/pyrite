@@ -436,7 +436,7 @@ impl Look {
         self.transitions.start_frame(ctx);
     }
 
-    /// A frame ends: another comes while something moves.
+    /// A frame ends: another comes while something moves (a transition, an animation).
     pub fn end_frame(&mut self, ctx: &egui::Context) {
         if self.transitions.end_frame() {
             ctx.request_repaint();
@@ -552,7 +552,9 @@ impl Look {
     }
 
     /// The style of the widget `id` at this frame: `path`'s, or on its way there from the one it
-    /// showed (the theme's `transition`). For what changes as it is used: a button, a row.
+    /// showed (the theme's `transition`), then as its animation shows it at this frame (the
+    /// theme's `animation`, from the first frame `id` was shown with it). For what changes as it
+    /// is used, or by itself: a button, a row, something that waits. Frames come while it moves.
     pub fn style_of(&mut self, id: egui::Id, path: &[Node<'_>]) -> Arc<ComputedStyle> {
         let style = self.style(path);
         self.transitions.style(id, style)

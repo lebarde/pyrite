@@ -10,6 +10,9 @@ pub const MAX_CSS_BYTES: usize = 1024 * 1024;
 pub const MAX_RULES: usize = 10_000;
 /// The most diagnostics kept for one stylesheet.
 pub const MAX_DIAGNOSTICS: usize = 200;
+/// The most keyframes (offsets) one `@keyframes` may hold: an animation computes its look from
+/// them at every frame.
+pub const MAX_KEYFRAMES: usize = 32;
 const MAX_COMPOUNDS: usize = 32;
 
 /// Something in the stylesheet that was skipped (an error) or that can't have an effect (a
@@ -227,11 +230,36 @@ pub struct Rule {
     pub scheme: Option<Scheme>,
 }
 
+/// A keyframe of `@keyframes`: where it falls in the animation, and what it sets there.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Keyframe {
+    /// From 0 (`from`, `0%`) to 1 (`to`, `100%`).
+    pub offset: f32,
+    /// What it sets, each property once (the last written): properties that can be animated,
+    /// and maybe `animation-timing-function`, the pace from it to the next keyframe.
+    pub declarations: Vec<Declaration>,
+}
+
+/// `@keyframes name { from { … } 50% { … } to { … } }`: the looks an animation goes through.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Keyframes {
+    /// Where it starts (1-based).
+    pub line: usize,
+    /// What `animation-name` calls it (case matters).
+    pub name: String,
+    /// The scheme it is limited to (`@media (prefers-color-scheme: …)` around it).
+    pub scheme: Option<Scheme>,
+    /// Its keyframes, by offset, each offset once.
+    pub frames: Vec<Keyframe>,
+}
+
 /// A parsed stylesheet and what was skipped in it.
-#[derive(Clone, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Debug, Default, PartialEq)]
 pub struct Stylesheet {
     /// The rules, in the order of the source: the cascade depends on it.
     pub rules: Vec<Rule>,
+    /// Its `@keyframes`, in the order of the source: of two with one name, the later counts.
+    pub keyframes: Vec<Keyframes>,
     /// What was skipped, and why.
     pub diagnostics: Vec<Diagnostic>,
 }
@@ -322,16 +350,61 @@ struct Parser<'a> {
     sheet: Stylesheet,
 }
 
+/// What comes next in a list of blocks (rules, keyframes).
+enum Item<'a> {
+    /// `prelude { body }`: where it starts, its prelude, where its body starts, its body.
+    Block { at: usize, prelude: &'a str, body_at: usize, body: &'a str },
+    /// Something that can't be read: reported, and passed.
+    Skipped,
+    /// Nothing more can be read.
+    End,
+}
+
+/// What holds declarations: what they may set depends on it.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Holder {
+    /// A rule: any property.
+    Rule,
+    /// A keyframe: what can be animated, and the pace to the next keyframe.
+    Keyframe,
+}
+
 impl<'a> Parser<'a> {
     fn line_at(&self, pos: usize) -> usize {
         self.src.get(..pos).map_or(1, |s| s.bytes().filter(|b| *b == b'\n').count().saturating_add(1))
     }
 
+    /// Something at `pos` skipped.
     fn diag(&mut self, pos: usize, message: impl Into<String>) {
+        self.report(pos, message, Level::Error);
+    }
+
+    fn report(&mut self, pos: usize, message: impl Into<String>, level: Level) {
         if self.sheet.diagnostics.len() < MAX_DIAGNOSTICS {
             let line = self.line_at(pos);
-            self.sheet.diagnostics.push(Diagnostic { line, message: message.into(), level: Level::Error });
+            self.sheet.diagnostics.push(Diagnostic { line, message: message.into(), level });
         }
+    }
+
+    /// What a parser of the block whose body starts at `body_at` read, its lines counted from
+    /// the start of this text.
+    fn adopt(&mut self, inner: Stylesheet, body_at: usize) {
+        let offset = self.line_at(body_at).saturating_sub(1);
+        for mut d in inner.diagnostics {
+            d.line = d.line.saturating_add(offset);
+            if self.sheet.diagnostics.len() < MAX_DIAGNOSTICS {
+                self.sheet.diagnostics.push(d);
+            }
+        }
+        let room = MAX_RULES.saturating_sub(self.sheet.rules.len());
+        self.sheet.rules.extend(inner.rules.into_iter().take(room).map(|mut r| {
+            r.line = r.line.saturating_add(offset);
+            r
+        }));
+        self.sheet.keyframes.extend(inner.keyframes.into_iter().map(|mut k| {
+            k.line = k.line.saturating_add(offset);
+            k
+        }));
     }
 
     fn rest(&self) -> &'a str {
@@ -401,6 +474,32 @@ impl<'a> Parser<'a> {
         None
     }
 
+    /// The block that starts at `self.pos`, which is then past it.
+    fn item(&mut self) -> Item<'a> {
+        let at = self.pos;
+        let Some(brace) = self.find_outside(&['{', '}']) else {
+            self.diag(at, "a selector without a `{ … }` block: ignored");
+            return Item::End;
+        };
+        let prelude = self.rest().get(..brace).unwrap_or("").trim();
+        self.pos = self.pos.saturating_add(brace);
+        if self.rest().starts_with('}') {
+            self.diag(at, "an unexpected `}`: ignored");
+            self.pos = self.pos.saturating_add(1);
+            return Item::Skipped;
+        }
+        let Some((body_at, body)) = self.block() else {
+            self.diag(at, "a block is not closed: the rest of the stylesheet is ignored");
+            self.pos = self.src.len();
+            return Item::End;
+        };
+        if body.contains('{') {
+            self.diag(body_at, "nested blocks are not supported: rule ignored");
+            return Item::Skipped;
+        }
+        Item::Block { at, prelude, body_at, body }
+    }
+
     fn rules(&mut self, scheme: Option<Scheme>) {
         loop {
             self.skip_ws();
@@ -412,38 +511,72 @@ impl<'a> Parser<'a> {
                 self.diag(pos, format!("more than {MAX_RULES} rules: the rest is ignored"));
                 return;
             }
-            let at = self.pos;
             if self.rest().starts_with('@') {
-                self.at_rule(at, scheme);
+                self.at_rule(self.pos, scheme);
                 continue;
             }
-            let Some(brace) = self.find_outside(&['{', '}']) else {
-                self.diag(at, "a selector without a `{ … }` block: ignored");
-                return;
+            let (at, prelude, body_at, body) = match self.item() {
+                Item::End => return,
+                Item::Skipped => continue,
+                Item::Block { at, prelude, body_at, body } => (at, prelude, body_at, body),
             };
-            let prelude = self.rest().get(..brace).unwrap_or("").trim().to_string();
-            self.pos = self.pos.saturating_add(brace);
-            if self.rest().starts_with('}') {
-                self.diag(at, "an unexpected `}`: ignored");
-                self.pos = self.pos.saturating_add(1);
-                continue;
-            }
-            let Some((body_at, body)) = self.block() else {
-                self.diag(at, "a block is not closed: the rest of the stylesheet is ignored");
-                self.pos = self.src.len();
-                return;
-            };
-            if body.contains('{') {
-                self.diag(body_at, "nested blocks are not supported: rule ignored");
-                continue;
-            }
-            let selectors = self.selectors(at, &prelude);
-            let declarations = self.declarations(body_at, body);
+            let selectors = self.selectors(at, prelude);
+            let declarations = self.declarations(body_at, body, Holder::Rule);
             if !selectors.is_empty() && !declarations.is_empty() {
                 let line = self.line_at(at);
                 self.sheet.rules.push(Rule { line, selectors, declarations, scheme });
             }
         }
+    }
+
+    /// `@keyframes name { … }`, starting at `at`, its body at `body_at`.
+    fn keyframes(&mut self, at: usize, name: String, body_at: usize, body: &'a str, scheme: Option<Scheme>) {
+        let mut inner = Parser { src: body, pos: 0, sheet: Stylesheet::default() };
+        let frames = inner.keyframe_list();
+        self.adopt(inner.sheet, body_at);
+        let line = self.line_at(at);
+        self.sheet.keyframes.push(Keyframes { line, name, scheme, frames });
+    }
+
+    /// The keyframes of a `@keyframes` body, by offset. Keyframes of one offset are one, their
+    /// declarations in the order written.
+    fn keyframe_list(&mut self) -> Vec<Keyframe> {
+        let mut frames: Vec<Keyframe> = Vec::new();
+        loop {
+            self.skip_ws();
+            if self.rest().is_empty() {
+                break;
+            }
+            let (at, prelude, body_at, body) = match self.item() {
+                Item::End => break,
+                Item::Skipped => continue,
+                Item::Block { at, prelude, body_at, body } => (at, prelude, body_at, body),
+            };
+            let Some(offsets) = keyframe_offsets(prelude) else {
+                self.diag(at, format!("`{prelude}` is not a keyframe selector (`from`, `to`, a percentage): ignored"));
+                continue;
+            };
+            let declarations = self.declarations(body_at, body, Holder::Keyframe);
+            for offset in offsets {
+                let room = frames.len() < MAX_KEYFRAMES;
+                match frames.iter_mut().find(|f| f.offset == offset) {
+                    Some(frame) => {
+                        let earlier = std::mem::take(&mut frame.declarations);
+                        frame.declarations = last_of_each(earlier.into_iter().chain(declarations.iter().cloned()));
+                    }
+                    None if room => {
+                        frames.push(Keyframe { offset, declarations: last_of_each(declarations.iter().cloned()) });
+                    }
+                    None => {
+                        self.diag(at, format!("more than {MAX_KEYFRAMES} keyframes: the rest is ignored"));
+                        self.pos = self.src.len();
+                        break;
+                    }
+                }
+            }
+        }
+        frames.sort_by(|a, b| a.offset.total_cmp(&b.offset));
+        frames
     }
 
     fn at_rule(&mut self, at: usize, scheme: Option<Scheme>) {
@@ -464,6 +597,14 @@ impl<'a> Parser<'a> {
             self.pos = self.src.len();
             return;
         };
+        let (keyword, rest) = prelude.split_once(char::is_whitespace).unwrap_or((prelude.as_str(), ""));
+        if keyword.eq_ignore_ascii_case("@keyframes") {
+            match crate::animation::keyframes_name(rest) {
+                Some(name) => self.keyframes(at, name, body_at, body, scheme),
+                None => self.diag(at, "`@keyframes` needs a name (a word, or a string; not `none`): ignored"),
+            }
+            return;
+        }
         let compact: String = prelude.chars().filter(|c| !c.is_whitespace()).collect::<String>().to_ascii_lowercase();
         let wanted = match compact.as_str() {
             "@media(prefers-color-scheme:dark)" => Some(Scheme::Dark),
@@ -474,21 +615,14 @@ impl<'a> Parser<'a> {
             Some(w) if scheme.is_none() || scheme == Some(w) => {
                 let mut inner = Parser { src: body, pos: 0, sheet: Stylesheet::default() };
                 inner.rules(Some(w));
-                let offset = self.line_at(body_at).saturating_sub(1);
-                for mut d in inner.sheet.diagnostics {
-                    d.line = d.line.saturating_add(offset);
-                    if self.sheet.diagnostics.len() < MAX_DIAGNOSTICS {
-                        self.sheet.diagnostics.push(d);
-                    }
-                }
-                let room = MAX_RULES.saturating_sub(self.sheet.rules.len());
-                self.sheet.rules.extend(inner.sheet.rules.into_iter().take(room).map(|mut r| {
-                    r.line = r.line.saturating_add(offset);
-                    r
-                }));
+                self.adopt(inner.sheet, body_at);
             }
-            _ => self
-                .diag(at, format!("`{prelude}` is not supported (only `@media (prefers-color-scheme: …)`): ignored")),
+            _ => self.diag(
+                at,
+                format!(
+                    "`{prelude}` is not supported (only `@media (prefers-color-scheme: …)` and `@keyframes`): ignored"
+                ),
+            ),
         }
     }
 
@@ -503,7 +637,9 @@ impl<'a> Parser<'a> {
         out
     }
 
-    fn declarations(&mut self, at: usize, body: &str) -> Vec<Declaration> {
+    /// The declarations of a block of `holder` whose body `body` starts at `at`; those that
+    /// can't be used there are reported and left out.
+    fn declarations(&mut self, at: usize, body: &str, holder: Holder) -> Vec<Declaration> {
         let mut out = Vec::new();
         let mut p = Parser { src: body, pos: 0, sheet: Stylesheet::default() };
         loop {
@@ -547,10 +683,65 @@ impl<'a> Parser<'a> {
                 self.diag(decl_at, format!("{why}: ignored"));
                 continue;
             }
+            if holder == Holder::Keyframe
+                && let Err((level, why)) = in_keyframe(&name, value, important)
+            {
+                self.report(decl_at, why, level);
+                continue;
+            }
             out.push(Declaration { name, value: value.to_string(), important });
         }
         out
     }
+}
+
+/// Why a declaration can't be in a keyframe, and how serious that is. What can't be animated
+/// is valid CSS that changes nothing there, as `!important` is (CSS ignores both): warnings.
+fn in_keyframe(name: &str, value: &str, important: bool) -> Result<(), (Level, String)> {
+    if important {
+        return Err((Level::Warning, format!("`!important` is ignored in a keyframe: `{name}` ignored")));
+    }
+    if name == "animation-timing-function" {
+        if crate::value::split_top(value, ',').len() == 1 {
+            return Ok(());
+        }
+        return Err((Level::Error, "a keyframe's `animation-timing-function` is one easing: ignored".into()));
+    }
+    if crate::animation::can_animate(name) {
+        Ok(())
+    } else {
+        Err((Level::Warning, format!("`{name}` can't be animated: ignored in a keyframe")))
+    }
+}
+
+/// The offsets a keyframe selector stands for, between commas: `from` (0), `to` (1), a
+/// percentage from `0%` to `100%`.
+fn keyframe_offsets(prelude: &str) -> Option<Vec<f32>> {
+    let parts = crate::value::split_top(prelude, ',');
+    if parts.is_empty() {
+        return None;
+    }
+    let offset = |part: &str| match part.to_ascii_lowercase().as_str() {
+        "from" => Some(0.0),
+        "to" => Some(1.0),
+        other => {
+            let percent: f32 = other.strip_suffix('%')?.parse().ok()?;
+            (0.0..=100.0).contains(&percent).then_some(percent / 100.0)
+        }
+    };
+    parts.into_iter().map(offset).collect()
+}
+
+/// Each property once: its last declaration, the one that counts.
+fn last_of_each(declarations: impl DoubleEndedIterator<Item = Declaration>) -> Vec<Declaration> {
+    let mut kept: Vec<Declaration> = Vec::new();
+    for d in declarations.rev() {
+        if !kept.iter().any(|k| k.name == d.name) {
+            kept.push(d);
+        }
+    }
+    kept.reverse();
+    kept
 }
 
 fn strip_important(value: &str) -> Option<&str> {
@@ -560,7 +751,7 @@ fn strip_important(value: &str) -> Option<&str> {
     (flag == "important").then(|| value.get(..at).unwrap_or("").trim_end())
 }
 
-fn is_ident_char(c: char) -> bool {
+pub(crate) fn is_ident_char(c: char) -> bool {
     c.is_alphanumeric() || c == '-' || c == '_'
 }
 
@@ -816,12 +1007,12 @@ fn selector_at_depth(text: &str, depth: usize) -> Result<Selector, String> {
 pub fn parse(css: &str) -> Stylesheet {
     if css.len() > MAX_CSS_BYTES {
         return Stylesheet {
-            rules: Vec::new(),
             diagnostics: vec![Diagnostic {
                 line: 1,
                 message: format!("larger than {MAX_CSS_BYTES} bytes: ignored"),
                 level: Level::Error,
             }],
+            ..Stylesheet::default()
         };
     }
     let clean = strip_comments(css);
@@ -895,6 +1086,61 @@ mod tests {
         assert_eq!(s.rules[0].line, 1);
     }
 
+    /// `from`, `to`, percentages and lists of them; keyframes of one offset are one, the last
+    /// declaration of a property counting.
+    #[test]
+    fn keyframes_are_read_by_offset() {
+        let s = parse(
+            "@keyframes pulse {\n  from { opacity: 0 }\n  50%, 75% { opacity: 1; color: red }\n  TO { opacity: .5 }\n  \
+             50% { color: blue; animation-timing-function: steps(2) }\n}\np { animation: pulse 1s }",
+        );
+        assert_eq!(s.diagnostics, vec![]);
+        assert_eq!(s.rules.len(), 1);
+        let [k] = s.keyframes.as_slice() else { panic!("{:?}", s.keyframes) };
+        assert_eq!((k.name.as_str(), k.line, k.scheme), ("pulse", 1, None));
+        assert_eq!(k.frames.iter().map(|f| f.offset).collect::<Vec<_>>(), [0.0, 0.5, 0.75, 1.0]);
+        let middle: Vec<(&str, &str)> =
+            k.frames[1].declarations.iter().map(|d| (d.name.as_str(), d.value.as_str())).collect();
+        assert_eq!(middle, [("opacity", "1"), ("color", "blue"), ("animation-timing-function", "steps(2)")]);
+        let named = |css: &str| parse(css).keyframes.first().map(|k| k.name.clone());
+        assert_eq!(named("@keyframes 'two words' { to { opacity: 0 } }").as_deref(), Some("two words"));
+        assert_eq!(named("@KEYFRAMES Spin { to { rotate: 1turn } }").as_deref(), Some("Spin"));
+    }
+
+    /// What can't be animated is valid CSS that changes nothing in a keyframe: a warning. What
+    /// isn't CSS, or isn't a keyframe, is an error. Either way it is left out.
+    #[test]
+    fn what_a_keyframe_cannot_hold_is_reported() {
+        let s = parse(
+            "@keyframes x {\n  from { padding: 1px; opacity: 0 }\n  to { opacity: 1 !important }\n  \
+             to { colour: red; animation-timing-function: linear, ease }\n  120% { opacity: 1 }\n  \
+             half { opacity: 1 }\n}",
+        );
+        let seen: Vec<(usize, Level)> = s.diagnostics.iter().map(|d| (d.line, d.level)).collect();
+        let (warning, error) = (Level::Warning, Level::Error);
+        assert_eq!(seen, [(2, warning), (3, warning), (4, error), (4, error), (5, error), (6, error)]);
+        let frames = &s.keyframes[0].frames;
+        assert_eq!(frames.len(), 2);
+        assert_eq!(frames[0].declarations.iter().map(|d| d.name.as_str()).collect::<Vec<_>>(), ["opacity"]);
+        assert!(frames[1].declarations.is_empty());
+        for nameless in ["@keyframes { to { opacity: 0 } }", "@keyframes none { }", "@keyframes 2x { }"] {
+            let s = parse(nameless);
+            assert_eq!((s.keyframes.len(), s.diagnostics.len()), (0, 1), "{nameless}");
+        }
+    }
+
+    #[test]
+    fn keyframes_have_a_scheme_and_a_limit() {
+        let s = parse("@media (prefers-color-scheme: dark) {\n  @keyframes d {\n    to { opacity: 0 }\n  }\n}");
+        assert_eq!(s.diagnostics, vec![]);
+        assert_eq!((s.keyframes[0].scheme, s.keyframes[0].line), (Some(Scheme::Dark), 2));
+        let many: String = (0..=40).map(|i| format!("{i}% {{ opacity: 1 }} ")).collect();
+        let s = parse(&format!("@keyframes many {{ {many} }} p {{ color: red }}"));
+        assert_eq!(s.keyframes[0].frames.len(), MAX_KEYFRAMES);
+        assert_eq!(s.diagnostics.len(), 1);
+        assert_eq!(s.rules.len(), 1, "what follows is read");
+    }
+
     #[test]
     fn hostile_css_never_panics() {
         for junk in [
@@ -916,6 +1162,19 @@ mod tests {
             "a::selection b{}",
             "a{b:c}}}",
             "é{é:é}",
+            "@keyframes",
+            "@keyframes x",
+            "@keyframes x;",
+            "@keyframes x{",
+            "@keyframes x{from",
+            "@keyframes x{from{",
+            "@keyframes x{from{opacity:}}",
+            "@keyframes x{{}}",
+            "@keyframes x{%{}}",
+            "@keyframes x{é%{}}",
+            "@keyframes 'x{to{}}",
+            "@keyframes x{to{opacity:1}}}",
+            "@media (prefers-color-scheme: dark){@keyframes x{to{opacity:1}}",
         ] {
             let _ = parse(junk);
         }

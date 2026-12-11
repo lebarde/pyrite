@@ -5,7 +5,7 @@
 use egui::{Sense, vec2};
 use pyrite_engine::style::Node;
 
-use crate::look::{Look, button_state, paint_box, tint};
+use crate::look::{Look, button_state, paint_box};
 
 /// A square button with an icon. [`IconButton::new`], then what differs, then
 /// [`IconButton::show`].
@@ -62,7 +62,7 @@ impl<'a> IconButton<'a> {
         let style =
             look.style_of(resp.id.with(self.label), &[self.context, Node::with("button", classes).state(state)]);
         paint_box(ui.painter(), rect, &style);
-        crate::icons::paint(self.icon, ui.painter(), rect.shrink(inset), tint(style.color, &style));
+        crate::icons::paint_styled(self.icon, ui.painter(), rect.shrink(inset), &style);
         let (label, enabled) = (self.label, self.enabled);
         resp.widget_info(|| match self.on {
             Some(on) => egui::WidgetInfo::selected(egui::WidgetType::Button, enabled, on, label),

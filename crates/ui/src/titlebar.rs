@@ -122,7 +122,7 @@ impl App {
         let side = rect.height().min(rect.width()).min(BUTTON);
         let inset = style.padding.top.max(style.padding.left) + 2.0;
         let glyph = Rect::from_center_size(rect.center(), Vec2::splat(side)).shrink(inset.min(side / 3.0));
-        icons::paint(icon, ui.painter(), glyph, look::tint(style.color, &style));
+        icons::paint_styled(icon, ui.painter(), glyph, &style);
         let tip = match why {
             Some(reason) => format!("{label} — {reason}"),
             None if shortcut.is_empty() => label.to_string(),

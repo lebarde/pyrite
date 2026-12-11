@@ -1,5 +1,5 @@
-//! CSS values: colours, lengths and numbers (with `calc()`, `min()`, `max()`, `clamp()`),
-//! `var()` substitution. Every parser returns `None` for what it doesn't understand; the
+//! CSS values: colours, lengths, numbers, times and angles (with `calc()`, `min()`, `max()`,
+//! `clamp()`), `var()` substitution. Every parser returns `None` for what it doesn't understand; the
 //! cascade then treats the declaration as invalid (see `props`).
 
 use std::collections::BTreeMap;
@@ -433,12 +433,14 @@ pub struct Ctx {
     pub pct: Option<f32>,
 }
 
-/// A value of `calc()`: a plain number, a length in pixels, a time in seconds.
+/// A value of `calc()`: a plain number, a length in pixels, a time in seconds, an angle in
+/// degrees.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Num {
     Number(f32),
     Px(f32),
     Seconds(f32),
+    Degrees(f32),
 }
 
 /// Most nested parentheses or functions in one value.
@@ -489,6 +491,7 @@ impl Calc<'_> {
                 (Num::Number(a), Num::Number(b)) => Num::Number(a + op * b),
                 (Num::Px(a), Num::Px(b)) => Num::Px(a + op * b),
                 (Num::Seconds(a), Num::Seconds(b)) => Num::Seconds(a + op * b),
+                (Num::Degrees(a), Num::Degrees(b)) => Num::Degrees(a + op * b),
                 // `0` is also a length.
                 (Num::Px(a), Num::Number(b)) | (Num::Number(b), Num::Px(a)) if b == 0.0 => Num::Px(a),
                 _ => return None,
@@ -513,9 +516,13 @@ impl Calc<'_> {
                 (Num::Seconds(a), Num::Number(b), true) | (Num::Number(b), Num::Seconds(a), true) => {
                     Num::Seconds(a * b)
                 }
+                (Num::Degrees(a), Num::Number(b), true) | (Num::Number(b), Num::Degrees(a), true) => {
+                    Num::Degrees(a * b)
+                }
                 (Num::Number(a), Num::Number(b), false) if b != 0.0 => Num::Number(a / b),
                 (Num::Px(a), Num::Number(b), false) if b != 0.0 => Num::Px(a / b),
                 (Num::Seconds(a), Num::Number(b), false) if b != 0.0 => Num::Seconds(a / b),
+                (Num::Degrees(a), Num::Number(b), false) if b != 0.0 => Num::Degrees(a / b),
                 _ => return None,
             };
         }
@@ -552,12 +559,13 @@ impl Calc<'_> {
             return None;
         }
         let val = |n: &Num| match n {
-            Num::Number(x) | Num::Px(x) | Num::Seconds(x) => *x,
+            Num::Number(x) | Num::Px(x) | Num::Seconds(x) | Num::Degrees(x) => *x,
         };
         let wrap = |kind: &Num, x: f32| match kind {
             Num::Number(_) => Num::Number(x),
             Num::Px(_) => Num::Px(x),
             Num::Seconds(_) => Num::Seconds(x),
+            Num::Degrees(_) => Num::Degrees(x),
         };
         let first = *list.first()?;
         let same_kind = |n: &Num| std::mem::discriminant(n) == std::mem::discriminant(&first);
@@ -614,6 +622,10 @@ impl Calc<'_> {
             "q" => px(96.0 / 101.6),
             "s" => Some(Num::Seconds(n)),
             "ms" => Some(Num::Seconds(n / 1000.0)),
+            "deg" => Some(Num::Degrees(n)),
+            "turn" => Some(Num::Degrees(n * 360.0)),
+            "rad" => Some(Num::Degrees(n.to_degrees())),
+            "grad" => Some(Num::Degrees(n * 0.9)),
             _ => None,
         }
     }
@@ -638,7 +650,7 @@ pub fn length(v: &str, ctx: Ctx) -> Option<f32> {
     match eval(v, ctx)? {
         Num::Px(px) => Some(sane(px)),
         Num::Number(0.0) => Some(0.0),
-        Num::Number(_) | Num::Seconds(_) => None,
+        Num::Number(_) | Num::Seconds(_) | Num::Degrees(_) => None,
     }
 }
 
@@ -646,7 +658,7 @@ pub fn length(v: &str, ctx: Ctx) -> Option<f32> {
 pub fn number(v: &str) -> Option<f32> {
     match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
         Num::Number(n) => Some(sane(n)),
-        Num::Px(_) | Num::Seconds(_) => None,
+        Num::Px(_) | Num::Seconds(_) | Num::Degrees(_) => None,
     }
 }
 
@@ -654,7 +666,16 @@ pub fn number(v: &str) -> Option<f32> {
 pub fn time(v: &str) -> Option<f32> {
     match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
         Num::Seconds(s) => Some(sane(s)),
-        Num::Number(_) | Num::Px(_) => None,
+        Num::Number(_) | Num::Px(_) | Num::Degrees(_) => None,
+    }
+}
+
+/// An angle in degrees: `90deg`, `0.25turn`, `1.5rad`, `100grad`, `calc(1turn / 8)`. A number
+/// alone, even 0, is not one.
+pub fn angle(v: &str) -> Option<f32> {
+    match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
+        Num::Degrees(d) => Some(sane(d)),
+        Num::Number(_) | Num::Px(_) | Num::Seconds(_) => None,
     }
 }
 
@@ -663,7 +684,7 @@ pub fn number_or_length(v: &str, ctx: Ctx) -> Option<Result<f32, f32>> {
     match eval(v, ctx)? {
         Num::Number(n) => Some(Ok(sane(n))),
         Num::Px(px) => Some(Err(sane(px))),
-        Num::Seconds(_) => None,
+        Num::Seconds(_) | Num::Degrees(_) => None,
     }
 }
 
@@ -799,6 +820,15 @@ mod tests {
         assert_eq!(length("calc(1px / 0)", CTX), None);
         assert_eq!(length("calc(1px", CTX), None);
         assert_eq!(number("calc(3 / 2)"), Some(1.5));
+        assert_eq!(angle("90deg"), Some(90.0));
+        assert_eq!(angle("-0.25turn"), Some(-90.0));
+        assert_eq!(angle("100grad"), Some(90.0));
+        assert!(angle("3.14159rad").is_some_and(|d| (d - 180.0).abs() < 0.01));
+        assert_eq!(angle("calc(1turn / 8 + 5deg)"), Some(50.0));
+        assert_eq!(angle("0"), None);
+        assert_eq!(angle("90"), None);
+        assert_eq!(length("90deg", CTX), None);
+        assert_eq!(angle("calc(90deg + 1s)"), None);
         assert_eq!(number("1e1"), Some(10.0));
         assert_eq!(sides("1px calc(1em + 1px)", CTX), Some([1.0, 11.0, 1.0, 11.0]));
         assert_eq!(sides("1px 2px 3px 4px 5px", CTX), None);

@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (`transition`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (`animation`, `@keyframes`, `rotate`, `scale`) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -166,10 +166,11 @@ Each layers over the default theme like a user's theme, sets only documented var
 |---|---|---|
 | Selectors | tags, `*`, `.class`, `:root`, `:hover` `:focus` `:active` `:disabled` `:checked`, `:is()` `:where()` `:not()` (of compound selectors), `::selection`, descendant (` `), child (`>`), lists (`,`) | ids, attributes, `+` `~`, other pseudo-classes and pseudo-elements, combinators inside `:is()` |
 | Cascade | `!important`, specificity (`:where()` counts 0, `:is()` / `:not()` their most specific argument), source order, inheritance; `inherit` `initial` `unset` on **every** property and shorthand | layers, `@scope`, `revert` |
-| At-rules | `@media (prefers-color-scheme: dark \| light)` | everything else (`@import`, `@font-face`…) |
+| At-rules | `@media (prefers-color-scheme: dark \| light)`, `@keyframes` ([animations](#animations)) | everything else (`@import`, `@font-face`…) |
 | Colours | `#rgb(a)` `#rrggbb(aa)`, `rgb()` `rgba()` `hsl()` `hsla()` (commas or spaces, `/ alpha`, hue in `deg` `turn` `rad` `grad`), `color-mix(in srgb, a p%, b q%)`, the 148 CSS named colours, `transparent`, `currentColor` | other colour spaces (`oklch()`, `color()`), `color-mix()` in other spaces |
 | Lengths | `px` `em` `rem` `pt` `pc` `in` `cm` `mm` `q`, `0`; `calc()` (`+ - * /`, nested), `min()` `max()` `clamp()`; `%` where CSS takes it of the font size (`font-size`, `line-height`) | `vw` `vh` `ex` `ch`, `%` of a container |
 | Times | `s`, `ms`, `calc()` of them | a bare number (`0` too, as in CSS) |
+| Angles | `deg`, `turn`, `rad`, `grad`, `calc()` of them | a bare number (`0` too) |
 | Variables | custom properties (`--x`) and `var(--x, fallback)`, anywhere in a value | `@property` |
 
 ### Properties
@@ -198,7 +199,10 @@ mention go back to their initial value).
 | `max-width` | no | `none`, a length |
 | `display` | no | `none` hides the node and everything in it; other values are accepted and change nothing |
 | `opacity` | no | a number or `%`; it fades the node and everything in it |
+| `rotate` | no | `none`, an angle, clockwise: it turns the icon of a button around its middle (and only that) |
+| `scale` | no | `none`, a number or `%`, from -10 to 10: it sizes the icon of a button around its middle (and only that); negative, it flips it |
 | `transition` (`-property`, `-duration`, `-timing-function`, `-delay`) | no | `none`, or `property ∥ duration ∥ easing ∥ delay`, …: how the node goes to its new look ([transitions](#transitions)) |
+| `animation` (`-name`, `-duration`, `-timing-function`, `-delay`, `-iteration-count`, `-direction`, `-fill-mode`) | no | `none`, or `name ∥ duration ∥ easing ∥ delay ∥ count ∥ direction ∥ fill`, …: keyframes the node goes through by itself ([animations](#animations)) |
 
 A declaration whose value doesn't parse is reported with its line and skipped (an earlier
 declaration still applies). A value that only fails once `var()` is substituted makes the
@@ -221,11 +225,11 @@ As in CSS, the rule that counts is the one of the look being gone to; a change o
 
 | What | Values |
 |---|---|
-| Property | `all`; `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`; `translate` (a switch's knob); `width` (the right panel, sliding in and out and to the chat's width, and the commands over the note: `sidebar.backlinks`) |
+| Property | `all`; `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`, `rotate`, `scale`; `translate` (a switch's knob); `width` (the right panel, sliding in and out and to the chat's width, and the commands over the note: `sidebar.backlinks`) |
 | Duration, delay | a time, at most 10 s; a duration isn't negative; a negative delay starts part of the way |
-| Easing | `linear`, `ease` (the initial one), `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier(x1, y1, x2, y2)`, `x1` and `x2` between 0 and 1 |
+| Easing | `linear`, `ease` (the initial one), `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier(x1, y1, x2, y2)`, `x1` and `x2` between 0 and 1; `steps(n)` or `steps(n, jump-start \| jump-end \| jump-none \| jump-both \| start \| end)`, `step-start`, `step-end` |
 
-Anything else is reported, and the declaration skipped: `steps()`, another property (a font's size or a box's padding would lay the text out again at each step), a list of more than 16.
+Anything else is reported, and the declaration skipped: another property (a font's size or a box's padding would lay the text out again at each step), a list of more than 16.
 
 **Faster, slower, none.** The built-in theme gives every node `transition: all var(--transition-fast) ease-in-out`, with the weakest of selectors (`*`), so any theme or snippet changes it in one line:
 
@@ -238,6 +242,55 @@ Anything else is reported, and the declaration skipped: `steps()`, another prope
 
 **What jumps still:** the note's own text (the caret and what is typed are never late), the Quick Switcher's and the suggestions' lists, the graph and canvases, the toolkit's plain buttons and check boxes in windows. A change of theme shows at once.
 
+### Animations
+
+`@keyframes` names the looks a node goes through, and `animation` makes a node go through them by itself, as in CSS. The built-in theme has none.
+
+```css
+/* The chosen tab breathes. */
+@keyframes breathe { to { opacity: 0.6 } }
+tabbar tab.is-active { animation: breathe 1.5s ease-in-out infinite alternate; }
+
+/* The note open in the explorer goes through three colours. */
+@keyframes hues {
+  from, to { background: #e06c7540 }
+  33%      { background: #98c37940 }
+  66%      { background: #61afef40 }
+}
+sidebar item.is-active { animation: hues 6s linear infinite; }
+
+/* A ribbon button's icon spins by eighths while the pointer is over it, and grows on a press. */
+@keyframes spin { to { rotate: 1turn } }
+@keyframes pop { 50% { scale: 1.3 } }
+toolbar button:hover { animation: spin 800ms steps(8) infinite; }
+toolbar button:active { animation: pop 200ms ease-out; }
+```
+
+| What | Values |
+|---|---|
+| Keyframe | `from` (0%), `to` (100%), a percentage, or a list of them; keyframes of one offset are one, the later declaration counting |
+| In a keyframe | `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`, `rotate`, `scale`, with `var()`, `em` and `currentColor` read for the node; `animation-timing-function`, the pace from this keyframe to the next |
+| Name | a word or a string; `none` is no animation |
+| Duration, delay | a time, at most 10 s; a duration isn't negative; a negative delay starts part of the way |
+| Easing | as for transitions; it paces each keyframe to the next, not the whole animation |
+| Count | a number, at most 1000 (`1.5`: half of the second time), or `infinite` |
+| Direction | `normal`, `reverse`, `alternate`, `alternate-reverse` |
+| Fill | `none`, `forwards` (it stays as it ended), `backwards` (during the delay, its first keyframe), `both` |
+
+As in CSS: a property no keyframe sets at `from` or `to` takes the node's own value there; of two `@keyframes` of one name, the later counts (a later sheet's, or the one in `@media (prefers-color-scheme: …)` for that scheme); a name no `@keyframes` has animates nothing, without a message; of two animations of one node, the later wins on what both animate. Anything else in a keyframe is reported and skipped (another property is a warning, as `!important` is: valid CSS that changes nothing there), as are a list of more than 16 and more than 32 keyframes.
+
+**When it starts.** An animation starts when its node is shown with it: when the window opens, when the pointer comes over a button whose `:hover` has it, when a menu opens. It starts again when the node shows again after it was gone, or names other keyframes; another duration or easing goes on from where it is. A new theme with the same name goes on too. A right-to-left node turns the other way.
+
+**What moves** is what transitions move: buttons, tabs, panels' rows, menus' items, switches. `rotate` and `scale` turn and size the icon of a button (in the ribbon, the bars, the panels, the title bar, a phone's navigation): boxes, text and the icons of rows and menus' items don't turn. An animation that never ends keeps the window drawing all the time, as in a browser: a laptop's battery pays for it.
+
+**None at all.** Pyrite has no setting for reduced motion yet. One snippet stops every animation, whatever the theme's selectors:
+
+```css
+* { animation: none !important }
+```
+
+**Left out:** `animation-play-state` (and `running` or `paused` in the shorthand, which are reported), `animation-composition`, `animation-timeline`, the animation's events, `rotate` about another axis than the screen's and `scale` of two numbers.
+
 ### Differences from a browser
 
 - **`vertical-align`** is drawn through a run's descendants, like decorations (`*` in the
@@ -248,6 +301,7 @@ Anything else is reported, and the declaration skipped: `steps()`, another prope
   `position`, `flex`… are not properties of the subset.
 - **Border styles** other than `none` / `hidden` are drawn as solid lines; only the first
   radius of `border-radius` is used.
+- **`rotate` and `scale`** turn and size a button's icon, not its box ([animations](#animations)).
 - **`::selection`** paints the selection's background; the selected text keeps its colour.
 - A line hidden with `display: none` still shows while it holds the caret or the selection:
   what is being edited never disappears.

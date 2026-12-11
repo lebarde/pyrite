@@ -11,6 +11,11 @@
 //!   takes as long as coming did;
 //! - another frame is asked for only while something moves: a window left alone costs nothing.
 //!
+//! A widget whose style names an animation (`animation`, `@keyframes`) is animated after its
+//! transition: its animation's clock starts at the first frame it is shown with it, and stops
+//! when it isn't shown or names other keyframes (another animation starts from its beginning, as
+//! in CSS); frames are asked for while the animation runs.
+//!
 //! The time is egui's, so that a test sets it.
 
 use std::sync::Arc;
@@ -37,7 +42,7 @@ struct Now {
     lead: f64,
 }
 
-/// Every transition of the window.
+/// Every transition and animation of the window.
 #[derive(Default)]
 pub struct Transitions {
     now: Now,
@@ -45,6 +50,7 @@ pub struct Transitions {
     moving: bool,
     styles: IdMap<Track<Paint>>,
     values: IdMap<Track<Driven>>,
+    clocks: IdMap<Clock>,
 }
 
 impl Transitions {
@@ -58,27 +64,53 @@ impl Transitions {
     pub fn end_frame(&mut self) -> bool {
         self.styles.retain(|_, t| std::mem::take(&mut t.seen));
         self.values.retain(|_, t| std::mem::take(&mut t.seen));
+        self.clocks.retain(|_, c| std::mem::take(&mut c.seen));
         self.moving
     }
 
-    /// The theme changed (or the text's size): nothing moves from what it said before.
+    /// The theme changed (or the text's size): nothing moves from what it said before. (An
+    /// animation goes on: it doesn't go from a look to another, and a new name restarts it.)
     pub fn forget(&mut self) {
         self.styles.clear();
         self.values.clear();
     }
 
     /// What the widget `id` shows at this frame, its style being `style`: that, or a step of the
-    /// way there from what it showed.
+    /// way there from what it showed; then as its animation says.
     pub fn style(&mut self, id: Id, style: Arc<ComputedStyle>) -> Arc<ComputedStyle> {
         let to = Paint::of(&style);
         let track = self.styles.entry(id).or_insert_with(|| Track::at(to));
-        match track.step(to, &style.transition, self.now) {
+        let shown = match track.step(to, &style.transition, self.now) {
             Some(paint) => {
                 self.moving = true;
                 Arc::new(paint.over(&style))
             }
             None => style,
+        };
+        self.animate(id, shown)
+    }
+
+    /// What the widget `id` shows of its animation at this frame, `style` being what it shows
+    /// without it.
+    fn animate(&mut self, id: Id, style: Arc<ComputedStyle>) -> Arc<ComputedStyle> {
+        let animation = &style.animation;
+        if !animation.animates() {
+            return style;
         }
+        let now = self.now.time;
+        let clock = self.clocks.entry(id).or_insert_with(|| Clock::start(&animation.names, now));
+        let first = !std::mem::replace(&mut clock.seen, true);
+        if clock.names != animation.names {
+            // Two widgets of one id: the first has the clock (each restarting it would stop both).
+            if !first {
+                return style;
+            }
+            *clock = Clock { seen: true, ..Clock::start(&animation.names, now) };
+        }
+        let own = Paint::of(&style);
+        let shown = animation.at(now - clock.since, own);
+        self.moving |= shown.running;
+        if shown.paint == own { style } else { Arc::new(shown.paint.over(&style)) }
     }
 
     /// Where the number `id` is at this frame, on its way to `target` as `style` says
@@ -93,6 +125,21 @@ impl Transitions {
             }
             None => Moved { value: target, moving: false },
         }
+    }
+}
+
+/// When a widget's animation started.
+struct Clock {
+    /// The keyframes it goes through (`animation-name`): others start it again.
+    names: Vec<String>,
+    since: f64,
+    /// Asked for at this frame.
+    seen: bool,
+}
+
+impl Clock {
+    fn start(names: &[String], now: f64) -> Clock {
+        Clock { names: names.to_vec(), since: now, seen: false }
     }
 }
 
@@ -173,10 +220,13 @@ mod tests {
 
     /// A style of these declarations.
     fn style(css: &str) -> Arc<ComputedStyle> {
-        let sheet = parse(&format!("p {{ {css} }}"));
+        let sheet = parse(&format!("{KEYFRAMES} p {{ {css} }}"));
         assert_eq!(sheet.diagnostics, vec![]);
         Arc::new(Theme::new(vec![("t".into(), Arc::new(sheet))], Scheme::Light).compute(&[Node::new("p")]))
     }
+
+    const KEYFRAMES: &str = "@keyframes pulse { from { opacity: 0 } to { opacity: 1 } } \
+                             @keyframes fade { from { opacity: 1 } to { opacity: 0 } }";
 
     /// The frame at `time`, in which `show` draws; whether another is asked for.
     fn frame<R>(t: &mut Transitions, time: f64, show: impl FnOnce(&mut Transitions) -> R) -> (R, bool) {
@@ -264,6 +314,62 @@ mod tests {
         }
         red(&mut t, 100.0, true);
         assert_eq!(red(&mut t, 102.0, true), (255, false));
+    }
+
+    /// How opaque the widget `id` is in the frame at `time`, in hundredths, its style naming
+    /// `animation`; whether another frame is asked for.
+    fn opaque(t: &mut Transitions, time: f64, id: &str, animation: &str) -> (i32, bool) {
+        let s = style(&format!("animation: {animation}"));
+        frame(t, time, |t| (t.style(Id::new(id), s).opacity * 100.0).round() as i32)
+    }
+
+    /// An animation's clock starts at the first frame its widget is shown with it; another
+    /// animation, or the widget shown again after a frame without it, starts from the beginning.
+    #[test]
+    fn an_animation_starts_when_its_widget_is_shown() {
+        let mut t = Transitions::default();
+        let pulse = "pulse 1s linear infinite";
+        assert_eq!(opaque(&mut t, 10.0, ID, pulse), (0, true));
+        assert_eq!(opaque(&mut t, 10.25, ID, pulse), (25, true));
+        assert_eq!(opaque(&mut t, 12.5, ID, pulse), (50, true), "again and again");
+        assert_eq!(opaque(&mut t, 12.9, ID, "pulse 2s linear infinite"), (45, true), "same name: it goes on");
+        assert_eq!(opaque(&mut t, 13.0, ID, "fade 1s linear infinite"), (100, true), "another: from its start");
+        assert_eq!(opaque(&mut t, 13.25, ID, "fade 1s linear infinite"), (75, true));
+        frame(&mut t, 13.3, |_| ());
+        assert!(t.clocks.is_empty(), "nothing is kept of it");
+        assert_eq!(opaque(&mut t, 14.0, ID, pulse), (0, true));
+        let s = style(&format!("animation: {pulse}"));
+        let (pair, _) = frame(&mut t, 14.25, |t| {
+            ["new", ID].map(|id| (t.style(Id::new(id), Arc::clone(&s)).opacity * 100.0).round() as i32)
+        });
+        assert_eq!(pair, [0, 25], "each widget its clock");
+        t.forget();
+        assert_eq!(opaque(&mut t, 14.5, ID, pulse), (50, true), "a new theme: it goes on");
+    }
+
+    #[test]
+    fn an_animation_that_ended_lets_the_window_rest() {
+        let mut t = Transitions::default();
+        let once = "pulse 1s linear forwards";
+        assert_eq!(opaque(&mut t, 0.0, ID, once), (0, true));
+        assert_eq!(opaque(&mut t, 0.5, ID, once), (50, true));
+        assert_eq!(opaque(&mut t, 1.0, ID, once), (100, false));
+        assert_eq!(opaque(&mut t, 9.0, ID, once), (100, false));
+        assert_eq!(opaque(&mut t, 9.5, ID, "missing 1s infinite"), (100, false), "no keyframes: nothing moves");
+    }
+
+    /// Two widgets of one id, each with its animation: the first one runs, the other shows
+    /// without it, and neither starts again.
+    #[test]
+    fn two_widgets_of_one_id_keep_one_clock() {
+        let mut t = Transitions::default();
+        for (time, want) in [(0.0, [0, 100]), (0.25, [25, 100]), (0.5, [50, 100])] {
+            let (shown, _) = frame(&mut t, time, |t| {
+                let pair = ["pulse", "fade"].map(|name| style(&format!("animation: {name} 1s linear infinite")));
+                pair.map(|s| (t.style(Id::new(ID), s).opacity * 100.0).round() as i32)
+            });
+            assert_eq!(shown, want);
+        }
     }
 
     #[test]

@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-11 | The assistant's connectors, models and API keys, in Settings › Assistant (owner's request): connectors (a server, its key in a file only you can read) and models, found in the list the server gives. The menu under the chat's field changes the model at once, and a tick there sets the default one. The assistant can read the note on the screen ("this note"); ↑ brings your last message back; the status bar shows the keys of the field you are in; the right panel slides, and its buttons stay over the commands. The server set before must be added again |
 | 2026-12-11 | Transitions (owner's request): buttons, tabs, rows and switches go to their new look in a short ease-in-out, menus and windows fade in, the left panel slides. Themes set them with CSS's `transition`; `* { transition: none }` in a snippet turns them off ([theming](docs/theming.md#transitions)) |
 | 2026-12-11 | The palette, the Quick Switcher and the link suggestions find words typed without their accents (`modele` finds *modèle*) |
 | 2026-12-11 | The command palette and the chat share one place, at the right (owner's request): `Mod+P` opens the commands there, over the note, which doesn't move; Tab goes to the chat and back with the text typed; what no command matches is asked to the assistant; the chat widens the panel, and Escape gives the note its room back |

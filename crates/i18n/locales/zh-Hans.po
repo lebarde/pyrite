@@ -5591,10 +5591,6 @@ msgid "Server address"
 msgstr "服务器地址"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "模型名称"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "助手会读取你的笔记，但无法修改。它读取的内容会发送到你在此处填写的服务器。"
 
@@ -5641,3 +5637,119 @@ msgstr "此窗口没有助手"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "询问助手"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "助手"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "连接器"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "运行模型的服务器。助手会读取你的笔记，但无法修改：它读取的内容会发送到与其对话的模型所在的服务器"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "模型"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "聊天菜单中提供的模型。对话以默认模型开始"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "选择默认模型"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "添加连接器"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "移除连接器"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "添加 AI 模型"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "移除模型"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "运行"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "选择"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "发送"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "换行"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "上一条消息"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "下一个字段"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ 添加连接器…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ 添加模型…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API 密钥"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "请先添加连接器。"
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "正在询问服务器…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "用此模型开始对话"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "选择模型"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "默认"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "查找模型…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "如果服务器要求"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "读取打开的笔记"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "移除密钥"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "服务器没有给出列表（{error}）：请输入模型名称。"

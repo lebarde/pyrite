@@ -5617,10 +5617,6 @@ msgid "Server address"
 msgstr "Serverio adresas"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Modelio pavadinimas"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistentas skaito jūsų pastabas, bet negali jų keisti. Tai, ką jis perskaito, siunčiama į čia nurodytą serverį."
 
@@ -5667,3 +5663,119 @@ msgstr "šiame lange nėra asistento"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Klausti asistento"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistentas"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Jungtys"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Serveriai, kuriuose veikia modeliai. Asistentas skaito jūsų pastabas, bet negali jų keisti: tai, ką jis perskaito, siunčiama į modelio, su kuriuo jis kalbasi, serverį"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modeliai"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Tie, kuriuos siūlo pokalbio meniu. Pokalbis pradedamas numatytuoju modeliu"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Pasirinkti numatytąjį modelį"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Pridėti jungtį"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Pašalinti jungtį"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Pridėti DI modelį"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Pašalinti modelį"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Vykdyti"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Pasirinkti"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Siųsti"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Nauja eilutė"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Paskutinė žinutė"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Kitas laukas"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Pridėti jungtį…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Pridėti modelį…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API raktas"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Pirmiausia pridėkite jungtį."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Kreipiamasi į serverį…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Pradėti pokalbius šiuo modeliu"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Pasirinkti modelį"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Numatytasis"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Rasti modelį…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Jei serveris jo reikalauja"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Skaito atvertą pastabą"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Pašalinti raktą"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Serveris nepateikė sąrašo ({error}): įveskite modelio pavadinimą."

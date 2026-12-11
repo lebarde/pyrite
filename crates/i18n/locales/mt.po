@@ -5625,10 +5625,6 @@ msgid "Server address"
 msgstr "Indirizz tas-server"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Isem il-mudell"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "L-assistent jaqra n-noti tiegħek u ma jistax jibdilhom. Dak li jaqra jintbagħat lis-server li tindika hawn."
 
@@ -5675,3 +5671,119 @@ msgstr "din it-tieqa m’għandhiex assistent"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Staqsi lill-assistent"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Assistent"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Konnetturi"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Is-servers li jħaddmu l-mudelli. L-assistent jaqra n-noti tiegħek u ma jistax jibdilhom: dak li jaqra jintbagħat lis-server tal-mudell li jkun qed ikellem"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Mudelli tal-IA"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Dawk li joffri l-menu taċ-chat. Konverżazzjoni tibda bil-mudell default"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Agħżel il-mudell tal-IA default"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Żid konnettur"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Neħħi konnettur"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Żid mudell tal-IA"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Neħħi mudell tal-IA"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Ħaddem"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Agħżel"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Ibgħat"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Linja ġdida"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "L-aħħar messaġġ"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Qasam li jmiss"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Żid konnettur…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Żid mudell tal-IA…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Ċavetta API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "L-ewwel żid konnettur."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Qed nistaqsu lis-server…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Ibda l-konverżazzjonijiet b’dan il-mudell"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Agħżel mudell tal-IA"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Default"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Sib mudell tal-IA…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Jekk is-server jitlob waħda"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Jaqra n-nota miftuħa"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Neħħi ċ-ċavetta"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Is-server ma ta l-ebda lista ({error}): ittajpja isem il-mudell."

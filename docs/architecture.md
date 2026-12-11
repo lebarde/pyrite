@@ -21,7 +21,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L3 | `render` | Markdown lines to styled runs: inline syntax, style nodes, Source / Live Preview / Reading |
 | L4 | `engine` | `Session` (document, selection, undo, file, access, appearance, workspace, clipboard), command registry, vault index, catalog, I/O |
 | L4 | `harness` | the AI assistant, whatever the application and the model: conversation, permissions, the port an engine fits ([harness](harness/README.md)) |
-| L5 | `assistant` | the tools of the chat's assistant: list, search and read the vault's notes |
+| L5 | `assistant` | the tools of the chat's assistant: list, search and read the vault's notes, read the open one |
 | L5 | `harness-rig` | the assistant's engine, over Rig: only the apps name it |
 | L5 | `agent` | control protocol, keyed TCP control channel, MCP server |
 | L6 | `ui` | egui front end: the rendered editor, file explorer, backlinks panel, palette and Quick Switcher, all styled by the CSS theme |

@@ -238,6 +238,17 @@ pub fn write_json<T: serde::de::DeserializeOwned>(
     write_text(access, p, &text)
 }
 
+/// Write `value` as a JSON file that only its owner can read (secrets), where the system knows
+/// such a thing.
+pub fn write_secret(p: &Path, value: &impl serde::Serialize) -> Result<(), CmdError> {
+    let failed = |e: &dyn std::fmt::Display| CmdError::Failed(format!("couldn't write {}: {e}", p.display()));
+    let text = serde_json::to_string_pretty(value).map_err(|e| failed(&e))?;
+    if let Some(parent) = p.parent() {
+        ensure_folder(&FileAccess::Unrestricted, parent)?;
+    }
+    replace(p, |tmp| fs::write_new_secret(tmp, text.as_bytes())).map_err(|e| failed(&e))
+}
+
 /// Where [`write_json`] puts a settings file it can't read: `NAME.unreadable.json`, beside it.
 pub fn unreadable_name(p: &Path) -> PathBuf {
     let stem = p.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
@@ -449,6 +460,28 @@ fn cache_dir_in(app_dir: Option<&PathBuf>) -> Option<PathBuf> {
         .map(|c| c.join("pyrite"))
 }
 
+/// The user's settings folder for Pyrite: `PYRITE_PROFILE_DIR`, else the app's own folder when
+/// the system gave one ([`set_app_dir`]), else the platform's. `None` without a home (wasm).
+pub fn profile_dir() -> Option<PathBuf> {
+    if let Some(d) = std::env::var_os("PYRITE_PROFILE_DIR") {
+        return Some(PathBuf::from(d));
+    }
+    if let Some(d) = APP_DIR.get() {
+        return Some(d.clone());
+    }
+    if cfg!(target_os = "windows") {
+        return std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("Pyrite"));
+    }
+    let home = std::env::var_os("HOME").map(PathBuf::from);
+    if cfg!(target_os = "macos") {
+        return home.map(|h| h.join("Library/Application Support/Pyrite"));
+    }
+    std::env::var_os("XDG_CONFIG_HOME")
+        .map(PathBuf::from)
+        .or_else(|| home.map(|h| h.join(".config")))
+        .map(|c| c.join("pyrite"))
+}
+
 /// Delete a file safely, checking permissions first.
 pub fn delete_file(access: &FileAccess, p: &Path) -> Result<(), CmdError> {
     let path = access.check_write(p)?;
@@ -652,11 +685,15 @@ fn scan_dir_rec(
 /// Write to an exclusively created sibling, sync it, then rename over the destination.
 /// The original stays intact until the new content is safely on disk.
 pub fn atomic_write(dest: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    replace(dest, |tmp| fs::write_new(tmp, bytes))
+}
+
+fn replace(dest: &Path, write: impl FnOnce(&Path) -> std::io::Result<()>) -> std::io::Result<()> {
     static NEXT: AtomicU64 = AtomicU64::new(0);
     let id = NEXT.fetch_add(1, Ordering::Relaxed);
     let tmp = dest.with_file_name(format!(".pyrite-save-{}-{id}.tmp", fs::process_id()));
     let result = (|| {
-        fs::write_new(&tmp, bytes)?;
+        write(&tmp)?;
         fs::rename(&tmp, dest)
     })();
     if result.is_err() {

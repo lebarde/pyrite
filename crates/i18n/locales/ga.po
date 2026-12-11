@@ -5631,10 +5631,6 @@ msgid "Server address"
 msgstr "Seoladh an fhreastalaí"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Ainm na samhla"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Léann an cúntóir do chuid nótaí agus ní féidir leis iad a athrú. Téann an méid a léann sé chuig an bhfreastalaí a ainmníonn tú anseo."
 
@@ -5681,3 +5677,119 @@ msgstr "níl aon chúntóir san fhuinneog seo"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Fiafraigh den chúntóir"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Cúntóir"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Nascóirí"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Na freastalaithe a ritheann na samhlacha. Léann an cúntóir do chuid nótaí agus ní féidir leis iad a athrú: téann an méid a léann sé chuig freastalaí na samhla a bhfuil sé ag caint léi"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Samhlacha"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Na cinn a thairgeann roghchlár an chomhrá. Tosaíonn comhrá leis an gceann réamhshocraithe"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Roghnaigh an tsamhail réamhshocraithe"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Cuir nascóir leis"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Bain nascóir"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Cuir samhail AI leis"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Bain samhail"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Rith"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Roghnaigh"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Seol"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Líne nua"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Teachtaireacht dheireanach"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "An chéad réimse eile"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Cuir nascóir leis…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Cuir samhail leis…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Eochair API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Cuir nascóir leis ar dtús."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Ag fiafraí den fhreastalaí…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Tosaigh comhráite leis an tsamhail seo"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Roghnaigh samhail"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Réamhshocrú"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Aimsigh samhail…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Má iarrann an freastalaí ceann"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Ag léamh an nóta oscailte"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Bain an eochair"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Níor thug an freastalaí liosta ({error}): clóscríobh ainm na samhla."

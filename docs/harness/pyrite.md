@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (the palette and the chat, one place)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (connectors, models and keys)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -9,27 +9,47 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | | |
 |---|---|
 | Open it | `Mod+P` then `Tab`; *Show Chat*; or the speech bubble at the top of the right panel |
-| First time | it asks for a server (OpenAI's format: Ollama, SoloLM, llama.cpp…) and a model's name, kept in `assistant.json` in the user's cache folder |
-| Write | Enter sends, Shift+Enter goes to the line |
+| First time | it leads to Settings › Assistant: a connector, then a model ([below](#connectors-models-and-keys)) |
+| Write | Enter sends, Shift+Enter goes to the line, ↑ in an empty field brings the last message back; the status bar shows these keys |
+| The model | in the menu under the field: a click on a name uses it now, its *Default* tick makes it the one conversations begin with |
 | The answer | shown as a note in Reading view: its links open the notes |
-| What it can do | list the notes, search them, read one. **It can't change anything** (`Mode::Plan`, and no tool that would) |
+| What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"). **It can't change anything** (`Mode::Plan`, and no tool that would) |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
-| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel` |
+| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
 
 Four guards:
 
-- **What it reads leaves the machine** when the model is elsewhere. The form says so, before the first message.
+- **What it reads leaves the machine** when the model is elsewhere. The chat says so before there is a model, and the settings under *Connectors*.
 - **No picture from the internet loads in an answer**, whatever the vault's setting: a note the model read could otherwise have it send, in a picture's address, what is in another note.
 - **Another vault begins another conversation**: what was said of one isn't sent about the next.
 - **The agents of the control channel** can write in the chat, not answer its questions (it has none yet).
 
-Not yet: a key (so no hosted model), conversations kept after closing, the notes of several folders, the web.
+Not yet: conversations kept after closing, the notes of several folders, the web.
+
+## Connectors, models and keys
+
+Settings › Assistant holds both; the chat only has shortcuts to them (owner's rule, 2026-12-11).
+
+- A **connector** is a server that speaks OpenAI's format: a name, an address, a key if it wants one. The form fills itself with the servers people use (Ollama, LM Studio, Mistral, OpenAI, OpenRouter).
+- A **model** belongs to a connector: `Ollama/gemma4:12b`. The server is asked which it has (`GET address/models`) when the person adds one; a name can be typed too.
+- The **default model** is the one a conversation begins with, if one is ticked. The chat talks with the one chosen in its menu, else the default one, else the only one there is. Of several, it never takes the first: the notes go to its server.
+
+**One code for both.** `Chat::connectors` and `Chat::models` (`engine/src/chat.rs`) are the only lists; `ui/src/models.rs::rows` draws a model's row in the settings and in the chat's menu; both run the same `chat.*` commands. `the_settings_and_the_chats_menu_offer_the_same` (`ui/src/tests_chat.rs`) changes the setup step by step and compares the two at each.
+
+**A key:**
+
+- is in `model-keys.json`, in the user's settings folder (not a vault, which may be shared; not the cache), which only they can read (mode 0600). The rest is beside it, in `assistant.json`;
+- is never shown again: the settings say there is one. No command answers it, and the log hides the parameter that gives it;
+- goes to its connector's address alone: changing the address forgets the key, so that an agent which moves a connector to another server doesn't take the key there; nor does it follow a redirection.
+
+It isn't encrypted: whoever reads the user's files reads it, as with most programs' keys. The system's keyring would be better, and is another dependency on each system.
 
 ## One place for the commands and the chat
 
 Chosen by the owner on 2026-12-11, among four ways (four modes with `Tab`, a `>` prefix, no mode at all, this one): `Tab` goes between **Commands** and **Chat**, with the text typed; what the assistant may do is set apart from that, later, with `Shift+Tab`. Who acts and what it may do are two questions: turning through both with one key would pass by Auto on the way back to the commands.
 
 - **The commands pass over the note**, at its right, and the text doesn't move: one is there a second. **The chat pushes it**: one stays. Both have the same width, dragged by the chat's edge.
+- The panel's buttons (backlinks, outline…) stay on top of both.
 - **The bridge**: *Ask the assistant* is the commands' last row, so Enter takes it only when no command matches. A command is never sent to a model by mistake, nor a question run.
 - A list or a form a command asks for shows where the command was run: at the right from there, else in the middle. The Quick Switcher (`Mod+O`) stays in the middle.
 - On a phone the palette stays at the bottom, over the keyboard; the chat is the right drawer. Without an assistant (the web), only the commands are there.
@@ -62,12 +82,13 @@ The owner's note proposed that the model call any command through `execute`. Rea
 
 **333 commands are too many to choose from**, for a local model above all.
 
-So eight tools in the end (the first three are built), which name the note they act on and never move the caret:
+So nine tools in the end (the first four are built), which name the note they act on and never move the caret:
 
 | Tool | Effect | Does |
 |---|---|---|
 | `list_notes` | Read | folders and notes, by folder, tag or property |
 | `search` | Read | Pyrite's search, with its operators |
+| `open_note` | Read | the note on the screen, saved or not, and what is selected in it |
 | `read_note` | Read | a note's lines, numbered; by range |
 | `links` | Read | a note's links, backlinks and near neighbours in the graph |
 | `edit_note` | Undoable | replaces one exact passage by another; refuses if it isn't there exactly once |
@@ -117,7 +138,7 @@ One difference with the note: in auto, what isn't permitted was to be refused wi
 
 | | Computer | Android | Web |
 |---|---|---|---|
-| The chat and the eight tools | yes | yes | yes |
+| The chat and the nine tools | yes | yes | yes |
 | A model on the machine | SoloLM, Ollama | no: one at home, over the network | if it accepts the page |
 | A hosted model, with a key | yes | yes | yes, the key staying in the browser |
 | `pyrite-cli acp`, for Zed | yes | no | no |
@@ -127,7 +148,7 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 ## Rules of Pyrite's to change
 
 - **Done:** `AGENTS.md` (the network, the layers), `xtask/src/layers.rs`, every text of the chat through `pyrite_i18n`.
-- **Keys**, when they come: `<profile>/model-keys.json`, mode 0600, as the control channel's key. Never in the vault, which may be synchronised, nor in a command's parameters, which `--verbose` prints.
+- **Done:** keys ([above](#connectors-models-and-keys)); `--verbose` hides them.
 
 ## Steps
 
@@ -136,7 +157,7 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 | A1 | `note.read`, `note.edit`, `note.create`, and `links`: commands with tests; useful to Claude Code too, through MCP | to do |
 | A2 | `pyrite-assistant` with a scripted model; the mailbox; `chat.*`; the layers' rule | **done** |
 | A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
-| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed; a key | next |
+| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | next |
 | A5 | projects; Auto mode; `pyrite-cli acp` | |
 | A6 | the dream and the review list | |
 

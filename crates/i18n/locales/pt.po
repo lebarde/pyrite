@@ -5709,10 +5709,6 @@ msgid "Server address"
 msgstr "Endereço do servidor"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Nome do modelo"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "O assistente lê suas notas e não pode alterá-las. O que ele lê vai para o servidor que você indicar aqui."
 
@@ -5759,3 +5755,119 @@ msgstr "esta janela não tem assistente"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Perguntar ao assistente"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Assistente"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Conectores"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Os servidores que executam os modelos. O assistente lê suas notas e não pode alterá-las: o que ele lê vai para o servidor do modelo com o qual conversa"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modelos de IA"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Os que o menu do chat oferece. Uma conversa começa com o modelo padrão"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Escolher o modelo de IA padrão"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Adicionar um conector"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Remover um conector"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Adicionar um modelo de IA"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Remover um modelo de IA"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Executar"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Escolher"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Enviar"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Nova linha"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Última mensagem"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Próximo campo"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Adicionar um conector…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Adicionar um modelo…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Chave de API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Adicione um conector primeiro."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Consultando o servidor…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Começar conversas com este modelo"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Escolher um modelo"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Padrão"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Procurar um modelo…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Se o servidor pedir uma"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Lê a nota aberta"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Remover a chave"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "O servidor não deu uma lista ({error}): digite o nome do modelo."

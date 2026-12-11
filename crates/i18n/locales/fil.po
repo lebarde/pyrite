@@ -5617,10 +5617,6 @@ msgid "Server address"
 msgstr "Address ng server"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Pangalan ng modelo"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Binabasa ng assistant ang mga tala mo pero hindi nito mababago ang mga iyon. Ang binabasa nito ay napupunta sa server na ilalagay mo rito."
 
@@ -5667,3 +5663,119 @@ msgstr "walang assistant ang window na ito"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Tanungin ang assistant"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Assistant"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Mga connector"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Ang mga server na nagpapatakbo ng mga modelo. Binabasa ng assistant ang mga tala mo pero hindi nito mababago ang mga iyon: ang binabasa nito ay napupunta sa server ng modelong kausap nito"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Mga modelo"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Ang mga iniaalok ng menu ng chat. Nagsisimula ang bawat usapan sa default na modelo"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Pumili ng default na modelo"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Magdagdag ng connector"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Mag-alis ng connector"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Magdagdag ng modelong AI"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Mag-alis ng modelo"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Patakbuhin"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Pumili"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Ipadala"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Bagong linya"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Huling mensahe"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Susunod na field"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Magdagdag ng connector…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Magdagdag ng modelo…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API key"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Magdagdag muna ng connector."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Tinatanong ang server…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Simulan ang mga usapan gamit ang modelong ito"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Pumili ng modelo"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Default"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Maghanap ng modelo…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Kung hinihingi ng server"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Binabasa ang bukas na tala"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Alisin ang key"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Walang ibinigay na listahan ang server ({error}): i-type ang pangalan ng modelo."

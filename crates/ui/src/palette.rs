@@ -387,6 +387,10 @@ impl App {
         } else {
             open &= self.palette_list(ctx, &mut pal, enter);
         }
+        if let Some(ask) = self.switched.take() {
+            self.palette = None;
+            return self.panel_ask(ask);
+        }
         if open {
             self.palette = Some(pal);
         }

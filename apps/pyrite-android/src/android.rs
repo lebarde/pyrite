@@ -3,6 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
+use pyrite_engine::chat::{Key, Server};
 use pyrite_engine::model::Document;
 use pyrite_engine::{FileAccess, Session};
 use pyrite_harness_rig::RigAgent;
@@ -53,8 +54,15 @@ pub fn run(android: AndroidApp) {
             app.files_access_granted(crate::java::all_files_access(&activity));
             app.connect = Some(Box::new(|model, ctx| {
                 let ctx = ctx.clone();
-                // No key: a model at home. (A hosted one's waits for a safe place to keep it.)
-                Box::new(RigAgent::open_ai(&model.address, "none", &model.model, move || ctx.request_repaint()))
+                let Server { address, key } = &model.server;
+                // Without a key, a word: some servers want one, whatever it is.
+                let key = key.as_ref().map_or("none", Key::reveal);
+                Box::new(RigAgent::open_ai(address, key, &model.name, move || ctx.request_repaint()))
+            }));
+            app.offered = Some(Box::new(|server, ctx| {
+                let ctx = ctx.clone();
+                let key = server.key.as_ref().map(Key::reveal);
+                pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
             Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None }))
         }),

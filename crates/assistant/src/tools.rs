@@ -30,6 +30,13 @@ pub fn reading() -> Vec<Tool<Session>> {
             search,
         ),
         Tool::new(
+            "open_note",
+            "The note the person has on the screen, and what is selected in it: what they mean by \"this note\", \"here\" or \"this\".",
+            Effect::Read,
+            json!({"type": "object", "properties": {}}),
+            open_note,
+        ),
+        Tool::new(
             "read_note",
             "A note's text.",
             Effect::Read,
@@ -50,6 +57,18 @@ fn search(s: &mut Session, p: &Value) -> Result<String, String> {
     let params = json!({"query": text(p, "query")?, "limit": MAX_FOUND});
     let found = s.run("search.global", &params).map_err(|e| e.to_string())?;
     Ok(cut(&found.to_string()))
+}
+
+/// As it is in the window, saved or not.
+fn open_note(s: &mut Session, _: &Value) -> Result<String, String> {
+    let tab = &s.tab;
+    let elsewhere = tab.graph_view.is_some() || tab.canvas.is_some() || tab.base.is_some() || tab.media.is_some();
+    if elsewhere || s.tab_is_empty() {
+        return Err("No note is open.".into());
+    }
+    let path = s.vault_root.as_deref().zip(tab.path.as_deref()).and_then(|(root, p)| io::vault_relative(root, p));
+    let note = json!({"path": path, "selected": cut(&s.selected_text()), "text": cut(&tab.doc.plain_text())});
+    Ok(note.to_string())
 }
 
 fn read_note(s: &mut Session, p: &Value) -> Result<String, String> {

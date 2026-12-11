@@ -8,8 +8,11 @@
 
 mod http;
 mod messages;
+mod offered;
 #[cfg(test)]
 mod tests;
+
+pub use offered::offered;
 
 use std::collections::VecDeque;
 use std::panic::{AssertUnwindSafe, catch_unwind};

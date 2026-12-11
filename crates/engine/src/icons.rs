@@ -712,7 +712,10 @@ pub fn for_command(id: &str) -> &'static str {
         "chat.send" => "send",
         "chat.stop" => "x",
         "chat.new" => "plus",
-        "chat.setModel" => "settings",
+        "chat.setModel" => "chat",
+        "chat.setDefaultModel" => "check",
+        "chat.setConnector" | "chat.addModel" => "plus",
+        "chat.removeConnector" | "chat.removeModel" => "x",
         "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints"

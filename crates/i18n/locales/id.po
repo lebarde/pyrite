@@ -5605,10 +5605,6 @@ msgid "Server address"
 msgstr "Alamat server"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Nama model"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asisten membaca catatan Anda dan tidak dapat mengubahnya. Apa yang dibacanya dikirim ke server yang Anda sebutkan di sini."
 
@@ -5655,3 +5651,119 @@ msgstr "jendela ini tidak memiliki asisten"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Tanya asisten"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asisten"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Konektor"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Server yang menjalankan model. Asisten membaca catatan Anda dan tidak dapat mengubahnya: apa yang dibacanya dikirim ke server model yang diajaknya bicara"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Model"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Yang ditawarkan menu obrolan. Percakapan dimulai dengan model bawaan"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Pilih model bawaan"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Tambah konektor"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Hapus konektor"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Tambah model AI"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Hapus model"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Jalankan"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Pilih"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Kirim"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Baris baru"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Pesan terakhir"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Kolom berikutnya"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Tambah konektor…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Tambah model…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Kunci API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Tambahkan konektor terlebih dahulu."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Menghubungi server…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Mulai percakapan dengan model ini"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Pilih model"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Bawaan"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Cari model…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Jika diminta server"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Membaca catatan yang terbuka"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Hapus kunci"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Server tidak memberi daftar ({error}): ketik nama model."

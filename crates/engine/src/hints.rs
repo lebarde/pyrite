@@ -28,10 +28,31 @@ pub struct Hint {
 /// The most hints shown at once: a status bar has room for a few.
 pub const MAX_HINTS: usize = 6;
 
+/// A field of the window's that has the keyboard, rather than the note.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Field {
+    /// The palette's, among the commands (`chat`: Tab goes to the chat).
+    Commands { chat: bool },
+    /// A list's: one of its rows is chosen.
+    List,
+    /// A command's parameters'.
+    Form,
+    /// The chat's.
+    Chat,
+}
+
 /// Where the user is, as far as the hints are concerned.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Context {
+    /// The palette's field, a list's, a form's.
+    Commands {
+        chat: bool,
+    },
+    List,
+    Form,
+    /// The chat's field.
+    Chat,
     /// No vault is open.
     NoVault,
     /// A new tab, nothing open in it.
@@ -57,6 +78,13 @@ pub enum Context {
 
 /// What the user is doing now.
 pub fn context(s: &Session) -> Context {
+    match s.typing_in {
+        Some(Field::Commands { chat }) => return Context::Commands { chat },
+        Some(Field::List) => return Context::List,
+        Some(Field::Form) => return Context::Form,
+        Some(Field::Chat) => return Context::Chat,
+        None => {}
+    }
     let tab = &s.tab;
     if let Some(g) = &tab.graph_view {
         return Context::Graph { local: g.local };
@@ -93,6 +121,17 @@ pub fn hints(s: &Session) -> Vec<Hint> {
     // (command, label): the command's shortcut is the key; `None` names a key the window
     // handles itself in that view.
     let wanted: &[(Result<&'static str, &'static str>, &'static str)] = match context(s) {
+        Context::Commands { chat: true } => &[(Err("Enter"), "Run"), (Err("Tab"), "Chat"), (Err("Escape"), "Close")],
+        Context::Commands { chat: false } => &[(Err("Enter"), "Run"), (Err("Escape"), "Close")],
+        Context::List => &[(Err("Enter"), "Choose"), (Err("Escape"), "Close")],
+        Context::Form => &[(Err("Enter"), "Run"), (Err("Tab"), "Next field"), (Err("Escape"), "Cancel")],
+        Context::Chat => &[
+            (Err("Enter"), "Send"),
+            (Err("Shift+Enter"), "New line"),
+            (Err("Tab"), "Commands"),
+            (Err("Up"), "Last message"),
+            (Err("Escape"), "Back to the note"),
+        ],
         Context::NoVault => &[
             (Ok("workspace.commandPalette"), "Commands"),
             (Ok("workspace.openSettings"), "Settings"),

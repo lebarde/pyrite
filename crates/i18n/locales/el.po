@@ -5618,10 +5618,6 @@ msgid "Server address"
 msgstr "Διεύθυνση διακομιστή"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Όνομα μοντέλου"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν μπορεί να τις αλλάξει. Ό,τι διαβάζει στέλνεται στον διακομιστή που ορίζετε εδώ."
 
@@ -5668,3 +5664,119 @@ msgstr "αυτό το παράθυρο δεν έχει βοηθό"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Ρωτήστε τον βοηθό"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Βοηθός"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Συνδέσεις"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Οι διακομιστές που εκτελούν τα μοντέλα. Ο βοηθός διαβάζει τις σημειώσεις σας και δεν μπορεί να τις αλλάξει: ό,τι διαβάζει στέλνεται στον διακομιστή του μοντέλου με το οποίο μιλά"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Μοντέλα"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Αυτά που προσφέρει το μενού της συνομιλίας. Κάθε νέα συνομιλία ξεκινά με το προεπιλεγμένο"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Επιλογή προεπιλεγμένου μοντέλου"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Προσθήκη σύνδεσης"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Αφαίρεση σύνδεσης"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Προσθήκη μοντέλου ΤΝ"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Αφαίρεση μοντέλου"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Εκτέλεση"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Επιλογή"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Αποστολή"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Νέα γραμμή"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Τελευταίο μήνυμα"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Επόμενο πεδίο"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Προσθήκη σύνδεσης…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Προσθήκη μοντέλου…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Κλειδί API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Προσθέστε πρώτα μια σύνδεση."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Ερώτηση στον διακομιστή…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Έναρξη συνομιλιών με αυτό το μοντέλο"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Επιλέξτε μοντέλο"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Προεπιλογή"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Εύρεση μοντέλου…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Αν το ζητά ο διακομιστής"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Διαβάζει την ανοιχτή σημείωση"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Αφαίρεση κλειδιού"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Ο διακομιστής δεν έδωσε λίστα ({error}): πληκτρολογήστε το όνομα του μοντέλου."

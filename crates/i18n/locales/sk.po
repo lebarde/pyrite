@@ -5615,10 +5615,6 @@ msgid "Server address"
 msgstr "Adresa servera"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Názov modelu"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistent číta vaše poznámky, ale nemôže ich meniť. Čo prečíta, odosiela sa na server, ktorý tu uvediete."
 
@@ -5665,3 +5661,119 @@ msgstr "v tomto okne nie je asistent"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Opýtať sa asistenta"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistent"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Konektory"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Servery, na ktorých bežia modely. Asistent číta vaše poznámky, ale nemôže ich meniť: čo prečíta, odosiela sa na server modelu, s ktorým komunikuje"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modely"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Modely v ponuke četu. Konverzácia sa začína s predvoleným modelom"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Zvoliť predvolený model"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Pridať konektor"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Odstrániť konektor"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Pridať model AI"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Odstrániť model"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Spustiť"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Vybrať"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Odoslať"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Nový riadok"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Posledná správa"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Ďalšie pole"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Pridať konektor…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Pridať model…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Kľúč API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Najprv pridajte konektor."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Dopytovanie servera…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Začínať konverzácie s týmto modelom"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Zvoliť model"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Predvolený"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Nájsť model…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Ak ho server vyžaduje"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Číta otvorenú poznámku"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Odstrániť kľúč"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Server nedal žiadny zoznam ({error}): napíšte názov modelu."

@@ -708,7 +708,8 @@ fn every_example_runs_on_graph_and_canvas_tabs() {
 #[test]
 fn every_text_the_window_shows_is_translated() {
     use pyrite_i18n::{Lang, tr_in};
-    let s = Session::new(sample_document());
+    let mut s = Session::new(sample_document());
+    s.chat.available = true;
     let mut missing = Vec::new();
     let langs: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| *l != Lang::En).collect();
     let mut check = |t: &str, what: &str| {
@@ -727,6 +728,12 @@ fn every_text_the_window_shows_is_translated() {
     let mut graph = Session::new(sample_document());
     let _ = graph.run("graph.openGlobal", &serde_json::json!({}));
     contexts.push(graph);
+    use crate::hints::Field;
+    for field in [Field::Commands { chat: true }, Field::List, Field::Form, Field::Chat] {
+        let mut typing = Session::new(sample_document());
+        typing.typing_in = Some(field);
+        contexts.push(typing);
+    }
     for s in &contexts {
         for h in crate::hints::hints(s) {
             check(h.label, "hint");

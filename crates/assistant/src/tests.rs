@@ -45,6 +45,23 @@ fn it_finds_and_reads_notes() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// "This note" is the one on the screen, as it is there, saved or not.
+#[test]
+fn it_reads_the_note_on_the_screen() {
+    let (dir, mut s) = vault("screen");
+    let ask = || vec![calls("open_note", json!({})), says("Yes.")];
+    assert!(matches!(&run(&mut s, ask())[0], Outcome::Failed(_)), "none is open");
+    s.run("file.open", &json!({"path": "Choir/Spring.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": " Or June."})).unwrap();
+    s.run("select.text", &json!({"text": "June"})).unwrap();
+    let outcomes = run(&mut s, ask());
+    let Outcome::Done(said) = &outcomes[0] else { panic!("{outcomes:?}") };
+    let said: serde_json::Value = serde_json::from_str(said).unwrap();
+    assert_eq!(said, json!({"path": "Choir/Spring.md", "selected": "June", "text": "The concert is in May. Or June."}));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn a_long_note_is_cut_and_says_so() {
     let (dir, mut s) = vault("long");

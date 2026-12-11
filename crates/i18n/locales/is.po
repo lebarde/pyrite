@@ -5612,10 +5612,6 @@ msgid "Server address"
 msgstr "Vistfang þjóns"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Nafn líkans"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Aðstoðarmaðurinn les minnispunktana þína en getur ekki breytt þeim. Það sem hann les er sent á þjóninn sem þú tilgreinir hér."
 
@@ -5662,3 +5658,119 @@ msgstr "enginn aðstoðarmaður er í þessum glugga"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Spyrja aðstoðarmanninn"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Aðstoðarmaður"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Tengingar"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Þjónarnir sem keyra líkönin. Aðstoðarmaðurinn les minnispunktana þína en getur ekki breytt þeim: það sem hann les er sent á þjón líkansins sem hann talar við"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Líkön"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Þau sem valmynd spjallsins býður upp á. Samtal hefst með því sjálfgefna"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Velja sjálfgefið líkan"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Bæta við tengingu"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Fjarlægja tengingu"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Bæta við gervigreindarlíkani"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Fjarlægja líkan"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Keyra"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Velja"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Senda"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Ný lína"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Síðustu skilaboð"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Næsti reitur"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Bæta við tengingu…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Bæta við líkani…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API-lykill"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Bættu fyrst við tengingu."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Spyr þjóninn…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Hefja samtöl með þessu líkani"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Velja líkan"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Sjálfgefið"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Finna líkan…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Ef þjónninn biður um lykil"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Les opna minnispunktinn"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Fjarlægja lykilinn"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Þjónninn gaf engan lista ({error}): sláðu inn nafn líkansins."

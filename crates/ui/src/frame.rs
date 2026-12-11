@@ -9,6 +9,7 @@
 use egui::Color32;
 use pyrite_engine::appearance::FontRole;
 use pyrite_engine::render::Mode;
+use pyrite_engine::style::transition::Animated;
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{LeftView, RightView};
 use pyrite_i18n::tr;
@@ -74,6 +75,9 @@ pub(crate) fn panel(p: egui::Panel) -> egui::Panel {
 
 /// The largest side of a custom app icon, in pixels.
 const ICON_SIDE: u32 = 256;
+
+/// The right panel's id, at its usual width.
+const RIGHT: &str = "backlinks";
 
 impl App {
     /// Draw the whole window, in the room the system leaves it (a phone's status and
@@ -174,6 +178,7 @@ impl App {
             }
         }
         self.look.atlas_used(&ctx);
+        self.follow_typing(&ctx);
         self.look.end_frame(&ctx);
         // Last, once every widget (egui's own included) chose the pointer's shape.
         ctx.output_mut(|o| o.cursor_icon = look::portable_cursor(o.cursor_icon));
@@ -497,7 +502,8 @@ impl App {
         let layout = self.session.workspace;
         let left = self.left_panel(ui, ctx, layout.left_sidebar);
         let mut graph_ask = None;
-        let right = if layout.right_sidebar { self.right_panel(ui, ctx, &mut graph_ask) } else { None };
+        let right = self.right_panel(ui, ctx, layout.right_sidebar, &mut graph_ask);
+        self.slide_commands();
         if let Some(ask) = left.or(right) {
             self.panel_ask(ask);
         }
@@ -549,24 +555,82 @@ impl App {
     }
 
     /// `graph_ask`: what the local graph asks for, which isn't a panel's kind of ask.
+    /// The right panel, `open` or not: it slides in and out, and from one width to the other.
     fn right_panel(
         &mut self,
         ui: &mut egui::Ui,
         ctx: &egui::Context,
+        open: bool,
         graph_ask: &mut Option<graph::GraphAsk>,
     ) -> Option<Ask> {
         let style = self.look.style(&[shell::BACKLINKS]);
         if style.hidden {
             return None;
         }
-        let (id, width) =
-            if self.chat_is_wide() { (dock::WIDE, self.wide_width(ctx)) } else { ("backlinks", RIGHT_PANEL) };
+        let wide = self.chat_is_wide();
+        // Closed, of its usual width, wide: what moves is the way from one to the next, not the
+        // width, which a drag of its edge changes at once.
+        let stage = if !open {
+            0.0
+        } else if wide {
+            2.0
+        } else {
+            1.0
+        };
+        let id = egui::Id::new(("right-stage", self.side_jumps));
+        let moved = self.look.moved(id, Animated::Width, stage, &style);
+        if moved.moving {
+            return self.right_panel_moving(ui, ctx, moved.value, stage, graph_ask);
+        }
+        if !open {
+            return None;
+        }
+        let (id, width) = if wide { (dock::WIDE, self.wide_width(ctx)) } else { (RIGHT, RIGHT_PANEL) };
         let r = panel(mirror::side(id, false))
             .resizable(true)
             .default_size(width)
             .min_size(PANEL_MIN)
             .frame(look::frame(&style))
             .show(ui, |ui| self.right_contents(ui, graph_ask));
+        borders(ctx, &r.response, &style);
+        r.inner
+    }
+
+    /// The right panel on its way to `stage`, being at `at`. What it shows is laid out once, as
+    /// wide as it will be, and cut at the panel's edge.
+    fn right_panel_moving(
+        &mut self,
+        ui: &mut egui::Ui,
+        ctx: &egui::Context,
+        at: f32,
+        stage: f32,
+        graph_ask: &mut Option<graph::GraphAsk>,
+    ) -> Option<Ask> {
+        let style = self.look.style(&[shell::BACKLINKS]);
+        let frame = look::frame(&style);
+        let usual = egui::PanelState::load(ctx, egui::Id::new(RIGHT)).map_or(RIGHT_PANEL, |p| p.outer_rect.width());
+        let wide = self.wide_width(ctx);
+        let width = |stage: f32| if stage < 1.0 { usual * stage } else { usual + (wide - usual) * (stage - 1.0) };
+        let margins = frame.total_margin().sum().x;
+        let inside = width(stage.max(at).max(1.0)) - margins;
+        // An id of its own: egui keeps the width each id last had.
+        let r = panel(mirror::side("right-moving", false))
+            .resizable(false)
+            .exact_size(width(at).max(margins + 1.0))
+            .frame(frame)
+            .show(ui, |ui| {
+                let mut room = ui.max_rect();
+                let edge = ui.clip_rect().intersect(room);
+                ui.allocate_rect(room, egui::Sense::hover());
+                if mirror::window() {
+                    room.min.x = room.max.x - inside;
+                } else {
+                    room.max.x = room.min.x + inside;
+                }
+                let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(room));
+                ui.set_clip_rect(edge);
+                self.right_contents(&mut ui, graph_ask)
+            });
         borders(ctx, &r.response, &style);
         r.inner
     }

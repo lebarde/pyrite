@@ -5593,10 +5593,6 @@ msgid "Server address"
 msgstr "サーバーのアドレス"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "モデル名"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "アシスタントはノートを読みますが、変更はできません。読んだ内容は、ここで指定したサーバーに送信されます。"
 
@@ -5643,3 +5639,119 @@ msgstr "このウィンドウにはアシスタントがありません"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "アシスタントに質問する"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "アシスタント"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "コネクター"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "モデルを動かすサーバーです。アシスタントはノートを読みますが、変更はできません。読んだ内容は、会話に使うモデルのサーバーに送信されます"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "モデル"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "チャットのメニューに表示されるモデルです。会話は既定のモデルで始まります"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "既定のモデルを選択"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "コネクターを追加"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "コネクターを削除"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "AI モデルを追加"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "モデルを削除"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "実行"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "選択"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "送信"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "改行"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "直前のメッセージ"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "次のフィールド"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ コネクターを追加…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ モデルを追加…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API キー"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "先にコネクターを追加してください。"
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "サーバーに問い合わせ中…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "このモデルで会話を始める"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "モデルを選択"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "既定"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "モデルを検索…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "サーバーが要求する場合"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "開いているノートを閲覧"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "キーを削除"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "サーバーから一覧を取得できませんでした（{error}）。モデル名を入力してください。"

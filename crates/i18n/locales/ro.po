@@ -5617,10 +5617,6 @@ msgid "Server address"
 msgstr "Adresa serverului"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Numele modelului"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistentul îți citește notele și nu le poate modifica. Ce citește ajunge la serverul pe care îl indici aici."
 
@@ -5667,3 +5663,119 @@ msgstr "această fereastră nu are asistent"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Întreabă asistentul"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistent"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Conectori"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Serverele care rulează modelele. Asistentul îți citește notele și nu le poate modifica: ce citește ajunge la serverul modelului cu care vorbește"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modele"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Cele oferite de meniul chatului. O conversație începe cu modelul implicit"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Alege modelul implicit"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Adaugă un conector"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Elimină un conector"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Adaugă un model AI"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Elimină un model"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Execută"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Alege"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Trimite"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Rând nou"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Ultimul mesaj"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Câmpul următor"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Adaugă un conector…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Adaugă un model…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Cheie API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Adaugă mai întâi un conector."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Se interoghează serverul…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Începe conversațiile cu acest model"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Alege un model"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Implicit"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Găsește un model…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Dacă serverul cere una"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Citește nota deschisă"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Elimină cheia"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Serverul nu a dat nicio listă ({error}): scrie numele modelului."

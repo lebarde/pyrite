@@ -235,6 +235,10 @@ pub fn write_new(p: &Path, bytes: &[u8]) -> Result<()> {
     write(p, bytes)
 }
 
+pub fn write_new_secret(p: &Path, bytes: &[u8]) -> Result<()> {
+    write_new(p, bytes)
+}
+
 pub fn create_dir(p: impl AsRef<Path>) -> Result<()> {
     let p = clean(p.as_ref());
     if exists(&p) {

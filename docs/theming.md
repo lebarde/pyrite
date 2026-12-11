@@ -221,7 +221,7 @@ As in CSS, the rule that counts is the one of the look being gone to; a change o
 
 | What | Values |
 |---|---|
-| Property | `all`; `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`; `translate` (a switch's knob); `width` (kept for the size of a panel: nothing uses it yet) |
+| Property | `all`; `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`; `translate` (a switch's knob); `width` (the right panel, sliding in and out and to the chat's width, and the commands over the note: `sidebar.backlinks`) |
 | Duration, delay | a time, at most 10 s; a duration isn't negative; a negative delay starts part of the way |
 | Easing | `linear`, `ease` (the initial one), `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier(x1, y1, x2, y2)`, `x1` and `x2` between 0 and 1 |
 

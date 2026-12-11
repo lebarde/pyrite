@@ -5612,10 +5612,6 @@ msgid "Server address"
 msgstr "Սերվերի հասցե"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Մոդելի անուն"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Օգնականը կարդում է ձեր նշումները և չի կարող փոխել դրանք։ Այն, ինչ կարդում է, ուղարկվում է այստեղ ձեր գրած սերվերին։"
 
@@ -5662,3 +5658,119 @@ msgstr "այս պատուհանում օգնական չկա"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Հարցնել օգնականին"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Օգնական"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Միակցիչներ"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Սերվերները, որոնք աշխատեցնում են մոդելները։ Օգնականը կարդում է ձեր նշումները և չի կարող փոխել դրանք. այն, ինչ կարդում է, ուղարկվում է այն մոդելի սերվերին, որի հետ խոսում է"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Մոդելներ"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Այն մոդելները, որոնք առաջարկում է զրույցի ընտրացանկը։ Զրույցը սկսվում է լռելյայն մոդելով"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Ընտրել լռելյայն մոդելը"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Ավելացնել միակցիչ"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Հեռացնել միակցիչ"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Ավելացնել ԱԲ մոդել"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Հեռացնել մոդել"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Կատարել"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Ընտրել"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Ուղարկել"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Նոր տող"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Վերջին հաղորդագրությունը"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Հաջորդ դաշտ"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Ավելացնել միակցիչ…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Ավելացնել մոդել…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API բանալի"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Նախ ավելացրեք միակցիչ։"
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Հարցում սերվերին…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Զրույցները սկսել այս մոդելով"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Ընտրել մոդել"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Լռելյայն"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Գտնել մոդել…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Եթե սերվերը պահանջում է"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Կարդում է բաց նշումը"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Հեռացնել բանալին"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Սերվերը ցանկ չտվեց ({error}). մուտքագրեք մոդելի անունը։"

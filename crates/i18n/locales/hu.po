@@ -5613,10 +5613,6 @@ msgid "Server address"
 msgstr "Kiszolgáló címe"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Modell neve"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Az asszisztens olvassa a jegyzeteidet, de nem módosíthatja őket. Amit elolvas, az itt megadott kiszolgálóra kerül."
 
@@ -5663,3 +5659,119 @@ msgstr "ebben az ablakban nincs asszisztens"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Kérdezd az asszisztenst"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asszisztens"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Összekötők"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "A modelleket futtató kiszolgálók. Az asszisztens olvassa a jegyzeteidet, de nem módosíthatja őket: amit elolvas, annak a modellnek a kiszolgálójára kerül, amellyel beszél"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modellek"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Amelyeket a csevegés menüje felkínál. A beszélgetés az alapértelmezettel kezdődik"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Alapértelmezett modell kiválasztása"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Összekötő hozzáadása"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Összekötő eltávolítása"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "MI-modell hozzáadása"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Modell eltávolítása"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Futtatás"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Kiválasztás"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Küldés"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Új sor"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Utolsó üzenet"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Következő mező"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Összekötő hozzáadása…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Modell hozzáadása…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API-kulcs"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Előbb adj hozzá egy összekötőt."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Kiszolgáló lekérdezése…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Beszélgetések kezdése ezzel a modellel"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Modell választása"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Alapértelmezett"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Modell keresése…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Ha a kiszolgáló kéri"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Elolvassa a megnyitott jegyzetet"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Kulcs eltávolítása"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "A kiszolgáló nem adott listát ({error}): írd be a modell nevét."

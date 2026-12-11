@@ -74,8 +74,6 @@ pub enum Dialog {
     Download,
     /// A file of the computer, in the system's file dialog (its `path`).
     OpenFile,
-    /// The chat's model, in the chat.
-    ChatModel,
 }
 
 /// A list the window picks from ([`Shows::Picks`]).
@@ -109,6 +107,8 @@ pub enum List {
     Colors,
     /// The apps that act on a selected text (`apps`, [`crate::Session::text_apps`]).
     TextApps,
+    /// The chat's models (`models`).
+    Models,
 }
 
 impl List {
@@ -129,6 +129,7 @@ impl List {
             List::Plugins => "plugins",
             List::Colors => "colors",
             List::TextApps => "apps",
+            List::Models => "models",
         }
     }
 }

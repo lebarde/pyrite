@@ -5616,10 +5616,6 @@ msgid "Server address"
 msgstr "Servera adrese"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Modeļa nosaukums"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistents lasa jūsu piezīmes, bet nevar tās mainīt. Tas, ko asistents izlasa, tiek nosūtīts uz šeit norādīto serveri."
 
@@ -5666,3 +5662,119 @@ msgstr "šajā logā nav asistenta"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Jautāt asistentam"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistents"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Savienotāji"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Serveri, kuros darbojas modeļi. Asistents lasa jūsu piezīmes, bet nevar tās mainīt: tas, ko asistents izlasa, tiek nosūtīts uz tā modeļa serveri, ar kuru asistents sarunājas"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modeļi"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Tie, ko piedāvā tērzēšanas izvēlne. Saruna sākas ar noklusējuma modeli"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Izvēlēties noklusējuma modeli"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Pievienot savienotāju"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Noņemt savienotāju"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Pievienot MI modeli"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Noņemt modeli"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Izpildīt"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Izvēlēties"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Sūtīt"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Jauna rinda"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Pēdējā ziņa"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Nākamais lauks"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Pievienot savienotāju…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Pievienot modeli…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API atslēga"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Vispirms pievienojiet savienotāju."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Vaicā serverim…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Sākt sarunas ar šo modeli"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Izvēlēties modeli"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Noklusējums"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Meklēt modeli…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Ja serveris to pieprasa"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Lasa atvērto piezīmi"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Noņemt atslēgu"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Serveris nesniedza sarakstu ({error}): ievadiet modeļa nosaukumu."

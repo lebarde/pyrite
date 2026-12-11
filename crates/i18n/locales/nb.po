@@ -5607,10 +5607,6 @@ msgid "Server address"
 msgstr "Serveradresse"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Modellnavn"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Assistenten leser notatene dine og kan ikke endre dem. Det den leser, sendes til serveren du oppgir her."
 
@@ -5657,3 +5653,119 @@ msgstr "dette vinduet har ingen assistent"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Spør assistenten"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Assistent"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Koblinger"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Serverne som kjører modellene. Assistenten leser notatene dine og kan ikke endre dem: det den leser, sendes til serveren til modellen den snakker med"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modeller"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "De som finnes i chattens meny. En samtale begynner med standardmodellen"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Velg standardmodell"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Legg til en kobling"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Fjern en kobling"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Legg til en KI-modell"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Fjern en modell"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Kjør"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Velg"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Send"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Ny linje"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Siste melding"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Neste felt"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Legg til en kobling…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Legg til en modell…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API-nøkkel"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Legg til en kobling først."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Spør serveren…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Begynn samtaler med denne modellen"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Velg en modell"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Standard"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Finn en modell…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Hvis serveren krever en"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Leser det åpne notatet"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Fjern nøkkelen"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Serveren ga ingen liste ({error}): skriv navnet på modellen."

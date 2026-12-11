@@ -51,6 +51,8 @@ fn choice(
 ///   with `{}`;
 /// - `actions`: no value, a button for each of `actions` (`label`, `command`, `enabled`; `confirm`:
 ///   what the button says after a first click, which only arms it: a second one runs it);
+/// - `connectors`, `models`: the assistant's ([`crate::chat`]), as `connectors` and `models` list
+///   them, changed with the `chat.*` commands;
 /// - `hotkeys`: no value: the list of [`Session::hotkeys`], changed with `hotkeys.set`.
 ///
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
@@ -312,6 +314,15 @@ pub fn describe(s: &Session) -> Value {
             {"id": "quickFontSize", "label": "Quick font size adjustment", "doc": "Ctrl+wheel, or two fingers pinched, over a note change its text's size", "kind": "toggle", "value": a.quick_font_size, "command": "appearance.toggleQuickFontSize", "param": "value"},
         ]},
     ]});
+    // The assistant's connectors and models, where the window has one.
+    if s.chat.available
+        && let Some(sections) = description.pointer_mut("/sections").and_then(Value::as_array_mut)
+    {
+        sections.push(json!({"id": "assistant", "label": "Assistant", "settings": [
+            {"id": crate::cmd::chat::CONNECTORS, "label": "Connectors", "doc": "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with", "kind": "connectors", "connectors": s.chat.connectors(), "command": "chat.setConnector"},
+            {"id": crate::cmd::chat::MODELS, "label": "Models", "doc": "Those the chat's menu offers. A conversation begins with the default one", "kind": "models", "models": s.chat.models(), "connectors": s.chat.connectors(), "command": "chat.setModel"},
+        ]}));
+    }
     // The attachments' folder, under the choice that needs one: a subfolder's name, or a folder.
     let attachment_row = match attachment_location {
         AttachmentLocation::Subfolder => Some((

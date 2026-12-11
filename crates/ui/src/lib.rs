@@ -50,6 +50,7 @@ pub mod media;
 pub mod menu;
 pub mod mermaid;
 mod mirror;
+pub mod models;
 mod navbar;
 pub mod panels;
 pub mod params;
@@ -186,9 +187,17 @@ pub struct App {
     pub recorder: Option<Box<dyn record::Recorder>>,
     /// Reaches a model for the chat's assistant, when the window has one.
     pub connect: Option<chat::Connect>,
+    /// Asks a server which models it has, when the window can.
+    pub offered: Option<models::Offered>,
     pub chat: chat::ChatPane,
+    /// The right panel's view chosen over the commands.
+    switched: Option<Ask>,
     /// The right panel is wide, for the chat to be talked with ([`dock`]).
     wide: bool,
+    /// Times the right panel took its place without sliding to it.
+    side_jumps: u32,
+    /// How far the commands have slid in: 0 to 1.
+    slid: f32,
     /// The room between the window's bars, its side panels included.
     side_room: egui::Rect,
     /// The picture of the video playing (`embed.video`).
@@ -342,8 +351,12 @@ impl App {
             player: None,
             recorder: None,
             connect: None,
+            offered: None,
             chat: chat::ChatPane::default(),
+            switched: None,
             wide: false,
+            side_jumps: 0,
+            slid: 1.0,
             side_room: egui::Rect::NOTHING,
             video_texture: None,
             remote_count: remote::RemoteCount::default(),
@@ -629,10 +642,6 @@ impl App {
                     self.rename = Some(Rename::new(&from));
                 }
             }
-            Dialog::ChatModel => {
-                self.run("workspace.showChat", json!({}));
-                self.chat.ask_model(&self.session);
-            }
             // A dictionary to download: the dialog says what it means first.
             Dialog::Download => self.ask_download(),
             // A file of the computer: the system's dialog, on its own thread.
@@ -756,6 +765,7 @@ impl App {
             List::Plugins => "Turn a core plugin on or off…",
             List::Colors => "Choose a colour…",
             List::TextApps => "Choose an app…",
+            List::Models => "Find a model…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",

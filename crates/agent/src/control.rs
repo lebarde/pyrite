@@ -18,26 +18,8 @@ use serde_json::{Value, json};
 pub const MAX_LINE: usize = 1024 * 1024;
 pub const AUTH_DEADLINE: Duration = Duration::from_secs(30);
 
-/// The profile folder: `PYRITE_PROFILE_DIR`, else the platform's settings folder.
-pub fn profile_dir() -> Option<PathBuf> {
-    if let Some(d) = std::env::var_os("PYRITE_PROFILE_DIR") {
-        return Some(PathBuf::from(d));
-    }
-    if cfg!(target_os = "windows") {
-        return std::env::var_os("APPDATA").map(|a| PathBuf::from(a).join("Pyrite"));
-    }
-    let home = std::env::var_os("HOME").map(PathBuf::from);
-    if cfg!(target_os = "macos") {
-        return home.map(|h| h.join("Library/Application Support/Pyrite"));
-    }
-    std::env::var_os("XDG_CONFIG_HOME")
-        .map(PathBuf::from)
-        .or_else(|| home.map(|h| h.join(".config")))
-        .map(|c| c.join("pyrite"))
-}
-
 pub fn key_path(port: u16) -> Option<PathBuf> {
-    profile_dir().map(|d| d.join(format!("control-key.local-{port}")))
+    pyrite_engine::io::profile_dir().map(|d| d.join(format!("control-key.local-{port}")))
 }
 
 /// What the session tells of a control channel on `port` (`tools.agentControl`): the port and

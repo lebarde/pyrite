@@ -133,7 +133,7 @@ fn a_question_waits_for_a_model() {
     press(&mut h, Key::Enter);
     assert_eq!(h.state().session.workspace.right_view, RightView::Chat);
     assert_eq!(h.state().chat.draft(), "when is the spring concert?");
-    assert!(h.query_by_label("Server address").is_some(), "the model is asked for");
+    assert!(h.query_by_label("Add a Connector").is_some(), "one is asked for");
 }
 
 #[test]
@@ -186,6 +186,30 @@ fn a_name_clicked_goes_there() {
     click(&mut h, commands);
     h.run();
     assert!(h.state().palette.as_ref().is_some_and(|p| p.docked));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The panel's buttons stay in reach over the commands (owner's request).
+#[test]
+fn the_panels_buttons_work_over_the_commands() {
+    let (dir, mut h) = window("buttons", vec![]);
+    press(&mut h, Key::Escape);
+    let buttons = ["Show Backlinks", "Show Outline", "Show Chat"];
+    for view in [RightView::Outline, RightView::Backlinks] {
+        open_commands(&mut h);
+        for label in buttons {
+            assert!(h.query_all_by_label(label).count() > 0, "{label}");
+        }
+        let label = if view == RightView::Outline { "Show Outline" } else { "Show Backlinks" };
+        let place = h.get_all_by_label(label).last().unwrap().rect().center();
+        let field = h.get_all_by_role(egui::accesskit::Role::TextInput).last().unwrap().rect();
+        assert!(place.x > field.left() && place.y < field.top(), "over the field");
+        h.get_all_by_label(label).last().unwrap().click();
+        h.run_steps(4);
+        assert!(h.state().palette.is_none());
+        let w = h.state().session.workspace;
+        assert!(w.right_sidebar && w.right_view == view, "{w:?}");
+    }
     std::fs::remove_dir_all(dir).unwrap();
 }
 

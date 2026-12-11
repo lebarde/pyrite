@@ -7,6 +7,7 @@ use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
 use pyrite_engine::Session;
+use pyrite_engine::chat::{Key, Server};
 use pyrite_engine::model::Document;
 use pyrite_engine::window::{self, WindowState};
 use pyrite_harness_rig::RigAgent;
@@ -195,8 +196,15 @@ fn main() -> ExitCode {
             }
             app.connect = Some(Box::new(|model, ctx| {
                 let ctx = ctx.clone();
-                // No key: a model at home. (A hosted one's waits for a safe place to keep it.)
-                Box::new(RigAgent::open_ai(&model.address, "none", &model.model, move || ctx.request_repaint()))
+                let Server { address, key } = &model.server;
+                // Without a key, a word: some servers want one, whatever it is.
+                let key = key.as_ref().map_or("none", Key::reveal);
+                Box::new(RigAgent::open_ai(address, key, &model.name, move || ctx.request_repaint()))
+            }));
+            app.offered = Some(Box::new(|server, ctx| {
+                let ctx = ctx.clone();
+                let key = server.key.as_ref().map(Key::reveal);
+                pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
             app.clipboard_html = Some(clipboard_html);
             app.copy_html = Some(copy_html);

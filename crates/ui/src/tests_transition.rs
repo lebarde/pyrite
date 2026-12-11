@@ -197,6 +197,57 @@ fn the_left_panel_slides() {
     }
 }
 
+/// The right panel slides in, to the chat's width, and out; dragged by its edge, it follows the
+/// pointer at once.
+#[test]
+fn the_right_panel_slides() {
+    let mut s = note();
+    s.vault_root = Some(std::env::temp_dir());
+    s.run("workspace.toggleRightSidebar", &json!({"value": false})).unwrap();
+    let mut h = harness(s);
+    h.state_mut().connect = Some(Box::new(|_, _| Box::new(pyrite_harness::testing::Script::default())));
+    h.run();
+    let right = |h: &Harness<'_, App>| h.state().editor.view_rect.unwrap().right();
+    let steps = [
+        ("workspace.showOutline", json!({})),
+        ("workspace.showChat", json!({})),
+        ("workspace.showOutline", json!({})),
+        ("workspace.toggleRightSidebar", json!({"value": false})),
+    ];
+    for (id, params) in steps {
+        let from = right(&h);
+        h.state_mut().run(id, params);
+        let mut seen = Vec::new();
+        h.step();
+        while !at_rest(&h) && seen.len() < 60 {
+            seen.push(right(&h));
+            h.step();
+        }
+        let to = right(&h);
+        assert!((from - to).abs() > 90.0, "{id}: {from} then {to}");
+        let between = seen.iter().filter(|x| **x > from.min(to) + 1.0 && **x < from.max(to) - 1.0).count();
+        assert!(between >= 3, "{id}: {from} to {to}: {seen:?}");
+        let goes_one_way = seen.windows(2).all(|w| (w[1] - w[0]) * (to - from) >= -0.1);
+        assert!(goes_one_way, "{id}: {from} to {to}: {seen:?}");
+    }
+    h.state_mut().run("workspace.showOutline", json!({}));
+    h.run();
+    // Its edge, where the pointer says so.
+    let before = right(&h);
+    let edge = (500..900).map(|x| egui::pos2(x as f32, 300.0)).find(|at| {
+        h.hover_at(*at);
+        h.step();
+        h.output().platform_output.cursor_icon == egui::CursorIcon::ResizeColumn
+    });
+    let edge = edge.expect("an edge to drag");
+    let (button, modifiers) = (egui::PointerButton::Primary, egui::Modifiers::NONE);
+    h.event(egui::Event::PointerButton { pos: edge, button, pressed: true, modifiers });
+    h.step();
+    h.hover_at(edge - egui::vec2(100.0, 0.0));
+    h.run_steps(2);
+    assert!((before - right(&h) - 100.0).abs() < 10.0, "{before} then {}", right(&h));
+}
+
 /// A row of the explorer is known by its note: the list changing above it (a folder opened)
 /// doesn't make it look chosen anew, nor another row look left.
 #[test]

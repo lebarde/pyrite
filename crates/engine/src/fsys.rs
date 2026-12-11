@@ -44,7 +44,20 @@ mod native {
 
     /// Write a new file, and see it on the disk: a file already there is an error.
     pub fn write_new(p: &Path, bytes: &[u8]) -> std::io::Result<()> {
-        let mut f = OpenOptions::new().write(true).create_new(true).open(p)?;
+        write_with(OpenOptions::new().write(true).create_new(true), p, bytes)
+    }
+
+    /// [`write_new`], for its owner's eyes only (on Unix).
+    pub fn write_new_secret(p: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        let mut options = OpenOptions::new();
+        options.write(true).create_new(true);
+        #[cfg(unix)]
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        write_with(&options, p, bytes)
+    }
+
+    fn write_with(options: &OpenOptions, p: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        let mut f = options.open(p)?;
         f.write_all(bytes)?;
         f.sync_all()
     }

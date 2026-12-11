@@ -16,10 +16,10 @@ rig-core = { version = "=0.47.2", default-features = false }
 futures = { version = "0.3", default-features = false, features = ["std", "executor"] }
 # The same HTTP client as the dictionaries'.
 ureq = "3"
+serde_json = { workspace = true }
 
 [dev-dependencies]
 pyrite-harness = { workspace = true, features = ["testing"] }
-serde_json = { workspace = true }
 
 [lints]
 workspace = true

@@ -5609,10 +5609,6 @@ msgid "Server address"
 msgstr "Sunucu adresi"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Model adı"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistan notlarınızı okur ama değiştiremez. Okudukları, burada belirttiğiniz sunucuya gönderilir."
 
@@ -5659,3 +5655,119 @@ msgstr "bu pencerede asistan yok"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Asistana sor"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistan"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Bağlayıcılar"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Modelleri çalıştıran sunucular. Asistan notlarınızı okur ama değiştiremez: okudukları, konuştuğu modelin sunucusuna gönderilir"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modeller"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Sohbet menüsünde sunulanlar. Konuşmalar varsayılan modelle başlar"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Varsayılan modeli seç"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Bağlayıcı ekle"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Bağlayıcı kaldır"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Yapay zekâ modeli ekle"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Model kaldır"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Çalıştır"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Seç"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Gönder"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Yeni satır"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Son mesaj"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Sonraki alan"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Bağlayıcı ekle…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Model ekle…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API anahtarı"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Önce bir bağlayıcı ekleyin."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Sunucuya soruluyor…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Konuşmalara bu modelle başla"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Model seç"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Varsayılan"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Model bul…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Sunucu istiyorsa"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Açık notu okur"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Anahtarı kaldır"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Sunucu liste vermedi ({error}): modelin adını yazın."

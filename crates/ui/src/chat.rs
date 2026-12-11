@@ -19,6 +19,7 @@ use crate::App;
 use crate::dock::{Mode, modes};
 use crate::editor::{Action, Editor, View};
 use crate::look::{Look, color};
+use crate::models::Act;
 use crate::panels::{hint, icon_button};
 use crate::shell::{Ask, BACKLINKS};
 
@@ -28,9 +29,10 @@ const CHAT_TAB: u64 = u64::MAX - 1;
 const FIELD_ROWS: usize = 3;
 /// Characters of a search, or of an error, shown in the conversation.
 const MAX_SHOWN: usize = 300;
-/// An address, as an example of what the field wants.
-const EXAMPLE_ADDRESS: &str = "http://127.0.0.1:11434/v1";
-const EXAMPLE_MODEL: &str = "gemma4:12b";
+/// The width of the models' menu.
+const MENU_WIDTH: f32 = 340.0;
+/// The id of the field.
+const FIELD: &str = "chat-field";
 
 /// Reaches a model; it asks the window for a frame each time something comes.
 pub type Connect = Box<dyn Fn(&Model, &egui::Context) -> Box<dyn Agent>>;
@@ -41,10 +43,8 @@ pub struct ChatPane {
     talk: Option<Talk>,
     /// What the person is writing.
     draft: String,
-    /// The model being chosen.
-    choosing: Option<Model>,
-    /// The model the window last talked with.
-    known: Option<Model>,
+    /// The models' menu opens at the next frame.
+    choosing: bool,
     /// The field takes the keyboard at the next frame.
     focus: bool,
     /// What it wants of its place in the window.
@@ -73,7 +73,7 @@ impl App {
         s.chat.available = self.connect.is_some();
         let requests = s.take_chat_requests();
         let Some(connect) = &self.connect else { return };
-        let Some(model) = s.chat.model.clone() else { return };
+        let Some(model) = s.chat.model() else { return };
         let pane = &mut self.chat;
         if !pane.talk.as_ref().is_some_and(|t| t.model == model && t.vault == s.vault_root) {
             let mut assistant = pyrite_assistant::reader(connect(&model, ctx));
@@ -95,6 +95,7 @@ impl App {
         }
         talk.assistant.tick(s);
         s.chat.busy = talk.assistant.busy();
+        s.chat.begun = !talk.assistant.records().is_empty();
     }
 }
 
@@ -102,6 +103,11 @@ impl ChatPane {
     /// Put the caret in the field at the next frame.
     pub fn focus(&mut self) {
         self.focus = true;
+    }
+
+    /// Whether the field has the keyboard.
+    pub(crate) fn has_keyboard(&self, ctx: &egui::Context) -> bool {
+        ctx.memory(|m| m.has_focus(egui::Id::new(FIELD)))
     }
 
     /// Add to what the person is writing.
@@ -149,75 +155,106 @@ impl ChatPane {
             hint(ui, look, BACKLINKS, "this window has no assistant");
             return None;
         }
-        // Chosen meanwhile, here or by an agent: the form has no more use.
-        if self.known != s.chat.model {
-            self.known = s.chat.model.clone();
-            self.focus |= self.choosing.take().is_some();
-        }
         if s.vault_root.is_none() {
             hint(ui, look, BACKLINKS, "Open a vault");
             return None;
         }
-        if s.chat.model.is_none() && self.choosing.is_none() {
-            self.choosing = Some(Model::default());
+        if s.chat.models().is_empty() && self.records().is_empty() {
+            return self.welcome(ui, look, s);
         }
-        if let Some(model) = self.choosing.take() {
-            return self.choose(ui, look, s, model);
-        }
+        // A panel within one that slides would show past its edge.
+        let room = ui.clip_rect();
         let mut ask = None;
         crate::frame::panel(egui::Panel::bottom("chat-foot")).frame(egui::Frame::NONE).show(ui, |ui| {
+            ui.shrink_clip_rect(room);
             crate::mirror::from_right(ui, crate::mirror::window(), |ui| ask = self.foot(ui, look, s));
         });
         let records = self.talk.as_ref().map_or(&[][..], |t| t.assistant.records());
         self.page.show(ui, look, s, records).or(ask)
     }
 
-    /// The model's form: its server, its name.
-    fn choose(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, mut model: Model) -> Option<Ask> {
-        let mut field = |ui: &mut egui::Ui, label: &str, text: &mut String, example: &str| {
-            ui.label(label);
-            let edit = egui::TextEdit::singleline(text).hint_text(example);
-            let r = boxed(ui, look, egui::Id::new(("chat-model", example)), edit);
-            ui.add_space(6.0);
-            if std::mem::take(&mut self.focus) {
-                r.request_focus();
-            }
-            if r.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
-                self.asked = Some(ChatAsk::Leave);
-            }
-            r.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))
-        };
-        let mut save = field(ui, tr("Server address"), &mut model.address, EXAMPLE_ADDRESS);
-        save |= field(ui, tr("Model name"), &mut model.model, EXAMPLE_MODEL);
+    /// Before there is a model: what the assistant is, and where to set one.
+    fn welcome(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
         hint(
             ui,
             look,
             BACKLINKS,
             "The assistant reads your notes and can't change them. What it reads goes to the server you name here.",
         );
-        ui.add_space(6.0);
-        let mut cancel = false;
-        ui.horizontal(|ui| {
-            let act = look.style(&[BACKLINKS, Node::with("item", &["action"])]);
-            let text = |t: &str| egui::RichText::new(t).color(color(act.color));
-            save |= ui.button(text(tr("Save"))).clicked();
-            cancel = s.chat.model.is_some() && ui.button(text(tr("Cancel"))).clicked();
-        });
-        // Saved as it was: there is nothing to do.
-        if cancel || save && s.chat.model.as_ref() == Some(&model) {
-            self.focus = true;
-            return None;
+        ui.add_space(8.0);
+        let id = if s.chat.connectors().is_empty() { "chat.setConnector" } else { "chat.addModel" };
+        let spec = s.registry().get(id)?;
+        let act = look.style(&[BACKLINKS, Node::with("item", &["action"])]);
+        let button = ui.button(egui::RichText::new(tr(spec.label)).color(color(act.color)));
+        // The keyboard comes here: Enter begins, Escape leaves, Tab goes to the commands.
+        if std::mem::take(&mut self.focus) {
+            button.request_focus();
         }
-        let params = json!({"address": model.address, "model": model.model});
-        // A wrong address: the status bar says so, and the form stays.
-        self.choosing = Some(model);
-        save.then_some(Ask::Run("chat.setModel", params))
+        if button.has_focus() {
+            if ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
+                self.asked = Some(ChatAsk::Commands);
+            }
+            if ui.input(|i| i.key_pressed(Key::Escape)) {
+                self.asked = Some(ChatAsk::Leave);
+            }
+        }
+        // What was typed among the commands waits for a model.
+        if !self.draft.is_empty() {
+            ui.add_space(8.0);
+            hint(ui, look, BACKLINKS, &self.draft);
+        }
+        button.clicked().then(|| Ask::Run(spec.id, json!({})))
     }
 
-    /// Ask for the model, in its form.
-    pub fn ask_model(&mut self, s: &Session) {
-        self.choosing = Some(s.chat.model.clone().unwrap_or_default());
-        self.focus = true;
+    /// The model the chat talks with, in a menu of those there are: a click on one uses it now,
+    /// its tick makes it the one conversations begin with. Then the ways to add some, in the
+    /// settings.
+    fn model_menu(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+        let models = s.chat.models();
+        let current = models.iter().find(|m| m.current);
+        let shown = current.map_or_else(|| tr("Choose a model"), |m| m.name.as_str());
+        let button = chooser(ui, look, shown);
+        let popup = egui::Popup::menu(&button).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+        if std::mem::take(&mut self.choosing) {
+            egui::Popup::open_id(ui.ctx(), popup.get_id());
+        }
+        crate::menu::show(popup, |ui| {
+            if !crate::menu::sheets(ui.ctx()) {
+                ui.set_width(MENU_WIDTH);
+            }
+            let mut ask = None;
+            if let Some(act) = crate::models::rows(ui, look, &models, false) {
+                match act {
+                    Act::Use(_) => {
+                        self.focus = true;
+                        ui.close();
+                    }
+                    _ => crate::menu::keep_open(ui.ctx()),
+                }
+                let (id, params) = act.command();
+                ask = Some(Ask::Run(id, params));
+            }
+            if !models.is_empty() {
+                ui.separator();
+            }
+            for id in ["chat.addModel", "chat.setConnector"] {
+                if crate::menu::command(ui, look, s, id, None) {
+                    ask = Some(Ask::Run(id, json!({})));
+                    ui.close();
+                }
+            }
+            ask
+        })
+        .flatten()
+    }
+
+    /// Write the person's last message in the field again, to change it or send it once more.
+    fn recall(&mut self, ctx: &egui::Context) {
+        let said =
+            self.records().iter().rev().find_map(|r| if let Record::User(t) = r { Some(t.clone()) } else { None });
+        let Some(said) = said else { return };
+        caret_to_end(ctx, &said);
+        self.draft = said;
     }
 
     /// The field, and the buttons under it.
@@ -227,9 +264,16 @@ impl ChatPane {
         if s.chat.busy && !matches!(self.records().last(), Some(Record::Assistant(_))) {
             hint(ui, look, BACKLINKS, "Thinking…");
         }
-        let id = egui::Id::new("chat-field");
+        let id = egui::Id::new(FIELD);
         if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
             self.asked = Some(ChatAsk::Commands);
+        }
+        // ↑ in an empty field: the last message again.
+        if self.draft.is_empty()
+            && ui.memory(|m| m.has_focus(id))
+            && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::ArrowUp))
+        {
+            self.recall(ui.ctx());
         }
         // Enter sends; with Shift, a new line. Tab isn't egui's, to go to the next widget.
         let edit = egui::TextEdit::multiline(&mut self.draft)
@@ -243,6 +287,7 @@ impl ChatPane {
         }
         if std::mem::take(&mut self.focus) {
             field.request_focus();
+            caret_to_end(ui.ctx(), &self.draft);
         }
         let enter = field.has_focus() && ui.input(|i| i.modifiers.is_none() && i.key_pressed(Key::Enter));
         ui.add_space(4.0);
@@ -252,11 +297,13 @@ impl ChatPane {
                 icon_button(ui, look, BACKLINKS, spec.icon, tr(spec.label), s.shortcut(spec), None).clicked()
             };
             let send = !s.chat.busy && button("chat.send");
-            if (send || enter)
-                && !self.draft.trim().is_empty()
-                && s.registry().get("chat.send").is_some_and(|c| s.why_off(c).is_none())
-            {
-                ask = Some(Ask::Run("chat.send", json!({"text": std::mem::take(&mut self.draft)})));
+            if (send || enter) && !self.draft.trim().is_empty() {
+                if s.registry().get("chat.send").is_some_and(|c| s.why_off(c).is_none()) {
+                    ask = Some(Ask::Run("chat.send", json!({"text": std::mem::take(&mut self.draft)})));
+                } else if s.chat.model().is_none() {
+                    // Which model, first; what was typed waits.
+                    self.choosing = true;
+                }
             }
             if s.chat.busy && button("chat.stop") {
                 ask = Some(Ask::Run("chat.stop", json!({})));
@@ -264,17 +311,49 @@ impl ChatPane {
             if button("chat.new") {
                 ask = Some(Ask::Run("chat.new", json!({})));
             }
-            if button("chat.setModel") {
-                self.ask_model(s);
-            }
-            if let Some(model) = &s.chat.model {
-                let style = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);
-                let name = egui::RichText::new(&model.model).color(color(style.color)).font(look.font(&style));
-                ui.add(egui::Label::new(name).truncate());
-            }
+            ask = self.model_menu(ui, look, s).or(ask.take());
         });
         ask
     }
+}
+
+/// The caret of the chat's field goes after `text`, what it holds.
+fn caret_to_end(ctx: &egui::Context, text: &str) {
+    let id = egui::Id::new(FIELD);
+    if let Some(mut state) = egui::TextEdit::load_state(ctx, id) {
+        let end = egui::text::CCursor::new(text.chars().count());
+        state.cursor.set_char_range(Some(egui::text::CCursorRange::one(end)));
+        state.store(ctx, id);
+    }
+}
+
+/// A button that opens a list, with what is chosen in it; at most as wide as the room left.
+fn chooser(ui: &mut egui::Ui, look: &mut Look, text: &str) -> egui::Response {
+    const ARROW: f32 = 12.0;
+    let path = |state| [BACKLINKS, Node::with("item", &[]).state(state)];
+    let rest = look.style(&path(0));
+    let inset = crate::look::inset(&rest);
+    let mut job = egui::text::LayoutJob::simple_singleline(text.to_string(), look.font(&rest), color(rest.color));
+    let room = (ui.available_width() - inset.sum().x - ARROW - 4.0).max(0.0);
+    job.wrap = egui::text::TextWrapping::truncate_at_width(room);
+    let name = ui.painter().layout_job(job);
+    let size = name.size() + egui::vec2(ARROW + 4.0, 0.0) + inset.sum();
+    let size = egui::vec2(size.x, size.y.max(look.target(size.y)));
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+    let style = look.style_of(resp.id, &path(if resp.hovered() { State::HOVER } else { 0 }));
+    crate::look::paint_box(ui.painter(), rect, &style);
+    let inside = rect - inset;
+    let rtl = crate::mirror::window();
+    let (at, arrow) = if rtl {
+        (inside.right() - name.size().x, inside.left() + ARROW / 2.0)
+    } else {
+        (inside.left(), inside.right() - ARROW / 2.0)
+    };
+    ui.painter().galley(egui::pos2(at, rect.center().y - name.size().y / 2.0), name, color(style.color));
+    let arrow = egui::Rect::from_center_size(egui::pos2(arrow, rect.center().y), egui::Vec2::splat(ARROW));
+    crate::icons::paint("chevron-down", ui.painter(), arrow, color(style.color));
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, text));
+    resp.on_hover_text(tr("Set the Chat's Model"))
 }
 
 /// A field in the theme's box.
@@ -391,6 +470,7 @@ fn said_of(call: &Call) -> Option<String> {
             fill(tr("Reads {note}"), &[("note", &note)])
         }
         "search" => fill(tr("Searches for “{words}”"), &[("words", &literal(text("query")))]),
+        "open_note" => tr("Reads the open note").to_string(),
         "list_notes" => tr("Lists the notes").to_string(),
         _ => return None,
     })

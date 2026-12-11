@@ -24,10 +24,51 @@ pub(crate) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Ha
     let mut h = harness(s);
     h.state_mut().connect = Some(Box::new(move |_, _| Box::new(Script::new(replies.clone()))));
     h.run();
-    h.state_mut().run("chat.setModel", json!({"address": "http://127.0.0.1:1/v1", "model": "test"}));
+    connect(&mut h, "Home", &["test"]);
     h.state_mut().run("workspace.showChat", json!({}));
     h.run();
     (dir, h)
+}
+
+/// Add a connector with these models.
+fn connect(h: &mut Harness<'static, App>, connector: &str, models: &[&str]) {
+    h.state_mut().run("chat.setConnector", json!({"name": connector, "address": "http://127.0.0.1:1/v1"}));
+    for model in models {
+        h.state_mut().run("chat.addModel", json!({"model": format!("{connector}/{model}")}));
+    }
+    h.run();
+}
+
+fn labelled(h: &mut Harness<'static, App>, label: &str) {
+    let at = h.get_all_by_label(label).last().unwrap_or_else(|| panic!("{label}")).rect().center();
+    h.hover_at(at);
+    settle(h);
+    for pressed in [true, false] {
+        let (button, modifiers) = (egui::PointerButton::Primary, egui::Modifiers::NONE);
+        h.event(egui::Event::PointerButton { pos: at, button, pressed, modifiers });
+    }
+    settle(h);
+}
+
+/// A few frames. (A field's caret that blinks asks for more without end.)
+fn settle(h: &mut Harness<'static, App>) {
+    h.run_steps(4);
+}
+
+/// The rows of models on the screen: each one's name, whether it is the current one, whether it
+/// is the default one.
+fn rows(h: &Harness<'static, App>) -> Vec<(String, bool, bool)> {
+    let chat = &h.state().session.chat;
+    let toggled = |label: &str| {
+        let node = h.query_all_by_label(label).last()?;
+        Some(egui_kittest::kittest::NodeT::accesskit_node(&node).toggled() == Some(egui::accesskit::Toggled::True))
+    };
+    let row = |m: pyrite_engine::chat::ModelRow| {
+        let default = toggled(&crate::models::tick_name(&m.model))?;
+        // (The button that opens the menu holds the name too.)
+        Some((m.model, toggled(&m.name)?, default))
+    };
+    chat.models().into_iter().filter_map(row).collect()
 }
 
 fn say(h: &mut Harness<'static, App>, text: &str) {
@@ -77,7 +118,8 @@ fn another_model_goes_on_and_a_new_conversation_forgets() {
     let (dir, mut h) = window("model", vec![says("Hello.")]);
     say(&mut h, "hello");
     assert_eq!(h.state().chat.records().len(), 2);
-    h.state_mut().run("chat.setModel", json!({"address": "http://127.0.0.1:2/v1", "model": "other"}));
+    connect(&mut h, "Cloud", &["other"]);
+    h.state_mut().run("chat.setModel", json!({"model": "Cloud/other"}));
     h.run();
     assert_eq!(h.state().chat.records().len(), 2, "kept");
     say(&mut h, "and now");
@@ -101,33 +143,166 @@ fn another_vault_begins_another_conversation() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// The form asks for the model first, and keeps what is typed when the address is wrong.
+/// From nothing to a model: the chat leads to the settings, whose form adds a connector, then
+/// one of the models its server has.
 #[test]
-fn the_model_is_asked_for_first() {
+fn the_first_model_is_set_in_the_settings() {
     let mut s = Session::new(Document::new());
     s.vault_root = Some(std::env::temp_dir());
-    s.run("workspace.showBacklinks", &json!({})).unwrap();
     let mut h = harness(s);
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(Script::default())));
-    h.run();
+    h.state_mut().offered = Some(Box::new(|server, _| {
+        assert_eq!(server.key.as_ref().map(pyrite_engine::chat::Key::reveal), Some("sk-1"));
+        let (say, heard) = std::sync::mpsc::channel();
+        say.send(Ok(vec!["big".into(), "small".into()])).unwrap();
+        heard
+    }));
+    settle(&mut h);
     h.state_mut().run("workspace.showChat", json!({}));
-    h.run();
-    let field = |h: &mut Harness<'static, App>, n: usize, text: &str| {
-        let fields: Vec<_> = h.get_all_by_role(egui::accesskit::Role::TextInput).collect();
-        let all = fields.len();
-        fields[all - 2 + n].type_text(text);
-        h.run();
+    settle(&mut h);
+    labelled(&mut h, "Add a Connector");
+    assert!(h.state().settings.is_some());
+    let write = |h: &mut Harness<'static, App>, field: &str, text: &str| {
+        labelled(h, field);
+        h.event(egui::Event::Text(text.into()));
+        settle(h);
     };
-    field(&mut h, 1, "test");
-    field(&mut h, 0, "nowhere");
+    write(&mut h, "Server address", "nowhere");
     h.get_by_label("Save").click();
-    h.run();
-    assert_eq!(h.state().session.chat.model, None);
-    assert!(h.query_by_label("Save").is_some(), "the form stays");
-    h.state_mut().run("chat.setModel", json!({"address": "http://127.0.0.1:1", "model": "test"}));
-    h.run();
-    assert!(h.query_by_label("Save").is_none());
-    assert!(h.query_by_label("test").is_some(), "the model's name shows");
+    settle(&mut h);
+    assert!(h.state().session.chat.connectors().is_empty());
+    assert!(h.query_all_by_label("Server address").count() > 0, "the form stays");
+    // A server people use fills it.
+    labelled(&mut h, "Ollama");
+    write(&mut h, "API key", "sk-1");
+    h.get_by_label("Save").click();
+    settle(&mut h);
+    let connectors = h.state().session.chat.connectors();
+    assert_eq!((connectors[0].name.as_str(), connectors[0].key), ("Ollama", true));
+    assert!(h.query_all_by_label("Server address").count() == 0, "the form closes");
+    // Its models are offered at once; Enter takes the one found.
+    h.event(egui::Event::Text("SMA".into()));
+    settle(&mut h);
+    assert!(h.query_by_label("small").is_some() && h.query_by_label("big").is_none());
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(h.state().session.chat.model().map(|m| m.name).as_deref(), Some("small"));
+    // The next one: one the server doesn't name can be typed.
+    h.event(egui::Event::Text("other".into()));
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(h.state().session.chat.models()[1].model, "Ollama/other");
+}
+
+/// The owner's rule: the chat's menu is a shortcut to the settings. Whatever is set, both offer
+/// the same models, with the same one in use and the same default one, and the same ways to add.
+#[test]
+fn the_settings_and_the_chats_menu_offer_the_same() {
+    let (dir, mut h) = window("same", vec![]);
+    connect(&mut h, "Cloud", &["big", "a/b"]);
+    let expected = |h: &Harness<'static, App>| -> Vec<_> {
+        h.state().session.chat.models().into_iter().map(|m| (m.model, m.current, m.default)).collect()
+    };
+    let steps = [
+        ("chat.setModel", json!({"model": "Cloud/big"})),
+        ("chat.setDefaultModel", json!({"model": "Home/test"})),
+        ("chat.new", json!({})),
+        ("chat.removeModel", json!({"model": "Cloud/big"})),
+        ("chat.setDefaultModel", json!({"model": ""})),
+        ("chat.addModel", json!({"model": "Home/new"})),
+    ];
+    for (id, params) in steps {
+        h.state_mut().run(id, params);
+        h.state_mut().run("workspace.showChat", json!({}));
+        settle(&mut h);
+        let current = h.state().session.chat.models().into_iter().find(|m| m.current);
+        labelled(&mut h, current.as_ref().map_or("Choose a model", |m| &m.name));
+        let menu = rows(&h);
+        let ways =
+            |h: &Harness<'static, App>| ["Add an AI Model", "Add a Connector"].map(|l| h.query_by_label(l).is_some());
+        assert_eq!(ways(&h), [true, true], "{id}");
+        h.key_press(Key::Escape);
+        settle(&mut h);
+        assert!(rows(&h).is_empty(), "{id}: the menu closes");
+        // Its two ways lead to the settings, which have the same rows.
+        for way in ["chat.addModel", "chat.setConnector"] {
+            h.state_mut().run(way, json!({}));
+            settle(&mut h);
+            assert!(h.state().settings.is_some(), "{way}");
+            assert_eq!(rows(&h), menu, "{id}, {way}");
+            h.key_press(Key::Escape);
+            settle(&mut h);
+        }
+        assert_eq!(menu, expected(&h), "{id}");
+    }
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn the_menu_changes_the_model_and_the_default_one() {
+    let (dir, mut h) = window("menu", vec![]);
+    connect(&mut h, "Cloud", &["big"]);
+    let state = |h: &Harness<'static, App>| {
+        let models = h.state().session.chat.models();
+        let of = |f: fn(&pyrite_engine::chat::ModelRow) -> bool| models.iter().find(|m| f(m)).map(|m| m.name.clone());
+        (of(|m| m.current), of(|m| m.default))
+    };
+    assert_eq!(state(&h), (None, None));
+    // Enter asks which model first; the message waits.
+    h.event(egui::Event::Text("hello".into()));
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(h.state().chat.draft(), "hello");
+    labelled(&mut h, "big");
+    assert_eq!(state(&h), (Some("big".into()), None));
+    assert!(rows(&h).is_empty(), "the menu closes");
+    h.event(egui::Event::Text("!".into()));
+    settle(&mut h);
+    assert_eq!(h.state().chat.draft(), "hello!", "and one goes on writing");
+    labelled(&mut h, "big");
+    labelled(&mut h, "Default: Home/test");
+    assert_eq!(state(&h), (Some("big".into()), Some("test".into())));
+    assert_eq!(rows(&h).len(), 2, "a tick leaves the menu open");
+    labelled(&mut h, "Default: Home/test");
+    assert_eq!(state(&h).1, None, "clicked again, there is none");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn the_up_key_brings_the_last_message_back() {
+    let (dir, mut h) = window("recall", vec![says("Hello.")]);
+    say(&mut h, "hello");
+    h.key_press(Key::ArrowUp);
+    settle(&mut h);
+    h.event(egui::Event::Text("!".into()));
+    settle(&mut h);
+    assert_eq!(h.state().chat.draft(), "hello!");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The status bar's keys are those of the field that has the keyboard.
+#[test]
+fn the_keys_shown_are_the_fields() {
+    let (dir, mut h) = window("keys", vec![]);
+    let keys = |h: &Harness<'static, App>| -> Vec<&str> {
+        pyrite_engine::hints::hints(&h.state().session).into_iter().map(|h| h.label).collect()
+    };
+    assert!(keys(&h).contains(&"Send"), "{:?}", keys(&h));
+    h.key_press(Key::Tab);
+    settle(&mut h);
+    assert_eq!(keys(&h), ["Run", "Chat", "Close"]);
+    h.event(egui::Event::Text("set the default model".into()));
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(keys(&h), ["Choose", "Close"]);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert!(h.state().session.chat.models()[0].default, "chosen in the list");
+    assert!(!keys(&h).contains(&"Choose") && !keys(&h).contains(&"Send"));
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 #[test]
@@ -154,22 +329,5 @@ fn a_picture_from_the_internet_never_loads_in_the_chat() {
     say(&mut h, "hello");
     assert!(h.state().chat.lines().len() > 1, "the answer shows");
     assert_eq!(h.state().chat.pictures_fetched(), 0);
-    std::fs::remove_dir_all(dir).unwrap();
-}
-
-/// From the palette, the model is chosen in the chat's own form.
-#[test]
-fn the_palette_opens_the_models_form() {
-    let (dir, mut h) = window("form", vec![]);
-    h.key_press_modifiers(egui::Modifiers::COMMAND, Key::P);
-    h.run();
-    h.event(egui::Event::Text("set the chat's model".into()));
-    h.run();
-    h.key_press(Key::Enter);
-    h.run();
-    assert!(h.query_by_label("Server address").is_some());
-    h.get_by_label("Save").click();
-    h.run();
-    assert!(h.query_by_label("Server address").is_none(), "as it was: the form closes");
     std::fs::remove_dir_all(dir).unwrap();
 }

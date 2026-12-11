@@ -65,12 +65,18 @@ pub fn cut(text: &str, max: usize) -> String {
     out
 }
 
+/// The parameter that holds an API key (`chat.setConnector`): never shown.
+const SECRET: &str = "apikey";
+
 /// A command's parameters for a log line: cut at [`MAX_PARAMS`] characters, and the text it
 /// would put in a note (`text`, `content`) replaced by its length.
 pub fn params(v: &serde_json::Value) -> String {
     let shown = match v.as_object() {
-        Some(o) if o.keys().any(|k| matches!(k.as_str(), "text" | "content" | "html")) => {
+        Some(o) if o.keys().any(|k| matches!(k.as_str(), "text" | "content" | "html" | SECRET)) => {
             let mut o = o.clone();
+            if let Some(secret) = o.get_mut(SECRET) {
+                *secret = serde_json::Value::String("<hidden>".into());
+            }
             for k in ["text", "content", "html"] {
                 if let Some(t) = o.get_mut(k)
                     && let Some(n) = t.as_str().map(|t| t.chars().count())
@@ -170,6 +176,8 @@ mod tests {
     /// What is pasted is the user's: a log line says its length only, HTML included.
     #[test]
     fn pasted_html_is_shown_by_its_length() {
+        let shown = params(&serde_json::json!({"name": "a", "apikey": "secret"}));
+        assert_eq!(shown, r#"{"apikey":"<hidden>","name":"a"}"#);
         let shown = params(&serde_json::json!({"text": "secret", "html": "<b>secret</b>"}));
         assert!(!shown.contains("secret"), "{shown}");
         assert!(shown.contains("<13 chars>"), "{shown}");

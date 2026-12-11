@@ -5609,10 +5609,6 @@ msgid "Server address"
 msgstr "სერვერის მისამართი"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "მოდელის სახელი"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "ასისტენტი კითხულობს თქვენს ჩანაწერებს, მაგრამ მათ ვერ შეცვლის. რასაც კითხულობს, იგზავნება აქ მითითებულ სერვერზე."
 
@@ -5659,3 +5655,119 @@ msgstr "ამ ფანჯარაში ასისტენტი არ �
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "ჰკითხეთ ასისტენტს"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "ასისტენტი"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "კონექტორები"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "სერვერები, რომლებზეც მოდელები მუშაობს. ასისტენტი კითხულობს თქვენს ჩანაწერებს, მაგრამ მათ ვერ შეცვლის: რასაც კითხულობს, იგზავნება იმ მოდელის სერვერზე, რომელსაც ესაუბრება"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "მოდელები"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "ისინი, რომლებსაც ჩატის მენიუ გთავაზობთ. საუბარი ნაგულისხმევი მოდელით იწყება"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "ნაგულისხმევი მოდელის არჩევა"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "კონექტორის დამატება"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "კონექტორის ამოღება"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "AI მოდელის დამატება"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "მოდელის ამოღება"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "შესრულება"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "არჩევა"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "გაგზავნა"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "ახალი ხაზი"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "ბოლო შეტყობინება"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "შემდეგი ველი"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ კონექტორის დამატება…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ მოდელის დამატება…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API გასაღები"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "ჯერ დაამატეთ კონექტორი."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "სერვერის გამოკითხვა…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "საუბრების ამ მოდელით დაწყება"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "მოდელის არჩევა"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "ნაგულისხმევი"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "მოდელის პოვნა…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "თუ სერვერი მოითხოვს"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "კითხულობს გახსნილ ჩანაწერს"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "გასაღების წაშლა"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "სერვერმა სია არ მოგვცა ({error}): აკრიფეთ მოდელის სახელი."

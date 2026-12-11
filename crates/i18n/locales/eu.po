@@ -5614,10 +5614,6 @@ msgid "Server address"
 msgstr "Zerbitzariaren helbidea"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Ereduaren izena"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Laguntzaileak zure oharrak irakurtzen ditu, eta ezin ditu aldatu. Irakurtzen duena hemen adierazten duzun zerbitzarira doa."
 
@@ -5664,3 +5660,119 @@ msgstr "leiho honek ez du laguntzailerik"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Galdetu laguntzaileari"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Laguntzailea"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Konektoreak"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Ereduak exekutatzen dituzten zerbitzariak. Laguntzaileak zure oharrak irakurtzen ditu, eta ezin ditu aldatu: irakurtzen duena solaskide duen ereduaren zerbitzarira doa"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Ereduak"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Txataren menuak eskaintzen dituenak. Elkarrizketak lehenetsiarekin hasten dira"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Aukeratu eredu lehenetsia"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Gehitu konektorea"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Kendu konektorea"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Gehitu AA eredua"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Kendu eredua"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Exekutatu"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Aukeratu"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Bidali"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Lerro berria"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Azken mezua"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Hurrengo eremua"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Gehitu konektore bat…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Gehitu eredu bat…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API gakoa"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Gehitu lehenik konektore bat."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Zerbitzariari galdetzen…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Hasi elkarrizketak eredu honekin"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Aukeratu eredu bat"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Lehenetsia"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Bilatu eredu bat…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Zerbitzariak eskatzen badu"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Irekitako oharra irakurtzen du"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Kendu gakoa"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Zerbitzariak ez du zerrendarik eman ({error}): idatzi ereduaren izena."

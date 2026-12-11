@@ -31,6 +31,8 @@ pub struct Dialog {
     armed: Option<String>,
     /// Font names drawn in their font (the font lists).
     previews: crate::font_preview::Previews,
+    /// The assistant's connectors and models.
+    models: crate::models::Editor,
 }
 
 impl Dialog {
@@ -45,7 +47,9 @@ impl Dialog {
         let holds =
             |sec: &Value| at(sec, "settings").as_array().is_some_and(|set| set.iter().any(|x| at(x, "id") == id));
         let section = at(&desc, "sections").as_array().and_then(|secs| secs.iter().position(holds)).unwrap_or(0);
-        Dialog { section, ..Dialog::default() }
+        let mut dialog = Dialog { section, ..Dialog::default() };
+        dialog.models.open_at(s, id);
+        dialog
     }
 }
 
@@ -71,6 +75,7 @@ impl App {
         let Some(mut dialog) = self.settings.take() else { return };
         let mut runs: Vec<(String, Value)> = Vec::new();
         dialog.hotkeys.listen(ctx, &self.session, &mut runs);
+        dialog.models.follow(ctx, &self.session, self.offered.as_ref());
         let mut open = !ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
         let desc = pyrite_engine::cmd::settings::describe(&self.session);
         let sections = at(&desc, "sections").as_array().cloned().unwrap_or_default();
@@ -222,7 +227,11 @@ fn setting(
             let control = control_width(at(set, "kind").as_str(), ui);
             ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
             // A switch's name toggles it too.
-            let name = ui.add(egui::Label::new(egui::RichText::new(label).strong()).sense(egui::Sense::click()));
+            let mut name = egui::RichText::new(label).strong();
+            if matches!(at(set, "kind").as_str(), Some("connectors" | "models")) {
+                name = name.heading();
+            }
+            let name = ui.add(egui::Label::new(name).sense(egui::Sense::click()));
             if at(set, "kind").as_str() == Some("toggle") && name.clicked() {
                 runs.push((command.clone(), set_to(json!(!value.as_bool().unwrap_or(false)))));
             }
@@ -364,6 +373,12 @@ fn setting(
     }
     if at(set, "kind").as_str() == Some("fonts") {
         fonts(ui, look, set, dialog, runs);
+    }
+    if at(set, "kind").as_str() == Some("connectors") {
+        dialog.models.connectors(ui, look, set, runs);
+    }
+    if at(set, "kind").as_str() == Some("models") {
+        dialog.models.models(ui, look, set, runs);
     }
 }
 

@@ -286,6 +286,13 @@ fn rows<R>(ui: &mut egui::Ui, ctx: &egui::Context, content: impl FnOnce(&mut egu
     crate::kinetic::show(ui, area, |ui| ui.scope_builder(egui::UiBuilder::new().closable(), content).inner).inner
 }
 
+/// The click of this frame leaves the menu open (a tick in it), as a sheet too.
+pub(crate) fn keep_open(ctx: &egui::Context) {
+    let mut sheet = Sheet::get(ctx);
+    sheet.keep = true;
+    sheet.put(ctx);
+}
+
 /// Closes the sheet open, if any.
 fn close_sheet(ctx: &egui::Context) {
     if let Some((id, _)) = Sheet::get(ctx).shown {

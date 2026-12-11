@@ -5615,10 +5615,6 @@ msgid "Server address"
 msgstr "Palvelimen osoite"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Kielimallin nimi"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Avustaja lukee muistiinpanojasi eikä voi muuttaa niitä. Kaikki sen lukema lähetetään palvelimelle, jonka annat tässä."
 
@@ -5665,3 +5661,119 @@ msgstr "tässä ikkunassa ei ole avustajaa"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Kysy avustajalta"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Avustaja"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Yhdistimet"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Palvelimet, joilla kielimallit toimivat. Avustaja lukee muistiinpanojasi eikä voi muuttaa niitä: sen lukema lähetetään sen kielimallin palvelimelle, jonka kanssa se keskustelee"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Kielimallit"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Ne, joita keskustelun valikko tarjoaa. Keskustelu alkaa oletuskielimallilla"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Valitse oletuskielimalli"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Lisää yhdistin"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Poista yhdistin"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Lisää kielimalli"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Poista kielimalli"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Suorita"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Valitse"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Lähetä"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Uusi rivi"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Viimeisin viesti"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Seuraava kenttä"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Lisää yhdistin…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Lisää kielimalli…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API-avain"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Lisää ensin yhdistin."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Kysytään palvelimelta…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Aloita keskustelut tällä kielimallilla"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Valitse kielimalli"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Oletus"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Etsi kielimalli…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Jos palvelin vaatii sen"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Lukee avointa muistiinpanoa"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Poista avain"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Palvelin ei antanut luetteloa ({error}): kirjoita kielimallin nimi."

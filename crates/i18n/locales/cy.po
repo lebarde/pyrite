@@ -5634,10 +5634,6 @@ msgid "Server address"
 msgstr "Cyfeiriad y gweinydd"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Enw’r model"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Mae’r cynorthwyydd yn darllen eich nodiadau ac ni all eu newid. Mae’r hyn y mae’n ei ddarllen yn mynd i’r gweinydd rydych chi’n ei enwi yma."
 
@@ -5684,3 +5680,119 @@ msgstr "does dim cynorthwyydd yn y ffenestr hon"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Gofyn i’r cynorthwyydd"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Cynorthwyydd"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Cysylltwyr"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Y gweinyddion sy’n rhedeg y modelau. Mae’r cynorthwyydd yn darllen eich nodiadau ac ni all eu newid: mae’r hyn y mae’n ei ddarllen yn mynd i weinydd y model y mae’n siarad ag ef"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modelau"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Y rhai y mae dewislen y sgwrs yn eu cynnig. Mae sgwrs yn dechrau gyda’r un rhagosodedig"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Dewis y model rhagosodedig"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Ychwanegu cysylltydd"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Tynnu cysylltydd"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Ychwanegu model AI"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Tynnu model"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Rhedeg"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Dewis"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Anfon"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Llinell newydd"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Neges ddiwethaf"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Maes nesaf"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Ychwanegu cysylltydd…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Ychwanegu model…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Allwedd API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Ychwanegwch gysylltydd yn gyntaf."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Yn holi’r gweinydd…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Dechrau sgyrsiau gyda’r model hwn"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Dewiswch fodel"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Rhagosodedig"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Dod o hyd i fodel…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Os yw’r gweinydd eisiau un"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Yn darllen y nodyn agored"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Tynnu’r allwedd"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Ni roddodd y gweinydd restr ({error}): teipiwch enw’r model."

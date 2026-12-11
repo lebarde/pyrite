@@ -5612,10 +5612,6 @@ msgid "Server address"
 msgstr "Adresa e shërbyesit"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Emri i modelit"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Asistenti i lexon shënimet tuaja, por s’mund t’i ndryshojë. Ajo që lexon shkon te shërbyesi që tregoni këtu."
 
@@ -5662,3 +5658,119 @@ msgstr "kjo dritare s’ka asistent"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Pyet asistentin"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Asistent"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Lidhës"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Shërbyesit që xhirojnë modelet. Asistenti i lexon shënimet tuaja, por s’mund t’i ndryshojë: ajo që lexon shkon te shërbyesi i modelit me të cilin flet"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Modele"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Ato që ofron menuja e bisedës. Një bisedë fillon me modelin parazgjedhje"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Zgjidh modelin parazgjedhje"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Shto një lidhës"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Hiq një lidhës"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "Shto një model IA"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Hiq një model"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Ekzekuto"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Zgjidh"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Dërgo"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Rresht i ri"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Mesazhi i fundit"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Fusha pasuese"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Shto një lidhës…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Shto një model…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "Kyç API"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Shtoni fillimisht një lidhës."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Po pyetet shërbyesi…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Filloji bisedat me këtë model"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Zgjidh një model"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Parazgjedhje"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Gjej një model…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Nëse shërbyesi kërkon një të tillë"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Lexon shënimin e hapur"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Hiq kyçin"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Shërbyesi s’dha listë ({error}): shkruani emrin e modelit."

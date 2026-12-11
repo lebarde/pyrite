@@ -7,6 +7,8 @@
 
 use egui::{Align2, Id, Rect, Sense, vec2};
 use pyrite_engine::RightView;
+use pyrite_engine::hints::Field;
+use pyrite_engine::style::transition::Animated;
 use pyrite_engine::style::{Node, State};
 use pyrite_i18n::tr;
 use serde_json::json;
@@ -81,8 +83,25 @@ impl App {
             && self.session.chat.available
     }
 
+    /// Tell the engine which of the window's fields has the keyboard: the status bar shows its
+    /// keys.
+    pub(crate) fn follow_typing(&mut self, ctx: &egui::Context) {
+        let field = match &self.palette {
+            Some(pal) if pal.params.is_some() => Some(Field::Form),
+            Some(pal) if pal.choices.is_some() || pal.notes || pal.confirm.is_some() => Some(Field::List),
+            Some(pal) => Some(Field::Commands { chat: self.has_two_modes(pal) }),
+            None => self.chat.has_keyboard(ctx).then_some(Field::Chat),
+        };
+        if self.session.typing_in != field {
+            self.session.typing_in = field;
+            ctx.request_repaint();
+        }
+    }
+
     /// From the commands to the chat, with what was typed.
     pub(crate) fn go_to_chat(&mut self, typed: &str) {
+        // It takes the commands' place, at once: nothing slides there.
+        self.side_jumps = self.side_jumps.wrapping_add(1);
         self.chat.write(typed);
         self.run("workspace.showChat", json!({}));
     }
@@ -127,6 +146,14 @@ impl App {
         }
     }
 
+    /// How far the commands have slid in, at this frame (asked for at each, open or not).
+    pub(crate) fn slide_commands(&mut self) {
+        let style = self.look.style(&[BACKLINKS]);
+        let open = self.palette.as_ref().is_some_and(|p| p.docked);
+        let target = if open { 1.0 } else { 0.0 };
+        self.slid = self.look.moved(Id::new("palette-slide"), Animated::Width, target, &style).value;
+    }
+
     /// Whether the right panel is wide: it shows the chat, opened to be talked with.
     pub(crate) fn chat_is_wide(&mut self) -> bool {
         let w = self.session.workspace;
@@ -147,7 +174,12 @@ impl App {
         let room = self.side_room;
         let width = self.wide_width(ctx).min(room.width() - LEFT_OF_NOTE).max(0.0);
         let side = if mirror::window() { Align2::LEFT_TOP } else { Align2::RIGHT_TOP };
-        let place = side.align_size_within_rect(vec2(width, room.height()), room);
+        let mut place = side.align_size_within_rect(vec2(width, room.height()), room);
+        // It slides in, but over the chat, whose place it takes.
+        if !self.wide {
+            let away = width * (1.0 - self.slid);
+            place = place.translate(vec2(if mirror::window() { -away } else { away }, 0.0));
+        }
         let style = self.look.style(&[BACKLINKS]);
         let frame = look::frame(&style).shadow(ctx.global_style().visuals.window_shadow);
         let inside: Rect = place - frame.total_margin();
@@ -158,7 +190,13 @@ impl App {
             frame.show(ui, |ui| {
                 ui.set_min_size(inside.size());
                 ui.set_max_size(inside.size());
-                mirror::from_right(ui, mirror::window(), |ui| add(self, ui));
+                mirror::from_right(ui, mirror::window(), |ui| {
+                    // The panel's buttons stay in reach, the commands being over them.
+                    if let Some(ask) = crate::panels::right_switcher(ui, &mut self.look, &self.session) {
+                        self.switched = Some(ask);
+                    }
+                    add(self, ui);
+                });
             })
         });
         look::paint_borders(&ctx.layer_painter(shown.response.layer_id), place, &style);

@@ -185,6 +185,8 @@ pub struct Session {
     /// The system has a share sheet that hands text to another app
     /// ([`crate::desktop::SHARE_SHEET`]): the window offers `file.share`.
     pub share_sheet: bool,
+    /// The field of the window's that has the keyboard, if not the note (the window says so).
+    pub typing_in: Option<crate::hints::Field>,
     /// The apps that act on a selected text, by their names (a phone's: Translate, and what
     /// else is installed, as Android's text bar offers them): `edit.selectionToApp`.
     pub text_apps: Vec<String>,
@@ -307,6 +309,7 @@ impl Session {
             choose_vault: false,
             system_apps: crate::desktop::SYSTEM_APPS,
             share_sheet: crate::desktop::SHARE_SHEET,
+            typing_in: None,
             text_apps: Vec::new(),
             text_action: None,
             soft_keyboard: crate::desktop::SOFT_KEYBOARD,

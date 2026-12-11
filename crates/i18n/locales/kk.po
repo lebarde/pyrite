@@ -5610,10 +5610,6 @@ msgid "Server address"
 msgstr "Сервер мекенжайы"
 
 #: crates/ui/src/chat.rs
-msgid "Model name"
-msgstr "Модель атауы"
-
-#: crates/ui/src/chat.rs
 msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
 msgstr "Көмекші жазбаларыңызды оқиды, бірақ оларды өзгерте алмайды. Оның оқығаны осында көрсетілген серверге жіберіледі."
 
@@ -5660,3 +5656,119 @@ msgstr "бұл терезеде көмекші жоқ"
 #: crates/ui/src/palette.rs
 msgid "Ask the assistant"
 msgstr "Көмекшіден сұрау"
+
+#: crates/ui/src/chat.rs
+msgid "Assistant"
+msgstr "Көмекші"
+
+#: crates/engine/src
+msgid "Connectors"
+msgstr "Коннекторлар"
+
+#: crates/engine/src
+msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
+msgstr "Модельдерді іске қосатын серверлер. Көмекші жазбаларыңызды оқиды, бірақ оларды өзгерте алмайды: оның оқығаны ол сөйлесіп отырған модельдің серверіне жіберіледі"
+
+#: crates/ui/src/models.rs
+msgid "Models"
+msgstr "Модельдер"
+
+#: crates/engine/src
+msgid "Those the chat's menu offers. A conversation begins with the default one"
+msgstr "Чат мәзірі ұсынатын модельдер. Әңгіме әдепкі модельмен басталады"
+
+#: crates/engine/src
+msgid "Set the Default Model"
+msgstr "Әдепкі модельді таңдау"
+
+#: crates/engine/src
+msgid "Add a Connector"
+msgstr "Коннектор қосу"
+
+#: crates/engine/src
+msgid "Remove a Connector"
+msgstr "Коннекторды алып тастау"
+
+#: crates/engine/src
+msgid "Add an AI Model"
+msgstr "ЖИ моделін қосу"
+
+#: crates/engine/src
+msgid "Remove a Model"
+msgstr "Модельді алып тастау"
+
+#: crates/ui/src/chat.rs
+msgid "Run"
+msgstr "Орындау"
+
+#: crates/ui/src/chat.rs
+msgid "Choose"
+msgstr "Таңдау"
+
+#: crates/ui/src/chat.rs
+msgid "Send"
+msgstr "Жіберу"
+
+#: crates/engine/src
+msgid "New line"
+msgstr "Жаңа жол"
+
+#: crates/engine/src
+msgid "Last message"
+msgstr "Соңғы хабарлама"
+
+#: crates/engine/src
+msgid "Next field"
+msgstr "Келесі өріс"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a connector…"
+msgstr "+ Коннектор қосу…"
+
+#: crates/ui/src/models.rs
+msgid "+ Add a model…"
+msgstr "+ Модель қосу…"
+
+#: crates/ui/src/models.rs
+msgid "API key"
+msgstr "API кілті"
+
+#: crates/ui/src/models.rs
+msgid "Add a connector first."
+msgstr "Алдымен коннектор қосыңыз."
+
+#: crates/ui/src/models.rs
+msgid "Asking the server…"
+msgstr "Серверден сұралуда…"
+
+#: crates/ui/src/models.rs
+msgid "Begin conversations with this model"
+msgstr "Әңгімелерді осы модельмен бастау"
+
+#: crates/ui/src/chat.rs
+msgid "Choose a model"
+msgstr "Модельді таңдау"
+
+#: crates/ui/src/models.rs
+msgid "Default"
+msgstr "Әдепкі"
+
+#: crates/ui/src/models.rs
+msgid "Find a model…"
+msgstr "Модельді табу…"
+
+#: crates/ui/src/models.rs
+msgid "If the server wants one"
+msgstr "Сервер талап етсе"
+
+#: crates/ui/src/chat.rs
+msgid "Reads the open note"
+msgstr "Ашық жазбаны оқиды"
+
+#: crates/ui/src/models.rs
+msgid "Remove the key"
+msgstr "Кілтті алып тастау"
+
+#: crates/ui/src/models.rs
+msgid "The server gave no list ({error}): type the model's name."
+msgstr "Сервер тізім бермеді ({error}): модель атауын теріңіз."

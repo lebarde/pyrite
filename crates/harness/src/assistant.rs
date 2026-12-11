@@ -1,0 +1,296 @@
+//! The conversation, for an application that draws frames: [`Assistant::tick`] runs what may
+//! run, over the application's own state and on its own thread, and never waits.
+
+use std::collections::BTreeSet;
+
+use serde_json::Value;
+
+use crate::{Agent, Call, Event, Failure, Outcome, Record, Returned, ToolSpec, Turn};
+
+/// Tools run in one turn, at most, whatever the engine allows.
+const MAX_CALLS: usize = 200;
+
+/// Bytes the model may say in one turn.
+const MAX_SAID: usize = 4 * 1024 * 1024;
+
+/// What calling a tool risks. When in doubt, the more severe.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Effect {
+    /// Changes nothing.
+    Read,
+    /// Changes something the person can undo.
+    Undoable,
+    /// Changes something that can't be undone.
+    Permanent,
+    /// Reaches out of the application.
+    Outside,
+}
+
+/// What the assistant may do without asking.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Mode {
+    /// Read only: anything else is refused.
+    Plan,
+    /// Asks before any change.
+    #[default]
+    Ask,
+    /// Asks before what can't be undone or leaves the application.
+    Auto,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Answer {
+    Allow,
+    /// This tool, until the conversation is closed.
+    AllowAlways,
+    Refuse,
+}
+
+enum Verdict {
+    Run,
+    Ask,
+    Refuse,
+}
+
+impl Mode {
+    fn verdict(self, effect: Effect) -> Verdict {
+        match (self, effect) {
+            (_, Effect::Read) | (Mode::Auto, Effect::Undoable) => Verdict::Run,
+            (Mode::Plan, _) => Verdict::Refuse,
+            (Mode::Ask | Mode::Auto, _) => Verdict::Ask,
+        }
+    }
+}
+
+type Run<S> = Box<dyn Fn(&mut S, &Value) -> Result<String, String>>;
+
+/// Something the assistant can do: a function over the application's state `S`.
+pub struct Tool<S> {
+    spec: ToolSpec,
+    effect: Effect,
+    run: Run<S>,
+}
+
+impl<S> Tool<S> {
+    /// `parameters` is a JSON schema; `run`'s error is a sentence for the model.
+    pub fn new(
+        name: &str,
+        description: &str,
+        effect: Effect,
+        parameters: Value,
+        run: impl Fn(&mut S, &Value) -> Result<String, String> + 'static,
+    ) -> Self {
+        let spec = ToolSpec { name: name.to_string(), description: description.to_string(), parameters };
+        Tool { spec, effect, run: Box::new(run) }
+    }
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Phase {
+    Idle,
+    /// The engine has a turn to begin.
+    Starting,
+    /// It is in it.
+    Running,
+}
+
+/// A call without its result yet.
+struct Open {
+    call: Call,
+    allowed: Option<bool>,
+}
+
+pub struct Assistant<S> {
+    agent: Box<dyn Agent>,
+    instructions: String,
+    specs: Vec<ToolSpec>,
+    tools: Vec<(Effect, Run<S>)>,
+    pub mode: Mode,
+    records: Vec<Record>,
+    phase: Phase,
+    /// Between two ticks, the calls that wait for the person.
+    open: Vec<Open>,
+    always: BTreeSet<String>,
+    /// This turn's, against [`MAX_CALLS`] and [`MAX_SAID`].
+    calls: usize,
+    said: usize,
+}
+
+impl<S> Assistant<S> {
+    pub fn new(instructions: &str, tools: Vec<Tool<S>>, agent: Box<dyn Agent>) -> Self {
+        let (specs, tools) = tools.into_iter().map(|t| (t.spec, (t.effect, t.run))).unzip();
+        Assistant {
+            agent,
+            instructions: instructions.to_string(),
+            specs,
+            tools,
+            mode: Mode::default(),
+            records: Vec::new(),
+            phase: Phase::Idle,
+            open: Vec::new(),
+            always: BTreeSet::new(),
+            calls: 0,
+            said: 0,
+        }
+    }
+
+    /// The conversation, to show it or to save it.
+    pub fn records(&self) -> &[Record] {
+        &self.records
+    }
+
+    /// The calls waiting for the person's answer; they wait as long as need be.
+    pub fn questions(&self) -> impl Iterator<Item = &Call> {
+        self.open.iter().filter(|o| o.allowed.is_none()).map(|o| &o.call)
+    }
+
+    pub fn busy(&self) -> bool {
+        self.phase != Phase::Idle
+    }
+
+    /// The person speaks. Ignored while a turn is under way.
+    pub fn send(&mut self, text: &str) {
+        if !self.busy() {
+            self.records.push(Record::User(text.to_string()));
+            self.phase = Phase::Starting;
+        }
+    }
+
+    pub fn answer(&mut self, id: &str, answer: Answer) {
+        let Some(open) = self.open.iter_mut().find(|o| o.call.id == id && o.allowed.is_none()) else { return };
+        open.allowed = Some(answer != Answer::Refuse);
+        if answer == Answer::AllowAlways {
+            self.always.insert(open.call.tool.clone());
+        }
+    }
+
+    /// Stop the turn: nothing more is said or run.
+    pub fn stop(&mut self) {
+        if self.busy() {
+            self.agent.stop();
+            self.end();
+        }
+    }
+
+    /// Go on with a saved conversation, in place of this one; a question left open is asked
+    /// again, and its answer begins a turn with whatever engine there is now.
+    pub fn restore(&mut self, records: Vec<Record>) {
+        self.stop();
+        self.always.clear();
+        for record in &records {
+            match record {
+                Record::Called(call) => self.open.push(Open { call: call.clone(), allowed: None }),
+                Record::Returned(returned) => {
+                    if let Some(i) = self.open.iter().position(|o| o.call.id == returned.id) {
+                        self.open.remove(i);
+                    }
+                }
+                Record::User(_) | Record::Assistant(_) | Record::Failed(_) => {}
+            }
+        }
+        self.records = records;
+        if !self.open.is_empty() {
+            self.phase = Phase::Starting;
+        }
+    }
+
+    /// Do what can be done now. Call it at each frame.
+    pub fn tick(&mut self, state: &mut S) {
+        while self.busy() {
+            self.run_calls(state);
+            if !self.open.is_empty() {
+                return;
+            }
+            if self.phase == Phase::Starting {
+                let turn = Turn { instructions: &self.instructions, tools: &self.specs, records: &self.records };
+                self.agent.start(turn);
+                self.phase = Phase::Running;
+            }
+            self.listen();
+            if self.open.is_empty() {
+                return;
+            }
+        }
+    }
+
+    /// Hear the engine, until it has nothing more to say for now.
+    fn listen(&mut self) {
+        while let Some(event) = self.agent.poll() {
+            match event {
+                Event::Said(text) => {
+                    self.said = self.said.saturating_add(text.len().max(1));
+                    if self.said > MAX_SAID {
+                        return self.give_up(Failure::TooLong);
+                    }
+                    match self.records.last_mut() {
+                        Some(Record::Assistant(said)) => said.push_str(&text),
+                        _ => self.records.push(Record::Assistant(text)),
+                    }
+                }
+                Event::Call(call) => {
+                    self.calls = self.calls.saturating_add(1);
+                    if self.calls > MAX_CALLS {
+                        return self.give_up(Failure::TooManyCalls);
+                    }
+                    self.records.push(Record::Called(call.clone()));
+                    self.open.push(Open { call, allowed: None });
+                }
+                Event::Done => return self.end(),
+                Event::Failed(failure) => return self.fail(failure),
+            }
+        }
+    }
+
+    fn run_calls(&mut self, state: &mut S) {
+        for open in std::mem::take(&mut self.open) {
+            match self.run(&open, state) {
+                Some(outcome) => {
+                    let returned = Returned { id: open.call.id, outcome };
+                    if self.phase == Phase::Running {
+                        self.agent.result(&returned);
+                    }
+                    self.records.push(Record::Returned(returned));
+                }
+                None => self.open.push(open),
+            }
+        }
+    }
+
+    /// Run a call, or refuse it; `None`: the person must be asked.
+    fn run(&self, open: &Open, state: &mut S) -> Option<Outcome> {
+        let Call { tool: name, parameters, .. } = &open.call;
+        let found = self.specs.iter().zip(&self.tools).find(|(spec, _)| spec.name == *name);
+        let Some((_, (effect, run))) = found else {
+            return Some(Outcome::Failed(format!("There is no tool `{name}`: use one of those you were given.")));
+        };
+        let allowed = match self.mode.verdict(*effect) {
+            Verdict::Run => true,
+            Verdict::Refuse => false,
+            Verdict::Ask => open.allowed.or(self.always.contains(name).then_some(true))?,
+        };
+        Some(if !allowed {
+            Outcome::Refused
+        } else {
+            run(state, parameters).map_or_else(Outcome::Failed, Outcome::Done)
+        })
+    }
+
+    fn give_up(&mut self, failure: Failure) {
+        self.agent.stop();
+        self.fail(failure);
+    }
+
+    fn fail(&mut self, failure: Failure) {
+        self.end();
+        self.records.push(Record::Failed(failure));
+    }
+
+    /// The turn is over. A call left open gets a result.
+    fn end(&mut self) {
+        for open in self.open.drain(..) {
+            self.records.push(Record::Returned(Returned { id: open.call.id, outcome: Outcome::Cancelled }));
+        }
+        self.phase = Phase::Idle;
+        (self.calls, self.said) = (0, 0);
+    }
+}

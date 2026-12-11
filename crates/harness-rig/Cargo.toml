@@ -1,0 +1,25 @@
+[package]
+name = "pyrite-harness-rig"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L5: the assistant's engine, on Rig (the only crate that knows Rig)"
+# Rig's own.
+rust-version = "1.97.1"
+
+[dependencies]
+pyrite-harness = { workspace = true }
+# The agent loop without its default features: no Tokio, no HTTP client (MIT, pure Rust). An
+# exact version: Rig's interface changes with nearly each release (docs/harness/rig.md).
+rig-agent = { version = "=0.47.2", default-features = false }
+rig-core = { version = "=0.47.2", default-features = false }
+futures = { version = "0.3", default-features = false, features = ["std", "executor"] }
+# The same HTTP client as the dictionaries'.
+ureq = "3"
+
+[dev-dependencies]
+pyrite-harness = { workspace = true, features = ["testing"] }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

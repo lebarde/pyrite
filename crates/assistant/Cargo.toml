@@ -3,22 +3,15 @@ name = "pyrite-assistant"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Pyrite L5 (trial, branch essai/rig): an assistant on Rig's agent loop"
-# Rig's own; Pyrite's is 1.88.
-rust-version = "1.97.1"
+description = "Pyrite L5: what the assistant is and can do in a vault"
 
 [dependencies]
 pyrite-engine = { workspace = true }
-serde = { workspace = true }
+pyrite-harness = { workspace = true }
 serde_json = { workspace = true }
-# The agent loop without its default features: no Tokio, no HTTP client (MIT, pure Rust).
-rig-agent = { version = "=0.47.2", default-features = false }
-rig-core = { version = "=0.47.2", default-features = false }
-futures = { version = "0.3", default-features = false, features = ["std", "executor"] }
 
-# The same HTTP client as the dictionaries'.
-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
-ureq = "3"
+[dev-dependencies]
+pyrite-harness = { workspace = true, features = ["testing"] }
 
 [lints]
 workspace = true

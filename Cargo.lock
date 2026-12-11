@@ -3222,13 +3222,9 @@ dependencies = [
 name = "pyrite-assistant"
 version = "0.6.1"
 dependencies = [
- "futures",
  "pyrite-engine",
- "rig-agent",
- "rig-core",
- "serde",
+ "pyrite-harness",
  "serde_json",
- "ureq",
 ]
 
 [[package]]
@@ -3286,6 +3282,27 @@ version = "0.6.1"
 dependencies = [
  "proptest",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "pyrite-harness"
+version = "0.6.1"
+dependencies = [
+ "pyrite-harness",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "pyrite-harness-rig"
+version = "0.6.1"
+dependencies = [
+ "futures",
+ "pyrite-harness",
+ "rig-agent",
+ "rig-core",
+ "serde_json",
+ "ureq",
 ]
 
 [[package]]

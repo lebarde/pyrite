@@ -1,0 +1,20 @@
+[package]
+name = "pyrite-harness"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L4: an assistant for any application, whatever the engine behind it"
+
+[features]
+# A scripted agent and the checks every agent must pass: for tests.
+testing = []
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+pyrite-harness = { path = ".", features = ["testing"] }
+
+[lints]
+workspace = true

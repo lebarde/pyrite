@@ -1,0 +1,57 @@
+//! The port: what the conversation asks of an engine, and nothing about how it does it.
+
+use serde_json::Value;
+
+use crate::{Call, Failure, Record, Returned};
+
+/// Calls to the model an engine may make in one turn: a model can turn in circles.
+pub const MAX_STEPS: usize = 20;
+
+/// Something that carries a turn out: a loop over a model, or another program's agent.
+///
+/// It **asks** for tools and never runs them: permissions stay with [`crate::Assistant`]. No
+/// function waits; an engine that needs to, does it on a thread of its own.
+/// `testing::check` holds these rules.
+pub trait Agent {
+    /// Begin a turn, forgetting any other.
+    fn start(&mut self, turn: Turn<'_>);
+
+    /// What came since the last time; after [`Event::Done`] or [`Event::Failed`], nothing.
+    /// The calls of one answer come together, then nothing until each has its result.
+    fn poll(&mut self) -> Option<Event>;
+
+    /// How a call ended.
+    fn result(&mut self, returned: &Returned);
+
+    /// Drop the turn: nothing more comes from it.
+    fn stop(&mut self);
+}
+
+/// All an engine needs for one turn.
+pub struct Turn<'a> {
+    /// What the assistant is, and the rules it follows.
+    pub instructions: &'a str,
+    pub tools: &'a [ToolSpec],
+    /// The conversation so far. It ends on what the person said, or on the results of the calls
+    /// a saved conversation had left open; every call in it has its result.
+    pub records: &'a [Record],
+}
+
+/// What the model is told of a tool.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ToolSpec {
+    pub name: String,
+    pub description: String,
+    /// A JSON schema.
+    pub parameters: Value,
+}
+
+/// What comes from an engine.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Event {
+    /// More of what the model is saying.
+    Said(String),
+    Call(Call),
+    Done,
+    Failed(Failure),
+}

@@ -1,0 +1,154 @@
+//! Rig keeps the conversation's rules, from its loop down to the bytes on the wire: the model
+//! is a server on this machine that gives scripted answers in OpenAI's format.
+
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
+
+use pyrite_harness::testing::{Reply, calls, check, says};
+use pyrite_harness::{Agent, Assistant, Call, Effect, Failure, Outcome, Record, Returned, Tool};
+
+use crate::RigAgent;
+use serde_json::{Value, json};
+
+/// The requests the server was sent.
+type Asked = Arc<Mutex<Vec<Value>>>;
+
+#[test]
+fn rig_keeps_the_rules() {
+    check(|replies| agent(replies).0);
+}
+
+/// A question is answered after a restart: what the model is sent has each call with its
+/// result, though this Rig never saw them.
+#[test]
+fn the_model_is_sent_the_whole_of_a_saved_conversation() {
+    let call = |id: &str| Call { id: id.into(), tool: "add".into(), parameters: json!({"title": id}) };
+    let returned = |id: &str, outcome| Record::Returned(Returned { id: id.into(), outcome });
+    let (agent, asked) = agent(vec![says("Done.")]);
+    let mut a: Assistant<()> = Assistant::new("Be brief.", vec![tool()], agent);
+    a.restore(vec![
+        Record::User("add a and b".into()),
+        Record::Assistant("Yes.".into()),
+        Record::Called(call("a")),
+        Record::Called(call("b")),
+        returned("a", Outcome::Done("added a".into())),
+    ]);
+    a.answer("b", pyrite_harness::Answer::Refuse);
+    settle(&mut a);
+
+    let sent = asked.lock().unwrap().first().cloned().unwrap();
+    let messages: Vec<Value> = sent["messages"].as_array().unwrap().clone();
+    let roles: Vec<&str> = messages.iter().filter_map(|m| m["role"].as_str()).collect();
+    assert_eq!(roles, ["system", "user", "assistant", "tool", "tool"], "{messages:?}");
+    assert_eq!(messages[2]["tool_calls"].as_array().map(Vec::len), Some(2));
+    let results: Vec<&str> = messages.iter().filter_map(|m| m["tool_call_id"].as_str()).collect();
+    assert_eq!(results, ["a", "b"]);
+    assert_eq!(sent["tools"][0]["function"]["name"], "add");
+}
+
+#[test]
+fn a_model_that_turns_in_circles_is_stopped() {
+    let (agent, asked) = agent(vec![calls("add", json!({})); 60]);
+    let mut a: Assistant<()> = Assistant::new("", vec![tool()], agent);
+    a.send("go");
+    settle(&mut a);
+    assert_eq!(a.records().last(), Some(&Record::Failed(Failure::TooManyCalls)));
+    assert_eq!(asked.lock().unwrap().len(), pyrite_harness::MAX_STEPS);
+}
+
+#[test]
+fn a_model_that_cannot_be_reached_is_an_error() {
+    // A port nobody listens on: it was free a moment ago.
+    let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
+    for address in [format!("http://127.0.0.1:{port}/v1"), "not an address".into(), String::new()] {
+        let agent = RigAgent::open_ai(&address, "", "test", || {});
+        let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(agent));
+        a.send("go");
+        settle(&mut a);
+        assert!(matches!(a.records().last(), Some(Record::Failed(Failure::Model(_)))), "{:?}", a.records());
+    }
+}
+
+/// The key is in the request, and nowhere else.
+#[test]
+fn the_key_is_never_in_an_error() {
+    let agent = RigAgent::open_ai("http://127.0.0.1:1/v1", "sk-secret", "test", || {});
+    let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(agent));
+    a.send("go");
+    settle(&mut a);
+    assert!(!format!("{:?}", a.records()).contains("sk-secret"));
+}
+
+fn tool() -> Tool<()> {
+    Tool::new("add", "Adds.", Effect::Read, json!({"type": "object"}), |(): &mut (), _| Ok("added".into()))
+}
+
+fn settle(a: &mut Assistant<()>) {
+    let start = Instant::now();
+    while a.busy() {
+        a.tick(&mut ());
+        assert!(start.elapsed() < Duration::from_secs(20), "no answer: {:?}", a.records());
+        std::thread::sleep(Duration::from_millis(1));
+    }
+}
+
+/// An agent on Rig whose model gives these answers, one a request.
+fn agent(replies: Vec<Reply>) -> (Box<dyn Agent>, Asked) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = format!("http://{}/v1", listener.local_addr().unwrap());
+    let asked = Asked::default();
+    let log = Arc::clone(&asked);
+    std::thread::spawn(move || {
+        for (n, reply) in replies.iter().enumerate() {
+            let Ok((mut stream, _)) = listener.accept() else { return };
+            log.lock().unwrap().push(request(&stream));
+            stream.write_all(answer(n, reply).as_bytes()).unwrap();
+        }
+    });
+    (Box::new(RigAgent::open_ai(&address, "none", "test", || {})), asked)
+}
+
+fn request(stream: &TcpStream) -> Value {
+    let mut reader = BufReader::new(stream);
+    let mut length = 0;
+    loop {
+        let mut line = String::new();
+        reader.read_line(&mut line).unwrap();
+        match line.trim().to_lowercase().split_once(':') {
+            Some(("content-length", n)) => length = n.trim().parse().unwrap(),
+            Some(_) => {}
+            None if line.trim().is_empty() => break,
+            None => {}
+        }
+    }
+    let mut body = vec![0; length];
+    reader.read_exact(&mut body).unwrap();
+    serde_json::from_slice(&body).unwrap()
+}
+
+/// A streamed answer, as OpenAI's Chat Completions gives it.
+fn answer(n: usize, reply: &Reply) -> String {
+    let mut deltas = Vec::new();
+    // In two pieces, as a model speaks.
+    let (head, tail) = reply.text.split_at(reply.text.len() / 2);
+    deltas.extend([head, tail].iter().filter(|t| !t.is_empty()).map(|t| json!({"content": t})));
+    for (i, (tool, parameters)) in reply.calls.iter().enumerate() {
+        deltas.push(json!({"tool_calls": [{"index": i, "id": format!("call-{n}-{i}"), "type": "function",
+            "function": {"name": tool, "arguments": parameters.to_string()}}]}));
+    }
+    let chunk = |delta: Value, finish: Value| {
+        let choice = json!({"index": 0, "delta": delta, "finish_reason": finish});
+        let chunk =
+            json!({"id": "x", "object": "chat.completion.chunk", "created": 0, "model": "test", "choices": [choice]});
+        format!("data: {chunk}\n\n")
+    };
+    let finish = if reply.calls.is_empty() { "stop" } else { "tool_calls" };
+    let body: String = deltas.into_iter().map(|d| chunk(d, Value::Null)).collect();
+    let body = format!("{body}{}data: [DONE]\n\n", chunk(json!({}), json!(finish)));
+    format!(
+        "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{body}",
+        body.len()
+    )
+}

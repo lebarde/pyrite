@@ -20,6 +20,8 @@ pyrite-style = { path = "crates/style" }
 pyrite-render = { path = "crates/render" }
 pyrite-engine = { path = "crates/engine" }
 pyrite-agent = { path = "crates/agent" }
+pyrite-harness = { path = "crates/harness" }
+pyrite-assistant = { path = "crates/assistant" }
 
 # foundation (every new dependency: pure Rust, permissive licence, recorded in the PR)
 serde = { version = "1", features = ["derive", "rc"] }

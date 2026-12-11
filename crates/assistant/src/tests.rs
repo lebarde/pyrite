@@ -1,155 +1,81 @@
-//! The assistant with a model that says what it is told: no key, no network.
+use pyrite_engine::model::Document;
+use pyrite_engine::{FileAccess, Session};
+use pyrite_harness::testing::{Reply, Script, calls, says};
+use pyrite_harness::{Outcome, Record};
+use serde_json::json;
 
-use std::collections::VecDeque;
-use std::sync::Mutex;
-use std::sync::mpsc::{Receiver, channel};
+use crate::reader;
 
-use rig_core::completion::{AssistantContent, CompletionRequest, CompletionResponse, ToolAnnotations, Usage};
-use rig_core::message::{Origin, ToolCall, ToolFunction, ToolName};
-use serde_json::{Value, json};
+/// A vault of two notes, beside a file that isn't in it.
+fn vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = std::env::temp_dir().join(format!("pyrite-assistant-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("vault/Choir")).unwrap();
+    std::fs::write(dir.join("secret.md"), "nothing to see").unwrap();
+    std::fs::write(dir.join("vault/Choir/Spring.md"), "The concert is in May.").unwrap();
+    std::fs::write(dir.join("vault/Long.md"), "é".repeat(50_000)).unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    (dir, s)
+}
 
-use crate::{Answer, Assistant, Entry, Heard, Mode, Model, Tool};
+/// What came of these calls, one an answer.
+fn run(s: &mut Session, replies: Vec<Reply>) -> Vec<Outcome> {
+    let mut a = reader(Box::new(Script::new(replies)));
+    a.send("go");
+    a.tick(s);
+    assert!(!a.busy(), "it never asks");
+    let records = a.records().iter();
+    records.filter_map(|r| if let Record::Returned(r) = r { Some(r.outcome.clone()) } else { None }).collect()
+}
 
-type Tasks = Vec<String>;
+fn read(path: &str) -> Reply {
+    calls("read_note", json!({"path": path}))
+}
 
-struct Script(Mutex<VecDeque<AssistantContent>>);
+#[test]
+fn it_finds_and_reads_notes() {
+    let (dir, mut s) = vault("reads");
+    let found = calls("search", json!({"query": "concert"}));
+    let outcomes = run(&mut s, vec![calls("list_notes", json!({})), found, read("Choir/Spring.md"), says("In May.")]);
+    assert_eq!(outcomes[0], Outcome::Done("Choir/Spring.md\nLong.md".into()));
+    assert!(matches!(&outcomes[1], Outcome::Done(t) if t.contains("Choir/Spring.md")), "{outcomes:?}");
+    assert_eq!(outcomes[2], Outcome::Done("The concert is in May.".into()));
+    std::fs::remove_dir_all(dir).unwrap();
+}
 
-impl Model for Script {
-    fn ask(&self, _: CompletionRequest) -> Receiver<Heard> {
-        let (say, heard) = channel();
-        if let Some(said) = self.0.lock().unwrap().pop_front() {
-            if let AssistantContent::Text(t) = &said {
-                say.send(Heard::Text(t.text.clone())).unwrap();
-            }
-            let reply =
-                CompletionResponse::new(vec![said], Usage::default(), Origin::new("test", "test", "test"), json!({}));
-            say.send(Heard::Done(Box::new(reply))).unwrap();
-        }
-        heard
+#[test]
+fn a_long_note_is_cut_and_says_so() {
+    let (dir, mut s) = vault("long");
+    let outcomes = run(&mut s, vec![read("Long.md")]);
+    assert!(matches!(&outcomes[0], Outcome::Done(t) if t.ends_with("[cut at 20000 characters]")));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// Only the vault's notes, and the person's tab stays as it is.
+#[test]
+fn it_reads_nothing_else_and_moves_nothing() {
+    let (dir, mut s) = vault("nothing");
+    s.run("file.open", &json!({"path": "Choir/Spring.md"})).unwrap();
+    let before = (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace);
+    for path in ["../secret.md", "/etc/passwd", "Choir/../../secret.md", "nothing.md", "", ".pyrite/app.json"] {
+        let outcomes = run(&mut s, vec![read(path)]);
+        assert!(matches!(outcomes[..], [Outcome::Failed(_)]), "{path}: {outcomes:?}");
     }
-}
-
-fn call(tool: &str, parameters: Value) -> AssistantContent {
-    AssistantContent::ToolCall(ToolCall::from_wire(
-        format!("call-{tool}"),
-        ToolFunction::new(ToolName::new(tool).unwrap(), parameters),
-    ))
-}
-
-fn assistant(script: Vec<AssistantContent>) -> Assistant<Tasks> {
-    let schema = json!({"type": "object", "properties": {"title": {"type": "string"}}});
-    let reads = ToolAnnotations::default().with_read_only(true).with_open_world(false);
-    let undoable = ToolAnnotations::default().with_destructive(false).with_open_world(false);
-    let add = |s: &mut Tasks, p: &Value| {
-        s.push(p["title"].as_str().ok_or("`title` is missing")?.to_string());
-        Ok(json!("added"))
-    };
-    let tools = vec![
-        Tool::new("list", "The tasks.", reads, schema.clone(), |s: &mut Tasks, _: &Value| Ok(json!(s))).unwrap(),
-        Tool::new("add", "Adds a task.", undoable, schema.clone(), add).unwrap(),
-        Tool::new("publish", "Publishes the tasks.", ToolAnnotations::default(), schema, add).unwrap(),
-    ];
-    Assistant::new("Be brief.", tools, Box::new(Script(Mutex::new(script.into()))))
-}
-
-fn add_milk() -> Vec<AssistantContent> {
-    vec![call("add", json!({"title": "milk"})), AssistantContent::text("Done.")]
-}
-
-#[test]
-fn a_change_waits_for_a_yes() {
-    let (mut a, mut tasks) = (assistant(add_milk()), Tasks::new());
-    a.send("add milk");
-    a.tick(&mut tasks);
-    a.tick(&mut tasks);
-    assert!(tasks.is_empty(), "it asks first");
-
-    let id = a.questions()[0].id.clone();
-    a.answer(&id, Answer::Allow);
-    a.tick(&mut tasks);
-    a.tick(&mut tasks);
-    assert_eq!(tasks, ["milk"]);
-    assert_eq!(a.view().last(), Some(&Entry::Assistant("Done.".into())));
-    assert!(!a.busy());
-}
-
-#[test]
-fn a_question_survives_a_restart_and_runs_once() {
-    let (mut a, mut tasks) = (assistant(add_milk()), Tasks::new());
-    a.send("add milk");
-    a.tick(&mut tasks);
-    a.tick(&mut tasks);
-    let file = serde_json::to_string(&a.save()).unwrap();
-    drop(a);
-
-    let mut b = assistant(vec![AssistantContent::text("Done.")]);
-    b.restore(serde_json::from_str(&file).unwrap()).unwrap();
-    b.tick(&mut tasks);
-    let id = b.questions()[0].id.clone();
-    b.answer(&id, Answer::Allow);
-    b.tick(&mut tasks);
-    b.tick(&mut tasks);
-    assert_eq!(tasks, ["milk"]);
-}
-
-#[test]
-fn plan_refuses_whatever_the_model_sends() {
-    let (mut a, mut tasks) = (assistant(add_milk()), Tasks::new());
-    a.mode = Mode::Plan;
-    a.send("add milk");
-    for _ in 0..4 {
-        a.tick(&mut tasks);
-    }
-    assert!(tasks.is_empty() && a.questions().is_empty() && !a.busy());
-}
-
-#[test]
-fn auto_asks_still_before_going_outside() {
-    let mut script = add_milk();
-    script.insert(1, call("publish", json!({"title": "x"})));
-    let (mut a, mut tasks) = (assistant(script), Tasks::new());
-    a.mode = Mode::Auto;
-    a.send("add milk, publish");
-    for _ in 0..4 {
-        a.tick(&mut tasks);
-    }
-    assert_eq!(tasks, ["milk"], "the change ran, the publication waits");
-    assert_eq!(a.questions()[0].tool, "publish");
-}
-
-#[test]
-fn stopping_closes_the_open_call_and_the_conversation_goes_on() {
-    let mut script = add_milk();
-    script.truncate(1);
-    script.push(AssistantContent::text("Hello."));
-    let (mut a, mut tasks) = (assistant(script), Tasks::new());
-    a.send("add milk");
-    a.tick(&mut tasks);
-    a.tick(&mut tasks);
-    a.stop();
-    assert!(a.questions().is_empty());
-
-    let messages = serde_json::to_value(a.save()).unwrap()["messages"].to_string();
-    assert!(messages.matches("call-add").count() >= 2, "the call has a result: {messages}");
-    a.send("hello");
-    a.tick(&mut tasks);
-    a.tick(&mut tasks);
-    assert_eq!(a.view().last(), Some(&Entry::Assistant("Hello.".into())));
-    assert!(tasks.is_empty());
-}
-
-#[test]
-fn junk_from_the_model_is_an_error_at_worst() {
-    for junk in [json!(null), json!([1]), json!("x"), json!({"title": 3}), json!({})] {
-        for tool in ["add", "list", "nothing"] {
-            let mut a = assistant(vec![call(tool, junk.clone()), AssistantContent::text("Sorry.")]);
-            a.mode = Mode::Auto;
-            let mut tasks = Tasks::new();
-            a.send("go");
-            for _ in 0..6 {
-                a.tick(&mut tasks);
-            }
-            assert!(!a.busy() && tasks.is_empty(), "{tool} {junk}: {:?}", a.view());
+    for junk in [json!(null), json!([]), json!({"path": 3, "query": 4}), json!({"query": "("}), json!("x")] {
+        for tool in ["list_notes", "search", "read_note", "edit_note"] {
+            run(&mut s, vec![calls(tool, junk.clone())]);
         }
     }
+    assert_eq!(before, (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn without_a_vault_the_tools_say_so() {
+    let mut s = Session::new(Document::new());
+    let outcomes =
+        run(&mut s, vec![read("a.md"), calls("list_notes", json!({})), calls("search", json!({"query": "a"}))]);
+    assert!(matches!(outcomes[0], Outcome::Failed(_)), "{outcomes:?}");
 }

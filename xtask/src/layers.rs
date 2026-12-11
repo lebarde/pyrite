@@ -36,10 +36,14 @@ pub const TABLE: &[(&str, Class)] = &[
     ("render", Class::Layer(3)),
     // L4: the engine: session, undo, command registry, catalog, I/O dispatch
     ("engine", Class::Layer(4)),
+    // the assistant's conversation, whatever runs the model; on the engine's layer so that
+    // neither can know the other
+    ("harness", Class::Layer(4)),
     // L5: integrations: control channel, MCP server
     ("agent", Class::Layer(5)),
-    // a trial (branch essai/rig): the assistant, the only crate that knows Rig
+    // Pyrite's side of the assistant (its tools), and the harness's engine, on Rig
     ("assistant", Class::Layer(5)),
+    ("harness-rig", Class::Layer(5)),
     // L6: the user interface (swappable)
     ("ui", Class::Layer(6)),
     // apps and tooling
@@ -56,6 +60,14 @@ pub const INTRA_LAYER_ORDER: &[&[&str]] = &[];
 /// External crates that are a UI toolkit or windowing dependency (`*` = prefix).
 pub const UI_CRATES: &[&str] =
     &["egui", "eframe", "egui_kittest", "egui_extras", "winit", "rfd", "wgpu", "bevy*", "iced*", "slint*"];
+
+/// External crates (`*` = prefix) that one workspace crate alone may name, binaries included: it
+/// hides them behind an interface of ours, so that they can be replaced.
+pub const CONFINED: &[(&str, &str)] = &[("rig", "harness-rig"), ("rig-*", "harness-rig")];
+
+/// Crates that plug one of those into such an interface: the binaries choose them, and no other
+/// crate may depend on one.
+pub const PLUGS: &[&str] = &["harness-rig"];
 
 /// First layer allowed to use UI crates.
 pub const UI_MIN_LAYER: u8 = 6;
@@ -82,10 +94,28 @@ fn intra_layer_allowed(from: &str, to: &str) -> bool {
     })
 }
 
-fn is_ui_crate(name: &str) -> bool {
-    UI_CRATES.iter().any(|p| match p.strip_suffix('*') {
+fn matches(pattern: &str, name: &str) -> bool {
+    match pattern.strip_suffix('*') {
         Some(prefix) => name.starts_with(prefix),
-        None => name == *p,
+        None => name == pattern,
+    }
+}
+
+fn is_ui_crate(name: &str) -> bool {
+    UI_CRATES.iter().any(|p| matches(p, name))
+}
+
+/// The dependencies of `c` that [`CONFINED`] or [`PLUGS`] keep for others.
+fn out_of_bounds(c: &Crate, class: Class) -> impl Iterator<Item = Violation> {
+    let ours = short_name(&c.name);
+    c.deps.iter().filter_map(move |d| {
+        let owner = CONFINED.iter().find(|(p, owner)| !d.workspace && matches(p, &d.name) && *owner != ours);
+        let plug = d.workspace && class != Class::Exempt && PLUGS.contains(&short_name(&d.name)) && d.name != c.name;
+        let (krate, dep) = (c.name.clone(), d.name.clone());
+        match owner {
+            Some((_, owner)) => Some(Violation::Confined { krate, dep, owner }),
+            None => plug.then_some(Violation::Plug { krate, dep }),
+        }
     })
 }
 
@@ -125,6 +155,17 @@ pub enum Violation {
         dep: String,
         layer: u8,
     },
+    /// An external crate that another of ours hides ([`CONFINED`]).
+    Confined {
+        krate: String,
+        dep: String,
+        owner: &'static str,
+    },
+    /// A crate for the binaries to choose ([`PLUGS`]).
+    Plug {
+        krate: String,
+        dep: String,
+    },
     /// Its manifest doesn't take the workspace's lints.
     NoLints {
         krate: String,
@@ -145,6 +186,12 @@ impl std::fmt::Display for Violation {
             }
             Violation::Upward { krate, dep, from, to } => {
                 write!(f, "{krate} (L{from}) -> {dep} (L{to}): a crate may only depend on strictly lower layers")
+            }
+            Violation::Confined { krate, dep, owner } => {
+                write!(f, "{krate} depends on `{dep}`: only {PREFIX}{owner} may name it")
+            }
+            Violation::Plug { krate, dep } => {
+                write!(f, "{krate} depends on {dep}: only a binary may choose it (depend on its interface)")
             }
             Violation::NoLints { krate } => {
                 write!(f, "{krate}: its Cargo.toml lacks `[lints] workspace = true` (the never-crash lints)")
@@ -171,6 +218,7 @@ pub fn check(crates: &[Crate]) -> Vec<Violation> {
             out.push(Violation::Unregistered { krate: c.name.clone() });
             continue;
         };
+        out.extend(out_of_bounds(c, class));
         let Class::Layer(layer) = class else { continue };
         for d in &c.deps {
             if d.name == c.name {
@@ -416,6 +464,35 @@ mod tests {
             assert!(matches!(v[..], [Violation::UiBelowMin { layer: 4, .. }]), "{dep}");
         }
         assert!(check(&[c("pyrite-engine", &[("eguilike_not", Normal, false)])]).is_empty());
+    }
+
+    /// Rig can be replaced because one crate alone names it, and the binaries alone name that one.
+    #[test]
+    fn rig_stays_behind_its_interface() {
+        let engine = c("pyrite-harness-rig", &[("pyrite-harness", Normal, true), ("rig-agent", Normal, false)]);
+        let app = c("pyrite", &[("pyrite-harness-rig", Normal, true), ("pyrite-ui", Normal, true)]);
+        assert!(check(&[engine, app]).is_empty());
+        for krate in ["pyrite-harness", "pyrite-assistant", "pyrite-ui", "pyrite"] {
+            for (dep, kind) in [("rig", Normal), ("rig-core", Normal), ("rig-agent", Dev)] {
+                let v = check(&[c(krate, &[(dep, kind, false)])]);
+                assert!(matches!(v[..], [Violation::Confined { .. }]), "{krate} {dep}: {v:?}");
+            }
+        }
+        for krate in ["pyrite-harness", "pyrite-assistant", "pyrite-ui"] {
+            for kind in [Normal, Dev] {
+                let v = check(&[c(krate, &[("pyrite-harness-rig", kind, true)])]);
+                assert!(v.iter().any(|v| matches!(v, Violation::Plug { .. })), "{krate}: {v:?}");
+            }
+        }
+        assert!(check(&[c("pyrite-ui", &[("rigid", Normal, false)])]).is_empty(), "another crate");
+    }
+
+    /// The engine doesn't know there is an assistant, nor the harness that it is in Pyrite.
+    #[test]
+    fn the_engine_and_the_harness_ignore_each_other() {
+        for (a, b) in [("pyrite-engine", "pyrite-harness"), ("pyrite-harness", "pyrite-engine")] {
+            assert!(matches!(check(&[c(a, &[(b, Normal, true)])])[..], [Violation::Upward { .. }]));
+        }
     }
 
     #[test]

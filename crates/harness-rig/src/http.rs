@@ -1,78 +1,26 @@
-//! A model at an address that speaks OpenAI's format (SoloLM, Ollama, llama.cpp…), through
-//! `ureq`: one thread for each answer, so no Tokio.
+//! Rig's door to the network, on `ureq`.
 
 use std::io::Read;
-use std::sync::mpsc::{Receiver, Sender, channel};
 
-use futures::StreamExt;
-use rig_core::DynModel;
-use rig_core::completion::CompletionRequest;
 use rig_core::http_client::{
     BoxedStream, Bytes, Error, HttpClientExt, LazyBody, MultipartForm, Request, Response, StreamingResponse,
 };
-use rig_core::operation::Completion;
-use rig_core::providers::openai::OpenAIConfig;
-use rig_core::streaming::{Item, StreamEvent};
 
-use crate::assistant::{Heard, Model};
-
-/// One answer's error, at most.
+/// An error's text, at most.
 const MAX_ERROR_BYTES: u64 = 64 * 1024;
+
+/// One answer, at most: what is said, its envelopes (far longer), the model's thoughts.
+const MAX_ANSWER_BYTES: u64 = 256 * 1024 * 1024;
 
 /// Bytes read at once.
 const CHUNK: usize = 8 * 1024;
 
-pub struct HttpModel {
-    model: DynModel<Completion>,
-    wake: std::sync::Arc<dyn Fn() + Send + Sync>,
-}
-
-impl HttpModel {
-    /// `wake` is called each time something comes (a window asks for a frame).
-    pub fn new(address: &str, key: &str, model: &str, wake: impl Fn() + Send + Sync + 'static) -> Self {
-        let client = OpenAIConfig::new(key).with_base_url(address).connect(Ureq::new());
-        HttpModel { model: client.chat(model).erase(), wake: std::sync::Arc::new(wake) }
-    }
-}
-
-impl Model for HttpModel {
-    fn ask(&self, request: CompletionRequest) -> Receiver<Heard> {
-        let (say, heard) = channel();
-        let (model, wake) = (self.model.clone(), self.wake.clone());
-        std::thread::spawn(move || {
-            let end = match futures::executor::block_on(stream(&model, request, &say, &*wake)) {
-                Ok(end) => end,
-                Err(error) => Heard::Failed(error),
-            };
-            let _ = say.send(end);
-            wake();
-        });
-        heard
-    }
-}
-
-async fn stream(
-    model: &DynModel<Completion>,
-    request: CompletionRequest,
-    say: &Sender<Heard>,
-    wake: &(dyn Fn() + Send + Sync),
-) -> Result<Heard, String> {
-    let mut reply = model.stream(request).map_err(|e| e.to_string())?;
-    while let Some(item) = reply.next().await {
-        if let Item::Event(StreamEvent::Text { text, .. }) = item.map_err(|e| e.to_string())? {
-            say.send(Heard::Text(text)).map_err(|_| "cancelled".to_string())?;
-            wake();
-        }
-    }
-    reply.finish().await.map(|r| Heard::Done(Box::new(r))).map_err(|e| e.to_string())
-}
-
-/// Rig's door to the network, on `ureq`: it waits, which is fine on a thread of its own.
+/// It waits, which is fine on a thread of its own.
 #[derive(Clone)]
-struct Ureq(ureq::Agent);
+pub struct Ureq(ureq::Agent);
 
 impl Ureq {
-    fn new() -> Self {
+    pub fn new() -> Self {
         Ureq(ureq::Agent::config_builder().http_status_as_error(false).build().into())
     }
 
@@ -103,7 +51,7 @@ impl HttpClientExt for Ureq {
 
     async fn send_streaming(&self, request: Request<Bytes>) -> Result<StreamingResponse, Error> {
         let (parts, body) = self.call(request)?.into_parts();
-        let mut reader = body.into_reader();
+        let mut reader = body.into_with_config().limit(MAX_ANSWER_BYTES).reader();
         let chunks = futures::stream::iter(std::iter::from_fn(move || {
             let mut chunk = vec![0; CHUNK];
             match reader.read(&mut chunk) {

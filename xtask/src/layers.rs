@@ -38,6 +38,8 @@ pub const TABLE: &[(&str, Class)] = &[
     ("engine", Class::Layer(4)),
     // L5: integrations: control channel, MCP server
     ("agent", Class::Layer(5)),
+    // a trial (branch essai/rig): the assistant, the only crate that knows Rig
+    ("assistant", Class::Layer(5)),
     // L6: the user interface (swappable)
     ("ui", Class::Layer(6)),
     // apps and tooling

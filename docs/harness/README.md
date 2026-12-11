@@ -56,6 +56,7 @@ flowchart LR
 | [interface.md](interface.md) | the Rust interface, the rules it keeps, the test kit: **the normative part** |
 | [doors.md](doors.md) | the same thing through ACP and through WASM |
 | [hosts.md](hosts.md) | Zed, Rustick, Home Assistant and others: how each would use it, what each one changed in the design |
+| [rig.md](rig.md) | the trial of Rig: what it gives, what it lacks, what is proposed |
 | [pyrite.md](pyrite.md) | how Pyrite takes it in, and how it stays out of the rest of Pyrite |
 
 ## What exists already
@@ -65,7 +66,7 @@ Checked on 2026-12-11. The need is seen by others: it is worth doing, and not al
 | Project | What it is | Why not simply that one |
 |---|---|---|
 | [io-harness](https://github.com/initorigin/io-harness) | the nearest idea: an embeddable agent in Rust, with permissions, sessions, MCP | asynchronous on Tokio in its examples, a store in SQLite (C code), a workspace that is a folder on disk; its documentation mentions neither the browser nor ACP |
-| [Rig](https://docs.rs/crate/rig/latest) | a large library of models and agents, MIT, which runs in the browser | a toolkit to build an agent with, not a finished one; about thirty dependencies, interfaces that break between versions. **The most serious alternative** |
+| [Rig](https://github.com/0xPlaygrounds/rig) | a library of models and agents, MIT, whose agent loop is the state machine this specification describes | **tried on 2026-12-11, and it suits: see [rig.md](rig.md)**, which proposes it in place of `longe`'s core |
 | [Goose](https://github.com/aaif-goose/goose/discussions/9848) | a full agent, being cut into crates | about 700 crates in its graph ([a project that tried](https://github.com/block/buzz/pull/3262)) |
 | OpenCode, Claude Code, Codex | full agents, run beside the application | nothing on a telephone or in a browser; a second program to install |
 

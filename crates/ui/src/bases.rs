@@ -909,7 +909,8 @@ impl BasePane {
         asks: &mut Vec<BaseAsk>,
     ) {
         let Some(row) = r.groups.get(gi).and_then(|g| g.rows.get(ri)) else { return };
-        let tr_style = look.style(&[BASE, Node::new("tr").state(if hovered { State::HOVER } else { 0 })]);
+        let line = Node::new("tr").state(if hovered { State::HOVER } else { 0 });
+        let tr_style = look.style_of(ui.id().with(("row", flat)), &[BASE, line]);
         paint_box(ui.painter(), rect, &tr_style);
         let sel = selection(b);
         let mut x = rect.left();
@@ -1169,7 +1170,7 @@ impl BasePane {
         let h = pic_h + st.padding.top + st.padding.bottom + line_h * (1 + values.len()) as f32;
         let (rect, resp) = ui.allocate_exact_size(vec2(width, h), Sense::click_and_drag());
         let hovered = resp.hovered();
-        let st = look.style(&[BASE, Node::new("card").state(if hovered { State::HOVER } else { 0 })]);
+        let st = look.style_of(resp.id, &[BASE, Node::new("card").state(if hovered { State::HOVER } else { 0 })]);
         paint_box(ui.painter(), rect, &st);
         if picture {
             let pr = Rect::from_min_size(rect.min, vec2(width, pic_h)).shrink(1.0);

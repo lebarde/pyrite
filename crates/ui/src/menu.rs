@@ -68,7 +68,7 @@ pub fn item(
         (true, true) => State::HOVER,
         _ => 0,
     };
-    let style = look.style(&[menu, Node::with("item", classes).state(state)]);
+    let style = look.style_of(resp.id.with(label), &[menu, Node::with("item", classes).state(state)]);
     paint_box(ui.painter(), rect, &style);
     let fg = tint(style.color, &style);
     // The icon at the row's start, the hint at its end: turned in a right-to-left window.

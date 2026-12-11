@@ -3,6 +3,7 @@
 //! use it, so an option that is off still shows something to click.
 
 use egui::{Sense, vec2};
+use pyrite_engine::style::transition::Animated;
 use pyrite_engine::style::{Node, State};
 
 use crate::look::{Look, color};
@@ -20,13 +21,16 @@ pub fn switch(ui: &mut egui::Ui, look: &mut Look, on: &mut bool, label: &str) ->
         *on = !*on;
         resp.mark_changed();
     }
-    let st = look.style(&[node(*on, if resp.hovered() { State::HOVER } else { 0 })]);
+    // Known by its name too: other settings may take its place.
+    let id = resp.id.with(label);
+    let st = look.style_of(id, &[node(*on, if resp.hovered() { State::HOVER } else { 0 })]);
     let r = st.border_radius.clamp(0.0, h / 2.0);
     ui.painter().rect_filled(rect, r, color(st.background));
     // The knob: inside the padding, at the end its state says.
     let pad = st.padding.left.clamp(0.0, h / 4.0);
     let k = h / 2.0 - pad;
-    let x = if *on { rect.right() - pad - k } else { rect.left() + pad + k };
+    let slid = look.moved(id, Animated::Translate, f32::from(*on), &st).value;
+    let x = egui::lerp(rect.left() + pad + k..=rect.right() - pad - k, slid);
     ui.painter().circle_filled(egui::pos2(x, rect.center().y), k, color(st.color));
     let on = *on;
     resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Checkbox, true, on, label));

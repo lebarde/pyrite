@@ -69,6 +69,7 @@ mod swipe;
 mod switch;
 pub mod tabs;
 pub mod titlebar;
+pub mod transition;
 
 mod dialogs;
 mod dock;
@@ -1153,6 +1154,8 @@ mod tests_dock;
 mod tests_explorer;
 #[cfg(test)]
 mod tests_tables;
+#[cfg(test)]
+mod tests_transition;
 
 /// The name of the note's view (`mode`), as the status bar shows it.
 pub(crate) fn mode_label(mode: Mode) -> &'static str {

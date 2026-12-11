@@ -525,6 +525,7 @@ pub const VARIABLES: &[VarDef] = &[
     var("--heading-color", "the colour of headings"),
     var("--link", "the colour of links"),
     var("--caret-width", "the caret's thickness"),
+    var("--transition-fast", "how long what changes takes to change (`0ms`: at once)"),
     var("--mermaid-node-background", "diagrams' nodes and participants"),
     var("--mermaid-node-border", "the outline of diagrams' nodes"),
     var("--mermaid-line-color", "diagrams' edges and arrows"),

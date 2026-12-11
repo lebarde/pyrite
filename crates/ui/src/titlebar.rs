@@ -9,7 +9,7 @@
 
 use egui::{Align2, Rect, Sense, Vec2, pos2, vec2};
 use pyrite_engine::render::Mode;
-use pyrite_engine::style::{Node, State};
+use pyrite_engine::style::Node;
 use pyrite_engine::window::Request;
 use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
@@ -113,12 +113,8 @@ impl App {
         let resp = ui.interact(rect, ui.id().with(("title-button", id)), Sense::click());
         self.title_taken.push(rect);
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
-        let state = match (why.is_some(), resp.hovered()) {
-            (true, _) => State::DISABLED,
-            (false, true) => State::HOVER,
-            _ => 0,
-        };
-        let style = self.look.style(&[TITLEBAR, Node::with("button", classes).state(state)]);
+        let state = look::button_state(&resp, why.is_none());
+        let style = self.look.style_of(resp.id, &[TITLEBAR, Node::with("button", classes).state(state)]);
         if style.hidden {
             return false;
         }
@@ -288,8 +284,8 @@ impl App {
         let label = self.session.registry().get("workspace.tabs").map(|c| tr(c.label)).unwrap_or_default();
         let resp = ui.interact(button, ui.id().with("tab-list"), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
-        let state = if resp.hovered() { State::HOVER } else { 0 };
-        let style = self.look.style(&[bar, Node::new("button").state(state)]);
+        let state = look::button_state(&resp, true);
+        let style = self.look.style_of(resp.id, &[bar, Node::new("button").state(state)]);
         look::paint_box(ui.painter(), button, &style);
         // The count in a rounded square, as on a phone.
         let ink = look::tint(style.color, &style);

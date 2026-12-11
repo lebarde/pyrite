@@ -60,7 +60,7 @@ pub fn icon_button(
 pub fn search_field(ui: &mut egui::Ui, look: &mut Look, text: &mut String, hint: &str) -> egui::Response {
     let id = ui.make_persistent_id("panel-search");
     let focused = ui.memory(|m| m.has_focus(id));
-    let st = look.style(&[EXPLORER, Node::new("input").state(if focused { State::FOCUS } else { 0 })]);
+    let st = look.style_of(id, &[EXPLORER, Node::new("input").state(if focused { State::FOCUS } else { 0 })]);
     let font = look.font(&st);
     let row = ui.fonts_mut(|f| f.row_height(&font));
     let room = crate::look::inset(&st);
@@ -575,7 +575,7 @@ fn snippet_row_rows(
     let h = galley.size().y + 6.0;
     let (rect, resp) = ui.allocate_exact_size(vec2(w, h), Sense::click());
     let state = if resp.hovered() { State::HOVER } else { 0 };
-    let style = look.style(&[EXPLORER, Node::new("item").state(state)]);
+    let style = look.style_of(resp.id, &[EXPLORER, Node::new("item").state(state)]);
     paint_box(ui.painter(), rect, &style);
     ui.painter().galley(rect.min + vec2(18.0, 3.0), galley, fg);
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, text));

@@ -152,14 +152,19 @@ pub fn row(
     hint: &str,
     chevron: Option<bool>,
 ) -> egui::Response {
-    row_sensing(ui, look, panel, classes, indent, label, hint, chevron, Sense::click())
+    // What it shows names it from one frame to the next, not its place, which a list scrolled
+    // or changed gives to another.
+    let id = ui.id().with((label, indent.to_bits()));
+    row_sensing(ui, look, id, panel, classes, indent, label, hint, chevron, Sense::click())
 }
 
-/// [`row`], sensing `sense` (the explorer's rows are dragged too).
+/// [`row`], known as `id` from one frame to the next, sensing `sense` (the explorer's rows are
+/// dragged too).
 #[allow(clippy::too_many_arguments)]
 fn row_sensing(
     ui: &mut egui::Ui,
     look: &mut Look,
+    id: egui::Id,
     panel: Node<'static>,
     classes: &[&str],
     indent: f32,
@@ -181,7 +186,7 @@ fn row_sensing(
         egui::Rect::from_min_max(full.min + vec2(base.margin.left, 0.0), full.max - vec2(base.margin.right, 0.0));
     ui.add_space(base.margin.bottom);
     let state = if resp.hovered() { State::HOVER } else { 0 };
-    let style = look.style(&[panel, Node::with("item", classes).state(state)]);
+    let style = look.style_of(id, &[panel, Node::with("item", classes).state(state)]);
     paint_box(ui.painter(), rect, &style);
     // From the row's start: its left, its right in a right-to-left window (the indent, a
     // closed folder's chevron pointing the other way).
@@ -264,8 +269,19 @@ impl Explorer {
     /// The row whose name is edited: the field over it. Enter, or a click elsewhere, renames
     /// it (`file.rename`); Escape, or a name left as it was or empty, keeps its name.
     fn naming_row(&mut self, ui: &mut egui::Ui, look: &mut Look, indent: f32) -> Option<Ask> {
-        let resp =
-            row_sensing(ui, look, EXPLORER, &["folder", "is-selected"], indent, "", "", Some(false), Sense::hover());
+        let id = ui.id().with("naming");
+        let resp = row_sensing(
+            ui,
+            look,
+            id,
+            EXPLORER,
+            &["folder", "is-selected"],
+            indent,
+            "",
+            "",
+            Some(false),
+            Sense::hover(),
+        );
         let style = look.style(&[EXPLORER, Node::with("item", &["folder", "is-selected"])]);
         let naming = self.naming.as_mut()?;
         // Where the label would be: after the indent and the chevron.
@@ -613,7 +629,8 @@ impl Explorer {
         // A finger dragged up or down scrolls the list, as on every phone (a row that sensed the
         // drag would take it from the list): a file moves from its menu, Move file to….
         let sense = if look.finger { Sense::click() } else { Sense::click_and_drag() };
-        let resp = row_sensing(ui, look, EXPLORER, &classes, indent, label, "", chevron, sense);
+        let id = ui.id().with(&key);
+        let resp = row_sensing(ui, look, id, EXPLORER, &classes, indent, label, "", chevron, sense);
         if resp.drag_started() {
             resp.dnd_set_drag_payload(Self::dragged(s, &key));
         }

@@ -7,8 +7,11 @@ use egui::{
     Color32, CornerRadius, FontData, FontDefinitions, FontFamily, FontId, Painter, Rect, Stroke, StrokeKind,
     TextFormat, pos2,
 };
-use pyrite_engine::style::{ComputedStyle, Node, Rgba, StyleCache, Theme};
+use pyrite_engine::style::transition::{Animated, Timing};
+use pyrite_engine::style::{ComputedStyle, Node, Rgba, State, StyleCache, Theme};
 use pyrite_engine::system_fonts::{self, Family, STYLES, style_slot};
+
+use crate::transition::{Moved, Transitions};
 
 /// The bundled fonts ([`pyrite_engine::render::fonts`]), one egui family per face. Read when
 /// the fonts are installed, not copied into a table of this crate: a table built at compile time
@@ -162,6 +165,19 @@ pub fn color(c: Rgba) -> Color32 {
 /// A colour of the node styled `s`, faded by the node's opacity.
 pub fn tint(c: Rgba, s: &ComputedStyle) -> Color32 {
     color(c.fade(s.opacity))
+}
+
+/// The state a button is in: greyed, pressed, or under the pointer.
+pub fn button_state(resp: &egui::Response, enabled: bool) -> u8 {
+    if !enabled {
+        State::DISABLED
+    } else if resp.is_pointer_button_down_on() {
+        State::HOVER | State::ACTIVE
+    } else if resp.hovered() {
+        State::HOVER
+    } else {
+        0
+    }
 }
 
 fn radius(s: &ComputedStyle) -> CornerRadius {
@@ -365,6 +381,8 @@ pub struct Look {
     mirrored: std::collections::HashMap<usize, (Arc<ComputedStyle>, Arc<ComputedStyle>)>,
     /// Drawn for a finger (a touch screen's): see [`Look::target`].
     pub finger: bool,
+    /// What is on its way from one style to another.
+    transitions: Transitions,
     /// Nodes asked for that are not in the style tree's vocabulary (tests check it stays
     /// empty: a theme must be able to reach every node the UI paints).
     #[cfg(test)]
@@ -393,6 +411,7 @@ impl Look {
             atlas_seen: (0.0, 0.0),
             mirrored: std::collections::HashMap::new(),
             finger: false,
+            transitions: Transitions::default(),
             #[cfg(test)]
             unknown: Default::default(),
         }
@@ -404,10 +423,23 @@ impl Look {
         if self.finger { side.max(FINGER) } else { side }
     }
 
-    /// Follow the session's theme (a new version empties the cache).
+    /// Follow the session's theme (a new version empties the cache; what it changes jumps).
     pub fn sync(&mut self, theme: &Arc<Theme>) {
         if theme.version() != self.theme.version() {
             self.theme = Arc::clone(theme);
+            self.transitions.forget();
+        }
+    }
+
+    /// A frame starts: the transitions go on to its time.
+    pub fn start_frame(&mut self, ctx: &egui::Context) {
+        self.transitions.start_frame(ctx);
+    }
+
+    /// A frame ends: another comes while something moves.
+    pub fn end_frame(&mut self, ctx: &egui::Context) {
+        if self.transitions.end_frame() {
+            ctx.request_repaint();
         }
     }
 
@@ -519,6 +551,20 @@ impl Look {
         }
     }
 
+    /// The style of the widget `id` at this frame: `path`'s, or on its way there from the one it
+    /// showed (the theme's `transition`). For what changes as it is used: a button, a row.
+    pub fn style_of(&mut self, id: egui::Id, path: &[Node<'_>]) -> Arc<ComputedStyle> {
+        let style = self.style(path);
+        self.transitions.style(id, style)
+    }
+
+    /// Where the number `id` a view drives is at this frame, on its way to `target` as `style`
+    /// says `property` changes (a panel's width, a knob's place). Asked at each frame: the
+    /// first time, it is at its target.
+    pub fn moved(&mut self, id: egui::Id, property: Animated, target: f32, style: &ComputedStyle) -> Moved {
+        self.transitions.value(id, property, target, style)
+    }
+
     /// egui's own widgets (windows, buttons, text fields, scroll bars) from the theme, once
     /// per theme version.
     pub fn apply_visuals(&mut self, ctx: &egui::Context) {
@@ -528,12 +574,17 @@ impl Look {
         self.visuals_for = self.theme.version();
         // The side panels' edges are easy to catch (owner's bug, 2026-11-03: egui's 3 points
         // each side needed aiming).
-        ctx.all_styles_mut(|s| s.interaction.resize_grab_radius_side = GRAB);
         let app = self.style(&[]);
+        // What egui moves by itself (a menu or a window fading in, a panel sliding, a scroll bar)
+        // takes the time the root gives its opacity.
+        let fade = app.transition.of(Animated::Opacity).map_or(0.0, Timing::end);
+        ctx.all_styles_mut(|s| {
+            s.interaction.resize_grab_radius_side = GRAB;
+            s.animation_time = fade;
+        });
         let button = self.style(&[Node::new("toolbar"), Node::new("button")]);
-        let hover = self.style(&[Node::new("toolbar"), Node::new("button").state(pyrite_engine::style::State::HOVER)]);
-        let pressed =
-            self.style(&[Node::new("toolbar"), Node::new("button").state(pyrite_engine::style::State::ACTIVE)]);
+        let hover = self.style(&[Node::new("toolbar"), Node::new("button").state(State::HOVER)]);
+        let pressed = self.style(&[Node::new("toolbar"), Node::new("button").state(State::ACTIVE)]);
         let status = self.style(&[Node::new("statusbar")]);
         let palette = self.style(&[Node::new("palette")]);
         let input = self.style(&[Node::new("palette"), Node::new("input")]);

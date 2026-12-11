@@ -80,6 +80,7 @@
   --radius: 4px;
   --caret-width: 2px;
   --focus-dim: 0.35;
+  --transition-fast: 120ms;
 
   /* Graph view */
   --graph-node: var(--text-muted);
@@ -160,6 +161,11 @@
   --code-variable: #ee8cab;
   --code-property: #dcc074;
 }
+
+/* Whatever changes goes to its new look little by little. On every node, with the weakest of
+ * selectors: a theme's own rule for a node, or `* { transition: none }`, wins. On the root, it
+ * also paces what opens (menus, windows, tooltips fade in; the left panel slides). */
+* { transition: all var(--transition-fast) ease-in-out; }
 
 /* Chrome */
 titlebar, toolbar, formatbar, statusbar, sidebar { background: var(--background-secondary); }

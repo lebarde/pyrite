@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-11 | Transitions (owner's request): buttons, tabs, rows and switches go to their new look in a short ease-in-out, menus and windows fade in, the left panel slides. Themes set them with CSS's `transition`; `* { transition: none }` in a snippet turns them off ([theming](docs/theming.md#transitions)) |
 | 2026-12-11 | The palette, the Quick Switcher and the link suggestions find words typed without their accents (`modele` finds *modèle*) |
 | 2026-12-11 | The command palette and the chat share one place, at the right (owner's request): `Mod+P` opens the commands there, over the note, which doesn't move; Tab goes to the chat and back with the text typed; what no command matches is asked to the assistant; the chat widens the panel, and Escape gives the note its room back |
 | 2026-12-11 | A chat with an AI assistant, in the right panel (owner's request): it lists, searches and reads the vault's notes to answer, and can't change them. It talks to the model you name, on your machine or elsewhere, in OpenAI's format; its answers show as a note whose links open the notes ([harness](docs/harness/README.md)) |

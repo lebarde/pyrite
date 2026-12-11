@@ -8,7 +8,7 @@
 
 use egui::{Sense, Vec2};
 use pyrite_engine::render::Mode;
-use pyrite_engine::style::{Node, State};
+use pyrite_engine::style::Node;
 use pyrite_i18n::{tr, trc};
 use serde_json::json;
 
@@ -70,12 +70,8 @@ impl App {
         let side = self.look.target(BUTTON);
         let (rect, resp) = ui.allocate_exact_size(Vec2::splat(side), Sense::click());
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, why.is_none(), label));
-        let state = match (why.is_some(), resp.hovered()) {
-            (true, _) => State::DISABLED,
-            (false, true) => State::HOVER,
-            _ => 0,
-        };
-        let style = self.look.style(&[Node::new(bar), Node::new("button").state(state)]);
+        let state = look::button_state(&resp, why.is_none());
+        let style = self.look.style_of(resp.id, &[Node::new(bar), Node::new("button").state(state)]);
         if style.hidden {
             return None;
         }

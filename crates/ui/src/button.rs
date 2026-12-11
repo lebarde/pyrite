@@ -3,9 +3,9 @@
 //! node it sits in, with its label (and key) on hover and in the accessibility tree.
 
 use egui::{Sense, vec2};
-use pyrite_engine::style::{Node, State};
+use pyrite_engine::style::Node;
 
-use crate::look::{Look, paint_box, tint};
+use crate::look::{Look, button_state, paint_box, tint};
 
 /// A square button with an icon. [`IconButton::new`], then what differs, then
 /// [`IconButton::show`].
@@ -57,15 +57,10 @@ impl<'a> IconButton<'a> {
         let side = look.target(self.side);
         let inset = self.inset + (side - self.side) / 2.0;
         let (rect, resp) = ui.allocate_exact_size(vec2(side, side), sense);
-        let state = if !self.enabled {
-            State::DISABLED
-        } else if resp.hovered() {
-            State::HOVER
-        } else {
-            0
-        };
+        let state = button_state(&resp, self.enabled);
         let classes: &[&str] = if self.on == Some(true) { &["is-active"] } else { &[] };
-        let style = look.style(&[self.context, Node::with("button", classes).state(state)]);
+        let style =
+            look.style_of(resp.id.with(self.label), &[self.context, Node::with("button", classes).state(state)]);
         paint_box(ui.painter(), rect, &style);
         crate::icons::paint(self.icon, ui.painter(), rect.shrink(inset), tint(style.color, &style));
         let (label, enabled) = (self.label, self.enabled);

@@ -146,6 +146,29 @@ fn bench_frames_huge_note() {
     }
 }
 
+/// The left panel sliding: the panes change width at each frame, and the note with them.
+#[test]
+#[ignore]
+fn bench_frames_panel() {
+    let lines = sized(200_000);
+    let file = huge_note_file(lines).unwrap();
+    for (readable, text) in [(true, "a readable line"), (false, "the pane's width")] {
+        let mut s = session();
+        s.run("file.open", &json!({"path": file})).unwrap();
+        s.options.readable_length = readable;
+        let mut w = Window::new(s);
+        w.frames(5, |_| wheel(-120.0));
+        let mut sliding = Samples::new();
+        for _ in 0..4 {
+            w.run("workspace.toggleLeftSidebar", json!({}));
+            for _ in 0..8 {
+                sliding.time(|| w.frame(Vec::new()));
+            }
+        }
+        sliding.report(&format!("left panel sliding, text as wide as {text} (200k lines)"), FRAME);
+    }
+}
+
 #[test]
 #[ignore]
 fn bench_frames_vault() {

@@ -50,6 +50,12 @@ impl Rgba {
     pub fn fade(self, f: f32) -> Rgba {
         Rgba { a: clamp_u8(f32::from(self.a) * f.clamp(0.0, 1.0)), ..self }
     }
+
+    /// The colour on the way from this one to `to`, at `progress` (0 to 1; past either, it goes
+    /// on as far as colours go).
+    pub fn toward(self, to: Rgba, progress: f32) -> Rgba {
+        blend(self, 1.0 - progress, to, progress)
+    }
 }
 
 /// The named colours of CSS Color 4 (a public specification), plus `transparent`.
@@ -335,7 +341,7 @@ pub fn split_top(v: &str, sep: char) -> Vec<&str> {
     out
 }
 
-/// `color-mix(in srgb, A [p%], B [q%])`, interpolated with premultiplied alpha as CSS does.
+/// `color-mix(in srgb, A [p%], B [q%])`.
 fn color_mix(inner: &str) -> Option<Rgba> {
     let parts = split_top(inner, ',');
     let [space, a, b] = parts.as_slice() else { return None };
@@ -367,14 +373,16 @@ fn color_mix(inner: &str) -> Option<Rgba> {
         return None;
     }
     // Percentages summing under 100% make the result transparent by as much.
-    let scale = sum.min(1.0);
-    let (wa, wb) = (pa / sum, pb / sum);
-    let (aa, ab) = (f32::from(ca.a) / 255.0, f32::from(cb.a) / 255.0);
-    let alpha = aa * wa + ab * wb;
-    let ch = |x: u8, y: u8| {
-        if alpha <= 0.0 { 0 } else { clamp_u8((f32::from(x) * aa * wa + f32::from(y) * ab * wb) / alpha) }
-    };
-    Some(Rgba { r: ch(ca.r, cb.r), g: ch(ca.g, cb.g), b: ch(ca.b, cb.b), a: clamp_u8(alpha * scale * 255.0) })
+    Some(blend(ca, pa / sum, cb, pb / sum).fade(sum))
+}
+
+/// `wa` of `a` and `wb` of `b` (which add up to 1), interpolated with premultiplied alpha as
+/// CSS does.
+fn blend(a: Rgba, wa: f32, b: Rgba, wb: f32) -> Rgba {
+    let (wa, wb) = (wa * f32::from(a.a) / 255.0, wb * f32::from(b.a) / 255.0);
+    let alpha = wa + wb;
+    let ch = |x: u8, y: u8| if alpha <= 0.0 { 0 } else { clamp_u8((f32::from(x) * wa + f32::from(y) * wb) / alpha) };
+    Rgba { r: ch(a.r, b.r), g: ch(a.g, b.g), b: ch(a.b, b.b), a: clamp_u8(alpha * 255.0) }
 }
 
 /// `#abc`, `#aabbcc(dd)`, `rgb()`/`rgba()`, `hsl()`/`hsla()`, `color-mix(in srgb, …)`, a
@@ -425,11 +433,12 @@ pub struct Ctx {
     pub pct: Option<f32>,
 }
 
-/// A value of `calc()`: a plain number or a length in pixels.
+/// A value of `calc()`: a plain number, a length in pixels, a time in seconds.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Num {
     Number(f32),
     Px(f32),
+    Seconds(f32),
 }
 
 /// Most nested parentheses or functions in one value.
@@ -479,6 +488,7 @@ impl Calc<'_> {
             acc = match (acc, rhs) {
                 (Num::Number(a), Num::Number(b)) => Num::Number(a + op * b),
                 (Num::Px(a), Num::Px(b)) => Num::Px(a + op * b),
+                (Num::Seconds(a), Num::Seconds(b)) => Num::Seconds(a + op * b),
                 // `0` is also a length.
                 (Num::Px(a), Num::Number(b)) | (Num::Number(b), Num::Px(a)) if b == 0.0 => Num::Px(a),
                 _ => return None,
@@ -500,8 +510,12 @@ impl Calc<'_> {
             acc = match (acc, rhs, mul) {
                 (Num::Number(a), Num::Number(b), true) => Num::Number(a * b),
                 (Num::Px(a), Num::Number(b), true) | (Num::Number(b), Num::Px(a), true) => Num::Px(a * b),
+                (Num::Seconds(a), Num::Number(b), true) | (Num::Number(b), Num::Seconds(a), true) => {
+                    Num::Seconds(a * b)
+                }
                 (Num::Number(a), Num::Number(b), false) if b != 0.0 => Num::Number(a / b),
                 (Num::Px(a), Num::Number(b), false) if b != 0.0 => Num::Px(a / b),
+                (Num::Seconds(a), Num::Number(b), false) if b != 0.0 => Num::Seconds(a / b),
                 _ => return None,
             };
         }
@@ -537,17 +551,17 @@ impl Calc<'_> {
         if !self.eat(b')') {
             return None;
         }
-        let same =
-            |l: &[Num]| l.iter().all(|n| matches!(n, Num::Number(_))) || l.iter().all(|n| matches!(n, Num::Px(_)));
         let val = |n: &Num| match n {
-            Num::Number(x) | Num::Px(x) => *x,
+            Num::Number(x) | Num::Px(x) | Num::Seconds(x) => *x,
         };
         let wrap = |kind: &Num, x: f32| match kind {
             Num::Number(_) => Num::Number(x),
             Num::Px(_) => Num::Px(x),
+            Num::Seconds(_) => Num::Seconds(x),
         };
         let first = *list.first()?;
-        if !same(&list) {
+        let same_kind = |n: &Num| std::mem::discriminant(n) == std::mem::discriminant(&first);
+        if !list.iter().all(same_kind) {
             return None;
         }
         match (name, list.as_slice()) {
@@ -598,6 +612,8 @@ impl Calc<'_> {
             "cm" => px(96.0 / 2.54),
             "mm" => px(96.0 / 25.4),
             "q" => px(96.0 / 101.6),
+            "s" => Some(Num::Seconds(n)),
+            "ms" => Some(Num::Seconds(n / 1000.0)),
             _ => None,
         }
     }
@@ -622,7 +638,7 @@ pub fn length(v: &str, ctx: Ctx) -> Option<f32> {
     match eval(v, ctx)? {
         Num::Px(px) => Some(sane(px)),
         Num::Number(0.0) => Some(0.0),
-        Num::Number(_) => None,
+        Num::Number(_) | Num::Seconds(_) => None,
     }
 }
 
@@ -630,7 +646,15 @@ pub fn length(v: &str, ctx: Ctx) -> Option<f32> {
 pub fn number(v: &str) -> Option<f32> {
     match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
         Num::Number(n) => Some(sane(n)),
-        Num::Px(_) => None,
+        Num::Px(_) | Num::Seconds(_) => None,
+    }
+}
+
+/// A time in seconds: `120ms`, `0.12s`, `calc(100ms * 2)`. A number alone, even 0, is not one.
+pub fn time(v: &str) -> Option<f32> {
+    match eval(v, Ctx { em: 0.0, rem: 0.0, pct: None })? {
+        Num::Seconds(s) => Some(sane(s)),
+        Num::Number(_) | Num::Px(_) => None,
     }
 }
 
@@ -639,6 +663,7 @@ pub fn number_or_length(v: &str, ctx: Ctx) -> Option<Result<f32, f32>> {
     match eval(v, ctx)? {
         Num::Number(n) => Some(Ok(sane(n))),
         Num::Px(px) => Some(Err(sane(px))),
+        Num::Seconds(_) => None,
     }
 }
 

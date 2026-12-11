@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-20 · **Change:** minor (the cost of right-to-left text) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-11 · **Change:** minor (the left panel sliding) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -56,6 +56,8 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 | Quick Switcher: opening it (every note listed) | 95 ms | 10 ms | 7 ms |
 | Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (the version before, run alongside: 15–17) |
 | Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms | 5.5 ms |
+
+The left panel sliding open or closed (2026-12-11) narrows the note at each frame: 0.5 ms a frame on the note of 200,000 lines in readable lines (its rows don't change), 6 ms when its lines are as wide as the pane (those in view are laid out again).
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
 

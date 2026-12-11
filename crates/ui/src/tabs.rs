@@ -10,7 +10,7 @@ use pyrite_engine::panes::Pane;
 use pyrite_engine::style::{Node, State};
 use pyrite_i18n::tr;
 
-use crate::look::{Look, paint_box, tint};
+use crate::look::{Look, button_state, paint_box, tint};
 
 pub const TABBAR: Node<'static> = Node::new("tabbar");
 
@@ -153,7 +153,7 @@ pub fn strip(
     drops.follow(&resp, id, &t.title);
     let classes: &[&str] = if shown { &["is-active"] } else { &[] };
     let tab = Node::with("tab", classes).state(if resp.hovered() { State::HOVER } else { 0 });
-    let style = look.style(&[TABBAR, tab]);
+    let style = look.style_of(resp.id, &[TABBAR, tab]);
     paint_box(ui.painter(), rect, &style);
     let fg = tint(style.color, &style);
     let galley = ui.painter().layout_no_wrap(t.title.clone(), look.font(&style), fg);
@@ -276,7 +276,7 @@ pub fn bar(
         let classes: &[&str] = if shown { &["is-active"] } else { &[] };
         let state = if hovered { State::HOVER } else { 0 };
         let tab = Node::with("tab", classes).state(state);
-        let style = look.style(&[TABBAR, tab]);
+        let style = look.style_of(id, &[TABBAR, tab]);
         paint_box(&painter, rect, &style);
 
         let show_close = shown || hovered || t.pinned;
@@ -298,8 +298,8 @@ pub fn bar(
         let text_x = if rtl { text.right() - galley.size().x } else { text.left() };
         painter.galley(pos2(text_x, rect.center().y - galley.size().y / 2.0), galley, fg);
         if show_close {
-            let b =
-                look.style(&[TABBAR, tab, Node::new("button").state(if close.hovered() { State::HOVER } else { 0 })]);
+            let button = Node::new("button").state(button_state(&close, true));
+            let b = look.style_of(close.id, &[TABBAR, tab, button]);
             paint_box(&painter, close_rect, &b);
             let inset = (b.padding.top + 2.0).min(side / 3.0);
             if t.pinned {
@@ -337,7 +337,7 @@ pub fn bar(
     let plus_ltr = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
     let rect = flip(plus_ltr);
     let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());
-    let b = look.style(&[TABBAR, Node::new("button").state(if resp.hovered() { State::HOVER } else { 0 })]);
+    let b = look.style_of(resp.id, &[TABBAR, Node::new("button").state(button_state(&resp, true))]);
     paint_box(&painter, rect, &b);
     plus(&painter, rect.shrink((b.padding.top + 4.0).min(tab_h / 3.0)), tint(b.color, &b));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("New tab")));

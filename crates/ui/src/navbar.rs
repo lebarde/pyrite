@@ -116,8 +116,8 @@ impl App {
             None => pyrite_i18n::tr("Ribbon"),
         };
         resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
-        let state = if resp.hovered() { pyrite_engine::style::State::HOVER } else { 0 };
-        let style = self.look.style(&[Node::new(NAVBAR), Node::new("button").state(state)]);
+        let state = look::button_state(&resp, true);
+        let style = self.look.style_of(resp.id, &[Node::new(NAVBAR), Node::new("button").state(state)]);
         look::paint_box(ui.painter(), rect, &style);
         let icon = quick.as_deref().map_or("menu", pyrite_engine::icons::for_command);
         crate::icons::paint(icon, ui.painter(), rect.shrink(side / 4.0), look::tint(style.color, &style));

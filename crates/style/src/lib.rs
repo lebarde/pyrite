@@ -38,6 +38,7 @@
 
 pub mod parse;
 pub mod props;
+pub mod transition;
 pub mod value;
 pub mod vocab;
 
@@ -49,6 +50,7 @@ use serde::Serialize;
 
 use parse::{Combinator, Compound, Declaration, FilterKind, Selector};
 pub use parse::{Diagnostic, Level, Scheme, Stylesheet, Variants, parse};
+use transition::Transition;
 pub use value::Rgba;
 use value::substitute;
 
@@ -326,6 +328,8 @@ pub struct ComputedStyle {
     pub hidden: bool,
     /// The node's opacity times its ancestors' (what a painter multiplies alpha by).
     pub opacity: f32,
+    /// How what the node shows goes from one style to the next.
+    pub transition: Arc<Transition>,
     /// Custom properties in scope (inherited), for painters that read theme variables.
     #[serde(skip)]
     pub vars: Arc<BTreeMap<String, String>>,
@@ -356,6 +360,7 @@ impl Default for ComputedStyle {
             max_width: None,
             hidden: false,
             opacity: 1.0,
+            transition: Arc::default(),
             vars: Arc::new(BTreeMap::new()),
         }
     }
@@ -403,6 +408,11 @@ impl ComputedStyle {
             vars: Arc::clone(&parent.vars),
             ..ComputedStyle::initial()
         }
+    }
+
+    /// Its transition, to be changed.
+    fn transition_mut(&mut self) -> &mut Transition {
+        Arc::make_mut(&mut self.transition)
     }
 
     /// What CSS resolves at computed-value time: borders without a style have no width;
@@ -704,6 +714,20 @@ mod tests {
             let t = theme(&css);
             let _ = t.compute(&[Node::with("app", &["x"]), Node::new("p").state(State::HOVER), Node::new("em")]);
         }
+
+        /// Whatever a theme asks of a transition, how far it has gone is a number, and it ends.
+        #[test]
+        fn hostile_transitions_end(
+            value in "(all|color|none|, |[0-9]{1,9}(\\.|e)?[0-9]?m?s |-?[0-9]{1,3}ms |cubic-bezier\\([0-9.e,-]{0,20}\\) |var\\(--x\\) ){0,8}",
+            elapsed in proptest::num::f32::ANY,
+        ) {
+            let s = theme(&format!(":root {{ --x: {value} }} p {{ transition: {value} }}")).compute(&[Node::new("app"), Node::new("p")]);
+            if let Some(t) = s.transition.of(transition::Animated::Color) {
+                prop_assert!(t.end() > 0.0 && t.end() <= 2.0 * transition::MAX_SECONDS);
+                prop_assert!(t.progress(elapsed).is_finite() || elapsed.is_nan());
+                prop_assert_eq!(t.progress(t.end() + 1.0), 1.0);
+            }
+        }
     }
 
     fn theme(css: &str) -> Theme {
@@ -832,6 +856,52 @@ mod tests {
         assert_eq!(t.compute(&[Node::with("li", &["task"])]).color, Rgba::rgb(255, 0, 0));
         assert_eq!(t.compute(&[Node::with("li", &["task", "done"])]).color, Rgba::rgb(0, 128, 0));
         assert_eq!(t.compute(&[Node::new("h2"), Node::new("em")]).color, Rgba::rgb(0, 0, 255));
+    }
+
+    /// `transition` goes through the cascade as any property: `var()` in it, a longhand over the
+    /// shorthand; what `var()` makes invalid leaves no transition.
+    #[test]
+    fn transitions_cascade_with_variables() {
+        use transition::{Animated, Timing};
+        let css = ":root { --fast: 120ms; --bad: -5s } * { transition: all var(--fast) ease-in-out } \
+                   button { transition-property: color } h1 { transition: color var(--bad) }";
+        let t = theme(css);
+        let of = |t: &Theme, tag: &'static str, p| {
+            t.compute(&[Node::new("app"), Node::new(tag)]).transition.of(p).map(Timing::end)
+        };
+        assert_eq!(of(&t, "item", Animated::Color), Some(0.12));
+        assert_eq!(of(&t, "button", Animated::Color), Some(0.12));
+        assert_eq!(of(&t, "button", Animated::Opacity), None);
+        assert_eq!(of(&t, "h1", Animated::Color), None);
+        // Not inherited.
+        let t = theme("item { transition: all 1s }");
+        let span = t.compute(&[Node::new("item"), Node::new("span")]);
+        assert_eq!(span.transition.of(Animated::Color), None);
+    }
+
+    /// `* { transition: none }` in a snippet stops them all, and one variable paces them all:
+    /// the built-in theme never asks for one with a selector that would win.
+    #[test]
+    fn one_line_changes_every_transition_of_the_builtin_theme() {
+        use transition::{Animated, Timing};
+        let with = |css: &str| {
+            let sheets =
+                vec![("default".into(), Arc::new(parse(DEFAULT_CSS))), ("snippet".into(), Arc::new(parse(css)))];
+            Theme::new(sheets, Scheme::Light)
+        };
+        let ends = |t: &Theme| -> Vec<Option<f32>> {
+            let root = Node::with("app", &["theme-light"]);
+            vocab::NODES
+                .iter()
+                .filter(|n| !n.tag.starts_with("::"))
+                .flat_map(|n| n.classes.iter().map(|c| (n.tag, std::slice::from_ref(c))).chain([(n.tag, &[][..])]))
+                .map(|(tag, classes)| t.compute(&[root, Node::with(tag, classes)]))
+                .flat_map(|s| [Animated::Color, Animated::Width].map(|p| s.transition.of(p).map(Timing::end)))
+                .collect()
+        };
+        assert!(ends(&with("")).iter().all(|e| e.is_some_and(|s| s <= 0.2)), "quick, everywhere");
+        assert!(ends(&with("* { transition: none }")).iter().all(Option::is_none));
+        assert!(ends(&with(":root { --transition-fast: 0ms }")).iter().all(Option::is_none));
     }
 
     #[test]

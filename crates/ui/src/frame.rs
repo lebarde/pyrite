@@ -174,6 +174,7 @@ impl App {
             }
         }
         self.look.atlas_used(&ctx);
+        self.look.end_frame(&ctx);
         // Last, once every widget (egui's own included) chose the pointer's shape.
         ctx.output_mut(|o| o.cursor_icon = look::portable_cursor(o.cursor_icon));
     }
@@ -192,6 +193,7 @@ impl App {
         self.follow_recording(ctx);
         self.follow_chat(ctx);
         self.follow_system_scheme(ctx);
+        self.look.start_frame(ctx);
         self.look.sync(self.session.appearance.theme());
         self.look.apply_visuals(ctx);
         self.follow_the_width(ctx);
@@ -493,7 +495,7 @@ impl App {
     /// The left and right panels, and what they ask for.
     fn side_panels(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
         let layout = self.session.workspace;
-        let left = if layout.left_sidebar { self.left_panel(ui, ctx) } else { None };
+        let left = self.left_panel(ui, ctx, layout.left_sidebar);
         let mut graph_ask = None;
         let right = if layout.right_sidebar { self.right_panel(ui, ctx, &mut graph_ask) } else { None };
         if let Some(ask) = left.or(right) {
@@ -505,7 +507,8 @@ impl App {
         self.chat_ask();
     }
 
-    fn left_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) -> Option<Ask> {
+    /// The left panel, `open` or not: it slides in and out, the panes following its edge.
+    fn left_panel(&mut self, ui: &mut egui::Ui, ctx: &egui::Context, mut open: bool) -> Option<Ask> {
         let style = self.look.style(&[shell::EXPLORER]);
         if style.hidden {
             return None;
@@ -514,8 +517,9 @@ impl App {
             .resizable(true)
             .default_size(LEFT_PANEL)
             .min_size(PANEL_MIN)
+            .drag_to_open(false)
             .frame(look::frame(&style))
-            .show(ui, |ui| self.left_contents(ui));
+            .show_collapsible(ui, &mut open, |ui| self.left_contents(ui))?;
         borders(ctx, &r.response, &style);
         r.inner
     }
@@ -524,9 +528,14 @@ impl App {
     fn left_contents(&mut self, ui: &mut egui::Ui) -> Option<Ask> {
         mirror::from_right(ui, mirror::window(), |ui| {
             // At the bottom: the vault switcher, Help, Settings.
+            let room = ui.clip_rect();
             panel(egui::Panel::bottom("files-footer"))
                 .frame(egui::Frame::NONE.inner_margin(egui::Margin { top: 6, ..Default::default() }))
-                .show(ui, |ui| mirror::from_right(ui, mirror::window(), |ui| self.left_footer(ui)));
+                .show(ui, |ui| {
+                    // While the panel slides, a panel within it would show past its edge.
+                    ui.shrink_clip_rect(room);
+                    mirror::from_right(ui, mirror::window(), |ui| self.left_footer(ui));
+                });
             let switch = panels::left_switcher(ui, &mut self.look, &self.session);
             let (look, s) = (&mut self.look, &mut self.session);
             let view = match s.workspace.left_view {

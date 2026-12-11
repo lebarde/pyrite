@@ -11,8 +11,11 @@
 //!
 //! Deliberate differences from a browser are listed in `docs/theming.md`.
 
+use std::sync::Arc;
+
 use serde::Serialize;
 
+use crate::transition::{self, Transition};
 use crate::value::{Ctx, Rgba, length, number, number_or_length, parse_color, sides, split_top};
 use crate::{ComputedStyle, LineStyle, Sides, VerticalAlign};
 
@@ -121,6 +124,26 @@ pub const PROPERTIES: &[Prop] = &[
     long("max-width", false, "none | <length>"),
     long("display", false, "none | block | inline | inline-block | flex | grid | … (only `none` changes anything)"),
     long("opacity", false, "<number> | <percentage>"),
+    short(
+        "transition",
+        false,
+        &["transition-property", "transition-duration", "transition-timing-function", "transition-delay"],
+        "none | [<property> || <duration> || <easing> || <delay>]#; property: all color background border-color \
+         border-radius opacity width translate; duration: 120ms, 0.12s, up to 10s; easing: linear ease ease-in \
+         ease-out ease-in-out cubic-bezier(x1, y1, x2, y2)",
+    ),
+    long(
+        "transition-property",
+        false,
+        "none | [all | color | background | border-color | border-radius | opacity | width | translate]#",
+    ),
+    long("transition-duration", false, "<time>#: 120ms, 0.12s, up to 10s"),
+    long(
+        "transition-timing-function",
+        false,
+        "[linear | ease | ease-in | ease-out | ease-in-out | cubic-bezier(x1, y1, x2, y2)]#, x1 and x2 from 0 to 1",
+    ),
+    long("transition-delay", false, "<time>#, up to 10s; negative: it starts part of the way"),
 ];
 
 /// The property called `name`.
@@ -231,6 +254,10 @@ fn copy(s: &mut ComputedStyle, from: &ComputedStyle, longhand: &str) {
         "max-width" => s.max_width = from.max_width,
         "display" => s.hidden = from.hidden,
         "opacity" => s.opacity = from.opacity,
+        "transition-property" => s.transition_mut().properties = from.transition.properties.clone(),
+        "transition-duration" => s.transition_mut().durations = from.transition.durations.clone(),
+        "transition-timing-function" => s.transition_mut().easings = from.transition.easings.clone(),
+        "transition-delay" => s.transition_mut().delays = from.transition.delays.clone(),
         l => {
             let Some(i) = side_of(l) else { return };
             if l.starts_with("padding") {
@@ -589,6 +616,11 @@ pub fn apply(s: &mut ComputedStyle, parent: &ComputedStyle, name: &str, v: &str,
             };
             set(n, |n| s.opacity = n.clamp(0.0, 1.0))
         }
+        ("transition", _) => set(Transition::parse(v), |t| s.transition = Arc::new(t)),
+        ("transition-property", _) => set(transition::parse_properties(v), |x| s.transition_mut().properties = x),
+        ("transition-duration", _) => set(transition::parse_durations(v), |x| s.transition_mut().durations = x),
+        ("transition-timing-function", _) => set(transition::parse_easings(v), |x| s.transition_mut().easings = x),
+        ("transition-delay", _) => set(transition::parse_delays(v), |x| s.transition_mut().delays = x),
         (l, _) => match side_of(l) {
             Some(i) if l.starts_with("padding-") => set(length(v, ctx).filter(|p| *p >= 0.0), |x| s.padding.set(i, x)),
             Some(i) if l.starts_with("margin-") => set(length(v, ctx), |x| s.margin.set(i, x)),
@@ -650,6 +682,9 @@ mod tests {
                 "display" => "none",
                 "opacity" => "0.5",
                 "vertical-align" => "super",
+                "transition-property" => "none",
+                "transition-duration" | "transition-delay" => "7s",
+                "transition-timing-function" => "linear",
                 _ => "7px",
             };
             for pass in 0..3 {
@@ -681,6 +716,12 @@ mod tests {
             ("letter-spacing", "0.05em"),
             ("caret-color", "auto"),
             ("background", "none"),
+            ("transition", "none"),
+            ("transition", "color 0.1s ease-in-out, background 120ms cubic-bezier(0.2, 0, 0, 1.4) 20ms"),
+            ("transition", "calc(100ms * 2)"),
+            ("transition-property", "border-color, WIDTH"),
+            ("transition-duration", "0s, 10s"),
+            ("transition-delay", "-100ms"),
         ] {
             assert_eq!(validate(name, ok), Ok(()), "{name}: {ok}");
         }
@@ -698,6 +739,25 @@ mod tests {
             ("background", "url(x.png) red"),
             ("border-radius", "1px 2px 3px 4px 5px"),
             ("font-size", "-2px"),
+            ("transition", "padding 1s"),
+            ("transition", "color none"),
+            ("transition", "none, color 1s"),
+            ("transition", "color 1s 1s 1s"),
+            ("transition", "color 0"),
+            ("transition", "color 1s steps(3)"),
+            ("transition-property", "color, none"),
+            ("transition-duration", "-1s"),
+            ("transition-duration", "10.1s"),
+            ("transition-duration", "1e30s"),
+            ("transition-duration", "NaNs"),
+            ("transition-duration", "calc(1s / 0)"),
+            ("transition-duration", "5px"),
+            ("transition-delay", "-11s"),
+            ("transition-timing-function", "cubic-bezier(2, 0, 0, 1)"),
+            ("transition-timing-function", "cubic-bezier(0, 0, 1)"),
+            ("transition-timing-function", "cubic-bezier(0, 1e9, 1, 1)"),
+            ("color", "1s"),
+            ("padding", "1ms"),
         ] {
             assert!(validate(name, bad).is_err(), "{name}: {bad}");
         }

@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-11-06 · **Change:** minor (`edge.series-*`, `edge.flow-*`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (`transition`) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -128,6 +128,7 @@ then per element. `appearance.vocabulary {"part": "variables"}` lists them.
 | Palette | `--accent`, `--background`, `--background-secondary`, `--text`, `--text-muted`, `--text-faint`, `--text-on-accent`, `--text-error` (Delete in a menu) |
 | Derived (from the palette, with `color-mix()`) | `--background-hover`, `--background-code`, `--border`, `--selection`, `--active`, `--highlight`, `--link`, `--math-color` |
 | Type and metrics | `--font-interface`, `--font-text`, `--font-monospace`, `--font-size`, `--font-size-interface`, `--line-height`, `--line-width`, `--radius`, `--caret-width`, `--focus-dim` (opacity of the other paragraphs in Focus Mode) |
+| Motion | `--transition-fast` (`120ms`): how long what changes takes to change ([transitions](#transitions)) |
 | Headings | `--h1-size` … `--h6-size`, `--heading-weight`, `--heading-color` |
 
 The built-in theme sets them on `:root` and `.theme-dark` only (the lowest specificity), so a
@@ -168,6 +169,7 @@ Each layers over the default theme like a user's theme, sets only documented var
 | At-rules | `@media (prefers-color-scheme: dark \| light)` | everything else (`@import`, `@font-face`…) |
 | Colours | `#rgb(a)` `#rrggbb(aa)`, `rgb()` `rgba()` `hsl()` `hsla()` (commas or spaces, `/ alpha`, hue in `deg` `turn` `rad` `grad`), `color-mix(in srgb, a p%, b q%)`, the 148 CSS named colours, `transparent`, `currentColor` | other colour spaces (`oklch()`, `color()`), `color-mix()` in other spaces |
 | Lengths | `px` `em` `rem` `pt` `pc` `in` `cm` `mm` `q`, `0`; `calc()` (`+ - * /`, nested), `min()` `max()` `clamp()`; `%` where CSS takes it of the font size (`font-size`, `line-height`) | `vw` `vh` `ex` `ch`, `%` of a container |
+| Times | `s`, `ms`, `calc()` of them | a bare number (`0` too, as in CSS) |
 | Variables | custom properties (`--x`) and `var(--x, fallback)`, anywhere in a value | `@property` |
 
 ### Properties
@@ -196,10 +198,45 @@ mention go back to their initial value).
 | `max-width` | no | `none`, a length |
 | `display` | no | `none` hides the node and everything in it; other values are accepted and change nothing |
 | `opacity` | no | a number or `%`; it fades the node and everything in it |
+| `transition` (`-property`, `-duration`, `-timing-function`, `-delay`) | no | `none`, or `property ∥ duration ∥ easing ∥ delay`, …: how the node goes to its new look ([transitions](#transitions)) |
 
 A declaration whose value doesn't parse is reported with its line and skipped (an earlier
 declaration still applies). A value that only fails once `var()` is substituted makes the
 property `unset`, as CSS does.
+
+### Transitions
+
+`transition` says how a node goes from one look to the next, when the pointer comes over it or when it is chosen, instead of jumping there.
+
+```css
+/* This theme's buttons light up slowly, and go out at once. */
+toolbar button:hover { background: var(--accent); transition: background 300ms ease-out; }
+toolbar button { transition: none; }
+
+/* The tabs: a time for each colour. */
+tabbar tab { transition: color 100ms linear, background 250ms cubic-bezier(0.2, 0, 0, 1) 50ms; }
+```
+
+As in CSS, the rule that counts is the one of the look being gone to; a change of mind half-way comes back from where it was, as quickly as it came; what appears appears at once.
+
+| What | Values |
+|---|---|
+| Property | `all`; `color`, `background` (or `background-color`), `border-color`, `border-radius`, `opacity`; `translate` (a switch's knob); `width` (kept for the size of a panel: nothing uses it yet) |
+| Duration, delay | a time, at most 10 s; a duration isn't negative; a negative delay starts part of the way |
+| Easing | `linear`, `ease` (the initial one), `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier(x1, y1, x2, y2)`, `x1` and `x2` between 0 and 1 |
+
+Anything else is reported, and the declaration skipped: `steps()`, another property (a font's size or a box's padding would lay the text out again at each step), a list of more than 16.
+
+**Faster, slower, none.** The built-in theme gives every node `transition: all var(--transition-fast) ease-in-out`, with the weakest of selectors (`*`), so any theme or snippet changes it in one line:
+
+```css
+:root { --transition-fast: 250ms }  /* slower */
+* { transition: none }              /* none at all */
+```
+
+**What opens** is moved by the window's toolkit: menus, windows and tooltips fade in, the left panel slides. They take the time that the root (`app`) gives its `opacity`, whatever the easing; the two lines above reach them too, and `app { transition: opacity 80ms }` sets them apart. There is no `@starting-style`.
+
+**What jumps still:** the note's own text (the caret and what is typed are never late), the Quick Switcher's and the suggestions' lists, the graph and canvases, the toolkit's plain buttons and check boxes in windows. A change of theme shows at once.
 
 ### Differences from a browser
 

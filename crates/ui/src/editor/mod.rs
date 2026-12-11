@@ -31,7 +31,7 @@ use pyrite_engine::render::{Mode, table};
 use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_engine::{Selection, Session};
 
-use crate::look::{Look, color, paint_box, tint};
+use crate::look::{Look, button_state, color, paint_box, tint};
 use heights::Heights;
 use hit::{Target, hit_lines, icon_rect, target_at};
 use layout::{Cached, Columns, Kind, Line, Measured};
@@ -1555,8 +1555,8 @@ fn table_handles(ui: &mut egui::Ui, look: &mut Look, st: &Structure, lines: &[Li
         for (r, id, label) in [(under, "table.addRow", "Add row"), (right, "table.addColumn", "Add column")] {
             let resp = ui.interact(r, ui.id().with(("table-add", t, id)), Sense::click());
             resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
-            let state = if resp.hovered() { pyrite_engine::style::State::HOVER } else { 0 };
-            let style = look.style(&[EDITOR, Node::with("button", &["table-add"]).state(state)]);
+            let state = button_state(&resp, true);
+            let style = look.style_of(resp.id, &[EDITOR, Node::with("button", &["table-add"]).state(state)]);
             paint_box(ui.painter(), r, &style);
             let icon = Rect::from_center_size(r.center(), vec2(side - 4.0, side - 4.0));
             crate::icons::paint("plus", ui.painter(), icon, tint(style.color, &style));

@@ -5796,3 +5796,79 @@ msgstr "Zrušeno před spuštěním"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Vybraný text:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "přemýšlel"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "hledal „{words}“"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "hledal {n}krát"
+msgstr[1] "hledal {n}krát"
+msgstr[2] "hledal {n}krát"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "přečetl {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "přečetl {n} poznámku"
+msgstr[1] "přečetl {n} poznámky"
+msgstr[2] "přečetl {n} poznámek"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "přečetl otevřenou poznámku"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "prošel seznam poznámek"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "zavolal {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} tokeny"
+msgstr[2] "{read} → {written} tokenů"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tokenů/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} volání modelu"
+msgstr[1] "{n} volání modelu"
+msgstr[2] "{n} volání modelu"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Do prvního slova: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Psaní: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Čeká se na model…"

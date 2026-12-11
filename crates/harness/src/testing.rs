@@ -6,7 +6,7 @@ use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 
-use crate::{Agent, Answer, Assistant, Call, Effect, Event, Mode, Outcome, Record, Returned, Tool, Turn};
+use crate::{Agent, Answer, Assistant, Call, Effect, Event, Mode, Outcome, Record, Returned, Spent, Tool, Turn};
 
 /// How long an engine may take to answer.
 const PATIENCE: Duration = Duration::from_secs(10);
@@ -73,6 +73,8 @@ impl Script {
             self.given = self.given.saturating_add(1);
             self.events.push_back(Event::Call(Call { id: format!("call-{}", self.given), tool, parameters }));
         }
+        // No server counts its tokens, and it takes no time.
+        self.events.push_back(Event::Spent(Spent { model: "script".into(), calls: 1, ..Spent::default() }));
         if self.waiting == 0 {
             self.events.push_back(Event::Done);
         }

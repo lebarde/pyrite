@@ -10,7 +10,8 @@
  *     banner (.remote) > button                        a question at the top of the note
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (.plain :focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
- *     sidebar.backlinks > div.chat-waiting > span.chat-waiting-icon (.wait-star .wait-crystal .wait-ring .wait-dots), span.chat-waiting-label
+ *     sidebar.backlinks > div.chat-waiting > span.chat-waiting-icon (.wait-star .wait-crystal .wait-ring .wait-dots), span.chat-waiting-label, span.chat-waiting-time
+ *     sidebar.backlinks > div.chat-steps (:hover), div.chat-step (.is-failed :hover) > span.chat-fold; div.chat-spent
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
@@ -231,6 +232,17 @@ span.chat-waiting-icon.wait-crystal { animation: wait-rock 1.8s ease-in-out infi
 span.chat-waiting-icon.wait-ring { animation: wait-spin 900ms linear infinite, wait-hue 3s ease-in-out infinite; }
 span.chat-waiting-icon.wait-dots { animation: wait-blink 1.2s steps(2, jump-none) infinite, wait-hue 3s ease-in-out infinite; }
 span.chat-waiting-label { color: var(--text-muted); animation: wait-breathe 1.6s ease-in-out infinite; }
+span.chat-waiting-time { color: var(--text-faint); }
+
+/* The assistant's steps, out of the way of what it says: a line that sums them up, a line for
+ * each once unfolded, muted until the pointer is on them. What a turn cost comes after its
+ * answer, fainter. */
+div.chat-steps, div.chat-step { color: var(--text-muted); }
+div.chat-steps:hover, div.chat-step:hover { color: var(--text); }
+div.chat-step { padding-left: 16px; }
+div.chat-step.is-failed { color: color-mix(in srgb, var(--text-error) 70%, var(--text-muted)); }
+span.chat-fold { color: var(--text-faint); font-size: 12px; }
+div.chat-spent { color: var(--text-faint); font-size: 0.85em; }
 
 graph { background: var(--background); color: var(--text-muted); font-size: 12px; }
 node { background: var(--graph-node); padding: 4px; }

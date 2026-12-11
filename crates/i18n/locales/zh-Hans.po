@@ -5773,3 +5773,71 @@ msgstr "运行前已取消"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "所选文本："
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "推理"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "搜索“{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "搜索 {n} 次"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "读取 {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "读取 {n} 条笔记"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "读取打开的笔记"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "查看笔记列表"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "调用 {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} 个词元"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} 词元/秒"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "调用模型 {n} 次"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "首个词之前：{time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "生成：{time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} 秒"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} 分 {s} 秒"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "正在等待模型…"

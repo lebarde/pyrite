@@ -5791,3 +5791,75 @@ msgstr "გაუქმდა გაშვებამდე"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "მონიშნული ტექსტი:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "იფიქრა"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "მოძებნა: „{words}“"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "მოძებნა {n}-ჯერ"
+msgstr[1] "მოძებნა {n}-ჯერ"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "წაიკითხა: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "წაიკითხა {n} ჩანაწერი"
+msgstr[1] "წაიკითხა {n} ჩანაწერი"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "წაიკითხა გახსნილი ჩანაწერი"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "დაათვალიერა ჩანაწერების სია"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "გამოიძახა: {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} ტოკენი"
+msgstr[1] "{read} → {written} ტოკენი"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} ტოკენი/წმ"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} მიმართვა მოდელთან"
+msgstr[1] "{n} მიმართვა მოდელთან"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "პირველ სიტყვამდე: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "წერა: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} წმ"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} წთ {s} წმ"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "მოდელს ელოდება…"

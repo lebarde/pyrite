@@ -101,7 +101,7 @@ fn what_no_command_matches_is_asked_to_the_assistant() {
     assert!(h.state().palette.is_none());
     let records = h.state().chat.records();
     assert_eq!(records.first(), Some(&Record::User("when is the spring concert?".into())));
-    assert_eq!(records.last(), Some(&Record::Assistant("In May.".into())));
+    assert_eq!(records.get(1), Some(&Record::Assistant("In May.".into())));
     assert_eq!(h.state().session.workspace.right_view, RightView::Chat);
     std::fs::remove_dir_all(dir).unwrap();
 }
@@ -142,7 +142,8 @@ fn the_chat_is_wide_until_escape() {
     let wide = note(&h).right();
     type_text(&mut h, "hello");
     press(&mut h, Key::Enter);
-    assert_eq!(h.state().chat.records().len(), 2);
+    // What was asked, the answer, what it cost.
+    assert_eq!(h.state().chat.records().len(), 3);
     press(&mut h, Key::Escape);
     let usual = note(&h).right();
     assert!(usual > wide + 50.0, "the note has its room back: {wide} → {usual}");

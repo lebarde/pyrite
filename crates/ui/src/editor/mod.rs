@@ -261,6 +261,11 @@ impl Editor {
         self.lines.iter().find(|l| l.block == block).map(|l| l.frame)
     }
 
+    /// The lines placed at the last frame, those in view: each one's block and box.
+    pub(crate) fn frames(&self) -> impl Iterator<Item = (usize, Rect)> + '_ {
+        self.lines.iter().map(|l| (l.block, l.frame))
+    }
+
     /// The note takes the keyboard, as a touch on it would: on a phone, the system's keyboard
     /// shows (again, if Back hid it); the caret comes into view.
     pub fn take_keyboard(&mut self) {

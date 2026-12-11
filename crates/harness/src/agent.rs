@@ -2,7 +2,7 @@
 
 use serde_json::Value;
 
-use crate::{Call, Failure, Record, Returned};
+use crate::{Call, Failure, Record, Returned, Spent};
 
 /// Calls to the model an engine may make in one turn: a model can turn in circles.
 pub const MAX_STEPS: usize = 20;
@@ -55,6 +55,8 @@ pub enum Event {
     /// person may read it; the model isn't given it back.
     Thought(String),
     Call(Call),
+    /// What a call to the model cost, once it has answered, when the engine knows.
+    Spent(Spent),
     Done,
     Failed(Failure),
 }

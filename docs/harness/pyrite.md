@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** minor (the model at work; its calls laid out to be read)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** minor (the steps on a faint line that unfolds; what a turn cost; waiting for the model)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -12,9 +12,9 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | First time | it leads to Settings › Assistant: a connector, then a model ([below](#connectors-models-and-keys)) |
 | Write | Enter sends, Shift+Enter goes to the line, ↑ in an empty field brings the last message back; the status bar shows these keys |
 | The model | in the menu under the field: a click on a name uses it now, its *Default* tick makes it the one conversations begin with |
-| The answer | shown as a note in Reading view: its links open the notes. While the model works, *Thinking…* stands where its next words will come |
-| While it works | where its next words will come, an icon moves (a star that turns, by default) and, until it says something, *Thinking…* breathes; the theme picks the icon and its moves in CSS ([theming](../theming.md#animations)) |
-| How it got there | what the model thought (if its server sends it: `reasoning_content`, `reasoning`) and each call of a tool, folded under a title: a click unfolds it, the call with its parameters and all the tool gave back, laid out to be read: a note's text as it is, the notes found or listed as links, short parameters on a line. What it thought is never sent back to a model |
+| The answer | shown as a note in Reading view: its links open the notes. Under it, faint, what the turn cost: the model, the time, the tokens read and written (as its server counts them) and how fast it wrote; hovered, the calls to the model, the time before its first word (the queue, loading the model, reading the conversation) and the time it wrote |
+| While it works | where its next words will come, an icon moves (a star that turns, by default), with what the model is doing: *Waiting for the model…* until something comes of it (the model may be loading), *Thinking…* while it thinks; past a second, how long the turn has taken. The theme picks the icon and its moves in CSS ([theming](../theming.md#animations)) |
+| How it got there | the model's steps between two things it says, what it thought (if its server sends it: `reasoning_content`, `reasoning`) and each call of a tool, sum up on a faint line, as in Claude Desktop (*Thought, searched for “concert”, read Spring*). A click unfolds them, a line each (a thought's first words, what a call did); a click on one shows what it holds: the thought, or what the tool was given (when its line doesn't say it) and all it gave back, laid out to be read: a note's text as it reads in the note (what it embeds, as a link), the notes found or listed as links, JSON as its fields, never as JSON. What it thought is never sent back to a model |
 | What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"). **It can't change anything** (`Mode::Plan`, and no tool that would) |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
 | Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
@@ -26,7 +26,7 @@ Four guards:
 - **Another vault begins another conversation**: what was said of one isn't sent about the next.
 - **The agents of the control channel** can write in the chat, not answer its questions (it has none yet).
 
-Not yet: conversations kept after closing, the notes of several folders, the web.
+Not yet: conversations kept after closing, the notes of several folders, the web. The chat can't tell a model being loaded from one reading the conversation: both are *Waiting for the model…* until SoloLM says which (asked of SoloLM on 2026-12-11; its engine on Rig would read it in the stream, before Rig).
 
 ## Connectors, models and keys
 

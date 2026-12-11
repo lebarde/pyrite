@@ -5775,3 +5775,71 @@ msgstr "実行前にキャンセルされました"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "選択したテキスト："
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "推論"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "「{words}」を検索"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "{n} 回検索"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "{note} を閲覧"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "{n} 件のノートを閲覧"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "開いているノートを閲覧"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "ノートの一覧を確認"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "{tool} を呼び出し"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} トークン"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} トークン/秒"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "モデル呼び出し {n} 回"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "最初の語まで: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "生成: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} 秒"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} 分 {s} 秒"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "モデルを待機中…"

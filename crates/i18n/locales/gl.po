@@ -5793,3 +5793,75 @@ msgstr "Cancelado antes de executarse"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Texto seleccionado:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "razoado"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "buscado «{words}»"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "buscado {n} vez"
+msgstr[1] "buscado {n} veces"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "lido {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "lida {n} nota"
+msgstr[1] "lidas {n} notas"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "lida a nota aberta"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "consultada a lista de notas"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "chamado {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} tokens"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tokens/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} chamada ao modelo"
+msgstr[1] "{n} chamadas ao modelo"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Antes da primeira palabra: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Escritura: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Agardando polo modelo…"

@@ -5802,3 +5802,83 @@ msgstr "Preklicano pred zagonom"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Izbrano besedilo:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "razmislil"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "iskal »{words}«"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "iskal {n}-krat"
+msgstr[1] "iskal {n}-krat"
+msgstr[2] "iskal {n}-krat"
+msgstr[3] "iskal {n}-krat"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "prebral {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "prebral {n} zapisek"
+msgstr[1] "prebral {n} zapiska"
+msgstr[2] "prebral {n} zapiske"
+msgstr[3] "prebral {n} zapiskov"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "prebral odprti zapisek"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "pregledal seznam zapiskov"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "poklical {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} žeton"
+msgstr[1] "{read} → {written} žetona"
+msgstr[2] "{read} → {written} žetone"
+msgstr[3] "{read} → {written} žetonov"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} žetonov/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} klic modela"
+msgstr[1] "{n} klica modela"
+msgstr[2] "{n} klici modela"
+msgstr[3] "{n} klicev modela"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Do prve besede: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Pisanje: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Čakanje na model…"

@@ -5799,3 +5799,79 @@ msgstr "Otkazano prije pokretanja"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Odabrani tekst:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "razmislio"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "tražio „{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "tražio {n} put"
+msgstr[1] "tražio {n} puta"
+msgstr[2] "tražio {n} puta"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "pročitao {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "pročitao {n} bilješku"
+msgstr[1] "pročitao {n} bilješke"
+msgstr[2] "pročitao {n} bilješki"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "pročitao otvorenu bilješku"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "pregledao popis bilješki"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "pozvao {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} tokena"
+msgstr[2] "{read} → {written} tokena"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tokena/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} poziv modelu"
+msgstr[1] "{n} poziva modelu"
+msgstr[2] "{n} poziva modelu"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Do prve riječi: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Pisanje: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Čeka se model…"

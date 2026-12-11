@@ -5799,3 +5799,75 @@ msgstr "Kinansela bago tumakbo"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Napiling teksto:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "nag-isip"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "hinanap ang “{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "naghanap nang {n} beses"
+msgstr[1] "naghanap nang {n} beses"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "binasa ang {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "nagbasa ng {n} tala"
+msgstr[1] "nagbasa ng {n} tala"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "binasa ang bukas na tala"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "tiningnan ang listahan ng mga tala"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "tinawag ang {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} token"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} token/seg"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} tawag sa modelo"
+msgstr[1] "{n} tawag sa modelo"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Bago ang unang salita: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Pagsulat: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} seg"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} seg"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Hinihintay ang modelo…"

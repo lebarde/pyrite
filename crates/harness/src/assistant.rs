@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 
 use serde_json::Value;
 
-use crate::{Agent, Call, Event, Failure, Outcome, Record, Returned, ToolSpec, Turn};
+use crate::{Agent, Call, Event, Failure, Outcome, Record, Returned, Spent, ToolSpec, Turn};
 
 /// Tools run in one turn, at most, whatever the engine allows.
 const MAX_CALLS: usize = 200;
@@ -114,6 +114,8 @@ pub struct Assistant<S> {
     /// This turn's, against [`MAX_CALLS`] and [`MAX_SAID`].
     calls: usize,
     said: usize,
+    /// What this turn's calls to the model cost so far.
+    spent: Option<Spent>,
 }
 
 impl<S> Assistant<S> {
@@ -131,6 +133,7 @@ impl<S> Assistant<S> {
             always: BTreeSet::new(),
             calls: 0,
             said: 0,
+            spent: None,
         }
     }
 
@@ -168,7 +171,7 @@ impl<S> Assistant<S> {
     pub fn stop(&mut self) {
         if self.busy() {
             self.agent.stop();
-            self.end();
+            self.end(None);
         }
     }
 
@@ -185,7 +188,7 @@ impl<S> Assistant<S> {
                         self.open.remove(i);
                     }
                 }
-                Record::User(_) | Record::Assistant(_) | Record::Thought(_) | Record::Failed(_) => {}
+                Record::User(_) | Record::Assistant(_) | Record::Thought(_) | Record::Failed(_) | Record::Spent(_) => {}
             }
         }
         self.records = records;
@@ -236,7 +239,13 @@ impl<S> Assistant<S> {
                     self.records.push(Record::Called(call.clone()));
                     self.open.push(Open { call, allowed: None });
                 }
-                Event::Done => return self.end(),
+                Event::Spent(more) => {
+                    self.spent = Some(match &self.spent {
+                        Some(spent) => spent.and(&more),
+                        None => more,
+                    });
+                }
+                Event::Done => return self.end(None),
                 Event::Failed(failure) => return self.fail(failure),
             }
         }
@@ -288,15 +297,17 @@ impl<S> Assistant<S> {
     }
 
     fn fail(&mut self, failure: Failure) {
-        self.end();
-        self.records.push(Record::Failed(failure));
+        self.end(Some(failure));
     }
 
-    /// The turn is over. A call left open gets a result.
-    fn end(&mut self) {
+    /// The turn is over: a call left open gets a result, then come why it failed, if it did,
+    /// and what it cost.
+    fn end(&mut self, failure: Option<Failure>) {
         for open in self.open.drain(..) {
             self.records.push(Record::Returned(Returned { id: open.call.id, outcome: Outcome::Cancelled }));
         }
+        self.records.extend(failure.map(Record::Failed));
+        self.records.extend(self.spent.take().map(Record::Spent));
         self.phase = Phase::Idle;
         (self.calls, self.said) = (0, 0);
     }

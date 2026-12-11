@@ -5799,3 +5799,79 @@ msgstr "Atšaukta prieš paleidžiant"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Pažymėtas tekstas:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "apmąstė"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "ieškojo „{words}“"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "ieškojo {n} kartą"
+msgstr[1] "ieškojo {n} kartus"
+msgstr[2] "ieškojo {n} kartų"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "perskaitė {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "perskaitė {n} pastabą"
+msgstr[1] "perskaitė {n} pastabas"
+msgstr[2] "perskaitė {n} pastabų"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "perskaitė atvertą pastabą"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "peržiūrėjo pastabų sąrašą"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "iškvietė {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} žetonas"
+msgstr[1] "{read} → {written} žetonai"
+msgstr[2] "{read} → {written} žetonų"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} žetonų/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} kreipinys į modelį"
+msgstr[1] "{n} kreipiniai į modelį"
+msgstr[2] "{n} kreipinių į modelį"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Iki pirmojo žodžio: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Rašymas: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Laukiama modelio…"

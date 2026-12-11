@@ -19,7 +19,7 @@ pub fn from_records(records: &[Record]) -> Vec<Message> {
                 flush_said(&mut said, &mut messages);
                 flush_results(&mut results, &mut messages);
             }
-            Record::Thought(_) | Record::Failed(_) => {}
+            Record::Thought(_) | Record::Failed(_) | Record::Spent(_) => {}
         }
         match record {
             Record::User(text) => messages.push(Message::user(text)),
@@ -35,7 +35,7 @@ pub fn from_records(records: &[Record]) -> Vec<Message> {
                 }
             }
             // What it thought stays with the person: servers differ on taking it back.
-            Record::Thought(_) | Record::Failed(_) => {}
+            Record::Thought(_) | Record::Failed(_) | Record::Spent(_) => {}
         }
     }
     flush_said(&mut said, &mut messages);

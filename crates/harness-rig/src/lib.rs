@@ -18,9 +18,10 @@ use std::collections::VecDeque;
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
+use std::time::{Duration, Instant};
 
 use futures::StreamExt;
-use pyrite_harness::{Agent, Call, Event, Failure, MAX_STEPS, Outcome, Returned, Turn};
+use pyrite_harness::{Agent, Call, Event, Failure, MAX_STEPS, Outcome, Returned, Spent, Turn};
 use rig_agent::completion::PromptError;
 use rig_agent::run::policy::TurnPolicy;
 use rig_agent::run::{
@@ -42,6 +43,8 @@ type Wake = Arc<dyn Fn() + Send + Sync>;
 
 pub struct RigAgent {
     model: DynModel<Completion>,
+    /// As the server knows it.
+    name: String,
     wake: Wake,
     turn: Option<Running>,
     events: VecDeque<Event>,
@@ -53,7 +56,8 @@ impl RigAgent {
     /// thread: a window asks for a frame.
     pub fn open_ai(address: &str, key: &str, model: &str, wake: impl Fn() + Send + Sync + 'static) -> Self {
         let client = OpenAIConfig::new(key).with_base_url(address).connect(http::Ureq::new());
-        RigAgent { model: client.chat(model).erase(), wake: Arc::new(wake), turn: None, events: VecDeque::new() }
+        let (name, wake) = (model.to_string(), Arc::new(wake));
+        RigAgent { model: client.chat(model).erase(), name, wake, turn: None, events: VecDeque::new() }
     }
 
     /// One step further; `false` when there is nothing to do but wait.
@@ -63,7 +67,8 @@ impl RigAgent {
             match hearing.heard.try_recv() {
                 Ok(Heard::Text(text)) => self.events.push_back(Event::Said(text)),
                 Ok(Heard::Thought(text)) => self.events.push_back(Event::Thought(text)),
-                Ok(Heard::Done(reply)) => {
+                Ok(Heard::Done(reply, took)) => {
+                    self.events.push_back(Event::Spent(spent(&self.name, &reply, took)));
                     let reply = ModelTurn::from_policy(&reply, hearing.policy.clone());
                     turn.hearing = None;
                     turn.hear(reply)?;
@@ -223,8 +228,29 @@ fn tool_result(outcome: &Outcome) -> ToolResult {
 enum Heard {
     Text(String),
     Thought(String),
-    Done(Box<CompletionResponse>),
+    Done(Box<CompletionResponse>, Took),
     Failed(String),
+}
+
+/// How long an answer took.
+#[derive(Clone, Copy)]
+struct Took {
+    /// Before its first word.
+    waited: Duration,
+    /// From its first word to its last.
+    wrote: Duration,
+}
+
+/// What an answer cost, as the server counted its tokens.
+fn spent(model: &str, reply: &CompletionResponse, took: Took) -> Spent {
+    Spent {
+        model: model.to_string(),
+        calls: 1,
+        read: reply.usage.input_tokens,
+        written: reply.usage.output_tokens,
+        waited: took.waited,
+        wrote: took.wrote,
+    }
 }
 
 /// One thread for each answer, so no Tokio.
@@ -245,9 +271,16 @@ async fn read(
     say: &Sender<Heard>,
     wake: &Wake,
 ) -> Result<Heard, String> {
+    let asked = Instant::now();
+    let mut first = None;
     let mut reply = model.stream(request).map_err(|e| e.to_string())?;
     while let Some(item) = reply.next().await {
-        let heard = match item.map_err(|e| e.to_string())? {
+        let item = item.map_err(|e| e.to_string())?;
+        // Its first word, thought or call; what Rig doesn't know (the count of tokens) isn't one.
+        if matches!(item, Item::Event(_)) {
+            first.get_or_insert_with(Instant::now);
+        }
+        let heard = match item {
             Item::Event(StreamEvent::Text { text, .. }) => Heard::Text(text),
             Item::Event(StreamEvent::Reasoning { text, .. }) => Heard::Thought(text),
             _ => continue,
@@ -255,5 +288,9 @@ async fn read(
         say.send(heard).map_err(|_| "cancelled".to_string())?;
         wake();
     }
-    reply.finish().await.map(|r| Heard::Done(Box::new(r))).map_err(|e| e.to_string())
+    let response = reply.finish().await.map_err(|e| e.to_string())?;
+    let end = Instant::now();
+    let first = first.unwrap_or(end);
+    let took = Took { waited: first.duration_since(asked), wrote: end.duration_since(first) };
+    Ok(Heard::Done(Box::new(response), took))
 }

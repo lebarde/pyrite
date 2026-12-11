@@ -5816,3 +5816,91 @@ msgstr "Wedi’i ganslo cyn rhedeg"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Testun a ddewiswyd:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "wedi meddwl"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "wedi chwilio am “{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "wedi chwilio {n} gwaith"
+msgstr[1] "wedi chwilio {n} gwaith"
+msgstr[2] "wedi chwilio {n} gwaith"
+msgstr[3] "wedi chwilio {n} gwaith"
+msgstr[4] "wedi chwilio {n} gwaith"
+msgstr[5] "wedi chwilio {n} gwaith"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "wedi darllen {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "wedi darllen {n} nodyn"
+msgstr[1] "wedi darllen {n} nodyn"
+msgstr[2] "wedi darllen {n} nodyn"
+msgstr[3] "wedi darllen {n} nodyn"
+msgstr[4] "wedi darllen {n} nodyn"
+msgstr[5] "wedi darllen {n} nodyn"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "wedi darllen y nodyn agored"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "wedi rhestru’r nodiadau"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "wedi galw {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} tocyn"
+msgstr[1] "{read} → {written} tocyn"
+msgstr[2] "{read} → {written} tocyn"
+msgstr[3] "{read} → {written} tocyn"
+msgstr[4] "{read} → {written} tocyn"
+msgstr[5] "{read} → {written} tocyn"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tocyn/e"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} galwad i’r model"
+msgstr[1] "{n} galwad i’r model"
+msgstr[2] "{n} galwad i’r model"
+msgstr[3] "{n} galwad i’r model"
+msgstr[4] "{n} galwad i’r model"
+msgstr[5] "{n} galwad i’r model"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Cyn y gair cyntaf: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Ysgrifennu: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} e"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} mun {s} e"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Yn aros am y model…"

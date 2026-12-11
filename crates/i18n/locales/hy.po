@@ -5794,3 +5794,75 @@ msgstr "Չեղարկվեց մինչև կատարվելը"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Ընտրված տեքստ:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "մտածեց"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "որոնեց «{words}»"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "որոնեց {n} անգամ"
+msgstr[1] "որոնեց {n} անգամ"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "կարդաց՝ {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "կարդաց {n} նշում"
+msgstr[1] "կարդաց {n} նշում"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "կարդաց բաց նշումը"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "դիտեց նշումների ցանկը"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "կանչեց՝ {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} տոկեն"
+msgstr[1] "{read} → {written} տոկեն"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} տոկեն/վ"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} դիմում մոդելին"
+msgstr[1] "{n} դիմում մոդելին"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Մինչև առաջին բառը՝ {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Գրում՝ {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} վ"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} ր {s} վ"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Սպասում է մոդելին…"

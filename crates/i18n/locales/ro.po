@@ -5799,3 +5799,79 @@ msgstr "Anulat înainte de rulare"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Text selectat:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "a gândit"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "a căutat „{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "a căutat de {n} dată"
+msgstr[1] "a căutat de {n} ori"
+msgstr[2] "a căutat de {n} de ori"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "a citit {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "a citit {n} notă"
+msgstr[1] "a citit {n} note"
+msgstr[2] "a citit {n} de note"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "a citit nota deschisă"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "a parcurs lista notelor"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "a apelat {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} tokenuri"
+msgstr[2] "{read} → {written} de tokenuri"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tokenuri/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} apel către model"
+msgstr[1] "{n} apeluri către model"
+msgstr[2] "{n} de apeluri către model"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Până la primul cuvânt: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Scriere: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Se așteaptă modelul…"

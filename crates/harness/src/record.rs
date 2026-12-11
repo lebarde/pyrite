@@ -1,5 +1,7 @@
 //! A conversation as it is shown, kept, and given to an engine: one list, only added to.
 
+use std::time::Duration;
+
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -20,6 +22,8 @@ pub enum Record {
     Returned(Returned),
     /// The turn failed.
     Failed(Failure),
+    /// What the turn cost, at its end. Never given to a model.
+    Spent(Spent),
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -60,6 +64,39 @@ impl Outcome {
 
     pub fn is_done(&self) -> bool {
         matches!(self, Outcome::Done(_))
+    }
+}
+
+/// What calls to the model cost: the engine measures the time, the server counts the tokens.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Spent {
+    /// The model, as the engine names it.
+    pub model: String,
+    /// Calls to the model: one for each answer, and one more after each round of results.
+    pub calls: u32,
+    /// Tokens the model read (each call reads the whole conversation) and wrote, thoughts
+    /// included; `None` when the server didn't count them all.
+    pub read: Option<u64>,
+    pub written: Option<u64>,
+    /// Before its first word: the queue, loading the model, reading what it is given.
+    pub waited: Duration,
+    /// From its first word to its last.
+    pub wrote: Duration,
+}
+
+impl Spent {
+    /// This, then `more`.
+    pub fn and(&self, more: &Spent) -> Spent {
+        let sum = |a: Option<u64>, b: Option<u64>| a.zip(b).map(|(a, b)| a.saturating_add(b));
+        Spent {
+            model: more.model.clone(),
+            calls: self.calls.saturating_add(more.calls),
+            read: sum(self.read, more.read),
+            written: sum(self.written, more.written),
+            waited: self.waited.saturating_add(more.waited),
+            wrote: self.wrote.saturating_add(more.wrote),
+        }
     }
 }
 

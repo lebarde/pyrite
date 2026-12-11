@@ -90,44 +90,53 @@ fn a_question_is_answered_from_the_notes() {
         "Enter sends, the field has no more"
     );
     assert!(matches!(&records[2], Record::Returned(r) if r.outcome.for_model() == "The concert is in May."));
-    assert_eq!(records.last(), Some(&Record::Assistant("In May: [[Choir/Spring]].".into())));
+    assert_eq!(records.get(3), Some(&Record::Assistant("In May: [[Choir/Spring]].".into())));
+    assert!(matches!(records.last(), Some(Record::Spent(_))), "then what it cost");
     assert!(!h.state().session.chat.busy);
 
     // Its link opens the note.
-    let at = *h.state().chat.lines().last().unwrap() + egui::vec2(90.0, 8.0);
+    let lines = h.state().chat.lines();
+    let at = lines[lines.len() - 2] + egui::vec2(90.0, 8.0);
     click(&mut h, at);
     let shown = &h.state().session;
     assert!(shown.tab.path.as_ref().is_some_and(|p| p.ends_with("Choir/Spring.md")));
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// What the model thought, and each call whole, show at a click on their title; the note open
-/// beside isn't touched.
+/// The model's steps fold into a line that sums them up: a click on it shows each step on its
+/// line, a click on one what it holds. The note open beside isn't touched.
 #[test]
 fn a_click_shows_what_the_model_thought_and_what_its_tools_gave() {
     let read = calls("read_note", json!({"path": "Choir/Spring.md"})).after_thinking("Look in the notes.");
     let (dir, mut h) = window("thoughts", vec![read, says("In May.")]);
     say(&mut h, "When is the concert?");
     assert!(matches!(&h.state().chat.records()[1], Record::Thought(t) if t == "Look in the notes."));
-    // What was asked, the thought's title, the call's, the answer.
+    // What was asked, the steps, the answer, what it cost.
     assert_eq!(h.state().chat.lines().len(), 4, "folded");
+    assert!(h.query_by_label("Thought, read Spring").is_some(), "the steps, summed up");
     let before = h.state().session.tab.doc.blocks.clone();
 
-    let title = |h: &Harness<'static, App>, n: usize| h.state().chat.lines()[n] + egui::vec2(40.0, 8.0);
-    let at = title(&h, 1);
-    click(&mut h, at);
+    let line = |h: &Harness<'static, App>, n: usize| h.state().chat.lines()[n] + egui::vec2(40.0, 8.0);
+    let steps = line(&h, 1);
+    click(&mut h, steps);
     settle(&mut h);
-    assert_eq!(h.state().chat.lines().len(), 5, "the thought shows");
-    // Under its title, the path it was given and the note it read.
-    let at = title(&h, 3);
+    assert_eq!(h.state().chat.lines().len(), 6, "each step on its line");
+    // Under the call, the note it read.
+    let at = line(&h, 3);
     click(&mut h, at);
     settle(&mut h);
     assert_eq!(h.state().chat.lines().len(), 7, "the call shows whole");
-    assert_eq!(title(&h, 3), at, "where it was clicked");
-    let at = title(&h, 3);
+    assert_eq!(line(&h, 3), at, "where it was clicked");
     click(&mut h, at);
     settle(&mut h);
-    assert_eq!(h.state().chat.lines().len(), 5, "and folds again");
+    assert_eq!(h.state().chat.lines().len(), 6, "and folds again");
+    let at = line(&h, 2);
+    click(&mut h, at);
+    settle(&mut h);
+    assert_eq!(h.state().chat.lines().len(), 7, "what it thought");
+    click(&mut h, steps);
+    settle(&mut h);
+    assert_eq!(h.state().chat.lines().len(), 4, "all of it folds again");
     assert_eq!(h.state().session.tab.doc.blocks, before);
     std::fs::remove_dir_all(dir).unwrap();
 }
@@ -194,13 +203,15 @@ fn shift_enter_writes_on_the_next_line() {
 fn another_model_goes_on_and_a_new_conversation_forgets() {
     let (dir, mut h) = window("model", vec![says("Hello.")]);
     say(&mut h, "hello");
-    assert_eq!(h.state().chat.records().len(), 2);
+    // What was asked, the answer, what it cost.
+    assert_eq!(h.state().chat.records().len(), 3);
     connect(&mut h, "Cloud", &["other"]);
     h.state_mut().run("chat.setModel", json!({"model": "Cloud/other"}));
     h.run();
-    assert_eq!(h.state().chat.records().len(), 2, "kept");
+    assert_eq!(h.state().chat.records().len(), 3, "kept");
     say(&mut h, "and now");
-    assert_eq!(h.state().chat.records().last(), Some(&Record::Assistant("Hello.".into())), "the other model answers");
+    let answers = h.state().chat.records().iter().filter(|r| matches!(r, Record::Assistant(_))).count();
+    assert_eq!(answers, 2, "the other model answers");
     h.state_mut().run("chat.new", json!({}));
     h.run();
     assert!(h.state().chat.records().is_empty());

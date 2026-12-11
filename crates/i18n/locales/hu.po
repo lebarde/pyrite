@@ -5795,3 +5795,75 @@ msgstr "Futtatás előtt megszakítva"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Kijelölt szöveg:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "gondolkodott"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "keresett: „{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "{n} alkalommal keresett"
+msgstr[1] "{n} alkalommal keresett"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "elolvasta: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "{n} jegyzetet olvasott el"
+msgstr[1] "{n} jegyzetet olvasott el"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "elolvasta a megnyitott jegyzetet"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "megnézte a jegyzetek listáját"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "meghívta: {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} token"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} token/mp"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} hívás a modellhez"
+msgstr[1] "{n} hívás a modellhez"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Az első szóig: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Írás: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} mp"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} p {s} mp"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Várakozás a modellre…"

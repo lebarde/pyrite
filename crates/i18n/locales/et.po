@@ -5790,3 +5790,75 @@ msgstr "Tühistati enne käivitamist"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Valitud tekst:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "mõtles"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "otsis „{words}“"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "otsis {n} korra"
+msgstr[1] "otsis {n} korda"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "luges märget {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "luges {n} märget"
+msgstr[1] "luges {n} märget"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "luges avatud märget"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "vaatas märkmete loendit"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "kutsus {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} token"
+msgstr[1] "{read} → {written} tokenit"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} tokenit/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} pöördumine mudeli poole"
+msgstr[1] "{n} pöördumist mudeli poole"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Esimese sõnani: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Kirjutamine: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Ootab mudelit…"

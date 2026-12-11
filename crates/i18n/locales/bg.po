@@ -5797,3 +5797,75 @@ msgstr "Отменено преди изпълнение"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Избран текст:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "размисли"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "търси „{words}“"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "търси {n} път"
+msgstr[1] "търси {n} пъти"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "прочете {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "прочете {n} бележка"
+msgstr[1] "прочете {n} бележки"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "прочете отворената бележка"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "прегледа списъка с бележките"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "извика {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} токен"
+msgstr[1] "{read} → {written} токена"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} токена/с"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} извикване на модела"
+msgstr[1] "{n} извиквания на модела"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "До първата дума: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Писане: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} с"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} мин {s} с"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Изчакване на модела…"

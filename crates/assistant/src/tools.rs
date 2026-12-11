@@ -12,6 +12,9 @@ const MAX_RESULT: usize = 20_000;
 /// Notes a search gives, at most.
 const MAX_FOUND: usize = 20;
 
+/// Lines of a note a search gives, at most: for more, the model reads the note.
+const MAX_LINES: usize = 5;
+
 /// The tools that only read.
 pub fn reading() -> Vec<Tool<Session>> {
     vec![
@@ -53,10 +56,37 @@ fn list_notes(s: &mut Session, _: &Value) -> Result<String, String> {
     Ok(cut(&notes.join("\n")))
 }
 
+/// The notes found, each with its lines that match: whole notes are left out until it fits,
+/// for JSON cut short would be read as nothing.
 fn search(s: &mut Session, p: &Value) -> Result<String, String> {
     let params = json!({"query": text(p, "query")?, "limit": MAX_FOUND});
     let found = s.run("search.global", &params).map_err(|e| e.to_string())?;
-    Ok(cut(&found.to_string()))
+    let notes = found.get("results").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    let mut results: Vec<Value> = notes.iter().map(note_found).collect();
+    let mut truncated = found.get("truncated").and_then(Value::as_bool).unwrap_or(false);
+    loop {
+        let answer = json!({"count": results.len(), "truncated": truncated, "results": results}).to_string();
+        if answer.chars().count() <= MAX_RESULT || results.pop().is_none() {
+            return Ok(answer);
+        }
+        truncated = true;
+    }
+}
+
+/// A note `search.global` found, as the model needs it: its path, its first lines that match,
+/// and how many more the search gathered.
+fn note_found(note: &Value) -> Value {
+    let matches = note.get("matches").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
+    let lines: Vec<&str> =
+        matches.iter().filter_map(|m| m.get("text").and_then(Value::as_str)).take(MAX_LINES).collect();
+    let more = matches.len().saturating_sub(lines.len());
+    let mut found = json!({"path": note.get("path"), "lines": lines});
+    if more > 0
+        && let Some(found) = found.as_object_mut()
+    {
+        found.insert("more".into(), json!(more));
+    }
+    found
 }
 
 /// As it is in the window, saved or not.

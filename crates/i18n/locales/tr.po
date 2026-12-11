@@ -5791,3 +5791,75 @@ msgstr "Çalışmadan önce iptal edildi"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Seçili metin:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "düşündü"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "“{words}” için arama yaptı"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "{n} kez arama yaptı"
+msgstr[1] "{n} kez arama yaptı"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "{note} notunu okudu"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "{n} not okudu"
+msgstr[1] "{n} not okudu"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "açık notu okudu"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "notların listesine baktı"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "{tool} aracını çağırdı"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} belirteç"
+msgstr[1] "{read} → {written} belirteç"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} belirteç/sn"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "Modele {n} çağrı"
+msgstr[1] "Modele {n} çağrı"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "İlk kelimeye kadar: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Yazma: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} sn"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} dk {s} sn"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Model bekleniyor…"

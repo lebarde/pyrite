@@ -5802,3 +5802,91 @@ msgstr "أُلغي قبل تنفيذه"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "النص المحدد:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "فكّر"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "بحث عن «{words}»"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "بحث {n} مرة"
+msgstr[1] "بحث {n} مرة"
+msgstr[2] "بحث {n} مرتين"
+msgstr[3] "بحث {n} مرات"
+msgstr[4] "بحث {n} مرة"
+msgstr[5] "بحث {n} مرة"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "قرأ {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "قرأ {n} ملاحظة"
+msgstr[1] "قرأ {n} ملاحظة"
+msgstr[2] "قرأ {n} ملاحظتين"
+msgstr[3] "قرأ {n} ملاحظات"
+msgstr[4] "قرأ {n} ملاحظة"
+msgstr[5] "قرأ {n} ملاحظة"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "قرأ الملاحظة المفتوحة"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "استعرض قائمة الملاحظات"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "استدعى {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} رمز"
+msgstr[1] "{read} → {written} رمز"
+msgstr[2] "{read} → {written} رمزان"
+msgstr[3] "{read} → {written} رموز"
+msgstr[4] "{read} → {written} رمزًا"
+msgstr[5] "{read} → {written} رمز"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} رمز/ث"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} استدعاء للنموذج"
+msgstr[1] "{n} استدعاء للنموذج"
+msgstr[2] "{n} استدعاءان للنموذج"
+msgstr[3] "{n} استدعاءات للنموذج"
+msgstr[4] "{n} استدعاءً للنموذج"
+msgstr[5] "{n} استدعاء للنموذج"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "قبل الكلمة الأولى: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "الكتابة: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} ث"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} د {s} ث"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "في انتظار النموذج…"

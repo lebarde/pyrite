@@ -5799,3 +5799,75 @@ msgstr "Ofgebrach ier et gelaf ass"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Ausgewielten Text:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "nogeduecht"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "no „{words}“ gesicht"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "{n} Kéier gesicht"
+msgstr[1] "{n} Kéiere gesicht"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "{note} gelies"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "{n} Notiz gelies"
+msgstr[1] "{n} Notizen gelies"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "déi oppen Notiz gelies"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "d’Lëscht vun den Notizen gekuckt"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "{tool} opgeruff"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} Token"
+msgstr[1] "{read} → {written} Token"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} Token/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} Opruff vum Modell"
+msgstr[1] "{n} Opriff vum Modell"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Bis zum éischte Wuert: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Schreiwen: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} min {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Waart op de Modell…"

@@ -5813,3 +5813,87 @@ msgstr "Cealaithe sular ritheadh é"
 #: crates/ui/src/chat.rs
 msgid "Selected text:"
 msgstr "Téacs roghnaithe:"
+
+#: crates/ui/src/chat/written.rs
+msgid "thought"
+msgstr "smaoinigh"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched for “{words}”"
+msgstr "chuardaigh “{words}”"
+
+#: crates/ui/src/chat/written.rs
+msgid "searched {n} time"
+msgid_plural "searched {n} times"
+msgstr[0] "chuardaigh {n} uair"
+msgstr[1] "chuardaigh {n} uair"
+msgstr[2] "chuardaigh {n} huaire"
+msgstr[3] "chuardaigh {n} n-uaire"
+msgstr[4] "chuardaigh {n} uair"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {note}"
+msgstr "léigh {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "read {n} note"
+msgid_plural "read {n} notes"
+msgstr[0] "léigh {n} nóta"
+msgstr[1] "léigh {n} nóta"
+msgstr[2] "léigh {n} nóta"
+msgstr[3] "léigh {n} nóta"
+msgstr[4] "léigh {n} nóta"
+
+#: crates/ui/src/chat/written.rs
+msgid "read the open note"
+msgstr "léigh an nóta oscailte"
+
+#: crates/ui/src/chat/written.rs
+msgid "listed the notes"
+msgstr "d’fhéach ar liosta na nótaí"
+
+#: crates/ui/src/chat/written.rs
+msgid "called {tool}"
+msgstr "ghlaoigh ar {tool}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{read} → {written} token"
+msgid_plural "{read} → {written} tokens"
+msgstr[0] "{read} → {written} comhartha"
+msgstr[1] "{read} → {written} comhartha"
+msgstr[2] "{read} → {written} comhartha"
+msgstr[3] "{read} → {written} comhartha"
+msgstr[4] "{read} → {written} comhartha"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} tokens/s"
+msgstr "{n} comhartha/s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} call to the model"
+msgid_plural "{n} calls to the model"
+msgstr[0] "{n} glao ar an tsamhail"
+msgstr[1] "{n} glao ar an tsamhail"
+msgstr[2] "{n} glao ar an tsamhail"
+msgstr[3] "{n} glao ar an tsamhail"
+msgstr[4] "{n} glao ar an tsamhail"
+
+#: crates/ui/src/chat/written.rs
+msgid "Before the first word: {time}"
+msgstr "Roimh an gcéad fhocal: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Writing: {time}"
+msgstr "Scríobh: {time}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{n} s"
+msgstr "{n} s"
+
+#: crates/ui/src/chat/written.rs
+msgid "{m} min {s} s"
+msgstr "{m} nóim {s} s"
+
+#: crates/ui/src/chat.rs
+msgid "Waiting for the model…"
+msgstr "Ag fanacht leis an tsamhail…"

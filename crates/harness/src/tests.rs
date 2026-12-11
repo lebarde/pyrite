@@ -1,7 +1,9 @@
 use serde_json::{Value, json};
 
 use crate::testing::{Script, calls, check, says};
-use crate::{Agent, Answer, Assistant, Call, Effect, Event, Failure, Mode, Outcome, Record, Returned, Tool, Turn};
+use crate::{
+    Agent, Answer, Assistant, Call, Effect, Event, Failure, Mode, Outcome, Record, Returned, Spent, Tool, Turn,
+};
 
 #[test]
 fn the_scripted_agent_keeps_the_rules() {
@@ -121,4 +123,33 @@ fn plan_is_the_mode_that_never_asks() {
     a.send("go");
     a.tick(&mut ());
     assert!(a.questions().next().is_none() && !a.busy());
+}
+
+/// A turn ends with what it cost, summed over its calls to the model; after why it failed,
+/// if it did.
+#[test]
+fn a_turn_ends_with_what_it_cost() {
+    let list = |s: &mut Vec<u64>, _: &Value| Ok(format!("{s:?}"));
+    let tools = || vec![Tool::new("list", "", Effect::Read, json!({}), list)];
+    let mut a = Assistant::new("", tools(), Box::new(Script::new([calls("list", json!({})), says("None.")])));
+    a.send("go");
+    a.tick(&mut Vec::new());
+    let spent = Spent { model: "script".into(), calls: 2, ..Spent::default() };
+    assert_eq!(a.records().last(), Some(&Record::Spent(spent)), "{:?}", a.records());
+
+    struct Fails(Vec<Event>);
+    impl Agent for Fails {
+        fn start(&mut self, _: Turn<'_>) {}
+        fn poll(&mut self) -> Option<Event> {
+            self.0.pop()
+        }
+        fn result(&mut self, _: &Returned) {}
+        fn stop(&mut self) {}
+    }
+    let (spent, failure) = (Spent { model: "m".into(), calls: 1, ..Spent::default() }, Failure::Model("down".into()));
+    let events = vec![Event::Failed(failure.clone()), Event::Spent(spent.clone())];
+    let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(Fails(events)));
+    a.send("go");
+    a.tick(&mut ());
+    assert_eq!(a.records(), [Record::User("go".into()), Record::Failed(failure), Record::Spent(spent)]);
 }

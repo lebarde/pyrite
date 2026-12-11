@@ -7,7 +7,7 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 use pyrite_harness::testing::{Reply, calls, check, says};
-use pyrite_harness::{Agent, Assistant, Call, Effect, Failure, Outcome, Record, Returned, Tool};
+use pyrite_harness::{Agent, Assistant, Call, Effect, Failure, Outcome, Record, Returned, Spent, Tool};
 
 use crate::RigAgent;
 use serde_json::{Value, json};
@@ -54,8 +54,20 @@ fn a_model_that_turns_in_circles_is_stopped() {
     let mut a: Assistant<()> = Assistant::new("", vec![tool()], agent);
     a.send("go");
     settle(&mut a);
-    assert_eq!(a.records().last(), Some(&Record::Failed(Failure::TooManyCalls)));
+    assert!(a.records().contains(&Record::Failed(Failure::TooManyCalls)), "{:?}", a.records());
     assert_eq!(asked.lock().unwrap().len(), pyrite_harness::MAX_STEPS);
+}
+
+/// The turn ends with what it cost: the server's count of tokens, over each answer.
+#[test]
+fn what_a_turn_cost_is_counted() {
+    let (agent, _) = agent(vec![calls("add", json!({})), says("Done.")]);
+    let mut a: Assistant<()> = Assistant::new("", vec![tool()], agent);
+    a.send("go");
+    settle(&mut a);
+    let Some(Record::Spent(spent)) = a.records().last() else { panic!("{:?}", a.records()) };
+    let Spent { model, calls, read, written, .. } = spent;
+    assert_eq!((model.as_str(), *calls, *read, *written), ("test", 2, Some(201), Some(21)));
 }
 
 #[test]
@@ -150,7 +162,11 @@ fn answer(n: usize, reply: &Reply) -> String {
     };
     let finish = if reply.calls.is_empty() { "stop" } else { "tool_calls" };
     let body: String = deltas.into_iter().map(|d| chunk(d, Value::Null)).collect();
-    let body = format!("{body}{}data: [DONE]\n\n", chunk(json!({}), json!(finish)));
+    // What it cost, after the answer, as OpenAI's `stream_options.include_usage` asks.
+    let (read, written) = (100 + n, 10 + n);
+    let usage = json!({"id": "x", "object": "chat.completion.chunk", "created": 0, "model": "test", "choices": [],
+        "usage": {"prompt_tokens": read, "completion_tokens": written, "total_tokens": read + written}});
+    let body = format!("{body}{}data: {usage}\n\ndata: [DONE]\n\n", chunk(json!({}), json!(finish)));
     format!(
         "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nConnection: close\r\nContent-Length: {}\r\n\r\n{body}",
         body.len()

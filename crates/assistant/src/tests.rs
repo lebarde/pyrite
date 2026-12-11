@@ -96,3 +96,27 @@ fn without_a_vault_the_tools_say_so() {
         run(&mut s, vec![read("a.md"), calls("list_notes", json!({})), calls("search", json!({"query": "a"}))]);
     assert!(matches!(outcomes[0], Outcome::Failed(_)), "{outcomes:?}");
 }
+
+/// A search that finds much gives whole notes, as many as fit, and a few lines of each: never
+/// JSON cut short.
+#[test]
+fn a_search_that_finds_much_gives_what_fits() {
+    let (dir, mut s) = vault("much");
+    let line = format!("The concert {}\n\n", "and more ".repeat(30));
+    for n in 0..30 {
+        std::fs::write(dir.join(format!("vault/Concert {n}.md")), line.repeat(60)).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    let outcomes = run(&mut s, vec![calls("search", json!({"query": "concert"})), says("Many.")]);
+    let Outcome::Done(said) = &outcomes[0] else { panic!("{outcomes:?}") };
+    assert!(said.chars().count() <= 20_000, "{}", said.len());
+    let said: serde_json::Value = serde_json::from_str(said).unwrap();
+    assert_eq!(said["truncated"], true);
+    let results = said["results"].as_array().unwrap();
+    assert!(results.len() > 5, "{}", results.len());
+    assert_eq!(said["count"], results.len());
+    assert_eq!(results[0]["lines"].as_array().map(Vec::len), Some(5));
+    // The search gathers 50 lines of a note, at most.
+    assert_eq!(results[0]["more"], 45);
+    std::fs::remove_dir_all(dir).unwrap();
+}

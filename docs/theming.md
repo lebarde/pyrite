@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (`animation`, `@keyframes`, `rotate`, `scale`) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (the chat's steps, what a turn cost) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -279,13 +279,15 @@ toolbar button:active { animation: pop 200ms ease-out; }
 
 As in CSS: a property no keyframe sets at `from` or `to` takes the node's own value there; of two `@keyframes` of one name, the later counts (a later sheet's, or the one in `@media (prefers-color-scheme: …)` for that scheme); a name no `@keyframes` has animates nothing, without a message; of two animations of one node, the later wins on what both animate. Anything else in a keyframe is reported and skipped (another property is a warning, as `!important` is: valid CSS that changes nothing there), as are a list of more than 16 and more than 32 keyframes.
 
-**The assistant at work.** The built-in theme's only animations: while the chat's model works, where its next words will come, an icon moves and, when nothing is said yet, a word says it thinks (`div.chat-waiting > span.chat-waiting-icon, span.chat-waiting-label`). `--chat-waiting-icon` picks the icon, given to it as a class, each moving its own way: `wait-star` turns and shrinks (the default), `wait-crystal`, a cube of pyrite, rocks, `wait-ring` spins, `wait-dots` blinks; all go from the accent to pyrite's gold (`--chat-waiting-gold`) and back, the word breathes.
+**The assistant at work.** The built-in theme's only animations: while the chat's model works, where its next words will come, an icon moves and, when nothing is said yet, a word says what it does (`div.chat-waiting > span.chat-waiting-icon, span.chat-waiting-label`), then how long the turn has taken (`span.chat-waiting-time`). `--chat-waiting-icon` picks the icon, given to it as a class, each moving its own way: `wait-star` turns and shrinks (the default), `wait-crystal`, a cube of pyrite, rocks, `wait-ring` spins, `wait-dots` blinks; all go from the accent to pyrite's gold (`--chat-waiting-gold`) and back, the word breathes.
 
 ```css
 /* Another icon, slower. */
 :root { --chat-waiting-icon: wait-crystal; }
 span.chat-waiting-icon.wait-crystal { animation-duration: 3s; }
 ```
+
+**The assistant's steps** step aside from what it says: the line that sums them up (`div.chat-steps`), each step once they are unfolded (`div.chat-step`, `.is-failed` for a call that didn't run as asked), their chevron (`span.chat-fold`), and what a turn cost after its answer (`div.chat-spent`), all in the panel's font. The built-in theme has them muted, brighter under the pointer (`:hover`), the cost fainter and smaller; what a step holds, once open, is a quote of the note (`blockquote`).
 
 **When it starts.** An animation starts when its node is shown with it: when the window opens, when the pointer comes over a button whose `:hover` has it, when a menu opens. It starts again when the node shows again after it was gone, or names other keyframes; another duration or easing goes on from where it is. A new theme with the same name goes on too. A right-to-left node turns the other way.
 

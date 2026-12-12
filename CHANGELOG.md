@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | Obsidian's settings observed (owner's request): how they are arranged, what Pyrite's lack, what their ergonomics would bring, and Obsidian measured on Pyrite's benchmark data (docs/obsidian-settings-study.md) |
 | 2026-12-12 | **Version 0.7.2**, asked for by the owner: since 0.7.1, one field at the bottom for the commands and the chat (the best row nearest it, « / » brings the commands back), Android (the chat on the phone, the settings a page at a time, the commands over the keyboard), a refactoring (no function over 150 lines, `pyrite-math` and `pyrite-mermaid` crates), and an optimization of the window (the settings, the graph, the explorer after a save, two slowdowns of the searches found by bisection, benchmarks for the new panels, the themes and a phone) with fixes seen in every theme |
 | 2026-12-12 | Replace in Vault no longer says « 1 occurrences dans 1 notes »: « Occurrences : 1, notes : 1 », in the 17 languages whose nouns agree with a number (the others already said it so) |
 | 2026-12-12 | The graph's count no longer says « 1 liens »: « Points : 3 · liens : 1 », a label and its number, which agrees in every language (52 catalogs) |

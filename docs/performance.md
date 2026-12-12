@@ -149,6 +149,15 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
 8. **The graph's repulsion** allocated a stack per dot and ran on one core: one stack per
    thread, the dots shared out between the cores (bit-identical results).
 
+## Beside Obsidian (2026-12-12)
+
+Obsidian 1.15.1 on the same data (the vault of 20,000 notes, the note of 200,000 lines),
+observed black-box: a keystroke in the Quick Switcher 27 ms (Pyrite 2.9), a search with no
+match 150–200 ms (26), typing in the huge note 24 ms of work (5.6 for the whole frame), launch
+until the vault is indexed 3.4 s warm, 12 s cold (0.5), about 4 GB of memory (370 MB). The
+conditions and the whole table: [obsidian-settings-study.md](obsidian-settings-study.md)
+§ Measured beside Pyrite.
+
 ## Slowdowns found by bisection (2026-12-12)
 
 The engine's searches, run beside the version of 2026-11-10 (`git worktree`, same machine,

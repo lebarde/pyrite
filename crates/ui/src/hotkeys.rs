@@ -59,6 +59,9 @@ pub struct Editor {
     /// The command waiting for a key.
     listening: Option<Listening>,
     answer: Option<Answer>,
+    /// A row's height with its separator, as last drawn: a row out of view takes its room
+    /// only (some 500 commands).
+    pitch: Option<f32>,
 }
 
 /// Room left at the list's right edge: the scroll bar floats over it.
@@ -152,9 +155,23 @@ impl Editor {
         };
         let filter = if by_key.is_some() { String::new() } else { self.filter.clone() };
         let list: Vec<Hotkey> = rows(s, &filter).into_iter().filter(keep).collect();
+        let width = ui.available_width();
         for hotkey in list {
+            // A row waiting for a key, or saying what became of it, is always drawn.
+            let busy = self.listening.is_some_and(|l| l.command == hotkey.spec_id) || self.answer.is_some();
+            if let Some(pitch) = self.pitch
+                && !busy
+                && !ui.is_rect_visible(egui::Rect::from_min_size(ui.cursor().min, egui::vec2(width, pitch)))
+            {
+                ui.add_space(pitch);
+                continue;
+            }
+            let top = ui.cursor().min.y;
             self.row(ui, s, &hotkey, runs);
             ui.separator();
+            if !busy {
+                self.pitch = Some(ui.cursor().min.y - top);
+            }
         }
     }
 

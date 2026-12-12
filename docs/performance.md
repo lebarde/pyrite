@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-11 · **Change:** minor (the left panel sliding) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-12 · **Change:** minor (the panels of December: chat, settings, commands, themes) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -58,6 +58,24 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 | Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms | 5.5 ms |
 
 The left panel sliding open or closed (2026-12-11) narrows the note at each frame: 0.5 ms a frame on the note of 200,000 lines in readable lines (its rows don't change), 6 ms when its lines are as wide as the pane (those in view are laid out again).
+
+The panels of December (2026-12-12; `bench_frames_chat`, `bench_frames_panels_and_themes`), the
+note of 200,000 lines behind them in Live Preview:
+
+| Frame | 2026-12-12 |
+|---|---|
+| Chat, 60 turns of some 1,600 characters: idle, scrolling | 0.11 ms |
+| Chat, 60 turns: an answer growing a word a frame | 0.4 ms |
+| Commands at the right (every command listed): opening them, a keystroke, idle | 0.8, 0.7, 0.6 ms |
+| Settings: idle, or a section's first frame | 3.2 ms → 0.8 ms |
+| Settings › Hotkeys, idle (some 500 commands; on an empty window) | 2.7 ms → 0.4 ms |
+| Theme changed (light or dark, a built-in theme): the frame after | 6.4 ms (the lines in view laid out again) |
+| A built-in theme, scrolling | 0.6 ms |
+
+The settings described themselves at every frame (`workspace.openSettings`'s description, 1 ms to
+make, then copied twice): the window keeps it until a command runs (`Session::ran`), the
+language changes or a second goes by. Settings › Hotkeys drew its 500 rows at every frame: those
+out of view now only take their room, as the palette's and the explorer's.
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
 

@@ -242,6 +242,9 @@ pub struct Session {
     /// Bumped by every successful `file.*` and `vault.*` command: a file explorer reloads the
     /// vault's tree when it changes.
     pub files_version: u64,
+    /// Bumped by every command run, whoever ran it: what the window computes from the session's
+    /// state (the settings' description) is computed again only when it moved.
+    pub ran: u64,
     /// The vault's files that aren't notes but which the Quick Switcher may list (canvases,
     /// bases, attachments), as [`Session::files_version`] numbered them: read from the disk
     /// once, not at each keystroke.
@@ -337,6 +340,7 @@ impl Session {
             config_folder: None,
             config_folders_file: None,
             files_version: 0,
+            ran: 0,
             switcher_files: None,
             presentation: None,
             sound: crate::sound::Sound::default(),
@@ -481,6 +485,7 @@ impl Session {
         if result.is_ok() && spec.touches_files {
             self.files_version = self.files_version.wrapping_add(1);
         }
+        self.ran = self.ran.wrapping_add(1);
         match &result {
             Ok(_) => self.succeeded(spec, params, &before),
             Err(e) => self.failed(e, before),

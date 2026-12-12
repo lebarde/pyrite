@@ -3558,7 +3558,8 @@ fn the_hotkeys_are_filtered_by_their_keys() {
     h.get_all_by_label("Hotkeys").next().unwrap().click();
     h.run();
     let shows = |h: &Harness<'static, App>, label: &str| h.query_all_by_label(label).next().is_some();
-    assert!(shows(&h, "Find in File") && shows(&h, "Open Local History"));
+    // (Only the rows in view are drawn, and the two are far down the whole list: they are
+    // looked for in the lists filtered.)
     h.get_by_label("Assigned by me").click();
     h.run();
     assert!(shows(&h, "Open Local History") && !shows(&h, "Find in File"));
@@ -3576,7 +3577,9 @@ fn the_hotkeys_are_filtered_by_their_keys() {
     assert!(h.state().settings.is_some(), "the key didn't close or run anything");
     h.get_by_label("⌨").click();
     h.run();
-    assert!(shows(&h, "Open Local History"));
+    h.get_by_label("Assigned by me").click();
+    h.run();
+    assert!(shows(&h, "Open Local History"), "the key no longer filters");
 }
 
 /// Settings › Hotkeys: a click on a command's key, then the keys: they run it, the menus and

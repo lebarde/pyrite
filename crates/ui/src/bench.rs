@@ -262,3 +262,154 @@ fn bench_frames_tabs() {
     w.run("workspace.splitHorizontal", json!({}));
     w.frames(20, |_| Vec::new()).report("100 tabs, 3 panes: idle frame", FRAME);
 }
+
+/// An agent that gives its answer a word at a time, when `open` lets one go (once a frame,
+/// as a model streams), or all at once while `flood`.
+struct Drip {
+    answer: String,
+    events: std::collections::VecDeque<pyrite_harness::Event>,
+    open: std::sync::Arc<std::sync::atomic::AtomicBool>,
+    flood: std::sync::Arc<std::sync::atomic::AtomicBool>,
+}
+
+impl pyrite_harness::Agent for Drip {
+    fn start(&mut self, _: pyrite_harness::Turn<'_>) {
+        use pyrite_harness::Event;
+        self.events = self.answer.split_inclusive(' ').map(|w| Event::Said(w.to_string())).collect();
+        self.events.push_back(Event::Spent(pyrite_harness::Spent {
+            model: "drip".into(),
+            calls: 1,
+            ..Default::default()
+        }));
+        self.events.push_back(Event::Done);
+    }
+    fn poll(&mut self) -> Option<pyrite_harness::Event> {
+        use std::sync::atomic::Ordering::Relaxed;
+        (self.flood.load(Relaxed) || self.open.swap(false, Relaxed)).then(|| self.events.pop_front()).flatten()
+    }
+    fn result(&mut self, _: &pyrite_harness::Returned) {}
+    fn stop(&mut self) {
+        self.events.clear();
+    }
+}
+
+/// The chat (2026-12-12, H8): a conversation of 60 turns, each answer some 1,600 characters of
+/// Markdown; then an answer that grows a word a frame, as a model streams.
+#[test]
+#[ignore]
+fn bench_frames_chat() {
+    use std::sync::Arc;
+    use std::sync::atomic::{AtomicBool, Ordering::Relaxed};
+    let dir = std::env::temp_dir().join(format!("pyrite-bench-chat-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Note.md"), "A note.").unwrap();
+    let mut s = session();
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    let mut w = Window::new(s);
+    let paragraph = "The **concert** is in May, at the [[Note|church]] of the village; the choir \
+                     sings *three* pieces, and the rehearsals are on Tuesday evenings. ";
+    let answer = format!(
+        "## What the notes say\n\n{}\n\n- First, the {}\n- Then, the {}\n\n{}",
+        paragraph.repeat(4),
+        paragraph,
+        paragraph,
+        paragraph.repeat(3)
+    );
+    let (open, flood) = (Arc::new(AtomicBool::new(false)), Arc::new(AtomicBool::new(true)));
+    let (o, f, a) = (Arc::clone(&open), Arc::clone(&flood), answer.clone());
+    w.app.connect = Some(Box::new(move |_, _| {
+        Box::new(Drip { answer: a.clone(), events: Default::default(), open: Arc::clone(&o), flood: Arc::clone(&f) })
+    }));
+    // (A frame tells the session the window has an assistant.)
+    w.frame(Vec::new());
+    w.run("chat.setConnector", json!({"name": "Home", "address": "http://127.0.0.1:1/v1"}));
+    w.run("chat.addModel", json!({"model": "Home/drip"}));
+    w.run("workspace.showChat", json!({}));
+    w.frames(3, |_| Vec::new());
+    for i in 0..60 {
+        w.run("chat.send", json!({"text": format!("Question {i}: when is the concert?")}));
+        for _ in 0..4 {
+            w.frame(Vec::new());
+        }
+    }
+    let records = w.app.chat.records().len();
+    assert!(records >= 180, "60 turns: {records} records");
+    w.frames(20, |_| Vec::new()).report("chat: idle frame (60 turns)", FRAME);
+    let over_chat = |dy: f32| {
+        let mut e = wheel(dy);
+        e[0] = Event::PointerMoved(pos2(1200.0, 450.0));
+        e
+    };
+    w.frames(30, |_| over_chat(120.0)).report("chat: scrolling frame (60 turns)", FRAME);
+    flood.store(false, Relaxed);
+    w.run("chat.send", json!({"text": "And the rehearsals?"}));
+    w.frame(Vec::new());
+    w.frames(60, |_| {
+        open.store(true, Relaxed);
+        Vec::new()
+    })
+    .report("chat: a word streamed a frame (60 turns)", FRAME);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The panels of 2026-12 on the note of 200,000 lines in Live Preview: the commands in their
+/// place at the right (opened, a keystroke), the settings (each section's first frame, the
+/// Assistant's among them), and the theme changed (light and dark, a built-in theme), which
+/// computes every style again.
+#[test]
+#[ignore]
+fn bench_frames_panels_and_themes() {
+    let file = huge_note_file(sized(200_000)).unwrap();
+    let mut s = session();
+    s.run("file.open", &json!({"path": file})).unwrap();
+    let mut w = Window::new(s);
+    // The commands at the right, every one listed.
+    let mut open = Samples::new();
+    for _ in 0..5 {
+        w.app.open_commands();
+        open.time(|| w.frame(Vec::new()));
+        w.frames(2, |_| Vec::new());
+        w.app.palette = None;
+        w.frames(2, |_| Vec::new());
+    }
+    open.report("commands at the right: open (every command)", 32.0);
+    w.app.open_commands();
+    w.frames(3, |_| Vec::new());
+    w.frames(20, |_| Vec::new()).report("commands at the right: idle frame", FRAME);
+    w.frames(8, |i| typed(&"link"[i % 4..i % 4 + 1])).report("commands at the right: keystroke frame", 32.0);
+    w.app.palette = None;
+    // The settings, each section.
+    w.app.settings = Some(crate::settings::Dialog::default());
+    w.frames(3, |_| Vec::new());
+    assert!(w.app.settings.is_some(), "the settings show");
+    let sections = pyrite_engine::cmd::settings::describe(&w.app.session)["sections"].as_array().map_or(0, Vec::len);
+    let mut first = Samples::new();
+    for i in 0..sections {
+        if let Some(d) = w.app.settings.as_mut() {
+            d.section = i;
+        }
+        first.time(|| w.frame(Vec::new()));
+    }
+    first.report(&format!("settings: a section's first frame ({sections} sections)"), FRAME);
+    w.frames(20, |_| Vec::new()).report("settings: idle frame", FRAME);
+    w.app.settings = None;
+    w.frames(3, |_| Vec::new());
+    // The theme: every style computed again.
+    let mut changed = Samples::new();
+    for scheme in ["dark", "light", "dark", "light"] {
+        w.run("appearance.setScheme", json!({"scheme": scheme}));
+        changed.time(|| w.frame(Vec::new()));
+        w.frames(2, |_| Vec::new());
+    }
+    changed.report("theme: light or dark, the first frame (200k lines)", FRAME);
+    let mut builtin = Samples::new();
+    for theme in ["nocturne", "ember", "nocturne", "ember"] {
+        w.run("appearance.setScheme", json!({"scheme": "dark"}));
+        w.run("appearance.setTheme", json!({"builtin": theme}));
+        builtin.time(|| w.frame(Vec::new()));
+        w.frames(2, |_| Vec::new());
+    }
+    builtin.report("theme: a built-in theme, the first frame (200k lines)", FRAME);
+    w.frames(20, |_| wheel(-120.0)).report("theme: scrolling frame in a built-in theme (200k lines)", FRAME);
+}

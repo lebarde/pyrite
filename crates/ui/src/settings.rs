@@ -35,6 +35,18 @@ pub struct Dialog {
     models: crate::models::Editor,
     /// On a phone, a section's page shows, not the list of them.
     page: bool,
+    /// The settings as last described: computed again when a command ran (`Session::ran`),
+    /// the language changed, or a second went by (what changes without a command: the
+    /// system's fonts, a download).
+    described: Option<Described>,
+}
+
+/// `workspace.openSettings`'s description (a millisecond to make), and when it was made.
+struct Described {
+    ran: u64,
+    language: pyrite_i18n::Lang,
+    at: f64,
+    desc: Value,
 }
 
 impl Dialog {
@@ -95,8 +107,18 @@ impl App {
             // On a phone, Back goes from a section to the list, then closes.
             open = phone && dialog.leave_page();
         }
-        let desc = pyrite_engine::cmd::settings::describe(&self.session);
-        let sections = at(&desc, "sections").as_array().cloned().unwrap_or_default();
+        let now = ctx.input(|i| i.time);
+        let (ran, language) = (self.session.ran, pyrite_i18n::language());
+        let stale =
+            dialog.described.as_ref().is_none_or(|d| d.ran != ran || d.language != language || now - d.at > 1.0);
+        if stale {
+            let desc = pyrite_engine::cmd::settings::describe(&self.session);
+            dialog.described = Some(Described { ran, language, at: now, desc });
+        }
+        // Lent to the frame, not copied: it goes back once drawn.
+        let described = dialog.described.take();
+        let desc = described.as_ref().map_or(&Value::Null, |d| &d.desc);
+        let sections: &[Value] = at(desc, "sections").as_array().map_or(&[], Vec::as_slice);
         dialog.section = dialog.section.min(sections.len().saturating_sub(1));
         // The theme's own accent, shown when no accent is set.
         let accent = self.look.style(&[]).var("--accent").and_then(|c| rgb(&c)).unwrap_or([128, 128, 128]);
@@ -120,7 +142,7 @@ impl App {
                 .pivot(Align2::CENTER_TOP)
                 .default_pos(egui::pos2(screen.center().x, screen.top() + TOP))
         };
-        let mut page = Page { desc: &desc, sections: &sections, accent, runs: &mut runs };
+        let mut page = Page { desc, sections, accent, runs: &mut runs };
         window.show(ctx, |ui| {
             crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                 if phone {
@@ -129,7 +151,7 @@ impl App {
                     ui.horizontal_top(|ui| {
                         ui.with_layout(crate::mirror::column(), |ui| {
                             ui.set_width(SECTIONS_WIDTH);
-                            sections_list(ui, &mut dialog, &sections, SECTIONS_WIDTH, self.look.target(0.0));
+                            sections_list(ui, &mut dialog, sections, SECTIONS_WIDTH, self.look.target(0.0));
                         });
                         ui.separator();
                         self.settings_page(ui, &mut dialog, &mut page);
@@ -137,6 +159,7 @@ impl App {
                 }
             })
         });
+        dialog.described = described;
         for (id, params) in runs {
             self.run(&id, params);
         }

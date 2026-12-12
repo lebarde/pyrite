@@ -419,3 +419,35 @@ fn a_picture_from_the_internet_never_loads_in_the_chat() {
     assert_eq!(h.state().chat.pictures_fetched(), 0);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// With the chat, the right panel has seven view buttons: at its usual width they grow a little
+/// smaller rather than leave the chat's alone on a second row.
+#[test]
+fn the_right_panels_buttons_stay_on_one_row() {
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-chat-one-row-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Note.md"), "A note.").unwrap();
+    let mut s = Session::new(Document::new());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    s.run("file.open", &json!({"path": dir.join("Note.md")})).unwrap();
+    // A laptop's window: the panels docked, not drawers.
+    let mut h = Harness::builder().with_size(egui::vec2(1300.0, 820.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    );
+    h.state_mut().connect = Some(Box::new(|_, _| Box::new(Script::new(Vec::new()))));
+    h.run_steps(2);
+    h.state_mut().run("workspace.showBacklinks", json!({}));
+    h.run_steps(30);
+    let top = |h: &Harness<'static, App>, label: &str| h.get_all_by_label(label).last().unwrap().rect().top();
+    let first = top(&h, "Show Backlinks");
+    let chat = top(&h, "Show Chat");
+    assert!((first - chat).abs() < 1.0, "the chat's button on the backlinks' row: {first} {chat}");
+    std::fs::remove_dir_all(dir).unwrap();
+}

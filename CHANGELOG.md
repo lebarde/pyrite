@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | The right panel's view buttons stay on one row at its usual width: with the chat's, the seventh, they shrink a little (26 → 25.6 points) rather than leave it alone on a second row; a finger's size is kept |
 | 2026-12-12 | Searches as fast as in November again: a search reading every note 50 ms → 26 in 20,000 notes (Ignore Accents had slowed every comparison), a Quick Switcher keystroke 7 ms → 3.75 (found by bisection; docs/performance.md) |
 | 2026-12-12 | Faster settings: the window no longer describes them again at every frame, and Settings › Hotkeys draws only the rows in view (3.2 ms a frame → 0.8); the graph of 20,000 notes draws its links faster (16.1 ms a frame → 14.8); the file explorer no longer stalls a frame for some 24 ms after each save in a vault of 20,000 notes (7 ms). Benchmarks for the chat, the commands at the right, the settings and the themes (docs/performance.md) |
 | 2026-12-12 | Eight texts of the panels were never translated (No matches, No headings, No properties, No tags yet, No bookmarks yet, Open a note, Type a word to look for, the search's count of lines), now in the 52 languages; what was typed among the commands and waits in the chat is no longer looked up as a text to translate; a test walks the window in French and fails on a text a catalog lacks (`pyrite_i18n::record_misses`) |

@@ -16,6 +16,9 @@ use crate::shell::{Ask, BACKLINKS, EXPLORER, row};
 
 /// Between a panel's view buttons.
 const BUTTON_GAP: f32 = 4.0;
+/// A panel's view button, and the least it shrinks to before its row wraps.
+const BUTTON_SIDE: f32 = 26.0;
+const BUTTON_SIDE_LEAST: f32 = 22.0;
 
 /// The view buttons of a panel: (command, icon, active).
 pub fn switcher(
@@ -26,12 +29,17 @@ pub fn switcher(
     views: &[(&'static str, bool)],
 ) -> Option<Ask> {
     let mut ask = None;
+    // A little smaller rather than one button alone on a second row (the right panel's seven
+    // at its narrowest); a finger's size is kept (`Look::target`).
+    let n = views.len().max(1) as f32;
+    let side = ((ui.available_width() + BUTTON_GAP) / n - BUTTON_GAP).clamp(BUTTON_SIDE_LEAST, BUTTON_SIDE);
     ui.horizontal_wrapped(|ui| {
         // Close together, and wrapped: a panel's buttons never widen it, which narrows the note.
         ui.spacing_mut().item_spacing.x = BUTTON_GAP;
         for &(id, on) in views {
             let Some(spec) = s.registry().get(id) else { continue };
-            if icon_button(ui, look, panel, spec.icon, tr(spec.label), s.shortcut(spec), Some(on)).clicked() && !on {
+            let button = crate::button::IconButton::new(panel, spec.icon, tr(spec.label), side);
+            if button.key(s.shortcut(spec)).on(Some(on)).show(ui, look).clicked() && !on {
                 ask = Some(Ask::Run(id, json!({})));
             }
         }
@@ -52,7 +60,7 @@ pub fn icon_button(
     key: &str,
     on: Option<bool>,
 ) -> egui::Response {
-    crate::button::IconButton::new(panel, icon, label, 26.0).key(key).on(on).show(ui, look)
+    crate::button::IconButton::new(panel, icon, label, BUTTON_SIDE).key(key).on(on).show(ui, look)
 }
 
 /// A panel's search field, drawn from the theme's `sidebar input` (`:focus` while typing in

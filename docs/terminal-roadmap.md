@@ -1,6 +1,6 @@
 # Terminal: the roadmap to finish it
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** major (written for an external agent working on a branch of its own) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (tasks ticked after the weekend's work) · **Target:** Obsidian 1.8.10
 
 This page is a work order. It is written for a coding agent that did not take part in the work so far: it says what to read, what to do, in what order, how to check each step, and when to stop. The design and the state of the terminal are in [terminal.md](terminal.md); the rules of the repository are in [AGENTS.md](../AGENTS.md). Where this page and AGENTS.md disagree, AGENTS.md wins.
 
@@ -102,7 +102,7 @@ If you cannot look at images yourself, still take every screenshot the task list
 
 Take them in this order: each one is smaller and safer than the next. Stop at the first one you can't finish cleanly and write the report (§ *At the end*).
 
-### T1. The terminal's frame benchmark
+### T1. The terminal's frame benchmark (done, commit 24acb8d)
 
 **Why.** Every view of Pyrite has its frame time measured (AGENTS.md § Quality gates, *Performance*); the terminal doesn't yet.
 
@@ -131,7 +131,7 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 
 **Commit.** `T1: bench_frames_terminal, a full screen of colour each frame`.
 
-### T2. A hidden terminal asks for no frames
+### T2. A hidden terminal asks for no frames (done, commit 7e4028d)
 
 **Why.** A terminal in a tab that is not shown still calls its `Wake` when its program writes, so a background `cargo build` or `tail -f` makes the whole window repaint 60 times a second for nothing (« Known limits » in terminal.md). AGENTS.md: a view never does work for what is not in view.
 
@@ -153,7 +153,9 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 
 **Commit.** `T2: a hidden terminal's output asks for no frames`.
 
-### T3. Settings › Terminal and full-screen programs, looked at
+### T3. Settings › Terminal and full-screen programs, looked at (screenshots taken, not looked at: commit 6b8be58; fixes: none)
+
+Why not looked at: this work did not read the screenshot images, so no effect (the clicks, the layout, the colours) is checked; the owner will look at `target/weekend/shots/`.
 
 **Why.** The settings section was checked only by a test, and no full-screen or mouse-driven program was tried in the window (terminal.md, « Not done » 1 and 2).
 
@@ -172,7 +174,9 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 
 **Commit.** `T3: Settings › Terminal and full-screen programs, seen in four themes` (plus `T3: fix …` commits before it for each fix).
 
-### T4. Android: the build and the key row
+### T4. Android: the build and the key row (partly done, commit 58acdfb: check and APK, key row not seen)
+
+Why the key row is not seen: no touch input was driven on the emulator and no screenshot of the row was read, so the row, Esc, Ctrl+c and the arrows are unchecked.
 
 **Why.** The terminal crate joined after the last Android build; the special-keys row (`terminal_keybar`) has never been seen (terminal.md, « Not done » 3). The owner uses Android only in portrait, on a Pixel 9 Pro.
 
@@ -187,7 +191,7 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 
 **Commit.** `T4: Android builds with the terminal; its key row seen on the emulator` (or `…; not yet seen`, honestly).
 
-### T5. The documents, and the report
+### T5. The documents, and the report (done, this commit)
 
 1. terminal.md: « State on 2026-12-12 and what is left » becomes « State on DATE and what is left », with what each task changed; keep what is still open, in order.
 2. This page: tick each task done (`### T1. … (done, commit abc1234)`), and write under each one not done why.

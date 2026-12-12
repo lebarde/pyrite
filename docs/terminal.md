@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (a hidden terminal asks for no frames) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (the weekend's work: a hidden terminal asks for no frames, the benchmark, the screenshots, the Android APK) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -86,6 +86,20 @@ Done and committed (Terminal 1/4 to 3/4):
 - The frame benchmark `bench_frames_terminal` (`crates/ui/src/bench.rs`): a full screen of
   colour, 0.3 ms a frame idle, written whole at each frame, and scrolling a 10,000-line
   history — the medians are in [performance.md](performance.md).
+
+What the weekend of 2026-12-12 changed (branch `terminal-weekend`, one commit per task, the
+roadmap in [terminal-roadmap.md](terminal-roadmap.md)):
+
+- T1 (commit 24acb8d): `bench_frames_terminal` written and run: 0.32, 0.31 and 0.33 ms a frame,
+  all under 16 ms; the rows are in [performance.md](performance.md).
+- T2 (commit 7e4028d): a hidden terminal asks for no frames. Measured on Xvfb with a
+  `while true; do date; sleep 0.1; done` in the shown tab: the app's CPU 23 %; in a hidden tab
+  0.0 %.
+- T3 (commit 6b8be58): screenshots taken, not looked at: Settings › Terminal in the four themes
+  and in French; `htop` in the four themes, a click on a column header, a resize to 900 × 600;
+  `vim` with `mouse=a`, a click and the wheel; a terminal in a window of its own. No fix made.
+- T4 (commit 58acdfb): `cargo xtask android --check` passes; the x86_64 APK builds and installs
+  on the emulator. The special-keys row was not seen: no touch input was driven on the emulator.
 
 Not done, in the order to take them up:
 

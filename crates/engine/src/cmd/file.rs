@@ -1192,9 +1192,18 @@ fn complete_folder(s: &mut Session, v: CompleteFolder) -> CmdResult {
 /// The vault's folders and notes, for a file explorer.
 fn vault_tree(s: &mut Session, _: NoParams) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let tree = io::scan_vault_sorted(&s.access, &root, s.options.file_sort)?;
-    let tree = if s.options.show_all_types { Some(tree) } else { crate::cmd::explorer::known_only(tree) };
-    Ok(json!({"vault": root, "tree": tree}))
+    Ok(json!({"vault": root, "tree": tree(s)?}))
+}
+
+/// `vault.tree`'s tree, as it is: the file explorer's, read again after every change of the
+/// files. (Through JSON, a vault of 20,000 notes took 23 ms, of which 5 to read the disk.)
+///
+/// # Errors
+/// Without a vault, or when its folder can't be read.
+pub fn tree(s: &Session) -> Result<Option<pyrite_model::VaultItem>, CmdError> {
+    let root = s.vault_root.as_ref().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let tree = io::scan_vault_sorted(&s.access, root, s.options.file_sort)?;
+    Ok(if s.options.show_all_types { Some(tree) } else { crate::cmd::explorer::known_only(tree) })
 }
 
 fn vault_folders(s: &mut Session, _: NoParams) -> CmdResult {

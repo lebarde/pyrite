@@ -634,10 +634,9 @@ fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
     let mut missing: Vec<(i32, &str)> = if s.options.switcher_existing_only || s.vault_root.is_none() {
         Vec::new()
     } else {
-        s.graph
-            .unresolved()
-            .into_iter()
-            .filter(|k| !crate::cmd::explorer::known_type(k))
+        switcher_missing(s)
+            .iter()
+            .map(String::as_str)
             .filter_map(|k| fuzzy.score_named(pyrite_model::split_folder(k).1, k).map(|sc| (sc, k)))
             .collect()
     };
@@ -649,6 +648,23 @@ fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
         "notes": filtered,
         "unresolved": unresolved,
     }))
+}
+
+/// The notes the vault's links name that don't exist yet (not a missing picture an embed
+/// names): found again when the links changed.
+fn switcher_missing(s: &mut Session) -> &[String] {
+    let key = (s.vault_root.clone(), s.graph.version());
+    if s.switcher_missing.as_ref().is_none_or(|(k, _)| *k != key) {
+        let missing = s
+            .graph
+            .unresolved()
+            .into_iter()
+            .filter(|k| !crate::cmd::explorer::known_type(k))
+            .map(str::to_string)
+            .collect();
+        s.switcher_missing = Some((key, missing));
+    }
+    s.switcher_missing.as_ref().map_or(&[], |(_, m)| m.as_slice())
 }
 
 /// The vault's files other than notes that the Quick Switcher may list: those of the kinds the

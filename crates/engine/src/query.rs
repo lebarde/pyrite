@@ -119,10 +119,21 @@ impl Compare {
     }
 
     /// The text as compared.
+    ///
+    /// An ASCII character has no accent and one lower case: it is folded at once, and a text
+    /// all in ASCII in one pass (character by character, through a buffer, every search read
+    /// the vault twice as slowly: 26 ms → 50 for 20,000 notes, from 2026-11-20 to 12-12).
     fn fold(self, s: &str) -> String {
+        if s.is_ascii() {
+            return if self.case_sensitive { s.to_string() } else { s.to_ascii_lowercase() };
+        }
         let mut out = String::with_capacity(s.len());
         let mut buf = Vec::new();
         for c in s.chars() {
+            if c.is_ascii() {
+                out.push(if self.case_sensitive { c } else { c.to_ascii_lowercase() });
+                continue;
+            }
             self.fold_char(c, &mut buf);
             out.extend(buf.iter());
         }
@@ -789,6 +800,26 @@ mod tests {
 
     fn note<'a>(text: &'a str, tags: &'a [String], props: &'a BTreeMap<String, PropValue>) -> Candidate<'a> {
         Candidate { path: "work/Plan.md", name: "Plan", text, tags, properties: props }
+    }
+
+    /// ASCII is folded at once (the text all in ASCII, or each ASCII character of the rest):
+    /// the same as character by character, for each way of comparing.
+    #[test]
+    fn ascii_folds_as_every_character_does() {
+        let slow = |c: Compare, s: &str| {
+            let mut buf = Vec::new();
+            s.chars().fold(String::new(), |mut out, ch| {
+                c.fold_char(ch, &mut buf);
+                out.extend(buf.iter());
+                out
+            })
+        };
+        for text in ["Hello World 42 [[Link]]", "Été à Noël, ÇA VA", "e\u{301}t\u{e9} ΣΑΣ İstanbul", ""] {
+            for (case_sensitive, ignore_accents) in [(false, false), (true, false), (false, true), (true, true)] {
+                let c = Compare { case_sensitive, ignore_accents };
+                assert_eq!(c.fold(text), slow(c, text), "{text:?} {c:?}");
+            }
+        }
     }
 
     /// Accents aside, `e` finds `é` and `ê`, a word written with its accent apart (`e` and

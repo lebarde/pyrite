@@ -72,6 +72,7 @@ note of 200,000 lines behind them in Live Preview:
 | Theme changed (light or dark, a built-in theme): the frame after | 6.4 ms (the lines in view laid out again) |
 | A built-in theme, scrolling | 0.6 ms |
 | Graph of 20,000 notes and 170,000 links, zooming out (all in view) | 16.1 ms → 14.8 ms |
+| File explorer, 20,000 notes: the frame after a note is saved (autosave while typing) | some 24 ms → 7.2 ms |
 
 The settings described themselves at every frame (`workspace.openSettings`'s description, 1 ms to
 make, then copied twice): the window keeps it until a command runs (`Session::ran`), the
@@ -83,6 +84,12 @@ spread over the cores), the links 4.6 ms, the dots 0.8, then egui's tessellation
 the links' mesh, 680,000 vertices, into its own). The links computed each dot's place twice per
 link (340,000 times instead of 20,000) and each link's colour and width from its style: they are
 now worked out once, and the mesh made with room for them all: the frame takes 1.3 ms less.
+
+The file explorer reads the vault's tree again after every change of the files, a note saved
+among them: autosave, while typing. It went through `vault.tree`'s JSON: 8.4 ms to read the
+disk and write the JSON, 14 to 16 ms to read it back. It now takes the tree as it is
+(`cmd::file::tree`): the frame after a save is the disk's 5 to 7 ms. (Seen as a frame of 25 ms
+after switching tab, in `bench_frames_tabs`: the note typed into had just been saved.)
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
 
@@ -132,6 +139,30 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
    the results in the vault's order (the same answer on one core and on sixteen).
 8. **The graph's repulsion** allocated a stack per dot and ran on one core: one stack per
    thread, the dots shared out between the cores (bit-identical results).
+
+## Slowdowns found by bisection (2026-12-12)
+
+The engine's searches, run beside the version of 2026-11-10 (`git worktree`, same machine,
+same fixtures), had grown slower: `git bisect run` on the benchmark found the commits.
+
+| Command (20,000 notes) | 2026-11-10 | Before the fix | 2026-12-12 |
+|---|---|---|---|
+| `search.global`, no match (every note read) | 26 ms | 50 ms | 26 ms |
+| `search.global`, a common word | 7 ms | 11 ms | 7 ms |
+| `nav.quickSwitcher`, a keystroke | 3.6 ms | 7.0 ms | 3.75 ms |
+| `search.global tag:` | 3.2 ms | 9.2 ms | 9.0 ms (kept: see below) |
+| `search.global /regex/` | 3.6 ms | 7.2 ms | 7.3 ms (kept) |
+
+- **Ignore Accents** (#33, 2026-11-20) folded every text compared character by character,
+  through a buffer, where `str::to_lowercase` had gone through ASCII at once: every note read
+  twice as slowly. ASCII is folded at once again (`query::Compare::fold`; a test checks it
+  folds as character by character).
+- **The Quick Switcher's missing notes** (#35, M16): each keystroke resolved and sorted every
+  link target of the vault. They are kept until the links change (`Session::switcher_missing`).
+- **The search's order** (#29, 2026-11-11): a search sorts every note found, up to 1,000, before
+  keeping the first 200 (it used to stop at 200, in the vault's order, so the 200 shown were not
+  the first by name). A query many notes match (a tag, a regular expression) reads more notes:
+  the price of a right order, well under the budget of 200 ms; kept.
 
 ## What the second pass found and fixed (2026-11-10)
 

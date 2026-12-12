@@ -354,11 +354,7 @@ impl Explorer {
         self.tree = if s.vault_root.is_none() {
             None
         } else {
-            s.run("vault.tree", &json!({}))
-                .ok()
-                .and_then(|v| v.get("tree").cloned())
-                .and_then(|t| serde_json::from_value(t).ok())
-                .map(std::sync::Arc::new)
+            pyrite_engine::cmd::file::tree(s).ok().flatten().map(std::sync::Arc::new)
         };
     }
 

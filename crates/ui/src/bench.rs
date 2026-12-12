@@ -182,6 +182,13 @@ fn bench_frames_vault() {
     w.frames(1, |_| Vec::new()).report(&format!("file explorer: first frame ({n} notes)"), FRAME * 4.0);
     w.frames(20, |_| Vec::new()).report(&format!("file explorer: idle frame ({n} notes)"), FRAME);
     w.frames(20, |_| typed("x")).report(&format!("file explorer: typing frame ({n} notes)"), FRAME);
+    // A note saved (as autosave does while typing): the explorer reads the vault's tree again.
+    let mut saved = Samples::new();
+    for _ in 0..5 {
+        w.run("file.save", json!({}));
+        saved.time(|| w.frame(Vec::new()));
+    }
+    saved.report(&format!("file explorer: the frame after a save ({n} notes)"), FRAME);
     w.run("workspace.showBacklinks", json!({}));
     w.frames(20, |_| Vec::new()).report(&format!("backlinks: idle frame ({n} notes)"), FRAME);
     w.run("workspace.showTags", json!({}));

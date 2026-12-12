@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** major (the terminal in tabs: crate, engine, window) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (the frame benchmark landed) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -77,6 +77,9 @@ Done and committed (Terminal 1/4 to 3/4):
   colours, truecolor, bold, underline, `ls --color`): readable in all four after the light
   scheme's whites were darkened. CJK showed as boxes: the test machine's fonts, not the widget
   (the cells are the right width).
+- The frame benchmark `bench_frames_terminal` (`crates/ui/src/bench.rs`): a full screen of
+  colour, 0.3 ms a frame idle, written whole at each frame, and scrolling a 10,000-line
+  history — the medians are in [performance.md](performance.md).
 
 Not done, in the order to take them up:
 
@@ -91,9 +94,7 @@ Not done, in the order to take them up:
    seen on a device; `cargo xtask android` (arm64, then `--abi x86_64` for the emulator) was not
    run since the terminal crate joined; `/system/bin/sh` and the soft keyboard's events in the
    terminal need trying on the Pixel (portrait only). Then docs/android.md.
-4. **Benchmark**: `bench_frames_terminal` in `crates/ui/src/bench.rs` (an offline terminal fed a
-   full screen of coloured text, frames timed) and its row in docs/performance.md.
-5. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
+4. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
    `pwsh`/`powershell` choice. On Windows, `runs_a_program` is false (only "alive" is known),
    which is enough for the confirmations.
 

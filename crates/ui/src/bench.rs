@@ -432,6 +432,67 @@ fn bench_frames_panels_and_themes() {
     w.frames(20, |_| wheel(-120.0)).report("theme: scrolling frame in a built-in theme (200k lines)", FRAME);
 }
 
+/// The terminal (2026-12-12): a tab holding one, fed by hand (no program: the screen is
+/// written with `feed`), filled with coloured text, and timed idle, written whole at each
+/// frame (the worst case: the `cat` of a big file), and scrolling a 10,000-line history.
+#[test]
+#[ignore]
+fn bench_frames_terminal() {
+    // A screen of coloured text, as `ls --color` and a compiler's output paint it:
+    // 60 lines of some 160 characters (a pane's width), a colour from the 7 ANSI ones
+    // per line, bold every third word, one truecolor run per line.
+    const LINES: usize = 60;
+    const WORDS: usize = 20;
+    let row = |n: usize| {
+        let colour = format!("\x1b[3{}m", n % 7 + 1);
+        let mut s = colour.clone();
+        for w in 0..WORDS {
+            if w % 3 == 2 {
+                s.push_str("\x1b[1m");
+            }
+            if w == 4 {
+                s.push_str(&format!("\x1b[38;2;{};{};{}m", 90 + n % 140, 140 - n % 90, 40 + n % 200));
+            }
+            s.push_str(&format!(" word{n}"));
+            if w % 3 == 2 {
+                // The bold ends; the line keeps its colour for the words that follow.
+                s.push_str(&format!("\x1b[0m{colour}"));
+            }
+        }
+        s.push_str("\x1b[0m\r\n");
+        s
+    };
+    let screen: Vec<u8> = (0..LINES).flat_map(|n| row(n).into_bytes()).collect();
+    let dir = std::env::temp_dir().join(format!("pyrite-bench-terminal-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("Note.md"), "A note.").unwrap();
+    let mut s = session();
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    let mut w = Window::new(s);
+    w.run("terminal.open", json!({}));
+    // A terminal without a program (as the window's tests attach one); its clone shares
+    // the same screen. The scrollback of the settings' default, for the third row.
+    let tab = w.app.session.tab.terminal.clone().expect("a terminal tab");
+    let options = pyrite_terminal::Options { scrollback: 10_000, ..pyrite_terminal::Options::default() };
+    assert!(tab.attach(pyrite_terminal::Terminal::offline(&options, pyrite_terminal::Size::default())));
+    let fed = || tab.terminal().expect("the attached terminal");
+    // The window resizes the terminal to its pane.
+    w.frames(3, |_| Vec::new());
+    fed().feed(&screen);
+    w.frames(60, |_| Vec::new()).report("terminal: idle frame (a full screen)", FRAME);
+    w.frames(60, |_| {
+        fed().feed(&screen);
+        Vec::new()
+    })
+    .report("terminal: a full screen written each frame", FRAME);
+    // A full scrollback of history, scrolled with the wheel (7 lines a frame here).
+    let history: Vec<u8> = (0..10_000).flat_map(|n| row(n).into_bytes()).collect();
+    fed().feed(&history);
+    w.frames(60, |_| wheel(120.0)).report("terminal: scrolling the history (10,000 lines)", FRAME);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A phone in portrait (the owner's: a Pixel 9 Pro), the vault of 20,000 notes: a note, the
 /// files' drawer, the Quick Switcher at the bottom. Without the phone's own
 /// slowness: a phone's core is some three to five times slower than this machine's.

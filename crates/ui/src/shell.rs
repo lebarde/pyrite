@@ -505,29 +505,19 @@ impl Explorer {
         }
         crate::kinetic::show_viewport(ui, area, |ui, view| {
             self.seen = Some((view.min.y, view.height()));
-            let mut y = 0.0f32;
-            let mut skipped = 0.0f32;
+            let mut walk = crate::in_view::InView::new(view);
             for (depth, item) in rows.iter().copied() {
                 let kind = row_kind(item, current);
                 let pitch = self.pitch.get(kind).copied().unwrap_or(ESTIMATED_PITCH);
-                if y + pitch < view.min.y || y > view.max.y {
-                    y += pitch;
-                    skipped += pitch;
+                if !walk.shows(ui, Some(pitch), false) {
                     continue;
-                }
-                if skipped > 0.0 {
-                    ui.add_space(skipped);
-                    skipped = 0.0;
                 }
                 let top = ui.cursor().min.y;
                 self.item(ui, look, s, item, depth, current, &paths, &mut ask);
-                let drawn = ui.cursor().min.y - top;
+                let drawn = walk.drawn(ui, top);
                 self.pitch.insert(kind, drawn);
-                y += drawn;
             }
-            if skipped > 0.0 {
-                ui.add_space(skipped);
-            }
+            walk.end(ui);
             // Below the rows: the vault's root, to drop rows on, and to clear the selection.
             let rest = ui.available_height().max(ESTIMATED_PITCH);
             let (_, zone) = ui.allocate_exact_size(vec2(ui.available_width(), rest), Sense::click());

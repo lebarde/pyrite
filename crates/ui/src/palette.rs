@@ -763,21 +763,11 @@ impl App {
         let order: Box<dyn Iterator<Item = (usize, &Item)>> =
             if upward { Box::new(items.iter().enumerate().rev()) } else { Box::new(items.iter().enumerate()) };
         crate::kinetic::show_viewport(ui, area, |ui, view| {
-            let mut skipped = 0.0f32;
-            let mut y = 0.0f32;
+            let mut rows = crate::in_view::InView::new(view);
             for (idx, item) in order {
                 let selected = idx == pal.selected;
-                if let Some(p) = pitch
-                    && (y + p < view.min.y || y > view.max.y)
-                    && !(selected && pal.reveal)
-                {
-                    y += p;
-                    skipped += p;
+                if !rows.shows(ui, pitch, selected && pal.reveal) {
                     continue;
-                }
-                if skipped > 0.0 {
-                    ui.add_space(skipped);
-                    skipped = 0.0;
                 }
                 let row_top = ui.cursor().min.y;
                 let Some(resp) = self.palette_row(ui, item, selected, &pal.query) else { continue };
@@ -787,13 +777,10 @@ impl App {
                 if resp.clicked() {
                     clicked = Some(idx);
                 }
-                let drawn = ui.cursor().min.y - row_top;
+                let drawn = rows.drawn(ui, row_top);
                 pitch.get_or_insert(drawn);
-                y += drawn;
             }
-            if skipped > 0.0 {
-                ui.add_space(skipped);
-            }
+            rows.end(ui);
         });
         if let Some(p) = pitch {
             ui.data_mut(|d| d.insert_temp(egui::Id::new(ROW_PITCH), p));

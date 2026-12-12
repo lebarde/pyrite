@@ -41,6 +41,7 @@ pub mod film;
 pub mod font_preview;
 pub mod graph;
 pub mod icons;
+mod in_view;
 mod kinetic;
 mod lightbox;
 mod lines;

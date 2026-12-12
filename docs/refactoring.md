@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-11-07 · **Change:** minor (R8 on hold until the owner specifies it) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-12 · **Change:** minor (R7: thirteen functions back under 150 lines) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -268,7 +268,9 @@ Done on 2026-11-06, the tests untouched: `ui::App::ui` (244 → `ui::frame`, a p
 
 Done on 2026-11-06 too, the tests untouched: `ui::editor::layout::layout_block` (203 → `Run`, the text as it is laid out; `place_formulas`, `cell_boxes`), `ui::dialogs::App::picker` (186 → `picker_answer`, `picker_dialog_answer`, `recent_vaults`, `folder_field`, `folder_list`, `picker_buttons`), `apps::pyrite::main` (160 → `remembered_session`, `open_as_asked`, `viewport`), `style::parse::selector_at_depth` (153 → `Reading`, one reader per syntax), `ui::graph::GraphPane::paint` (149 → `Scene`, `paint_lines`, `paint_dots`, `label_alpha`, `paint_labels`).
 
-**Next:** no function outside the tables is above 150 lines. `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. The 32 functions of 100 to 150 lines are cut when work takes us through them (`cargo xtask stats --functions`), then the crate boundaries below, with outputs compared before and after as above (a probe test writing the output to a file, run on both
+Done on 2026-12-12, the tests untouched (and new ones where a function had none: a base's dialogs, the editor's menu): thirteen functions that had grown back above 150 lines since: `ui::bases::BasePane::dialogs` (232 → a struct per dialog with its `show`), `engine::keymap::vim::run` (222 → `move_by`, `operate_on`, `toggle_visual`, `toggle_case`, `join`, `undo_or_redo`), `ui::settings::setting` (181 → `Setting`, a method per control), `ui::map::MapView::show` (177 → `steer`, `paint_land`, `paint_pins`, `paint_places`), `ui::editor::Editor::mouse` (175 → `Under`, `pressed_on`, `context`), `ui::panels::SearchPane::show` (172), `ui::keys::App::key` (171 → `base_key`, `media_key`, `canvas_key`, `note_key`, `shortcut`), `ui::menu::editor` (162 → lists of rows), `engine::Session::run` (160 → `before`, `cursors_for`, `call`, `succeeded`, `mark_changed`, `failed`), `ui::bases::BasePane::row_line` (157 → `edit_in_cell`, `paint_check`, `paint_cell_text`, `cell_menu`), `ui::editor::Editor::show_view` (154), `ui::shell::FileTree::show` (151 → `header`, `rows`). Two bugs found on the way, fixed apart: the keyboard's context menu lost its submenus' clicks, and eight texts of the panels were in no catalog.
+
+**Next:** no function outside the tables is above 150 lines (checked again on 2026-12-12; the tables: `icons::for_command`, `settings::describe`, the `specs` lists, `style::props::apply`). `engine::icons::for_command` (213) stays: it is a table already, and a `match` reads better than a list of pairs. The 32 functions of 100 to 150 lines are cut when work takes us through them (`cargo xtask stats --functions`), then the crate boundaries below, with outputs compared before and after as above (a probe test writing the output to a file, run on both
 versions).
 
 The list as measured before the work started:

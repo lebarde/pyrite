@@ -857,26 +857,7 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::Move(mv) => {
-            let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
-            let m = resolve(s, st, mv, from, cmd.count)?;
-            let land = motion::go(&s.tab.doc, from, m, context(st, cmd.count, false));
-            remember_find(st, m);
-            if m.jumps() && !matches!(mv, Move::Row { .. }) && land.at != from {
-                remember_jump(s, st, from);
-            }
-            if st.mode == Mode::VisualBlock {
-                if m == Motion::LineEnd {
-                    st.vim.block_to_end = true;
-                } else if !m.keeps_column() && !matches!(mv, Move::Row { .. }) {
-                    st.vim.block_to_end = false;
-                }
-            }
-            st.vim.column = Some(land.column);
-            if st.mode.is_visual() {
-                st.vim.head = land.at;
-            } else {
-                s.tab.sel = Selection::caret(land.at);
-            }
+            move_by(s, st, mv, cmd.count)?;
             None
         }
         Act::Operate(op, _) if st.mode == Mode::VisualBlock && !matches!(op, Op::Indent | Op::Unindent) => {
@@ -890,42 +871,18 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             open_prompt(st, PromptKind::Search { forward }, cmd, Some(op), typed);
             None
         }
-        Act::Operate(op, target) => {
-            let target = match target {
-                Target::Motion(mv) if !st.mode.is_visual() => {
-                    Target::Motion(Move::Plain(resolve(s, st, mv, s.tab.sel.focus, cmd.count)?))
-                }
-                other => other,
-            };
-            let Some(span) = target_span(s, st, op, target, cmd.count) else { return Ok(None) };
-            // Visual mode's operators leave the caret where the selection began.
-            let origin = if st.mode.is_visual() { st.vim.anchor.min(st.vim.head) } else { s.tab.sel.focus };
-            st.mode = Mode::Normal;
-            let copied = operate(s, st, op, span, cmd.register, origin)?;
-            if op == Op::Change {
-                enter_insert(s, st, typed, 1);
-            }
-            copied
-        }
+        Act::Operate(op, target) => match operate_on(s, st, op, target, cmd, typed)? {
+            Some(copied) => copied,
+            // Nothing to act on: nothing done, the column kept.
+            None => return Ok(None),
+        },
         Act::Insert(entry) => {
             s.one_step(STEP, |s| open_for(s, entry))?;
             enter_insert(s, st, typed, if matches!(entry, Entry::Below | Entry::Above) { 1 } else { n });
             None
         }
         Act::Visual(mode) => {
-            if st.mode == mode {
-                st.mode = Mode::Normal;
-                s.tab.sel = Selection::caret(st.vim.head);
-            } else {
-                if !st.mode.is_visual() {
-                    st.vim.anchor = s.tab.sel.focus;
-                    st.vim.head = s.tab.sel.focus;
-                }
-                if mode == Mode::VisualBlock {
-                    st.vim.block_to_end = false;
-                }
-                st.mode = mode;
-            }
+            toggle_visual(s, st, mode);
             None
         }
         Act::OtherEnd => {
@@ -948,48 +905,15 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::ToggleCase => {
-            s.one_step(STEP, |s| {
-                let at = s.tab.sel.focus;
-                let end = motion::go(
-                    &s.tab.doc,
-                    at,
-                    Motion::Right,
-                    Context { count: Some(n), operator: true, ..Context::default() },
-                )
-                .at;
-                edit::change_case(&mut s.tab.doc, Span::between(at, end, false), Case::Toggle)?;
-                s.tab.sel = Selection::caret(Pos::new(at.block, end.off.min(last_char(&s.tab.doc, at.block))));
-                Ok(())
-            })?;
+            s.one_step(STEP, |s| toggle_case(s, n))?;
             None
         }
         Act::Join => {
-            let (first, count) = if st.mode.is_visual() {
-                let (a, b) = (st.vim.anchor.block.min(st.vim.head.block), st.vim.anchor.block.max(st.vim.head.block));
-                st.mode = Mode::Normal;
-                (a, b - a + 1)
-            } else {
-                (s.tab.sel.focus.block, n)
-            };
-            s.one_step(STEP, |s| {
-                let at = edit::join(&mut s.tab.doc, first, count)?;
-                s.tab.sel = Selection::caret(at);
-                Ok(())
-            })?;
+            join(s, st, n)?;
             None
         }
         Act::Undo | Act::Redo => {
-            for _ in 0..n {
-                let can = if cmd.act == Act::Undo { s.can_undo() } else { s.can_redo() };
-                if !can {
-                    break;
-                }
-                if cmd.act == Act::Undo {
-                    crate::cmd::edit::undo(s, NoParams {})?;
-                } else {
-                    crate::cmd::edit::redo(s, NoParams {})?;
-                }
-            }
+            undo_or_redo(s, cmd.act == Act::Undo, n)?;
             None
         }
         Act::Repeat => repeat(s, st, cmd.count)?,
@@ -1059,6 +983,119 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
         st.vim.column = None;
     }
     Ok(copied)
+}
+
+/// A move (`w`, `j`, `f`…) `count` times: the caret goes, or the visual selection's head;
+/// the column is kept for the next vertical move; a far move is remembered as a jump; in a
+/// block, `$` holds the right edge at each line's end.
+fn move_by(s: &mut Session, st: &mut State, mv: Move, count: Option<usize>) -> Result<(), CmdError> {
+    let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+    let m = resolve(s, st, mv, from, count)?;
+    let land = motion::go(&s.tab.doc, from, m, context(st, count, false));
+    remember_find(st, m);
+    if m.jumps() && !matches!(mv, Move::Row { .. }) && land.at != from {
+        remember_jump(s, st, from);
+    }
+    if st.mode == Mode::VisualBlock {
+        if m == Motion::LineEnd {
+            st.vim.block_to_end = true;
+        } else if !m.keeps_column() && !matches!(mv, Move::Row { .. }) {
+            st.vim.block_to_end = false;
+        }
+    }
+    st.vim.column = Some(land.column);
+    if st.mode.is_visual() {
+        st.vim.head = land.at;
+    } else {
+        s.tab.sel = Selection::caret(land.at);
+    }
+    Ok(())
+}
+
+/// An operator (`d`, `c`, `y`, `>`…) on its target (a motion, an object, the selection):
+/// what it put on the clipboard; `None` when the target spans nothing. `c` goes on into
+/// Insert mode.
+fn operate_on(
+    s: &mut Session,
+    st: &mut State,
+    op: Op,
+    target: Target,
+    cmd: Cmd,
+    typed: &[Key],
+) -> Result<Option<Option<String>>, CmdError> {
+    let target = match target {
+        Target::Motion(mv) if !st.mode.is_visual() => {
+            Target::Motion(Move::Plain(resolve(s, st, mv, s.tab.sel.focus, cmd.count)?))
+        }
+        other => other,
+    };
+    let Some(span) = target_span(s, st, op, target, cmd.count) else { return Ok(None) };
+    // Visual mode's operators leave the caret where the selection began.
+    let origin = if st.mode.is_visual() { st.vim.anchor.min(st.vim.head) } else { s.tab.sel.focus };
+    st.mode = Mode::Normal;
+    let copied = operate(s, st, op, span, cmd.register, origin)?;
+    if op == Op::Change {
+        enter_insert(s, st, typed, 1);
+    }
+    Ok(Some(copied))
+}
+
+/// `v`, `V` or Ctrl+V: into that visual mode (from the caret), or out of it when in it.
+fn toggle_visual(s: &mut Session, st: &mut State, mode: Mode) {
+    if st.mode == mode {
+        st.mode = Mode::Normal;
+        s.tab.sel = Selection::caret(st.vim.head);
+        return;
+    }
+    if !st.mode.is_visual() {
+        st.vim.anchor = s.tab.sel.focus;
+        st.vim.head = s.tab.sel.focus;
+    }
+    if mode == Mode::VisualBlock {
+        st.vim.block_to_end = false;
+    }
+    st.mode = mode;
+}
+
+/// `~`: the case of `n` characters from the caret turned, the caret after them (on the line).
+fn toggle_case(s: &mut Session, n: usize) -> Result<(), CmdError> {
+    let at = s.tab.sel.focus;
+    let context = Context { count: Some(n), operator: true, ..Context::default() };
+    let end = motion::go(&s.tab.doc, at, Motion::Right, context).at;
+    edit::change_case(&mut s.tab.doc, Span::between(at, end, false), Case::Toggle)?;
+    s.tab.sel = Selection::caret(Pos::new(at.block, end.off.min(last_char(&s.tab.doc, at.block))));
+    Ok(())
+}
+
+/// `J`: `n` lines joined from the caret's, or the lines of the visual selection; one step.
+fn join(s: &mut Session, st: &mut State, n: usize) -> Result<(), CmdError> {
+    let (first, count) = if st.mode.is_visual() {
+        let (a, b) = (st.vim.anchor.block.min(st.vim.head.block), st.vim.anchor.block.max(st.vim.head.block));
+        st.mode = Mode::Normal;
+        (a, b - a + 1)
+    } else {
+        (s.tab.sel.focus.block, n)
+    };
+    s.one_step(STEP, |s| {
+        let at = edit::join(&mut s.tab.doc, first, count)?;
+        s.tab.sel = Selection::caret(at);
+        Ok(())
+    })
+}
+
+/// `u` or Ctrl+R, `n` times, as long as there is a step.
+fn undo_or_redo(s: &mut Session, undo: bool, n: usize) -> Result<(), CmdError> {
+    for _ in 0..n {
+        if !(if undo { s.can_undo() } else { s.can_redo() }) {
+            break;
+        }
+        if undo {
+            crate::cmd::edit::undo(s, NoParams {})?;
+        } else {
+            crate::cmd::edit::redo(s, NoParams {})?;
+        }
+    }
+    Ok(())
 }
 
 fn context(st: &State, count: Option<usize>, operator: bool) -> Context {

@@ -75,6 +75,69 @@ struct TypedTitle {
     typed: String,
 }
 
+/// What a pointer's gesture over the note is read against: the lines laid out, the note's
+/// structure, the view, the mode shown and the keys held.
+struct Under<'a> {
+    lines: &'a [Line],
+    st: &'a Structure,
+    view: View<'a>,
+    mode: Mode,
+    mods: egui::Modifiers,
+}
+
+impl Under<'_> {
+    /// What is under `p` (a link is followed with `follow`, Mod held).
+    fn target(&self, p: Pos2, follow: bool) -> Option<Target> {
+        target_at(self.lines, self.view.doc, p, follow, self.mode, self.st.notes.as_ref())
+    }
+
+    /// The pointer over the note: a link's preview while writing (on demand), and the cursor
+    /// a hand over what a click acts on.
+    fn hover(&self, ui: &egui::Ui, s: &Session, p: Pos2) {
+        let target = self.target(p, self.mods.command);
+        if let Some(Target::Link(at, _)) = &target
+            && !self.view.preview
+            && let Some(block) = self.view.doc.block(at.block)
+            && let Some((link, false)) = pyrite_engine::cmd::links::link_in(s, block, at.off, self.view.path)
+        {
+            let around = Rect::from_center_size(p, vec2(16.0, 16.0));
+            let place = if self.mode == Mode::Reading { "reading" } else { "editor" };
+            crate::preview::hovering(ui.ctx(), link, around, place);
+        }
+        ui.ctx().set_cursor_icon(match target {
+            Some(
+                Target::Box(_)
+                | Target::Link(..)
+                | Target::Fold(_)
+                | Target::Jump(_)
+                | Target::Note(_)
+                | Target::Sound(..)
+                | Target::Picture(..),
+            ) => egui::CursorIcon::PointingHand,
+            _ => egui::CursorIcon::Text,
+        });
+    }
+
+    /// A press on the text, not on anything it shows: Alt+click adds a cursor; a press places
+    /// the caret (Shift extends); a drag selects.
+    fn pressed_text(&self, resp: &egui::Response, pos: Pos) -> Option<Action> {
+        let sel = self.view.sel;
+        if self.mods.alt && resp.clicked() {
+            Some(Action::Run("select.addCursor", serde_json::json!({"at": pos})))
+        } else if resp.drag_started() || (resp.clicked() && !resp.dragged()) {
+            Some(Action::Select(if self.mods.shift {
+                Selection { anchor: sel.anchor, focus: pos }
+            } else {
+                Selection::caret(pos)
+            }))
+        } else if resp.dragged() {
+            Some(Action::Select(Selection { anchor: sel.anchor, focus: pos }))
+        } else {
+            None
+        }
+    }
+}
+
 /// A document to paint: the active tab's, or another pane's.
 #[derive(Clone, Copy)]
 pub struct View<'a> {
@@ -493,28 +556,14 @@ impl Editor {
                 }
                 if let Some(as_yaml) = block {
                     let room = Rect::from_min_size(pos2(left, block_top), vec2(wrap, f32::INFINITY));
-                    let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
-                        crate::props::in_note(&mut self.properties, ui, look, s, view, as_yaml)
-                    });
-                    if let Some((id, params)) = inner.inner {
-                        asked = Some(Action::Run(id, params));
-                    }
-                    let height = inner.response.rect.height();
-                    if (height - self.properties_height).abs() > 0.5 {
-                        self.properties_height = height;
-                        ui.ctx().request_discard("the properties changed height");
+                    if let Some(action) = self.properties_in_note(ui, look, s, view, room, as_yaml) {
+                        asked = Some(action);
                     }
                 }
                 if let Some(sources) = footer {
                     let room = Rect::from_min_size(pos2(left, bottom + FOOTER_GAP), vec2(wrap, f32::INFINITY));
-                    let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| footer_rows(ui, &sources));
-                    if let Some(action) = inner.inner {
+                    if let Some(action) = self.footer_in_note(ui, room, &sources) {
                         asked = Some(action);
-                    }
-                    let height = inner.response.rect.height();
-                    if (height - self.footer_height).abs() > 0.5 {
-                        self.footer_height = height;
-                        ui.ctx().request_discard("the backlinks at the foot changed height");
                     }
                 }
                 if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
@@ -569,6 +618,40 @@ impl Editor {
             self.goal_x = None;
         }
         asked
+    }
+
+    /// The properties over the note's first line, in `room`: their height, when it changed,
+    /// lays out the frame again (the text below them moves).
+    fn properties_in_note(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        view: View<'_>,
+        room: Rect,
+        as_yaml: bool,
+    ) -> Option<Action> {
+        let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| {
+            crate::props::in_note(&mut self.properties, ui, look, s, view, as_yaml)
+        });
+        let height = inner.response.rect.height();
+        if (height - self.properties_height).abs() > 0.5 {
+            self.properties_height = height;
+            ui.ctx().request_discard("the properties changed height");
+        }
+        inner.inner.map(|(id, params)| Action::Run(id, params))
+    }
+
+    /// The backlinks at the note's foot, in `room`: their height, when it changed, lays out
+    /// the frame again.
+    fn footer_in_note(&mut self, ui: &mut egui::Ui, room: Rect, sources: &[String]) -> Option<Action> {
+        let inner = ui.scope_builder(egui::UiBuilder::new().max_rect(room), |ui| footer_rows(ui, sources));
+        let height = inner.response.rect.height();
+        if (height - self.footer_height).abs() > 0.5 {
+            self.footer_height = height;
+            ui.ctx().request_discard("the backlinks at the foot changed height");
+        }
+        inner.inner
     }
 
     /// How the note shows its properties on top: `Some(true)` as YAML, `Some(false)` with
@@ -1111,49 +1194,21 @@ impl Editor {
         at: &Geometry,
         asked: &mut Option<Action>,
     ) {
-        let (doc, sel) = (view.doc, view.sel);
-        let mods = ui.input(|i| i.modifiers);
+        let under = Under { lines, st, view, mode, mods: ui.input(|i| i.modifiers) };
         if let Some(p) = resp.hover_pos() {
-            let target = target_at(lines, doc, p, mods.command, mode, st.notes.as_ref());
-            if let Some(Target::Link(at, _)) = &target
-                && !view.preview
-                && let Some(block) = doc.block(at.block)
-                && let Some((link, false)) = pyrite_engine::cmd::links::link_in(s, block, at.off, view.path)
-            {
-                // While writing, a link only gives way to its note on demand.
-                let around = Rect::from_center_size(p, vec2(16.0, 16.0));
-                crate::preview::hovering(
-                    ui.ctx(),
-                    link,
-                    around,
-                    if mode == Mode::Reading { "reading" } else { "editor" },
-                );
-            }
-            ui.ctx().set_cursor_icon(match target {
-                Some(
-                    Target::Box(_)
-                    | Target::Link(..)
-                    | Target::Fold(_)
-                    | Target::Jump(_)
-                    | Target::Note(_)
-                    | Target::Sound(..)
-                    | Target::Picture(..),
-                ) => egui::CursorIcon::PointingHand,
-                _ => egui::CursorIcon::Text,
-            });
+            under.hover(ui, s, p);
         }
         // Another pane: a click makes it the active one.
         if !view.active {
-            let link =
-                resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
-                    match target_at(lines, doc, p, mods.command, mode, st.notes.as_ref()) {
-                        Some(Target::Link(at, _)) => Some(Action::FollowLink(at, mods.command)),
-                        Some(Target::Fold(block)) => {
-                            Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
-                        }
-                        _ => None,
+            let link = resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
+                match under.target(p, under.mods.command) {
+                    Some(Target::Link(at, _)) => Some(Action::FollowLink(at, under.mods.command)),
+                    Some(Target::Fold(block)) => {
+                        Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
                     }
-                });
+                    _ => None,
+                }
+            });
             if link.is_some() {
                 *asked = link;
             } else if resp.clicked() || resp.drag_started() {
@@ -1165,65 +1220,82 @@ impl Editor {
             self.touched = true;
             self.touched_now = true;
         }
-        if self.drag_text(ui, resp, lines, view, mods.command, asked) {
+        if self.drag_text(ui, resp, lines, view, under.mods.command, asked) {
             return;
         }
         if let Some(p) = resp.interact_pointer_pos()
-            && let Some(pos) = hit_lines(lines, doc, p)
+            && let Some(pos) = hit_lines(lines, view.doc, p)
         {
-            let target =
-                if resp.clicked() { target_at(lines, doc, p, mods.command, mode, st.notes.as_ref()) } else { None };
+            let target = if resp.clicked() { under.target(p, under.mods.command) } else { None };
             *asked = match target {
-                Some(Target::Box(block)) => Some(Action::ToggleTask(block)),
-                Some(Target::Fold(block)) => {
-                    Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
-                }
-                Some(Target::Jump(to)) => {
-                    // The line jumped to may be out of view, not laid out: its place is known.
-                    let r = match lines.iter().find(|l| l.block == to) {
-                        Some(l) => Some(l.frame),
-                        None => st.entry_of(to).map(|k| {
-                            let y = at.first_top + self.heights.top(k);
-                            let h = self.heights.h.get(k).copied().unwrap_or(20.0);
-                            Rect::from_min_size(pos2(at.left, y), vec2(at.wrap, h))
-                        }),
-                    };
-                    if let Some(r) = r {
-                        ui.scroll_to_rect(r.expand(24.0), Some(egui::Align::Center));
-                    }
-                    self.jumped = Some(Jump { to });
-                    None
-                }
-                Some(Target::Link(pos, rendered)) => Some(Action::FollowLink(pos, rendered && mods.command)),
-                Some(Target::Note(path)) => Some(Action::OpenNote(path, mods.command)),
-                Some(Target::Sound(bar, r, p)) => {
-                    let name = crate::sound::relative(s, &bar.file);
-                    let command = crate::sound::command(&bar.file);
-                    let params = if command == "embed.video" {
-                        crate::sound::click_video(&bar, r, &s.sound, p, &name)
-                    } else {
-                        bar.click(r, &s.sound, p, &name)
-                    };
-                    params.map(|params| Action::Run(command, params))
-                }
-                Some(Target::Picture(line, nth)) => {
-                    Some(Action::Run("embed.lightbox", serde_json::json!({"line": line, "nth": nth})))
-                }
-                None if mods.alt && resp.clicked() => {
-                    Some(Action::Run("select.addCursor", serde_json::json!({"at": pos})))
-                }
-                None if resp.drag_started() || (resp.clicked() && !resp.dragged()) => {
-                    Some(Action::Select(if mods.shift {
-                        Selection { anchor: sel.anchor, focus: pos }
-                    } else {
-                        Selection::caret(pos)
-                    }))
-                }
-                None if resp.dragged() => Some(Action::Select(Selection { anchor: sel.anchor, focus: pos })),
-                None => None,
+                Some(target) => self.pressed_on(ui, s, &under, at, target),
+                None => under.pressed_text(resp, pos),
             };
         }
-        // A long touch (a phone's right click) selects the word under it, for the menu.
+        self.context(ui, look, s, resp, &under, asked);
+    }
+
+    /// A click on what a line shows (a box, a fold, a footnote's mark, a link, a sound's bar, a
+    /// picture): what it asks. A footnote's mark scrolls to its note here.
+    fn pressed_on(
+        &mut self,
+        ui: &egui::Ui,
+        s: &Session,
+        under: &Under<'_>,
+        at: &Geometry,
+        target: Target,
+    ) -> Option<Action> {
+        let command = under.mods.command;
+        match target {
+            Target::Box(block) => Some(Action::ToggleTask(block)),
+            Target::Fold(block) => Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block}))),
+            Target::Jump(to) => {
+                // The line jumped to may be out of view, not laid out: its place is known.
+                let r = match under.lines.iter().find(|l| l.block == to) {
+                    Some(l) => Some(l.frame),
+                    None => under.st.entry_of(to).map(|k| {
+                        let y = at.first_top + self.heights.top(k);
+                        let h = self.heights.h.get(k).copied().unwrap_or(20.0);
+                        Rect::from_min_size(pos2(at.left, y), vec2(at.wrap, h))
+                    }),
+                };
+                if let Some(r) = r {
+                    ui.scroll_to_rect(r.expand(24.0), Some(egui::Align::Center));
+                }
+                self.jumped = Some(Jump { to });
+                None
+            }
+            Target::Link(pos, rendered) => Some(Action::FollowLink(pos, rendered && command)),
+            Target::Note(path) => Some(Action::OpenNote(path, command)),
+            Target::Sound(bar, r, p) => {
+                let name = crate::sound::relative(s, &bar.file);
+                let command = crate::sound::command(&bar.file);
+                let params = if command == "embed.video" {
+                    crate::sound::click_video(&bar, r, &s.sound, p, &name)
+                } else {
+                    bar.click(r, &s.sound, p, &name)
+                };
+                params.map(|params| Action::Run(command, params))
+            }
+            Target::Picture(line, nth) => {
+                Some(Action::Run("embed.lightbox", serde_json::json!({"line": line, "nth": nth})))
+            }
+        }
+    }
+
+    /// The right click, a long touch and the menu they open: a long touch (a phone's right
+    /// click) selects the word under it; a right click outside the selection moves the caret
+    /// there first (inside, the selection stays for the menu to act on).
+    fn context(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        resp: &egui::Response,
+        under: &Under<'_>,
+        asked: &mut Option<Action>,
+    ) {
+        let (lines, doc, sel) = (under.lines, under.view.doc, under.view.sel);
         if resp.long_touched()
             && let Some(p) = resp.interact_pointer_pos().or_else(|| resp.hover_pos())
             && let Some(pos) = hit_lines(lines, doc, p)
@@ -1231,9 +1303,7 @@ impl Editor {
             let word = pyrite_engine::cmd::cursors::word_at(doc, pos).unwrap_or(Selection::caret(pos));
             *asked = Some(Action::Select(word));
         }
-        // Right click: outside the selection it moves the caret there first (inside, the
-        // selection stays for the menu to act on). egui counts a long touch as one too: it
-        // selected the word above.
+        // egui counts a long touch as a right click too: it selected the word above.
         if resp.secondary_clicked()
             && !resp.long_touched()
             && let Some(p) = resp.interact_pointer_pos()
@@ -1249,9 +1319,10 @@ impl Editor {
         // word it selected, not the menu (its ⋮ opens it), as Android's.
         let bar_instead = self.keyboard_on_touch
             && resp.long_touched()
-            && !resp.interact_pointer_pos().or_else(|| resp.hover_pos()).is_some_and(|p| {
-                matches!(target_at(lines, doc, p, false, mode, st.notes.as_ref()), Some(Target::Link(..)))
-            });
+            && !resp
+                .interact_pointer_pos()
+                .or_else(|| resp.hover_pos())
+                .is_some_and(|p| matches!(under.target(p, false), Some(Target::Link(..))));
         let open = if resp.secondary_clicked() && !bar_instead {
             Some(egui::SetOpenCommand::Bool(true))
         } else if resp.clicked() {

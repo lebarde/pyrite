@@ -962,43 +962,13 @@ impl BasePane {
             let st = look.style(&[BASE, Node::with("td", classes)]);
             paint_box(ui.painter(), cell_rect, &st);
             let cell = row.cells.get(ci);
-            // Being edited: a field in the cell.
-            if let Some(e) = self.editing.as_mut().filter(|e| e.row == flat && e.col == ci) {
-                let field = crate::mirror::field(egui::TextEdit::singleline(&mut e.text))
-                    .frame(egui::Frame::NONE)
-                    .desired_width(w - 8.0);
-                let resp = ui.put(cell_rect.shrink(3.0), field);
-                // The key that began the edit (Enter) is still in this frame's input: the
-                // field's keys count from the next frame.
-                if !e.focused {
-                    resp.request_focus();
-                    e.focused = true;
-                    continue;
-                }
-                let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
-                let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
-                if escape {
-                    self.editing = None;
-                } else if enter || resp.lost_focus() {
-                    let p = json!({"path": e.path, "property": e.key, "value": e.text});
-                    self.editing = None;
-                    asks.push(BaseAsk::Run("bases.editCell", p));
-                }
+            if self.edit_in_cell(ui, (flat, ci), cell_rect, asks) {
                 continue;
             }
             let resp = ui.interact(cell_rect, ui.id().with(("td", flat, ci)), Sense::click());
             match cell {
                 Some(Ok(BValue::Bool(on))) => {
-                    let side = (st.font_size).max(10.0);
-                    let boxr = Rect::from_center_size(
-                        pos2(cell_rect.left() + st.padding.left + side / 2.0, cell_rect.center().y),
-                        vec2(side, side),
-                    );
-                    let fg = tint(st.color, &st);
-                    ui.painter().rect_stroke(boxr, 2.0, Stroke::new(1.2, fg), egui::StrokeKind::Inside);
-                    if *on {
-                        crate::icons::paint("check", ui.painter(), boxr.shrink(1.0), fg);
-                    }
+                    paint_check(ui, &st, cell_rect, *on);
                     if resp.clicked() && c.editable() {
                         asks.push(BaseAsk::Run(
                             "bases.editCell",
@@ -1007,35 +977,19 @@ impl BasePane {
                     }
                 }
                 Some(cell) => {
-                    let text = cell_text(c, &row.path, cell);
-                    let link = c.key == "file.name" || matches!(cell, Ok(BValue::Link { .. } | BValue::File(_)));
-                    let link_st = look.style(&[BASE, Node::new("td"), Node::new("a")]);
-                    let err_st = look.style(&[BASE, Node::with("group", &["error"])]);
-                    let fg = if cell.is_err() {
-                        tint(err_st.color, &err_st)
-                    } else if link {
-                        tint(link_st.color, &link_st)
-                    } else {
-                        tint(st.color, &st)
-                    };
-                    let galley = ui.painter().layout_no_wrap(text, look.font(&st), fg);
-                    let text_rect = Rect::from_min_size(
-                        pos2(cell_rect.left() + st.padding.left, cell_rect.center().y - galley.size().y / 2.0),
-                        galley.size(),
-                    );
-                    ui.painter().with_clip_rect(cell_rect.shrink(1.0)).galley(text_rect.min, galley, fg);
-                    let on_text = resp.hover_pos().is_some_and(|p| text_rect.contains(p));
-                    if link && on_text {
+                    let (text_rect, link) = paint_cell_text(ui, look, &st, c, &row.path, cell, cell_rect);
+                    let on_text = link && resp.hover_pos().is_some_and(|p| text_rect.contains(p));
+                    if on_text {
                         ui.ctx().set_cursor_icon(crate::look::portable_cursor(egui::CursorIcon::PointingHand));
                     }
-                    if resp.clicked() && link && on_text {
+                    // A link's text followed: no selection.
+                    if resp.clicked() && on_text {
                         let target = match cell {
                             Ok(v @ BValue::Link { .. }) => link_path(s, v, &row.path),
                             _ => Some(row.path.to_string()),
                         };
                         if let Some(t) = target {
-                            let new_tab = ui.input(|i| i.modifiers.command);
-                            asks.push(BaseAsk::Open(t, new_tab));
+                            asks.push(BaseAsk::Open(t, ui.input(|i| i.modifiers.command)));
                         }
                         continue;
                     }
@@ -1052,43 +1006,80 @@ impl BasePane {
                     Some(Ok(v)) => v.display(),
                     _ => String::new(),
                 };
-                self.editing = Some(Edit {
-                    row: flat,
-                    col: ci,
-                    path: row.path.to_string(),
-                    key: c.key.clone(),
-                    text,
-                    focused: false,
-                });
+                self.begin_edit((flat, ci), &row.path, c, text);
             }
             crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
-                if crate::menu::item(ui, look, "file-text", tr("Open"), "", &[], true).clicked() {
-                    asks.push(BaseAsk::Open(row.path.to_string(), false));
-                    ui.close();
-                }
-                if crate::menu::item(ui, look, "tab-plus", tr("Open in New Tab"), "", &[], true).clicked() {
-                    asks.push(BaseAsk::Open(row.path.to_string(), true));
-                    ui.close();
-                }
-                if c.editable() && crate::menu::item(ui, look, "edit", tr("Edit Cell"), "", &[], true).clicked() {
-                    let text = cell.and_then(|c| c.as_ref().ok()).map(BValue::display).unwrap_or_default();
-                    self.editing = Some(Edit {
-                        row: flat,
-                        col: ci,
-                        path: row.path.to_string(),
-                        key: c.key.clone(),
-                        text,
-                        focused: false,
-                    });
-                    ui.close();
-                }
-                for id in ["bases.copyCells", "bases.pasteCells", "bases.undo", "bases.redo"] {
-                    if crate::menu::command(ui, look, s, id, None) {
-                        asks.push(BaseAsk::Run(id, json!({})));
-                        ui.close();
-                    }
-                }
+                self.cell_menu(ui, look, s, (flat, ci), (&row.path, c, cell), asks);
             });
+        }
+    }
+
+    /// The cell `(row, column)` being edited: a field in its place, saved with Enter or when it
+    /// loses the keyboard, left with Escape. Whether it is.
+    fn edit_in_cell(
+        &mut self,
+        ui: &mut egui::Ui,
+        (flat, ci): (usize, usize),
+        cell_rect: Rect,
+        asks: &mut Vec<BaseAsk>,
+    ) -> bool {
+        let Some(e) = self.editing.as_mut().filter(|e| e.row == flat && e.col == ci) else { return false };
+        let field = crate::mirror::field(egui::TextEdit::singleline(&mut e.text))
+            .frame(egui::Frame::NONE)
+            .desired_width(cell_rect.width() - 8.0);
+        let resp = ui.put(cell_rect.shrink(3.0), field);
+        // The key that began the edit (Enter) is still in this frame's input: the field's keys
+        // count from the next frame.
+        if !e.focused {
+            resp.request_focus();
+            e.focused = true;
+            return true;
+        }
+        let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
+        let escape = ui.input(|i| i.key_pressed(egui::Key::Escape));
+        if escape {
+            self.editing = None;
+        } else if enter || resp.lost_focus() {
+            let p = json!({"path": e.path, "property": e.key, "value": e.text});
+            self.editing = None;
+            asks.push(BaseAsk::Run("bases.editCell", p));
+        }
+        true
+    }
+
+    /// Edit the cell `(row, column)` of the note `path`, starting from `text`.
+    fn begin_edit(&mut self, (row, col): (usize, usize), path: &str, c: &Column, text: String) {
+        self.editing = Some(Edit { row, col, path: path.to_string(), key: c.key.clone(), text, focused: false });
+    }
+
+    /// A cell's menu: open its note (here or in a new tab), edit it, the clipboard and undo.
+    fn cell_menu(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        at: (usize, usize),
+        (path, c, cell): (&str, &Column, Option<&Cell>),
+        asks: &mut Vec<BaseAsk>,
+    ) {
+        if crate::menu::item(ui, look, "file-text", tr("Open"), "", &[], true).clicked() {
+            asks.push(BaseAsk::Open(path.to_string(), false));
+            ui.close();
+        }
+        if crate::menu::item(ui, look, "tab-plus", tr("Open in New Tab"), "", &[], true).clicked() {
+            asks.push(BaseAsk::Open(path.to_string(), true));
+            ui.close();
+        }
+        if c.editable() && crate::menu::item(ui, look, "edit", tr("Edit Cell"), "", &[], true).clicked() {
+            let text = cell.and_then(|c| c.as_ref().ok()).map(BValue::display).unwrap_or_default();
+            self.begin_edit(at, path, c, text);
+            ui.close();
+        }
+        for id in ["bases.copyCells", "bases.pasteCells", "bases.undo", "bases.redo"] {
+            if crate::menu::command(ui, look, s, id, None) {
+                asks.push(BaseAsk::Run(id, json!({})));
+                ui.close();
+            }
         }
     }
 
@@ -1756,6 +1747,51 @@ fn selection(b: &BaseView) -> Option<(std::ops::RangeInclusive<usize>, std::ops:
     let c = b.cursor?;
     let a = b.anchor.unwrap_or(c);
     Some((a.row.min(c.row)..=a.row.max(c.row), a.col.min(c.col)..=a.col.max(c.col)))
+}
+
+/// A checked or empty box at the start of the cell.
+fn paint_check(ui: &egui::Ui, st: &ComputedStyle, cell_rect: Rect, on: bool) {
+    let side = (st.font_size).max(10.0);
+    let boxr = Rect::from_center_size(
+        pos2(cell_rect.left() + st.padding.left + side / 2.0, cell_rect.center().y),
+        vec2(side, side),
+    );
+    let fg = tint(st.color, st);
+    ui.painter().rect_stroke(boxr, 2.0, Stroke::new(1.2, fg), egui::StrokeKind::Inside);
+    if on {
+        crate::icons::paint("check", ui.painter(), boxr.shrink(1.0), fg);
+    }
+}
+
+/// A cell's text, cut at its edges: an error in the error's colour, a link (the note's name,
+/// a link, a file) in the links'. Where the text is, and whether it is a link.
+fn paint_cell_text(
+    ui: &egui::Ui,
+    look: &mut Look,
+    st: &ComputedStyle,
+    c: &Column,
+    path: &str,
+    cell: &Cell,
+    cell_rect: Rect,
+) -> (Rect, bool) {
+    let text = cell_text(c, path, cell);
+    let link = c.key == "file.name" || matches!(cell, Ok(BValue::Link { .. } | BValue::File(_)));
+    let link_st = look.style(&[BASE, Node::new("td"), Node::new("a")]);
+    let err_st = look.style(&[BASE, Node::with("group", &["error"])]);
+    let fg = if cell.is_err() {
+        tint(err_st.color, &err_st)
+    } else if link {
+        tint(link_st.color, &link_st)
+    } else {
+        tint(st.color, st)
+    };
+    let galley = ui.painter().layout_no_wrap(text, look.font(st), fg);
+    let text_rect = Rect::from_min_size(
+        pos2(cell_rect.left() + st.padding.left, cell_rect.center().y - galley.size().y / 2.0),
+        galley.size(),
+    );
+    ui.painter().with_clip_rect(cell_rect.shrink(1.0)).galley(text_rect.min, galley, fg);
+    (text_rect, link)
 }
 
 /// The vault path a link value leads to, seen from `from`.

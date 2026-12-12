@@ -308,8 +308,8 @@ msgid " (truncated)"
 msgstr " (avkortad)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "{n} punkter · {l} länkar{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "Punkter: {n} · länkar: {l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

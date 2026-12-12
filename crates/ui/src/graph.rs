@@ -905,7 +905,7 @@ impl GraphPane {
                 let more = if self.data.truncated { tr(" (truncated)") } else { "" };
                 ui.label(
                     egui::RichText::new(pyrite_i18n::fill(
-                        tr("{n} dots · {l} links{more}"),
+                        tr("Dots: {n} · links: {l}{more}"),
                         &[("n", &n), ("l", &l), ("more", &more)],
                     ))
                     .font(look.font(&hint))

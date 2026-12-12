@@ -305,8 +305,8 @@ msgid " (truncated)"
 msgstr "（已截断）"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "{n} 个点 · {l} 条链接{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "点：{n} · 链接：{l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

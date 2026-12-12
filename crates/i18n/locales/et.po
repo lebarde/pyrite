@@ -308,7 +308,7 @@ msgid " (truncated)"
 msgstr " (kärbitud)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
+msgid "Dots: {n} · links: {l}{more}"
 msgstr "Punkte: {n} · linke: {l}{more}"
 
 #: crates/ui/src/graph.rs

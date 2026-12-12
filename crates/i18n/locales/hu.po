@@ -308,8 +308,8 @@ msgid " (truncated)"
 msgstr " (csonkítva)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "{n} pont · {l} hivatkozás{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "Pontok: {n} · hivatkozások: {l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

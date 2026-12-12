@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | The graph's count no longer says « 1 liens »: « Points : 3 · liens : 1 », a label and its number, which agrees in every language (52 catalogs) |
 | 2026-12-12 | The commands found by a query list those that can run first: the row chosen at once is one Enter runs (« tab » chose Redo, greyed, before Insert Table) |
 | 2026-12-12 | The right panel's view buttons stay on one row at its usual width: with the chat's, the seventh, they shrink a little (26 → 25.6 points) rather than leave it alone on a second row; a finger's size is kept |
 | 2026-12-12 | Searches as fast as in November again: a search reading every note 50 ms → 26 in 20,000 notes (Ignore Accents had slowed every comparison), a Quick Switcher keystroke 7 ms → 3.75 (found by bisection; docs/performance.md) |

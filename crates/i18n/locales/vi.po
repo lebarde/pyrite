@@ -305,8 +305,8 @@ msgid " (truncated)"
 msgstr " (đã rút gọn)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "{n} điểm · {l} liên kết{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "Điểm: {n} · liên kết: {l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

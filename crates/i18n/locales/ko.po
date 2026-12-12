@@ -305,8 +305,8 @@ msgid " (truncated)"
 msgstr " (잘림)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "점 {n}개 · 링크 {l}개{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "점: {n} · 링크: {l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

@@ -311,8 +311,8 @@ msgid " (truncated)"
 msgstr " (скарочана)"
 
 #: crates/ui/src/graph.rs
-msgid "{n} dots · {l} links{more}"
-msgstr "{n} кропак · {l} спасылак{more}"
+msgid "Dots: {n} · links: {l}{more}"
+msgstr "Кропкі: {n} · спасылкі: {l}{more}"
 
 #: crates/ui/src/graph.rs
 msgid "Your knowledge, as a sky of stars"

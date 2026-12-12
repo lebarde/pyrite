@@ -5917,3 +5917,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} linya"
 msgstr[1] "{n} linya"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Buksan ang terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Buksan ang terminal sa tab na ito"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "View › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Mga setting › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: pumili ng shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: pumili ng panimulang folder"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: itakda ang mga environment variable"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: pumili ng font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: pumili ng laki ng font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: pumili ng taas ng linya"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: pumili ng kulay"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: pumili ng cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: pumili ng history"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: kopyahin sa pagpili"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: pumili ng bell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option bilang Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: pumili ng padding"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Ang program na pinapatakbo ng bagong terminal. Walang laman: ang shell ng system"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Mga argumento ng shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Isa bawat linya, ibinibigay sa program sa itaas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Panimulang folder"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kung saan nagsisimula ang bagong terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Mga environment variable"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Isang PANGALAN=halaga bawat linya, idinadagdag sa environment ng Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Mga pamilyang sinusubukan nang sunod-sunod; wala: ang monospace na font ng tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "I-reset: ang laki ng code ng tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Taas ng linya"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Isang multiple ng sariling taas ng font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Padding"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Espasyo sa paligid ng teksto"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Hugis ng cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Hanggang humiling ang isang program ng iba"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Block"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Underline"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Kumukurap na cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "History"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Mga linyang itinatago sa itaas ng view, para sa mga terminal na bubuksan mula ngayon"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopyahin sa pagpili"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Agad na napupunta sa clipboard ang napiling teksto"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Bell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Ang ginagawa ng bell ng isang program"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Biswal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option bilang Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Nagpapadala ang Option ng Meta (Escape muna), gaya ng gusto ng mga Alt shortcut ng mga shell, sa halip na sarili nitong mga character"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Itim"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Cyan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Puti"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Matingkad na itim"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Matingkad na pula"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Matingkad na berde"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Matingkad na dilaw"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Matingkad na asul"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Matingkad na magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Matingkad na cyan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Matingkad na puti"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Background"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Pinili"

@@ -5935,3 +5935,255 @@ msgstr[0] "{n} linja"
 msgstr[1] "{n} linji"
 msgstr[2] "{n} linja"
 msgstr[3] "{n} linja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Iftaħ terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Iftaħ terminal f’din it-tab"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Uri › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Settings › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: agħżel ix-shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: agħżel il-folder tal-bidu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: issettja l-varjabbli tal-ambjent"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: agħżel it-tipa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: agħżel id-daqs tat-tipa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: agħżel l-għoli tal-linja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: agħżel kulur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: agħżel il-kursur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: agħżel l-istorja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: ikkopja mal-għażla"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: agħżel il-qanpiena"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option bħala Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: agħżel il-mili"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Il-programm li jħaddem terminal ġdid. Vojt: ix-shell tas-sistema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumenti tax-shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Wieħed għal kull linja, mogħtija lill-programm imsemmi hawn fuq"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Folder tal-bidu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Fejn jibda terminal ġdid"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Varjabbli tal-ambjent"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "ISEM=valur wieħed għal kull linja, miżjud mal-ambjent ta’ Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Tipa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Familji ppruvati f’ordni; xejn: it-tipa monospazjata tat-tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Irrisettja: id-daqs tal-kodiċi tat-tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Għoli tal-linja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Multiplu tal-għoli tat-tipa nfisha"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Mili"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Spazju madwar it-test"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Forma tal-kursur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Sakemm programm jitlob oħra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blokk"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Linja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Sottolinja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Kursur li jteptep"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Storja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Linji miżmuma ’l fuq mill-veduta, għat-terminals miftuħa minn issa ’l quddiem"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Ikkopja mal-għażla"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "It-test magħżul imur minnufih fil-clipboard"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Qanpiena"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "X’tagħmel il-qanpiena ta’ programm"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Viżiv"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option bħala Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option jibgħat Meta (l-ewwel Escape), kif iridu l-shortcuts Alt tax-shells, minflok il-karattri tiegħu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Iswed"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Maġenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Ċjan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Abjad"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Iswed qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Aħmar qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Aħdar qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Isfar qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Blu qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Maġenta qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Ċjan qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Abjad qawwi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Sfond"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kursur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Għażla"

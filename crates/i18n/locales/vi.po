@@ -5896,3 +5896,255 @@ msgstr "Nhập từ cần tìm"
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} dòng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Mở terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Mở terminal trong thẻ này"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Xem › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Cài đặt › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: chọn shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: chọn thư mục bắt đầu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: đặt biến môi trường"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: chọn phông chữ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: chọn cỡ chữ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: chọn chiều cao dòng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: chọn màu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: chọn con trỏ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: chọn lịch sử"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: sao chép khi chọn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: chọn chuông"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option làm Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: chọn phần đệm"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Chương trình mà một terminal mới chạy. Để trống: shell của hệ thống"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Đối số của shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Mỗi dòng một đối số, đưa cho chương trình ở trên"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Thư mục bắt đầu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Nơi một terminal mới bắt đầu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Biến môi trường"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Mỗi dòng một TÊN=giá trị, thêm vào môi trường của Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Phông chữ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Các họ phông được thử theo thứ tự; không có: phông chữ đơn cách của chủ đề"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Đặt lại: cỡ chữ của mã trong chủ đề"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Chiều cao dòng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Bội số của chiều cao phông chữ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Phần đệm"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Khoảng trống quanh văn bản"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Hình dạng con trỏ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Cho đến khi một chương trình yêu cầu hình khác"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Khối"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Thanh"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Gạch dưới"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Con trỏ nhấp nháy"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Lịch sử"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Các dòng được giữ phía trên khung nhìn, cho các terminal mở từ bây giờ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Sao chép khi chọn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Văn bản được chọn vào ngay bảng nhớ tạm"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Chuông"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Chuông của một chương trình làm gì"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Hiển thị"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option làm Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option gửi Meta (Escape trước), như các phím tắt Alt của shell cần, thay vì các ký tự của chính nó"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Đen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Đỏ tươi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Lục lam"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Trắng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Đen sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Đỏ sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Xanh lá sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Vàng sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Xanh dương sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Đỏ tươi sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Lục lam sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Trắng sáng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Nền"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Con trỏ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Vùng chọn"

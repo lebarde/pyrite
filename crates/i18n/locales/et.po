@@ -5908,3 +5908,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} rida"
 msgstr[1] "{n} rida"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Ava terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Ava terminal selles vahekaardis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Vaade › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Sätted › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: vali kest"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: vali algkaust"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: määra keskkonnamuutujad"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: vali font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: vali fondi suurus"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: vali reakõrgus"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: vali värv"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: vali kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: vali ajalugu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: kopeeri valimisel"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: vali kell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option kui Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: vali sisevaru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Kest"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Programm, mida uus terminal käivitab. Tühi: süsteemi kest"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Kesta argumendid"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Üks real, antakse ülal nimetatud programmile"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Algkaust"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kus uus terminal alustab"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Keskkonnamuutujad"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Üks NIMI=väärtus real, lisatakse Pyrite’i keskkonda"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Perekonnad proovitakse järjest; mitte ükski: teema püsisammuga font"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Lähtesta: teema koodi suurus"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Reakõrgus"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Fondi enda kõrguse kordne"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Sisevaru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Ruum teksti ümber"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Kursori kuju"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Kuni programm küsib teist"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Plokk"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Püstkriips"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Allkriips"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Vilkuv kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Ajalugu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Vaate kohal hoitavad read, nüüdsest avatavatele terminalidele"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopeeri valimisel"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Valitud tekst läheb kohe lõikelauale"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Kell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Mida teeb programmi kell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Visuaalne"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option kui Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option saadab Meta (esmalt Escape), nagu kestade Alt-otseteed tahavad, oma märkide asemel"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Must"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Tsüaan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Valge"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Hele must"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Hele punane"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Hele roheline"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Hele kollane"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Hele sinine"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Hele magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Hele tsüaan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Hele valge"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Taust"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Valik"

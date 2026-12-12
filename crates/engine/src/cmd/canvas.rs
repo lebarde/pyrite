@@ -290,7 +290,7 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
         s.switch_tab(i);
         return Ok(json!({"path": view.path, "tab": i}));
     }
-    if new_tab || (s.tab.dirty && s.tab.path.is_none()) {
+    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
         if s.tab_count() >= crate::tabs::MAX_TABS {
             return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
         }

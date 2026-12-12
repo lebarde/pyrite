@@ -5888,3 +5888,255 @@ msgstr "検索する語を入力してください"
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} 行"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "ターミナルを開く"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "このタブでターミナルを開く"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "表示 › ターミナル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "設定 › ターミナル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "ターミナル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "ターミナル: シェルを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "ターミナル: 開始フォルダーを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "ターミナル: 環境変数を設定"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "ターミナル: フォントを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "ターミナル: フォントサイズを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "ターミナル: 行の高さを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "ターミナル: 色を選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "ターミナル: カーソルを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "ターミナル: 履歴を選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "ターミナル: 選択時にコピー"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "ターミナル: ベルを選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "ターミナル: Option を Meta として使う"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "ターミナル: 余白を選択"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "シェル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "新しいターミナルが実行するプログラム。空欄: システムのシェル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "シェルの引数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "1 行に 1 つ、上のプログラムに渡されます"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "開始フォルダー"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "新しいターミナルが開始する場所"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "環境変数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "1 行に 1 つの 名前=値、Pyrite の環境に追加されます"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "フォント"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "順に試すファミリー。なし: テーマの等幅フォント"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "リセット: テーマのコードのサイズ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "行の高さ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "フォント自体の高さの倍数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "余白"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "テキストの周りの空き"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "カーソルの形"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "プログラムが別の形を求めるまで"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "ブロック"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "縦線"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "下線"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "点滅するカーソル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "履歴"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "表示の上に保持される行数。今後開くターミナルに適用"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "選択時にコピー"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "選択したテキストがすぐにクリップボードへ入ります"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "ベル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "プログラムのベルの動作"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "視覚"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option を Meta として使う"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option が自分の文字の代わりに、シェルの Alt ショートカットが求める Meta (まず Escape) を送ります"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "黒"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "マゼンタ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "シアン"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "白"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "明るい黒"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "明るい赤"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "明るい緑"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "明るい黄"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "明るい青"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "明るいマゼンタ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "明るいシアン"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "明るい白"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "背景"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "カーソル"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "選択範囲"

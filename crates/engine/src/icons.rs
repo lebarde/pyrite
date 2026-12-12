@@ -607,6 +607,8 @@ pub fn for_command(id: &str) -> &'static str {
         "window.minimize" => "window-minimize",
         "window.toggleMaximize" => "window-maximize",
         "window.close" => "x",
+        "terminal.open" | "terminal.openHere" => "terminal",
+        id if id.starts_with("terminal.set") => "settings",
         "workspace.toggleFullscreen" | "workspace.toggleFocusMode" => "fullscreen",
         "focus.setDimParagraphs" | "focus.setAllowDelete" | "focus.setTypewriter" => "focus",
         "workspace.togglePreviewMode" => "read",

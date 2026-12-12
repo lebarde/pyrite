@@ -5954,3 +5954,255 @@ msgstr[2] "{n} llinell"
 msgstr[3] "{n} llinell"
 msgstr[4] "{n} llinell"
 msgstr[5] "{n} llinell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Agor terfynell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Agor terfynell yn y tab hwn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Gweld › Terfynell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Gosodiadau › Terfynell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terfynell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terfynell: dewis y gragen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terfynell: dewis y ffolder cychwyn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terfynell: gosod newidynnau amgylchedd"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terfynell: dewis y ffont"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terfynell: dewis maint y ffont"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terfynell: dewis uchder y llinell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terfynell: dewis lliw"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terfynell: dewis y cyrchwr"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terfynell: dewis yr hanes"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terfynell: copïo wrth ddewis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terfynell: dewis y gloch"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terfynell: Option fel Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terfynell: dewis y padin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Cragen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Y rhaglen y mae terfynell newydd yn ei rhedeg. Gwag: cragen y system"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Dadleuon y gragen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Un i bob llinell, wedi’u rhoi i’r rhaglen uchod"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Ffolder cychwyn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Ble mae terfynell newydd yn cychwyn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Newidynnau amgylchedd"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Un ENW=gwerth i bob llinell, wedi’i ychwanegu at amgylchedd Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Ffont"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Teuluoedd a roddir ar brawf yn eu trefn; dim: ffont unlled y thema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Ailosod: maint cod y thema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Uchder llinell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Lluosrif o uchder y ffont ei hun"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Padin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Lle o amgylch y testun"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Siâp y cyrchwr"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Nes i raglen ofyn am un arall"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Bloc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Tanlinell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Cyrchwr yn fflachio"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Hanes"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Llinellau a gedwir uwchben yr olwg, ar gyfer terfynellau a agorir o hyn ymlaen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Copïo wrth ddewis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Mae testun a ddewiswyd yn mynd i’r clipfwrdd ar unwaith"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Cloch"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Beth mae cloch rhaglen yn ei wneud"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Gweledol"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option fel Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Mae Option yn anfon Meta (Escape yn gyntaf), fel y mae llwybrau byr Alt cregyn eisiau, yn lle ei nodau ei hun"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Du"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Gwyrddlas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Gwyn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Du llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Coch llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Gwyrdd llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Melyn llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Glas llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Magenta llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Gwyrddlas llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Gwyn llachar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Cefndir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Cyrchwr"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Dewis"

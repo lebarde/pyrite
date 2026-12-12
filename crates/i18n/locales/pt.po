@@ -6009,3 +6009,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} linha"
 msgstr[1] "{n} linhas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Abrir terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Abrir terminal nesta aba"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Exibir › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Configurações › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: escolher shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: escolher pasta inicial"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: definir variáveis de ambiente"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: escolher fonte"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: escolher tamanho da fonte"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: escolher altura da linha"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: escolher cor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: escolher cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: escolher histórico"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: copiar ao selecionar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: escolher campainha"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option como Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: escolher margem"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "O programa que um novo terminal executa. Vazio: o shell do sistema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumentos do shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Um por linha, passados ao programa indicado acima"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Pasta inicial"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Onde um novo terminal começa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Variáveis de ambiente"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Uma NOME=valor por linha, adicionada ao ambiente do Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Fonte"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Famílias tentadas em ordem; nenhuma: a fonte monoespaçada do tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Redefinir: o tamanho do código do tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Altura da linha"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Um múltiplo da altura da fonte"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Margem"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Espaço em volta do texto"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Forma do cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Até que um programa peça outra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Bloco"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Barra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Sublinhado"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Cursor piscante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Histórico"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Linhas mantidas acima da vista, para os terminais abertos a partir de agora"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Copiar ao selecionar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "O texto selecionado vai na hora para a área de transferência"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Campainha"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "O que a campainha de um programa faz"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Visual"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option como Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option envia Meta (primeiro Escape), como querem os atalhos Alt dos shells, em vez dos seus próprios caracteres"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Preto"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Ciano"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Branco"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Preto brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Vermelho brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Verde brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Amarelo brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Azul brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Magenta brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Ciano brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Branco brilhante"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Fundo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Cursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Seleção"

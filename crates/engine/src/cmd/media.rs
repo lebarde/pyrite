@@ -222,7 +222,7 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool, page: Option<usize
         }
         return Ok(json!({"path": opened.path, "tab": i}));
     }
-    if new_tab || (s.tab.dirty && s.tab.path.is_none()) {
+    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
         if s.tab_count() >= crate::tabs::MAX_TABS {
             return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
         }
@@ -276,7 +276,7 @@ fn open_media(s: &mut Session, v: OpenMedia) -> CmdResult {
         return super::file::files_to_choose(s, |p| crate::media::kind_of(std::path::Path::new(p)).is_some());
     };
     let path = crate::cmd::file::resolve_path(s, raw);
-    let new_tab = v.new_tab == Some(true) || s.tab.pinned;
+    let new_tab = v.new_tab == Some(true) || s.opens_beside();
     crate::cmd::nav::recording(s, |s| open_path(s, &path, new_tab, v.page))
 }
 

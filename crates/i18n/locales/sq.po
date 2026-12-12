@@ -5912,3 +5912,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} rresht"
 msgstr[1] "{n} rreshta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Hap terminalin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Hap terminalin në këtë skedë"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Pamje › Terminali"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Rregullime › Terminali"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminali"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminali: zgjidh guaskën"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminali: zgjidh dosjen fillestare"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminali: cakto variablat e mjedisit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminali: zgjidh shkronjat"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminali: zgjidh madhësinë e shkronjave"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminali: zgjidh lartësinë e rreshtit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminali: zgjidh ngjyrën"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminali: zgjidh kursorin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminali: zgjidh historikun"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminali: kopjo gjatë përzgjedhjes"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminali: zgjidh ziljen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminali: Option si Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminali: zgjidh mbushjen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Guaska"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Programi që ekzekuton një terminal i ri. Bosh: guaska e sistemit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumentet e guaskës"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Një për rresht, i jepen programit më sipër"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Dosja fillestare"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Ku nis një terminal i ri"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Variablat e mjedisit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Një EMËR=vlerë për rresht, i shtohet mjedisit të Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Shkronjat"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Familje të provuara me radhë; asnjë: shkronjat me gjerësi fikse të temës"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Rivendos: madhësia e kodit të temës"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Lartësia e rreshtit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Shumëfish i lartësisë së shkronjave"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Mbushja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Hapësira rreth tekstit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Forma e kursorit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Derisa një program të kërkojë tjetër"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Bllok"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Vijë"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Nënvizim"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Kursor që pulson"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Historiku"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Rreshta të ruajtur mbi pamjen, për terminalet e hapura që tani"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopjo gjatë përzgjedhjes"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Teksti i përzgjedhur shkon menjëherë në kujtesën e fragmenteve"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Zilja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Çfarë bën zilja e një programi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vizuale"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option si Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option dërgon Meta (së pari Escape), siç duan shkurtoret Alt të guaskave, në vend të shenjave të veta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "E zezë"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Purpurt"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Cian"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "E bardhë"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "E zezë e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "E kuqe e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "E gjelbër e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "E verdhë e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Blu e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Purpurt e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Cian e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "E bardhë e ndritshme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Sfondi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kursori"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Përzgjedhja"

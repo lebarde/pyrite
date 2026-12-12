@@ -5898,3 +5898,255 @@ msgstr "Taip perkataan untuk dicari"
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} baris"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Buka terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Buka terminal dalam tab ini"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Paparan › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Tetapan › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: pilih shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: pilih folder permulaan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: tetapkan pemboleh ubah persekitaran"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: pilih fon"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: pilih saiz fon"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: pilih tinggi baris"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: pilih warna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: pilih kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: pilih sejarah"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: salin semasa memilih"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: pilih loceng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option sebagai Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: pilih pelapik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Program yang dijalankan oleh terminal baharu. Kosong: shell sistem"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumen shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Satu setiap baris, diberikan kepada program di atas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Folder permulaan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Tempat terminal baharu bermula"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Pemboleh ubah persekitaran"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Satu NAMA=nilai setiap baris, ditambah pada persekitaran Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Fon"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Keluarga dicuba mengikut urutan; tiada: fon monospace tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Tetap semula: saiz kod tema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Tinggi baris"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Gandaan tinggi fon itu sendiri"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Pelapik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Ruang di sekeliling teks"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Bentuk kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Sehingga program meminta yang lain"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blok"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Bar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Garis bawah"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Kursor berkelip"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Sejarah"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Baris yang disimpan di atas paparan, untuk terminal yang dibuka mulai sekarang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Salin semasa memilih"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Teks yang dipilih terus masuk ke papan keratan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Loceng"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Apa yang dilakukan loceng program"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Visual"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option sebagai Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option menghantar Meta (Escape dahulu), seperti yang dikehendaki pintasan Alt shell, bukan aksaranya sendiri"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Hitam"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Sian"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Putih"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Hitam terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Merah terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Hijau terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Kuning terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Biru terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Magenta terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Sian terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Putih terang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Latar belakang"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kursor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Pilihan"

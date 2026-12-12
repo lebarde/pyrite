@@ -5918,3 +5918,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} γραμμή"
 msgstr[1] "{n} γραμμές"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Άνοιγμα τερματικού"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Άνοιγμα τερματικού σε αυτή την καρτέλα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Προβολή › Τερματικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Ρυθμίσεις › Τερματικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Τερματικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Τερματικό: επιλογή κελύφους"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Τερματικό: επιλογή αρχικού φακέλου"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Τερματικό: ορισμός μεταβλητών περιβάλλοντος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Τερματικό: επιλογή γραμματοσειράς"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Τερματικό: επιλογή μεγέθους γραμματοσειράς"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Τερματικό: επιλογή ύψους γραμμής"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Τερματικό: επιλογή χρώματος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Τερματικό: επιλογή δρομέα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Τερματικό: επιλογή ιστορικού"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Τερματικό: αντιγραφή με την επιλογή"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Τερματικό: επιλογή κουδουνιού"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Τερματικό: Option ως Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Τερματικό: επιλογή περιθωρίου"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Κέλυφος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Το πρόγραμμα που εκτελεί ένα νέο τερματικό. Κενό: το κέλυφος του συστήματος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Ορίσματα κελύφους"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Ένα ανά γραμμή, δίνονται στο πρόγραμμα παραπάνω"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Αρχικός φάκελος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Πού ξεκινά ένα νέο τερματικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Μεταβλητές περιβάλλοντος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Μία ΟΝΟΜΑ=τιμή ανά γραμμή, προστίθεται στο περιβάλλον του Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Γραμματοσειρά"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Οικογένειες που δοκιμάζονται με τη σειρά· καμία: η σταθερού πλάτους γραμματοσειρά του θέματος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Επαναφορά: το μέγεθος του κώδικα του θέματος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Ύψος γραμμής"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Πολλαπλάσιο του ύψους της γραμματοσειράς"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Περιθώριο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Χώρος γύρω από το κείμενο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Σχήμα δρομέα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Μέχρι ένα πρόγραμμα να ζητήσει άλλο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Μπλοκ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Γραμμή"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Υπογράμμιση"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Δρομέας που αναβοσβήνει"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Ιστορικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Γραμμές που κρατιούνται πάνω από την προβολή, για τα τερματικά που ανοίγουν από τώρα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Αντιγραφή με την επιλογή"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Το επιλεγμένο κείμενο πηγαίνει αμέσως στο πρόχειρο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Κουδούνι"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Τι κάνει το κουδούνι ενός προγράμματος"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Οπτικό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option ως Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Το Option στέλνει Meta (πρώτα Escape), όπως θέλουν οι συντομεύσεις Alt των κελυφών, αντί για τους δικούς του χαρακτήρες"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Μαύρο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Ματζέντα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Κυανό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Λευκό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Φωτεινό μαύρο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Φωτεινό κόκκινο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Φωτεινό πράσινο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Φωτεινό κίτρινο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Φωτεινό μπλε"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Φωτεινό ματζέντα"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Φωτεινό κυανό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Φωτεινό λευκό"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Φόντο"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Δρομέας"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Επιλογή"

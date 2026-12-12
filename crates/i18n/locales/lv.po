@@ -5921,3 +5921,255 @@ msgid_plural "{n} lines"
 msgstr[0] "{n} rindu"
 msgstr[1] "{n} rinda"
 msgstr[2] "{n} rindas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Atvērt termināli"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Atvērt termināli šajā cilnē"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Skats › Terminālis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Iestatījumi › Terminālis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminālis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminālis: izvēlēties čaulu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminālis: izvēlēties sākuma mapi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminālis: iestatīt vides mainīgos"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminālis: izvēlēties fontu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminālis: izvēlēties fonta izmēru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminālis: izvēlēties rindas augstumu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminālis: izvēlēties krāsu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminālis: izvēlēties kursoru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminālis: izvēlēties vēsturi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminālis: kopēt atlasot"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminālis: izvēlēties zvanu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminālis: Option kā Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminālis: izvēlēties atkāpi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Čaula"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Programma, ko palaiž jauns terminālis. Tukšs: sistēmas čaula"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Čaulas argumenti"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Pa vienam rindā, nodoti iepriekš norādītajai programmai"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Sākuma mape"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kur sākas jauns terminālis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Vides mainīgie"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Pa vienam VĀRDS=vērtība rindā, pievienoti Pyrite videi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Fonts"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Saimes, ko mēģina pēc kārtas; neviena: motīva fiksēta platuma fonts"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Atiestatīt: motīva koda izmērs"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Rindas augstums"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Fonta augstuma daudzkārtnis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Atkāpe"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Vieta ap tekstu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Kursora forma"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Līdz programma prasa citu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Bloks"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Josla"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Pasvītrojums"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Mirgojošs kursors"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Vēsture"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Rindas, kas glabātas virs skata, no šī brīža atvērtajiem termināļiem"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopēt atlasot"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Atlasītais teksts uzreiz nonāk starpliktuvē"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Zvans"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Ko dara programmas zvans"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vizuāls"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option kā Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option sūta Meta (vispirms Escape), kā vēlas čaulu Alt saīsnes, nevis savas rakstzīmes"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Melna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Fuksīna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Ciāna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Balta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Spilgti melna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Spilgti sarkana"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Spilgti zaļa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Spilgti dzeltena"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Spilgti zila"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Spilgti fuksīna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Spilgti ciāna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Spilgti balta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Fons"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kursors"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Atlase"

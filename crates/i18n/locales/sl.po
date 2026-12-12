@@ -5930,3 +5930,255 @@ msgstr[0] "{n} vrstica"
 msgstr[1] "{n} vrstici"
 msgstr[2] "{n} vrstice"
 msgstr[3] "{n} vrstic"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Odpri terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Odpri terminal v tem zavihku"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Pogled › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Nastavitve › Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminal: izberi lupino"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminal: izberi začetno mapo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminal: nastavi spremenljivke okolja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminal: izberi pisavo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminal: izberi velikost pisave"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminal: izberi višino vrstice"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminal: izberi barvo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminal: izberi kazalec"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminal: izberi zgodovino"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminal: kopiraj ob izbiri"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminal: izberi zvonec"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminal: Option kot Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminal: izberi odmik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Lupina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Program, ki ga zažene nov terminal. Prazno: lupina sistema"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumenti lupine"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Eden na vrstico, podani zgoraj navedenemu programu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Začetna mapa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kje se začne nov terminal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Spremenljivke okolja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Ena IME=vrednost na vrstico, dodana okolju Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Pisava"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Družine, preizkušene po vrsti; nobena: pisava s stalno širino iz teme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Ponastavi: velikost kode iz teme"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Višina vrstice"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Večkratnik višine pisave"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Odmik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Prostor okoli besedila"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Oblika kazalca"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Dokler program ne zahteva druge"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blok"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Črta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Podčrtaj"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Utripajoči kazalec"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Zgodovina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Vrstice, ohranjene nad pogledom, za terminale, odprte od zdaj"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopiraj ob izbiri"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Izbrano besedilo gre takoj v odložišče"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Zvonec"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Kaj naredi zvonec programa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vizualni"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option kot Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option pošlje Meta (najprej Escape), kot želijo bližnjice Alt lupin, namesto svojih znakov"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Črna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Cian"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Bela"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Svetla črna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Svetla rdeča"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Svetla zelena"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Svetla rumena"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Svetla modra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Svetla magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Svetla cian"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Svetla bela"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Ozadje"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kazalec"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Izbor"

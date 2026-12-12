@@ -5910,3 +5910,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} жол"
 msgstr[1] "{n} жол"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Терминалды ашу"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Терминалды осы қойындыда ашу"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Көрініс › Терминал"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Баптаулар › Терминал"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Терминал"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Терминал: қабықшаны таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Терминал: бастапқы буманы таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Терминал: орта айнымалыларын орнату"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Терминал: қаріпті таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Терминал: қаріп өлшемін таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Терминал: жол биіктігін таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Терминал: түсті таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Терминал: курсорды таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Терминал: тарихты таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Терминал: белгілегенде көшіру"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Терминал: қоңырауды таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Терминал: Option Meta ретінде"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Терминал: ішкі шегіністі таңдау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Қабықша"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Жаңа терминал іске қосатын бағдарлама. Бос: жүйенің қабықшасы"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Қабықша аргументтері"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Әр жолға біреуден, жоғарыдағы бағдарламаға беріледі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Бастапқы бума"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Жаңа терминал қай жерде басталады"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Орта айнымалылары"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Әр жолға бір АТЫ=мәні, Pyrite ортасына қосылады"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Қаріп"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Отбасылар ретімен сыналады; ешқайсысы: тақырыптың бірдей енді қарпі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Тастау: тақырыптағы код өлшемі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Жол биіктігі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Қаріптің өз биіктігіне еселі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Ішкі шегініс"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Мәтін айналасындағы орын"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Курсор пішіні"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Бағдарлама басқасын сұрағанша"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Блок"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Сызық"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Астын сызу"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Жыпылықтайтын курсор"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Тарих"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Көріністің үстінде сақталатын жолдар, енді ашылатын терминалдар үшін"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Белгілегенде көшіру"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Белгіленген мәтін бірден алмасу буферіне түседі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Қоңырау"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Бағдарлама қоңырауы не істейді"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Көрнекі"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option Meta ретінде"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option өз таңбаларының орнына қабықшалардың Alt пернелер тіркесімдері қалағандай Meta (алдымен Escape) жібереді"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Қара"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Қызғылт көк"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Көгілдір"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Ақ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Ашық қара"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Ашық қызыл"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Ашық жасыл"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Ашық сары"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Ашық көк"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Ашық қызғылт көк"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Ашық көгілдір"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Ашық ақ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Фон"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Курсор"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Белгілеу"

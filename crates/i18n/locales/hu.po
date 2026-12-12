@@ -5913,3 +5913,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} sor"
 msgstr[1] "{n} sor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Terminál megnyitása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Terminál megnyitása ezen a lapon"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Nézet › Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Beállítások › Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminál: héj választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminál: kezdőmappa választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminál: környezeti változók megadása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminál: betűtípus választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminál: betűméret választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminál: sormagasság választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminál: szín választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminál: kurzor választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminál: előzmények választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminál: másolás kijelöléskor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminál: csengő választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminál: Option Metaként"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminál: belső margó választása"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Héj"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Az a program, amelyet egy új terminál futtat. Üres: a rendszer héja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "A héj argumentumai"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Soronként egy, a fenti programnak átadva"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Kezdőmappa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Hol indul egy új terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Környezeti változók"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Soronként egy NÉV=érték, a Pyrite környezetéhez adva"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Betűtípus"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Sorban kipróbált családok; egy sem: a téma rögzített szélességű betűtípusa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Visszaállítás: a téma kódjának mérete"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Sormagasság"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "A betűtípus saját magasságának többszöröse"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Belső margó"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Hely a szöveg körül"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Kurzor alakja"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Amíg egy program mást nem kér"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blokk"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Függőleges vonal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Aláhúzás"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Villogó kurzor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Előzmények"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "A nézet fölött megtartott sorok, a mostantól megnyitott terminálokhoz"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Másolás kijelöléskor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "A kijelölt szöveg azonnal a vágólapra kerül"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Csengő"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Mit tesz egy program csengője"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vizuális"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option Metaként"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Az Option Metát küld (előbb Escape), ahogy a héjak Alt-gyorsbillentyűi kívánják, saját karakterei helyett"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Fekete"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Bíbor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Ciánkék"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Fehér"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Világos fekete"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Világos piros"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Világos zöld"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Világos sárga"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Világos kék"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Világos bíbor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Világos ciánkék"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Világos fehér"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Háttér"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kurzor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Kijelölés"

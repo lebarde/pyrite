@@ -55,6 +55,8 @@ pub struct Tab {
     pub base: Option<crate::bases::BaseView>,
     /// The picture, PDF, sound or video it shows (`media.*`).
     pub media: Option<crate::media::MediaView>,
+    /// The terminal it shows (`terminal.*`).
+    pub terminal: Option<crate::terminal::TerminalTab>,
     /// How it shows its note, kept while it isn't the active tab (the active one's is
     /// `appearance.mode`); `None` for a tab never shown: it takes the new tabs' view.
     pub(crate) mode: Option<pyrite_render::Mode>,
@@ -79,10 +81,14 @@ impl Tab {
         let graph = self.graph_view.as_ref();
         let canvas = self.canvas.as_ref().map(|c| &c.path);
         let path = self.view_file().or(self.path.as_ref());
-        let blank = is_blank(&self.doc, path, self.dirty);
+        let blank = is_blank(&self.doc, path, self.dirty) && self.terminal.is_none();
+        let title = match &self.terminal {
+            Some(t) => t.title(),
+            None => title_of(&self.doc, path, blank, graph),
+        };
         TabInfo {
             id: self.id,
-            title: title_of(&self.doc, path, blank, graph),
+            title,
             path: path.cloned(),
             dirty: self.dirty,
             active,
@@ -92,6 +98,8 @@ impl Tab {
             canvas: canvas.is_some(),
             base: self.base.is_some(),
             media: self.media.as_ref().map(|m| m.kind),
+            terminal: self.terminal.is_some(),
+            running: self.terminal.as_ref().is_some_and(crate::terminal::TerminalTab::running),
             sel: self.sel,
         }
     }
@@ -134,6 +142,11 @@ pub struct TabInfo {
     pub base: bool,
     /// The tab shows a picture, a PDF, a sound or a video (its file is `path`).
     pub media: Option<crate::media::MediaKind>,
+    /// The tab shows a terminal.
+    pub terminal: bool,
+    /// Its terminal's program still runs: closing the tab ends it (`workspace.closeTab` wants
+    /// `discard`).
+    pub running: bool,
     /// Where its caret and selection are.
     pub sel: Selection,
 }
@@ -227,7 +240,14 @@ impl Session {
             && self.tab.canvas.is_none()
             && self.tab.base.is_none()
             && self.tab.media.is_none()
+            && self.tab.terminal.is_none()
             && is_blank(&self.tab.doc, self.tab.path.as_ref(), self.tab.dirty)
+    }
+
+    /// What opens from the active tab opens in a new one: it is pinned, or it shows a terminal
+    /// (whose program would end).
+    pub fn opens_beside(&self) -> bool {
+        self.tab.pinned || self.tab.terminal.is_some()
     }
 
     /// Whether a tab was closed that `workspace.reopenClosedTab` can bring back.
@@ -513,13 +533,18 @@ impl Session {
         }
     }
 
+    /// The terminal of a tab other than the active one, if it shows one.
+    pub(crate) fn parked_terminal(&self, id: u64) -> Option<&crate::terminal::TerminalTab> {
+        self.tabs.others.iter().find(|p| p.id == id)?.terminal.as_ref()
+    }
+
     /// The file of a tab other than the active one.
     pub fn parked_path(&self, id: u64) -> Option<&std::path::Path> {
         self.tabs.others.iter().find(|p| p.id == id)?.path.as_deref()
     }
 
     /// What a tab other than the active one shows: its note and selection, or what it is
-    /// instead of a note (`"graph"`, `"canvas"`, `"base"`, `"media"`, `"empty"`); the second pane of a split paints it.
+    /// instead of a note (`"graph"`, `"canvas"`, `"base"`, `"media"`, `"terminal"`, `"empty"`); the second pane of a split paints it.
     pub fn parked_view(&self, id: u64) -> Option<(&Document, Selection, Option<&'static str>)> {
         let p = self.tabs.others.iter().find(|p| p.id == id)?;
         let other = if p.graph_view.is_some() {
@@ -530,6 +555,8 @@ impl Session {
             Some("base")
         } else if p.media.is_some() {
             Some("media")
+        } else if p.terminal.is_some() {
+            Some("terminal")
         } else if is_blank(&p.doc, p.path.as_ref(), p.dirty) {
             Some("empty")
         } else {
@@ -557,7 +584,7 @@ impl Session {
         self.tabs
             .others
             .iter()
-            .filter(|p| p.canvas.is_none() && p.base.is_none() && p.media.is_none() && !p.dirty)
+            .filter(|p| p.canvas.is_none() && p.base.is_none() && p.media.is_none() && p.terminal.is_none() && !p.dirty)
             .filter_map(|p| p.path.clone())
             .collect()
     }

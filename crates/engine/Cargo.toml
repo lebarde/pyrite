@@ -51,3 +51,6 @@ chrono = { version = "0.4", default-features = false, features = ["clock"] }
 # `ring` holds C and assembly: the one exception to "pure Rust", as no pure-Rust TLS provider is
 # ready (rustls-rustcrypto calls itself experimental). ISC, Apache-2.0, MIT, BSD.
 ureq = "3"
+# Terminals in tabs (`crate::terminal`): the emulator and the program it runs. Not on the web,
+# where a page can't start a program.
+pyrite-terminal = { workspace = true }

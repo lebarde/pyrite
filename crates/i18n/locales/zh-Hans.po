@@ -5886,3 +5886,255 @@ msgstr "输入要查找的词"
 msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} 行"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "打开终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "在此标签页打开终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "视图 › 终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "设置 › 终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "终端：选择 Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "终端：选择起始文件夹"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "终端：设置环境变量"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "终端：选择字体"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "终端：选择字体大小"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "终端：选择行高"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "终端：选择颜色"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "终端：选择光标"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "终端：选择回滚行数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "终端：选中即复制"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "终端：选择响铃"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "终端：Option 用作 Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "终端：选择内边距"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "新终端运行的程序。留空：系统的 Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Shell 参数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "每行一个，传给上面指定的程序"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "起始文件夹"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "新终端从哪里开始"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "环境变量"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "每行一个 名称=值，加入 Pyrite 的环境"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "字体"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "依次尝试的字体族；无：主题的等宽字体"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "重置：主题的代码字号"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "行高"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "字体自身高度的倍数"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "内边距"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "文本周围的空间"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "光标形状"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "直到程序请求其他形状"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "方块"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "竖线"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "下划线"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "闪烁的光标"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "回滚"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "视图上方保留的行数，用于今后打开的终端"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "选中即复制"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "选中的文本立即进入剪贴板"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "响铃"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "程序响铃时的效果"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "视觉"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option 用作 Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option 发送 Meta（先发 Escape），符合 Shell 的 Alt 快捷键所需，而不是输入它自己的字符"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "黑色"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "品红"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "青色"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "白色"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "亮黑"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "亮红"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "亮绿"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "亮黄"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "亮蓝"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "亮品红"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "亮青"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "亮白"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "背景"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "光标"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "选区"

@@ -371,6 +371,10 @@ pub fn describe(s: &Session) -> Value {
         settings.insert(at.saturating_add(1), row);
     }
     if let Some(sections) = description.get_mut("sections").and_then(Value::as_array_mut) {
+        // The web has no terminal.
+        if crate::terminal::available(s).is_none() {
+            sections.push(crate::cmd::terminal::section(s));
+        }
         sections.push(toolbars_section(s));
         sections.push(palette_section(s));
         sections.push(plugins_section(s));

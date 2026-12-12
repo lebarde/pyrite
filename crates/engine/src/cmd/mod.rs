@@ -55,6 +55,7 @@ pub(crate) mod smart_lists;
 pub mod sound;
 pub mod spell;
 pub mod table;
+pub mod terminal;
 pub mod text;
 pub mod tools;
 pub mod uri;
@@ -110,6 +111,7 @@ pub fn registry() -> Registry {
     v.extend(dated::specs());
     v.extend(workspace::specs());
     v.extend(windows::specs());
+    v.extend(terminal::specs());
     v.extend(sound::specs());
     v.extend(recorder::specs());
     v.extend(chat::specs());

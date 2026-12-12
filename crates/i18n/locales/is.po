@@ -5912,3 +5912,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} lína"
 msgstr[1] "{n} línur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Opna skjáhermi"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Opna skjáhermi í þessum flipa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Skoða › Skjáhermir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Stillingar › Skjáhermir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Skjáhermir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Skjáhermir: velja skel"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Skjáhermir: velja upphafsmöppu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Skjáhermir: stilla umhverfisbreytur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Skjáhermir: velja letur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Skjáhermir: velja leturstærð"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Skjáhermir: velja línuhæð"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Skjáhermir: velja lit"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Skjáhermir: velja bendil"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Skjáhermir: velja feril"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Skjáhermir: afrita við val"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Skjáhermir: velja bjöllu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Skjáhermir: Option sem Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Skjáhermir: velja fyllingu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Skel"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Forritið sem nýr skjáhermir keyrir. Autt: skel kerfisins"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Færibreytur skeljar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Ein í línu, gefnar forritinu hér fyrir ofan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Upphafsmappa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Hvar nýr skjáhermir byrjar"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Umhverfisbreytur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Ein NAFN=gildi í línu, bætt við umhverfi Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Letur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Leturfjölskyldur prófaðar í röð; engin: jafnbreitt letur þemans"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Endurstilla: stærð kóða þemans"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Línuhæð"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Margfeldi af hæð letursins"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Fylling"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Rými umhverfis textann"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Lögun bendils"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Þar til forrit biður um aðra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Kubbur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Strik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Undirstrik"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Blikkandi bendill"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Ferill"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Línur geymdar fyrir ofan sýnina, fyrir skjáherma sem opnast héðan í frá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Afrita við val"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Valinn texti fer strax á klippiborðið"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Bjalla"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Hvað bjalla forrits gerir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Sjónræn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option sem Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option sendir Meta (fyrst Escape), eins og Alt-flýtileiðir skelja vilja, í stað eigin stafa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Svartur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Blárauður"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Blágrænn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Hvítur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Ljós svartur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Ljós rauður"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Ljós grænn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Ljós gulur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Ljós blár"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Ljós blárauður"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Ljós blágrænn"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Ljós hvítur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Bakgrunnur"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Bendill"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Val"

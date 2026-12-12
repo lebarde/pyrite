@@ -5914,3 +5914,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "lerro {n}"
 msgstr[1] "{n} lerro"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Ireki terminala"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Ireki terminala fitxa honetan"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Ikusi › Terminala"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Ezarpenak › Terminala"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminala"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminala: aukeratu shella"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminala: aukeratu hasierako karpeta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminala: ezarri ingurune-aldagaiak"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminala: aukeratu letra-tipoa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminala: aukeratu letraren tamaina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminala: aukeratu lerro-altuera"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminala: aukeratu kolorea"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminala: aukeratu kurtsorea"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminala: aukeratu historia"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminala: kopiatu hautatzean"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminala: aukeratu txirrina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminala: Option Meta gisa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminala: aukeratu betegarria"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shella"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Terminal berri batek exekutatzen duen programa. Hutsik: sistemaren shella"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Shellaren argumentuak"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Bat lerroko, goian adierazitako programari emanak"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Hasierako karpeta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Terminal berri bat non hasten den"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Ingurune-aldagaiak"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "IZENA=balioa bat lerroko, Pyriteren inguruneari gehitua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Letra-tipoa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Familiak ordenan probatuak; bat ere ez: gaiaren tarte finkoko letra-tipoa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Berrezarri: gaiaren kodearen tamaina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Lerro-altuera"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Letra-tipoarenaren multiplo bat"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Betegarria"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Testuaren inguruko tartea"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Kurtsorearen forma"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Programa batek beste bat eskatu arte"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blokea"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Barra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Azpimarra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Kurtsore keinukaria"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Historia"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Ikuspegiaren gainean gordetako lerroak, hemendik aurrera irekitako terminaletarako"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopiatu hautatzean"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Hautatutako testua berehala doa arbelera"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Txirrina"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Programa baten txirrinak zer egiten duen"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Bisuala"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option Meta gisa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Optionek Meta bidaltzen du (lehenik Escape), shellen Alt lasterbideek nahi duten bezala, bere karaktereen ordez"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Beltza"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Magenta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Ziana"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Zuria"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Beltz distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Gorri distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Berde distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Hori distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Urdin distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Magenta distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Zian distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Zuri distiratsua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Atzeko planoa"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kurtsorea"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Hautapena"

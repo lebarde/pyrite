@@ -5909,3 +5909,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} სტრიქონი"
 msgstr[1] "{n} სტრიქონი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "ტერმინალის გახსნა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "ტერმინალის გახსნა ამ ჩანართში"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "ხედი › ტერმინალი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "პარამეტრები › ტერმინალი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "ტერმინალი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "ტერმინალი: გარსის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "ტერმინალი: საწყისი საქაღალდის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "ტერმინალი: გარემოს ცვლადების დაყენება"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "ტერმინალი: შრიფტის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "ტერმინალი: შრიფტის ზომის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "ტერმინალი: ხაზის სიმაღლის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "ტერმინალი: ფერის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "ტერმინალი: კურსორის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "ტერმინალი: ისტორიის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "ტერმინალი: კოპირება მონიშვნისას"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "ტერმინალი: ზარის არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "ტერმინალი: Option როგორც Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "ტერმინალი: შიდა დაშორების არჩევა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "გარსი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "პროგრამა, რომელსაც ახალი ტერმინალი უშვებს. ცარიელი: სისტემის გარსი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "გარსის არგუმენტები"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "თითო ხაზზე, ზემოთ დასახელებულ პროგრამას გადაეცემა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "საწყისი საქაღალდე"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "სად იწყება ახალი ტერმინალი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "გარემოს ცვლადები"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "თითო სახელი=მნიშვნელობა ხაზზე, ემატება Pyrite-ის გარემოს"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "შრიფტი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "ოჯახები რიგრიგობით ცდება; არცერთი: თემის ფიქსირებული სიგანის შრიფტი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "ჩამოყრა: თემის კოდის ზომა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "ხაზის სიმაღლე"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "შრიფტის საკუთარი სიმაღლის ჯერადი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "შიდა დაშორება"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "ადგილი ტექსტის გარშემო"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "კურსორის ფორმა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "სანამ პროგრამა სხვას მოითხოვს"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "ბლოკი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "ზოლი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "ხაზგასმა"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "მოციმციმე კურსორი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "ისტორია"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "ხედის ზემოთ შენახული ხაზები, ამიერიდან გახსნილი ტერმინალებისთვის"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "კოპირება მონიშვნისას"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "მონიშნული ტექსტი მაშინვე ბუფერში გადადის"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "ზარი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "რას აკეთებს პროგრამის ზარი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "ვიზუალური"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option როგორც Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option საკუთარი სიმბოლოების ნაცვლად აგზავნის Meta-ს (ჯერ Escape), როგორც გარსების Alt მალსახმობებს სურთ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "შავი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "მეწამული"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "ცისფერი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "თეთრი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "კაშკაშა შავი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "კაშკაშა წითელი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "კაშკაშა მწვანე"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "კაშკაშა ყვითელი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "კაშკაშა ლურჯი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "კაშკაშა მეწამული"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "კაშკაშა ცისფერი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "კაშკაშა თეთრი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "ფონი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "კურსორი"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "მონიშვნა"

@@ -25,7 +25,7 @@ params! {
     pub struct CloseTab {
         /// The tab, from 0 (default: the active tab).
         index: Option<usize>,
-        /// Drop unsaved new notes.
+        /// Drop unsaved new notes, and end the programs of terminals.
         discard: Option<bool>,
     }
 }
@@ -268,6 +268,9 @@ pub fn specs() -> Vec<CommandSpec> {
 
 const UNSAVED: &str =
     "the tab has a new note with unsaved changes and no file: save it first, or pass \"discard\": true";
+/// Closing a terminal ends its program: the window asks first, others say so.
+const RUNNING: &str =
+    "a program runs in this tab's terminal: closing ends it; pass \"discard\": true to close it anyway";
 
 /// The commands for the palette, best fuzzy match of the label (or id) first.
 fn command_palette(s: &mut Session, v: Query) -> CmdResult {
@@ -406,6 +409,9 @@ fn close_tab(s: &mut Session, v: CloseTab) -> CmdResult {
     if s.tabs().get(index).is_some_and(|t| t.pinned) {
         return Err(CmdError::Disabled("this tab is pinned: unpin it to close it".into()));
     }
+    if s.tabs().get(index).is_some_and(|t| t.running) && !discard {
+        return Err(CmdError::Params(RUNNING.into()));
+    }
     if index == active {
         if s.tab.dirty && s.tab.path.is_none() && !discard {
             return Err(CmdError::Params(UNSAVED.into()));
@@ -483,12 +489,20 @@ fn close_other_tabs(s: &mut Session, v: CloseTab) -> CmdResult {
             .ok_or_else(|| CmdError::Params(format!("`index` is a tab, from 0 to {}", n - 1)))?;
         // The kept tab becomes active first: the others are then the parked ones.
         let unsaved = s.tabs().iter().enumerate().filter(|(i, t)| *i != keep && t.dirty && t.path.is_none()).count();
+        let running = s.tabs().iter().enumerate().filter(|(i, t)| *i != keep && t.running && !t.pinned).count();
+        if running > 0 && v.discard != Some(true) {
+            return Err(CmdError::Params(running_others(running)));
+        }
         if unsaved > 0 && v.discard != Some(true) {
             return Err(CmdError::Params(format!(
                 "{unsaved} other tab(s) have new notes with unsaved changes and no file: save them first, or pass \"discard\": true"
             )));
         }
         switch(s, keep)?;
+    }
+    let running = s.tabs().iter().filter(|t| !t.active && t.running && !t.pinned).count();
+    if running > 0 && v.discard != Some(true) {
+        return Err(CmdError::Params(running_others(running)));
     }
     let unsaved = s.unsaved_parked();
     if unsaved > 0 && v.discard != Some(true) {
@@ -498,6 +512,12 @@ fn close_other_tabs(s: &mut Session, v: CloseTab) -> CmdResult {
     }
     s.drop_parked_tabs();
     Ok(tabs_json(s))
+}
+
+fn running_others(n: usize) -> String {
+    format!(
+        "programs run in the terminals of {n} other tab(s): closing ends them; pass \"discard\": true to close them anyway"
+    )
 }
 
 fn switch(s: &mut Session, to: usize) -> CmdResult {

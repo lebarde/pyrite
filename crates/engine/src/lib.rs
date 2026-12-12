@@ -109,6 +109,7 @@ pub mod synthetic;
 pub mod system_fonts;
 pub mod system_trash;
 pub mod tabs;
+pub mod terminal;
 pub mod vault;
 pub mod window;
 pub mod windows;
@@ -485,3 +486,5 @@ mod bench;
 mod tests;
 #[cfg(test)]
 mod tests_behavior;
+#[cfg(test)]
+mod tests_terminal;

@@ -5907,3 +5907,255 @@ msgid_plural "{n} lines"
 msgstr[0] "שורה {n}"
 msgstr[1] "{n} שורות"
 msgstr[2] "{n} שורות"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "פתיחת מסוף"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "פתיחת מסוף בכרטיסייה הזו"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "תצוגה › מסוף"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "הגדרות › מסוף"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "מסוף"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "מסוף: בחירת מעטפת"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "מסוף: בחירת תיקיית התחלה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "מסוף: הגדרת משתני סביבה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "מסוף: בחירת גופן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "מסוף: בחירת גודל הגופן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "מסוף: בחירת גובה השורה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "מסוף: בחירת צבע"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "מסוף: בחירת סמן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "מסוף: בחירת היסטוריה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "מסוף: העתקה בבחירה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "מסוף: בחירת פעמון"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "מסוף: Option כ־Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "מסוף: בחירת ריפוד"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "מעטפת"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "התוכנית שמסוף חדש מריץ. ריק: המעטפת של המערכת"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "ארגומנטים של המעטפת"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "אחד בכל שורה, ניתנים לתוכנית שלמעלה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "תיקיית התחלה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "איפה מסוף חדש מתחיל"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "משתני סביבה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "שם=ערך אחד בכל שורה, נוסף לסביבה של Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "גופן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "משפחות שנבדקות לפי הסדר; אף אחת: הגופן ברוחב קבוע של ערכת הנושא"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "איפוס: גודל הקוד של ערכת הנושא"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "גובה השורה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "כפולה של גובה הגופן עצמו"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "ריפוד"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "מקום סביב הטקסט"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "צורת הסמן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "עד שתוכנית תבקש צורה אחרת"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "בלוק"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "קו"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "קו תחתון"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "סמן מהבהב"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "היסטוריה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "שורות שנשמרות מעל התצוגה, למסופים שייפתחו מעתה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "העתקה בבחירה"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "טקסט שנבחר עובר מיד ללוח"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "פעמון"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "מה עושה הפעמון של תוכנית"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "חזותי"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option כ־Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "‏Option שולח Meta (קודם Escape), כמו שקיצורי Alt של מעטפות רוצים, במקום התווים שלו"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "שחור"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "ארגמן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "טורקיז"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "לבן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "שחור בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "אדום בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "ירוק בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "צהוב בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "כחול בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "ארגמן בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "טורקיז בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "לבן בהיר"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "רקע"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "סמן"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "בחירה"

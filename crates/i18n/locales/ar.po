@@ -5940,3 +5940,255 @@ msgstr[2] "{n} سطران"
 msgstr[3] "{n} أسطر"
 msgstr[4] "{n} سطرًا"
 msgstr[5] "{n} سطر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "فتح طرفية"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "فتح طرفية في علامة التبويب هذه"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "عرض › الطرفية"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "الإعدادات › الطرفية"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "الطرفية"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "الطرفية: اختيار الصدفة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "الطرفية: اختيار مجلد البدء"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "الطرفية: تعيين متغيرات البيئة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "الطرفية: اختيار الخط"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "الطرفية: اختيار حجم الخط"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "الطرفية: اختيار ارتفاع السطر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "الطرفية: اختيار لون"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "الطرفية: اختيار المؤشر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "الطرفية: اختيار السجل"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "الطرفية: النسخ عند التحديد"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "الطرفية: اختيار الجرس"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "الطرفية: Option بوصفه Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "الطرفية: اختيار الحشو"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "الصدفة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "البرنامج الذي تشغّله طرفية جديدة. فارغ: صدفة النظام"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "وسائط الصدفة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "واحد في كل سطر، تُعطى للبرنامج المذكور أعلاه"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "مجلد البدء"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "أين تبدأ طرفية جديدة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "متغيرات البيئة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "اسم=قيمة واحد في كل سطر، يُضاف إلى بيئة Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "الخط"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "عائلات تُجرَّب بالترتيب؛ لا شيء: خط السمة ثابت العرض"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "إعادة تعيين: حجم الشيفرة في السمة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "ارتفاع السطر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "مضاعف لارتفاع الخط نفسه"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "الحشو"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "المساحة حول النص"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "شكل المؤشر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "إلى أن يطلب برنامج شكلًا آخر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "كتلة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "شريط"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "خط سفلي"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "مؤشر وامض"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "السجل"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "أسطر محفوظة فوق العرض، للطرفيات المفتوحة من الآن"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "النسخ عند التحديد"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "ينتقل النص المحدد فورًا إلى الحافظة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "الجرس"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "ما يفعله جرس البرنامج"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "مرئي"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option بوصفه Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "يرسل Option ‏Meta (أولًا Escape)، كما تريد اختصارات Alt في الصدفات، بدلًا من أحرفه الخاصة"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "أسود"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "أرجواني"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "سماوي"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "أبيض"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "أسود ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "أحمر ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "أخضر ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "أصفر ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "أزرق ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "أرجواني ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "سماوي ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "أبيض ساطع"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "الخلفية"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "المؤشر"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "التحديد"

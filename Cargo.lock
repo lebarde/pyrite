@@ -3306,6 +3306,7 @@ dependencies = [
  "pyrite-model",
  "pyrite-render",
  "pyrite-style",
+ "pyrite-terminal",
  "regex",
  "serde",
  "serde_json",

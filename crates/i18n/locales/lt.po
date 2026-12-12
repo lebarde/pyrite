@@ -5922,3 +5922,255 @@ msgid_plural "{n} lines"
 msgstr[0] "{n} eilutė"
 msgstr[1] "{n} eilutės"
 msgstr[2] "{n} eilučių"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Atverti terminalą"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Atverti terminalą šioje kortelėje"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Rodinys › Terminalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Nustatymai › Terminalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminalas: pasirinkti apvalkalą"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminalas: pasirinkti pradinį aplanką"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminalas: nustatyti aplinkos kintamuosius"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminalas: pasirinkti šriftą"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminalas: pasirinkti šrifto dydį"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminalas: pasirinkti eilutės aukštį"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminalas: pasirinkti spalvą"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminalas: pasirinkti žymeklį"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminalas: pasirinkti istoriją"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminalas: kopijuoti pažymint"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminalas: pasirinkti skambutį"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminalas: Option kaip Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminalas: pasirinkti paraštę"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Apvalkalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Programa, kurią paleidžia naujas terminalas. Tuščia: sistemos apvalkalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Apvalkalo argumentai"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Po vieną eilutėje, perduodami aukščiau nurodytai programai"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Pradinis aplankas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kur pradeda naujas terminalas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Aplinkos kintamieji"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Po vieną VARDAS=reikšmė eilutėje, pridedami prie Pyrite aplinkos"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Šriftas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Šeimos bandomos iš eilės; nė vienos: temos lygiaplotis šriftas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Atkurti: temos kodo dydis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Eilutės aukštis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Šrifto aukščio kartotinis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Paraštė"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Vieta aplink tekstą"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Žymeklio forma"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Kol programa paprašys kitos"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blokas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Brūkšnys"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Pabraukimas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Mirksintis žymeklis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Istorija"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Eilutės, laikomos virš rodinio, nuo dabar atveriamiems terminalams"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopijuoti pažymint"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Pažymėtas tekstas iš karto patenka į iškarpinę"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Skambutis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Ką daro programos skambutis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vaizdinis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option kaip Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option siunčia Meta (pirma Escape), kaip nori apvalkalų Alt spartieji klavišai, o ne savo simbolius"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Juoda"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Purpurinė"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Žydra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Balta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Ryški juoda"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Ryški raudona"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Ryški žalia"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Ryški geltona"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Ryški mėlyna"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Ryški purpurinė"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Ryški žydra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Ryški balta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Fonas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Žymeklis"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Žymėjimas"

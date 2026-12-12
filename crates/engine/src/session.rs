@@ -265,6 +265,8 @@ pub struct Session {
     pub sound: crate::sound::Sound,
     /// The chat with the window's assistant (`chat.*`).
     pub chat: crate::chat::Chat,
+    /// The terminals' settings (`terminal.*`); the terminals themselves are in their tabs.
+    pub terminals: crate::terminal::Terminals,
     /// The audio recorder (`audio.toggleRecording`).
     pub recorder: crate::recorder::Recorder,
     /// The vault's canvases and the notes they point to (backlinks from canvases).
@@ -350,6 +352,7 @@ impl Session {
             presentation: None,
             sound: crate::sound::Sound::default(),
             chat: crate::chat::Chat::default(),
+            terminals: crate::terminal::Terminals::default(),
             recorder: crate::recorder::Recorder::default(),
             remote_shown: std::collections::BTreeSet::new(),
             remote_cache: None,

@@ -455,7 +455,7 @@ pub(crate) fn resolve_path(s: &Session, p: &str) -> PathBuf {
 /// active tab is empty or `newTab` is false; at the most tabs, in the active one.
 fn new(s: &mut Session, v: New) -> CmdResult {
     let new_tab =
-        (v.new_tab.unwrap_or(true) || s.tab.pinned) && !s.tab_is_empty() && s.tab_count() < crate::tabs::MAX_TABS;
+        (v.new_tab.unwrap_or(true) || s.opens_beside()) && !s.tab_is_empty() && s.tab_count() < crate::tabs::MAX_TABS;
     if let Some(root) = s.vault_root.clone() {
         let default = crate::cmd::links::new_note_folder(s);
         let folder = v.folder.as_deref().unwrap_or(&default).trim_matches('/');
@@ -517,7 +517,7 @@ fn open(s: &mut Session, v: Open) -> CmdResult {
 pub(crate) fn open_here(s: &mut Session, v: Open) -> CmdResult {
     let raw = &*v.path;
     let path = resolve_path(s, raw);
-    let new_tab = v.new_tab == Some(true) || s.tab.pinned;
+    let new_tab = v.new_tab == Some(true) || s.opens_beside();
     if crate::cmd::canvas::is_canvas(&path) {
         return crate::cmd::canvas::open_path(s, &path, new_tab);
     }

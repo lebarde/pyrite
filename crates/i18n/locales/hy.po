@@ -5912,3 +5912,255 @@ msgid "{n} line"
 msgid_plural "{n} lines"
 msgstr[0] "{n} տող"
 msgstr[1] "{n} տող"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Բացել տերմինալ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Բացել տերմինալ այս ներդիրում"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Տեսք › Տերմինալ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Կարգավորումներ › Տերմինալ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Տերմինալ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Տերմինալ. ընտրել shell-ը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Տերմինալ. ընտրել սկզբնական թղթապանակը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Տերմինալ. սահմանել միջավայրի փոփոխականները"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Տերմինալ. ընտրել տառատեսակը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Տերմինալ. ընտրել տառատեսակի չափը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Տերմինալ. ընտրել տողի բարձրությունը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Տերմինալ. ընտրել գույնը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Տերմինալ. ընտրել կուրսորը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Տերմինալ. ընտրել պատմությունը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Տերմինալ. պատճենել ընտրելիս"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Տերմինալ. ընտրել զանգը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Տերմինալ. Option-ը որպես Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Տերմինալ. ընտրել ներքին լուսանցքը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Ծրագիրը, որը գործարկում է նոր տերմինալը։ Դատարկ՝ համակարգի shell-ը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Shell-ի արգումենտներ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Մեկական յուրաքանչյուր տողում, տրվում են վերևում նշված ծրագրին"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Սկզբնական թղթապանակ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Որտեղ է սկսվում նոր տերմինալը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Միջավայրի փոփոխականներ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Մեկ ԱՆՈՒՆ=արժեք յուրաքանչյուր տողում, ավելացվում է Pyrite-ի միջավայրին"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Տառատեսակ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Ընտանիքները փորձվում են հերթով. ոչ մեկը՝ թեմայի հաստատուն լայնությամբ տառատեսակը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Վերակայել՝ թեմայի կոդի չափը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Տողի բարձրություն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Տառատեսակի սեփական բարձրության բազմապատիկ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Ներքին լուսանցք"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Տեղ տեքստի շուրջ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Կուրսորի ձև"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Մինչև ծրագիրը այլ ձև խնդրի"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Բլոկ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Գիծ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Ընդգծում"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Թարթող կուրսոր"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Պատմություն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Տեսքից վերև պահվող տողեր՝ այսուհետ բացվող տերմինալների համար"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Պատճենել ընտրելիս"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Ընտրված տեքստը անմիջապես գնում է սեղմատախտակ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Զանգ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Ինչ է անում ծրագրի զանգը"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Տեսողական"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option-ը որպես Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option-ը իր նիշերի փոխարեն ուղարկում է Meta (նախ Escape), ինչպես ուզում են shell-երի Alt դյուրանցումները"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Սև"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Մանուշակագույն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Երկնագույն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Սպիտակ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Պայծառ սև"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Պայծառ կարմիր"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Պայծառ կանաչ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Պայծառ դեղին"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Պայծառ կապույտ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Պայծառ մանուշակագույն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Պայծառ երկնագույն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Պայծառ սպիտակ"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Ֆոն"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Կուրսոր"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Ընտրություն"

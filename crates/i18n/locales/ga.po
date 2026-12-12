@@ -5946,3 +5946,255 @@ msgstr[1] "{n} líne"
 msgstr[2] "{n} líne"
 msgstr[3] "{n} líne"
 msgstr[4] "{n} líne"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Oscail teirminéal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Oscail teirminéal sa chluaisín seo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Amharc › Teirminéal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Socruithe › Teirminéal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Teirminéal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Teirminéal: roghnaigh an blaosc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Teirminéal: roghnaigh an fillteán tosaigh"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Teirminéal: socraigh athróga timpeallachta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Teirminéal: roghnaigh an cló"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Teirminéal: roghnaigh méid an chló"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Teirminéal: roghnaigh airde na líne"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Teirminéal: roghnaigh dath"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Teirminéal: roghnaigh an cúrsóir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Teirminéal: roghnaigh an stair"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Teirminéal: cóipeáil ar roghnú"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Teirminéal: roghnaigh an clog"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Teirminéal: Option mar Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Teirminéal: roghnaigh an stuáil"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Blaosc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "An clár a ritheann teirminéal nua. Folamh: blaosc an chórais"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argóintí an bhlaosc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Ceann amháin in aghaidh na líne, tugtha don chlár thuas"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Fillteán tosaigh"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Cá dtosaíonn teirminéal nua"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Athróga timpeallachta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "AINM=luach amháin in aghaidh na líne, curtha le timpeallacht Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Cló"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Clann triailte in ord; ceann ar bith: cló aonspáis an téama"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Athshocraigh: méid chód an téama"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Airde na líne"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Iolraí d’airde an chló féin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Stuáil"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Spás timpeall an téacs"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Cruth an chúrsóra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Go dtí go n-iarrann clár ceann eile"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Bloc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Barra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Fostríoc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Cúrsóir caochta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Stair"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Línte a choinnítear os cionn an amhairc, do theirminéil a osclaítear as seo amach"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Cóipeáil ar roghnú"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Téann téacs roghnaithe go dtí an ghearrthaisce láithreach"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Clog"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Cad a dhéanann clog an chláir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Amhairc"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option mar Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Seolann Option Meta (Escape ar dtús), mar is mian le haicearraí Alt na mblaosc, in ionad a charachtar féin"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Dubh"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Maigeanta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Cian"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Bán"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Dubh geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Dearg geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Glas geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Buí geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Gorm geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Maigeanta geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Cian geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Bán geal"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Cúlra"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Cúrsóir"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Roghnú"

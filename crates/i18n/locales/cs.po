@@ -5919,3 +5919,255 @@ msgid_plural "{n} lines"
 msgstr[0] "{n} řádek"
 msgstr[1] "{n} řádky"
 msgstr[2] "{n} řádků"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal"
+msgstr "Otevřít terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Open Terminal in This Tab"
+msgstr "Otevřít terminál v této kartě"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "View › Terminal"
+msgstr "Zobrazení › Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Settings › Terminal"
+msgstr "Nastavení › Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal"
+msgstr "Terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Shell"
+msgstr "Terminál: zvolit shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Starting Folder"
+msgstr "Terminál: zvolit počáteční složku"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Environment Variables"
+msgstr "Terminál: nastavit proměnné prostředí"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font"
+msgstr "Terminál: zvolit písmo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Font Size"
+msgstr "Terminál: zvolit velikost písma"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Line Height"
+msgstr "Terminál: zvolit výšku řádku"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Color"
+msgstr "Terminál: zvolit barvu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Cursor"
+msgstr "Terminál: zvolit kurzor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Scrollback"
+msgstr "Terminál: zvolit historii"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Copy on Select"
+msgstr "Terminál: kopírovat při výběru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Bell"
+msgstr "Terminál: zvolit zvonek"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Option as Meta"
+msgstr "Terminál: Option jako Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Terminal: Set Padding"
+msgstr "Terminál: zvolit okraj"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell"
+msgstr "Shell"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "The program a new terminal runs. Empty: the system's own shell"
+msgstr "Program, který spustí nový terminál. Prázdné: shell systému"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Shell arguments"
+msgstr "Argumenty shellu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One per line, given to the program named above"
+msgstr "Jeden na řádek, předané programu uvedenému výše"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Starting folder"
+msgstr "Počáteční složka"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Where a new terminal starts"
+msgstr "Kde začíná nový terminál"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Environment variables"
+msgstr "Proměnné prostředí"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "One NAME=value per line, added to Pyrite's own environment"
+msgstr "Jedna JMÉNO=hodnota na řádek, přidaná k prostředí Pyrite"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Font"
+msgstr "Písmo"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Families tried in order; none: the theme's monospace font"
+msgstr "Rodiny zkoušené popořadě; žádná: neproporcionální písmo motivu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Reset: the size of the theme's code"
+msgstr "Obnovit: velikost kódu z motivu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Line height"
+msgstr "Výška řádku"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "A multiple of the font's own"
+msgstr "Násobek výšky písma"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Padding"
+msgstr "Okraj"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Room around the text"
+msgstr "Místo kolem textu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor shape"
+msgstr "Tvar kurzoru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Until a program asks for another"
+msgstr "Dokud program nepožádá o jiný"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Block"
+msgstr "Blok"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bar"
+msgstr "Svislá čára"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Underline"
+msgstr "Podtržítko"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Blinking cursor"
+msgstr "Blikající kurzor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Scrollback"
+msgstr "Historie"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Lines kept above the view, for the terminals opened from now on"
+msgstr "Řádky uchované nad zobrazením, pro terminály otevřené od teď"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Copy on select"
+msgstr "Kopírovat při výběru"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selected text goes to the clipboard at once"
+msgstr "Vybraný text jde ihned do schránky"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bell"
+msgstr "Zvonek"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "What a program's bell does"
+msgstr "Co dělá zvonek programu"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Visual"
+msgstr "Vizuální"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option as Meta"
+msgstr "Option jako Meta"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Option sends Meta (Escape first), as shells' Alt shortcuts want, rather than its own characters"
+msgstr "Option posílá Meta (nejdřív Escape), jak chtějí zkratky Alt shellů, místo vlastních znaků"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Black"
+msgstr "Černá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Magenta"
+msgstr "Purpurová"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cyan"
+msgstr "Azurová"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "White"
+msgstr "Bílá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright black"
+msgstr "Jasná černá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright red"
+msgstr "Jasná červená"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright green"
+msgstr "Jasná zelená"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright yellow"
+msgstr "Jasná žlutá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright blue"
+msgstr "Jasná modrá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright magenta"
+msgstr "Jasná purpurová"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright cyan"
+msgstr "Jasná azurová"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Bright white"
+msgstr "Jasná bílá"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Background"
+msgstr "Pozadí"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Cursor"
+msgstr "Kurzor"
+
+#: crates/engine/src/cmd/terminal.rs
+msgid "Selection"
+msgstr "Výběr"

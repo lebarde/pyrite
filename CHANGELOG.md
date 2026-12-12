@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | A hidden terminal asks for no frames: each frame the window tells every terminal whether it painted its tab, so `tail -f` in a tab nobody sees leaves the window asleep, and its screen shows again in one frame (docs/terminal.md) |
 | 2026-12-12 | Terminal benchmark (`bench_frames_terminal`): a tab terminal fed a full screen of coloured text — 0.3 ms a frame idle, written whole at each frame, scrolling a 10,000-line history (docs/performance.md) |
 | 2026-12-12 | **A terminal in a tab** (owner's design): Open terminal on an empty tab, Open Terminal in the palette (a new tab), the system's own shell (Linux `$SHELL`, macOS a login shell, Windows PowerShell, Android `/system/bin/sh`; none on the web), its colours from the theme (`--terminal-*`), Settings › Terminal, and a question before closing a tab, the vault or the window while a program runs there; Android's key row, the benchmark and macOS/Windows remain (docs/terminal.md) |
 | 2026-12-12 | Obsidian's settings observed (owner's request): how they are arranged, what Pyrite's lack, what their ergonomics would bring, and Obsidian measured on Pyrite's benchmark data (docs/obsidian-settings-study.md) |

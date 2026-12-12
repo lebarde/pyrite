@@ -211,4 +211,38 @@ mod pty {
         wait(&t, |t| !t.alive());
         assert!(woken.load(Ordering::Acquire));
     }
+
+    /// The window draws this terminal's tab or not: while it doesn't, what its program writes
+    /// asks for no frame (a background `cargo build` must not repaint the whole window), and
+    /// shows again as the one frame that pays for what was missed.
+    #[test]
+    fn a_hidden_terminal_asks_for_no_frames_until_it_is_shown_again() {
+        use std::sync::atomic::AtomicUsize;
+
+        /// Long enough for the shell to have written a short command's whole output and its
+        /// prompt: no wake is in flight when the count is read.
+        const SETTLE: Duration = Duration::from_millis(300);
+
+        let calls = Arc::new(AtomicUsize::new(0));
+        let w = Arc::clone(&calls);
+        let options = Options { program: Some("/bin/sh".into()), args: vec!["-i".into()], ..Options::default() };
+        let t = Terminal::spawn(
+            &options,
+            small(),
+            Arc::new(move || {
+                w.fetch_add(1, Ordering::AcqRel);
+            }),
+        )
+        .unwrap();
+        // Hidden from the start: the shell's own output is missed with the rest.
+        t.set_shown(false);
+        std::thread::sleep(SETTLE);
+        let at = calls.load(Ordering::Acquire);
+        t.text("echo hidden\r", false);
+        wait(&t, |t| t.screen().text().iter().any(|l| l.contains("hidden")));
+        std::thread::sleep(SETTLE);
+        assert_eq!(calls.load(Ordering::Acquire), at, "a hidden terminal asked for a frame");
+        t.set_shown(true);
+        assert_eq!(calls.load(Ordering::Acquire), at + 1, "shown again: what it missed comes back as one frame");
+    }
 }

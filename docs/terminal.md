@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (the frame benchmark landed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (a hidden terminal asks for no frames) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -33,6 +33,12 @@ The program starts the first time its tab is drawn, when the window knows how ma
 headless sessions and the engine's tests never start one. Its thread asks for a frame when the
 program writes (`Wake`), so a still terminal costs nothing. Only the visible rows are painted,
 each row as runs of cells of one look.
+
+**Wake.** Each frame the window tells every started terminal whether it painted its tab
+(`Terminal::set_shown`), the tabs it drew being the ones its panes and its windows of their own
+show. A hidden tab asks for no frame: what its program wrote is kept as one frame owed, paid when
+the tab is drawn again, which shows the whole screen then. A background `cargo build` or a
+`tail -f` in a tab nobody sees leaves the window asleep.
 
 Colours: each one chosen in Settings › Terminal, else the theme's `--terminal-*` variables
 (`crates/style/src/default.css`, derived from `--text`, `--background`, `--accent`,
@@ -105,5 +111,4 @@ Known limits:
 - Confirming Close others also passes `discard`, which drops other tabs' unsaved new notes too
   (the engine has one flag for both).
 - `alacritty_terminal` exits the process if the PTY's resize ioctl fails (its `die!`); not seen.
-- A hidden terminal's output still asks for frames.
 - No command writes to a terminal (`terminal.write`): agents can't type in one, on purpose.

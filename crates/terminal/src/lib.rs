@@ -3,7 +3,8 @@
 //! [`Terminal::spawn`] starts the program; a thread of its own reads what the program writes and
 //! keeps the screen ([`alacritty_terminal`] emulates xterm: colours, the alternate screen, the
 //! mouse, bracketed paste, the scrollback) and calls the window's [`Wake`] when there is
-//! something new to paint, so that a window repaints only then. The window reads the view with
+//! something new to paint, so that a window repaints only then — and only for the tab it draws
+//! ([`Terminal::set_shown`]). The window reads the view with
 //! [`Terminal::screen`] and sends keys, text, pastes, the mouse and its size. Nothing here knows
 //! a toolkit, nor Pyrite: the engine keeps a terminal in a tab, the window draws it.
 //!
@@ -166,6 +167,11 @@ struct Shared {
     /// The way to the program, once its thread runs (the answers to its questions go there).
     sender: OnceLock<EventLoopSender>,
     wake: Mutex<Option<Wake>>,
+    /// Whether the window draws this terminal's tab now (see [`Terminal::set_shown`]).
+    shown: AtomicBool,
+    /// The program wrote while the tab was hidden: the window owes that screen one frame, paid
+    /// when the tab is drawn again.
+    missed: AtomicBool,
 }
 
 /// A lock that a panic elsewhere didn't spoil: what it guards is plain data, still whole.
@@ -174,7 +180,14 @@ fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
 }
 
 impl Shared {
+    /// Ask the window for a frame — while it draws this terminal's tab. Hidden, its tab is not
+    /// painted: the frame would paint nothing, so the output is remembered and paid back as one
+    /// frame when [`Terminal::set_shown`] brings the tab back.
     fn wake(&self) {
+        if !self.shown.load(Ordering::Acquire) {
+            self.missed.store(true, Ordering::Release);
+            return;
+        }
         if let Some(wake) = lock(&self.wake).as_ref() {
             wake();
         }
@@ -316,6 +329,8 @@ impl Terminal {
             size: Mutex::new(size),
             sender: OnceLock::new(),
             wake: Mutex::new(wake),
+            shown: AtomicBool::new(true),
+            missed: AtomicBool::new(false),
         });
         let listener = Listener(Arc::clone(&shared));
         let term = Term::new(options.config(), &size, listener.clone());
@@ -340,6 +355,23 @@ impl Terminal {
     /// Who to call when there is something new to paint.
     pub fn set_wake(&self, wake: Wake) {
         *lock(&self.shared.wake) = Some(wake);
+    }
+
+    /// Whether the window draws this terminal's tab now. A program writing in a tab nobody sees
+    /// has nothing to paint: while `shown` is false its output asks for no frame, so a
+    /// background `cargo build` or `tail -f` leaves the window asleep. What arrived meanwhile is
+    /// one screen the window has still to show: coming back to `true` pays for it with a single
+    /// frame, which reads the screen whole.
+    pub fn set_shown(&self, shown: bool) {
+        let was_hidden = !self.shared.shown.swap(shown, Ordering::AcqRel);
+        if shown && was_hidden && self.shared.missed.swap(false, Ordering::AcqRel) {
+            self.shared.wake();
+        }
+    }
+
+    /// Whether the window draws this terminal's tab now ([`Terminal::set_shown`]).
+    pub fn shown(&self) -> bool {
+        self.shared.shown.load(Ordering::Acquire)
     }
 
     /// The colours to paint with.

@@ -68,6 +68,11 @@ fn terminal<'h>(h: &'h Harness<'static, App>) -> &'h pyrite_terminal::Terminal {
     h.state().session.tab.terminal.as_ref().and_then(|t| t.terminal()).expect("a started terminal")
 }
 
+/// Whether tab `id`'s terminal was told by the last frame that its tab is drawn.
+fn shown(h: &Harness<'static, App>, id: u64) -> bool {
+    h.state().session.terminal_of(id).and_then(|t| t.terminal()).expect("tab id's terminal").shown()
+}
+
 /// Where the cell at `line`, `col` is on the screen (its middle).
 fn cell(h: &Harness<'static, App>, line: usize, col: usize) -> egui::Pos2 {
     let (inner, cell) = h.state().terminals.drawn(h.state().session.tab.id).expect("drawn");
@@ -84,6 +89,24 @@ fn copied(h: &Harness<'static, App>) -> Vec<String> {
             _ => None,
         })
         .collect()
+}
+
+/// A terminal tab the window doesn't draw asks for no frame: its terminal is told hidden, and
+/// shown again the moment its tab is painted (its missed frames come back as one).
+#[test]
+fn a_terminal_tab_shows_its_frames_only_while_it_is_drawn() {
+    let (dir, mut h) = offline("hidden");
+    let id = h.state().session.tab.id;
+    let index = h.state().session.tab_index(id).expect("its index");
+    assert!(shown(&h, id), "its tab is drawn");
+    // The note takes the pane: the terminal's tab is in the background.
+    h.state_mut().run("file.open", json!({"path": "A.md", "newTab": true}));
+    h.run();
+    assert!(!shown(&h, id), "its tab is not drawn");
+    h.state_mut().run("workspace.goToTab", json!({"index": index}));
+    h.run();
+    assert!(shown(&h, id), "its tab is drawn again");
+    let _ = std::fs::remove_dir_all(&dir);
 }
 
 /// The terminal fills its pane: as many cells as fit, and what the program wrote shows.

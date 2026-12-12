@@ -73,6 +73,9 @@ note of 200,000 lines behind them in Live Preview:
 | A built-in theme, scrolling | 0.6 ms |
 | Graph of 20,000 notes and 170,000 links, zooming out (all in view) | 16.1 ms → 14.8 ms |
 | File explorer, 20,000 notes: the frame after a note is saved (autosave while typing) | some 24 ms → 7.2 ms |
+| Phone in portrait (412 × 915 points, `bench_frames_phone`): a note idle, scrolling, typing | 0.1 ms |
+| Phone: the files' drawer (20,000 notes), idle or scrolling | 0.4 ms |
+| Phone: the Quick Switcher at the bottom, opening it, a keystroke | 12.6 ms, 3–6 ms |
 
 The settings described themselves at every frame (`workspace.openSettings`'s description, 1 ms to
 make, then copied twice): the window keeps it until a command runs (`Session::ran`), the
@@ -88,7 +91,13 @@ now worked out once, and the mesh made with room for them all: the frame takes 1
 The file explorer reads the vault's tree again after every change of the files, a note saved
 among them: autosave, while typing. It went through `vault.tree`'s JSON: 8.4 ms to read the
 disk and write the JSON, 14 to 16 ms to read it back. It now takes the tree as it is
-(`cmd::file::tree`): the frame after a save is the disk's 5 to 7 ms. (Seen as a frame of 25 ms
+(`cmd::file::tree`): the frame after a save is the disk's 5 to 7 ms.
+
+Next, for a phone (its cores some three to five times slower than this machine's): a note
+saved while the Quick Switcher is open costs a frame of 11.5 ms here, as the explorer's: the
+switcher reads the vault's files again (`switcher_files`, keyed on `Session::files_version`,
+which every save bumps) though a note saved can't change the other files it lists. A version
+of the vault's tree bumped only when a file is made, moved or deleted would spare both. (Seen as a frame of 25 ms
 after switching tab, in `bench_frames_tabs`: the note typed into had just been saved.)
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.

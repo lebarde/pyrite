@@ -26,11 +26,22 @@ struct Window {
     ctx: egui::Context,
     app: App,
     time: f64,
+    /// The window's size, in points.
+    size: egui::Vec2,
 }
 
 impl Window {
     fn new(s: Session) -> Window {
-        let mut w = Window { ctx: egui::Context::default(), app: App::new(s), time: 0.0 };
+        Window::sized(s, vec2(1400.0, 900.0))
+    }
+
+    /// A phone's screen in portrait (a Pixel 9 Pro's, in points): the compact layout.
+    fn phone(s: Session) -> Window {
+        Window::sized(s, vec2(412.0, 915.0))
+    }
+
+    fn sized(s: Session, size: egui::Vec2) -> Window {
+        let mut w = Window { ctx: egui::Context::default(), app: App::new(s), time: 0.0, size };
         // The first frames install the fonts and lay everything out once.
         for _ in 0..3 {
             w.frame(Vec::new());
@@ -41,7 +52,7 @@ impl Window {
     /// One frame with these input events; its time in ms.
     fn frame(&mut self, events: Vec<Event>) -> f64 {
         let raw = RawInput {
-            screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1400.0, 900.0))),
+            screen_rect: Some(Rect::from_min_size(Pos2::ZERO, self.size)),
             time: Some(self.time),
             events,
             ..RawInput::default()
@@ -419,4 +430,35 @@ fn bench_frames_panels_and_themes() {
     }
     builtin.report("theme: a built-in theme, the first frame (200k lines)", FRAME);
     w.frames(20, |_| wheel(-120.0)).report("theme: scrolling frame in a built-in theme (200k lines)", FRAME);
+}
+
+/// A phone in portrait (the owner's: a Pixel 9 Pro), the vault of 20,000 notes: a note, the
+/// files' drawer, the Quick Switcher at the bottom. Without the phone's own
+/// slowness: a phone's core is some three to five times slower than this machine's.
+#[test]
+#[ignore]
+fn bench_frames_phone() {
+    let dir = big_vault().unwrap();
+    let mut s = session();
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    s.run("file.open", &json!({"path": note_path(5, notes())})).unwrap();
+    let n = notes();
+    let mut w = Window::phone(s);
+    assert!(w.app.compact, "the phone's layout");
+    w.frames(20, |_| Vec::new()).report(&format!("phone: idle frame ({n} notes)"), FRAME);
+    w.frames(20, |_| wheel(-120.0)).report(&format!("phone: scrolling frame ({n} notes)"), FRAME);
+    w.frames(20, |_| typed("x")).report(&format!("phone: typing frame ({n} notes)"), FRAME);
+    w.run("workspace.toggleLeftSidebar", json!({}));
+    w.frames(30, |_| Vec::new());
+    w.frames(20, |_| Vec::new()).report(&format!("phone: files' drawer, idle ({n} notes)"), FRAME);
+    w.frames(20, |_| wheel(-120.0)).report(&format!("phone: files' drawer, scrolling ({n} notes)"), FRAME);
+    w.run("workspace.toggleLeftSidebar", json!({}));
+    w.frames(30, |_| Vec::new());
+    let mut open = Samples::new();
+    w.app.palette = Some(Palette { notes: true, ..Palette::default() });
+    open.time(|| w.frame(Vec::new()));
+    open.report(&format!("phone: Quick Switcher at the bottom, open ({n} notes)"), 64.0);
+    w.frames(8, |i| typed(&"note"[i % 4..i % 4 + 1]))
+        .report(&format!("phone: Quick Switcher, keystroke frame ({n} notes)"), 32.0);
+    w.frames(20, |_| Vec::new()).report(&format!("phone: Quick Switcher, idle ({n} notes)"), FRAME);
 }

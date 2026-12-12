@@ -5875,3 +5875,37 @@ msgstr "Dış bağlantı ekle"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Tümünü seç"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Henüz yer imi yok: bir notun menüsünden veya paletten ekleyin"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Başlık yok"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Eşleşme yok"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Özellik yok"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Henüz etiket yok: bir nota #etiket yazın"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Bir not açın"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Aranacak bir sözcük yazın"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} satır"
+msgstr[1] "{n} satır"

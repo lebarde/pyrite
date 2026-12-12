@@ -5879,3 +5879,37 @@ msgstr "Додај надворешна врска"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Избери сè"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Сè уште нема обележувачи: додадете од менито на белешка или од палетата"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Нема наслови"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Нема совпаѓања"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Нема својства"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Сè уште нема ознаки: напишете #ознака во белешка"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Отворете белешка"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Внесете збор за пребарување"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} ред"
+msgstr[1] "{n} реда"

@@ -5853,3 +5853,36 @@ msgstr "新增外部連結"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "全選"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "還沒有書籤：從筆記的選單或命令面板新增"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "沒有標題"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "沒有符合項目"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "沒有屬性"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "還沒有標籤：在筆記中寫 #標籤"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "開啟一則筆記"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "輸入要尋找的詞"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} 行"

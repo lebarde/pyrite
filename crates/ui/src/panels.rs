@@ -7,7 +7,7 @@ use egui::epaint::text::TextWrapping;
 use egui::{Sense, vec2};
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::{LeftView, RightView, Session};
-use pyrite_i18n::{fill, tr};
+use pyrite_i18n::{fill, tr, trn};
 use serde_json::{Value, json};
 
 use crate::at;
@@ -121,9 +121,11 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
     switcher(ui, look, s, BACKLINKS, views.get(..shown).unwrap_or(&views))
 }
 
+/// A faint line in a panel: `text`, already in the user's language (the caller's `tr`, which
+/// the i18n gate reads; a text typed by the user stays as typed).
 pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
     let faint = look.style(&[panel, Node::with("span", &["hint"])]);
-    ui.label(egui::RichText::new(tr(text)).color(color(faint.color)).font(look.font(&faint)));
+    ui.label(egui::RichText::new(text).color(color(faint.color)).font(look.font(&faint)));
 }
 
 /// The search pane: a query field (`search.global`'s language), then each matching note and
@@ -199,12 +201,20 @@ impl SearchPane {
             explanation(ui, look, e);
         }
         if self.results.is_empty() {
-            hint(ui, look, EXPLORER, if self.error.is_some() { "Type a word to look for" } else { "No matches" });
+            hint(
+                ui,
+                look,
+                EXPLORER,
+                if self.error.is_some() { tr("Type a word to look for") } else { tr("No matches") },
+            );
             return ask;
         }
         let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
         ui.horizontal(|ui| {
-            hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
+            let notes = self.results.len();
+            let notes = fill(trn("{n} note", "{n} notes", notes as u64), &[("n", &notes)]);
+            let lines = fill(trn("{n} line", "{n} lines", lines as u64), &[("n", &lines)]);
+            hint(ui, look, EXPLORER, &format!("{notes} · {lines}"));
             ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 let label = tr("Replace in Vault");
                 if icon_button(ui, look, EXPLORER, "replace", label, "", Some(self.replacing)).clicked() {
@@ -434,7 +444,7 @@ impl SearchPane {
         }
         ui.add_space(6.0);
         ui.horizontal(|ui| {
-            hint(ui, look, EXPLORER, "Recent Searches");
+            hint(ui, look, EXPLORER, tr("Recent Searches"));
             ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
                 if icon_button(ui, look, EXPLORER, "x", tr("Clear"), "", None).clicked() {
                     let _ = s.run("search.recent", &json!({"clear": true}));
@@ -634,7 +644,7 @@ impl TagsPane {
                 ui,
                 look,
                 EXPLORER,
-                if s.vault_root.is_some() { "No tags yet: write #tag in a note" } else { "Open a vault" },
+                if s.vault_root.is_some() { tr("No tags yet: write #tag in a note") } else { tr("Open a vault") },
             );
             return None;
         }
@@ -659,7 +669,7 @@ impl TagsPane {
 pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let hs = pyrite_engine::cmd::document::headings(&s.tab.doc);
     if hs.is_empty() {
-        hint(ui, look, BACKLINKS, "No headings");
+        hint(ui, look, BACKLINKS, tr("No headings"));
         return None;
     }
     let caret = s.tab.sel.focus.block;
@@ -683,7 +693,7 @@ pub fn outline(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
 pub fn footnotes(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let notes = pyrite_engine::cmd::document::footnotes(&s.tab.doc);
     if notes.is_empty() {
-        hint(ui, look, BACKLINKS, "No footnotes");
+        hint(ui, look, BACKLINKS, tr("No footnotes"));
         return None;
     }
     let caret = s.tab.sel.focus.block;
@@ -710,12 +720,12 @@ pub struct PropertiesPane {
 impl PropertiesPane {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
         if s.tab_is_empty() || s.tab.graph_view.is_some() {
-            hint(ui, look, BACKLINKS, "Open a note");
+            hint(ui, look, BACKLINKS, tr("Open a note"));
             return None;
         }
         let props = s.properties_of(&s.tab.doc);
         if props.is_empty() {
-            hint(ui, look, BACKLINKS, "No properties");
+            hint(ui, look, BACKLINKS, tr("No properties"));
         }
         let mut ask = None;
         crate::kinetic::show(ui, egui::ScrollArea::vertical().auto_shrink([false, false]), |ui| {

@@ -5887,3 +5887,38 @@ msgstr "Adaugă link extern"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Selectează tot"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Încă nu există marcaje: adăugați din meniul unei note sau din paletă"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Fără titluri"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Nicio potrivire"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Fără proprietăți"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Încă nu există etichete: scrieți #etichetă într-o notă"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Deschideți o notă"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Tastați un cuvânt de căutat"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} rând"
+msgstr[1] "{n} rânduri"
+msgstr[2] "{n} de rânduri"

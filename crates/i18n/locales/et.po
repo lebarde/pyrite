@@ -5874,3 +5874,37 @@ msgstr "Lisa väline link"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Vali kõik"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Järjehoidjaid veel pole: lisa märkme menüüst või paletist"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Pealkirju pole"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Vasteid pole"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Omadusi pole"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Silte veel pole: kirjuta märkmesse #silt"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Ava märge"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Sisesta otsitav sõna"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} rida"
+msgstr[1] "{n} rida"

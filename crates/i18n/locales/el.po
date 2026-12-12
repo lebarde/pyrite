@@ -5884,3 +5884,37 @@ msgstr "Προσθήκη εξωτερικού συνδέσμου"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Επιλογή όλων"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Δεν υπάρχουν σελιδοδείκτες ακόμη: προσθέστε από το μενού μιας σημείωσης ή την παλέτα"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Χωρίς επικεφαλίδες"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Κανένα αποτέλεσμα"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Χωρίς ιδιότητες"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Δεν υπάρχουν ετικέτες ακόμη: γράψτε #ετικέτα σε μια σημείωση"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Ανοίξτε μια σημείωση"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Πληκτρολογήστε μια λέξη για αναζήτηση"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} γραμμή"
+msgstr[1] "{n} γραμμές"

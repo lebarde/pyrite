@@ -411,7 +411,7 @@ impl GraphPane {
     pub fn show_side(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
         self.side = true;
         if s.side_graph_query().is_none() {
-            crate::panels::hint(ui, look, crate::shell::BACKLINKS, "Open a note of a vault");
+            crate::panels::hint(ui, look, crate::shell::BACKLINKS, tr("Open a note of a vault"));
             return None;
         }
         self.show_graph(ui, look, s)

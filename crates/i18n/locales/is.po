@@ -5878,3 +5878,37 @@ msgstr "Bæta við ytri tengli"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Velja allt"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Engin bókamerki enn: bættu við úr valmynd glósu eða skipanaspjaldinu"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Engar fyrirsagnir"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Engar niðurstöður"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Engir eiginleikar"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Engin merki enn: skrifaðu #merki í glósu"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Opnaðu glósu"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Sláðu inn orð til að leita að"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} lína"
+msgstr[1] "{n} línur"

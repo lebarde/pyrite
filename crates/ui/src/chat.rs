@@ -160,11 +160,11 @@ impl ChatPane {
             self.asked = Some(ChatAsk::Commands);
         }
         if !s.chat.available {
-            hint(ui, look, BACKLINKS, "this window has no assistant");
+            hint(ui, look, BACKLINKS, tr("this window has no assistant"));
             return None;
         }
         if s.vault_root.is_none() {
-            hint(ui, look, BACKLINKS, "Open a vault");
+            hint(ui, look, BACKLINKS, tr("Open a vault"));
             return None;
         }
         if s.chat.models().is_empty() && self.records().is_empty() {
@@ -187,7 +187,7 @@ impl ChatPane {
             ui,
             look,
             BACKLINKS,
-            "The assistant reads your notes and can't change them. What it reads goes to the server you name here.",
+            tr("The assistant reads your notes and can't change them. What it reads goes to the server you name here."),
         );
         ui.add_space(8.0);
         let id = if s.chat.connectors().is_empty() { "chat.setConnector" } else { "chat.addModel" };

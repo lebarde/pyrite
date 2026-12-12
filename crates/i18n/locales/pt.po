@@ -5975,3 +5975,37 @@ msgstr "Adicionar link externo"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Selecionar tudo"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Ainda não há marcadores: adicione pelo menu de uma nota ou pela paleta"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Sem títulos"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Sem correspondências"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Sem propriedades"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Ainda não há etiquetas: escreva #etiqueta numa nota"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Abra uma nota"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Escreva uma palavra para procurar"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} linha"
+msgstr[1] "{n} linhas"

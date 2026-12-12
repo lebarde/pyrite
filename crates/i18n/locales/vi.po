@@ -5863,3 +5863,36 @@ msgstr "Thêm liên kết ngoài"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Chọn tất cả"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Chưa có dấu trang: thêm từ menu của ghi chú hoặc bảng lệnh"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Không có tiêu đề"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Không có kết quả"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Không có thuộc tính"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Chưa có thẻ: viết #thẻ trong ghi chú"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Mở một ghi chú"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Nhập từ cần tìm"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} dòng"

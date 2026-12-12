@@ -5873,3 +5873,37 @@ msgstr "Legg til ekstern lenke"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Merk alt"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Ingen bokmerker ennå: legg til fra et notats meny eller paletten"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Ingen overskrifter"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Ingen treff"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Ingen egenskaper"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Ingen tagger ennå: skriv #tagg i et notat"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Åpne et notat"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Skriv et ord å søke etter"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} linje"
+msgstr[1] "{n} linjer"

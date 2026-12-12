@@ -5909,3 +5909,40 @@ msgstr "Cuir nasc seachtrach leis"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Roghnaigh gach rud"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Níl leabharmharcanna ann fós: cuir leis ó roghchlár nóta nó ón bpailéad"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Gan ceannteidil"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Gan torthaí"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Gan airíonna"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Níl clibeanna ann fós: scríobh #clib i nóta"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Oscail nóta"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Clóscríobh focal le cuardach"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} líne"
+msgstr[1] "{n} líne"
+msgstr[2] "{n} líne"
+msgstr[3] "{n} líne"
+msgstr[4] "{n} líne"

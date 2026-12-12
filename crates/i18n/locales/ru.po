@@ -5887,3 +5887,38 @@ msgstr "Добавить внешнюю ссылку"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Выделить всё"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Закладок пока нет: добавьте их из меню заметки или палитры"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Нет заголовков"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Нет совпадений"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Нет свойств"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Тегов пока нет: напишите #тег в заметке"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Откройте заметку"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Введите слово для поиска"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} строка"
+msgstr[1] "{n} строки"
+msgstr[2] "{n} строк"

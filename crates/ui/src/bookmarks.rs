@@ -112,14 +112,14 @@ fn landing(rows: &[(usize, Rect, bool)], y: f32, from: usize) -> Option<(usize, 
 impl BookmarksPane {
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
         if s.vault_root.is_none() {
-            hint(ui, look, EXPLORER, "Open a vault");
+            hint(ui, look, EXPLORER, tr("Open a vault"));
             return None;
         }
         let mut ask = new_group_button(ui, look, s);
         let list = s.run("bookmark.list", &json!({})).ok();
         let items = list.as_ref().and_then(|l| l.get("items")).and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
         if items.is_empty() {
-            hint(ui, look, EXPLORER, "No bookmarks yet: Bookmark in a note's menu or the palette");
+            hint(ui, look, EXPLORER, tr("No bookmarks yet: Bookmark in a note's menu or the palette"));
             return ask;
         }
         let rows = visible(items, &self.folded);

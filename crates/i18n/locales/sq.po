@@ -5878,3 +5878,37 @@ msgstr "Shto lidhje të jashtme"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Përzgjidhi të gjitha"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Ende pa faqerojtës: shtojini nga menyja e një shënimi ose nga paleta"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Pa tituj"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Asnjë përputhje"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Pa veti"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Ende pa etiketa: shkruani #etiketë në një shënim"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Hapni një shënim"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Shkruani një fjalë për të kërkuar"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} rresht"
+msgstr[1] "{n} rreshta"

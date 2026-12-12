@@ -5883,3 +5883,37 @@ msgstr "Magdagdag ng panlabas na link"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Piliin lahat"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Wala pang bookmark: magdagdag mula sa menu ng tala o sa palette"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Walang heading"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Walang tugma"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Walang property"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Wala pang tag: isulat ang #tag sa isang tala"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Magbukas ng tala"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Mag-type ng salitang hahanapin"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} linya"
+msgstr[1] "{n} linya"

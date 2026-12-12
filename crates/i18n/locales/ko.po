@@ -5854,3 +5854,36 @@ msgstr "외부 링크 추가"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "모두 선택"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "아직 북마크가 없습니다: 노트 메뉴나 팔레트에서 추가하세요"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "제목 없음"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "일치하는 항목 없음"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "속성 없음"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "아직 태그가 없습니다: 노트에 #태그를 쓰세요"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "노트를 여세요"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "찾을 단어를 입력하세요"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n}줄"

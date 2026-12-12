@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-12 | Eight texts of the panels were never translated (No matches, No headings, No properties, No tags yet, No bookmarks yet, Open a note, Type a word to look for, the search's count of lines), now in the 52 languages; what was typed among the commands and waits in the chat is no longer looked up as a text to translate; a test walks the window in French and fails on a text a catalog lacks (`pyrite_i18n::record_misses`) |
 | 2026-12-12 | The context menu opened from the keyboard reaches its submenus (going to a row of Paragraph, Format or Insert closed it); the editor's menu says Add link, Add external link and Select all in every language |
 | 2026-12-12 | On a phone, the palette's and the Quick Switcher's rows go up from their field, the best one nearest it (as the commands' at the right), and are as tall as a finger |
 | 2026-12-12 | Android: the drawer's Commands tab opens the commands at the bottom, over the keyboard, and closes the drawer that hid them (a phone's drawers never passed on the chat's asks: Commands, `/`, Escape); the Commands and Chat tabs as tall as a finger |

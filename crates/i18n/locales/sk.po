@@ -5885,3 +5885,38 @@ msgstr "Pridať externý odkaz"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Vybrať všetko"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Zatiaľ žiadne záložky: pridajte ich z ponuky poznámky alebo z palety"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Žiadne nadpisy"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Žiadne zhody"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Žiadne vlastnosti"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Zatiaľ žiadne štítky: napíšte #štítok do poznámky"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Otvorte poznámku"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Napíšte hľadané slovo"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} riadok"
+msgstr[1] "{n} riadky"
+msgstr[2] "{n} riadkov"

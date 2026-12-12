@@ -5885,3 +5885,38 @@ msgstr "Додати зовнішнє посилання"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Виділити все"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Закладок поки немає: додайте з меню нотатки або палітри"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Немає заголовків"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Немає збігів"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Немає властивостей"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Тегів поки немає: напишіть #тег у нотатці"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Відкрийте нотатку"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Введіть слово для пошуку"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} рядок"
+msgstr[1] "{n} рядки"
+msgstr[2] "{n} рядків"

@@ -5902,3 +5902,41 @@ msgstr "إضافة رابط خارجي"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "تحديد الكل"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "لا علامات بعد: ضع علامة من قائمة الملاحظة أو من لوحة الأوامر"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "لا عناوين"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "لا نتائج"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "لا خصائص"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "لا وسوم بعد: اكتب ‎#وسم في ملاحظة"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "افتح ملاحظة"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "اكتب كلمة للبحث عنها"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} سطر"
+msgstr[1] "{n} سطر"
+msgstr[2] "{n} سطران"
+msgstr[3] "{n} أسطر"
+msgstr[4] "{n} سطرًا"
+msgstr[5] "{n} سطر"

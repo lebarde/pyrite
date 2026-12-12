@@ -5872,3 +5872,38 @@ msgstr "הוספת קישור חיצוני"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "בחירת הכול"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "אין עדיין סימניות: הוסיפו מתפריט של פתק או מלוח הפקודות"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "אין כותרות"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "אין התאמות"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "אין מאפיינים"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "אין עדיין תגיות: כתבו ‎#תגית בפתק"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "פתחו פתק"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "הקלידו מילה לחיפוש"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "שורה {n}"
+msgstr[1] "{n} שורות"
+msgstr[2] "{n} שורות"

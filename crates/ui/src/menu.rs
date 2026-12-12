@@ -146,14 +146,21 @@ pub fn command_with(
     classes: &[&str],
 ) -> bool {
     let Some(spec) = s.registry().get(id) else { return false };
+    // A command's row: its label (or the caller's) in the user's language.
+    command_shown(ui, look, s, id, tr(label.unwrap_or(spec.label)), classes)
+}
+
+/// [`command_with`], its label `shown` already in the user's language (a heading's level
+/// filled in).
+pub fn command_shown(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str, shown: &str, classes: &[&str]) -> bool {
+    let Some(spec) = s.registry().get(id) else { return false };
     if !offered(s, spec) {
         return false;
     }
     let why = s.why_off(spec);
-    // A command's row: its label (or the caller's) in the user's language.
     let key = s.key_shown(spec);
     let keys = if key.is_empty() { String::new() } else { crate::bars::key_label(key) };
-    let resp = item(ui, look, spec.icon, tr(label.unwrap_or(spec.label)), &keys, classes, why.is_none());
+    let resp = item(ui, look, spec.icon, shown, &keys, classes, why.is_none());
     let clicked = resp.clicked();
     if let Some(why) = why {
         resp.on_hover_text(tr(why));
@@ -496,7 +503,7 @@ fn paragraph_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, sub: &mut Cho
     ui.separator();
     for level in 1..=6u8 {
         let label = pyrite_i18n::fill(tr("Heading {level}"), &[("level", &level)]);
-        if command(ui, look, s, "format.heading", Some(&label)) {
+        if command_shown(ui, look, s, "format.heading", &label, &[]) {
             *sub = Some(("format.heading", json!({"level": level})));
         }
     }

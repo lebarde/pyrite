@@ -5894,3 +5894,39 @@ msgstr "Dodaj zunanjo povezavo"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Izberi vse"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Zaznamkov še ni: dodajte jih iz menija zapiska ali palete"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Ni naslovov"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Ni zadetkov"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Ni lastnosti"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Oznak še ni: v zapisek napišite #oznaka"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Odprite zapisek"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Vnesite iskano besedo"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} vrstica"
+msgstr[1] "{n} vrstici"
+msgstr[2] "{n} vrstice"
+msgstr[3] "{n} vrstic"

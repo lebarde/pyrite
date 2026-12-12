@@ -5916,3 +5916,41 @@ msgstr "Ychwanegu dolen allanol"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Dewis y cyfan"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Dim nodau tudalen eto: ychwanegwch o ddewislen nodyn neu'r palet"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "Dim penawdau"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Dim canlyniadau"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "Dim priodweddau"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Dim tagiau eto: ysgrifennwch #tag mewn nodyn"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Agorwch nodyn"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Teipiwch air i chwilio amdano"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} llinell"
+msgstr[1] "{n} llinell"
+msgstr[2] "{n} llinell"
+msgstr[3] "{n} llinell"
+msgstr[4] "{n} llinell"
+msgstr[5] "{n} llinell"

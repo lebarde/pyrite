@@ -5880,3 +5880,37 @@ msgstr "Afegeix un enllaç extern"
 #: crates/ui/src/menu.rs
 msgid "Select all"
 msgstr "Selecciona-ho tot"
+
+#: crates/ui/src/bookmarks.rs
+msgid "No bookmarks yet: Bookmark in a note's menu or the palette"
+msgstr "Encara no hi ha marcadors: afegiu-ne des del menú d'una nota o la paleta"
+
+#: crates/ui/src/panels.rs
+msgid "No headings"
+msgstr "No hi ha encapçalaments"
+
+#: crates/ui/src/panels.rs
+msgid "No matches"
+msgstr "Cap coincidència"
+
+#: crates/ui/src/panels.rs
+msgid "No properties"
+msgstr "No hi ha propietats"
+
+#: crates/ui/src/panels.rs
+msgid "No tags yet: write #tag in a note"
+msgstr "Encara no hi ha etiquetes: escriviu #etiqueta en una nota"
+
+#: crates/ui/src/panels.rs
+msgid "Open a note"
+msgstr "Obriu una nota"
+
+#: crates/ui/src/panels.rs
+msgid "Type a word to look for"
+msgstr "Escriviu una paraula per cercar"
+
+#: crates/ui/src/panels.rs
+msgid "{n} line"
+msgid_plural "{n} lines"
+msgstr[0] "{n} línia"
+msgstr[1] "{n} línies"

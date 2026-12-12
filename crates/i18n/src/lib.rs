@@ -16,7 +16,8 @@
 
 #![warn(missing_docs)]
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
+use std::collections::BTreeSet;
 use std::collections::HashMap;
 use std::fmt::Display;
 use std::sync::OnceLock;
@@ -339,6 +340,34 @@ pub fn detect(locale: &str) -> Option<Lang> {
 
 thread_local! {
     static CURRENT: Cell<Lang> = const { Cell::new(Lang::En) };
+    /// The texts asked for that the language's catalog lacks, while [`record_misses`] keeps
+    /// them (a test's walk through the window).
+    static MISSED: RefCell<Option<BTreeSet<String>>> = const { RefCell::new(None) };
+}
+
+/// Keep, on this thread, the texts asked for in a language whose catalog lacks them: a test
+/// walks the window in that language and reads them with [`misses`]. The gate (`cargo xtask
+/// i18n`) sees only the texts written as `tr("…")`; this sees those that reach `tr` from a
+/// list or a description too.
+pub fn record_misses() {
+    MISSED.with(|m| *m.borrow_mut() = Some(BTreeSet::new()));
+}
+
+/// The texts missed since [`record_misses`].
+pub fn misses() -> BTreeSet<String> {
+    MISSED.with(|m| m.borrow().clone().unwrap_or_default())
+}
+
+/// A text the catalog of `l` lacks, kept while recording (English has no catalog to lack).
+fn missed(l: Lang, ctx: Option<&str>, en: &str) {
+    if l == Lang::En || en.is_empty() {
+        return;
+    }
+    MISSED.with(|m| {
+        if let Some(set) = m.borrow_mut().as_mut() {
+            set.insert(key(ctx, en));
+        }
+    });
 }
 
 /// The language of this thread's text from now on.
@@ -522,12 +551,20 @@ pub fn tr_in(l: Lang, ctx: Option<&str>, en: &str) -> Option<&'static str> {
 
 /// `en` in this thread's language (itself when untranslated).
 pub fn tr(en: &str) -> &str {
-    tr_in(language(), None, en).unwrap_or(en)
+    let l = language();
+    tr_in(l, None, en).unwrap_or_else(|| {
+        missed(l, None, en);
+        en
+    })
 }
 
 /// `en` in context `ctx` (the same English, another meaning), in this thread's language.
 pub fn trc<'a>(ctx: &str, en: &'a str) -> &'a str {
-    tr_in(language(), Some(ctx), en).unwrap_or(en)
+    let l = language();
+    tr_in(l, Some(ctx), en).unwrap_or_else(|| {
+        missed(l, Some(ctx), en);
+        en
+    })
 }
 
 /// A text with a count, in this thread's language: `one` and `other` are the English forms
@@ -537,6 +574,7 @@ pub fn trn<'a>(one: &'a str, other: &'a str, n: u64) -> &'a str {
     if let Some(s) = catalog(l).and_then(|c| c.get(None, one, l.plural(n))) {
         return s;
     }
+    missed(l, None, one);
     if n == 1 { one } else { other }
 }
 
@@ -596,6 +634,22 @@ msgstr[x] "junk"
 msgid "Delete {name}?"
 msgstr "Supprimer {name} ?"
 "#;
+
+    /// While recording, a text a language lacks is kept (in its context), one it has isn't,
+    /// and English lacks nothing.
+    #[test]
+    fn the_texts_a_language_lacks_are_kept_while_recording() {
+        set_language(Lang::Fr);
+        let _ = tr("Not kept: not recording yet");
+        record_misses();
+        let _ = tr("Open");
+        let _ = tr("A text no catalog has");
+        let _ = trc("key", "F4");
+        set_language(Lang::En);
+        let _ = tr("Another text no catalog has");
+        let kept = misses();
+        assert_eq!(kept.into_iter().collect::<Vec<_>>(), ["A text no catalog has", "key\u{4}F4"]);
+    }
 
     #[test]
     fn a_catalog_reads_entries_contexts_plurals_and_continuations() {

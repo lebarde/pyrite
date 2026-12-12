@@ -211,134 +211,12 @@ impl MapView {
             self.picture = None;
             (self.center, self.zoom) = opening(pins, start, rect.size(), min_zoom);
         }
-        // Moved by dragging; zoomed by the wheel or a pinch, around the pointer.
-        let scale = |z: f64| TILE * 2f64.powf(z);
-        if resp.dragged() {
-            let d = resp.drag_delta();
-            let s = scale(self.zoom);
-            self.center.0 -= f64::from(d.x) / s;
-            self.center.1 -= f64::from(d.y) / s;
-        }
-        if resp.hovered() {
-            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
-            let step = f64::from(scroll) / 200.0 + f64::from(pinch).log2();
-            if step != 0.0 {
-                let around = resp.hover_pos().unwrap_or(rect.center());
-                self.zoom_by(step, around, rect, min_zoom);
-            }
-        }
-        if resp.double_clicked() {
-            self.zoom_by(1.0, resp.interact_pointer_pos().unwrap_or(rect.center()), rect, min_zoom);
-        }
-        self.zoom = self.zoom.clamp(min_zoom, MAX_ZOOM);
-        let s = scale(self.zoom);
-        let half_h = f64::from(rect.height()) / 2.0 / s;
-        self.center.0 = self.center.0.clamp(0.0, 1.0);
-        self.center.1 = if half_h >= 0.5 { 0.5 } else { self.center.1.clamp(half_h, 1.0 - half_h) };
-        let to_screen = |w: World| {
-            pos2(
-                rect.center().x + ((w.0 - self.center.0) * s) as f32,
-                rect.center().y + ((w.1 - self.center.1) * s) as f32,
-            )
-        };
-
+        self.steer(ui, &resp, rect, min_zoom);
         let sea = look.style(&[crate::bases::BASE, Node::new("map")]);
-        let land = look.style(&[crate::bases::BASE, Node::new("map"), Node::new("land")]);
         let painter = ui.painter_at(rect);
-        painter.rect_filled(rect, 0.0, tint(sea.background, &sea));
-        let colors = [tint(sea.background, &sea), tint(land.background, &land), tint(land.border_color.top, &land)];
-        let settled = !resp.dragged() && !ui.input(|i| i.pointer.any_down() || i.smooth_scroll_delta != Vec2::ZERO);
-        let stale = self.picture.as_ref().is_none_or(|p| {
-            p.center != self.center || p.zoom != self.zoom || p.size != rect.size() || p.colors != colors
-        });
-        if stale && settled {
-            let ppp = ui.ctx().pixels_per_point();
-            self.picture =
-                paint_land(ui.ctx(), rect.size(), ppp, self.center, self.zoom, colors, land.border_width.top)
-                    .or(self.picture.take());
-        }
-        if let Some(p) = &self.picture {
-            // The picture where its corners are now (moved or zoomed since it was painted).
-            let ps = scale(p.zoom);
-            let corner = |dx: f32, dy: f32| {
-                let w = (p.center.0 + f64::from(dx) / ps, p.center.1 + f64::from(dy) / ps);
-                to_screen(w)
-            };
-            let r =
-                Rect::from_min_max(corner(-p.size.x / 2.0, -p.size.y / 2.0), corner(p.size.x / 2.0, p.size.y / 2.0));
-            painter.image(p.texture.id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-            if stale {
-                ui.ctx().request_repaint();
-            }
-        }
-
-        // Names: the pins' first, then the countries', then the towns', none over another.
-        let mut taken: Vec<Rect> = Vec::new();
-        let marker = look.style(&[crate::bases::BASE, Node::new("map"), Node::new("marker")]);
-        let marker_hover = look.style(&[
-            crate::bases::BASE,
-            Node::new("map"),
-            Node::new("marker").state(pyrite_engine::style::State::HOVER),
-        ]);
-        let pointer = resp.hover_pos();
-        let mut hovered = None;
-        for (i, pin) in pins.iter().enumerate() {
-            let p = to_screen(pin.at);
-            if rect.expand(PIN).contains(p) && pointer.is_some_and(|q| q.distance(p) <= PIN + 3.0) {
-                hovered = Some(i);
-            }
-        }
-        // Every pin's room first: a name never covers a pin.
-        let seen: Vec<(usize, Pos2)> = pins
-            .iter()
-            .enumerate()
-            .map(|(i, pin)| (i, to_screen(pin.at)))
-            .filter(|(_, p)| rect.expand(PIN).contains(*p))
-            .collect();
-        taken.extend(seen.iter().map(|(_, p)| Rect::from_center_size(*p, Vec2::splat(PIN * 2.0))));
-        self.shown = seen.iter().filter_map(|(i, p)| Some((pins.get(*i)?.path.to_string(), *p))).collect();
-        for &(i, p) in &seen {
-            let st = if hovered == Some(i) { &marker_hover } else { &marker };
-            let edge = Stroke::new(st.border_width.top.max(1.0), tint(st.border_color.top, st));
-            painter.circle(p, PIN, tint(st.background, st), edge);
-        }
-        for &(i, p) in &seen {
-            let st = if hovered == Some(i) { &marker_hover } else { &marker };
-            let name = pins.get(i).map_or("", |pin| pin.name);
-            if let Some(r) = place_name(&painter, look, st, name, pos2(p.x + PIN + 3.0, p.y), &taken, rect) {
-                taken.push(r);
-            }
-        }
-        if let Some(m) = map() {
-            for c in &m.countries {
-                if self.zoom + 1.5 < f64::from(c.min_label) {
-                    continue;
-                }
-                let p = to_screen(c.label);
-                if rect.contains(p) {
-                    let name = name_of(c);
-                    if let Some(r) = place_name_centered(&painter, look, &sea, name, p, &taken, rect) {
-                        taken.push(r);
-                    }
-                }
-            }
-            let ranks = (self.zoom * 1.6 - 1.5).max(0.0);
-            for t in m.towns.iter().filter(|t| f64::from(t.rank) <= ranks) {
-                let p = to_screen(t.at);
-                if !rect.contains(p) {
-                    continue;
-                }
-                let dot = Rect::from_center_size(p, Vec2::splat(4.0));
-                if taken.iter().any(|r| r.intersects(dot)) {
-                    continue;
-                }
-                if let Some(r) = place_name(&painter, look, &sea, &t.name, pos2(p.x + 4.0, p.y), &taken, rect) {
-                    painter.circle_filled(p, 2.0, tint(sea.color, &sea));
-                    taken.push(r);
-                    taken.push(dot);
-                }
-            }
-        }
+        self.paint_land(ui, look, &resp, &painter, &sea);
+        let (mut taken, hovered) = self.paint_pins(look, &painter, rect, pins, resp.hover_pos());
+        self.paint_places(look, &painter, &sea, rect, &mut taken);
         if let Some(pin) = hovered.and_then(|i| pins.get(i)) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
             if resp.clicked() {
@@ -367,6 +245,166 @@ impl MapView {
             );
         }
         self.buttons(ui, look, rect, min_zoom);
+    }
+
+    /// Points per world unit at the zoom shown.
+    fn scale(&self) -> f64 {
+        TILE * 2f64.powf(self.zoom)
+    }
+
+    /// Where `w` shows in `rect`, at the center and zoom shown.
+    fn to_screen(&self, rect: Rect, w: World) -> Pos2 {
+        let s = self.scale();
+        pos2(rect.center().x + ((w.0 - self.center.0) * s) as f32, rect.center().y + ((w.1 - self.center.1) * s) as f32)
+    }
+
+    /// Moved by dragging; zoomed by the wheel, a pinch or a double click, around the pointer;
+    /// kept within the world.
+    fn steer(&mut self, ui: &egui::Ui, resp: &egui::Response, rect: Rect, min_zoom: f64) {
+        if resp.dragged() {
+            let d = resp.drag_delta();
+            let s = self.scale();
+            self.center.0 -= f64::from(d.x) / s;
+            self.center.1 -= f64::from(d.y) / s;
+        }
+        if resp.hovered() {
+            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
+            let step = f64::from(scroll) / 200.0 + f64::from(pinch).log2();
+            if step != 0.0 {
+                let around = resp.hover_pos().unwrap_or(rect.center());
+                self.zoom_by(step, around, rect, min_zoom);
+            }
+        }
+        if resp.double_clicked() {
+            self.zoom_by(1.0, resp.interact_pointer_pos().unwrap_or(rect.center()), rect, min_zoom);
+        }
+        self.zoom = self.zoom.clamp(min_zoom, MAX_ZOOM);
+        let half_h = f64::from(rect.height()) / 2.0 / self.scale();
+        self.center.0 = self.center.0.clamp(0.0, 1.0);
+        self.center.1 = if half_h >= 0.5 { 0.5 } else { self.center.1.clamp(half_h, 1.0 - half_h) };
+    }
+
+    /// The sea, then the land: a picture painted again once the map is still, shown meanwhile
+    /// where its corners are now.
+    fn paint_land(
+        &mut self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        resp: &egui::Response,
+        painter: &egui::Painter,
+        sea: &ComputedStyle,
+    ) {
+        let rect = resp.rect;
+        let land = look.style(&[crate::bases::BASE, Node::new("map"), Node::new("land")]);
+        painter.rect_filled(rect, 0.0, tint(sea.background, sea));
+        let colors = [tint(sea.background, sea), tint(land.background, &land), tint(land.border_color.top, &land)];
+        let settled = !resp.dragged() && !ui.input(|i| i.pointer.any_down() || i.smooth_scroll_delta != Vec2::ZERO);
+        let stale = self.picture.as_ref().is_none_or(|p| {
+            p.center != self.center || p.zoom != self.zoom || p.size != rect.size() || p.colors != colors
+        });
+        if stale && settled {
+            let ppp = ui.ctx().pixels_per_point();
+            self.picture =
+                paint_land(ui.ctx(), rect.size(), ppp, self.center, self.zoom, colors, land.border_width.top)
+                    .or(self.picture.take());
+        }
+        let Some(p) = &self.picture else { return };
+        let ps = TILE * 2f64.powf(p.zoom);
+        let corner = |dx: f32, dy: f32| {
+            let w = (p.center.0 + f64::from(dx) / ps, p.center.1 + f64::from(dy) / ps);
+            self.to_screen(rect, w)
+        };
+        let r = Rect::from_min_max(corner(-p.size.x / 2.0, -p.size.y / 2.0), corner(p.size.x / 2.0, p.size.y / 2.0));
+        painter.image(p.texture.id(), r, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
+        if stale {
+            ui.ctx().request_repaint();
+        }
+    }
+
+    /// The pins in view and their names, a name never over a pin: the room they take, and the
+    /// pin under the `pointer`.
+    fn paint_pins(
+        &mut self,
+        look: &mut Look,
+        painter: &egui::Painter,
+        rect: Rect,
+        pins: &[Pin<'_>],
+        pointer: Option<Pos2>,
+    ) -> (Vec<Rect>, Option<usize>) {
+        let marker = look.style(&[crate::bases::BASE, Node::new("map"), Node::new("marker")]);
+        let marker_hover = look.style(&[
+            crate::bases::BASE,
+            Node::new("map"),
+            Node::new("marker").state(pyrite_engine::style::State::HOVER),
+        ]);
+        let seen: Vec<(usize, Pos2)> = pins
+            .iter()
+            .enumerate()
+            .map(|(i, pin)| (i, self.to_screen(rect, pin.at)))
+            .filter(|(_, p)| rect.expand(PIN).contains(*p))
+            .collect();
+        let hovered = pins.iter().enumerate().fold(None, |found, (i, pin)| {
+            let p = self.to_screen(rect, pin.at);
+            let over = rect.expand(PIN).contains(p) && pointer.is_some_and(|q| q.distance(p) <= PIN + 3.0);
+            if over { Some(i) } else { found }
+        });
+        // Every pin's room first: a name never covers a pin.
+        let mut taken: Vec<Rect> =
+            seen.iter().map(|(_, p)| Rect::from_center_size(*p, Vec2::splat(PIN * 2.0))).collect();
+        self.shown = seen.iter().filter_map(|(i, p)| Some((pins.get(*i)?.path.to_string(), *p))).collect();
+        for &(i, p) in &seen {
+            let st = if hovered == Some(i) { &marker_hover } else { &marker };
+            let edge = Stroke::new(st.border_width.top.max(1.0), tint(st.border_color.top, st));
+            painter.circle(p, PIN, tint(st.background, st), edge);
+        }
+        for &(i, p) in &seen {
+            let st = if hovered == Some(i) { &marker_hover } else { &marker };
+            let name = pins.get(i).map_or("", |pin| pin.name);
+            if let Some(r) = place_name(painter, look, st, name, pos2(p.x + PIN + 3.0, p.y), &taken, rect) {
+                taken.push(r);
+            }
+        }
+        (taken, hovered)
+    }
+
+    /// The countries' names, then the towns' (more as the map zooms in), where `taken` leaves
+    /// room.
+    fn paint_places(
+        &self,
+        look: &mut Look,
+        painter: &egui::Painter,
+        sea: &ComputedStyle,
+        rect: Rect,
+        taken: &mut Vec<Rect>,
+    ) {
+        let Some(m) = map() else { return };
+        for c in &m.countries {
+            if self.zoom + 1.5 < f64::from(c.min_label) {
+                continue;
+            }
+            let p = self.to_screen(rect, c.label);
+            if rect.contains(p)
+                && let Some(r) = place_name_centered(painter, look, sea, name_of(c), p, taken, rect)
+            {
+                taken.push(r);
+            }
+        }
+        let ranks = (self.zoom * 1.6 - 1.5).max(0.0);
+        for t in m.towns.iter().filter(|t| f64::from(t.rank) <= ranks) {
+            let p = self.to_screen(rect, t.at);
+            if !rect.contains(p) {
+                continue;
+            }
+            let dot = Rect::from_center_size(p, Vec2::splat(4.0));
+            if taken.iter().any(|r| r.intersects(dot)) {
+                continue;
+            }
+            if let Some(r) = place_name(painter, look, sea, &t.name, pos2(p.x + 4.0, p.y), taken, rect) {
+                painter.circle_filled(p, 2.0, tint(sea.color, sea));
+                taken.push(r);
+                taken.push(dot);
+            }
+        }
     }
 
     /// Where the pins in view were at the last frame, and the zoom (tests).

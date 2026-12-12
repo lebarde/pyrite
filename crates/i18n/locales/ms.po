@@ -5853,3 +5853,15 @@ msgstr "{m} min {s} saat"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Menunggu model…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Tambah pautan"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Tambah pautan luaran"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Pilih semua"

@@ -5866,3 +5866,15 @@ msgstr "{m} mín {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Bíður eftir líkaninu…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Bæta við tengli"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Bæta við ytri tengli"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Velja allt"

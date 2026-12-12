@@ -5890,3 +5890,15 @@ msgstr "{m} د {s} ث"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "في انتظار النموذج…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "إضافة رابط"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "إضافة رابط خارجي"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "تحديد الكل"

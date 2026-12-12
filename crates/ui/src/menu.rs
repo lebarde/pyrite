@@ -357,170 +357,173 @@ pub fn show<R>(popup: egui::Popup<'_>, content: impl FnOnce(&mut egui::Ui) -> R)
     Some(shown.inner)
 }
 
+/// A command a menu chose, with its parameters.
+type Chosen = Option<(&'static str, serde_json::Value)>;
+
+/// A row per command of `list` (its id and label), none of them with parameters: the one
+/// clicked goes to `chosen`.
+fn command_rows(ui: &mut egui::Ui, look: &mut Look, s: &Session, list: &[(&'static str, &str)], chosen: &mut Chosen) {
+    for &(id, label) in list {
+        if command(ui, look, s, id, Some(label)) {
+            *chosen = Some((id, serde_json::json!({})));
+        }
+    }
+}
+
+/// A command that destroys (red), alone on its row.
+fn danger(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &'static str, label: &str, chosen: &mut Chosen) {
+    if command_with(ui, look, s, id, Some(label), &["danger"]) {
+        *chosen = Some((id, serde_json::json!({})));
+    }
+}
+
 /// The editor's context menu (a right click in the note), like Obsidian's: links, a table's
-/// rows and columns, then the Format, Paragraph and Insert submenus, then the clipboard. The command chosen, with its
-/// parameters.
+/// rows and columns, then the Format, Paragraph and Insert submenus, then the clipboard. The
+/// command chosen, with its parameters.
 pub fn editor(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<(&'static str, serde_json::Value)> {
     use serde_json::json;
-    let mut ask: Option<(&'static str, serde_json::Value)> = None;
-    let mut row = |ui: &mut egui::Ui, look: &mut Look, id: &'static str, label: &str, params: serde_json::Value| {
-        if command(ui, look, s, id, Some(label)) {
-            ask = Some((id, params));
-        }
-    };
+    let mut ask: Chosen = None;
     // A word of a link selected (a long touch on it): the link's rows come first instead.
     let on_link = pyrite_engine::cmd::links::link_here(s, s.tab.sel.focus).is_some();
     let selected = !s.tab.sel.is_collapsed() && !on_link;
     if selected {
-        row(ui, look, "link.insertWikilink", "Add link", json!({}));
-        row(ui, look, "link.insertMarkdownLink", "Add external link", json!({}));
+        command_rows(
+            ui,
+            look,
+            s,
+            &[("link.insertWikilink", "Add link"), ("link.insertMarkdownLink", "Add external link")],
+            &mut ask,
+        );
         ui.separator();
     }
     // A right click on a picture put the caret on its line.
     if pyrite_engine::cmd::pictures::caret_has_picture(s) {
-        row(ui, look, "embed.copyImage", "Copy picture", json!({}));
-        row(ui, look, "embed.lightbox", "View full screen", json!({}));
+        command_rows(
+            ui,
+            look,
+            s,
+            &[("embed.copyImage", "Copy picture"), ("embed.lightbox", "View full screen")],
+            &mut ask,
+        );
         ui.separator();
     }
-    row(ui, look, "link.copyBlockLink", "Copy link to block", json!({}));
-    row(ui, look, "link.copyHeadingLink", "Copy link to heading", json!({}));
+    command_rows(
+        ui,
+        look,
+        s,
+        &[("link.copyBlockLink", "Copy link to block"), ("link.copyHeadingLink", "Copy link to heading")],
+        &mut ask,
+    );
     if s.registry().get("link.renameHeading").is_some_and(|c| (c.enabled)(s).is_none()) {
-        row(ui, look, "link.renameHeading", "Rename heading…", json!({}));
+        command_rows(ui, look, s, &[("link.renameHeading", "Rename heading…")], &mut ask);
     }
     ui.separator();
-    let mut sub: Option<(&'static str, serde_json::Value)> = None;
+    let mut sub: Chosen = None;
     // In a table (a right click there puts the caret in the cell under the pointer): its rows,
     // its columns, as in Obsidian and word processors.
-    let in_table = s.registry().get("table.nextCell").is_some_and(|c| (c.enabled)(s).is_none());
-    if in_table {
-        submenu(ui, look, "table", tr("Row"), |ui, look| {
-            for (id, label) in [
-                ("table.insertRowAbove", "Insert row above"),
-                ("table.insertRowBelow", "Insert row below"),
-                ("table.moveRowUp", "Move row up"),
-                ("table.moveRowDown", "Move row down"),
-            ] {
-                if command(ui, look, s, id, Some(label)) {
-                    sub = Some((id, json!({})));
-                }
-            }
-            ui.separator();
-            if command_with(ui, look, s, "table.deleteRow", Some("Delete row"), &["danger"]) {
-                sub = Some(("table.deleteRow", json!({})));
-            }
-        });
-        submenu(ui, look, "table", tr("Column"), |ui, look| {
-            for (id, label) in [
-                ("table.insertColumnLeft", "Insert column left"),
-                ("table.insertColumnRight", "Insert column right"),
-                ("table.moveColumnLeft", "Move column left"),
-                ("table.moveColumnRight", "Move column right"),
-            ] {
-                if command(ui, look, s, id, Some(label)) {
-                    sub = Some((id, json!({})));
-                }
-            }
-            ui.separator();
-            for (align, label) in [("left", "Align left"), ("center", "Align center"), ("right", "Align right")] {
-                if command(ui, look, s, "table.alignColumn", Some(label)) {
-                    sub = Some(("table.alignColumn", json!({"align": align})));
-                }
-            }
-            ui.separator();
-            if command_with(ui, look, s, "table.deleteColumn", Some("Delete column"), &["danger"]) {
-                sub = Some(("table.deleteColumn", json!({})));
-            }
-        });
-        if command_with(ui, look, s, "table.delete", Some("Delete table"), &["danger"]) {
-            sub = Some(("table.delete", json!({})));
-        }
+    if s.registry().get("table.nextCell").is_some_and(|c| (c.enabled)(s).is_none()) {
+        table_menus(ui, look, s, &mut sub);
         ui.separator();
     }
     submenu(ui, look, "type", tr("Format"), |ui, look| {
-        for (id, label) in [
+        let format = [
             ("format.bold", "Bold"),
             ("format.italic", "Italic"),
             ("format.strikethrough", "Strikethrough"),
             ("format.highlight", "Highlight"),
             ("format.code", "Code"),
-        ] {
-            if command(ui, look, s, id, Some(label)) {
-                sub = Some((id, json!({})));
-            }
-        }
+        ];
+        command_rows(ui, look, s, &format, &mut sub);
     });
-    submenu(ui, look, "heading", tr("Paragraph"), |ui, look| {
-        for (id, label) in [
-            ("format.bulletList", "Bullet list"),
-            ("format.numberedList", "Numbered list"),
-            ("format.taskList", "Task list"),
-        ] {
-            if command(ui, look, s, id, Some(label)) {
-                sub = Some((id, json!({})));
-            }
-        }
-        ui.separator();
-        for level in 1..=6u8 {
-            if command(
-                ui,
-                look,
-                s,
-                "format.heading",
-                Some(&pyrite_i18n::fill(tr("Heading {level}"), &[("level", &level)])),
-            ) {
-                sub = Some(("format.heading", json!({"level": level})));
-            }
-        }
-        if command(ui, look, s, "format.heading", Some("Body")) {
-            sub = Some(("format.heading", json!({"level": 0})));
-        }
-        ui.separator();
-        if command(ui, look, s, "format.blockquote", Some("Quote")) {
-            sub = Some(("format.blockquote", json!({})));
-        }
-    });
-    submenu(ui, look, "new", tr("Insert"), |ui, look| {
-        for (id, label) in [
-            ("link.insertWikilink", "Internal link"),
-            ("link.insertEmbed", "Embed"),
-            ("format.codeBlock", "Code block"),
-        ] {
-            if command(ui, look, s, id, Some(label)) {
-                sub = Some((id, json!({})));
-            }
-        }
-        if command(ui, look, s, "table.insert", Some("Table…")) {
-            sub = Some(("table.insert", json!({})));
-        }
-        submenu(ui, look, "diagram", tr("Diagram"), |ui, look| {
-            for (label, kind) in crate::bars::DIAGRAMS {
-                if command(ui, look, s, "diagram.insert", Some(label)) {
-                    sub = Some(("diagram.insert", json!({"kind": kind})));
-                }
-            }
-        });
-        if command(ui, look, s, "tools.insertTemplate", Some("Template…")) {
-            sub = Some(("tools.insertTemplate", json!({})));
-        }
-    });
+    submenu(ui, look, "heading", tr("Paragraph"), |ui, look| paragraph_menu(ui, look, s, &mut sub));
+    submenu(ui, look, "new", tr("Insert"), |ui, look| insert_menu(ui, look, s, &mut sub));
     ui.separator();
-    let mut row = |ui: &mut egui::Ui, look: &mut Look, id: &'static str, label: &str| {
-        if command(ui, look, s, id, Some(label)) {
-            ask = Some((id, json!({})));
-        }
-    };
     if selected {
-        row(ui, look, "edit.cut", "Cut");
-        row(ui, look, "edit.copy", "Copy");
+        command_rows(ui, look, s, &[("edit.cut", "Cut"), ("edit.copy", "Copy")], &mut ask);
     }
     // Paste is always offered: it reads the system clipboard, which the session can't see.
     let paste = item(ui, look, "paste", tr("Paste"), &crate::bars::key_label("Mod+V"), &[], true).clicked();
-    row(ui, look, "select.all", "Select all");
+    command_rows(ui, look, s, &[("select.all", "Select all")], &mut ask);
     let ask = sub.or(ask).or(paste.then(|| ("edit.paste", json!({}))));
     if ask.is_some() {
         ui.close();
     }
     ask
+}
+
+/// A table's Row and Column submenus, then Delete table.
+fn table_menus(ui: &mut egui::Ui, look: &mut Look, s: &Session, sub: &mut Chosen) {
+    submenu(ui, look, "table", tr("Row"), |ui, look| {
+        let row = [
+            ("table.insertRowAbove", "Insert row above"),
+            ("table.insertRowBelow", "Insert row below"),
+            ("table.moveRowUp", "Move row up"),
+            ("table.moveRowDown", "Move row down"),
+        ];
+        command_rows(ui, look, s, &row, sub);
+        ui.separator();
+        danger(ui, look, s, "table.deleteRow", "Delete row", sub);
+    });
+    submenu(ui, look, "table", tr("Column"), |ui, look| {
+        let column = [
+            ("table.insertColumnLeft", "Insert column left"),
+            ("table.insertColumnRight", "Insert column right"),
+            ("table.moveColumnLeft", "Move column left"),
+            ("table.moveColumnRight", "Move column right"),
+        ];
+        command_rows(ui, look, s, &column, sub);
+        ui.separator();
+        for (align, label) in [("left", "Align left"), ("center", "Align center"), ("right", "Align right")] {
+            if command(ui, look, s, "table.alignColumn", Some(label)) {
+                *sub = Some(("table.alignColumn", serde_json::json!({"align": align})));
+            }
+        }
+        ui.separator();
+        danger(ui, look, s, "table.deleteColumn", "Delete column", sub);
+    });
+    danger(ui, look, s, "table.delete", "Delete table", sub);
+}
+
+/// The lists, the headings (and Body), the quote.
+fn paragraph_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, sub: &mut Chosen) {
+    use serde_json::json;
+    let lists = [
+        ("format.bulletList", "Bullet list"),
+        ("format.numberedList", "Numbered list"),
+        ("format.taskList", "Task list"),
+    ];
+    command_rows(ui, look, s, &lists, sub);
+    ui.separator();
+    for level in 1..=6u8 {
+        let label = pyrite_i18n::fill(tr("Heading {level}"), &[("level", &level)]);
+        if command(ui, look, s, "format.heading", Some(&label)) {
+            *sub = Some(("format.heading", json!({"level": level})));
+        }
+    }
+    if command(ui, look, s, "format.heading", Some("Body")) {
+        *sub = Some(("format.heading", json!({"level": 0})));
+    }
+    ui.separator();
+    command_rows(ui, look, s, &[("format.blockquote", "Quote")], sub);
+}
+
+/// Links, embeds, code, a table, a diagram (its kinds in a submenu), a template.
+fn insert_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, sub: &mut Chosen) {
+    let insert = [
+        ("link.insertWikilink", "Internal link"),
+        ("link.insertEmbed", "Embed"),
+        ("format.codeBlock", "Code block"),
+        ("table.insert", "Table…"),
+    ];
+    command_rows(ui, look, s, &insert, sub);
+    submenu(ui, look, "diagram", tr("Diagram"), |ui, look| {
+        for (label, kind) in crate::bars::DIAGRAMS {
+            if command(ui, look, s, "diagram.insert", Some(label)) {
+                *sub = Some(("diagram.insert", serde_json::json!({"kind": kind})));
+            }
+        }
+    });
+    command_rows(ui, look, s, &[("tools.insertTemplate", "Template…")], sub);
 }
 
 /// What a note's menu asks for.

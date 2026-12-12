@@ -5851,3 +5851,15 @@ msgstr "{m} phút {s} giây"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Đang chờ mô hình…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Thêm liên kết"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Thêm liên kết ngoài"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Chọn tất cả"

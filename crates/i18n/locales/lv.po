@@ -5874,3 +5874,15 @@ msgstr "{m} min {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Gaida modeli…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Pievienot saiti"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Pievienot ārēju saiti"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Atlasīt visu"

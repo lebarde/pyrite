@@ -5873,3 +5873,15 @@ msgstr "{m} хв {s} с"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Очікування моделі…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Додати посилання"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Додати зовнішнє посилання"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Виділити все"

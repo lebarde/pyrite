@@ -5872,3 +5872,15 @@ msgstr "{m} min {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Čeká se na model…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Přidat odkaz"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Přidat externí odkaz"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Vybrat vše"

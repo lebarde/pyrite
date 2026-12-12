@@ -5865,3 +5865,15 @@ msgstr "{m} min {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Agardando polo modelo…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Engadir ligazón"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Engadir ligazón externa"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Seleccionar todo"

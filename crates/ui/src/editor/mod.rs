@@ -1294,24 +1294,28 @@ impl Editor {
         }
         let Some(p) = self.caret_menu.at else { return };
         let ctx = ui.ctx().clone();
-        let area =
-            egui::Area::new(ui.id().with("caret-menu")).order(egui::Order::Foreground).fixed_pos(p).show(&ctx, |ui| {
-                egui::Frame::menu(ui.style())
-                    .show(ui, |ui| {
-                        let link = link_rows(ui, look, s);
-                        let row = crate::menu::editor(ui, look, s);
-                        link.or(row.map(|(id, params)| Action::Run(id, params)))
-                    })
-                    .inner
-            });
-        if let Some(action) = area.inner {
+        // A menu of egui's, as the right click's, so that its submenus are a menu's (in a plain
+        // area, the pointer going to a submenu's row closed it).
+        let id = ui.id().with("caret-menu");
+        let popup = egui::Popup::new(id, ctx.clone(), egui::PopupAnchor::Position(p), ui.layer_id())
+            .kind(egui::PopupKind::Menu)
+            .open(true)
+            .close_behavior(egui::PopupCloseBehavior::IgnoreClicks);
+        let Some(shown) = popup.show(|ui| {
+            let link = link_rows(ui, look, s);
+            let row = crate::menu::editor(ui, look, s);
+            link.or(row.map(|(id, params)| Action::Run(id, params)))
+        }) else {
+            return;
+        };
+        if let Some(action) = shown.inner {
             *asked = Some(action);
             self.caret_menu.at = None;
             return;
         }
         // A click let go elsewhere (a submenu's row answers above, on that same frame).
         let elsewhere = ctx.input(|i| {
-            i.pointer.any_released() && i.pointer.interact_pos().is_some_and(|q| !area.response.rect.contains(q))
+            i.pointer.any_released() && i.pointer.interact_pos().is_some_and(|q| !shown.response.rect.contains(q))
         });
         let escape = ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Escape));
         if elsewhere || escape {

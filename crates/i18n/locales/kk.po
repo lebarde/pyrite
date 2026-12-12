@@ -5864,3 +5864,15 @@ msgstr "{m} мин {s} с"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Модель күтілуде…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Сілтеме қосу"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Сыртқы сілтеме қосу"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Барлығын таңдау"

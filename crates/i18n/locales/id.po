@@ -5855,3 +5855,15 @@ msgstr "{m} mnt {s} dtk"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Menunggu model…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Tambahkan tautan"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Tambahkan tautan eksternal"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Pilih semua"

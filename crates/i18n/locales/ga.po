@@ -5897,3 +5897,15 @@ msgstr "{m} nóim {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Ag fanacht leis an tsamhail…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Cuir nasc leis"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Cuir nasc seachtrach leis"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Roghnaigh gach rud"

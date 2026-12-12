@@ -5860,3 +5860,15 @@ msgstr "{m} דק׳ {s} ש׳"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "ממתין למודל…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "הוספת קישור"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "הוספת קישור חיצוני"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "בחירת הכול"

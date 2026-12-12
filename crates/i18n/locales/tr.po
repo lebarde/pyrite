@@ -5863,3 +5863,15 @@ msgstr "{m} dk {s} sn"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Model bekleniyor…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Bağlantı ekle"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Dış bağlantı ekle"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Tümünü seç"

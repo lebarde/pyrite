@@ -5863,3 +5863,15 @@ msgstr "{m} წთ {s} წმ"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "მოდელს ელოდება…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "ბმულის დამატება"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "გარე ბმულის დამატება"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "ყველაფრის მონიშვნა"

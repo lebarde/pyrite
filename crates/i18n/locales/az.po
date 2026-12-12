@@ -5862,3 +5862,15 @@ msgstr "{m} dəq {s} san"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Model gözlənilir…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Keçid əlavə et"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Xarici keçid əlavə et"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Hamısını seç"

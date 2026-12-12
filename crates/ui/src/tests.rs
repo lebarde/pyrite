@@ -7632,3 +7632,55 @@ fn a_bases_dialogs_save_what_they_ask() {
     assert!(b.current().unwrap().order.iter().any(|c| c == "formula.twice"), "its column");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The editor's menu, its submenus: Insert lists what goes in; Paragraph › Heading 2 makes
+/// the line a heading.
+#[test]
+fn the_editors_menu_formats_from_its_submenus() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("Words").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let line = h.state().editor.lines.iter().find(|l| l.block == 0).map(|l| l.screen_rect()).expect("line");
+    let p = egui::pos2(line.left() + 12.0, line.center().y);
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Secondary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    h.run();
+    h.get_by_label("Insert").hover();
+    h.run();
+    assert!(h.query_by_label("Code block").is_some() && h.query_by_label("Diagram").is_some());
+    h.get_by_label("Paragraph").hover();
+    h.run();
+    h.get_all_by_label("Heading 2").last().expect("the menu row").click();
+    h.run();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(0).unwrap().text, "## Words");
+}
+
+/// The context menu opened from the keyboard reaches its submenus as the right click's does
+/// (in a plain area, going to a submenu's row closed it): Paragraph › Heading 2.
+#[test]
+fn the_keyboards_context_menu_reaches_its_submenus() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("Words").unwrap());
+    s.run("caret.docStart", &json!({})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("editor.contextMenu", json!({}));
+    h.run();
+    h.run();
+    h.get_by_label("Paragraph").hover();
+    h.run();
+    h.get_all_by_label("Heading 2").last().expect("the submenu's row").click();
+    h.run();
+    assert_eq!(h.state().session.tab.doc.block(0).unwrap().text, "## Words");
+    assert!(!h.state().editor.caret_menu.is_open(), "closed once chosen");
+}

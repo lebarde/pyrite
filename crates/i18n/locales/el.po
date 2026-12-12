@@ -5872,3 +5872,15 @@ msgstr "{m} λ {s} δ"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Αναμονή για το μοντέλο…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Προσθήκη συνδέσμου"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Προσθήκη εξωτερικού συνδέσμου"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Επιλογή όλων"

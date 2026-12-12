@@ -5842,3 +5842,15 @@ msgstr "{m}분 {s}초"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "모델을 기다리는 중…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "링크 추가"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "외부 링크 추가"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "모두 선택"

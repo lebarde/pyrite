@@ -5882,3 +5882,15 @@ msgstr "{m} min {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Čakanje na model…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Dodaj povezavo"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Dodaj zunanjo povezavo"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Izberi vse"

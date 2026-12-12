@@ -5904,3 +5904,15 @@ msgstr "{m} mun {s} e"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Yn aros am y model…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Ychwanegu dolen"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Ychwanegu dolen allanol"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Dewis y cyfan"

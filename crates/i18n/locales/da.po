@@ -5860,3 +5860,15 @@ msgstr "{m} min {s} s"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Venter på modellen…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Tilføj link"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Tilføj eksternt link"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Markér alt"

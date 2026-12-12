@@ -5867,3 +5867,15 @@ msgstr "{m} p {s} mp"
 #: crates/ui/src/chat.rs
 msgid "Waiting for the model…"
 msgstr "Várakozás a modellre…"
+
+#: crates/ui/src/menu.rs
+msgid "Add link"
+msgstr "Hivatkozás hozzáadása"
+
+#: crates/ui/src/menu.rs
+msgid "Add external link"
+msgstr "Külső hivatkozás hozzáadása"
+
+#: crates/ui/src/menu.rs
+msgid "Select all"
+msgstr "Az összes kijelölése"

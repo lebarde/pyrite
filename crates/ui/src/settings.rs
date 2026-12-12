@@ -277,177 +277,227 @@ fn setting(
     dialog: &mut Dialog,
     runs: &mut Vec<(String, Value)>,
 ) {
-    let id = at(set, "id").as_str().unwrap_or("").to_string();
-    let command = at(set, "command").as_str().unwrap_or("").to_string();
-    let param = at(set, "param").as_str().unwrap_or("").to_string();
-    let value = &at(set, "value");
-    let label = at(set, "label").as_str().unwrap_or("");
-    let label = if at(set, "literal").as_bool() == Some(true) { label } else { tr(label) };
-    // The parameters that set it to `v`.
-    let name = param.clone();
-    let set_to = |v: Value| {
-        let mut params = at(set, "params").as_object().cloned().unwrap_or_default();
-        params.insert(name.clone(), v);
-        Value::Object(params)
-    };
+    let it = Setting::read(set);
     ui.horizontal(|ui| {
-        ui.with_layout(crate::mirror::column(), |ui| {
-            // The name and its description take what the control leaves (its width and a gap).
-            let control = control_width(at(set, "kind").as_str(), ui);
-            ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
-            // A switch's name toggles it too.
-            let mut name = egui::RichText::new(label).strong();
-            if matches!(at(set, "kind").as_str(), Some("connectors" | "models")) {
-                name = name.heading();
-            }
-            let name = ui.add(egui::Label::new(name).sense(egui::Sense::click()));
-            if at(set, "kind").as_str() == Some("toggle") && name.clicked() {
-                runs.push((command.clone(), set_to(json!(!value.as_bool().unwrap_or(false)))));
-            }
-            if let Some(doc) = at(set, "doc").as_str().filter(|d| !d.is_empty()) {
-                ui.weak(tr(doc));
-            }
-        });
-        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| match at(set, "kind").as_str() {
-            Some("toggle") => {
-                let mut on = value.as_bool().unwrap_or(false);
-                if crate::switch::switch(ui, look, &mut on, label).changed() {
-                    runs.push((command, set_to(json!(on))));
-                }
-            }
-            Some("actions") => {
-                // Right to left: the first action at the left, as read.
-                for action in at(set, "actions").as_array().into_iter().flatten().rev() {
-                    let enabled = at(action, "enabled").as_bool() == Some(true);
-                    let command = at(action, "command").as_str().unwrap_or("").to_string();
-                    // One that can't be undone asks for a second click, its button saying so.
-                    let confirm = at(action, "confirm").as_str();
-                    let armed = confirm.is_some() && dialog.armed.as_deref() == Some(command.as_str());
-                    let label = match confirm {
-                        Some(text) if armed => text,
-                        _ => at(action, "label").as_str().unwrap_or(""),
-                    };
-                    let button = egui::Button::new(tr(label)).stroke(ui.visuals().widgets.noninteractive.bg_stroke);
-                    if ui.add_enabled(enabled, button).clicked() {
-                        if confirm.is_some() && !armed {
-                            dialog.armed = Some(command);
-                            continue;
-                        }
-                        dialog.armed = None;
-                        let params = at(action, "params").as_object().map_or_else(|| json!({}), |p| json!(p));
-                        runs.push((command, params));
-                    }
-                }
-            }
-            Some("choice") => {
-                let options = at(set, "options").as_array().cloned().unwrap_or_default();
-                let current = value.as_str().unwrap_or("");
-                let shown = options
-                    .iter()
-                    .find(|o| at(o, "value").as_str() == Some(current))
-                    .and_then(|o| at(o, "label").as_str())
-                    .map(tr)
-                    .unwrap_or(current)
-                    .to_string();
-                egui::ComboBox::from_id_salt(("setting", &id)).selected_text(shown).width(180.0).show_ui(ui, |ui| {
-                    for o in &options {
-                        let selected = at(o, "value").as_str() == Some(current);
-                        let label = tr(at(o, "label").as_str().unwrap_or(""));
-                        // An option without parameters can't be chosen again (a custom theme).
-                        if ui.selectable_label(selected, label).clicked() && !selected && at(o, "params").is_object() {
-                            runs.push((command.clone(), at(o, "params").clone()));
-                        }
-                    }
-                });
-            }
-            Some("color") => {
-                if !value.is_null() && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked() {
-                    runs.push((command.clone(), json!({})));
-                }
-                let mut c = value.as_str().and_then(rgb).unwrap_or(accent);
-                if ui.color_edit_button_srgb(&mut c).changed() {
-                    let hex = format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2]);
-                    runs.push((command, json!({ param: hex })));
-                }
-            }
-            Some("text") => {
-                let mut text = match &dialog.editing {
-                    Some((d, t)) if *d == id => t.clone(),
-                    _ => value.as_str().unwrap_or("").to_string(),
-                };
-                // A placeholder may be a default value (a folder's name): only those meant as
-                // words are translated.
-                let hint = trc("placeholder", at(set, "placeholder").as_str().unwrap_or(""));
-                let resp = ui.add(
-                    crate::mirror::field(egui::TextEdit::singleline(&mut text)).hint_text(hint).desired_width(180.0),
-                );
-                if resp.lost_focus() {
-                    dialog.editing = None;
-                    if Some(text.as_str()) != value.as_str() {
-                        runs.push((command, set_to(json!(text))));
-                    }
-                } else if resp.has_focus() {
-                    dialog.editing = Some((id, text));
-                }
-            }
-            Some("lines") => {
-                // One entry a line; the command runs when the field loses focus.
-                let shown =
-                    || value.as_array().into_iter().flatten().filter_map(Value::as_str).collect::<Vec<_>>().join("\n");
-                let mut text = match &dialog.editing {
-                    Some((d, t)) if *d == id => t.clone(),
-                    _ => shown(),
-                };
-                let resp = ui.add(
-                    crate::mirror::field(egui::TextEdit::multiline(&mut text)).desired_rows(3).desired_width(240.0),
-                );
-                if resp.lost_focus() {
-                    dialog.editing = None;
-                    if text != shown() {
-                        let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
-                        runs.push((command, json!({ param: lines })));
-                    }
-                } else if resp.has_focus() {
-                    dialog.editing = Some((id, text));
-                }
-            }
-            Some("number") => {
-                let resets = at(set, "reset").as_bool() == Some(true);
-                if resets
-                    && !value.is_null()
-                    && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked()
-                {
-                    runs.push((command.clone(), json!({})));
-                    dialog.dragging = None;
-                }
-                let unit = at(set, "unit").as_str().map(|u| format!(" {}", tr(u))).unwrap_or_default();
-                let (min, max) = (at(set, "min").as_f64().unwrap_or(0.0), at(set, "max").as_f64().unwrap_or(100.0));
-                let mut v = match &dialog.dragging {
-                    Some((d, v)) if *d == id => *v,
-                    _ => value.as_f64().unwrap_or(16.0),
-                };
-                let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(1.0).suffix(unit));
-                if resp.dragged() {
-                    dialog.dragging = Some((id, v));
-                } else if resp.changed() || resp.drag_stopped() {
-                    dialog.dragging = None;
-                    runs.push((command, json!({ param: v })));
-                }
-            }
+        ui.with_layout(crate::mirror::column(), |ui| it.name(ui, runs));
+        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| match it.kind() {
+            Some("toggle") => it.toggle(ui, look, runs),
+            Some("actions") => it.actions(ui, dialog, runs),
+            Some("choice") => it.choice(ui, runs),
+            Some("color") => it.color(ui, accent, runs),
+            Some("text") => it.text(ui, dialog, runs),
+            Some("lines") => it.lines(ui, dialog, runs),
+            Some("number") => it.number(ui, dialog, runs),
             _ => {}
         });
     });
-    if at(set, "kind").as_str() == Some("commands") {
-        commands(ui, look, set, dialog, runs);
+    // The lists that take the width under their name.
+    match it.kind() {
+        Some("commands") => commands(ui, look, set, dialog, runs),
+        Some("fonts") => fonts(ui, look, set, dialog, runs),
+        Some("connectors") => dialog.models.connectors(ui, look, set, runs),
+        Some("models") => dialog.models.models(ui, look, set, runs),
+        _ => {}
     }
-    if at(set, "kind").as_str() == Some("fonts") {
-        fonts(ui, look, set, dialog, runs);
+}
+
+/// One setting as `workspace.openSettings` describes it: its name, its value, and the command
+/// (with its parameter) that changes it.
+struct Setting<'a> {
+    set: &'a Value,
+    id: &'a str,
+    command: &'a str,
+    param: &'a str,
+    value: &'a Value,
+    label: &'a str,
+}
+
+impl<'a> Setting<'a> {
+    fn read(set: &'a Value) -> Setting<'a> {
+        let label = at(set, "label").as_str().unwrap_or("");
+        Setting {
+            set,
+            id: at(set, "id").as_str().unwrap_or(""),
+            command: at(set, "command").as_str().unwrap_or(""),
+            param: at(set, "param").as_str().unwrap_or(""),
+            value: at(set, "value"),
+            label: if at(set, "literal").as_bool() == Some(true) { label } else { tr(label) },
+        }
     }
-    if at(set, "kind").as_str() == Some("connectors") {
-        dialog.models.connectors(ui, look, set, runs);
+
+    fn kind(&self) -> Option<&'a str> {
+        at(self.set, "kind").as_str()
     }
-    if at(set, "kind").as_str() == Some("models") {
-        dialog.models.models(ui, look, set, runs);
+
+    /// Run the setting's command with `params`.
+    fn run(&self, runs: &mut Vec<(String, Value)>, params: Value) {
+        runs.push((self.command.to_string(), params));
+    }
+
+    /// The parameters that set it to `v`.
+    fn set_to(&self, v: Value) -> Value {
+        let mut params = at(self.set, "params").as_object().cloned().unwrap_or_default();
+        params.insert(self.param.to_string(), v);
+        Value::Object(params)
+    }
+
+    /// Its name and its description, in what the control leaves of the width (its width and a
+    /// gap). A switch's name toggles it too.
+    fn name(&self, ui: &mut egui::Ui, runs: &mut Vec<(String, Value)>) {
+        let control = control_width(self.kind(), ui);
+        ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
+        let mut name = egui::RichText::new(self.label).strong();
+        if matches!(self.kind(), Some("connectors" | "models")) {
+            name = name.heading();
+        }
+        let name = ui.add(egui::Label::new(name).sense(egui::Sense::click()));
+        if self.kind() == Some("toggle") && name.clicked() {
+            self.run(runs, self.set_to(json!(!self.value.as_bool().unwrap_or(false))));
+        }
+        if let Some(doc) = at(self.set, "doc").as_str().filter(|d| !d.is_empty()) {
+            ui.weak(tr(doc));
+        }
+    }
+
+    fn toggle(&self, ui: &mut egui::Ui, look: &mut crate::look::Look, runs: &mut Vec<(String, Value)>) {
+        let mut on = self.value.as_bool().unwrap_or(false);
+        if crate::switch::switch(ui, look, &mut on, self.label).changed() {
+            self.run(runs, self.set_to(json!(on)));
+        }
+    }
+
+    /// A button per action, the first at the left as read (laid out from the right). One that
+    /// can't be undone asks for a second click, its button saying so.
+    fn actions(&self, ui: &mut egui::Ui, dialog: &mut Dialog, runs: &mut Vec<(String, Value)>) {
+        for action in at(self.set, "actions").as_array().into_iter().flatten().rev() {
+            let enabled = at(action, "enabled").as_bool() == Some(true);
+            let command = at(action, "command").as_str().unwrap_or("").to_string();
+            let confirm = at(action, "confirm").as_str();
+            let armed = confirm.is_some() && dialog.armed.as_deref() == Some(command.as_str());
+            let label = match confirm {
+                Some(text) if armed => text,
+                _ => at(action, "label").as_str().unwrap_or(""),
+            };
+            let button = egui::Button::new(tr(label)).stroke(ui.visuals().widgets.noninteractive.bg_stroke);
+            if ui.add_enabled(enabled, button).clicked() {
+                if confirm.is_some() && !armed {
+                    dialog.armed = Some(command);
+                    continue;
+                }
+                dialog.armed = None;
+                let params = at(action, "params").as_object().map_or_else(|| json!({}), |p| json!(p));
+                runs.push((command, params));
+            }
+        }
+    }
+
+    /// A list of options; one without parameters can't be chosen again (a custom theme).
+    fn choice(&self, ui: &mut egui::Ui, runs: &mut Vec<(String, Value)>) {
+        let options = at(self.set, "options").as_array().cloned().unwrap_or_default();
+        let current = self.value.as_str().unwrap_or("");
+        let shown = options
+            .iter()
+            .find(|o| at(o, "value").as_str() == Some(current))
+            .and_then(|o| at(o, "label").as_str())
+            .map(tr)
+            .unwrap_or(current)
+            .to_string();
+        egui::ComboBox::from_id_salt(("setting", self.id)).selected_text(shown).width(180.0).show_ui(ui, |ui| {
+            for o in &options {
+                let selected = at(o, "value").as_str() == Some(current);
+                let label = tr(at(o, "label").as_str().unwrap_or(""));
+                if ui.selectable_label(selected, label).clicked() && !selected && at(o, "params").is_object() {
+                    self.run(runs, at(o, "params").clone());
+                }
+            }
+        });
+    }
+
+    /// A colour, `accent` when none is set; Reset goes back to the theme's.
+    fn color(&self, ui: &mut egui::Ui, accent: [u8; 3], runs: &mut Vec<(String, Value)>) {
+        if !self.value.is_null() && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked() {
+            self.run(runs, json!({}));
+        }
+        let mut c = self.value.as_str().and_then(rgb).unwrap_or(accent);
+        if ui.color_edit_button_srgb(&mut c).changed() {
+            let hex = format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2]);
+            self.run(runs, json!({ self.param: hex }));
+        }
+    }
+
+    /// The text being typed in this setting's field, or `shown` when another has the keyboard.
+    fn typed(&self, dialog: &Dialog, shown: impl FnOnce() -> String) -> String {
+        match &dialog.editing {
+            Some((d, t)) if d == self.id => t.clone(),
+            _ => shown(),
+        }
+    }
+
+    /// Keep what is typed while the field has the keyboard; once it lost it, the text, to be
+    /// saved.
+    fn keep_typing(&self, dialog: &mut Dialog, resp: &egui::Response, text: String) -> Option<String> {
+        if resp.lost_focus() {
+            dialog.editing = None;
+            return Some(text);
+        }
+        if resp.has_focus() {
+            dialog.editing = Some((self.id.to_string(), text));
+        }
+        None
+    }
+
+    /// A text, saved when its field loses the keyboard. A placeholder may be a default value (a
+    /// folder's name): only those meant as words are translated.
+    fn text(&self, ui: &mut egui::Ui, dialog: &mut Dialog, runs: &mut Vec<(String, Value)>) {
+        let mut text = self.typed(dialog, || self.value.as_str().unwrap_or("").to_string());
+        let hint = trc("placeholder", at(self.set, "placeholder").as_str().unwrap_or(""));
+        let field = crate::mirror::field(egui::TextEdit::singleline(&mut text)).hint_text(hint).desired_width(180.0);
+        let resp = ui.add(field);
+        if let Some(text) = self.keep_typing(dialog, &resp, text)
+            && Some(text.as_str()) != self.value.as_str()
+        {
+            self.run(runs, self.set_to(json!(text)));
+        }
+    }
+
+    /// One entry a line, saved when the field loses the keyboard.
+    fn lines(&self, ui: &mut egui::Ui, dialog: &mut Dialog, runs: &mut Vec<(String, Value)>) {
+        let shown =
+            || self.value.as_array().into_iter().flatten().filter_map(Value::as_str).collect::<Vec<_>>().join("\n");
+        let mut text = self.typed(dialog, shown);
+        let field = crate::mirror::field(egui::TextEdit::multiline(&mut text)).desired_rows(3).desired_width(240.0);
+        let resp = ui.add(field);
+        if let Some(text) = self.keep_typing(dialog, &resp, text)
+            && text != shown()
+        {
+            let lines: Vec<&str> = text.lines().map(str::trim).filter(|l| !l.is_empty()).collect();
+            self.run(runs, json!({ self.param: lines }));
+        }
+    }
+
+    /// A slider, its command run when the drag ends; Reset when the theme has its own.
+    fn number(&self, ui: &mut egui::Ui, dialog: &mut Dialog, runs: &mut Vec<(String, Value)>) {
+        let resets = at(self.set, "reset").as_bool() == Some(true);
+        if resets
+            && !self.value.is_null()
+            && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked()
+        {
+            self.run(runs, json!({}));
+            dialog.dragging = None;
+        }
+        let unit = at(self.set, "unit").as_str().map(|u| format!(" {}", tr(u))).unwrap_or_default();
+        let (min, max) = (at(self.set, "min").as_f64().unwrap_or(0.0), at(self.set, "max").as_f64().unwrap_or(100.0));
+        let mut v = match &dialog.dragging {
+            Some((d, v)) if d == self.id => *v,
+            _ => self.value.as_f64().unwrap_or(16.0),
+        };
+        let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(1.0).suffix(unit));
+        if resp.dragged() {
+            dialog.dragging = Some((self.id.to_string(), v));
+        } else if resp.changed() || resp.drag_stopped() {
+            dialog.dragging = None;
+            self.run(runs, json!({ self.param: v }));
+        }
     }
 }
 

@@ -66,12 +66,57 @@ struct Edit {
 /// A dialog the view shows over itself.
 #[derive(Clone, Debug)]
 enum Dialog {
-    /// The filters: the base's (`global`) or the view's; all or any of the conditions.
-    Filter { global: bool, any: bool, items: Vec<String>, nested: bool },
-    /// A formula: its name (and the one it had), its expression, the engine's check.
-    Formula { old: Option<String>, name: String, text: String, check: Option<Value> },
-    /// A name or a number typed in: what it is for, and the text.
-    Prompt { what: Prompt, text: String, focused: bool },
+    Filter(FilterDialog),
+    Formula(FormulaDialog),
+    Prompt(PromptDialog),
+}
+
+/// The filters: the base's (`global`) or the view's; all or any of the conditions.
+#[derive(Clone, Debug)]
+struct FilterDialog {
+    global: bool,
+    any: bool,
+    items: Vec<String>,
+    nested: bool,
+}
+
+/// A formula: its name (and the one it had), its expression, the engine's check.
+#[derive(Clone, Debug)]
+struct FormulaDialog {
+    old: Option<String>,
+    name: String,
+    text: String,
+    check: Option<Value>,
+}
+
+/// A name or a number typed in: what it is for, and the text.
+#[derive(Clone, Debug)]
+struct PromptDialog {
+    what: Prompt,
+    text: String,
+    focused: bool,
+}
+
+impl PromptDialog {
+    /// The dialog asking for `what`, `text` in its field.
+    fn asking(what: Prompt, text: String) -> Dialog {
+        Dialog::Prompt(PromptDialog { what, text, focused: false })
+    }
+}
+
+impl FormulaDialog {
+    /// The dialog on a formula: a new one (`old` none) or the one named `old`.
+    fn editing(old: Option<String>, name: String, text: String) -> Dialog {
+        Dialog::Formula(FormulaDialog { old, name, text, check: None })
+    }
+}
+
+/// What a dialog's frame leaves: it stays, it closes, or it gives way to the filters of the
+/// base (`true`) or of the view.
+enum Then {
+    Stay,
+    Close,
+    Filters(bool),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -195,7 +240,7 @@ impl BasePane {
                 self.map.show(ui, look, key, &pins, start, &mut asks);
             }
         }
-        self.dialogs(ui, look, s, b, &mut asks);
+        self.dialogs(ui, s, b, &mut asks);
         asks
     }
 
@@ -300,7 +345,7 @@ impl BasePane {
                     .unwrap_or_default();
                 if ui.button(format!("{count}{limited}")).on_hover_text(tr("Limit Results")).clicked() {
                     let text = b.current().and_then(|v| v.limit).map(|l| l.to_string()).unwrap_or_default();
-                    self.dialog = Some(Dialog::Prompt { what: Prompt::Limit, text, focused: false });
+                    self.dialog = Some(PromptDialog::asking(Prompt::Limit, text));
                 }
                 let sorted = b.current().is_some_and(|v| !v.sort.is_empty());
                 let so = crate::button::IconButton::new(BASE, "sort", tr("Sort"), 26.0).on(Some(sorted)).show(ui, look);
@@ -416,7 +461,7 @@ impl BasePane {
         let count = fill(trn("{n} result", "{n} results", r.total as u64), &[("n", &r.total)]);
         if crate::menu::item(ui, look, "hash", &count, "›", &[], true).on_hover_text(tr("Limit Results")).clicked() {
             let text = b.current().and_then(|v| v.limit).map(|l| l.to_string()).unwrap_or_default();
-            self.dialog = Some(Dialog::Prompt { what: Prompt::Limit, text, focused: false });
+            self.dialog = Some(PromptDialog::asking(Prompt::Limit, text));
             ui.close();
         }
     }
@@ -453,11 +498,7 @@ impl BasePane {
         crate::menu::submenu(ui, look, "plus", tr("Add View"), |ui, look| {
             for l in Layout::ALL {
                 if crate::menu::item(ui, look, layout_icon(l), tr(l.label()), "", &[], true).clicked() {
-                    self.dialog = Some(Dialog::Prompt {
-                        what: Prompt::AddView(l),
-                        text: tr(l.label()).to_string(),
-                        focused: false,
-                    });
+                    self.dialog = Some(PromptDialog::asking(Prompt::AddView(l), tr(l.label()).to_string()));
                     ui.close();
                 }
             }
@@ -497,7 +538,7 @@ impl BasePane {
         }
         if crate::menu::command(ui, look, s, "bases.renameView", None) {
             let text = b.current().map(|v| v.name.clone()).unwrap_or_default();
-            self.dialog = Some(Dialog::Prompt { what: Prompt::RenameView, text, focused: false });
+            self.dialog = Some(PromptDialog::asking(Prompt::RenameView, text));
             ui.close();
         }
         if crate::menu::item(ui, look, "copy", tr("Duplicate View"), "", &[], true).clicked() {
@@ -639,15 +680,14 @@ impl BasePane {
         }
         ui.separator();
         if crate::menu::item(ui, look, "code", tr("Add Formula"), "", &[], true).clicked() {
-            self.dialog = Some(Dialog::Formula { old: None, name: String::new(), text: String::new(), check: None });
+            self.dialog = Some(FormulaDialog::editing(None, String::new(), String::new()));
             ui.close();
         }
         for (name, f) in &b.base.formulas {
             if crate::menu::item(ui, look, "code", &fill(tr("Edit formula {name}"), &[("name", name)]), "", &[], true)
                 .clicked()
             {
-                self.dialog =
-                    Some(Dialog::Formula { old: Some(name.clone()), name: name.clone(), text: f.clone(), check: None });
+                self.dialog = Some(FormulaDialog::editing(Some(name.clone()), name.clone(), f.clone()));
                 ui.close();
             }
         }
@@ -662,7 +702,7 @@ impl BasePane {
             Some(Filter::Or(l)) => flat(&l).map_or((false, Vec::new(), true), |i| (true, i, false)),
             Some(Filter::Not(_)) => (false, Vec::new(), true),
         };
-        self.dialog = Some(Dialog::Filter { global, any, items, nested });
+        self.dialog = Some(Dialog::Filter(FilterDialog { global, any, items, nested }));
     }
 
     /// Each column's width, from the view or the default.
@@ -830,15 +870,14 @@ impl BasePane {
             }
         });
         if crate::menu::item(ui, look, "rename", tr("Rename Property"), "", &[], true).clicked() {
-            self.dialog =
-                Some(Dialog::Prompt { what: Prompt::DisplayName(key.clone()), text: label_of(c), focused: false });
+            self.dialog = Some(PromptDialog::asking(Prompt::DisplayName(key.clone()), label_of(c)));
             ui.close();
         }
         if let Prop::Formula(name) = &c.prop
             && crate::menu::item(ui, look, "code", tr("Edit Formula"), "", &[], true).clicked()
         {
             let text = b.base.formula(name).unwrap_or("").to_string();
-            self.dialog = Some(Dialog::Formula { old: Some(name.clone()), name: name.clone(), text, check: None });
+            self.dialog = Some(FormulaDialog::editing(Some(name.clone()), name.clone(), text));
             ui.close();
         }
         let moved = |from: usize, to: usize| {
@@ -1388,237 +1427,268 @@ impl BasePane {
         }
     }
 
-    fn dialogs(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, b: &BaseView, asks: &mut Vec<BaseAsk>) {
+    /// The dialog open over the base, if any: what it asks for goes to `asks`.
+    fn dialogs(&mut self, ui: &mut egui::Ui, s: &Session, b: &BaseView, asks: &mut Vec<BaseAsk>) {
         let Some(mut dialog) = self.dialog.take() else { return };
         let ctx = ui.ctx().clone();
-        let mut keep = true;
-        match &mut dialog {
-            Dialog::Prompt { what, text, focused } => {
-                let title = match what {
-                    Prompt::RenameView => tr("Rename View"),
-                    Prompt::AddView(_) => tr("Add View"),
-                    Prompt::DisplayName(_) => tr("Rename Property"),
-                    Prompt::Limit => tr("Limit Results"),
-                };
-                egui::Window::new(title)
-                    .collapsible(false)
-                    .resizable(false)
-                    .anchor(Align2::CENTER_TOP, vec2(0.0, 80.0))
-                    .show(&ctx, |ui| {
-                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                            if *what == Prompt::Limit {
-                                ui.label(tr("Most rows shown; empty for all."));
-                            }
-                            let resp = ui.text_edit_singleline(text);
-                            if !*focused {
-                                resp.request_focus();
-                                *focused = true;
-                            }
-                            let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
-                            ui.horizontal(|ui| {
-                                if ui.button(tr("OK")).clicked() || enter {
-                                    let t = text.trim().to_string();
-                                    let ask = match what {
-                                        Prompt::RenameView => BaseAsk::Run("bases.renameView", json!({"name": t})),
-                                        Prompt::AddView(l) => {
-                                            BaseAsk::Run("bases.addView", json!({"layout": l.name(), "name": t}))
-                                        }
-                                        Prompt::DisplayName(k) => {
-                                            BaseAsk::Run("bases.setDisplayName", json!({"property": k, "name": t}))
-                                        }
-                                        Prompt::Limit => BaseAsk::Run(
-                                            "bases.setLimit",
-                                            json!({"limit": t.parse::<u64>().unwrap_or(0)}),
-                                        ),
-                                    };
-                                    asks.push(ask);
-                                    keep = false;
-                                }
-                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                    keep = false;
-                                }
-                            });
-                        })
+        let then = match &mut dialog {
+            Dialog::Prompt(prompt) => prompt.show(&ctx, asks),
+            Dialog::Filter(filter) => filter.show(&ctx, asks),
+            Dialog::Formula(formula) => formula.show(&ctx, s, b, asks),
+        };
+        match then {
+            Then::Filters(global) => self.open_filter(b, global),
+            Then::Stay if self.dialog.is_none() => self.dialog = Some(dialog),
+            Then::Stay | Then::Close => {}
+        }
+    }
+}
+
+/// A dialog's buttons.
+#[derive(Clone, Copy, PartialEq)]
+enum Chosen {
+    Ok,
+    Delete,
+    Cancel,
+}
+
+/// `ok` (OK, Save), Delete when `delete`, then Cancel (or Escape): the one chosen.
+fn buttons(ui: &mut egui::Ui, ok: &str, delete: bool) -> Option<Chosen> {
+    ui.horizontal(|ui| {
+        let mut chosen = ui.button(ok).clicked().then_some(Chosen::Ok);
+        if delete && ui.button(tr("Delete")).clicked() {
+            chosen = Some(Chosen::Delete);
+        }
+        if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+            chosen = chosen.or(Some(Chosen::Cancel));
+        }
+        chosen
+    })
+    .inner
+}
+
+/// A dialog's window, under the top of the base's.
+fn window(ctx: &egui::Context, title: &str, top: f32, add: impl FnOnce(&mut egui::Ui)) {
+    egui::Window::new(title)
+        .collapsible(false)
+        .resizable(false)
+        .anchor(Align2::CENTER_TOP, vec2(0.0, top))
+        .show(ctx, |ui| crate::mirror::from_right(ui, crate::mirror::window(), add));
+}
+
+impl PromptDialog {
+    fn show(&mut self, ctx: &egui::Context, asks: &mut Vec<BaseAsk>) -> Then {
+        let title = match self.what {
+            Prompt::RenameView => tr("Rename View"),
+            Prompt::AddView(_) => tr("Add View"),
+            Prompt::DisplayName(_) => tr("Rename Property"),
+            Prompt::Limit => tr("Limit Results"),
+        };
+        let mut then = Then::Stay;
+        window(ctx, title, 80.0, |ui| {
+            if self.what == Prompt::Limit {
+                ui.label(tr("Most rows shown; empty for all."));
+            }
+            let resp = ui.text_edit_singleline(&mut self.text);
+            if !self.focused {
+                resp.request_focus();
+                self.focused = true;
+            }
+            let enter = ui.input(|i| i.key_pressed(egui::Key::Enter));
+            match buttons(ui, tr("OK"), false) {
+                Some(Chosen::Ok) => asks.push(self.ask()),
+                _ if enter => asks.push(self.ask()),
+                Some(_) => {}
+                None => return,
+            }
+            then = Then::Close;
+        });
+        then
+    }
+
+    /// The command the text typed runs.
+    fn ask(&self) -> BaseAsk {
+        let t = self.text.trim().to_string();
+        match &self.what {
+            Prompt::RenameView => BaseAsk::Run("bases.renameView", json!({"name": t})),
+            Prompt::AddView(l) => BaseAsk::Run("bases.addView", json!({"layout": l.name(), "name": t})),
+            Prompt::DisplayName(k) => BaseAsk::Run("bases.setDisplayName", json!({"property": k, "name": t})),
+            Prompt::Limit => BaseAsk::Run("bases.setLimit", json!({"limit": t.parse::<u64>().unwrap_or(0)})),
+        }
+    }
+}
+
+impl FilterDialog {
+    fn show(&mut self, ctx: &egui::Context, asks: &mut Vec<BaseAsk>) -> Then {
+        let mut then = Then::Stay;
+        egui::Window::new(tr("Filter")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
+            ctx,
+            |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.horizontal(|ui| {
+                        if ui.selectable_label(!self.global, tr("This view")).clicked() && self.global {
+                            then = Then::Filters(false);
+                        }
+                        if ui.selectable_label(self.global, tr("All views")).clicked() && !self.global {
+                            then = Then::Filters(true);
+                        }
                     });
-            }
-            Dialog::Filter { global, any, items, nested } => {
-                egui::Window::new(tr("Filter")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
-                    &ctx,
-                    |ui| {
-                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                            ui.horizontal(|ui| {
-                                if ui.selectable_label(!*global, tr("This view")).clicked() && *global {
-                                    self.open_filter(b, false);
-                                    keep = false;
-                                }
-                                if ui.selectable_label(*global, tr("All views")).clicked() && !*global {
-                                    self.open_filter(b, true);
-                                    keep = false;
-                                }
-                            });
-                            if *nested {
-                                ui.label(tr(
-                                    "This filter nests groups of conditions: it is replaced if you save it here.",
-                                ));
-                            }
-                            ui.horizontal(|ui| {
-                                ui.radio_value(any, false, tr("All of these are true"));
-                                ui.radio_value(any, true, tr("Any of these is true"));
-                            });
-                            let mut remove = None;
-                            for (i, item) in items.iter_mut().enumerate() {
-                                ui.horizontal(|ui| {
-                                    ui.add(
-                                        crate::mirror::field(egui::TextEdit::singleline(item))
-                                            .desired_width(380.0)
-                                            .font(egui::TextStyle::Monospace),
-                                    );
-                                    if let Err(e) = pyrite_engine::bases::expr::parse(item) {
-                                        ui.colored_label(ui.visuals().error_fg_color, "!").on_hover_text(e);
-                                    }
-                                    if ui.small_button("×").on_hover_text(tr("Remove")).clicked() {
-                                        remove = Some(i);
-                                    }
-                                });
-                            }
-                            if let Some(i) = remove {
-                                items.remove(i);
-                            }
-                            if ui.button(tr("Add Condition")).clicked() {
-                                items.push("file.hasTag(\"\")".into());
-                            }
-                            ui.label(
-                                egui::RichText::new(tr(
-                                    "Examples: status != 'done' · file.inFolder('Books') · price > 10",
-                                ))
-                                .small(),
-                            );
-                            ui.horizontal(|ui| {
-                                if ui.button(tr("Save")).clicked() {
-                                    let list: Vec<Value> = items
-                                        .iter()
-                                        .filter(|i| !i.trim().is_empty())
-                                        .map(|i| json!(i.trim()))
-                                        .collect();
-                                    let filter = if list.is_empty() {
-                                        Value::Null
-                                    } else if *any {
-                                        json!({"or": list})
-                                    } else {
-                                        json!({"and": list})
-                                    };
-                                    asks.push(BaseAsk::Run(
-                                        "bases.setFilter",
-                                        json!({"filter": filter, "global": *global}),
-                                    ));
-                                    keep = false;
-                                }
-                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                    keep = false;
-                                }
-                            });
-                        })
-                    },
+                    if self.nested {
+                        ui.label(tr("This filter nests groups of conditions: it is replaced if you save it here."));
+                    }
+                    ui.horizontal(|ui| {
+                        ui.radio_value(&mut self.any, false, tr("All of these are true"));
+                        ui.radio_value(&mut self.any, true, tr("Any of these is true"));
+                    });
+                    self.conditions(ui);
+                    ui.label(
+                        egui::RichText::new(tr("Examples: status != 'done' · file.inFolder('Books') · price > 10"))
+                            .small(),
+                    );
+                    if let Some(chosen) = buttons(ui, tr("Save"), false) {
+                        if chosen == Chosen::Ok {
+                            asks.push(BaseAsk::Run(
+                                "bases.setFilter",
+                                json!({"filter": self.filter(), "global": self.global}),
+                            ));
+                        }
+                        then = Then::Close;
+                    }
+                })
+            },
+        );
+        then
+    }
+
+    /// Each condition in its field, checked as it is typed, with its ×; then Add Condition.
+    fn conditions(&mut self, ui: &mut egui::Ui) {
+        let mut remove = None;
+        for (i, item) in self.items.iter_mut().enumerate() {
+            ui.horizontal(|ui| {
+                ui.add(
+                    crate::mirror::field(egui::TextEdit::singleline(item))
+                        .desired_width(380.0)
+                        .font(egui::TextStyle::Monospace),
                 );
+                if let Err(e) = pyrite_engine::bases::expr::parse(item) {
+                    ui.colored_label(ui.visuals().error_fg_color, "!").on_hover_text(e);
+                }
+                if ui.small_button("×").on_hover_text(tr("Remove")).clicked() {
+                    remove = Some(i);
+                }
+            });
+        }
+        if let Some(i) = remove {
+            self.items.remove(i);
+        }
+        if ui.button(tr("Add Condition")).clicked() {
+            self.items.push("file.hasTag(\"\")".into());
+        }
+    }
+
+    /// The filter saved: the conditions written, all or any of them; none, no filter.
+    fn filter(&self) -> Value {
+        let list: Vec<Value> = self.items.iter().filter(|i| !i.trim().is_empty()).map(|i| json!(i.trim())).collect();
+        match (list.is_empty(), self.any) {
+            (true, _) => Value::Null,
+            (false, true) => json!({"or": list}),
+            (false, false) => json!({"and": list}),
+        }
+    }
+}
+
+impl FormulaDialog {
+    /// What the engine says of the formula: its error, or its value for the first rows; then
+    /// the names and functions it may use, a click writing one in.
+    fn checked(&mut self, ui: &mut egui::Ui) {
+        let Some(c) = self.check.as_ref() else { return };
+        match c.get("error").and_then(Value::as_str) {
+            Some(e) => {
+                ui.colored_label(ui.visuals().error_fg_color, e);
             }
-            Dialog::Formula { old, name, text, check } => {
-                egui::Window::new(tr("Formula")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
-                    &ctx,
-                    |ui| {
-                        crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                            ui.horizontal(|ui| {
-                                ui.label(tr("Name"));
-                                ui.text_edit_singleline(name);
-                            });
-                            let resp = ui.add(
-                                crate::mirror::field(egui::TextEdit::multiline(text))
-                                    .desired_rows(3)
-                                    .desired_width(460.0)
-                                    .font(egui::TextStyle::Monospace),
-                            );
-                            if resp.changed() || check.is_none() {
-                                *check = pyrite_engine::cmd::bases::formula_check(s, None, text).ok();
-                            }
-                            if let Some(c) = check.as_ref() {
-                                match c.get("error").and_then(Value::as_str) {
-                                    Some(e) => {
-                                        ui.colored_label(ui.visuals().error_fg_color, e);
-                                    }
-                                    None => {
-                                        for p in c.get("preview").and_then(Value::as_array).into_iter().flatten() {
-                                            let path = p.get("path").and_then(Value::as_str).unwrap_or("");
-                                            let v = p
-                                                .get("value")
-                                                .and_then(Value::as_str)
-                                                .or_else(|| p.get("error").and_then(Value::as_str))
-                                                .unwrap_or("");
-                                            ui.label(
-                                                egui::RichText::new(format!("{} → {v}", file_basename(path))).small(),
-                                            );
-                                        }
-                                    }
-                                }
-                                egui::CollapsingHeader::new(tr("Names and functions")).show(ui, |ui| {
-                                    let names: Vec<&str> = c
-                                        .get("names")
-                                        .and_then(Value::as_array)
-                                        .into_iter()
-                                        .flatten()
-                                        .filter_map(Value::as_str)
-                                        .collect();
-                                    let funcs: Vec<&str> = c
-                                        .get("functions")
-                                        .and_then(Value::as_array)
-                                        .into_iter()
-                                        .flatten()
-                                        .filter_map(Value::as_str)
-                                        .collect();
-                                    ui.horizontal_wrapped(|ui| {
-                                        for n in names.iter().chain(funcs.iter()) {
-                                            if ui.small_button(*n).clicked() {
-                                                text.push_str(n);
-                                            }
-                                        }
-                                    });
-                                });
-                            }
-                            ui.horizontal(|ui| {
-                                if ui.button(tr("Save")).clicked() {
-                                    let key = old.clone().unwrap_or_else(|| name.trim().to_string());
-                                    let rename =
-                                        old.as_ref().filter(|o| **o != name.trim()).map(|_| name.trim().to_string());
-                                    let mut p = json!({"name": key, "formula": text.trim()});
-                                    if let (Some(r), Some(o)) = (rename, p.as_object_mut()) {
-                                        o.insert("rename".into(), json!(r));
-                                    }
-                                    asks.push(BaseAsk::Run("bases.setFormula", p));
-                                    if old.is_none() {
-                                        let mut cols = b.current().map(|v| v.order.clone()).unwrap_or_default();
-                                        cols.push(format!("formula.{}", name.trim()));
-                                        asks.push(BaseAsk::Run("bases.setColumns", json!({"columns": cols})));
-                                    }
-                                    keep = false;
-                                }
-                                if old.is_some() && ui.button(tr("Delete")).clicked() {
-                                    asks.push(BaseAsk::Run(
-                                        "bases.setFormula",
-                                        json!({"name": old.clone().unwrap_or_default(), "formula": ""}),
-                                    ));
-                                    keep = false;
-                                }
-                                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                    keep = false;
-                                }
-                            });
-                        })
-                    },
-                );
+            None => {
+                for p in c.get("preview").and_then(Value::as_array).into_iter().flatten() {
+                    let path = p.get("path").and_then(Value::as_str).unwrap_or("");
+                    let v = p
+                        .get("value")
+                        .and_then(Value::as_str)
+                        .or_else(|| p.get("error").and_then(Value::as_str))
+                        .unwrap_or("");
+                    ui.label(egui::RichText::new(format!("{} → {v}", file_basename(path))).small());
+                }
             }
         }
-        let _ = look;
-        if keep && self.dialog.is_none() {
-            self.dialog = Some(dialog);
+        let words = |key: &str| -> Vec<String> {
+            c.get(key)
+                .and_then(Value::as_array)
+                .into_iter()
+                .flatten()
+                .filter_map(Value::as_str)
+                .map(String::from)
+                .collect()
+        };
+        let (names, funcs) = (words("names"), words("functions"));
+        egui::CollapsingHeader::new(tr("Names and functions")).show(ui, |ui| {
+            ui.horizontal_wrapped(|ui| {
+                for n in names.iter().chain(funcs.iter()) {
+                    if ui.small_button(n).clicked() {
+                        self.text.push_str(n);
+                    }
+                }
+            });
+        });
+    }
+
+    /// Save the formula (renamed if its name changed); a new one gets its column.
+    fn save(&self, b: &BaseView, asks: &mut Vec<BaseAsk>) {
+        let name = self.name.trim();
+        let key = self.old.clone().unwrap_or_else(|| name.to_string());
+        let mut p = json!({"name": key, "formula": self.text.trim()});
+        if let (Some(_), Some(o)) = (self.old.as_ref().filter(|o| **o != name), p.as_object_mut()) {
+            o.insert("rename".into(), json!(name));
         }
+        asks.push(BaseAsk::Run("bases.setFormula", p));
+        if self.old.is_none() {
+            let mut cols = b.current().map(|v| v.order.clone()).unwrap_or_default();
+            cols.push(format!("formula.{name}"));
+            asks.push(BaseAsk::Run("bases.setColumns", json!({"columns": cols})));
+        }
+    }
+
+    fn show(&mut self, ctx: &egui::Context, s: &Session, b: &BaseView, asks: &mut Vec<BaseAsk>) -> Then {
+        let mut then = Then::Stay;
+        egui::Window::new(tr("Formula")).collapsible(false).anchor(Align2::CENTER_TOP, vec2(0.0, 60.0)).show(
+            ctx,
+            |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.horizontal(|ui| {
+                        ui.label(tr("Name"));
+                        ui.text_edit_singleline(&mut self.name);
+                    });
+                    let resp = ui.add(
+                        crate::mirror::field(egui::TextEdit::multiline(&mut self.text))
+                            .desired_rows(3)
+                            .desired_width(460.0)
+                            .font(egui::TextStyle::Monospace),
+                    );
+                    if resp.changed() || self.check.is_none() {
+                        self.check = pyrite_engine::cmd::bases::formula_check(s, None, &self.text).ok();
+                    }
+                    self.checked(ui);
+                    let Some(chosen) = buttons(ui, tr("Save"), self.old.is_some()) else { return };
+                    match chosen {
+                        Chosen::Ok => self.save(b, asks),
+                        Chosen::Delete => asks.push(BaseAsk::Run(
+                            "bases.setFormula",
+                            json!({"name": self.old.clone().unwrap_or_default(), "formula": ""}),
+                        )),
+                        Chosen::Cancel => {}
+                    }
+                    then = Then::Close;
+                })
+            },
+        );
+        then
     }
 }
 

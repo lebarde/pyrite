@@ -189,6 +189,45 @@ impl SearchPane {
     }
 
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
+        let (at_once, step) = self.field(ui, look, s);
+        self.search_when_due(ui, s, at_once);
+        if self.query.trim().is_empty() {
+            return self.recent(ui, look, s).or(step);
+        }
+        let mut ask = self.options_row(ui, look, s).or(step);
+        if let Some(e) = &self.explain {
+            explanation(ui, look, e);
+        }
+        if self.results.is_empty() {
+            hint(ui, look, EXPLORER, if self.error.is_some() { "Type a word to look for" } else { "No matches" });
+            return ask;
+        }
+        let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
+        ui.horizontal(|ui| {
+            hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
+            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
+                let label = tr("Replace in Vault");
+                if icon_button(ui, look, EXPLORER, "replace", label, "", Some(self.replacing)).clicked() {
+                    self.replacing = !self.replacing;
+                }
+            });
+        });
+        if let Some(a) = self.replace_row(ui, look) {
+            ask = Some(a);
+        }
+        if let Some(a) = self.results_list(ui, look, s) {
+            ask = Some(a);
+        }
+        // A result opened: the query is kept among the recent searches.
+        if matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..))) {
+            remember(s, &self.query);
+        }
+        ask
+    }
+
+    /// The query's field, and where it looks: whether to search at once (a query given from
+    /// outside, a first time), and what Enter or the scope's × asked.
+    fn field(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> (bool, Option<Ask>) {
         // A query given from outside (`workspace.showSearch`) is searched at once.
         let mut at_once = self.key.is_none();
         if s.search_query != self.seen {
@@ -224,6 +263,12 @@ impl SearchPane {
                 }
             });
         }
+        (at_once, step)
+    }
+
+    /// Search again when what is searched changed (the query, the vault, the note, an option):
+    /// `at_once`, or once the query stayed the same for a pause while it is typed.
+    fn search_when_due(&mut self, ui: &egui::Ui, s: &mut Session, mut at_once: bool) {
         let o = &s.options.search;
         let shape = (o.sort.as_str(), o.context, o.explain, s.search_file.clone());
         // An option changed: searched again at once.
@@ -276,30 +321,12 @@ impl SearchPane {
                 s.status.clear();
             }
         }
-        if self.query.trim().is_empty() {
-            return self.recent(ui, look, s).or(step);
-        }
-        let mut ask = self.options_row(ui, look, s).or(step);
-        if let Some(e) = &self.explain {
-            explanation(ui, look, e);
-        }
-        if self.results.is_empty() {
-            hint(ui, look, EXPLORER, if self.error.is_some() { "Type a word to look for" } else { "No matches" });
-            return ask;
-        }
-        let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
-        ui.horizontal(|ui| {
-            hint(ui, look, EXPLORER, &format!("{} notes · {lines} lines", self.results.len()));
-            ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
-                let label = tr("Replace in Vault");
-                if icon_button(ui, look, EXPLORER, "replace", label, "", Some(self.replacing)).clicked() {
-                    self.replacing = !self.replacing;
-                }
-            });
-        });
-        if let Some(a) = self.replace_row(ui, look) {
-            ask = Some(a);
-        }
+    }
+
+    /// The notes found, each with its lines (only those in view drawn: a line out of view takes
+    /// the height it had); what a click asks.
+    fn results_list(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+        let mut ask = None;
         let collapsed = s.options.search.collapsed;
         let context = s.options.search.context;
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
@@ -354,10 +381,6 @@ impl SearchPane {
                 ui.add_space(4.0);
             }
         });
-        // A result opened: the query is kept among the recent searches.
-        if matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..))) {
-            remember(s, &self.query);
-        }
         ask
     }
 

@@ -550,9 +550,12 @@ impl App {
         items
     }
 
-    /// The commands' rows.
+    /// The commands' rows. Found by a query, those that can run come first, each kind in the
+    /// order of their scores: the row chosen at once is one Enter runs (« tab » chose Redo,
+    /// greyed, before Insert Table).
     fn palette_rows_of_commands(&self, q: &str) -> Vec<Item> {
-        self.palette_commands(q)
+        let mut items: Vec<Item> = self
+            .palette_commands(q)
             .into_iter()
             .map(|spec| Item {
                 label: tr(spec.label).to_string(),
@@ -563,7 +566,11 @@ impl App {
                 enabled: self.session.why_off(spec).is_none(),
                 ..Item::new(spec.icon, Pick::Command(spec.id))
             })
-            .collect()
+            .collect();
+        if !q.is_empty() {
+            items.sort_by_key(|item| !item.enabled);
+        }
+        items
     }
 
     /// Whether the rows go up from the field, the best row nearest it: wherever the field is at
@@ -1054,5 +1061,24 @@ impl App {
                 true
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use pyrite_engine::Session;
+    use pyrite_engine::model::Document;
+
+    /// Found by a query, the commands that can run come before the greyed ones: « tab » in a
+    /// note without a table nor anything to redo.
+    #[test]
+    fn the_commands_that_can_run_come_first() {
+        let app = crate::App::new(Session::new(Document::new()));
+        let items = app.palette_rows_of_commands("tab");
+        let enabled: Vec<bool> = items.iter().map(|i| i.enabled).collect();
+        assert!(enabled.contains(&true) && enabled.contains(&false), "both kinds: {enabled:?}");
+        let first_off = enabled.iter().position(|e| !e).unwrap_or(enabled.len());
+        assert!(enabled[first_off..].iter().all(|e| !e), "none that can run after a greyed one: {enabled:?}");
+        assert!(items.first().is_some_and(|i| i.enabled), "the row chosen at once runs");
     }
 }

@@ -1,0 +1,106 @@
+# Terminal
+
+> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** major (the terminal in tabs: crate, engine, window) · **Target:** Obsidian 1.8.10
+
+A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
+community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
+
+## What the owner decided
+
+- A terminal lives in a tab. The empty new-tab page has **Open terminal**, which turns that tab
+  into a terminal (`terminal.openHere`). The palette's **Open Terminal** (`terminal.open`) always
+  opens a new tab.
+- While a program runs there (the shell alive, or a program it started), closing the tab, other
+  tabs, the vault or the window asks first: **Cancel** / **Close anyway**. Once the shell has
+  ended, nothing is asked.
+- Each system's own shell: Linux `$SHELL`; macOS a login shell through `/usr/bin/login`
+  (alacritty's default); Windows PowerShell over ConPTY (`pwsh` if found, else `powershell`;
+  Settings › Terminal › Shell may name `cmd`); Android `/system/bin/sh`.
+- Not on the web: the command is disabled with its reason, and `pyrite-terminal` isn't built for
+  wasm32 (a target-gated dependency; `xtask/src/layers.rs` keeps it out of the wasm check).
+- Settings › Terminal, each a `terminal.set…` command.
+- The emulator is `alacritty_terminal` 0.26 (Apache-2.0).
+
+## How it is built
+
+| Layer | Where | What |
+|---|---|---|
+| L2 | `crates/terminal` (`pyrite-terminal`, no egui) | the emulator over `alacritty_terminal`: the PTY and its thread, keys and mouse to bytes (`input.rs`), the palette (`palette.rs`), the screen read as runs of cells (`screen.rs`), the system's shell (`shell.rs`); Unix tests on a real `/bin/sh` |
+| L5 | `crates/engine/src/terminal.rs`, `cmd/terminal.rs` | the tab kind (`Tab::terminal`, started lazily by the window), the settings (`terminal.json` in the profile folder), the commands, `running_terminals`, the guards of `workspace.closeTab` and `workspace.closeOtherTabs` (`discard`) |
+| L6 | `crates/ui/src/terminal.rs` | the widget, the keys, the mouse, the clipboard, the phone's key row; the confirmation in `dialogs.rs` (`Closing`) |
+
+The program starts the first time its tab is drawn, when the window knows how many cells fit;
+headless sessions and the engine's tests never start one. Its thread asks for a frame when the
+program writes (`Wake`), so a still terminal costs nothing. Only the visible rows are painted,
+each row as runs of cells of one look.
+
+Colours: each one chosen in Settings › Terminal, else the theme's `--terminal-*` variables
+(`crates/style/src/default.css`, derived from `--text`, `--background`, `--accent`,
+`--selection`, `--text-error` and the `--code-*` colours; documented in `vocab.rs`).
+
+### Keys
+
+While a terminal has the keyboard, its program gets every key (Ctrl+C, Ctrl+W, Escape, Tab, the
+arrows, F1–F12…) except Pyrite's own that leave notes alone:
+
+- macOS: the keys with ⌘ (⌘C and ⌘V copy and paste);
+- elsewhere: Ctrl+Shift (Ctrl+Shift+C and V copy and paste; Ctrl+Shift with any of Pyrite's Ctrl
+  shortcuts runs it: Ctrl+Shift+P the palette, Ctrl+Shift+W closes the tab, Ctrl+Shift+O finds a
+  note), Ctrl+Tab and Ctrl+Page Up / Page Down (the tabs), F11 (full screen).
+
+Shortcuts that edit a note or move its caret are never run from a terminal. egui-winit turns
+Ctrl+C, Ctrl+X and Ctrl+V into Copy, Cut and Paste events: without Shift, they become ^C, ^X and
+^V for the program.
+
+### Mouse
+
+A press selects (two in a row: words; three: lines), a drag extends, Shift+click extends; the
+wheel scrolls the history, or sends arrows to a full-screen program without mouse reporting, or
+goes to a program that asked for the mouse (Shift held: Pyrite's selection instead). A right
+click: Copy, Paste.
+
+## State on 2026-12-12 and what is left
+
+Done and committed (Terminal 1/4 to 3/4):
+
+- The crate, its Unix PTY tests; the layer table (AGENTS.md, `docs/architecture.md`).
+- The engine: commands, tab kind, settings (all of them honoured by the window), close guards.
+- The window: the widget (runs, cursor shapes and blink, underline, strike, wide characters,
+  selection, visual bell, the « The program ended » line, the start error), keys, mouse,
+  clipboard, OSC 52 copies, focus reporting, resize with the pane, the empty tab's button, the
+  close and quit confirmations, terminals in other panes drawn and clickable.
+- Translations in the 52 catalogs; kittest tests (`crates/ui/src/tests_terminal.rs`, real
+  `/bin/sh` on Unix).
+- Seen on Xvfb in the light, dark, Nocturne and Ember themes (demo script printing the 16
+  colours, truecolor, bold, underline, `ls --color`): readable in all four after the light
+  scheme's whites were darkened. CJK showed as boxes: the test machine's fonts, not the widget
+  (the cells are the right width).
+
+Not done, in the order to take them up:
+
+1. **UI polish**: the settings section was checked by a kittest test only, not by eye (open
+   Settings › Terminal and look at it in the four themes); a terminal in a separate window was not
+   tried; italic falls back to upright when the font has no italic; Ctrl+V with an empty system
+   clipboard sends nothing (egui-winit emits no Paste event then).
+2. **Screenshots in the four themes** of the settings section and of a full-screen program
+   (`htop`, `vim`), and a mouse-reporting program (`htop` clicks, `vim` with `mouse=a`).
+3. **Android**: the special-keys row (Esc, Tab, Ctrl, Alt held for the next key, the arrows) is
+   wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
+   seen on a device; `cargo xtask android` (arm64, then `--abi x86_64` for the emulator) was not
+   run since the terminal crate joined; `/system/bin/sh` and the soft keyboard's events in the
+   terminal need trying on the Pixel (portrait only). Then docs/android.md.
+4. **Benchmark**: `bench_frames_terminal` in `crates/ui/src/bench.rs` (an offline terminal fed a
+   full screen of coloured text, frames timed) and its row in docs/performance.md.
+5. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
+   `pwsh`/`powershell` choice. On Windows, `runs_a_program` is false (only "alive" is known),
+   which is enough for the confirmations.
+
+Known limits:
+
+- Opening another vault, Reload the Vault and Load Layout ask first in the window; through the
+  command line or an agent they end the terminals silently.
+- Confirming Close others also passes `discard`, which drops other tabs' unsaved new notes too
+  (the engine has one flag for both).
+- `alacritty_terminal` exits the process if the PTY's resize ioctl fails (its `die!`); not seen.
+- A hidden terminal's output still asks for frames.
+- No command writes to a terminal (`terminal.write`): agents can't type in one, on purpose.

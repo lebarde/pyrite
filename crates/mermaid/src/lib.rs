@@ -119,7 +119,7 @@ impl Error {
 }
 
 /// `Err` of the mistake `m` on line `line`, for the parsers.
-pub(super) fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
+pub(crate) fn err<T>(line: usize, m: impl Into<String>) -> Result<T, Error> {
     Err(Error::new(line, m))
 }
 

@@ -31,6 +31,9 @@ pub const TABLE: &[(&str, Class)] = &[
     ("model", Class::Layer(1)),
     // L2: algorithms and file formats (layout, import/export)
     ("formats", Class::Layer(2)),
+    // a small TeX, and Mermaid's diagrams: subjects of their own, re-exported by `render`
+    ("math", Class::Layer(2)),
+    ("mermaid", Class::Layer(2)),
     ("style", Class::Layer(2)),
     // L3: rendering and export back ends (styled runs; later HTML, PDF)
     ("render", Class::Layer(3)),

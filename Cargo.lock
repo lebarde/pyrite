@@ -3319,6 +3319,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "pyrite-math"
+version = "0.7.1"
+dependencies = [
+ "proptest",
+ "pyrite-model",
+ "serde",
+ "ttf-parser",
+]
+
+[[package]]
+name = "pyrite-mermaid"
+version = "0.7.1"
+dependencies = [
+ "pyrite-model",
+ "serde",
+]
+
+[[package]]
 name = "pyrite-model"
 version = "0.7.1"
 dependencies = [
@@ -3336,9 +3354,10 @@ version = "0.7.1"
 dependencies = [
  "harfrust",
  "proptest",
+ "pyrite-math",
+ "pyrite-mermaid",
  "pyrite-model",
  "serde",
- "ttf-parser",
  "unicode-bidi",
 ]
 

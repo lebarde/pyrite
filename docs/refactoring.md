@@ -299,6 +299,8 @@ the PDF writer (`engine::pdf`, its own typesetting) and the graph's layout
 (`pyrite-pdf`, `pyrite-graph`, `pyrite-math`, `pyrite-mermaid`) they would be read alone,
 compiled in parallel, and their layers checked by `cargo xtask layers`.
 
+Done on 2026-12-12 for the two that needed nothing else: `pyrite-math` (`render::math`, 2,984 lines) and `pyrite-mermaid` (`render::mermaid`, 7,903 lines), on layer 2 (they read `model` only), re-exported by `render` as `math` and `mermaid`, so no caller changed; their 66 tests moved with them. `engine::pdf` and `engine::graph_view` stay: the PDF writer reads the appearance, the attachments, the icons, the diagrams and remote pictures; the graph's layout the clock, the excluded files and the link graph. As crates they would need those handed in (a trait or plain data): a change of design to agree on first.
+
 ## R8 — Transmission
 
 **On hold (2026-11-07): the owner will specify this work; nothing goes on until then. Begun on 2026-11-06, the owner agreeing.** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui`, `render`, `style` and `render::mermaid` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); [`tour.md`](tour.md) follows a key press from the window to the disk; `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood

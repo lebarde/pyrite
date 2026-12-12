@@ -1,0 +1,13 @@
+[package]
+name = "pyrite-mermaid"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: Mermaid diagrams without a browser: parsed, laid out, drawn as plain shapes"
+
+[dependencies]
+pyrite-model = { workspace = true }
+serde = { workspace = true }
+
+[lints]
+workspace = true

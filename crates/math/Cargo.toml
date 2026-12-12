@@ -1,0 +1,18 @@
+[package]
+name = "pyrite-math"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: a small TeX (math in notes): parsed, laid out in the STIX Two Math font, no UI toolkit"
+
+[dependencies]
+pyrite-model = { workspace = true }
+serde = { workspace = true }
+# Glyph metrics of the math font (already used by the PDF export; pure Rust, MIT/Apache-2.0).
+ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

@@ -7,9 +7,10 @@ description = "Pyrite L3: Markdown lines to styled runs (inline syntax, Live Pre
 
 [dependencies]
 pyrite-model = { workspace = true }
+# Its subjects of their own, each a crate: a small TeX, and Mermaid's diagrams.
+pyrite-math = { workspace = true }
+pyrite-mermaid = { workspace = true }
 serde = { workspace = true }
-# Glyph metrics of the math font (already used by the PDF export; pure Rust, MIT/Apache-2.0).
-ttf-parser = { version = "0.25", default-features = false, features = ["std"] }
 # Shaping right-to-left words for the PDF and the canvas's picture: the shaper egui already
 # uses (pure Rust, MIT/Apache-2.0); and Unicode's bidirectional algorithm.
 harfrust = "0.12"

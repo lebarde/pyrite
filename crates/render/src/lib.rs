@@ -30,11 +30,12 @@ pub mod code;
 pub mod fonts;
 pub mod footnote;
 pub mod inline;
-pub mod math;
-pub mod mermaid;
 pub mod shape;
 pub mod table;
 pub mod words;
+
+pub use pyrite_math as math;
+pub use pyrite_mermaid as mermaid;
 
 use std::ops::Range;
 

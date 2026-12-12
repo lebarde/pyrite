@@ -61,6 +61,8 @@ click: Copy, Paste.
 
 ## State on 2026-12-12 and what is left
 
+The work order to finish it, for an agent new to it: [terminal-roadmap.md](terminal-roadmap.md).
+
 Done and committed (Terminal 1/4 to 3/4):
 
 - The crate, its Unix PTY tests; the layer table (AGENTS.md, `docs/architecture.md`).

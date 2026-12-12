@@ -6167,3 +6167,35 @@ msgstr "Kohdistin"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Valinta"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Avaa pääte"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Tässä päätteessä on käynnissä ohjelma: välilehden sulkeminen lopettaa sen."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Päätteessä on käynnissä ohjelma: sulkeminen lopettaa sen."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Useissa päätteissä on käynnissä ohjelmia: sulkeminen lopettaa ne."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Sulje silti"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Ohjelma päättyi."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Ohjelma päättyi koodilla {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Päätettä ei voitu käynnistää: {error}"

@@ -6174,3 +6174,35 @@ msgstr "Cursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Selecție"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Deschide un terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Un program rulează în acest terminal: închiderea filei îl oprește."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Un program rulează într-un terminal: închiderea îl oprește."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Programe rulează în mai multe terminale: închiderea le oprește."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Închide oricum"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programul s-a încheiat."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programul s-a încheiat cu codul {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminalul nu a putut porni: {error}"

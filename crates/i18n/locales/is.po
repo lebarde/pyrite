@@ -6164,3 +6164,35 @@ msgstr "Bendill"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Val"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Opna skjáhermi"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Forrit keyrir í þessum skjáhermi: að loka flipanum stöðvar það."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Forrit keyrir í skjáhermi: að loka stöðvar það."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Forrit keyra í nokkrum skjáhermum: að loka stöðvar þau."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Loka samt"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Forritinu lauk."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Forritinu lauk með kóða {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Ekki tókst að ræsa skjáherminn: {error}"

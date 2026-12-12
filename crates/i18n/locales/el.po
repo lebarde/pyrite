@@ -6170,3 +6170,35 @@ msgstr "Δρομέας"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Επιλογή"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Άνοιγμα τερματικού"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Ένα πρόγραμμα εκτελείται σε αυτό το τερματικό: το κλείσιμο της καρτέλας το τερματίζει."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Ένα πρόγραμμα εκτελείται σε ένα τερματικό: το κλείσιμο το τερματίζει."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Προγράμματα εκτελούνται σε πολλά τερματικά: το κλείσιμο τα τερματίζει."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Κλείσιμο παρ’ όλα αυτά"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Το πρόγραμμα τελείωσε."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Το πρόγραμμα τελείωσε με κωδικό {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Το τερματικό δεν μπόρεσε να ξεκινήσει: {error}"

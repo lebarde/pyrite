@@ -6198,3 +6198,35 @@ msgstr "Cúrsóir"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Roghnú"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Oscail teirminéal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Tá clár ag rith sa teirminéal seo: stopfaidh dúnadh an chluaisín é."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Tá clár ag rith i dteirminéal: stopfaidh dúnadh é."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Tá cláir ag rith i roinnt teirminéal: stopfaidh dúnadh iad."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Dún mar sin féin"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Chríochnaigh an clár."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Chríochnaigh an clár le cód {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Níorbh fhéidir an teirminéal a thosú: {error}"

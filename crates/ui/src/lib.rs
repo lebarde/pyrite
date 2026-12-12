@@ -70,6 +70,7 @@ pub mod suggest;
 mod swipe;
 mod switch;
 pub mod tabs;
+mod terminal;
 pub mod titlebar;
 pub mod transition;
 
@@ -304,6 +305,14 @@ pub struct App {
     release_notes: Option<Value>,
     /// The table picker (Insert Table…), while it is open.
     pub table_picker: Option<table_picker::TablePicker>,
+    /// What the terminals' panes keep between frames.
+    terminals: terminal::TerminalViews,
+    /// Closing asked while programs run in terminals: what closes once confirmed.
+    confirm_close: Option<dialogs::Closing>,
+    /// Closing tabs was confirmed: the command runs again without asking.
+    close_confirmed: bool,
+    /// Closing the window was confirmed: the next close request goes through.
+    quit_confirmed: bool,
 }
 
 /// Asks the system to choose a folder (or a file), starting at the given one; `None` when
@@ -417,6 +426,10 @@ impl App {
             help: None,
             release_notes: None,
             table_picker: None,
+            terminals: Default::default(),
+            confirm_close: None,
+            close_confirmed: false,
+            quit_confirmed: false,
         };
         // The caret of a reopened note is brought into view.
         app.editor.reveal = true;
@@ -581,6 +594,11 @@ impl App {
         if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
             return Err(self.reading_view());
         }
+        // Closing what ends programs in terminals asks first.
+        if let Some(closing) = self.closing_ends_programs(id, &params) {
+            self.confirm_close = Some(closing);
+            return Ok(Value::Null);
+        }
         // A note merging into another asks first (Note composer's Confirm file merge).
         if id == "file.merge"
             && let Some(into) = params.get("path").and_then(Value::as_str)
@@ -593,6 +611,12 @@ impl App {
         let before = self.session.tab.dirty;
         let view_before = self.session.tab.graph_view.as_ref().map(|v| v.local);
         let result = self.session.run(id, &params);
+        if id.starts_with("workspace.close") || dialogs::CLOSE_ALL.contains(&id) {
+            self.forget_closed_terminals();
+        }
+        if id.starts_with("terminal.set") && result.is_ok() {
+            self.terminals_follow_settings();
+        }
         // Each edit pushes the autosave back (it saves 2 s after the last one).
         if self.session.tab.dirty && (!before || mutates) {
             self.last_edit = Some(self.now);
@@ -1165,6 +1189,8 @@ mod tests_dock;
 mod tests_explorer;
 #[cfg(test)]
 mod tests_tables;
+#[cfg(test)]
+mod tests_terminal;
 #[cfg(test)]
 mod tests_transition;
 

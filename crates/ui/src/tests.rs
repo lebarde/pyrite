@@ -1266,7 +1266,10 @@ fn tabs_open_switch_and_close_from_the_window() {
     // Its shortcuts are the commands' own, named as the status bar names them.
     let keys: Vec<String> =
         crate::panes::empty_tab_actions(&h.state().session, false).into_iter().map(|(_, key, _)| key).collect();
-    assert_eq!(keys, ["Mod+N", "Mod+O", "Mod+W"].map(crate::bars::key_label));
+    // (Open terminal has no shortcut.)
+    let shown =
+        ["Mod+N", "Mod+O", "", "Mod+W"].map(|k| if k.is_empty() { String::new() } else { crate::bars::key_label(k) });
+    assert_eq!(keys, shown);
     assert!(!keys[0].contains("Mod"), "{keys:?}");
     h.event(egui::Event::Text("typed".into()));
     h.run();

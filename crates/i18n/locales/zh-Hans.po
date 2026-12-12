@@ -6138,3 +6138,35 @@ msgstr "光标"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "选区"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "打开终端"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "此终端中有程序正在运行：关闭标签页会结束它。"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "某个终端中有程序正在运行：关闭会结束它。"
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "多个终端中有程序正在运行：关闭会结束它们。"
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "仍然关闭"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "程序已结束。"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "程序已结束，代码为 {code}。"
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "终端无法启动：{error}"

@@ -6187,3 +6187,35 @@ msgstr "Kursur"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Għażla"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Iftaħ terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Programm qed jaħdem f’dan it-terminal: l-għeluq tat-tab iwaqqfu."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Programm qed jaħdem f’terminal: l-għeluq iwaqqfu."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Programmi qed jaħdmu f’diversi terminals: l-għeluq iwaqqafhom."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Agħlaq xorta waħda"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Il-programm intemm."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Il-programm intemm bil-kodiċi {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "It-terminal ma setax jibda: {error}"

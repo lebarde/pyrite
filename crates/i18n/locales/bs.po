@@ -6174,3 +6174,35 @@ msgstr "Kursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Odabir"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Otvori terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "U ovom terminalu radi program: zatvaranje kartice ga zaustavlja."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "U terminalu radi program: zatvaranje ga zaustavlja."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "U nekoliko terminala rade programi: zatvaranje ih zaustavlja."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Ipak zatvori"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Program je završio."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Program je završio s kodom {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminal se nije mogao pokrenuti: {error}"

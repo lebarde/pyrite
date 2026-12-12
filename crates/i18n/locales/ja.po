@@ -6140,3 +6140,35 @@ msgstr "カーソル"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "選択範囲"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "ターミナルを開く"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "このターミナルでプログラムが実行中です: タブを閉じると終了します。"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "ターミナルでプログラムが実行中です: 閉じると終了します。"
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "複数のターミナルでプログラムが実行中です: 閉じると終了します。"
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "それでも閉じる"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "プログラムが終了しました。"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "プログラムがコード {code} で終了しました。"
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "ターミナルを開始できませんでした: {error}"

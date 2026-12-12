@@ -6166,3 +6166,35 @@ msgstr "Kurtsorea"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Hautapena"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Ireki terminala"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Programa bat exekutatzen ari da terminal honetan: fitxa ixteak geldiarazten du."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Programa bat exekutatzen ari da terminal batean: ixteak geldiarazten du."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Programak exekutatzen ari dira hainbat terminaletan: ixteak geldiarazten ditu."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Itxi hala ere"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programa amaitu da."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programa {code} kodearekin amaitu da."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminala ezin izan da abiarazi: {error}"

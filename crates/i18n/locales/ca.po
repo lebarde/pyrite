@@ -6166,3 +6166,35 @@ msgstr "Cursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Selecció"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Obre un terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Un programa s’executa en aquest terminal: tancar la pestanya l’atura."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Un programa s’executa en un terminal: tancar l’atura."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "S’executen programes en diversos terminals: tancar els atura."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Tanca igualment"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "El programa ha acabat."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "El programa ha acabat amb el codi {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "El terminal no s’ha pogut iniciar: {error}"

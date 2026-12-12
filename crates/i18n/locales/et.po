@@ -6160,3 +6160,35 @@ msgstr "Kursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Valik"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Ava terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Selles terminalis töötab programm: vahekaardi sulgemine lõpetab selle."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Terminalis töötab programm: sulgemine lõpetab selle."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Mitmes terminalis töötavad programmid: sulgemine lõpetab need."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Sulge ikkagi"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programm lõppes."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programm lõppes koodiga {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminali ei õnnestunud käivitada: {error}"

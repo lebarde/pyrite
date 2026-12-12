@@ -6169,3 +6169,35 @@ msgstr "Cursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Auswiel"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Terminal opmaachen"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "An dësem Terminal leeft e Programm: den Tab zoumaachen hält en un."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "An engem Terminal leeft e Programm: zoumaachen hält en un."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "A verschiddenen Terminale lafe Programmer: zoumaachen hält se un."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Trotzdeem zoumaachen"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "De Programm ass op en Enn."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "De Programm ass mam Code {code} op en Enn."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Den Terminal konnt net starten: {error}"

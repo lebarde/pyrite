@@ -6172,3 +6172,35 @@ msgstr "Курсор"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Вылучэнне"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Адкрыць тэрмінал"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "У гэтым тэрмінале працуе праграма: закрыццё ўкладкі яе завершыць."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "У тэрмінале працуе праграма: закрыццё яе завершыць."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "У некалькіх тэрміналах працуюць праграмы: закрыццё іх завершыць."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Усё роўна закрыць"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Праграма завяршылася."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Праграма завяршылася з кодам {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Не ўдалося запусціць тэрмінал: {error}"

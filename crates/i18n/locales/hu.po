@@ -6165,3 +6165,35 @@ msgstr "Kurzor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Kijelölés"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Terminál megnyitása"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Ebben a terminálban fut egy program: a lap bezárása leállítja."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Egy terminálban fut egy program: a bezárás leállítja."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Több terminálban futnak programok: a bezárás leállítja őket."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Bezárás mégis"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "A program befejeződött."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "A program {code} kóddal fejeződött be."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "A terminált nem sikerült elindítani: {error}"

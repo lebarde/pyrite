@@ -307,7 +307,7 @@ fn setting(
             Some("toggle") => it.toggle(ui, look, runs),
             Some("actions") => it.actions(ui, dialog, runs),
             Some("choice") => it.choice(ui, runs),
-            Some("color") => it.color(ui, accent, runs),
+            Some("color") => it.color(ui, look, accent, runs),
             Some("text") => it.text(ui, dialog, runs),
             Some("lines") => it.lines(ui, dialog, runs),
             Some("number") => it.number(ui, dialog, runs),
@@ -436,16 +436,23 @@ impl<'a> Setting<'a> {
         });
     }
 
-    /// A colour, `accent` when none is set; Reset goes back to the theme's.
-    fn color(&self, ui: &mut egui::Ui, accent: [u8; 3], runs: &mut Vec<(String, Value)>) {
+    /// A colour; none set, the theme's: its variable `var` when the setting names one, else
+    /// `accent`. Reset goes back to the theme's.
+    fn color(&self, ui: &mut egui::Ui, look: &mut crate::look::Look, accent: [u8; 3], runs: &mut Vec<(String, Value)>) {
         if !self.value.is_null() && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked() {
-            self.run(runs, json!({}));
+            self.run(runs, self.own_params());
         }
-        let mut c = self.value.as_str().and_then(rgb).unwrap_or(accent);
+        let themes = || at(self.set, "var").as_str().and_then(|v| look.style(&[]).var(v)).and_then(|c| rgb(&c));
+        let mut c = self.value.as_str().and_then(rgb).or_else(themes).unwrap_or(accent);
         if ui.color_edit_button_srgb(&mut c).changed() {
             let hex = format!("#{:02x}{:02x}{:02x}", c[0], c[1], c[2]);
-            self.run(runs, json!({ self.param: hex }));
+            self.run(runs, self.set_to(json!(hex)));
         }
+    }
+
+    /// The setting's own parameters alone (which colour, which role): what resets it.
+    fn own_params(&self) -> Value {
+        Value::Object(at(self.set, "params").as_object().cloned().unwrap_or_default())
     }
 
     /// The text being typed in this setting's field, or `shown` when another has the keyboard.
@@ -505,7 +512,7 @@ impl<'a> Setting<'a> {
             && !self.value.is_null()
             && ui.small_button(tr("Reset")).on_hover_text(tr("The theme's own")).clicked()
         {
-            self.run(runs, json!({}));
+            self.run(runs, self.own_params());
             dialog.dragging = None;
         }
         let unit = at(self.set, "unit").as_str().map(|u| format!(" {}", tr(u))).unwrap_or_default();
@@ -514,12 +521,13 @@ impl<'a> Setting<'a> {
             Some((d, v)) if d == self.id => *v,
             _ => self.value.as_f64().unwrap_or(16.0),
         };
-        let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(1.0).suffix(unit));
+        let step = at(self.set, "step").as_f64().unwrap_or(1.0);
+        let resp = ui.add(egui::Slider::new(&mut v, min..=max).step_by(step).suffix(unit));
         if resp.dragged() {
             dialog.dragging = Some((self.id.to_string(), v));
         } else if resp.changed() || resp.drag_stopped() {
             dialog.dragging = None;
-            self.run(runs, json!({ self.param: v }));
+            self.run(runs, self.set_to(json!(v)));
         }
     }
 }

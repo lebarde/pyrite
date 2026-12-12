@@ -34,12 +34,20 @@ pub(crate) fn empty_tab_actions(s: &Session, finger: bool) -> Vec<(&'static str,
             ("New Base", "bases.new"),
             ("New Canvas", "canvas.new"),
             ("Go to file", "nav.quickSwitcher"),
+            ("Open terminal", "terminal.openHere"),
         ]
     } else {
-        &[("Create new note", "file.new"), ("Go to file", "nav.quickSwitcher"), ("Close", "workspace.closeTab")]
+        &[
+            ("Create new note", "file.new"),
+            ("Go to file", "nav.quickSwitcher"),
+            ("Open terminal", "terminal.openHere"),
+            ("Close", "workspace.closeTab"),
+        ]
     };
+    // Not what this build can't do (a terminal on the web).
     actions
         .iter()
+        .filter(|(_, id)| s.registry().get(id).is_some_and(|spec| s.why_off(spec).is_none()))
         .map(|&(label, id)| {
             let key = if finger { "" } else { s.registry().get(id).map(|c| s.shortcut(c)).unwrap_or_default() };
             (label, if key.is_empty() { String::new() } else { crate::bars::key_label(key) }, id)
@@ -84,6 +92,11 @@ impl App {
         ctx: &egui::Context,
     ) -> (Option<graph::GraphAsk>, Option<&'static str>) {
         self.note_room = Some(ui.available_rect_before_wrap());
+        if self.session.tab.terminal.is_some() {
+            let id = self.session.tab.id;
+            self.terminal_pane(ui, id, true);
+            return (None, None);
+        }
         if self.session.tab.graph_view.is_some() {
             return (self.graph.show(ui, &mut self.look, &self.session), None);
         }
@@ -293,6 +306,18 @@ impl App {
     /// as a phone's toolbar), over a note being edited only (not in Reading view, where none of
     /// its buttons can act).
     pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
+        // A terminal on a touch screen: the keys its keyboard lacks, in the toolbar's place.
+        if self.session.tab.terminal.is_some() {
+            if self.look.finger {
+                let style = self.look.style(&[Node::with("formatbar", &["bottom"])]);
+                let r = egui::Panel::bottom(egui::Id::new(("terminal-keys", pane)))
+                    .show_separator_line(false)
+                    .frame(look::frame(&style))
+                    .show(ui, |ui| self.terminal_keybar(ui));
+                look::paint_borders(&ui.ctx().layer_painter(r.response.layer_id), r.response.rect, &style);
+            }
+            return;
+        }
         let a = &self.session.appearance;
         let note = self.session.tab.graph_view.is_none()
             && self.session.tab.canvas.is_none()
@@ -321,6 +346,9 @@ impl App {
     /// tab is named). Whether it was clicked.
     pub(crate) fn other_pane(&mut self, ui: &mut egui::Ui, pane: u64, id: u64) -> bool {
         let Some((doc, sel, other)) = self.session.parked_view(id) else { return false };
+        if other == Some("terminal") {
+            return self.terminal_pane(ui, id, false);
+        }
         if let Some(kind) = other {
             let r = ui.available_rect_before_wrap();
             let resp = ui.allocate_rect(r, Sense::click());

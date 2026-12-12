@@ -6169,3 +6169,35 @@ msgstr "Cursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Pinili"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Buksan ang terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "May program na tumatakbo sa terminal na ito: ihihinto ito ng pagsara ng tab."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "May program na tumatakbo sa isang terminal: ihihinto ito ng pagsara."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "May mga program na tumatakbo sa ilang terminal: ihihinto sila ng pagsara."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Isara pa rin"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Natapos ang program."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Natapos ang program na may code {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Hindi masimulan ang terminal: {error}"

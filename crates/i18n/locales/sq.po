@@ -6164,3 +6164,35 @@ msgstr "Kursori"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Përzgjedhja"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Hap terminalin"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Në këtë terminal po punon një program: mbyllja e skedës e ndalon."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Në një terminal po punon një program: mbyllja e ndalon."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Në disa terminale po punojnë programe: mbyllja i ndalon."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Mbylle sidoqoftë"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programi përfundoi."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programi përfundoi me kodin {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminali nuk mundi të niset: {error}"

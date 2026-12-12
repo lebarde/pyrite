@@ -23,6 +23,10 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg",
 skrifa = { version = "0.44", default-features = false, features = ["std"] }
 vello_cpu = { version = "0.1", default-features = false, features = ["std", "u8_pipeline", "f32_pipeline"] }
 
+# The terminals' emulator, off the web (it can't start programs there).
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+pyrite-terminal = { workspace = true }
+
 [dev-dependencies]
 pyrite-harness = { workspace = true, features = ["testing"] }
 egui_kittest = "0.36"

@@ -6266,3 +6266,35 @@ msgstr "Curseur"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Sélection"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Ouvrir un terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Un programme tourne dans ce terminal : fermer l’onglet l’arrête."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Un programme tourne dans un terminal : fermer l’arrête."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Des programmes tournent dans plusieurs terminaux : fermer les arrête."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Fermer quand même"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Le programme s’est terminé."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Le programme s’est terminé avec le code {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Le terminal n’a pas pu démarrer : {error}"

@@ -6164,3 +6164,35 @@ msgstr "Կուրսոր"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Ընտրություն"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Բացել տերմինալ"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Այս տերմինալում ծրագիր է աշխատում. ներդիրը փակելը կավարտի այն։"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Տերմինալում ծրագիր է աշխատում. փակելը կավարտի այն։"
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Մի քանի տերմինալներում ծրագրեր են աշխատում. փակելը կավարտի դրանք։"
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Միևնույն է փակել"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Ծրագիրն ավարտվեց։"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Ծրագիրն ավարտվեց {code} կոդով։"
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Տերմինալը չհաջողվեց գործարկել. {error}"

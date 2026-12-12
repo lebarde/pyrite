@@ -6148,3 +6148,35 @@ msgstr "Con trỏ"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Vùng chọn"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Mở terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Một chương trình đang chạy trong terminal này: đóng thẻ sẽ kết thúc nó."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Một chương trình đang chạy trong một terminal: đóng sẽ kết thúc nó."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Các chương trình đang chạy trong nhiều terminal: đóng sẽ kết thúc chúng."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Vẫn đóng"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Chương trình đã kết thúc."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Chương trình đã kết thúc với mã {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Không thể khởi động terminal: {error}"

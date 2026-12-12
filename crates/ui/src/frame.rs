@@ -97,7 +97,10 @@ impl App {
         let ctx = ui.ctx().clone();
         self.ready(&ctx);
         self.back_button(&ctx);
-        if self.keyboard_is_free(&ctx) {
+        self.ask_before_quitting(&ctx);
+        if self.keyboard_is_free(&ctx) && self.session.tab.terminal.is_some() {
+            self.terminal_keyboard(&ctx);
+        } else if self.keyboard_is_free(&ctx) {
             self.keyboard(&ctx);
         } else if !self.dialog_open() {
             self.field_shortcuts(&ctx);
@@ -259,6 +262,8 @@ impl App {
             let wanted: Vec<&str> = FontRole::ALL
                 .iter()
                 .flat_map(|r| settings.fonts(*r))
+                // The terminals' too.
+                .chain(&self.session.terminals.settings.fonts)
                 .map(String::as_str)
                 .filter(|f| !pyrite_engine::system_fonts::BUNDLED.contains(f))
                 .collect();
@@ -341,6 +346,7 @@ impl App {
             && self.session.presentation.is_none()
             && !self.editor.caret_menu.is_open()
             && self.table_picker.is_none()
+            && self.confirm_close.is_none()
             && self.history.is_none()
             && !self.agent_window)
     }
@@ -984,6 +990,7 @@ impl App {
         self.file_dialog_answer(ctx);
         self.confirm_delete(ctx);
         self.confirm_merge(ctx);
+        self.confirm_close(ctx);
         self.confirm_replace(ctx);
         self.question(ctx);
         self.files_access_dialog(ctx);

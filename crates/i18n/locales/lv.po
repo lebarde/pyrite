@@ -6173,3 +6173,35 @@ msgstr "Kursors"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Atlase"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Atvērt termināli"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Šajā terminālī darbojas programma: cilnes aizvēršana to apturēs."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Terminālī darbojas programma: aizvēršana to apturēs."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Vairākos termināļos darbojas programmas: aizvēršana tās apturēs."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Tomēr aizvērt"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programma beidzās."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programma beidzās ar kodu {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Termināli neizdevās palaist: {error}"

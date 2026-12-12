@@ -6150,3 +6150,35 @@ msgstr "Kursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Pilihan"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Buka terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Satu program sedang berjalan dalam terminal ini: menutup tab akan menghentikannya."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Satu program sedang berjalan dalam sebuah terminal: menutup akan menghentikannya."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Program sedang berjalan dalam beberapa terminal: menutup akan menghentikannya."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Tutup juga"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Program telah tamat."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Program tamat dengan kod {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminal tidak dapat dimulakan: {error}"

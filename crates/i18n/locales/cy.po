@@ -6206,3 +6206,35 @@ msgstr "Cyrchwr"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Dewis"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Agor terfynell"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Mae rhaglen yn rhedeg yn y derfynell hon: mae cau’r tab yn ei hatal."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Mae rhaglen yn rhedeg mewn terfynell: mae cau yn ei hatal."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Mae rhaglenni’n rhedeg mewn sawl terfynell: mae cau yn eu hatal."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Cau beth bynnag"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Daeth y rhaglen i ben."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Daeth y rhaglen i ben gyda chod {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Methodd y derfynell â chychwyn: {error}"

@@ -3438,6 +3438,7 @@ dependencies = [
  "pyrite-harness",
  "pyrite-i18n",
  "pyrite-icon",
+ "pyrite-terminal",
  "serde_json",
  "skrifa 0.44.0",
  "unicode-bidi",

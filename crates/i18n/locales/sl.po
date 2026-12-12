@@ -6182,3 +6182,35 @@ msgstr "Kazalec"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Izbor"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Odpri terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "V tem terminalu teče program: zaprtje zavihka ga konča."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "V terminalu teče program: zaprtje ga konča."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "V več terminalih tečejo programi: zaprtje jih konča."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Vseeno zapri"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Program se je končal."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Program se je končal s kodo {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminala ni bilo mogoče zagnati: {error}"

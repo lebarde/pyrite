@@ -6160,3 +6160,35 @@ msgstr "Kursor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Seçim"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Terminalı aç"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Bu terminalda proqram işləyir: vərəqi bağlamaq onu dayandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Terminalda proqram işləyir: bağlamaq onu dayandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Bir neçə terminalda proqramlar işləyir: bağlamaq onları dayandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Yenə də bağla"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Proqram başa çatdı."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Proqram {code} kodu ilə başa çatdı."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminal işə düşə bilmədi: {error}"

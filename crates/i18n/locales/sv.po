@@ -6164,3 +6164,35 @@ msgstr "Markör"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Markering"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Öppna terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Ett program körs i den här terminalen: att stänga fliken avslutar det."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Ett program körs i en terminal: att stänga avslutar det."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Program körs i flera terminaler: att stänga avslutar dem."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Stäng ändå"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programmet avslutades."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programmet avslutades med kod {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminalen kunde inte starta: {error}"

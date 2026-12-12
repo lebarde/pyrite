@@ -6172,3 +6172,35 @@ msgstr "Kurzor"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Výber"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Otvoriť terminál"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "V tomto termináli beží program: zatvorenie karty ho ukončí."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "V termináli beží program: zatvorenie ho ukončí."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "V niekoľkých termináloch bežia programy: zatvorenie ich ukončí."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Napriek tomu zatvoriť"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Program skončil."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Program skončil s kódom {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminál sa nepodarilo spustiť: {error}"

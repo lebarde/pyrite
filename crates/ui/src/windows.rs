@@ -50,7 +50,11 @@ impl App {
         let own = class != egui::ViewportClass::EmbeddedWindow;
         let focused = own && ctx.input(|i| i.viewport().focused == Some(true));
         if focused && self.session.active_window() == window && !ctx.egui_wants_keyboard_input() {
-            self.keyboard(&ctx);
+            if self.session.tab.terminal.is_some() {
+                self.terminal_keyboard(&ctx);
+            } else {
+                self.keyboard(&ctx);
+            }
         }
         // Each pane has its own tab bar here (the title bar is the main window's); dragging a
         // tab stays within its window.

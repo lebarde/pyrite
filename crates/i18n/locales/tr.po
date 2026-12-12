@@ -6161,3 +6161,35 @@ msgstr "İmleç"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Seçim"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Terminal aç"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Bu terminalde bir program çalışıyor: sekmeyi kapatmak onu sonlandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Bir terminalde bir program çalışıyor: kapatmak onu sonlandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Birkaç terminalde programlar çalışıyor: kapatmak onları sonlandırır."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Yine de kapat"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Program sona erdi."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Program {code} koduyla sona erdi."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminal başlatılamadı: {error}"

@@ -6159,3 +6159,35 @@ msgstr "סמן"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "בחירה"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "פתיחת מסוף"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "תוכנית רצה במסוף הזה: סגירת הכרטיסייה תסיים אותה."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "תוכנית רצה במסוף: הסגירה תסיים אותה."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "תוכניות רצות בכמה מסופים: הסגירה תסיים אותן."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "לסגור בכל זאת"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "התוכנית הסתיימה."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "התוכנית הסתיימה עם הקוד {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "לא ניתן היה להפעיל את המסוף: {error}"

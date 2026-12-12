@@ -6165,3 +6165,35 @@ msgstr "Курсор"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Избор"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Отвори терминал"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Во овој терминал работи програма: затворањето на јазичето ја запира."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Во терминал работи програма: затворањето ја запира."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Во неколку терминали работат програми: затворањето ги запира."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Сепак затвори"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Програмата заврши."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Програмата заврши со код {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Терминалот не можеше да се стартува: {error}"

@@ -6161,3 +6161,35 @@ msgstr "კურსორი"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "მონიშვნა"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "ტერმინალის გახსნა"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "ამ ტერმინალში პროგრამა მუშაობს: ჩანართის დახურვა მას დაასრულებს."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "ტერმინალში პროგრამა მუშაობს: დახურვა მას დაასრულებს."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "რამდენიმე ტერმინალში პროგრამები მუშაობს: დახურვა მათ დაასრულებს."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "მაინც დახურვა"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "პროგრამა დასრულდა."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "პროგრამა დასრულდა კოდით {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "ტერმინალის გაშვება ვერ მოხერხდა: {error}"

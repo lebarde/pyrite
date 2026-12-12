@@ -6138,3 +6138,35 @@ msgstr "游標"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "選取範圍"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "開啟終端機"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "此終端機中有程式正在執行：關閉分頁會結束它。"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "某個終端機中有程式正在執行：關閉會結束它。"
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "多個終端機中有程式正在執行：關閉會結束它們。"
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "仍然關閉"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "程式已結束。"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "程式已結束，代碼為 {code}。"
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "終端機無法啟動：{error}"

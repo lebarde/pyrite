@@ -113,6 +113,30 @@
   --code-variable: #a63d5e;
   --code-property: #7d5a12;
 
+  /* Terminals: the 16 ANSI colours and the rest, from the palette (Settings › Terminal may
+   * choose each). Black stays dark and white light in every scheme, as programs expect (white
+   * still reads on a light background); the bright ones are the plain ones lightened. */
+  --terminal-foreground: var(--text);
+  --terminal-background: var(--background);
+  --terminal-cursor: var(--accent);
+  --terminal-selection: var(--selection);
+  --terminal-black: color-mix(in srgb, var(--text) 92%, var(--background));
+  --terminal-red: var(--text-error);
+  --terminal-green: var(--code-string);
+  --terminal-yellow: var(--code-property);
+  --terminal-blue: var(--code-function);
+  --terminal-magenta: var(--code-keyword);
+  --terminal-cyan: color-mix(in srgb, var(--code-type) 60%, var(--code-string));
+  --terminal-white: color-mix(in srgb, var(--text) 40%, var(--background));
+  --terminal-bright-black: var(--text-muted);
+  --terminal-bright-red: color-mix(in srgb, var(--terminal-red) 75%, #ffffff);
+  --terminal-bright-green: color-mix(in srgb, var(--terminal-green) 75%, #ffffff);
+  --terminal-bright-yellow: color-mix(in srgb, var(--terminal-yellow) 75%, #ffffff);
+  --terminal-bright-blue: color-mix(in srgb, var(--terminal-blue) 75%, #ffffff);
+  --terminal-bright-magenta: color-mix(in srgb, var(--terminal-magenta) 75%, #ffffff);
+  --terminal-bright-cyan: color-mix(in srgb, var(--terminal-cyan) 75%, #ffffff);
+  --terminal-bright-white: color-mix(in srgb, var(--text) 28%, var(--background));
+
   /* Headings */
   --h1-size: 1.8em;
   --h2-size: 1.5em;
@@ -164,6 +188,11 @@
   --code-function: #92b2fa;
   --code-variable: #ee8cab;
   --code-property: #dcc074;
+  --terminal-black: color-mix(in srgb, var(--text) 18%, var(--background));
+  --terminal-cyan: var(--code-type);
+  --terminal-white: color-mix(in srgb, var(--text) 85%, var(--background));
+  --terminal-bright-black: var(--text-faint);
+  --terminal-bright-white: color-mix(in srgb, var(--text) 70%, #ffffff);
 }
 
 /* Whatever changes goes to its new look little by little. On every node, with the weakest of

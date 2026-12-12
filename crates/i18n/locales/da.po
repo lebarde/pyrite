@@ -6158,3 +6158,35 @@ msgstr "Markør"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Markering"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Åbn terminal"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Et program kører i denne terminal: at lukke fanen stopper det."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Et program kører i en terminal: at lukke stopper det."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Programmer kører i flere terminaler: at lukke stopper dem."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Luk alligevel"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programmet er afsluttet."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programmet er afsluttet med kode {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Terminalen kunne ikke starte: {error}"

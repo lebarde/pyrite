@@ -6192,3 +6192,35 @@ msgstr "المؤشر"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "التحديد"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "فتح طرفية"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "برنامج يعمل في هذه الطرفية: إغلاق علامة التبويب يُنهيه."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "برنامج يعمل في طرفية: الإغلاق يُنهيه."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "برامج تعمل في عدة طرفيات: الإغلاق يُنهيها."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "إغلاق على أي حال"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "انتهى البرنامج."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "انتهى البرنامج بالرمز {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "تعذّر بدء الطرفية: {error}"

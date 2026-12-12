@@ -90,6 +90,21 @@ pub(crate) enum Question {
     UpdateLinks { links: u64, notes: u64 },
 }
 
+/// Closing something while programs run in its terminals, asked first (owner's decision,
+/// 2026-12-12: Cancel or Close anyway; no question once the programs have ended).
+#[derive(Clone, Debug, PartialEq)]
+pub(crate) struct Closing {
+    /// The command that closes, run again once confirmed; none: the window closes.
+    pub(crate) command: Option<(String, Value)>,
+    /// How many terminals run a program there.
+    pub(crate) running: usize,
+    /// It is one tab, the terminal's own.
+    pub(crate) one_tab: bool,
+}
+
+/// The commands that close every tab, ending their terminals: asked first, then run again.
+pub(crate) const CLOSE_ALL: &[&str] = &["vault.open", "app.reload", "workspaces.load"];
+
 /// The system's access to all files, on a phone (`App::files_access_granted`).
 #[derive(Default)]
 pub(crate) struct FilesAccess {
@@ -746,6 +761,104 @@ impl App {
             self.run("vault.updateMovedLinks", json!({"update": update}));
             self.dialog_focus.closed("question");
             self.question = None;
+        }
+    }
+
+    /// What running `id` with `params` would close while programs run in terminals, to ask
+    /// first; none when nothing runs there, or it was already confirmed.
+    pub(crate) fn closing_ends_programs(&mut self, id: &str, params: &Value) -> Option<Closing> {
+        if params.get("discard").and_then(Value::as_bool) == Some(true) || std::mem::take(&mut self.close_confirmed) {
+            return None;
+        }
+        let tabs = self.session.tabs();
+        let index = params.get("index").and_then(Value::as_u64).and_then(|i| usize::try_from(i).ok());
+        let at = index.or_else(|| tabs.iter().position(|t| t.active));
+        let ends = |t: &pyrite_engine::TabInfo| t.running && !t.pinned;
+        let (running, one_tab) = match id {
+            "workspace.closeTab" => (at.and_then(|i| tabs.get(i)).is_some_and(ends).into(), true),
+            "workspace.closeOtherTabs" => {
+                (tabs.iter().enumerate().filter(|(i, t)| Some(*i) != at && ends(t)).count(), false)
+            }
+            // Opening the vault already open closes nothing.
+            "vault.open"
+                if params
+                    .get("path")
+                    .and_then(Value::as_str)
+                    .map(std::path::PathBuf::from)
+                    .and_then(|p| p.canonicalize().ok())
+                    == self.session.vault_root.clone() =>
+            {
+                (0, false)
+            }
+            _ if CLOSE_ALL.contains(&id) => (self.session.running_terminals(), false),
+            _ => (0, false),
+        };
+        (running > 0).then(|| Closing { command: Some((id.to_string(), params.clone())), running, one_tab })
+    }
+
+    /// The window is closing while programs run in its terminals: it stays, and asks.
+    pub(crate) fn ask_before_quitting(&mut self, ctx: &egui::Context) {
+        if !ctx.input(|i| i.viewport().close_requested()) || std::mem::take(&mut self.quit_confirmed) {
+            return;
+        }
+        let running = self.session.running_terminals();
+        if running > 0 {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            self.confirm_close = Some(Closing { command: None, running, one_tab: false });
+        }
+    }
+
+    /// Ask before closing what ends programs ([`Closing`]): Cancel has the focus, as Escape
+    /// cancels; Close anyway runs the command again, or closes the window.
+    pub(crate) fn confirm_close(&mut self, ctx: &egui::Context) {
+        let Some(closing) = self.confirm_close.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let mut confirmed = false;
+        let text = if closing.one_tab {
+            tr("A program is running in this terminal: closing the tab ends it.")
+        } else if closing.running == 1 {
+            tr("A program is running in a terminal: closing ends it.")
+        } else {
+            tr("Programs are running in several terminals: closing ends them.")
+        };
+        egui::Window::new(tr("Close"))
+            .id(egui::Id::new("confirm-close"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    ui.label(text);
+                    ui.horizontal(|ui| {
+                        let cancel = ui.button(tr("Cancel"));
+                        self.dialog_focus.default_button("confirm-close", &cancel);
+                        done |= cancel.clicked();
+                        confirmed = ui.button(tr("Close anyway")).clicked();
+                    });
+                })
+            });
+        if confirmed {
+            match closing.command {
+                Some((id, mut params)) if id.starts_with("workspace.close") => {
+                    if let Some(p) = params.as_object_mut() {
+                        p.insert("discard".into(), json!(true));
+                    }
+                    self.run(&id, params);
+                }
+                Some((id, params)) => {
+                    self.close_confirmed = true;
+                    self.run(&id, params);
+                    self.close_confirmed = false;
+                }
+                None => {
+                    self.quit_confirmed = true;
+                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+                }
+            }
+        }
+        if done || confirmed {
+            self.dialog_focus.closed("confirm-close");
+            self.confirm_close = None;
         }
     }
 

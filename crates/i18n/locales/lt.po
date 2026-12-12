@@ -6174,3 +6174,35 @@ msgstr "Žymeklis"
 #: crates/engine/src/cmd/terminal.rs
 msgid "Selection"
 msgstr "Žymėjimas"
+
+#: crates/ui/src/terminal.rs
+msgid "Open terminal"
+msgstr "Atverti terminalą"
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in this terminal: closing the tab ends it."
+msgstr "Šiame terminale veikia programa: uždarius kortelę ji bus sustabdyta."
+
+#: crates/ui/src/terminal.rs
+msgid "A program is running in a terminal: closing ends it."
+msgstr "Terminale veikia programa: uždarius ji bus sustabdyta."
+
+#: crates/ui/src/terminal.rs
+msgid "Programs are running in several terminals: closing ends them."
+msgstr "Keliuose terminaluose veikia programos: uždarius jos bus sustabdytos."
+
+#: crates/ui/src/terminal.rs
+msgid "Close anyway"
+msgstr "Vis tiek uždaryti"
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended."
+msgstr "Programa baigėsi."
+
+#: crates/ui/src/terminal.rs
+msgid "The program ended with code {code}."
+msgstr "Programa baigėsi kodu {code}."
+
+#: crates/ui/src/terminal.rs
+msgid "The terminal couldn't start: {error}"
+msgstr "Nepavyko paleisti terminalo: {error}"

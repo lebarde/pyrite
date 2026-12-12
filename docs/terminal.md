@@ -89,17 +89,22 @@ Done and committed (Terminal 1/4 to 3/4):
 
 Not done, in the order to take them up:
 
-1. **UI polish**: the settings section was checked by a kittest test only, not by eye (open
-   Settings › Terminal and look at it in the four themes); a terminal in a separate window was not
-   tried; italic falls back to upright when the font has no italic; Ctrl+V with an empty system
-   clipboard sends nothing (egui-winit emits no Paste event then).
-2. **Screenshots in the four themes** of the settings section and of a full-screen program
-   (`htop`, `vim`), and a mouse-reporting program (`htop` clicks, `vim` with `mouse=a`).
+1. **UI polish**: the settings section was checked by a kittest test only, not by eye. On
+   2026-12-12 its screenshots were taken in the four themes and in French (`settings-*`,
+   `settings-fr`, under `target/weekend/shots/`): taken, not looked at, so nothing is judged yet.
+   A terminal in a separate window ran `htop` and took input (`separate-window*`), taken, not
+   looked at; the window cannot be moved back to the main window by a command. Italic falls back
+   to upright when the font has no italic; Ctrl+V with an empty system clipboard sends nothing
+   (egui-winit emits no Paste event then).
+2. **Screenshots of full-screen programs**: `htop` in the four themes, a click on a column header,
+   a resize to 900 × 600 (`htop-*`), and `vim` with `mouse=a`, a click and the wheel (`vim-*`) were
+   taken on 2026-12-12, not looked at. The clicks' effect is not checked yet (no image was read).
 3. **Android**: the special-keys row (Esc, Tab, Ctrl, Alt held for the next key, the arrows) is
-   wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
-   seen on a device; `cargo xtask android` (arm64, then `--abi x86_64` for the emulator) was not
-   run since the terminal crate joined; `/system/bin/sh` and the soft keyboard's events in the
-   terminal need trying on the Pixel (portrait only). Then docs/android.md.
+    wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
+    seen on a device. State on 2026-12-12 (T4): `cargo xtask android --check` passes and the x86_64
+    APK builds and installs on the emulator; the palette could not be driven blind, so the key row
+    is still not seen. `/system/bin/sh` and the soft keyboard's events in the terminal need trying
+    on the Pixel (portrait only). See docs/android.md, « The terminal ».
 4. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
    `pwsh`/`powershell` choice. On Windows, `runs_a_program` is false (only "alive" is known),
    which is enough for the confirmations.

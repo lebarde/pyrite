@@ -2618,7 +2618,7 @@ msgstr "ჩანაცვლება ამით"
 msgid "Replace all"
 msgstr "ყველას ჩანაცვლება"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "„{query}“-ის ჩანაცვლება „{with}“-ით: {matches} დამთხვევა {notes} ჩანაწერში."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2627,7 +2627,7 @@ msgstr "თითოეული ჩანაწერის წინა ტე
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} სტრიქონი უცვლელი რჩება: მათ მისაღწევად გაითვალისწინეთ რეგისტრი."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "ჩანაცვლდა {matches} დამთხვევა {notes} ჩანაწერში"
 
 msgid "Turn CSS Snippet On or Off"

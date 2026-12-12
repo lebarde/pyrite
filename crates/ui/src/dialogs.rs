@@ -772,7 +772,7 @@ impl App {
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                     ui.label(fill(
-                        tr("Replace “{query}” with “{with}”: {matches} matches in {notes} notes."),
+                        tr("Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."),
                         &[
                             ("query", &plan.query),
                             ("with", &plan.with),
@@ -812,7 +812,7 @@ impl App {
             Ok(r) => {
                 let count = |key: &str| r.get(key).and_then(serde_json::Value::as_u64).unwrap_or(0);
                 let (matches, notes) = (count("matches"), count("notes"));
-                let text = tr("Replaced {matches} matches in {notes} notes");
+                let text = tr("Replaced. Matches: {matches}, notes: {notes}");
                 self.session.status = fill(text, &[("matches", &matches), ("notes", &notes)]);
             }
             Err(e) => self.session.status = e.to_string(),

@@ -2623,8 +2623,8 @@ msgstr "Substitueix per"
 msgid "Replace all"
 msgstr "Substitueix-ho tot"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "Substitueix «{query}» per «{with}»: {matches} coincidències en {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "Substituir «{query}» per «{with}»? Coincidències: {matches}, notes: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "El text anterior de cada nota es conserva a l'historial de recuperació."
@@ -2632,8 +2632,8 @@ msgstr "El text anterior de cada nota es conserva a l'historial de recuperació.
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} línies es queden igual: distingiu majúscules per arribar-hi."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "S'han substituït {matches} coincidències en {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "Substituït. Coincidències: {matches}, notes: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "Activa o desactiva un fragment CSS"

@@ -2619,7 +2619,7 @@ msgstr "Мынаған ауыстыру"
 msgid "Replace all"
 msgstr "Барлығын ауыстыру"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "«{query}» мәтінін «{with}» мәтініне ауыстыру: сәйкестік {matches}, жазба {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2628,7 +2628,7 @@ msgstr "Әр жазбаның бұрынғы мәтіні қалпына кел�
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Өзгермейтін жолдар: {lines}. Оларға жету үшін регистрді ескеріңіз."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Ауыстырылды: сәйкестік {matches}, жазба {notes}"
 
 msgid "Turn CSS Snippet On or Off"

@@ -2621,7 +2621,7 @@ msgstr "Zamień na"
 msgid "Replace all"
 msgstr "Zamień wszystko"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Zamień „{query}” na „{with}”: dopasowań {matches}, notatek {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2630,7 +2630,7 @@ msgstr "Poprzedni tekst każdej notatki pozostaje w historii odzyskiwania."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Wiersze bez zmian: {lines}. Aby do nich dotrzeć, uwzględnij wielkość liter."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Zamieniono dopasowań: {matches}, notatek: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

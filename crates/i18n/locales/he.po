@@ -2609,8 +2609,8 @@ msgstr "החלפה ב־"
 msgid "Replace all"
 msgstr "החלפת הכול"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "החלפת \"{query}\" ב־\"{with}\": {matches} התאמות ב־{notes} פתקים."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "להחליף את \"{query}\" ב־\"{with}\"? התאמות: {matches}, פתקים: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "הטקסט הקודם של כל פתק נשאר בהיסטוריית שחזור הקבצים שלו."
@@ -2618,8 +2618,8 @@ msgstr "הטקסט הקודם של כל פתק נשאר בהיסטוריית ש�
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} שורות נשארות כפי שהן: התאימו רישיות כדי להגיע אליהן."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "הוחלפו {matches} התאמות ב־{notes} פתקים"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "הוחלף. התאמות: {matches}, פתקים: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "הפעלה או כיבוי של קטע CSS"

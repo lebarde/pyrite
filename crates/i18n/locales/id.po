@@ -2617,7 +2617,7 @@ msgstr "Ganti dengan"
 msgid "Replace all"
 msgstr "Ganti semua"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Ganti “{query}” dengan “{with}”: {matches} kecocokan di {notes} catatan."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2626,7 +2626,7 @@ msgstr "Teks lama setiap catatan tetap ada di riwayat pemulihannya."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} baris tetap seperti semula: cocokkan huruf besar-kecil untuk menjangkaunya."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "{matches} kecocokan diganti di {notes} catatan"
 
 msgid "Turn CSS Snippet On or Off"

@@ -2618,8 +2618,8 @@ msgstr "استبدال بـ"
 msgid "Replace all"
 msgstr "استبدال الكل"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "استبدال «{query}» بـ «{with}»: {matches} تطابق في {notes} ملاحظة."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "استبدال «{query}» بـ «{with}»؟ التطابقات: {matches}، الملاحظات: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "يبقى النص السابق لكل ملاحظة في سجل استرداد الملفات الخاص بها."
@@ -2627,8 +2627,8 @@ msgstr "يبقى النص السابق لكل ملاحظة في سجل استر�
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "تبقى {lines} أسطر كما هي: طابق حالة الأحرف للوصول إليها."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "استُبدل {matches} تطابق في {notes} ملاحظة"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "تم الاستبدال. التطابقات: {matches}، الملاحظات: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "تشغيل مقتطف CSS أو إيقافه"

@@ -2621,8 +2621,8 @@ msgstr "Zëvendëso me"
 msgid "Replace all"
 msgstr "Zëvendëso të gjitha"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "Zëvendëso “{query}” me “{with}”: {matches} përputhje në {notes} shënime."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "Të zëvendësohet “{query}” me “{with}”? Përputhje: {matches}, shënime: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "Teksti i mëparshëm i çdo shënimi mbetet në historikun e rikthimit."
@@ -2630,8 +2630,8 @@ msgstr "Teksti i mëparshëm i çdo shënimi mbetet në historikun e rikthimit."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} rreshta mbeten siç janë: përputh shkronjat e mëdha për t'i arritur."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "U zëvendësuan {matches} përputhje në {notes} shënime"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "U zëvendësua. Përputhje: {matches}, shënime: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "Aktivizo ose çaktivizo copëzën CSS"

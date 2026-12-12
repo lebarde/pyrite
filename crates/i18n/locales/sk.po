@@ -2621,7 +2621,7 @@ msgstr "Nahradiť čím"
 msgid "Replace all"
 msgstr "Nahradiť všetko"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Nahradiť „{query}“ za „{with}“: zhôd {matches}, poznámok {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2630,7 +2630,7 @@ msgstr "Predchádzajúci text každej poznámky zostáva v histórii obnovy."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Riadky bez zmeny: {lines}. Ak ich chcete zasiahnuť, rozlišujte veľkosť písmen."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Nahradené zhody: {matches}, poznámky: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

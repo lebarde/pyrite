@@ -2616,8 +2616,8 @@ msgstr "Erstatt med"
 msgid "Replace all"
 msgstr "Erstatt alle"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "Erstatt «{query}» med «{with}»: {matches} treff i {notes} notater."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "Erstatt «{query}» med «{with}»? Treff: {matches}, notater: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "Den forrige teksten i hvert notat blir liggende i gjenopprettingsloggen."
@@ -2625,8 +2625,8 @@ msgstr "Den forrige teksten i hvert notat blir liggende i gjenopprettingsloggen.
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} linjer forblir uendret: skill mellom store og små bokstaver for å nå dem."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "Erstattet {matches} treff i {notes} notater"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "Erstattet. Treff: {matches}, notater: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "Slå CSS-snutt av eller på"

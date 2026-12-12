@@ -602,7 +602,7 @@ fn a_search_is_replaced_across_the_vault_after_asking() {
     assert!(h.state().confirm_replace.is_none());
     assert_eq!(std::fs::read_to_string(dir.join("A.md")).unwrap(), "# A\nbeta\n");
     assert_eq!(std::fs::read_to_string(dir.join("sub/C.md")).unwrap(), "beta beta\n");
-    assert_eq!(h.state().session.status, "Replaced 3 matches in 2 notes");
+    assert_eq!(h.state().session.status, "Replaced. Matches: 3, notes: 2");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

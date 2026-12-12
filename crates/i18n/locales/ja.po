@@ -2605,7 +2605,7 @@ msgstr "置換後の文字列"
 msgid "Replace all"
 msgstr "すべて置換"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "「{query}」を「{with}」に置換: {notes} 件のノートに {matches} 件。"
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2614,7 +2614,7 @@ msgstr "各ノートの以前のテキストは復元履歴に残ります。"
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} 行はそのままです。対象にするには大文字と小文字を区別してください。"
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "{notes} 件のノートの {matches} 件を置換しました"
 
 msgid "Turn CSS Snippet On or Off"

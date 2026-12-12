@@ -2622,7 +2622,7 @@ msgstr "Замени со"
 msgid "Replace all"
 msgstr "Замени сè"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Замени „{query}“ со „{with}“: совпаѓања {matches}, белешки {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2631,7 +2631,7 @@ msgstr "Претходниот текст на секоја белешка ос�
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Редови без промена: {lines}. Внимавајте на големите букви за да ги достигнете."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Заменети совпаѓања: {matches}, белешки: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

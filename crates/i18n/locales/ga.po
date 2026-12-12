@@ -2631,7 +2631,7 @@ msgstr "Athchuir le"
 msgid "Replace all"
 msgstr "Athchuir gach ceann"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Athchuir “{query}” le “{with}”: {matches} toradh i {notes} nóta."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2640,7 +2640,7 @@ msgstr "Fanann seanthéacs gach nóta ina stair aisghabhála."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Fanann {lines} líne mar atá siad: meaitseáil an cás chun iad a shroicheadh."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Athchuireadh {matches} toradh i {notes} nóta"
 
 msgid "Turn CSS Snippet On or Off"

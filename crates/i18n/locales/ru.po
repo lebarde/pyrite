@@ -2623,7 +2623,7 @@ msgstr "Заменить на"
 msgid "Replace all"
 msgstr "Заменить всё"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Заменить «{query}» на «{with}»: совпадений {matches}, заметок {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2632,7 +2632,7 @@ msgstr "Прежний текст каждой заметки остаётся �
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Строк без изменений: {lines}. Чтобы их затронуть, учитывайте регистр."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Заменено совпадений: {matches}, заметок: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

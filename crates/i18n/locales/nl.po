@@ -2623,8 +2623,8 @@ msgstr "Vervangen door"
 msgid "Replace all"
 msgstr "Alles vervangen"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
-msgstr "“{query}” vervangen door “{with}”: {matches} overeenkomsten in {notes} notities."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
+msgstr "“{query}” vervangen door “{with}”? Overeenkomsten: {matches}, notities: {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
 msgstr "De eerdere tekst van elke notitie blijft in de herstelgeschiedenis."
@@ -2632,8 +2632,8 @@ msgstr "De eerdere tekst van elke notitie blijft in de herstelgeschiedenis."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} regels blijven zoals ze zijn: let op hoofdletters om ze te bereiken."
 
-msgid "Replaced {matches} matches in {notes} notes"
-msgstr "{matches} overeenkomsten vervangen in {notes} notities"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
+msgstr "Vervangen. Overeenkomsten: {matches}, notities: {notes}"
 
 msgid "Turn CSS Snippet On or Off"
 msgstr "CSS-fragment aan- of uitzetten"

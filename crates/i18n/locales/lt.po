@@ -2623,7 +2623,7 @@ msgstr "Pakeisti į"
 msgid "Replace all"
 msgstr "Pakeisti visus"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Pakeisti „{query}“ į „{with}“: atitikmenų {matches}, užrašų {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2632,7 +2632,7 @@ msgstr "Ankstesnis kiekvieno užrašo tekstas lieka atkūrimo istorijoje."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Nepakeistų eilučių: {lines}. Kad jas pasiektumėte, skirkite didžiąsias raides."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Pakeista atitikmenų: {matches}, užrašų: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

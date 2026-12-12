@@ -2621,7 +2621,7 @@ msgstr "Замяніць на"
 msgid "Replace all"
 msgstr "Замяніць усё"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Замяніць «{query}» на «{with}»: супадзенняў {matches}, нататак {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2630,7 +2630,7 @@ msgstr "Папярэдні тэкст кожнай нататкі застаец
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Радкоў без змен: {lines}. Каб іх закрануць, улічвайце рэгістр."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Заменена супадзенняў: {matches}, нататак: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

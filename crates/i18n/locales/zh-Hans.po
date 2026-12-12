@@ -2603,7 +2603,7 @@ msgstr "替换为"
 msgid "Replace all"
 msgstr "全部替换"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "将“{query}”替换为“{with}”：{notes} 篇笔记中共 {matches} 处。"
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2612,7 +2612,7 @@ msgstr "每篇笔记的原文都保留在其恢复历史中。"
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} 行保持不变：区分大小写才能替换它们。"
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "已替换 {notes} 篇笔记中的 {matches} 处"
 
 msgid "Turn CSS Snippet On or Off"

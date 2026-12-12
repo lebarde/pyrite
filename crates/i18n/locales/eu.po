@@ -2623,7 +2623,7 @@ msgstr "Ordeztu honekin"
 msgid "Replace all"
 msgstr "Ordeztu guztiak"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Ordeztu «{query}» honekin: «{with}»: {matches} bat-etortze {notes} oharretan."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2632,7 +2632,7 @@ msgstr "Ohar bakoitzaren aurreko testua berreskuratze-historian geratzen da."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} lerro dauden bezala geratzen dira: bereizi maiuskulak haietara iristeko."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "{matches} bat-etortze ordeztu dira {notes} oharretan"
 
 msgid "Turn CSS Snippet On or Off"

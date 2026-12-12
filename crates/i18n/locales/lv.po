@@ -2622,7 +2622,7 @@ msgstr "Aizstāt ar"
 msgid "Replace all"
 msgstr "Aizstāt visu"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "Aizstāt “{query}” ar “{with}”: atbilstības {matches}, piezīmes {notes}."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2631,7 +2631,7 @@ msgstr "Katras piezīmes iepriekšējais teksts paliek atkopšanas vēsturē."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "Nemainītas rindas: {lines}. Lai tās sasniegtu, ievērojiet reģistru."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "Aizstātas atbilstības: {matches}, piezīmes: {notes}"
 
 msgid "Turn CSS Snippet On or Off"

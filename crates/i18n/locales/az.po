@@ -2617,7 +2617,7 @@ msgstr "Bununla əvəz et"
 msgid "Replace all"
 msgstr "Hamısını əvəz et"
 
-msgid "Replace “{query}” with “{with}”: {matches} matches in {notes} notes."
+msgid "Replace “{query}” with “{with}”? Matches: {matches}, notes: {notes}."
 msgstr "“{query}” ifadəsini “{with}” ilə əvəz et: {notes} qeyddə {matches} uyğunluq."
 
 msgid "Each note's former text stays in its File Recovery history."
@@ -2626,7 +2626,7 @@ msgstr "Hər qeydin əvvəlki mətni bərpa tarixçəsində qalır."
 msgid "{lines} lines stay as they are: match case to reach them."
 msgstr "{lines} sətir olduğu kimi qalır: onlara çatmaq üçün hərf registrinə uyğunlaşdırın."
 
-msgid "Replaced {matches} matches in {notes} notes"
+msgid "Replaced. Matches: {matches}, notes: {notes}"
 msgstr "{notes} qeyddə {matches} uyğunluq əvəz edildi"
 
 msgid "Turn CSS Snippet On or Off"

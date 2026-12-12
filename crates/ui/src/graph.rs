@@ -694,16 +694,24 @@ impl GraphPane {
     }
 
     /// The links, under the dots: one mesh for all (a shape each made 170,000 shapes a frame).
+    /// What is the same for every link (each dot's place on the screen, the two kinds of
+    /// line's width and colour) is worked out once, not twice per link.
     fn paint_lines(&self, painter: &egui::Painter, scene: &Scene) {
         let Scene { st, film, settings, .. } = *scene;
         let focused = self.focused;
         let width =
             |s: &ComputedStyle| (s.border_width.top * settings.link_width * self.zoom.sqrt().clamp(0.5, 2.0)).max(0.5);
+        let plain = tint(st.link.border_color.top, &st.link);
+        // Out of the focus, lines dim; the lit ones fade in with it.
+        let plain_shown = if focused.is_some() { plain.gamma_multiply(scene.dim) } else { plain };
+        let lit = lerp_color(plain, tint(st.link_active.border_color.top, &st.link_active), self.focus);
+        let (plain_width, lit_width) = (width(&st.link), width(&st.link_active));
         let arrows = settings.arrows && self.zoom >= ARROW_ZOOM;
-        let mut lines = LineBatch::default();
+        let dots: Vec<Option<Pos2>> = (0..self.data.nodes.len()).map(|i| self.dot_at(scene, i)).collect();
+        let mut lines = LineBatch::with_room(self.data.links.len());
         for (k, &(a, b)) in self.data.links.iter().enumerate() {
             let (a, b) = (a as usize, b as usize);
-            let (Some(mut pa), Some(mut pb)) = (self.dot_at(scene, a), self.dot_at(scene, b)) else { continue };
+            let (Some(&Some(mut pa)), Some(&Some(mut pb))) = (dots.get(a), dots.get(b)) else { continue };
             if let Some((grown, from_a)) = film.and_then(|f| f.links.get(k).copied()) {
                 // A line grows from the older dot toward the newborn one.
                 if grown <= 0.0 {
@@ -719,16 +727,8 @@ impl GraphPane {
                 continue;
             }
             let active = focused.is_some_and(|f| f == a || f == b);
-            let s = if active { &st.link_active } else { &st.link };
-            let mut c = tint(s.border_color.top, s);
-            if !active && focused.is_some() {
-                c = c.gamma_multiply(scene.dim);
-            } else if active {
-                // The lit lines fade in with the focus.
-                let plain = tint(st.link.border_color.top, &st.link);
-                c = lerp_color(plain, c, self.focus);
-            }
-            lines.add(pa, pb, width(s), c);
+            let (c, w) = if active { (lit, lit_width) } else { (plain_shown, plain_width) };
+            lines.add(pa, pb, w, c);
             if arrows && film.is_none() {
                 let way = self.data.ways.get(k).copied().unwrap_or(0);
                 if way & graph_view::FORWARD != 0 {

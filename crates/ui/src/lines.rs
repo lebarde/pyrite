@@ -11,6 +11,15 @@ use egui::{Pos2, vec2};
 pub(crate) struct LineBatch(egui::Mesh);
 
 impl LineBatch {
+    /// A batch with room for `lines` lines, made at once (the graph's 680,000 vertices
+    /// otherwise grow by doubling, copied each time).
+    pub(crate) fn with_room(lines: usize) -> LineBatch {
+        let mut mesh = egui::Mesh::default();
+        mesh.vertices.reserve(lines.saturating_mul(4));
+        mesh.indices.reserve(lines.saturating_mul(6));
+        LineBatch(mesh)
+    }
+
     // (Called 170,000 times a frame by the graph: inlined there, as it was when it lived in
     // the graph's module.)
     #[inline]

@@ -71,11 +71,18 @@ note of 200,000 lines behind them in Live Preview:
 | Settings › Hotkeys, idle (some 500 commands; on an empty window) | 2.7 ms → 0.4 ms |
 | Theme changed (light or dark, a built-in theme): the frame after | 6.4 ms (the lines in view laid out again) |
 | A built-in theme, scrolling | 0.6 ms |
+| Graph of 20,000 notes and 170,000 links, zooming out (all in view) | 16.1 ms → 14.8 ms |
 
 The settings described themselves at every frame (`workspace.openSettings`'s description, 1 ms to
 make, then copied twice): the window keeps it until a command runs (`Session::ran`), the
 language changes or a second goes by. Settings › Hotkeys drew its 500 rows at every frame: those
 out of view now only take their room, as the palette's and the explorer's.
+
+The graph's frame, seen whole (20,000 notes, all in view): the simulation's tick 5.3 ms (already
+spread over the cores), the links 4.6 ms, the dots 0.8, then egui's tessellation 4 ms (it copies
+the links' mesh, 680,000 vertices, into its own). The links computed each dot's place twice per
+link (340,000 times instead of 20,000) and each link's colour and width from its style: they are
+now worked out once, and the mesh made with room for them all: the frame takes 1.3 ms less.
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
 

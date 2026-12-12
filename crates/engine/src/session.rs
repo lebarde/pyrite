@@ -119,6 +119,16 @@ struct Rollback {
     workspace: Workspace,
 }
 
+/// What [`Session::run`] keeps before a command runs.
+struct Before {
+    /// What to put back if it fails (a command that may change the note).
+    rollback: Option<Rollback>,
+    /// Whether an undo step was pushed for it.
+    checkpoint: bool,
+    /// The tab that was active: a command may make another one active.
+    tab: u64,
+}
+
 /// A selected text handed to an app ([`Session::text_action`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TextAction {
@@ -449,6 +459,10 @@ impl Session {
     /// Run a command by id with JSON params: the single entry point for the UI, the CLI, the
     /// control channel and MCP. A failed command leaves everything as it was; a panic inside a
     /// command becomes an error and the document is restored.
+    ///
+    /// Its steps: the command found and allowed; what it may change kept aside (the rollback,
+    /// the undo step); the cursors it runs for; the command itself, a panic caught; then what
+    /// its success or its failure means for the tab (dirty, history, recording, status).
     pub fn run(&mut self, id: &str, params: &Value) -> CmdResult {
         let reg = Arc::clone(&self.registry);
         let Some(spec) = reg.get(id) else { return Err(CmdError::Unknown(id.chars().take(80).collect())) };
@@ -460,6 +474,32 @@ impl Session {
         if self.depth >= MAX_DEPTH {
             return Err(CmdError::Failed(format!("{id}: commands nested too deep")));
         }
+        let before = self.before(spec);
+        let each = self.cursors_for(spec, params);
+        let timer = crate::log::Timer::start();
+        let result = self.call(spec, params, each);
+        if result.is_ok() && spec.touches_files {
+            self.files_version = self.files_version.wrapping_add(1);
+        }
+        match &result {
+            Ok(_) => self.succeeded(spec, params, &before),
+            Err(e) => self.failed(e, before),
+        }
+        if crate::log::verbose() {
+            let ms = timer.ms().map_or(String::new(), |ms| format!(" {ms:.2} ms"));
+            let outcome = match &result {
+                Ok(_) => "ok".to_string(),
+                Err(e) => format!("error: {e}"),
+            };
+            let indent = "  ".repeat(usize::from(self.depth));
+            crate::log::debug(&format!("{indent}{id} {}{ms} {outcome}", crate::log::params(params)));
+        }
+        result
+    }
+
+    /// What a command may change, kept before it runs: the tab and the workspace to put back
+    /// if it fails, and its undo step (pushed now, taken back if it changed nothing).
+    fn before(&mut self, spec: &crate::CommandSpec) -> Before {
         // The note is copied once (its lines are shared, the list of them is not): for the
         // rollback and the undo step both. On a note of 200,000 lines a copy is a millisecond.
         let rollback = spec.mutates.then(|| {
@@ -472,9 +512,6 @@ impl Session {
         let joins_typing = spec.joins_typing && self.tab.typing_open;
         // A command that loads a document starts a fresh history: no step to undo it.
         let checkpoint = spec.mutates && spec.history && !spec.loads && self.depth == 0 && !joins_typing;
-        // A command may make another tab active (open in a new tab, close a tab): that tab's
-        // note, undo history and dirty flag are its own, not this command's result.
-        let tab = self.tab.id;
         if checkpoint {
             let doc = rollback.as_ref().map_or_else(|| Arc::new(self.tab.doc.clone()), |r| Arc::clone(&r.doc));
             self.tab.history.push(Arc::new(Snapshot {
@@ -484,6 +521,14 @@ impl Session {
                 others: self.tab.others.clone(),
             }));
         }
+        // A command may make another tab active (open in a new tab, close a tab): that tab's
+        // note, undo history and dirty flag are its own, not this command's result.
+        Before { rollback, checkpoint, tab: self.tab.id }
+    }
+
+    /// Whether the command runs once for each cursor; the other cursors go when it acts at
+    /// one place only.
+    fn cursors_for(&mut self, spec: &crate::CommandSpec, params: &Value) -> bool {
         let each = self.depth == 0
             && !self.tab.others.is_empty()
             && match spec.cursors {
@@ -499,115 +544,119 @@ impl Session {
         if alone {
             self.tab.others.clear();
         }
+        each
+    }
+
+    /// The command itself (for `each` cursor, or once), one level deeper; a panic becomes an
+    /// error that quotes at most 200 characters of its message (it may quote the note).
+    fn call(&mut self, spec: &crate::CommandSpec, params: &Value, each: bool) -> CmdResult {
         let run = &spec.run;
-        let timer = crate::log::Timer::start();
         self.depth += 1;
         let caught = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
             if each { crate::cursors::run_each(self, spec, params) } else { run(self, params) }
         }));
         self.depth = self.depth.saturating_sub(1);
-        let result = caught.unwrap_or_else(|payload| {
+        caught.unwrap_or_else(|payload| {
             let msg = payload
                 .downcast_ref::<&str>()
                 .map(|s| s.to_string())
                 .or_else(|| payload.downcast_ref::<String>().cloned())
                 .unwrap_or_default();
-            // Never echo document text in full: the message may quote it.
             let msg: String = msg.chars().take(200).collect();
-            Err(CmdError::Failed(format!("{id}: internal error ({msg}); nothing was changed")))
-        });
-        if result.is_ok() && spec.touches_files {
-            self.files_version = self.files_version.wrapping_add(1);
-        }
-        match &result {
-            Ok(_) => {
-                if spec.mutates {
-                    self.tab.doc.ensure_nonempty();
-                    // Kinds follow the text: a command that typed `# ` made a heading. Only the
-                    // lines it changed (and what a fence there reaches) are classified again.
-                    match &rollback {
-                        Some(r) => self.tab.doc.reclassify_changed(&r.doc.blocks),
-                        None => self.tab.doc.reclassify(),
-                    }
-                    // A note with a file takes its title from the file's name: renaming it is
-                    // no edit of its text.
-                    let titled = self.tab.path.is_none();
-                    let changed = rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.tab.doc, titled));
-                    if self.tab.id != tab {
-                        self.loaded = false;
-                        self.tab.after_edit = false;
-                    } else if std::mem::take(&mut self.loaded) {
-                        // A new document: not an edit of the old one.
-                        self.tab.history.clear();
-                        self.tab.redo.clear();
-                        self.tab.typing_open = false;
-                        self.tab.after_edit = false;
-                    } else if changed {
-                        self.tab.dirty = true;
-                        self.tab.after_edit = true;
-                        if checkpoint {
-                            self.tab.redo.clear();
-                        }
-                    } else if checkpoint {
-                        // Nothing changed: no empty undo step.
-                        self.tab.history.pop();
-                    }
-                    if self.tab.history.len() > UNDO_MAX {
-                        let extra = self.tab.history.len() - UNDO_MAX;
-                        self.tab.history.drain(..extra);
-                    }
-                    if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
-                        self.last_command = Some((id.to_string(), params.clone()));
-                    }
-                }
-                if spec.moves_caret && !spec.mutates {
-                    self.tab.after_edit = false;
-                }
-                self.tab.typing_open = if spec.joins_typing {
-                    true
-                } else if spec.mutates || spec.moves_caret {
-                    false
-                } else {
-                    self.tab.typing_open
-                };
-                let recordable = spec.recordable && (spec.mutates || spec.moves_caret);
-                if self.depth == 0
-                    && recordable
-                    && let Some(steps) = self.recording.as_mut()
-                {
-                    steps.push((id.to_string(), params.clone()));
-                }
-                self.clamp_selection();
-                if self.depth == 0 && self.keep_tabs {
-                    crate::tabs::saved::persist(self);
-                }
+            Err(CmdError::Failed(format!("{}: internal error ({msg}); nothing was changed", spec.id)))
+        })
+    }
+
+    /// After a command that worked: the note's kinds follow its text, the tab is dirty if it
+    /// changed (else its empty undo step goes), typing goes on or stops, the step is recorded,
+    /// the selection kept within the note, the tabs saved.
+    fn succeeded(&mut self, spec: &crate::CommandSpec, params: &Value, before: &Before) {
+        let id = spec.id;
+        if spec.mutates {
+            self.tab.doc.ensure_nonempty();
+            // Kinds follow the text: a command that typed `# ` made a heading. Only the lines it
+            // changed (and what a fence there reaches) are classified again.
+            match &before.rollback {
+                Some(r) => self.tab.doc.reclassify_changed(&r.doc.blocks),
+                None => self.tab.doc.reclassify(),
             }
-            Err(e) => {
-                self.loaded = false;
-                if self.tab.id != tab {
-                    // Never put this note back into another tab (commands switch tabs last,
-                    // after everything that can fail; this is the safety net).
-                } else if let Some(r) = rollback {
-                    // The tab first: its undo step held the note too.
-                    self.tab = r.tab;
-                    self.tab.doc = Arc::unwrap_or_clone(r.doc);
-                    self.workspace = r.workspace;
-                } else if checkpoint {
-                    self.tab.history.pop();
-                }
-                self.status = e.to_string();
+            self.mark_changed(before);
+            if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
+                self.last_command = Some((id.to_string(), params.clone()));
             }
         }
-        if crate::log::verbose() {
-            let ms = timer.ms().map_or(String::new(), |ms| format!(" {ms:.2} ms"));
-            let outcome = match &result {
-                Ok(_) => "ok".to_string(),
-                Err(e) => format!("error: {e}"),
-            };
-            let indent = "  ".repeat(usize::from(self.depth));
-            crate::log::debug(&format!("{indent}{id} {}{ms} {outcome}", crate::log::params(params)));
+        if spec.moves_caret && !spec.mutates {
+            self.tab.after_edit = false;
         }
-        result
+        self.tab.typing_open = if spec.joins_typing {
+            true
+        } else if spec.mutates || spec.moves_caret {
+            false
+        } else {
+            self.tab.typing_open
+        };
+        let recordable = spec.recordable && (spec.mutates || spec.moves_caret);
+        if self.depth == 0
+            && recordable
+            && let Some(steps) = self.recording.as_mut()
+        {
+            steps.push((id.to_string(), params.clone()));
+        }
+        self.clamp_selection();
+        if self.depth == 0 && self.keep_tabs {
+            crate::tabs::saved::persist(self);
+        }
+    }
+
+    /// What a command that may change the note did to the tab: another tab's note is left as
+    /// it is; a note loaded starts a fresh history; a change makes it dirty and clears redo; no
+    /// change takes back the empty undo step. The history keeps [`UNDO_MAX`] steps.
+    fn mark_changed(&mut self, before: &Before) {
+        // A note with a file takes its title from the file's name: renaming it is no edit of
+        // its text.
+        let titled = self.tab.path.is_none();
+        let changed = before.rollback.as_ref().is_none_or(|r| !same_document(&r.doc, &self.tab.doc, titled));
+        if self.tab.id != before.tab {
+            self.loaded = false;
+            self.tab.after_edit = false;
+        } else if std::mem::take(&mut self.loaded) {
+            // A new document: not an edit of the old one.
+            self.tab.history.clear();
+            self.tab.redo.clear();
+            self.tab.typing_open = false;
+            self.tab.after_edit = false;
+        } else if changed {
+            self.tab.dirty = true;
+            self.tab.after_edit = true;
+            if before.checkpoint {
+                self.tab.redo.clear();
+            }
+        } else if before.checkpoint {
+            // Nothing changed: no empty undo step.
+            self.tab.history.pop();
+        }
+        if self.tab.history.len() > UNDO_MAX {
+            let extra = self.tab.history.len() - UNDO_MAX;
+            self.tab.history.drain(..extra);
+        }
+    }
+
+    /// After a command that failed: what it changed is put back (never into another tab: a
+    /// command switches tabs last, after all that can fail), its undo step goes, the status
+    /// bar says why.
+    fn failed(&mut self, e: &CmdError, before: Before) {
+        self.loaded = false;
+        if self.tab.id != before.tab {
+            // The safety net: this note never goes back into another tab.
+        } else if let Some(r) = before.rollback {
+            // The tab first: its undo step held the note too.
+            self.tab = r.tab;
+            self.tab.doc = Arc::unwrap_or_clone(r.doc);
+            self.workspace = r.workspace;
+        } else if before.checkpoint {
+            self.tab.history.pop();
+        }
+        self.status = e.to_string();
     }
 
     /// Run `f` as one step of undo, from inside a command declared without one

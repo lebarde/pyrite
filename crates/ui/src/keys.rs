@@ -196,75 +196,26 @@ impl App {
         self.run(id, params);
     }
 
+    /// A key pressed in the window: the tab's own keys first (a base's, a picture's, a canvas's,
+    /// the graph's), then the keys bound to commands, then the note's (a table's, the moves by
+    /// rows on screen, Home and End), then the registry's shortcuts.
     pub(crate) fn key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) {
         let (key, modifiers) = mac_keys(key, modifiers);
-        // On a base: Enter edits the selected cell; Delete empties the selection; other keys
-        // without Mod are the table's (`bases.select`'s bindings) or nothing.
-        if self.session.tab.base.is_some() && self.session.tab.graph_view.is_none() {
-            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
-            match name.as_str() {
-                "Enter" | "F2" => return self.base_view.edit_selected(&self.session),
-                "Delete" | "Backspace" => return self.run("bases.pasteCells", json!({"text": ""})),
-                _ => {}
-            }
-            if let Some((id, params)) = self.session.bound_key(&name) {
-                return self.run(id, params);
-            }
-            if !modifiers.command && key != Key::F11 {
-                return;
-            }
+        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
+        let graph = self.session.tab.graph_view.is_some();
+        // Over a base, a picture or a canvas, the other keys without Mod do nothing: there is
+        // no note to type in.
+        let tab_keys = !modifiers.command && key != Key::F11;
+        if !graph && self.session.tab.base.is_some() && (self.base_key(&name) || tab_keys) {
+            return;
         }
-        // On a picture or a PDF: its keys (`media.*`'s bindings); a zoom step starts from the
-        // scale shown. Other keys without Mod do nothing.
-        if self.session.tab.media.is_some() && self.session.tab.graph_view.is_none() {
-            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
-            if let Some((id, mut params)) = self.session.bound_key(&name) {
-                if matches!(id, "media.zoomIn" | "media.zoomOut")
-                    && let Some(o) = params.as_object_mut()
-                {
-                    o.insert("from".into(), json!(self.media_view.shown_scale));
-                }
-                return self.run(id, params);
-            }
-            if !modifiers.command && key != Key::F11 {
-                return;
-            }
+        if !graph && self.session.tab.media.is_some() && (self.media_key(&name) || tab_keys) {
+            return;
         }
-        // On a canvas: Delete removes what is selected, Mod+Z and Mod+Y undo and redo its
-        // changes; other keys without Mod do nothing (there is no note to type in).
-        if self.session.tab.canvas.is_some() && self.session.tab.graph_view.is_none() {
-            let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
-            match name.as_str() {
-                "Delete" | "Backspace" => {
-                    if let Some(canvas::CanvasAsk::Run(id, p)) = self.board.delete_selected() {
-                        self.run(id, p);
-                    }
-                    return;
-                }
-                "Escape" => {
-                    self.board.clear_selection();
-                    return;
-                }
-                "Mod+D" => {
-                    let ids = self.board.selected_cards();
-                    if !ids.is_empty() {
-                        self.run("canvas.duplicate", json!({"ids": ids}));
-                    }
-                    return;
-                }
-                // Obsidian's keys: the whole board, the selection.
-                "Shift+1" => return self.run("canvas.zoomToSelection", json!({})),
-                "Shift+2" => {
-                    let ids = self.board.selected_cards();
-                    return self.run("canvas.zoomToSelection", json!({"ids": ids}));
-                }
-                "Mod+Z" => return self.run("canvas.undo", json!({})),
-                "Mod+Y" | "Mod+Shift+Z" => return self.run("canvas.redo", json!({})),
-                _ if !modifiers.command && key != Key::F11 => return,
-                _ => {}
-            }
+        if !graph && self.session.tab.canvas.is_some() && (self.canvas_key(&name) || tab_keys) {
+            return;
         }
-        let graph_keys = self.session.tab.graph_view.is_some() && !modifiers.command && !modifiers.alt;
+        let graph_keys = graph && !modifiers.command && !modifiers.alt;
         // The time-lapse's keys, the window's own: Space plays or pauses it, Escape stops it.
         if graph_keys && key == Key::Space && self.graph.toggle_film() {
             return;
@@ -274,27 +225,103 @@ impl App {
         }
         // A view's keys, declared on their commands: Escape keeps one cursor, leaves Focus Mode
         // or closes the graph; + - 0 zoom the graph; Mod+1…9 go to a tab.
-        let name = shortcut_name(key, modifiers.command, modifiers.shift, modifiers.alt);
         if let Some((id, params)) = self.session.bound_key(&name) {
-            self.run(id, params);
-            return;
+            return self.run(id, params);
         }
         // Over the graph, the note's editing keys do nothing.
         if graph_keys && key != Key::F11 {
             return;
         }
-        // In a table (Live Preview shows it as one): Tab and Shift+Tab go from cell to cell,
-        // Enter down the column, Left and Right step over the pipes.
+        if self.note_key(ctx, key, modifiers) {
+            return;
+        }
+        // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
+        // registry shortcuts.
+        if modifiers.ctrl && !modifiers.alt && key == Key::Tab {
+            return self.run(if modifiers.shift { "workspace.prevTab" } else { "workspace.nextTab" }, json!({}));
+        }
+        // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
+        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V" | "Mod+Shift+V") {
+            return;
+        }
+        self.shortcut(ctx, key, modifiers, &name);
+        ctx.request_repaint();
+    }
+
+    /// On a base: Enter edits the selected cell; Delete empties the selection; the table's keys
+    /// (`bases.select`'s bindings). Whether the key was the base's.
+    fn base_key(&mut self, name: &str) -> bool {
+        match name {
+            "Enter" | "F2" => self.base_view.edit_selected(&self.session),
+            "Delete" | "Backspace" => self.run("bases.pasteCells", json!({"text": ""})),
+            _ => match self.session.bound_key(name) {
+                Some((id, params)) => self.run(id, params),
+                None => return false,
+            },
+        }
+        true
+    }
+
+    /// On a picture or a PDF: its keys (`media.*`'s bindings), a zoom step starting from the
+    /// scale shown. Whether the key was the picture's.
+    fn media_key(&mut self, name: &str) -> bool {
+        let Some((id, mut params)) = self.session.bound_key(name) else { return false };
+        if matches!(id, "media.zoomIn" | "media.zoomOut")
+            && let Some(o) = params.as_object_mut()
+        {
+            o.insert("from".into(), json!(self.media_view.shown_scale));
+        }
+        self.run(id, params);
+        true
+    }
+
+    /// On a canvas: Delete removes what is selected, Escape lets it go, Mod+D duplicates it,
+    /// Shift+1 and Shift+2 show the whole board and the selection (Obsidian's keys), Mod+Z and
+    /// Mod+Y undo and redo its changes. Whether the key was the canvas's.
+    fn canvas_key(&mut self, name: &str) -> bool {
+        match name {
+            "Delete" | "Backspace" => {
+                if let Some(canvas::CanvasAsk::Run(id, p)) = self.board.delete_selected() {
+                    self.run(id, p);
+                }
+            }
+            "Escape" => self.board.clear_selection(),
+            "Mod+D" => {
+                let ids = self.board.selected_cards();
+                if !ids.is_empty() {
+                    self.run("canvas.duplicate", json!({"ids": ids}));
+                }
+            }
+            "Shift+1" => self.run("canvas.zoomToSelection", json!({})),
+            "Shift+2" => {
+                let ids = self.board.selected_cards();
+                self.run("canvas.zoomToSelection", json!({"ids": ids}));
+            }
+            "Mod+Z" => self.run("canvas.undo", json!({})),
+            "Mod+Y" | "Mod+Shift+Z" => self.run("canvas.redo", json!({})),
+            _ => return false,
+        }
+        true
+    }
+
+    /// The note's keys that only the layout can answer: in a table (Live Preview shows it as
+    /// one), Tab and Shift+Tab go from cell to cell, Enter down the column, Left and Right step
+    /// over the pipes; Up, Down, Page Up and Page Down go by the rows on screen; Home and End
+    /// to the ends of the caret's row. Whether the key was one of them.
+    fn note_key(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers) -> bool {
         if let Some((id, params)) = self.table_key(key, modifiers) {
             // Tab is the table's: egui doesn't move the focus to another widget with it.
             ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
             self.editor.reset_goal();
             self.editor.reveal = true;
             self.run(id, params);
-            return;
+            return true;
+        }
+        if modifiers.command || modifiers.alt {
+            return false;
         }
         let vertical = matches!(key, Key::ArrowUp | Key::ArrowDown | Key::PageUp | Key::PageDown);
-        if vertical && !modifiers.command && !modifiers.alt {
+        if vertical {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
             let page = matches!(key, Key::PageUp | Key::PageDown);
             // Several cursors extending their selections each go a source line: only one could
@@ -310,45 +337,37 @@ impl App {
                 self.run(if down { "caret.down" } else { "caret.up" }, json!({"extend": modifiers.shift}));
             }
             self.editor.reveal = true;
-            return;
+            return true;
         }
-        // Home and End go to the ends of the caret's row on screen, which only the layout
-        // knows: the commands get it. Several cursors each go to their line's ends.
-        let edge = match key {
-            Key::Home => Some("caret.lineStart"),
-            Key::End => Some("caret.lineEnd"),
-            _ => None,
+        // Several cursors each go to their line's ends.
+        let id = match key {
+            Key::Home => "caret.lineStart",
+            Key::End => "caret.lineEnd",
+            _ => return false,
         };
-        if let Some(id) = edge.filter(|_| !modifiers.command && !modifiers.alt) {
-            let focus = self.session.tab.sel.focus;
-            let alone = self.session.tab.others.is_empty();
-            let params = match self.editor.caret_row(&self.session.tab.doc, focus).filter(|_| alone) {
-                Some(row) => json!({"extend": modifiers.shift, "rowStart": row.start, "rowEnd": row.end}),
-                None => json!({"extend": modifiers.shift}),
-            };
-            self.editor.reset_goal();
-            self.run(id, params);
-            self.editor.reveal = true;
-            return;
-        }
-        // Ctrl+Tab and Ctrl+Shift+Tab (Control on macOS too) cycle tabs, besides their
-        // registry shortcuts.
-        if modifiers.ctrl && !modifiers.alt && key == Key::Tab {
-            self.run(if modifiers.shift { "workspace.prevTab" } else { "workspace.nextTab" }, json!({}));
-            return;
-        }
-        // The clipboard keys arrive as Copy, Cut and Paste events too: handled there, once.
-        if matches!(name.as_str(), "Mod+C" | "Mod+X" | "Mod+V" | "Mod+Shift+V") {
-            return;
-        }
+        let focus = self.session.tab.sel.focus;
+        let alone = self.session.tab.others.is_empty();
+        let params = match self.editor.caret_row(&self.session.tab.doc, focus).filter(|_| alone) {
+            Some(row) => json!({"extend": modifiers.shift, "rowStart": row.start, "rowEnd": row.end}),
+            None => json!({"extend": modifiers.shift}),
+        };
         self.editor.reset_goal();
-        if let Some(spec) = self.session.by_shortcut(&name) {
+        self.run(id, params);
+        self.editor.reveal = true;
+        true
+    }
+
+    /// The registry's shortcut `name`: its command runs, or asks for its parameters as from the
+    /// palette (a key gives none). Shift and a caret's key with no shortcut of its own extends
+    /// the selection.
+    fn shortcut(&mut self, ctx: &egui::Context, key: Key, modifiers: Modifiers, name: &str) {
+        self.editor.reset_goal();
+        if let Some(spec) = self.session.by_shortcut(name) {
             let (id, example) = (spec.id, spec.example);
             // Tab is the note's: egui doesn't move the focus to another widget with it.
             if key == Key::Tab {
                 ctx.memory_mut(|m| m.move_focus(egui::FocusDirection::None));
             }
-            // A key gives no parameters: as from the palette, the command asks for them.
             if params::needs_params(spec.shape.as_ref()) && id != "file.rename" {
                 self.ask_params(id, example);
             } else {
@@ -356,7 +375,6 @@ impl App {
             }
             self.editor.reveal = true;
         } else if modifiers.shift {
-            // Shift + a caret key extends the selection.
             let plain = shortcut_name(key, modifiers.command, false, modifiers.alt);
             if let Some(spec) = self.session.by_shortcut(&plain).filter(|s| s.moves_caret) {
                 let id = spec.id;
@@ -365,7 +383,6 @@ impl App {
                 self.editor.reveal = true;
             }
         }
-        ctx.request_repaint();
     }
 }
 

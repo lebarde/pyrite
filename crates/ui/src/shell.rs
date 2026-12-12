@@ -381,6 +381,19 @@ impl Explorer {
             return ask;
         };
         let current = self.current().map(str::to_string);
+        if let Some(a) = self.header(ui, look, s, &tree) {
+            ask = Some(a);
+        }
+        if let Some(a) = self.rows(ui, look, s, &tree, current.as_deref()) {
+            ask = Some(a);
+        }
+        ask
+    }
+
+    /// The vault's name, and at its right: new note, new folder, the order, fold or unfold
+    /// every folder. What a button asks.
+    fn header(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, tree: &VaultItem) -> Option<Ask> {
+        let mut ask = None;
         let name = s
             .vault_root
             .as_ref()
@@ -388,8 +401,7 @@ impl Explorer {
             .map_or(tr("Vault").into(), |n| n.to_string_lossy().into_owned());
         // A temporary vault says so (the vault switcher explains it on hover).
         let name = if s.vault_temporary { fill(tr("{name} (temporary)"), &[("name", &name)]) } else { name };
-        // The vault's name, and at its right: new note, new folder, fold or unfold every folder.
-        let folders = folder_paths(&tree);
+        let folders = folder_paths(tree);
         let all_folded = !folders.is_empty() && folders.iter().all(|f| s.explorer.collapsed.contains(f));
         // (Its margins above and below; a long name is cut short before the buttons.)
         let h2 = look.style(&[EXPLORER, Node::new("h2")]);
@@ -450,11 +462,25 @@ impl Explorer {
         {
             s.status = e.to_string();
         }
+        ask
+    }
+
+    /// The rows of the folders open, then room below them that is the vault's root (to drop
+    /// rows on, or to clear the selection). What a row asks.
+    fn rows(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &mut Session,
+        tree: &VaultItem,
+        current: Option<&str>,
+    ) -> Option<Ask> {
+        let mut ask = None;
         // Only the rows in view are drawn: the others are skipped over by their height, known
         // from the rows of their kind drawn before (a vault of 20,000 notes, all folders open,
         // drew every row each frame: 70 ms).
         let mut rows = Vec::new();
-        if let VaultItem::Folder { children, .. } = &*tree {
+        if let VaultItem::Folder { children, .. } = tree {
             visible_rows(&s.explorer.collapsed, children, 0, &mut rows);
         }
         let paths: Vec<&str> = rows.iter().map(|(_, item)| item.path().as_str()).collect();
@@ -468,9 +494,7 @@ impl Explorer {
             && let Some(i) = rows.iter().position(|(_, item)| item.path().as_str() == target)
         {
             s.explorer.revealed = None;
-            let pitch = |item: &VaultItem| {
-                self.pitch.get(row_kind(item, current.as_deref())).copied().unwrap_or(ESTIMATED_PITCH)
-            };
+            let pitch = |item: &VaultItem| self.pitch.get(row_kind(item, current)).copied().unwrap_or(ESTIMATED_PITCH);
             let above: f32 = rows.iter().take(i).map(|(_, item)| pitch(item)).sum();
             let own = rows.get(i).map_or(ESTIMATED_PITCH, |(_, item)| pitch(item));
             let in_view = self.seen.is_some_and(|(top, h)| above >= top && above + own <= top + h);
@@ -484,7 +508,7 @@ impl Explorer {
             let mut y = 0.0f32;
             let mut skipped = 0.0f32;
             for (depth, item) in rows.iter().copied() {
-                let kind = row_kind(item, current.as_deref());
+                let kind = row_kind(item, current);
                 let pitch = self.pitch.get(kind).copied().unwrap_or(ESTIMATED_PITCH);
                 if y + pitch < view.min.y || y > view.max.y {
                     y += pitch;
@@ -496,7 +520,7 @@ impl Explorer {
                     skipped = 0.0;
                 }
                 let top = ui.cursor().min.y;
-                self.item(ui, look, s, item, depth, current.as_deref(), &paths, &mut ask);
+                self.item(ui, look, s, item, depth, current, &paths, &mut ask);
                 let drawn = ui.cursor().min.y - top;
                 self.pitch.insert(kind, drawn);
                 y += drawn;

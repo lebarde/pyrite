@@ -19,6 +19,7 @@ pyrite-formats = { path = "crates/formats" }
 pyrite-style = { path = "crates/style" }
 pyrite-math = { path = "crates/math" }
 pyrite-mermaid = { path = "crates/mermaid" }
+pyrite-terminal = { path = "crates/terminal" }
 pyrite-render = { path = "crates/render" }
 pyrite-engine = { path = "crates/engine" }
 pyrite-agent = { path = "crates/agent" }

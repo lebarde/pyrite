@@ -35,6 +35,9 @@ pub const TABLE: &[(&str, Class)] = &[
     ("math", Class::Layer(2)),
     ("mermaid", Class::Layer(2)),
     ("style", Class::Layer(2)),
+    // a terminal and the program it runs (a pseudo-terminal): a subject of its own, which needs
+    // none of ours; below the engine, which keeps a terminal in a tab (NATIVE_ONLY: no web)
+    ("terminal", Class::Layer(2)),
     // L3: rendering and export back ends (styled runs; later HTML, PDF)
     ("render", Class::Layer(3)),
     // L4: the engine: session, undo, command registry, catalog, I/O dispatch
@@ -77,6 +80,11 @@ pub const UI_MIN_LAYER: u8 = 6;
 
 /// Last layer that must build for wasm32 (the UI crate is added too).
 pub const WASM_MAX_LAYER: u8 = 4;
+
+/// Crates the web never builds: a page can't start a process. Those that use one name it for
+/// the other targets only (`[target.'cfg(not(target_arch = "wasm32"))'.dependencies]`), and
+/// switch off what it does on the web (the command says why).
+pub const NATIVE_ONLY: &[&str] = &["terminal"];
 
 pub fn short_name(pkg: &str) -> &str {
     pkg.strip_prefix(PREFIX).unwrap_or(pkg)
@@ -283,6 +291,7 @@ pub fn wasm_set(crates: &[Crate]) -> Vec<String> {
             Some(Class::Layer(l)) => l <= WASM_MAX_LAYER || short_name(&c.name) == "ui",
             _ => false,
         })
+        .filter(|c| !NATIVE_ONLY.contains(&short_name(&c.name)))
         .map(|c| c.name.clone())
         .collect()
 }
@@ -496,6 +505,13 @@ mod tests {
         for (a, b) in [("pyrite-engine", "pyrite-harness"), ("pyrite-harness", "pyrite-engine")] {
             assert!(matches!(check(&[c(a, &[(b, Normal, true)])])[..], [Violation::Upward { .. }]));
         }
+    }
+
+    /// The web builds every crate up to the engine's layer, and the window, but not the terminal.
+    #[test]
+    fn the_wasm_check_leaves_the_native_crates_out() {
+        let g = [c("pyrite-model", &[]), c("pyrite-terminal", &[]), c("pyrite-engine", &[]), c("pyrite-ui", &[])];
+        assert_eq!(wasm_set(&g), ["pyrite-model", "pyrite-engine", "pyrite-ui"]);
     }
 
     #[test]

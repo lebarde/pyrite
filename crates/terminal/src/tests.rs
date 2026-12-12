@@ -1,0 +1,214 @@
+//! The emulation fed by hand (everywhere), and real programs in a real PTY (Unix).
+
+use super::*;
+
+fn small() -> Size {
+    Size::new(20, 4, 8, 16)
+}
+
+fn options(scrollback: usize) -> Options {
+    Options { scrollback, ..Options::default() }
+}
+
+#[test]
+fn text_lands_in_the_grid_and_colours_resolve() {
+    let t = Terminal::offline(&options(100), small());
+    let palette = Palette { foreground: [1, 2, 3], ..Palette::default() };
+    t.set_palette(palette);
+    t.feed(b"plain \x1b[31mred\x1b[0m\r\nnext");
+    let s = t.screen();
+    assert_eq!(s.text(), vec!["plain red", "next", "", ""]);
+    let runs = &s.rows[0];
+    assert_eq!(runs[0].text, "plain ");
+    assert_eq!(runs[0].look.fg, [1, 2, 3]);
+    let red = runs.iter().find(|r| r.text.starts_with("red")).unwrap();
+    assert_eq!((red.col, red.look.fg), (6, palette.ansi[1]));
+    assert_eq!(s.cursor.map(|c| (c.line, c.col)), Some((1, 4)));
+}
+
+#[test]
+fn attributes_inverse_and_true_colour_are_kept() {
+    let t = Terminal::offline(&options(0), small());
+    t.feed(b"\x1b[1;3;4mB\x1b[0m\x1b[7mI\x1b[0m\x1b[38;2;10;20;30mT");
+    let row = &t.screen().rows[0];
+    let p = Palette::default();
+    assert!(row[0].look.bold && row[0].look.italic && row[0].look.underline);
+    assert_eq!((row[1].look.fg, row[1].look.bg), (p.background, p.foreground), "inverse swaps");
+    assert_eq!(row[2].look.fg, [10, 20, 30]);
+}
+
+#[test]
+fn a_wide_character_covers_two_cells_in_a_run_of_its_own() {
+    let t = Terminal::offline(&options(0), small());
+    t.feed("a漢b".as_bytes());
+    let row = &t.screen().rows[0];
+    let wide = row.iter().find(|r| r.text == "漢").unwrap();
+    assert_eq!((wide.col, wide.cells), (1, 2));
+    assert_eq!(row.iter().find(|r| r.text.starts_with('b')).map(|r| r.col), Some(3));
+}
+
+#[test]
+fn the_history_scrolls_and_typing_comes_back_to_the_bottom() {
+    let t = Terminal::offline(&options(100), small());
+    for i in 0..10 {
+        t.feed(format!("line {i}\r\n").as_bytes());
+    }
+    assert_eq!(t.screen().text()[0], "line 7");
+    t.scroll(3);
+    let s = t.screen();
+    assert_eq!((s.scrolled, s.text()[0].as_str()), (3, "line 4"));
+    assert!(s.cursor.is_none(), "the cursor is below the view");
+    t.text("x", false);
+    assert_eq!(t.screen().scrolled, 0);
+}
+
+#[test]
+fn a_selection_gives_its_text() {
+    let t = Terminal::offline(&options(0), small());
+    t.feed(b"hello world\r\nsecond");
+    t.select(SelectKind::Cells, 0, 6, false);
+    t.extend_selection(1, 2, true);
+    assert_eq!(t.selected_text().as_deref(), Some("world\nsec"));
+    t.select(SelectKind::Words, 0, 1, false);
+    assert_eq!(t.selected_text().as_deref(), Some("hello"));
+    t.clear_selection();
+    assert_eq!(t.selected_text(), None);
+}
+
+#[test]
+fn resizing_relays_the_lines_out() {
+    let t = Terminal::offline(&options(0), small());
+    t.resize(Size::new(10, 3, 8, 16));
+    let s = t.screen();
+    assert_eq!((s.cols, s.rows.len()), (10, 3));
+    // Sizes are input: the view stays within bounds.
+    t.resize(Size::new(u16::MAX, 0, 0, 0));
+    assert_eq!(t.size(), Size::new(MAX_COLS, 2, 1, 1));
+}
+
+#[test]
+fn the_title_and_the_bell_reach_the_window() {
+    let t = Terminal::offline(&options(0), small());
+    assert_eq!(t.title(), None);
+    t.feed(b"\x1b]0;my title\x07\x07");
+    assert_eq!(t.title().as_deref(), Some("my title"));
+    assert!(t.take_bell());
+    assert!(!t.take_bell(), "taken");
+}
+
+#[test]
+fn a_terminal_without_a_program_runs_nothing() {
+    let t = Terminal::offline(&options(0), small());
+    assert!(!t.alive() && !t.runs_a_program());
+    assert!(!t.mouse(Button::Left, MouseAction::Press, 0, 0, Mods::default()), "no program asked for the mouse");
+    // Keys go nowhere, without failing.
+    assert!(t.key(Key::Enter, Mods::default()));
+}
+
+#[cfg(unix)]
+mod pty {
+    use std::time::{Duration, Instant};
+
+    use super::*;
+
+    fn run(program: &str, args: &[&str]) -> Terminal {
+        let options = Options {
+            program: Some(program.into()),
+            args: args.iter().map(|a| a.to_string()).collect(),
+            scrollback: 100,
+            ..Options::default()
+        };
+        Terminal::spawn(&options, small(), Arc::new(|| {})).unwrap()
+    }
+
+    /// Wait (at most 10 s) until `done` holds.
+    fn wait(t: &Terminal, done: impl Fn(&Terminal) -> bool) {
+        let start = Instant::now();
+        while !done(t) {
+            assert!(start.elapsed() < Duration::from_secs(10), "timed out: {:?}", t.screen().text());
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    }
+
+    #[test]
+    fn a_program_writes_to_the_grid_then_ends() {
+        let t = run("/bin/sh", &["-c", "printf 'hello \\033[32mgreen\\033[0m'; exit 3"]);
+        wait(&t, |t| !t.alive());
+        assert_eq!(t.exit_code(), Some(3));
+        let s = t.screen();
+        assert_eq!(s.text()[0], "hello green");
+        let green = s.rows[0].iter().find(|r| r.text.starts_with("green")).unwrap();
+        assert_eq!(green.look.fg, Palette::default().ansi[2]);
+    }
+
+    #[test]
+    fn what_is_typed_reaches_the_program() {
+        let t = run("/bin/sh", &["-c", "read line; printf 'got:%s' \"$line\""]);
+        t.text("abc", false);
+        t.key(Key::Enter, Mods::default());
+        wait(&t, |t| t.screen().text().iter().any(|l| l.contains("got:abc")));
+    }
+
+    #[test]
+    fn the_program_learns_the_size_and_its_changes() {
+        let t = run("/bin/sh", &["-c", "stty size; read _; stty size"]);
+        wait(&t, |t| t.screen().text()[0] == "4 20");
+        t.resize(Size::new(30, 6, 8, 16));
+        t.key(Key::Enter, Mods::default());
+        wait(&t, |t| t.screen().text().iter().any(|l| l == "6 30"));
+    }
+
+    #[test]
+    fn a_program_in_the_foreground_is_seen_and_ends_with_the_terminal() {
+        let t = run("/bin/sh", &["-i"]);
+        wait(&t, |t| t.screen().text().iter().any(|l| !l.is_empty()));
+        assert!(t.alive());
+        assert!(!t.runs_a_program(), "the shell waits at its prompt");
+        t.text("sleep 30\r", false);
+        wait(&t, Terminal::runs_a_program);
+        // Ctrl+C interrupts it: the shell has the foreground again.
+        t.key(Key::Char('c'), Mods { ctrl: true, ..Mods::default() });
+        wait(&t, |t| !t.runs_a_program());
+        assert!(t.alive());
+    }
+
+    #[test]
+    fn the_working_folder_and_the_environment_are_the_options() {
+        let dir = std::env::temp_dir();
+        let options = Options {
+            program: Some("/bin/sh".into()),
+            args: vec!["-c".into(), "printf '%s|%s|%s' \"$PWD\" \"$PYRITE_TEST\" \"$TERM\"".into()],
+            cwd: Some(dir.clone()),
+            env: vec![("PYRITE_TEST".into(), "yes".into())],
+            ..Options::default()
+        };
+        let t = Terminal::spawn(&options, Size::new(200, 4, 8, 16), Arc::new(|| {})).unwrap();
+        wait(&t, |t| !t.alive());
+        let line = t.screen().text()[0].clone();
+        let dir = dir.canonicalize().unwrap();
+        assert!(line.ends_with("|yes|xterm-256color"), "{line}");
+        let pwd = std::path::Path::new(line.split('|').next().unwrap()).canonicalize().unwrap();
+        assert_eq!(pwd, dir);
+    }
+
+    #[test]
+    fn a_program_that_cannot_start_says_why() {
+        let options = Options { program: Some("/no/such/program".into()), ..Options::default() };
+        let e = Terminal::spawn(&options, small(), Arc::new(|| {})).unwrap_err();
+        assert!(e.contains("/no/such/program"), "{e}");
+    }
+
+    #[test]
+    fn output_wakes_the_window() {
+        let woken = Arc::new(AtomicBool::new(false));
+        let w = Arc::clone(&woken);
+        let options = Options {
+            program: Some("/bin/sh".into()),
+            args: vec!["-c".into(), "echo hi".into()],
+            ..Options::default()
+        };
+        let t = Terminal::spawn(&options, small(), Arc::new(move || w.store(true, Ordering::Release))).unwrap();
+        wait(&t, |t| !t.alive());
+        assert!(woken.load(Ordering::Acquire));
+    }
+}

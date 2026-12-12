@@ -1,0 +1,24 @@
+[package]
+name = "pyrite-terminal"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: a terminal emulator and the shell it runs (a pseudo-terminal), drawn by no one: the window reads its screen"
+
+# Not for the web: a page can't start a process. `cargo xtask layers` keeps it out of the wasm
+# check (NATIVE_ONLY), and the engine names it for the other targets only.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# The emulation (xterm's sequences, colours, the alternate screen, mouse reporting, bracketed
+# paste, the scrollback) and the pseudo-terminal with its reading thread: ConPTY on Windows, a
+# PTY elsewhere (Apache-2.0, the Alacritty project's; pure Rust over vte, polling, rustix,
+# signal-hook and windows-sys, all MIT or Apache-2.0). Without its `serde` feature: Pyrite keeps
+# its own settings.
+alacritty_terminal = { version = "0.26", default-features = false }
+
+# Whether the shell runs a program in the foreground (the PTY's process group): the same crate,
+# at the same version, that alacritty_terminal opens the PTY with (MIT/Apache-2.0).
+[target.'cfg(all(unix, not(target_arch = "wasm32")))'.dependencies]
+rustix = { version = "1", default-features = false, features = ["std", "termios", "process"] }
+
+[lints]
+workspace = true

@@ -4690,6 +4690,44 @@ fn a_folded_list_item_hides_what_is_under_it() {
     assert_eq!(shown, vec![0, 3]);
 }
 
+/// The fold arrows in the margin (Obsidian's): none while the pointer is elsewhere; beside a
+/// heading the pointer is over; always beside a folded one; a click folds and unfolds.
+#[test]
+fn the_margin_arrows_fold_and_unfold() {
+    let doc = pyrite_engine::model::Document::from_text(
+        "# Top
+text
+## Part
+- a
+	- b
+end",
+    )
+    .unwrap();
+    let mut h = harness(Session::new(doc));
+    h.run();
+    let arrows = |h: &Harness<'static, App>| h.query_all_by_label("Toggle Fold").count();
+    h.event(egui::Event::PointerGone);
+    h.run();
+    assert_eq!(arrows(&h), 0, "the pointer is elsewhere");
+    // Over the heading « Part » (block 2): its arrow shows, and a click folds it.
+    let part = h.state().editor.lines.iter().find(|l| l.block == 2).map(|l| l.origin + egui::vec2(20.0, 5.0)).unwrap();
+    h.event(egui::Event::PointerMoved(part));
+    h.run();
+    assert_eq!(arrows(&h), 1);
+    h.get_by_label("Toggle Fold").click();
+    h.run();
+    assert!(h.state().session.tab.doc.block(2).unwrap().folded, "folded");
+    let shown: Vec<usize> = h.state().editor.lines.iter().map(|l| l.block).collect();
+    assert_eq!(shown, vec![0, 1, 2], "what was under it is hidden");
+    // Folded, its arrow stays with the pointer gone; a click unfolds it.
+    h.event(egui::Event::PointerGone);
+    h.run();
+    assert_eq!(arrows(&h), 1);
+    h.get_by_label("Toggle Fold").click();
+    h.run();
+    assert!(!h.state().session.tab.doc.block(2).unwrap().folded, "unfolded");
+}
+
 #[test]
 fn the_clipboard_html_goes_with_a_paste_but_not_a_plain_one() {
     let mut h = harness(Session::new(pyrite_engine::model::Document::new()));

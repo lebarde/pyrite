@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | Fold arrows in the note's margin, as in Obsidian: beside a heading or a list item that folds, while the pointer is over it, and always beside one that is folded; a click folds or unfolds it. Themes style them as `editor button.fold`. |
 | 2026-12-14 | In a narrow window the status bar's shortcut hints no longer run into the view's name: only those that fit are shown (they were counted without egui's spacing between widgets). |
 | 2026-12-14 | Names sort as a reader expects in the file explorer and the search results: case and accents aside, « Été » comes among the E's instead of after « Zebra » (#33). |
 | 2026-12-14 | Notes named by their path, for agents (the harness's step A1): `note.read` (by lines, as Pyrite has it, saved or not), `note.links` (links, backlinks, neighbours), `note.edit` (a passage there exactly once replaced; one undo step in the active tab, a File Recovery snapshot before writing elsewhere; the caret never moves), `note.create` (never over another note). Claude Code reaches them through MCP; the chat reads a note by numbered ranges and follows its links. |

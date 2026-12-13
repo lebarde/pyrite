@@ -23,6 +23,7 @@
  *     editor > properties, sidebar > properties > span.property-key, pill
  *     editor
  *       button.table-add (:hover)                   a table's + (a row under it, a column at its right)
+ *       button.fold (.is-active :hover)             a heading's or list item's fold arrow in the margin
  *       p (.footnote-def), h1…h6, blockquote, li (.ul .ol .task .done), pre (.fence),
  *       tr (.head .delimiter) > th | td, div (.math-block)   one per line; .is-active on the caret's
  *                                                     lines, .is-source where syntax shows
@@ -363,6 +364,8 @@ menu cell.is-selected { background: var(--active); border-color: var(--accent); 
 
 editor button.table-add { color: var(--text-muted); background: var(--background-secondary); padding: 2px; }
 editor button.table-add:hover { color: var(--text); background: var(--background-hover); }
+editor button.fold { color: var(--text-faint); }
+editor button.fold:hover { color: var(--text); }
 
 palette { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 8px; }
 popover { background: var(--background); border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }

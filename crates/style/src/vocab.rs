@@ -86,10 +86,10 @@ pub const NODES: &[NodeDef] = &[
     ),
     node(
         "button",
-        &["is-active", "close", "table-add"],
+        &["is-active", "close", "table-add", "fold"],
         &["hover", "active", "disabled"],
         &["titlebar", "toolbar", "formatbar", "navbar", "tabbar", "tab", "sidebar", "editor"],
-        "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown), a table's `+` in the note (`.table-add`: a row under it, a column at its right)",
+        "a button: in the title bar (`.close`: the window's close button), the toolbar or the formatting bar, New Tab in the tab bar, a tab's close button, a side panel's view or footer (`.is-active`: the view shown, a side panel shown), a table's `+` in the note (`.table-add`: a row under it, a column at its right), a heading's or list item's fold arrow in the note's margin (`.fold`; `.is-active`: folded)",
     ),
     node(
         "formatbar",

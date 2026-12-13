@@ -790,9 +790,16 @@ fn has_nested(doc: &pyrite_model::Document, i: usize) -> bool {
 
 /// Whether line `i` can fold under the settings.
 fn foldable(s: &Session, i: usize) -> bool {
-    s.tab.doc.block(i).is_some_and(|b| {
-        (s.options.fold_headings && b.kind.heading_level().is_some())
-            || (s.options.fold_lists && b.kind.is_list_item() && has_nested(&s.tab.doc, i))
+    folds(&s.tab.doc, &s.options, i)
+}
+
+/// Whether line `i` of `doc` folds under `options` (Settings › Editor › Fold headings, Fold
+/// indent): a heading, or a list item with something nested under it. The window shows its
+/// arrow in the margin by the same rule.
+pub fn folds(doc: &pyrite_model::Document, options: &crate::options::Options, i: usize) -> bool {
+    doc.block(i).is_some_and(|b| {
+        (options.fold_headings && b.kind.heading_level().is_some())
+            || (options.fold_lists && b.kind.is_list_item() && has_nested(doc, i))
     })
 }
 

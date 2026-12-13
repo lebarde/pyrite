@@ -583,6 +583,12 @@ impl Editor {
                 if let (Some(style), Some(font)) = (&numbers, number_font) {
                     paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
                 }
+                if view.active
+                    && !view.preview
+                    && let Some(a) = fold_arrows(ui, look, s, &lines, view)
+                {
+                    asked = Some(a);
+                }
                 // A table's `+` under it and at its right (Live Preview, the pointer over it).
                 if view.active
                     && mode == Mode::LivePreview
@@ -1608,6 +1614,62 @@ fn table_way(doc: &Document, t: &table::Table) -> Direction {
     let Some(head) = doc.block(t.blocks.start) else { return Direction::Ltr };
     let first = table::cells(&head.text).into_iter().next().and_then(|r| head.text.get(r));
     first.and_then(pyrite_engine::model::line::direction).unwrap_or(Direction::Ltr)
+}
+
+/// The fold arrows in the margin, as Obsidian has them: beside a heading or a list item that
+/// folds (Settings › Editor › Fold headings, Fold indent), while the pointer is over its line,
+/// and always beside one that is folded; a click folds or unfolds it (`format.toggleFold`).
+/// Just before the text (a list item's: before its bullet), on its first row; a right-to-left
+/// line's after it.
+fn fold_arrows(ui: &mut egui::Ui, look: &mut Look, s: &Session, lines: &[Line], view: View<'_>) -> Option<Action> {
+    /// Between the arrow and the text or bullet it stands before, in points.
+    const GAP: f32 = 4.0;
+    let pointer = ui.input(|i| i.pointer.hover_pos());
+    let (clip, room) = (ui.clip_rect(), ui.max_rect());
+    let mut asked = None;
+    for line in lines.iter().filter(|l| !l.hide_text && l.frame.intersects(clip)) {
+        let Some(block) = view.doc.block(line.block) else { continue };
+        let over = pointer.is_some_and(|p| line.frame.y_range().contains(p.y) && room.x_range().contains(p.x));
+        if !(block.folded || over) || !pyrite_engine::cmd::format::folds(view.doc, &s.options, line.block) {
+            continue;
+        }
+        let Some(row) = line.galley().rows.first().map(|r| r.rect().translate(line.origin.to_vec2())) else {
+            continue;
+        };
+        let size = (row.height() * 0.75).clamp(10.0, 18.0);
+        let rtl = view.doc.direction(line.block) == Direction::Rtl;
+        // Where the line's text begins: its bullet, else its first character that isn't blank.
+        let text_edge = match line.layout.bullets.first() {
+            Some(b) => {
+                let half = (b.style.font_size * 0.85).max(8.0) / 2.0;
+                let c = paint::bullet_center(line, b).x;
+                if rtl { c + half } else { c - half }
+            }
+            None => {
+                let g = line.galley();
+                let blank = g.job.text.chars().take_while(|c| c.is_whitespace()).count();
+                let at = g.pos_from_cursor(CCursor::new(blank)).translate(line.origin.to_vec2());
+                if rtl { at.right() } else { at.left() }
+            }
+        };
+        let x = if rtl { text_edge + GAP + size / 2.0 } else { text_edge - GAP - size / 2.0 };
+        let r = Rect::from_center_size(pos2(x, row.center().y), vec2(size, size));
+        let resp = ui.interact(r, ui.id().with(("fold-arrow", line.block)), Sense::click());
+        let label = pyrite_i18n::tr("Toggle Fold");
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+        let classes: &[&str] = if block.folded { &["fold", "is-active"] } else { &["fold"] };
+        let style = look.style_of(resp.id, &[EDITOR, Node::with("button", classes).state(button_state(&resp, true))]);
+        let icon = match (block.folded, rtl) {
+            (false, _) => "chevron-down",
+            (true, false) => "chevron-right",
+            (true, true) => "chevron-left",
+        };
+        crate::icons::paint_styled(icon, ui.painter(), r, &style);
+        if resp.on_hover_text(label).clicked() {
+            asked = Some(Action::Run("format.toggleFold", serde_json::json!({"block": line.block})));
+        }
+    }
+    asked
 }
 
 /// The `+` of each rendered table in view (owner's request, 2026-11-03): under its last row it

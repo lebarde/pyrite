@@ -1,6 +1,6 @@
 # Terminal: the roadmap to finish it
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (tasks ticked after the weekend's work) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-14 · **Last updated:** 2026-12-14 · **Change:** minor (the weekend's work reviewed; T3 looked at) · **Target:** Obsidian 1.8.10
 
 This page is a work order. It is written for a coding agent that did not take part in the work so far: it says what to read, what to do, in what order, how to check each step, and when to stop. The design and the state of the terminal are in [terminal.md](terminal.md); the rules of the repository are in [AGENTS.md](../AGENTS.md). Where this page and AGENTS.md disagree, AGENTS.md wins.
 
@@ -153,9 +153,9 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 
 **Commit.** `T2: a hidden terminal's output asks for no frames`.
 
-### T3. Settings › Terminal and full-screen programs, looked at (screenshots taken, not looked at: commit 6b8be58; fixes: none)
+### T3. Settings › Terminal and full-screen programs, looked at (screenshots: commit 6b8be58; looked at on 2026-12-14)
 
-Why not looked at: this work did not read the screenshot images, so no effect (the clicks, the layout, the colours) is checked; the owner will look at `target/weekend/shots/`.
+The weekend's agent took the screenshots without reading them. Looked at on 2026-12-14, in review: Settings › Terminal is right in the four themes and in French; `htop` reads well in the four themes, and a click on its header sorts by that column; a terminal in a window of its own runs and takes input. `vim` had not started in the weekend's shots (not on the shell's `PATH`); run again on 2026-12-14 with `:set mouse=a`, a click put its cursor on the line clicked. Found then: the box-drawing, block and braille characters that `htop`, `btop`, `tmux` and the like draw with are mostly missing from the bundled monospace font (boxes instead), and full blocks leave gaps between cells.
 
 **Why.** The settings section was checked only by a test, and no full-screen or mouse-driven program was tried in the window (terminal.md, « Not done » 1 and 2).
 

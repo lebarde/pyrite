@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** minor (the weekend's work: a hidden terminal asks for no frames, the benchmark, the screenshots, the Android APK) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-14 · **Last updated:** 2026-12-14 · **Change:** minor (the weekend's work reviewed: the screenshots looked at, vim's mouse tried) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -103,16 +103,8 @@ roadmap in [terminal-roadmap.md](terminal-roadmap.md)):
 
 Not done, in the order to take them up:
 
-1. **UI polish**: the settings section was checked by a kittest test only, not by eye. On
-   2026-12-12 its screenshots were taken in the four themes and in French (`settings-*`,
-   `settings-fr`, under `target/weekend/shots/`): taken, not looked at, so nothing is judged yet.
-   A terminal in a separate window ran `htop` and took input (`separate-window*`), taken, not
-   looked at; the window cannot be moved back to the main window by a command. Italic falls back
-   to upright when the font has no italic; Ctrl+V with an empty system clipboard sends nothing
-   (egui-winit emits no Paste event then).
-2. **Screenshots of full-screen programs**: `htop` in the four themes, a click on a column header,
-   a resize to 900 × 600 (`htop-*`), and `vim` with `mouse=a`, a click and the wheel (`vim-*`) were
-   taken on 2026-12-12, not looked at. The clicks' effect is not checked yet (no image was read).
+1. **Box-drawing, block and braille characters**: `htop`, `btop`, `tmux`, `mc` draw frames, bars and graphs with them (U+2500 to U+259F, U+2800 to U+28FF, a few geometric shapes). The bundled monospace font has only the light lines and a few blocks: the others show as boxes, and full blocks leave gaps between cells. Terminals draw these themselves, to fill the cell exactly. Found on 2026-12-14.
+2. **UI polish**: a tab moved to a window of its own cannot be moved back by a command; italic falls back to upright when the font has no italic; Ctrl+V with an empty system clipboard sends nothing (egui-winit emits no Paste event then). Looked at on 2026-12-14 (the weekend's screenshots, under `target/weekend/shots/`, and `vim` run again): Settings › Terminal in the four themes and in French; `htop` in the four themes, a click on its header sorting the column, a resize; `vim` with `mouse=a`, a click moving its cursor; a terminal in a window of its own.
 3. **Android**: the special-keys row (Esc, Tab, Ctrl, Alt held for the next key, the arrows) is
     wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
     seen on a device. State on 2026-12-12 (T4): `cargo xtask android --check` passes and the x86_64

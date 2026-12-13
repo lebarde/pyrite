@@ -1655,6 +1655,32 @@ fn the_status_bar_shows_what_belongs_to_the_tab() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The shortcut hints keep clear of the status bar's left end in a narrow window: only those
+/// that fit are shown (seen on 2026-12-14 at 800 points: « Live Preview » ran into the first
+/// hint, egui's spacing between widgets having gone uncounted).
+#[test]
+fn the_hints_leave_the_status_bars_left_end_clear() {
+    for width in (640..=1000).step_by(30) {
+        let (dir, mut s) = vault(&format!("hints-{width}"));
+        s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+        let mut h = Harness::builder().with_size(egui::vec2(width as f32, 500.0)).build_ui_state(
+            |ui, app: &mut App| {
+                let ctx = ui.ctx().clone();
+                app.logic(&ctx);
+                app.ui(ui);
+            },
+            App::new(s),
+        );
+        h.run();
+        let left_end = h.get_by_label("Live Preview").rect().right();
+        let first_hint = h.query_all_by_label_contains("Ctrl+").map(|n| n.rect().left()).fold(f32::MAX, f32::min);
+        // At least a separator's room: they ran 4.5 points apart before.
+        let gap = first_hint - left_end;
+        assert!(gap >= 12.0, "{width}: the hints start {gap} points after the view's name");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// The status bar's view is Obsidian's editing status (#35, M27): a click lists the views, the
 /// one shown checked, and the one picked shows.
 #[test]

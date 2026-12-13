@@ -268,6 +268,10 @@ pub(crate) fn key_label(keys: &str) -> String {
         .join(if mac { "" } else { "+" })
 }
 
+/// The room before each shortcut hint, in points (egui's spacing between widgets included
+/// before 2026-12-14, when it was 10 plus that spacing's 8).
+const HINT_SPACE: f32 = 18.0;
+
 impl App {
     /// The shortcut hints at the status bar's right end ([`pyrite_engine::hints`]): each key
     /// in its box, what it does after it. A click on one runs its command, which teaches the
@@ -279,7 +283,7 @@ impl App {
         let mut run = None;
         // Laid out first: only the hints that fit are shown, the most useful ones (the first).
         let pad = kbd.padding;
-        let (gap, space) = (6.0, 10.0);
+        let (gap, space) = (6.0, HINT_SPACE);
         let laid: Vec<_> = hints
             .iter()
             .map(|h| {
@@ -302,6 +306,9 @@ impl App {
             })
             .count();
         ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
+            // Only `space` between hints, as counted above: egui's own spacing between widgets
+            // went uncounted, and the hints ran over the status bar's left end in a narrow window.
+            ui.spacing_mut().item_spacing.x = 0.0;
             for (h, text, keys, does, boxed, size) in laid.into_iter().take(fit).rev() {
                 ui.add_space(space);
                 // One widget per hint: the keys in their box, then what they do.

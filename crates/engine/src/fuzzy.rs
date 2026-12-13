@@ -30,6 +30,13 @@ fn fold(c: char) -> char {
     }
 }
 
+/// How a name sorts as a reader expects: its letters folded as the fuzzy match folds them (case and Latin
+/// accents ignored), so that « Été » comes with the E's, not after « Zebra » as its bytes would
+/// put it. Names equal so compare next by their own text.
+pub fn sort_key(name: &str) -> String {
+    name.chars().filter(|c| !unicode_normalization::char::is_combining_mark(*c)).map(fold).collect()
+}
+
 fn is_word_start(prev: Option<char>, c: char) -> bool {
     match prev {
         None => true,

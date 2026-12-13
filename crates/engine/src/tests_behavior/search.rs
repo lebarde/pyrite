@@ -241,7 +241,8 @@ fn a_search_can_leave_accents_aside() {
     assert_eq!(names(&s.run("search.global", &q).unwrap()), ["Été"]);
     assert_eq!(s.run("search.setIgnoreAccents", &json!({})).unwrap()["ignoreAccents"], true);
     let r = s.run("search.global", &q).unwrap();
-    assert_eq!(names(&r), ["Rien", "Été"]);
+    // (Names sort as a reader expects: « Été » among the E's, before « Rien ».)
+    assert_eq!(names(&r), ["Été", "Rien"]);
     let reopened = s.run("vault.open", &json!({"path": dir.to_str().unwrap()}));
     assert!(reopened.is_ok());
     assert!(s.options.search.ignore_accents, "kept with the vault's options");

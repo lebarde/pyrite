@@ -591,13 +591,14 @@ fn meta_sort_time(meta: &fs::Metadata, order: FileSort) -> Option<SystemTime> {
 }
 
 /// A folder's items in `order`: its folders first, in name order (reversed by Z to A), then
-/// its notes. Names ignore case, so that `apple` comes before `Zebra`.
+/// its notes. Names sort as a reader expects ([`crate::fuzzy::sort_key`]): `apple` before
+/// `Zebra`, `Été` among the E's.
 fn sorted_items(
     mut folders: Vec<VaultItem>,
     mut notes: Vec<(VaultItem, Option<SystemTime>)>,
     order: FileSort,
 ) -> Vec<VaultItem> {
-    let key = |name: &str| (name.to_lowercase(), name.to_string());
+    let key = |name: &str| (crate::fuzzy::sort_key(name), name.to_lowercase(), name.to_string());
     folders.sort_by_cached_key(|f| key(f.name()));
     notes.sort_by_cached_key(|(n, _)| key(n.name()));
     match order {
@@ -704,6 +705,28 @@ fn replace(dest: &Path, write: impl FnOnce(&Path) -> std::io::Result<()>) -> std
 
 #[cfg(test)]
 mod tests {
+
+    /// A reader's order: case and accents aside (« Été » among the E's, not after « Zebra »),
+    /// ties by the name itself, folders first.
+    #[test]
+    fn names_sort_as_a_reader_expects() {
+        let note = |n: &str| {
+            (
+                VaultItem::Note {
+                    path: VaultPath::new(&format!("{n}.md")).unwrap(),
+                    name: n.to_string(),
+                    size_bytes: 0,
+                },
+                None,
+            )
+        };
+        let folder =
+            |n: &str| VaultItem::Folder { path: VaultPath::new(n).unwrap(), name: n.to_string(), children: vec![] };
+        let notes = ["Rien", "Été", "apple", "Zebra", "ete", "Eagle", "Ölfass", "Ozone"].map(note).to_vec();
+        let items = sorted_items(vec![folder("Zoo"), folder("Écoles")], notes, FileSort::NameAsc);
+        let names: Vec<&str> = items.iter().map(VaultItem::name).collect();
+        assert_eq!(names, ["Écoles", "Zoo", "apple", "Eagle", "ete", "Été", "Ölfass", "Ozone", "Rien", "Zebra"]);
+    }
     use super::*;
 
     /// Android gives no home: the folder the system gives the app holds what the cache folder

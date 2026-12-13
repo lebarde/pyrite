@@ -14,16 +14,11 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use live::*;
-#[cfg(target_arch = "wasm32")]
-pub(crate) use none::*;
 
 /// The web's: no terminal, so nothing to draw or send.
 #[cfg(target_arch = "wasm32")]
 mod none {
     use crate::App;
-
-    #[derive(Default)]
-    pub(crate) struct TerminalViews;
 
     impl App {
         pub(crate) fn terminal_keyboard(&mut self, _: &egui::Context) {}

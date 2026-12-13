@@ -305,7 +305,8 @@ pub struct App {
     release_notes: Option<Value>,
     /// The table picker (Insert Table…), while it is open.
     pub table_picker: Option<table_picker::TablePicker>,
-    /// What the terminals' panes keep between frames.
+    /// What the terminals' panes keep between frames (none on the web, which has no terminal).
+    #[cfg(not(target_arch = "wasm32"))]
     terminals: terminal::TerminalViews,
     /// Closing asked while programs run in terminals: what closes once confirmed.
     confirm_close: Option<dialogs::Closing>,
@@ -426,6 +427,7 @@ impl App {
             help: None,
             release_notes: None,
             table_picker: None,
+            #[cfg(not(target_arch = "wasm32"))]
             terminals: Default::default(),
             confirm_close: None,
             close_confirmed: false,

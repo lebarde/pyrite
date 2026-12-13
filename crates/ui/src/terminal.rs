@@ -1,7 +1,8 @@
 //! A terminal in a pane ([`pyrite_engine::terminal`]): its screen painted with egui, the keys,
 //! the mouse and the clipboard sent to its program. The program starts the first time its tab is
 //! drawn (the window knows then how many cells fit); its thread asks for a frame when it wrote
-//! something, so a still terminal costs nothing.
+//! something, so a still terminal costs nothing, and one the frame didn't paint asks for none
+//! until its tab is drawn again ([`crate::App::terminals_end_frame`]).
 //!
 //! **Keys.** While a terminal has the keyboard, its program gets every key (Ctrl+C, Ctrl+W,
 //! Escape, Tab, the arrows, F1 to F12…) except Pyrite's own that leave notes alone: on macOS,
@@ -30,6 +31,8 @@ mod none {
             false
         }
         pub(crate) fn terminal_keybar(&mut self, _: &mut egui::Ui) {}
+        pub(crate) fn terminals_begin_frame(&mut self) {}
+        pub(crate) fn terminals_end_frame(&mut self) {}
         pub(crate) fn forget_closed_terminals(&mut self) {}
         pub(crate) fn terminals_follow_settings(&mut self) {}
     }
@@ -69,6 +72,8 @@ mod live {
         pub(crate) palette: Option<(PaletteKey, term::Palette)>,
         /// Ctrl and Alt touched on the key bar: they go with the next key typed.
         sticky: term::Mods,
+        /// The tabs whose terminal this frame painted ([`App::terminals_end_frame`] tells them).
+        drawn: Vec<u64>,
     }
 
     /// The palette's sources: the theme's root style, and the colours chosen.
@@ -90,6 +95,9 @@ mod live {
         touched: bool,
         /// Where its cells were drawn at the last frame, and each one's size.
         drawn: Option<(Rect, Vec2)>,
+        /// The last value the frame's end told its terminal ([`term::Terminal::set_shown`],
+        /// asked for again only when it changes).
+        shown: Option<bool>,
     }
 
     impl TerminalViews {
@@ -162,6 +170,7 @@ mod live {
             terminal.set_palette(palette);
             terminal.resize(size);
             self.terminals.views.entry(id).or_default().drawn = Some((inner, m.cell));
+            self.terminals.drawn.push(id);
             let has_keys =
                 active && self.terminal_takes_keys() && !self.dialog_open() && !ui.ctx().egui_wants_keyboard_input();
             terminal.set_focused(has_keys);
@@ -709,6 +718,34 @@ mod live {
                     && let Some(t) = tab.terminal()
                 {
                     t.set_options(&self.session.terminal_options(&tab.launch));
+                }
+            }
+        }
+
+        /// A frame begins: which terminals it will draw is decided as its panes go, and told to
+        /// them when it ends ([`App::terminals_end_frame`]).
+        pub(crate) fn terminals_begin_frame(&mut self) {
+            self.terminals.drawn.clear();
+        }
+
+        /// A frame is drawn: the terminals it painted ask for a frame whenever their program
+        /// writes; the started ones it didn't paint stop asking, so a background `cargo build`
+        /// leaves the window asleep until their tab shows again, where one frame shows all that
+        /// was written. Only the tabs whose value changed are told, and a window with no terminal
+        /// does nothing here: every started terminal has a view (its program starts as its tab is
+        /// drawn), and [`App::forget_closed_terminals`] drops the views of the tabs that close.
+        pub(crate) fn terminals_end_frame(&mut self) {
+            if self.terminals.views.is_empty() {
+                return;
+            }
+            let ids: Vec<u64> = self.terminals.views.keys().copied().collect();
+            for id in ids {
+                let Some(t) = self.session.terminal_of(id).and_then(|tab| tab.terminal()) else { continue };
+                let shown = self.terminals.drawn.contains(&id);
+                let Some(view) = self.terminals.views.get_mut(&id) else { continue };
+                if view.shown != Some(shown) {
+                    view.shown = Some(shown);
+                    t.set_shown(shown);
                 }
             }
         }

@@ -637,9 +637,14 @@ fn inline_runs(
         // A link's destination is syntax too: Live Preview shows only the link text.
         let marker = covering.contains(&Kind::Marker) || covering.contains(&Kind::Url);
         let in_comment = covering.contains(&Kind::Comment) || is_comment_marker(marks, a, b);
+        // A backslash escape is syntax too: CommonMark's Reading view shows the sign alone.
+        let escape = covering.contains(&Kind::Escape);
         let shut = hide && !revealed(a, b);
-        let display =
-            if (marker && shut) || (in_comment && mode == Mode::Reading) { Display::Hidden } else { Display::Text };
+        let display = if (marker && shut) || ((in_comment || escape) && mode == Mode::Reading) {
+            Display::Hidden
+        } else {
+            Display::Text
+        };
         let math = shut && display == Display::Text && covering.contains(&Kind::Math);
         // A highlight takes its colour from the emoji after its `==` (Obsidian 1.14).
         let color = || {
@@ -856,6 +861,8 @@ let x
         assert_eq!(shown("1. first", Mode::LivePreview, false), "1. first");
         assert_eq!(shown("a %%secret%% b", Mode::LivePreview, false), "a secret b");
         assert_eq!(shown("a %%secret%% b", Mode::Reading, false), "a  b");
+        assert_eq!(shown(r"\*not em\*", Mode::Reading, false), "*not em*");
+        assert_eq!(shown(r"\*not em\*", Mode::LivePreview, false), r"\*not em\*");
     }
 
     #[test]

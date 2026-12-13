@@ -95,6 +95,9 @@ impl App {
 
     fn window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
+        // Which terminals this frame will paint is settled when it ends, once the panes and the
+        // windows besides this one have drawn theirs.
+        self.terminals_begin_frame();
         self.ready(&ctx);
         self.back_button(&ctx);
         self.ask_before_quitting(&ctx);
@@ -161,6 +164,9 @@ impl App {
         self.notice(&ctx);
         self.windows(&ctx);
         self.separate_windows(&ctx);
+        // Every pane and separate window has painted its terminals: the ones it painted keep
+        // asking for frames, the other started terminals stop until their tab shows again.
+        self.terminals_end_frame();
         if std::mem::take(&mut self.session.choose_vault) {
             self.browse(None);
         }

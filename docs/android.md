@@ -1,6 +1,6 @@
 # Pyrite on Android
 
-> **Last reviewed:** 2026-11-12 · **Last updated:** 2026-12-12 · **Change:** minor (the chat and its network permission; the settings one page at a time) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-12 · **Last updated:** 2026-12-12 · **Change:** minor (the chat and its network permission; the settings one page at a time; the terminal on the phone, its key row not yet seen) · **Target:** Obsidian 1.8.10
 
 Pyrite's Android app is the same window as on a computer, the same Rust, started by Android's own `NativeActivity`, no Gradle. One small Java class over it, `PyriteActivity` ([packaging/android/java](../packaging/android/java)), gives the soft keyboard a text field: without one, a keyboard sends each letter as a key, and a word written at once (gliding over Gboard, a suggestion, dictation) was lost (the owner's decision of 2026-11-26). The field keeps the keyboard's own copy of what it wrote; each change goes to Rust as the editor's keys (Backspace, Delete, the text, Enter), and the copy is forgotten when a touch may move the caret. The owner's idea is in `bugs/Plus tard_Application Android - IOS.md`; iOS comes after Android, on the same code, once a Mac is at hand (Apple builds and signs only with Xcode).
 
@@ -51,6 +51,12 @@ What `cargo xtask android` does ([xtask/src/android.rs](../xtask/src/android.rs)
 - **The toolbar** (Obsidian's mobile toolbar) is the formatting bar of a narrow window: under the note, over the keyboard, on one row the finger slides sideways, with Undo and Redo first and Indent and Unindent last.
 - **The system's Back button**, as in Obsidian on a phone: with the keyboard up, it hides it (Android does); then it closes what is open over the note (a drawer, a menu, the palette, a dialog), as Escape; then it goes back in the tab (`nav.back`); at the first note, it leaves the app (`window.close`, the note saved). The process then ends: Android may start the activity again in the same process, and winit makes only one event loop per process.
 - **Diagnostics** go to Android's log, on while the app is young: `adb logcat -s pyrite`. Typed text shows by its length only.
+
+## The terminal
+
+A terminal runs `/system/bin/sh`, Android's shell, in the app's sandbox: the programs it has are the system's, and Pyrite can't reach the rest of the phone through it. On a touch screen, the mobile toolbar's place is taken by a row of special keys (`terminal_keybar`): Esc, Tab, Ctrl and Alt (held for the next key), and the arrows.
+
+What was seen, on 2026-12-12: `cargo xtask android --check` passes (no change was needed for the terminal crate), and `cargo xtask android --abi x86_64` builds the APK. On the emulator (`-no-window`, swiftshader), the APK installs with `adb install -r`, the app starts and its log (`adb logcat`) shows no panic. Opening a terminal from the palette and the key row were **not seen**: the palette could not be reached blind, and no screenshot was read. The soft keyboard's events in a terminal, and the key row on a phone (portrait, Pixel 9 Pro), are still to check.
 
 ## Not done yet
 

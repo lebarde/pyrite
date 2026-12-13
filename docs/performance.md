@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-12 · **Change:** minor (the panels of December: chat, settings, commands, themes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-12 · **Change:** minor (the terminal's frame benchmark) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -59,7 +59,8 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 
 The left panel sliding open or closed (2026-12-11) narrows the note at each frame: 0.5 ms a frame on the note of 200,000 lines in readable lines (its rows don't change), 6 ms when its lines are as wide as the pane (those in view are laid out again).
 
-The panels of December (2026-12-12; `bench_frames_chat`, `bench_frames_panels_and_themes`), the
+The panels of December (2026-12-12; `bench_frames_chat`, `bench_frames_panels_and_themes`,
+`bench_frames_terminal`), the
 note of 200,000 lines behind them in Live Preview:
 
 | Frame | 2026-12-12 |
@@ -76,6 +77,9 @@ note of 200,000 lines behind them in Live Preview:
 | Phone in portrait (412 × 915 points, `bench_frames_phone`): a note idle, scrolling, typing | 0.1 ms |
 | Phone: the files' drawer (20,000 notes), idle or scrolling | 0.4 ms |
 | Phone: the Quick Switcher at the bottom, opening it, a keystroke | 12.6 ms, 3–6 ms |
+| Terminal (no program, a full screen of colour): idle | 0.32 ms |
+| Terminal: a full screen written each frame (the `cat` of a big file) | 0.31 ms |
+| Terminal: scrolling a 10,000-line history | 0.33 ms |
 
 The settings described themselves at every frame (`workspace.openSettings`'s description, 1 ms to
 make, then copied twice): the window keeps it until a command runs (`Session::ran`), the

@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-12 · **Last updated:** 2026-12-12 · **Change:** major (the terminal in tabs: crate, engine, window) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-14 · **Last updated:** 2026-12-14 · **Change:** minor (the weekend's work reviewed: the screenshots looked at, vim's mouse tried) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -33,6 +33,12 @@ The program starts the first time its tab is drawn, when the window knows how ma
 headless sessions and the engine's tests never start one. Its thread asks for a frame when the
 program writes (`Wake`), so a still terminal costs nothing. Only the visible rows are painted,
 each row as runs of cells of one look.
+
+**Wake.** Each frame the window tells every started terminal whether it painted its tab
+(`Terminal::set_shown`), the tabs it drew being the ones its panes and its windows of their own
+show. A hidden tab asks for no frame: what its program wrote is kept as one frame owed, paid when
+the tab is drawn again, which shows the whole screen then. A background `cargo build` or a
+`tail -f` in a tab nobody sees leaves the window asleep.
 
 Colours: each one chosen in Settings › Terminal, else the theme's `--terminal-*` variables
 (`crates/style/src/default.css`, derived from `--text`, `--background`, `--accent`,
@@ -77,23 +83,35 @@ Done and committed (Terminal 1/4 to 3/4):
   colours, truecolor, bold, underline, `ls --color`): readable in all four after the light
   scheme's whites were darkened. CJK showed as boxes: the test machine's fonts, not the widget
   (the cells are the right width).
+- The frame benchmark `bench_frames_terminal` (`crates/ui/src/bench.rs`): a full screen of
+  colour, 0.3 ms a frame idle, written whole at each frame, and scrolling a 10,000-line
+  history — the medians are in [performance.md](performance.md).
+
+What the weekend of 2026-12-12 changed (branch `terminal-weekend`, one commit per task, the
+roadmap in [terminal-roadmap.md](terminal-roadmap.md)):
+
+- T1 (commit 24acb8d): `bench_frames_terminal` written and run: 0.32, 0.31 and 0.33 ms a frame,
+  all under 16 ms; the rows are in [performance.md](performance.md).
+- T2 (commit 7e4028d): a hidden terminal asks for no frames. Measured on Xvfb with a
+  `while true; do date; sleep 0.1; done` in the shown tab: the app's CPU 23 %; in a hidden tab
+  0.0 %.
+- T3 (commit 6b8be58): screenshots taken, not looked at: Settings › Terminal in the four themes
+  and in French; `htop` in the four themes, a click on a column header, a resize to 900 × 600;
+  `vim` with `mouse=a`, a click and the wheel; a terminal in a window of its own. No fix made.
+- T4 (commit 58acdfb): `cargo xtask android --check` passes; the x86_64 APK builds and installs
+  on the emulator. The special-keys row was not seen: no touch input was driven on the emulator.
 
 Not done, in the order to take them up:
 
-1. **UI polish**: the settings section was checked by a kittest test only, not by eye (open
-   Settings › Terminal and look at it in the four themes); a terminal in a separate window was not
-   tried; italic falls back to upright when the font has no italic; Ctrl+V with an empty system
-   clipboard sends nothing (egui-winit emits no Paste event then).
-2. **Screenshots in the four themes** of the settings section and of a full-screen program
-   (`htop`, `vim`), and a mouse-reporting program (`htop` clicks, `vim` with `mouse=a`).
+1. **Box-drawing, block and braille characters**: `htop`, `btop`, `tmux`, `mc` draw frames, bars and graphs with them (U+2500 to U+259F, U+2800 to U+28FF, a few geometric shapes). The bundled monospace font has only the light lines and a few blocks: the others show as boxes, and full blocks leave gaps between cells. Terminals draw these themselves, to fill the cell exactly. Found on 2026-12-14.
+2. **UI polish**: a tab moved to a window of its own cannot be moved back by a command; italic falls back to upright when the font has no italic; Ctrl+V with an empty system clipboard sends nothing (egui-winit emits no Paste event then). Looked at on 2026-12-14 (the weekend's screenshots, under `target/weekend/shots/`, and `vim` run again): Settings › Terminal in the four themes and in French; `htop` in the four themes, a click on its header sorting the column, a resize; `vim` with `mouse=a`, a click moving its cursor; a terminal in a window of its own.
 3. **Android**: the special-keys row (Esc, Tab, Ctrl, Alt held for the next key, the arrows) is
-   wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
-   seen on a device; `cargo xtask android` (arm64, then `--abi x86_64` for the emulator) was not
-   run since the terminal crate joined; `/system/bin/sh` and the soft keyboard's events in the
-   terminal need trying on the Pixel (portrait only). Then docs/android.md.
-4. **Benchmark**: `bench_frames_terminal` in `crates/ui/src/bench.rs` (an offline terminal fed a
-   full screen of coloured text, frames timed) and its row in docs/performance.md.
-5. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
+    wired in the mobile toolbar's place (`terminal_keybar`, shown on a touch screen) but was never
+    seen on a device. State on 2026-12-12 (T4): `cargo xtask android --check` passes and the x86_64
+    APK builds and installs on the emulator; the palette could not be driven blind, so the key row
+    is still not seen. `/system/bin/sh` and the soft keyboard's events in the terminal need trying
+    on the Pixel (portrait only). See docs/android.md, « The terminal ».
+4. **macOS and Windows** were never built or run: Option as Meta, ⌘ keys, ConPTY, the
    `pwsh`/`powershell` choice. On Windows, `runs_a_program` is false (only "alive" is known),
    which is enough for the confirmations.
 
@@ -104,5 +122,4 @@ Known limits:
 - Confirming Close others also passes `discard`, which drops other tabs' unsaved new notes too
   (the engine has one flag for both).
 - `alacritty_terminal` exits the process if the PTY's resize ioctl fails (its `die!`); not seen.
-- A hidden terminal's output still asks for frames.
 - No command writes to a terminal (`terminal.write`): agents can't type in one, on purpose.

@@ -47,6 +47,30 @@ fn a_wide_character_covers_two_cells_in_a_run_of_its_own() {
     assert_eq!(row.iter().find(|r| r.text.starts_with('b')).map(|r| r.col), Some(3));
 }
 
+/// Box lines, blocks and braille are drawn by the window, cell by cell: they make runs of their
+/// own, between the font's text, in the same colours.
+#[test]
+fn drawn_characters_make_runs_of_their_own() {
+    let t = Terminal::offline(&options(10), small());
+    t.feed("ab─┼█⣿cd".as_bytes());
+    let s = t.screen();
+    let runs: Vec<(usize, &str, bool)> = s.rows[0].iter().map(|r| (r.col, r.text.trim_end(), r.drawn)).collect();
+    assert_eq!(runs, vec![(0, "ab", false), (2, "─┼█⣿", true), (6, "cd", false)]);
+    assert_eq!(s.text()[0], "ab─┼█⣿cd");
+}
+
+/// A character outside ASCII may come from another font, of another width than the cell: it
+/// has a run of its own, so that what follows it stays on its cells; a combining mark stays
+/// with its letter.
+#[test]
+fn a_character_outside_ascii_has_a_run_of_its_own() {
+    let t = Terminal::offline(&options(10), small());
+    t.feed("é◆ab e\u{301}x".as_bytes());
+    let s = t.screen();
+    let runs: Vec<(usize, &str)> = s.rows[0].iter().map(|r| (r.col, r.text.trim_end())).collect();
+    assert_eq!(runs, vec![(0, "é"), (1, "◆"), (2, "ab e\u{301}"), (6, "x")]);
+}
+
 #[test]
 fn the_history_scrolls_and_typing_comes_back_to_the_bottom() {
     let t = Terminal::offline(&options(100), small());

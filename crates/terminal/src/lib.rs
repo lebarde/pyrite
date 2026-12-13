@@ -12,6 +12,7 @@
 
 #![cfg(not(target_arch = "wasm32"))]
 
+pub mod glyphs;
 pub mod input;
 mod palette;
 mod screen;

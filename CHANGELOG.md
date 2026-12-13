@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | The terminal draws box-drawing, block and braille characters itself, on the cells: `htop`'s and `tmux`'s frames meet from line to line, bars and graphs have no seams, and the many the bundled font lacks no longer show as boxes; a symbol from another font no longer pushes the rest of its line off its cells. The weekend's work reviewed: a frame a terminal owed could be lost as its tab showed again (fixed), and the benchmark checks what it times. |
 | 2026-12-12 | In Reading view, a backslash escape hides its backslash and shows the sign (`\*not em\*` reads « *not em* »), as CommonMark does; Live Preview keeps the backslash, faint (gap #36, docs/behavior-parity.md) |
 | 2026-12-12 | The terminal weekend (branch `terminal-weekend`): a hidden terminal asks for no frames (23 % CPU shown, 0.0 % hidden, measured on Xvfb), the terminal's frame benchmark, screenshots of Settings › Terminal and of htop, vim and a separate window (taken, not yet looked at), and the Android APK with the terminal, installed on the emulator; its key row not yet seen (docs/terminal.md) |
 | 2026-12-12 | A hidden terminal asks for no frames: each frame the window tells every terminal whether it painted its tab, so `tail -f` in a tab nobody sees leaves the window asleep, and its screen shows again in one frame (docs/terminal.md) |

@@ -20,7 +20,8 @@ pub struct Look {
     pub strike: bool,
 }
 
-/// Cells side by side that look the same.
+/// Cells side by side that look the same: a stretch of ASCII, a single other character (with
+/// its combining marks), or drawn characters ([`Run::drawn`]).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Run {
     /// Its first cell's column, from 0.
@@ -29,6 +30,9 @@ pub struct Run {
     pub cells: usize,
     pub text: String,
     pub look: Look,
+    /// Its characters are drawn as shapes ([`crate::glyphs`]: box drawing, blocks, braille),
+    /// one a cell, not with the font. Such a run holds them alone.
+    pub drawn: bool,
 }
 
 /// The cursor's shape.
@@ -112,16 +116,32 @@ pub(crate) fn read<T: alacritty_terminal::event::EventListener>(
         if ch == '\0' || cell.flags.contains(Flags::HIDDEN) {
             ch = ' ';
         }
+        let drawn = crate::glyphs::drawn(ch);
         // A wide character starts a run of its own and ends it: its glyph may not be exactly two
         // cells wide in the window's font, and the next run must start at its column anyway.
+        // Drawn characters and the font's are never in one run. Only ASCII is written in runs
+        // of several characters: the monospace font draws it a cell each, but a character from
+        // another font (a symbol, a letter the font lacks) is rarely the cell's width, and the
+        // rest of its run would drift off its cells; so each other character has a run of its
+        // own, at its column.
+        let joins = |last: &Run| {
+            if drawn {
+                last.drawn
+            } else {
+                ch.is_ascii() && !last.drawn && last.text.chars().next_back().is_some_and(|c| c.is_ascii())
+            }
+        };
         match row.last_mut() {
-            Some(last) if last.look == look && !wide && !last_is_wide(last) && last.col + last.cells == col => {
+            Some(last)
+                if last.look == look && joins(last) && !wide && !last_is_wide(last) && last.col + last.cells == col =>
+            {
                 last.text.push(ch);
                 last.cells += 1;
             }
-            _ => row.push(Run { col, cells, text: ch.to_string(), look }),
+            _ => row.push(Run { col, cells, text: ch.to_string(), look, drawn }),
         }
-        if let Some(extra) = cell.zerowidth()
+        // A drawn run keeps one character a cell: a combining mark over a box line is dropped.
+        if let Some(extra) = cell.zerowidth().filter(|_| !drawn)
             && let Some(last) = row.last_mut()
         {
             last.text.extend(extra.iter());

@@ -74,6 +74,47 @@ mod live {
         sticky: term::Mods,
         /// The tabs whose terminal this frame painted ([`App::terminals_end_frame`] tells them).
         drawn: Vec<u64>,
+        /// The shapes of the characters drawn by hand, measured for the cells' size.
+        glyphs: Glyphs,
+    }
+
+    /// The shapes of the box-drawing, block and braille characters ([`term::glyphs`]) for one
+    /// size of cell, each made the first time it is painted: a frame of `htop` paints hundreds.
+    #[derive(Default)]
+    struct Glyphs {
+        cell: Vec2,
+        marks: HashMap<char, Vec<term::glyphs::Mark>>,
+    }
+
+    impl Glyphs {
+        fn of(&mut self, c: char, cell: Vec2) -> &[term::glyphs::Mark] {
+            if self.cell != cell {
+                self.cell = cell;
+                self.marks.clear();
+            }
+            self.marks.entry(c).or_insert_with(|| term::glyphs::marks(c, cell.x, cell.y))
+        }
+
+        /// Paint `c`'s shapes in `ink` in the cell whose top left is `at`.
+        fn paint(&mut self, painter: &egui::Painter, c: char, at: Pos2, cell: Vec2, ink: Color32) {
+            use term::glyphs::Mark;
+            let to = |p: &[f32; 2]| at + vec2(p[0], p[1]);
+            for mark in self.of(c, cell) {
+                match mark {
+                    Mark::Rect { min, max, alpha } => {
+                        let colour =
+                            if *alpha == u8::MAX { ink } else { ink.gamma_multiply(f32::from(*alpha) / 255.0) };
+                        painter.rect_filled(Rect::from_min_max(to(min), to(max)), 0.0, colour);
+                    }
+                    Mark::Polygon(points) => {
+                        painter.add(egui::Shape::convex_polygon(points.iter().map(to).collect(), ink, Stroke::NONE));
+                    }
+                    Mark::Line { points, width } => {
+                        painter.add(egui::Shape::line(points.iter().map(to).collect(), Stroke::new(*width, ink)));
+                    }
+                }
+            }
+        }
     }
 
     /// The palette's sources: the theme's root style, and the colours chosen.
@@ -181,7 +222,7 @@ mod live {
             }
             let screen = terminal.screen();
             let blink_on = self.blink_on(ui.ctx(), &screen, has_keys);
-            paint(ui.painter(), inner, &screen, &m, &palette, blink_on);
+            paint(ui.painter(), inner, &screen, &m, &palette, blink_on, &mut self.terminals.glyphs);
             self.terminal_flash(ui, id, room, &palette);
             if !terminal.alive() && terminal.exit_code().is_some() {
                 let code = terminal.exit_code().unwrap_or_default();
@@ -377,6 +418,7 @@ mod live {
         m: &Metrics,
         palette: &term::Palette,
         blink_on: bool,
+        glyphs: &mut Glyphs,
     ) {
         let cell_rect = |line: usize, col: usize, cells: usize| {
             Rect::from_min_size(
@@ -391,7 +433,11 @@ mod live {
             for run in runs {
                 let r = cell_rect(line, run.col, run.cells);
                 let ink = rgb(run.look.fg);
-                if !run.text.trim().is_empty() {
+                if run.drawn {
+                    for (i, c) in run.text.chars().enumerate() {
+                        glyphs.paint(painter, c, cell_rect(line, run.col + i, 1).min, m.cell, ink);
+                    }
+                } else if !run.text.trim().is_empty() {
                     let galley = painter.layout_no_wrap(run.text.clone(), m.font(&run.look).clone(), ink);
                     painter.galley(pos2(r.left(), r.top() + m.glyph_top), galley, ink);
                 }
@@ -413,7 +459,9 @@ mod live {
             term::Shape::Block => {
                 painter.rect_filled(r, 0.0, ink);
                 // The character under it, in the background's colour, still reads.
-                if let Some(ch) = char_at(screen, c.line, c.col) {
+                if let Some(ch) = char_at(screen, c.line, c.col).filter(|ch| term::glyphs::drawn(*ch)) {
+                    glyphs.paint(painter, ch, r.min, m.cell, rgb(palette.background));
+                } else if let Some(ch) = char_at(screen, c.line, c.col) {
                     let galley = painter.layout_no_wrap(ch.to_string(), m.regular.clone(), rgb(palette.background));
                     painter.galley(pos2(r.left(), r.top() + m.glyph_top), galley, rgb(palette.background));
                 }

@@ -112,6 +112,27 @@ fn pictures_and_page_numbers() {
     }
 }
 
+/// #13: the margin is the room around the text (a picture as wide as the text starts there);
+/// page numbers keep their room at the foot even without one.
+#[test]
+fn the_margin_sets_the_room_around_the_text() {
+    let doc = Document::from_text(
+        "![[wide.png]]
+Text.",
+    )
+    .unwrap();
+    let pic = Picture { width: 4000, height: 1000, rgb: vec![9; 4000 * 1000 * 3], alpha: None };
+    for (margin, at) in [(MARGIN, "56.00"), (MARGIN / 2.0, "28.00"), (0.0, "0.00")] {
+        let mut opts = Options { margin, page_numbers: true, ..Options::default() };
+        opts.pictures.insert("wide.png".into(), pic.clone());
+        let c = contents(&export(&doc, &opts).unwrap().0);
+        let width = A4.0 - 2.0 * margin;
+        assert!(c.contains(&format!("q {width:.2} 0 0 {:.2} {at} ", width / 4.0)), "margin {margin}: {c}");
+        // The number sits halfway down its room: never off the page.
+        assert!(c.contains(" 14.00 Td") || c.contains(&format!(" {:.2} Td", margin / 2.0)), "margin {margin}");
+    }
+}
+
 /// Mermaid diagrams are drawn (paths and their labels); one that can't be drawn stays code.
 #[test]
 fn mermaid_diagrams_are_drawn() {

@@ -142,6 +142,18 @@ params! {
         page_numbers: Option<bool> = false,
         /// Serif (Libertinus: text in serif, headings in sans), or Liberation Sans throughout.
         typeface: Option<Typeface> = "serif",
+        /// The page on its side.
+        landscape: Option<bool> = false,
+        /// Room around the text: default (some 2 cm), small (half), none.
+        margins: Option<Margins> = "default",
+    }
+}
+
+crate::choice! {
+    pub enum Margins {
+        Default = "default",
+        Small = "small",
+        None = "none",
     }
 }
 
@@ -1373,9 +1385,15 @@ fn resolve_embed(s: &mut Session, v: Embed) -> CmdResult {
 
 /// Lay the note out on pages and write a PDF (`crate::pdf`).
 fn export_pdf(s: &mut Session, v: ExportPdf) -> CmdResult {
-    let page = match v.page_size.unwrap_or(PageSize::A4) {
+    let (w, h) = match v.page_size.unwrap_or(PageSize::A4) {
         PageSize::A4 => crate::pdf::A4,
         PageSize::Letter => crate::pdf::LETTER,
+    };
+    let page = if v.landscape == Some(true) { (h, w) } else { (w, h) };
+    let margin = match v.margins.unwrap_or(Margins::Default) {
+        Margins::Default => crate::pdf::MARGIN,
+        Margins::Small => crate::pdf::MARGIN / 2.0,
+        Margins::None => 0.0,
     };
     let name = s
         .tab
@@ -1404,6 +1422,7 @@ fn export_pdf(s: &mut Session, v: ExportPdf) -> CmdResult {
         palette: crate::pdf::Palette::of(&s.appearance),
         pictures: crate::pdf::load_pictures(s, &s.tab.doc),
         page_numbers: v.page_numbers == Some(true),
+        margin,
         strict_line_breaks: s.options.strict_line_breaks,
         serif: v.typeface != Some(Typeface::Sans),
     };

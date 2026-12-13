@@ -1,6 +1,6 @@
 # File-format parity
 
-> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-11-04 · **Change:** minor (PDF: tables, tasks' boxes, callouts' icons) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-21 · **Last updated:** 2026-12-14 · **Change:** minor (PDF: landscape and margins) · **Target:** Obsidian 1.8.10
 
 Every format Obsidian 1.8.10 reads or writes, and where Pyrite stands. Formats are implemented
 from public specifications only. ✅ done · 🟡 partial · ❌ missing.
@@ -16,7 +16,7 @@ from public specifications only. ✅ done · 🟡 partial · ❌ missing.
 | Attachments (images, PDFs in the vault) | 🟡 | ✅ | — | — | pictures (png, jpeg, gif, webp, bmp) shown in notes and on canvases; files added by `file.addAttachment` or dropped; PDFs and audio not shown yet |
 | Notes changed outside Pyrite | ✅ | ✅ | — | — | detected by file stamps: a save never overwrites them (keep mine, the other, or both), clean open notes reload and the index follows when the window gets the focus back (`vault.refresh`); no live file watching yet |
 | Earlier versions (file recovery) | ✅ | ✅ | — | — | snapshots on save (interval and history length settings) in the user's cache folder, `recovery/`; Open Local History, restore as an undoable edit; deleted notes go to `.trash/` |
-| PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode), STIX Two Math for formulas, Mermaid diagrams as vector paths, pictures alone on a line (PNG, JPEG, GIF, WebP, BMP; transparency as a soft mask), page numbers on request; tasks' boxes, bullets and callouts' icons drawn; tables on a grid (columns fitted to the page, cells wrapped, alignments kept) |
+| PDF (export) | — | 🟡 | — | ISO 32000-1 (PDF 1.7) | `file.exportPdf`: Reading-view typography, Liberation fonts embedded (CID TrueType, ToUnicode), STIX Two Math for formulas, Mermaid diagrams as vector paths, pictures alone on a line (PNG, JPEG, GIF, WebP, BMP; transparency as a soft mask), page numbers on request, A4 or Letter, upright or on its side, margins default, small or none; tasks' boxes, bullets and callouts' icons drawn; tables on a grid (columns fitted to the page, cells wrapped, alignments kept) |
 | YAML Frontmatter | 🟡 | 🟡 | byte-exact when unedited | YAML 1.2 spec | top-level `key: value` (quoted scalars, comments), flow `[a, "b, c"]` and `- item` lists; values are text, list, or kept as written (nested maps, block scalars, multi-line values: shown read-only, edited as YAML); untouched entries and comments are written back verbatim, edited ones keep their list style, a new list takes `- item` lines, and a value that would read as something else is quoted. Not a full YAML parser: anchors, aliases and keys holding a colon aren't understood |
 
 ## Save-path guarantees

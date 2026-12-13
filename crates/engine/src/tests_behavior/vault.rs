@@ -597,6 +597,11 @@ fn notes_are_exported_to_pdf() {
     );
     assert!(s.run("file.exportPdf", &json!({"pageSize": "a0"})).is_err());
     assert!(!s.tab.dirty);
+    // #13: on its side, without margins.
+    s.run("file.exportPdf", &json!({"path": "out/wide.pdf", "landscape": true, "margins": "none"})).unwrap();
+    let wide = String::from_utf8_lossy(&std::fs::read(dir.join("out/wide.pdf")).unwrap()).into_owned();
+    assert!(wide.contains("/MediaBox [0 0 841.89 595.28]"), "A4 on its side");
+    assert!(s.run("file.exportPdf", &json!({"margins": "huge"})).is_err());
 
     // #13: a picture embedded alone on its line is drawn (with its transparency); page numbers.
     let mut png = Vec::new();

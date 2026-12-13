@@ -56,6 +56,8 @@ pub struct Options {
     pub pictures: std::collections::HashMap<String, Picture>,
     /// "n / N" at the foot of each page.
     pub page_numbers: bool,
+    /// Room around the text, in points ([`MARGIN`] by default; at most a quarter of the page).
+    pub margin: f32,
     /// Libertinus Serif for the text, Libertinus Sans for the headings (the default); else
     /// Liberation Sans throughout.
     pub serif: bool,
@@ -73,6 +75,7 @@ impl Default for Options {
             palette: Palette::default(),
             pictures: std::collections::HashMap::new(),
             page_numbers: false,
+            margin: MARGIN,
             strict_line_breaks: false,
             serif: true,
         }
@@ -127,20 +130,24 @@ pub fn export(doc: &Document, opts: &Options) -> Result<(Vec<u8>, usize), CmdErr
     let base = opts.font_size.clamp(6.0, 24.0);
     let mut fonts = Fonts::new();
     let paras = paragraphs(doc, opts, base);
-    let mut pager = Pager::new(opts.page);
+    let margin = opts.margin.clamp(0.0, opts.page.0.min(opts.page.1) / 4.0);
+    let bottom = if opts.page_numbers { margin.max(FOOT_ROOM) } else { margin };
+    let mut pager = Pager::new(opts.page, margin, bottom);
     for p in &paras {
         pager.place(p, &mut fonts, opts, base)?;
     }
     let (mut pages, pictures) = pager.finish();
     if opts.page_numbers {
-        number(&mut pages, &mut fonts, opts.page, base, opts.serif);
+        number(&mut pages, &mut fonts, opts.page, bottom / 2.0, base, opts.serif);
     }
     let count = pages.len();
     Ok((file(&objects(opts, &fonts, &pictures, &pages)), count))
 }
 
-/// Room around the text, in points.
-const MARGIN: f32 = 56.0;
+/// Room around the text, in points, by default (some 2 cm); Obsidian's « Small » margin is half.
+pub const MARGIN: f32 = 56.0;
+/// Room at a page's foot for its number, when the margin is smaller.
+const FOOT_ROOM: f32 = 28.0;
 
 /// The note as paragraphs, in the order they print (Reading view's: footnote definitions
 /// gathered at the end under a rule), each `$$` block a formula, each Mermaid fence that can
@@ -275,6 +282,10 @@ fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
 /// thing goes (`y`, from the page's bottom, as PDF counts).
 struct Pager {
     page_size: (f32, f32),
+    /// Room at the top and the sides, in points.
+    margin: f32,
+    /// Room at the foot: the margin, or more for the page numbers.
+    bottom: f32,
     pages: Vec<String>,
     page: String,
     y: f32,
@@ -285,12 +296,14 @@ struct Pager {
 }
 
 impl Pager {
-    fn new(page_size: (f32, f32)) -> Pager {
+    fn new(page_size: (f32, f32), margin: f32, bottom: f32) -> Pager {
         Pager {
             page_size,
+            margin,
+            bottom,
             pages: Vec::new(),
             page: String::new(),
-            y: page_size.1 - MARGIN,
+            y: page_size.1 - margin,
             after_block: false,
             pictures: Vec::new(),
         }
@@ -298,17 +311,17 @@ impl Pager {
 
     /// The top of a page's text.
     fn top(&self) -> f32 {
-        self.page_size.1 - MARGIN
+        self.page_size.1 - self.margin
     }
 
     /// The text's width.
     fn width(&self) -> f32 {
-        self.page_size.0 - 2.0 * MARGIN
+        self.page_size.0 - 2.0 * self.margin
     }
 
     /// A new page when `h` more points don't fit on this one.
     fn room(&mut self, h: f32) -> Result<(), CmdError> {
-        if self.y - h < MARGIN {
+        if self.y - h < self.bottom {
             self.pages.push(std::mem::take(&mut self.page));
             if self.pages.len() >= MAX_PAGES {
                 return Err(CmdError::Failed(format!("the note makes more than {MAX_PAGES} pages")));
@@ -348,8 +361,8 @@ impl Pager {
     fn rule(&mut self, p: &Para) -> Result<(), CmdError> {
         self.room(p.space_before + 2.0)?;
         self.y -= p.space_before;
-        let (y, right) = (self.y, self.page_size.0 - MARGIN);
-        let _ = writeln!(self.page, "{} 0.8 w {MARGIN:.2} {y:.2} m {right:.2} {y:.2} l S", color_op(RULE, true));
+        let (y, right) = (self.y, self.page_size.0 - self.margin);
+        let _ = writeln!(self.page, "{} 0.8 w {:.2} {y:.2} m {right:.2} {y:.2} l S", color_op(RULE, true), self.margin);
         self.y -= p.space_after;
         Ok(())
     }
@@ -369,7 +382,7 @@ impl Pager {
         let band = h + 2.0 * pad;
         self.room(before + band)?;
         self.y -= before;
-        let (top, x0) = (self.y, MARGIN + p.indent);
+        let (top, x0) = (self.y, self.margin + p.indent);
         if let Some(bg) = p.background {
             let _ = writeln!(
                 self.page,
@@ -385,7 +398,7 @@ impl Pager {
                 self.page,
                 "{} {:.2} {:.2} 2.5 {band:.2} re f",
                 color_op(bar, false),
-                MARGIN + 2.0,
+                self.margin + 2.0,
                 top - band
             );
         }
@@ -402,7 +415,7 @@ impl Pager {
         let mut w = asked.unwrap_or(px_w) * 0.75;
         w = w.min(self.width());
         let mut h = w * px_h / px_w;
-        let tallest = self.top() - MARGIN;
+        let tallest = self.top() - self.bottom;
         if h > tallest {
             h = tallest;
             w = h * px_w / px_h;
@@ -416,7 +429,7 @@ impl Pager {
                 self.pictures.len() - 1
             }
         };
-        let _ = writeln!(self.page, "q {w:.2} 0 0 {h:.2} {MARGIN:.2} {:.2} cm /Im{index} Do Q", self.y - h);
+        let _ = writeln!(self.page, "q {w:.2} 0 0 {h:.2} {:.2} {:.2} cm /Im{index} Do Q", self.margin, self.y - h);
         self.y -= h + p.space_after;
         Ok(())
     }
@@ -430,10 +443,10 @@ impl Pager {
         opts: &Options,
     ) -> Result<(), CmdError> {
         let width = self.width();
-        let scale = (width / g.width.max(1.0)).min((self.top() - MARGIN) / g.height.max(1.0)).min(1.0);
+        let scale = (width / g.width.max(1.0)).min((self.top() - self.bottom) / g.height.max(1.0)).min(1.0);
         self.room(p.space_before + g.height * scale)?;
         self.y -= p.space_before;
-        let x0 = MARGIN + (width - g.width * scale) / 2.0;
+        let x0 = self.margin + (width - g.width * scale) / 2.0;
         draw_figure(&mut self.page, fonts, g, &opts.palette.mermaid, x0, self.y, scale);
         self.y -= g.height * scale + p.space_after;
         Ok(())
@@ -457,7 +470,7 @@ impl Pager {
             let line_h = p.size * LINE + above + below;
             self.room(line_h)?;
             let (y, page) = (self.y, &mut self.page);
-            let x0 = MARGIN + p.indent;
+            let x0 = self.margin + p.indent;
             let baseline = y - p.size * ABOVE_BASELINE - above;
             if let Some(bg) = p.background {
                 let _ = writeln!(
@@ -475,7 +488,7 @@ impl Pager {
                     page,
                     "{} {:.2} {:.2} 2.5 {:.2} re f",
                     color_op(bar, false),
-                    MARGIN + 2.0,
+                    self.margin + 2.0,
                     y - line_h,
                     line_h
                 );
@@ -526,7 +539,7 @@ impl Pager {
             let row_h = rows as f32 * line_h + 2.0 * pad_y;
             self.room(row_h)?;
             let (top, page) = (self.y, &mut self.page);
-            let mut x = MARGIN + p.indent;
+            let mut x = self.margin + p.indent;
             for (k, cell) in lines.iter().enumerate() {
                 let w = cols.get(k).copied().unwrap_or(0.0);
                 if *head {
@@ -721,8 +734,8 @@ fn draw_glyph(page: &mut String, g: layout::Glyph, x: f32, baseline: f32, size: 
     page.push_str("Q\n");
 }
 
-/// "n / N" centred at the foot of each page.
-fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), base: f32, serif: bool) {
+/// Each page's number, "n / N", centred `y` points over its foot.
+fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), y: f32, base: f32, serif: bool) {
     let n = pages.len();
     let face = FontKey::text(serif);
     for (i, page) in pages.iter_mut().enumerate() {
@@ -736,7 +749,7 @@ fn number(pages: &mut [String], fonts: &mut Fonts, (pw, _): (f32, f32), base: f3
             face.resource(),
             color_op(MUTED, false),
             (pw - w) / 2.0,
-            MARGIN / 2.0
+            y
         );
     }
 }

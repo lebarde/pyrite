@@ -6192,3 +6192,19 @@ msgstr "Programm lõppes koodiga {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminali ei õnnestunud käivitada: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Loe märget"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Märke lingid"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Muuda märget"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Loo märge"

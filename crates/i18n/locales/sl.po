@@ -6214,3 +6214,19 @@ msgstr "Program se je končal s kodo {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminala ni bilo mogoče zagnati: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Preberi zapisek"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Povezave zapiska"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Uredi zapisek"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Ustvari zapisek"

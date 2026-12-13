@@ -6170,3 +6170,19 @@ msgstr "程序已结束，代码为 {code}。"
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "终端无法启动：{error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "读取笔记"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "笔记的链接"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "编辑笔记"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "创建笔记"

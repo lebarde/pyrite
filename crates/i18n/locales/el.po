@@ -6202,3 +6202,19 @@ msgstr "Το πρόγραμμα τελείωσε με κωδικό {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Το τερματικό δεν μπόρεσε να ξεκινήσει: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Ανάγνωση σημείωσης"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Σύνδεσμοι σημείωσης"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Επεξεργασία σημείωσης"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Δημιουργία σημείωσης"

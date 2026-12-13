@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-12 · **Change:** minor (the commands' field at the bottom, as the chat's)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-14 · **Change:** minor (step A1: the notes' commands by path; the chat reads by range and follows links)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
 
@@ -85,7 +85,7 @@ The owner's note proposed that the model call any command through `execute`. Rea
 
 **333 commands are too many to choose from**, for a local model above all.
 
-So nine tools in the end (the first four are built), which name the note they act on and never move the caret:
+So nine tools in the end (the first five are built, `read_note` and `links` over `note.read` and `note.links`), which name the note they act on and never move the caret:
 
 | Tool | Effect | Does |
 |---|---|---|
@@ -157,7 +157,7 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 
 | # | What | State |
 |---|---|---|
-| A1 | `note.read`, `note.edit`, `note.create`, and `links`: commands with tests; useful to Claude Code too, through MCP | to do |
+| A1 | `note.read`, `note.links`, `note.edit`, `note.create`: commands with tests (`tests_behavior/notes.rs`), out of the palette, reachable through MCP and the command line; the chat's `read_note` (numbered lines, by range, the unsaved text of the note on the screen) and `links` over them. `note.edit` in the active tab is one undo step, elsewhere it writes the file after a File Recovery snapshot; the chat doesn't edit yet (A4) | **done**, on 2026-12-14 |
 | A2 | `pyrite-assistant` with a scripted model; the mailbox; `chat.*`; the layers' rule | **done** |
 | A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
 | A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | next |

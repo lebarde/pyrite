@@ -6238,3 +6238,19 @@ msgstr "Daeth y rhaglen i ben gyda chod {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Methodd y derfynell â chychwyn: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Darllen nodyn"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Dolenni nodyn"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Golygu nodyn"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Creu nodyn"

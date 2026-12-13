@@ -6198,3 +6198,19 @@ msgstr "Het programma is gestopt met code {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "De terminal kon niet starten: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Notitie lezen"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Links van een notitie"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Notitie bewerken"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Notitie maken"

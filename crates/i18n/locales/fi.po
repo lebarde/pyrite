@@ -6199,3 +6199,19 @@ msgstr "Ohjelma päättyi koodilla {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Päätettä ei voitu käynnistää: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Lue muistiinpano"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Muistiinpanon linkit"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Muokkaa muistiinpanoa"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Luo muistiinpano"

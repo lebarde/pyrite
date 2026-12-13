@@ -6198,3 +6198,19 @@ msgstr "Programa {code} kodearekin amaitu da."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminala ezin izan da abiarazi: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Irakurri ohar bat"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Ohar baten estekak"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Editatu ohar bat"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Sortu ohar bat"

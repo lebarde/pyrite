@@ -6196,3 +6196,19 @@ msgstr "Ծրագիրն ավարտվեց {code} կոդով։"
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Տերմինալը չհաջողվեց գործարկել. {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Կարդալ նշումը"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Նշման հղումները"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Խմբագրել նշումը"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Ստեղծել նշում"

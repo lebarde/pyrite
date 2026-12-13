@@ -6190,3 +6190,19 @@ msgstr "Programmet er afsluttet med kode {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminalen kunne ikke starte: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Læs en note"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "En notes links"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Redigér en note"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Opret en note"

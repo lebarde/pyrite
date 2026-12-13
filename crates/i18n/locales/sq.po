@@ -6196,3 +6196,19 @@ msgstr "Programi përfundoi me kodin {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminali nuk mundi të niset: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Lexo një shënim"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Lidhjet e një shënimi"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Përpuno një shënim"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Krijo një shënim"

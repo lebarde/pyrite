@@ -6199,3 +6199,19 @@ msgstr "Програмата приключи с код {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Терминалът не можа да стартира: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Четене на бележка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Връзки на бележка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Редактиране на бележка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Създаване на бележка"

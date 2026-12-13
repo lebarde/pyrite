@@ -6196,3 +6196,19 @@ msgstr "Forritinu lauk með kóða {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Ekki tókst að ræsa skjáherminn: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Lesa minnispunkt"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Tenglar minnispunkts"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Breyta minnispunkti"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Búa til minnispunkt"

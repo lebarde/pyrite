@@ -13,6 +13,7 @@ mod formatting;
 mod keymaps;
 mod links;
 mod media;
+mod notes;
 mod replace;
 mod search;
 mod vault;

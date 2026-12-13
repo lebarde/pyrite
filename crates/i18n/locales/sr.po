@@ -6205,3 +6205,19 @@ msgstr "Програм је завршио са кодом {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Терминал није могао да се покрене: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Прочитај белешку"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Везе белешке"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Уреди белешку"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Направи белешку"

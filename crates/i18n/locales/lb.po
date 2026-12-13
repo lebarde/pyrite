@@ -6201,3 +6201,19 @@ msgstr "De Programm ass mam Code {code} op en Enn."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Den Terminal konnt net starten: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Notiz liesen"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Linke vun enger Notiz"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Notiz beaarbechten"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Notiz uleeën"

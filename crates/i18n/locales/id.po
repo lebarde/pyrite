@@ -6184,3 +6184,19 @@ msgstr "Program berakhir dengan kode {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminal tidak dapat dimulai: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Baca catatan"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Tautan catatan"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Sunting catatan"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Buat catatan"

@@ -6193,3 +6193,19 @@ msgstr "Program {code} koduyla sona erdi."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminal başlatılamadı: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Notu oku"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Notun bağlantıları"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Notu düzenle"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Not oluştur"

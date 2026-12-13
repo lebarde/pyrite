@@ -6219,3 +6219,19 @@ msgstr "Il-programm intemm bil-kodiċi {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "It-terminal ma setax jibda: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Aqra nota"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Il-links ta’ nota"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Editja nota"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Oħloq nota"

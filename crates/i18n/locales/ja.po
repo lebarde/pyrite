@@ -6172,3 +6172,19 @@ msgstr "プログラムがコード {code} で終了しました。"
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "ターミナルを開始できませんでした: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "ノートを読む"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "ノートのリンク"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "ノートを編集"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "ノートを作成"

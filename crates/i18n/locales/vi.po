@@ -6180,3 +6180,19 @@ msgstr "Chương trình đã kết thúc với mã {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Không thể khởi động terminal: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Đọc ghi chú"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Liên kết của ghi chú"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Sửa ghi chú"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Tạo ghi chú"

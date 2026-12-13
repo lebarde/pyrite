@@ -6205,3 +6205,19 @@ msgstr "Programma beidzās ar kodu {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Termināli neizdevās palaist: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Lasīt piezīmi"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Piezīmes saites"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Rediģēt piezīmi"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Izveidot piezīmi"

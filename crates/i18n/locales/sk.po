@@ -6204,3 +6204,19 @@ msgstr "Program skončil s kódom {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Terminál sa nepodarilo spustiť: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Prečítať poznámku"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Odkazy poznámky"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Upraviť poznámku"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Vytvoriť poznámku"

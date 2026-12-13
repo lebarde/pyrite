@@ -6194,3 +6194,19 @@ msgstr "Бағдарлама {code} кодымен аяқталды."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Терминалды іске қосу мүмкін болмады: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Жазбаны оқу"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Жазба сілтемелері"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Жазбаны өңдеу"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Жазба жасау"

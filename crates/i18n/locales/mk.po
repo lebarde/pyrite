@@ -6197,3 +6197,19 @@ msgstr "Програмата заврши со код {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Терминалот не можеше да се стартува: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Прочитај белешка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Врски на белешка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Уреди белешка"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Создај белешка"

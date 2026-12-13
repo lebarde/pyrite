@@ -6171,3 +6171,19 @@ msgstr "프로그램이 코드 {code}(으)로 끝났습니다."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "터미널을 시작할 수 없습니다: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "노트 읽기"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "노트의 링크"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "노트 편집"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "노트 만들기"

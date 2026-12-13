@@ -1,7 +1,7 @@
 //! What the assistant can do in a vault. Tools name the note they act on, and never touch the
 //! tab or the caret: the person goes on writing meanwhile.
 
-use pyrite_engine::model::{MAX_DOC_BYTES, VaultPath};
+use pyrite_engine::model::VaultPath;
 use pyrite_engine::{Session, io};
 use pyrite_harness::{Effect, Tool};
 use serde_json::{Value, json};
@@ -41,11 +41,21 @@ pub fn reading() -> Vec<Tool<Session>> {
         ),
         Tool::new(
             "read_note",
-            "A note's text.",
+            "A note's lines, numbered, as Pyrite has it (saved or not, properties included); by range for a long one.",
+            Effect::Read,
+            json!({"type": "object", "required": ["path"], "properties": {
+                "path": {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"},
+                "from": {"type": "integer", "description": "The first line, from 1"},
+                "to": {"type": "integer", "description": "The last line"}}}),
+            read_note,
+        ),
+        Tool::new(
+            "links",
+            "A note's links (and the notes they lead to), the notes that link to it, and its neighbours one link further.",
             Effect::Read,
             json!({"type": "object", "required": ["path"], "properties": {"path":
                 {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"}}}),
-            read_note,
+            links,
         ),
     ]
 }
@@ -101,15 +111,36 @@ fn open_note(s: &mut Session, _: &Value) -> Result<String, String> {
     Ok(note.to_string())
 }
 
+/// Through `note.read`: each line after its number, so that the model can name a range and
+/// quote a passage to edit; the range given says where it stops.
 fn read_note(s: &mut Session, p: &Value) -> Result<String, String> {
-    let root = s.vault_root.as_ref().ok_or("No vault is open.")?;
-    let path = VaultPath::new(text(p, "path")?).map_err(|e| e.to_string())?;
-    if !s.graph.contains(&path) {
-        return Err(format!("No note at `{}`: use list_notes or search.", path.as_str()));
+    let mut params = json!({"path": text(p, "path")?});
+    for bound in ["from", "to"] {
+        if let (Some(n), Some(o)) = (p.get(bound).and_then(Value::as_u64), params.as_object_mut()) {
+            o.insert(bound.into(), json!(n));
+        }
     }
-    let file = root.join(path.as_str());
-    let text = io::read_text(&s.access, &file, MAX_DOC_BYTES).map_err(|e| e.to_string())?;
-    Ok(cut(&text))
+    let read = s.run("note.read", &params).map_err(|e| e.to_string())?;
+    let from = read.get("from").and_then(Value::as_u64).unwrap_or(1);
+    let total = read.get("total").and_then(Value::as_u64).unwrap_or(0);
+    let lines = read.get("text").and_then(Value::as_str).unwrap_or_default();
+    let mut out = String::new();
+    let mut last = from.saturating_sub(1);
+    for (n, line) in (from..).zip(lines.lines()) {
+        out.push_str(&format!("{n}: {line}\n"));
+        last = n;
+    }
+    if last < total {
+        out.push_str(&format!("[lines {from} to {last} of {total}: read on with from = {}]", last + 1));
+    } else if total == 0 {
+        out.push_str("[the note is empty]");
+    }
+    Ok(cut(&out))
+}
+
+fn links(s: &mut Session, p: &Value) -> Result<String, String> {
+    let found = s.run("note.links", &json!({"path": text(p, "path")?})).map_err(|e| e.to_string())?;
+    Ok(cut(&found.to_string()))
 }
 
 fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {

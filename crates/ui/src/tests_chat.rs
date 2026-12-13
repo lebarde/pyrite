@@ -89,7 +89,7 @@ fn a_question_is_answered_from_the_notes() {
         Some(&Record::User("When is the concert?".into())),
         "Enter sends, the field has no more"
     );
-    assert!(matches!(&records[2], Record::Returned(r) if r.outcome.for_model() == "The concert is in May."));
+    assert!(matches!(&records[2], Record::Returned(r) if r.outcome.for_model() == "1: The concert is in May.\n"));
     assert_eq!(records.get(3), Some(&Record::Assistant("In May: [[Choir/Spring]].".into())));
     assert!(matches!(records.last(), Some(Record::Spent(_))), "then what it cost");
     assert!(!h.state().session.chat.busy);

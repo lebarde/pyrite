@@ -41,7 +41,24 @@ fn it_finds_and_reads_notes() {
     let outcomes = run(&mut s, vec![calls("list_notes", json!({})), found, read("Choir/Spring.md"), says("In May.")]);
     assert_eq!(outcomes[0], Outcome::Done("Choir/Spring.md\nLong.md".into()));
     assert!(matches!(&outcomes[1], Outcome::Done(t) if t.contains("Choir/Spring.md")), "{outcomes:?}");
-    assert_eq!(outcomes[2], Outcome::Done("The concert is in May.".into()));
+    assert_eq!(outcomes[2], Outcome::Done("1: The concert is in May.\n".into()));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A note is read numbered, by range, saying where to read on; its links too.
+#[test]
+fn it_reads_a_range_and_the_links() {
+    let (dir, mut s) = vault("range");
+    let lines: Vec<String> = (1..=5).map(|n| format!("line {n}")).collect();
+    std::fs::write(dir.join("vault/Lines.md"), format!("{}\n[[Choir/Spring]]", lines.join("\n"))).unwrap();
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    let ranged = calls("read_note", json!({"path": "Lines.md", "from": 2, "to": 3}));
+    let linked = calls("links", json!({"path": "Choir/Spring.md"}));
+    let outcomes = run(&mut s, vec![ranged, linked, says("Done.")]);
+    assert_eq!(outcomes[0], Outcome::Done("2: line 2\n3: line 3\n[lines 2 to 3 of 6: read on with from = 4]".into()));
+    let Outcome::Done(links) = &outcomes[1] else { panic!("{outcomes:?}") };
+    let links: serde_json::Value = serde_json::from_str(links).unwrap();
+    assert_eq!(links["backlinks"], json!(["Lines.md"]));
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -81,7 +98,7 @@ fn it_reads_nothing_else_and_moves_nothing() {
         assert!(matches!(outcomes[..], [Outcome::Failed(_)]), "{path}: {outcomes:?}");
     }
     for junk in [json!(null), json!([]), json!({"path": 3, "query": 4}), json!({"query": "("}), json!("x")] {
-        for tool in ["list_notes", "search", "read_note", "edit_note"] {
+        for tool in ["list_notes", "search", "read_note", "links", "edit_note"] {
             run(&mut s, vec![calls(tool, junk.clone())]);
         }
     }

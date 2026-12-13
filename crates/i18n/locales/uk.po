@@ -6204,3 +6204,19 @@ msgstr "Програма завершилася з кодом {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Не вдалося запустити термінал: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Прочитати нотатку"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Посилання нотатки"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "Змінити нотатку"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Створити нотатку"

@@ -6201,3 +6201,19 @@ msgstr "Natapos ang program na may code {code}."
 #: crates/ui/src/terminal.rs
 msgid "The terminal couldn't start: {error}"
 msgstr "Hindi masimulan ang terminal: {error}"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Read a Note"
+msgstr "Basahin ang isang tala"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "A Note's Links"
+msgstr "Mga link ng isang tala"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Edit a Note"
+msgstr "I-edit ang isang tala"
+
+#: crates/engine/src/cmd/notes.rs
+msgid "Create a Note"
+msgstr "Gumawa ng tala"

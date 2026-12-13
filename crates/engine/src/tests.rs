@@ -646,7 +646,9 @@ fn command_traits_are_flags_matching_their_areas() {
             "file.copySystemPath",
             "file.share",
         ];
-        let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id);
+        // The notes' commands by path that write (`cmd::notes`).
+        let writes_a_note = ["note.edit", "note.create"].contains(&id);
+        let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id) || writes_a_note;
         assert_eq!(spec.touches_files, files, "{id}");
         assert_eq!(spec.moves_caret, id.starts_with("caret.") || id.starts_with("select."), "{id}");
         assert_eq!(spec.recordable, !id.starts_with("tools."), "{id}");

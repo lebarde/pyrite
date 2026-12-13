@@ -186,7 +186,12 @@ impl Shared {
     fn wake(&self) {
         if !self.shown.load(Ordering::Acquire) {
             self.missed.store(true, Ordering::Release);
-            return;
+            // The tab may have been shown between the load and the store: `set_shown` then found
+            // nothing missed, and this output would wait for the next one. Whoever takes the
+            // flag back pays the frame, once.
+            if !self.shown.load(Ordering::Acquire) || !self.missed.swap(false, Ordering::AcqRel) {
+                return;
+            }
         }
         if let Some(wake) = lock(&self.wake).as_ref() {
             wake();

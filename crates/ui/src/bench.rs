@@ -480,6 +480,12 @@ fn bench_frames_terminal() {
     // The window resizes the terminal to its pane.
     w.frames(3, |_| Vec::new());
     fed().feed(&screen);
+    // What is timed is a terminal painted full: drawn in its pane, every row written.
+    let id = w.app.session.tab.id;
+    assert!(w.app.terminals.drawn(id).is_some(), "the terminal's tab is drawn");
+    let rows = fed().screen().text();
+    let written = rows.iter().filter(|r| r.contains("ord")).count();
+    assert!(written + 1 >= rows.len() && rows.len() > 20, "a full screen: {rows:?}");
     w.frames(60, |_| Vec::new()).report("terminal: idle frame (a full screen)", FRAME);
     w.frames(60, |_| {
         fed().feed(&screen);

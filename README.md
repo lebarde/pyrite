@@ -12,15 +12,15 @@
 
 <p align="center">
   <img alt="100% Rust" src="https://img.shields.io/badge/100%25-Rust-b7410e?style=flat-square&logo=rust">
-  <img alt="Linux · Android · Web" src="https://img.shields.io/badge/runs%20on-Linux%20%C2%B7%20Android%20%C2%B7%20Web-2f6f5e?style=flat-square">
+  <img alt="Linux · Android · Web" src="https://img.shields.io/badge/runs%20on-Linux%20%C2%B7%20Android%20%C2%B7%20Web-9c5a0c?style=flat-square">
   <img alt="Windows and macOS: preview builds" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS-preview%20builds-6b7280?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a?style=flat-square">
   <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-c9a227?style=flat-square">
   <br>
-  <img alt="553 commands" src="https://img.shields.io/badge/commands-553-2f6f5e?style=flat-square">
-  <img alt="16 kinds of Mermaid diagram" src="https://img.shields.io/badge/Mermaid-16%20kinds%20of%20diagram-2f6f5e?style=flat-square">
-  <img alt="52 languages" src="https://img.shields.io/badge/languages-52-2f6f5e?style=flat-square">
-  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-2f6f5e?style=flat-square">
+  <img alt="553 commands" src="https://img.shields.io/badge/commands-553-9c5a0c?style=flat-square">
+  <img alt="16 kinds of Mermaid diagram" src="https://img.shields.io/badge/Mermaid-16%20kinds%20of%20diagram-9c5a0c?style=flat-square">
+  <img alt="52 languages" src="https://img.shields.io/badge/languages-52-9c5a0c?style=flat-square">
+  <img alt="No telemetry" src="https://img.shields.io/badge/telemetry-none-9c5a0c?style=flat-square">
 </p>
 
 <p align="center">

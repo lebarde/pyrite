@@ -1,6 +1,6 @@
 # Keymaps: Vim, then Helix and Emacs
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-10 · **Change:** minor (Vim's third layer: jumps, screen motions, replace and block modes) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-14 · **Change:** minor (search highlighting) · **Target:** Obsidian 1.8.10
 
 Obsidian 1.8.10 has one setting for this, Settings › Editor › Vim key bindings (CodeMirror's Vim mode). The owner asked for Vim first, and for Helix and maybe Emacs after it (2026-11-10): a keymap is a way of typing, chosen in the settings, and the three share most of their parts. Helix and Emacs wait a long while: they come after the rest of the work list (owner's decision, 2026-11-10). This page is the design and what is done of it ([gaps.md](gaps.md) #26).
 
@@ -59,7 +59,7 @@ Done, third layer (2026-11-10):
 - **Visual block:** `<C-v>` (or `<C-q>`, Vim's own other key: Mod+V pastes), shown as a selection on each line (the editor's several cursors); `$` to each line's end; `o` `O` the other corners; `d` `y` `c` `r` `~` `u` `U` `>` `<` `J` `p`; `I` and `A` type on every line at `<Esc>`; a block yanked is put back as a block, at the caret's column.
 - **Vim's Control keys:** `<C-r>` `<C-d>` `<C-u>` are always Vim's in normal and visual modes; `<C-o>` `<C-i>` `<C-v>` `<C-q>` are Vim's when no Pyrite shortcut holds them (Mod+O opens the Quick Switcher, Mod+I italic, Mod+V pastes, as in Obsidian; taking one off in Settings › Hotkeys leaves Vim its key).
 
-Next, when Vim is taken up again: search highlighting, `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`), `gR`. Then, later (owner's decision): **Helix**, then **Emacs**, on these parts.
+Search highlighting is done (2026-12-14): after `/`, `?`, `*`, `#` or `:s`, the note highlights the matches (`editor span.search-match`, the theme's `--highlight`) until `:nohlsearch`, and `n` shows them again, as CodeMirror's Vim does. Next, when Vim is taken up again: `:map` in a `.vimrc` of the vault (Obsidian's plugins read `.obsidian.vimrc`), `gR`. Then, later (owner's decision): **Helix**, then **Emacs**, on these parts.
 
 Known limits:
 

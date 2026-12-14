@@ -62,8 +62,11 @@ pub(super) fn run(s: &mut Session, st: &mut State, text: &str) -> Result<(), Cmd
             }
             Ok(())
         }
-        // No search is highlighted yet: nothing to clear.
-        "noh" | "nohlsearch" => Ok(()),
+        // The matches aren't highlighted until the next search (or `n`).
+        "noh" | "nohlsearch" => {
+            st.vim.highlighted = None;
+            Ok(())
+        }
         other => Err(failed(format!("not an editor command: {}", other.chars().take(40).collect::<String>()))),
     }
 }
@@ -197,7 +200,7 @@ fn substitute(s: &mut Session, st: &mut State, (first, last): (usize, usize), ar
     };
     let flagged = if flags.contains('i') { format!(r"{pattern}\c") } else { pattern.clone() };
     let re = pattern::compile(&flagged).map_err(|e| failed(e.0))?;
-    st.vim.last_search = Some(Search { pattern, forward: true });
+    st.vim.searched(Search { pattern, forward: true });
     let with = replacement(&with);
     let all = flags.contains('g');
     let mut changed = None;

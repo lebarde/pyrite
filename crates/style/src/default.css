@@ -337,6 +337,8 @@ tab button { padding: 3px; }
 tabbar button { color: var(--text-muted); }
 
 editor span.misspelled { color: var(--text-error); }
+/* A search's matches in the note (Vim's /, until :nohlsearch), as Obsidian marks them. */
+editor span.search-match { background: var(--highlight); }
 editor span.indent-guide { color: var(--border); }
 editor span.line-number { color: var(--text-faint); font-size: 0.85em; }
 editor item, editor span.hint { font-family: var(--font-interface); font-size: var(--font-size-interface); }

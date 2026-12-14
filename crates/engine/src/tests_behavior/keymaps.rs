@@ -243,6 +243,29 @@ fn vim_searches_forward_back_and_round_the_note() {
     assert_eq!(s.keys.mode, crate::keymap::Mode::Normal);
 }
 
+/// A search's matches are highlighted (Vim's `hlsearch`, on in Obsidian's Vim) until
+/// `:nohlsearch`; `n` shows them again; none with Vim off.
+#[test]
+fn vim_highlights_a_searchs_matches_until_nohlsearch() {
+    use crate::keymap::highlighted;
+    let mut s = vim("|one cat\nconcat");
+    assert!(highlighted(&s, "cat").is_empty(), "nothing searched yet");
+    press(&mut s, "/cat<CR>");
+    assert_eq!(highlighted(&s, "one cat"), vec![(4, 7)]);
+    assert_eq!(highlighted(&s, "concat cat"), vec![(3, 6), (7, 10)]);
+    press(&mut s, ":noh<CR>");
+    assert!(highlighted(&s, "one cat").is_empty(), ":noh hides them");
+    press(&mut s, "n");
+    assert_eq!(highlighted(&s, "one cat"), vec![(4, 7)], "n shows them again");
+    press(&mut s, "*");
+    assert_eq!(highlighted(&s, "concat cat"), vec![(0, 6)], "* highlights its word");
+    press(&mut s, "/x*<CR>");
+    assert!(highlighted(&s, "abc").is_empty(), "empty matches aren't highlighted");
+    press(&mut s, "/o<CR>");
+    s.run("editor.setKeymap", &json!({"keymap": "default"})).unwrap();
+    assert!(highlighted(&s, "one").is_empty(), "Vim off: none");
+}
+
 #[test]
 fn vim_shows_the_line_being_typed() {
     let mut s = vim("|one");

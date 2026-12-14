@@ -570,7 +570,13 @@ impl Editor {
                     paint_box(ui.painter(), r, rs);
                 }
                 let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
-                self.paint(ui, &lines, view, &editor_style, tint(misspelled.color, &misspelled), &s.sound);
+                let found = look.style(&[EDITOR, Node::with("span", &["search-match"])]);
+                let marks = Marks {
+                    misspelled: tint(misspelled.color, &misspelled),
+                    found: tint(found.background, &found),
+                    highlighted: &|text| pyrite_engine::keymap::highlighted(s, text),
+                };
+                self.paint(ui, &lines, view, &editor_style, marks, &s.sound);
                 // A picture's corner, over the text's area (it gets its drag first) and over the
                 // picture.
                 if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
@@ -1024,7 +1030,7 @@ impl Editor {
         lines: &[Line],
         view: View<'_>,
         editor_style: &ComputedStyle,
-        misspelled: egui::Color32,
+        marks: Marks<'_>,
         sound: &pyrite_engine::sound::Sound,
     ) {
         let (doc, sel) = (view.doc, view.sel);
@@ -1065,6 +1071,12 @@ impl Editor {
                 }
             }
             let text = doc.block(line.block).map_or("", |b| b.text.as_str());
+            // A search's matches (Vim's), under the selections.
+            if !line.hide_text {
+                for (from, to) in (marks.highlighted)(text) {
+                    paint_selection(painter, line, text, from, to, false, marks.found);
+                }
+            }
             // The selections, under the text.
             for c in std::iter::once(&sel).chain(view.others).filter(|c| !c.is_collapsed()) {
                 let (a, b) = c.ordered();
@@ -1082,7 +1094,7 @@ impl Editor {
                 let on_line = view.active && focus.block == line.block;
                 let writing = |r: &Range<usize>| on_line && r.start <= focus.off && focus.off <= r.end;
                 for r in line.misspelled.iter().filter(|r| !writing(r)) {
-                    spelling::paint_wave(painter, line, text, r, misspelled);
+                    spelling::paint_wave(painter, line, text, r, marks.misspelled);
                 }
                 for b in &line.layout.boxes {
                     paint_checkbox(painter, line, b);
@@ -1614,6 +1626,14 @@ fn table_way(doc: &Document, t: &table::Table) -> Direction {
     let Some(head) = doc.block(t.blocks.start) else { return Direction::Ltr };
     let first = table::cells(&head.text).into_iter().next().and_then(|r| head.text.get(r));
     first.and_then(pyrite_engine::model::line::direction).unwrap_or(Direction::Ltr)
+}
+
+/// What is marked over a note's text, besides the selection: the wavy line's colour under a
+/// misspelled word; a search's matches, their background and where they are in a block's text.
+struct Marks<'a> {
+    misspelled: egui::Color32,
+    found: egui::Color32,
+    highlighted: &'a dyn Fn(&str) -> Vec<(usize, usize)>,
 }
 
 /// The fold arrows in the margin, as Obsidian has them: beside a heading or a list item that

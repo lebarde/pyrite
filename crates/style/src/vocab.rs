@@ -338,6 +338,7 @@ pub const NODES: &[NodeDef] = &[
         "while the audio recorder records: its time, and a dot in `caret-color`; a click stops it",
     ),
     node("span", &["misspelled"], &[], &["editor"], "the colour of the wavy line under a misspelled word"),
+    node("span", &["search-match"], &[], &["editor"], "the background of a search's matches in the note (Vim's `/`)"),
     node("span", &["line-number"], &[], &["editor"], "a line's number in the margin (Settings › Editor)"),
     node("span", &["indent-guide"], &[], &["editor"], "the colour of the vertical lines marking indent levels"),
     node("editor", &[], &[], &["app"], "the note"),

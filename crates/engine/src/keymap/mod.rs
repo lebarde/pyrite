@@ -104,3 +104,17 @@ pub struct State {
     pub screen: Screen,
     pub(crate) vim: vim::Memory,
 }
+
+/// The matches the note highlights, as `(start, end)` byte ranges of `text` (a block's), at
+/// most [`MAX_HIGHLIGHTED`]: Vim's last search, while Vim is the keymap and `:nohlsearch`
+/// hasn't hidden them.
+pub fn highlighted(s: &crate::Session, text: &str) -> Vec<(usize, usize)> {
+    if s.options.keymap != Keymap::Vim {
+        return Vec::new();
+    }
+    let Some(re) = &s.keys.vim.highlighted else { return Vec::new() };
+    re.find_iter(text).filter(|m| !m.is_empty()).take(MAX_HIGHLIGHTED).map(|m| (m.start(), m.end())).collect()
+}
+
+/// The most matches a line highlights.
+pub const MAX_HIGHLIGHTED: usize = 500;

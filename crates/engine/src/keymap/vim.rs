@@ -59,6 +59,9 @@ pub(crate) struct Memory {
     replaying: bool,
     /// The last `/` or `?`, for `n`, `N` and `:s//`.
     last_search: Option<Search>,
+    /// The last search compiled, while its matches are highlighted in the note (Vim's
+    /// `hlsearch`, on in Obsidian's Vim): from a search until `:nohlsearch`, and again on `n`.
+    pub(crate) highlighted: Option<regex::Regex>,
     /// The line typed at the bottom (`/`, `?`, `:`), until Enter or Escape.
     prompt: Option<Prompt>,
     /// `ma`: the marks, by tab and name.
@@ -91,6 +94,14 @@ pub(crate) struct Memory {
 struct Search {
     pattern: String,
     forward: bool,
+}
+
+impl Memory {
+    /// `search` is the last one, its matches highlighted.
+    fn searched(&mut self, search: Search) {
+        self.highlighted = pattern::compile(&search.pattern).ok();
+        self.last_search = Some(search);
+    }
 }
 
 /// What the line at the bottom is for.
@@ -1327,7 +1338,12 @@ fn resolve(s: &Session, st: &mut State, mv: Move, from: Pos, count: Option<usize
         Move::Next { reverse } => {
             let last =
                 st.vim.last_search.clone().ok_or_else(|| CmdError::Failed("no pattern searched before".into()))?;
-            found(s, &last.pattern, from, last.forward != reverse, count)
+            let to = found(s, &last.pattern, from, last.forward != reverse, count);
+            // After `:nohlsearch`, `n` shows the matches again.
+            if st.vim.highlighted.is_none() {
+                st.vim.searched(last);
+            }
+            to
         }
         Move::Screen(which) => {
             let (top, bottom) = st.screen.lines.ok_or_else(|| CmdError::Failed("no window shows the note".into()))?;
@@ -1358,7 +1374,7 @@ fn resolve(s: &Session, st: &mut State, mv: Move, from: Pos, count: Option<usize
         Move::Word { forward } => {
             let (pattern, start) = pattern::word_under(&s.tab.doc, from)
                 .ok_or_else(|| CmdError::Failed("no word under the caret".into()))?;
-            st.vim.last_search = Some(Search { pattern: pattern.clone(), forward });
+            st.vim.searched(Search { pattern: pattern.clone(), forward });
             // `#` looks before the word's start: the word itself is no match before the caret.
             found(s, &pattern, if forward { from } else { start }, forward, count)
         }
@@ -1442,7 +1458,7 @@ fn submit(s: &mut Session, st: &mut State, prompt: Prompt) -> Result<Option<Stri
                 prompt.text.clone()
             };
             pattern::compile(&pattern).map_err(|e| CmdError::Failed(e.0))?;
-            st.vim.last_search = Some(Search { pattern, forward });
+            st.vim.searched(Search { pattern, forward });
             let next = Move::Next { reverse: false };
             let act = match prompt.op {
                 Some(op) => Act::Operate(op, Target::Motion(next)),

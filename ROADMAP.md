@@ -23,7 +23,7 @@ Obsidian 1.15.1, the version on the owner's machine, is now the target, observed
 The next stage is reached when all of these hold, and the owner says so:
 
 - the [alpha gate](CHANGELOG.md#the-alpha-gate-as-passed-on-2026-11-04) still passes;
-- no open file in [`bugs/`](bugs/) loses work or stops daily use;
+- none of the owner's open bugs loses work or stops daily use;
 - the everyday gaps are closed: editing (#26, Vim aside), links and navigation (#27), files (#28);
 - Linux has an installable package; Windows and macOS are either tried by hand or named as not supported in this version (#10);
 - the owner has used it by hand on a real vault, as for alpha.
@@ -34,7 +34,7 @@ The parity percentage is not part of the gate: it counts features, whatever thei
 
 [`docs/gaps.md`](docs/gaps.md) is the ranked list and decides. In short (the order is the agent's proposal, not confirmed by the owner):
 
-1. The owner's bugs ([`bugs/`](bugs/)) and requests (the side panels by a swipe of the finger, asked and done on 2026-11-22: #35 [M42](docs/obsidian-mobile.md)).
+1. The owner's bugs (`bugs/`, the owner's private folder) and requests (the side panels by a swipe of the finger, asked and done on 2026-11-22: #35 [M42](docs/obsidian-mobile.md)).
 2. What is left of earlier work: platforms and packaging (#10), PDF export (#13), the code review (#23).
 3. Milestone P, the widened catalog: editing (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
 4. Bases (#24), which Obsidian gained after 1.8.10: done on 2026-11-10 but for the map view.
@@ -69,7 +69,7 @@ Measured by a tool that can be re-run. Never present an estimate as a measuremen
 | File | What it holds |
 |---|---|
 | [`AGENTS.md`](AGENTS.md) | the project's rules |
-| [`bugs/`](bugs/) | the owner's bugs and ideas, one file each ([how](bugs/README.md)) |
+| `bugs/` | the owner's bugs and ideas, one file each; private, ignored by git |
 | [`docs/gaps.md`](docs/gaps.md) | the ranked work list |
 | [`docs/obsidian-inventory.md`](docs/obsidian-inventory.md) | what Obsidian has and Pyrite doesn't |
 | [`docs/parity-checklist.md`](docs/parity-checklist.md) | the catalog against the commands (generated) |

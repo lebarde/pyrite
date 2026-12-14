@@ -2,8 +2,8 @@
 
 > **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-12 · **Change:** minor (macOS's bundle id; Android's APK) · **Target:** Obsidian 1.8.10
 
-How Pyrite becomes files people install (#10, the owner's list in
-[bugs/2026-11-04_distribution.md](../bugs/2026-11-04_distribution.md)). One command makes every
+How Pyrite becomes files people install (#10, the owner's list of
+2026-11-04). One command makes every
 package, the same on a developer's machine and on GitHub's: `cargo xtask package`. Two workflows
 run it there: [ci.yml](../.github/workflows/ci.yml) tests every system, and
 [release.yml](../.github/workflows/release.yml) makes a release's packages.
@@ -128,8 +128,7 @@ in the run's artifacts.
 
 - **Signing**: Windows (SmartScreen warns about an unknown publisher) and macOS (Developer ID and
   notarization, 99 $ a year): the owner's decision.
-- **Stores and channels**: Flathub (it needs a reverse-DNS application id, `fr.garamond.Pyrite`
-  or similar, which renames the desktop entry: the owner's decision), the AUR, Gentoo (an ebuild
+- **Stores and channels**: Flathub (it needs a reverse-DNS application id, `fr.garamond.Pyrite`, which renames the desktop entry: the owner's decision), the AUR, Gentoo (an ebuild
   with its crates listed), nixpkgs, winget, Homebrew; FreeBSD's ports.
 - **Windows**: the programs carry no icon of their own (the Start menu entry and the window have
   it); `pyrite-cli` isn't put on the `PATH`; the Recycle Bin (#28).

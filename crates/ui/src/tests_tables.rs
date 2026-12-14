@@ -1,5 +1,5 @@
-//! Tables typed in as a person types (owner's bugs, 2026-12-02: "plein de bugs dans les
-//! tableaux"): each key goes through the window as from the keyboard, its key then its text.
+//! Tables typed in as a person types (owner's bugs, 2026-12-02: "lots of bugs in
+//! tables"): each key goes through the window as from the keyboard, its key then its text.
 
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;
@@ -56,8 +56,8 @@ fn a_space_typed_in_a_new_row_stays_in_its_cell() {
     assert_eq!(row(&h, 3), "| Ave Maria |  |");
     h.key_press(Key::Tab);
     h.run();
-    type_keys(&mut h, "Pyrite Team");
-    assert_eq!(row(&h, 3), "| Ave Maria | Pyrite Team |");
+    type_keys(&mut h, "Clara Schumann");
+    assert_eq!(row(&h, 3), "| Ave Maria | Clara Schumann |");
 }
 
 fn key(h: &mut Harness<'static, App>, k: Key) {
@@ -267,7 +267,7 @@ fn delete_after_a_typed_space_keeps_the_pipe() {
 }
 
 /// The arrows move a caret at a line's end, whatever the line ends with and whatever is around
-/// it (owner's bug, 2026-12-02: "dans certaines conditions" the caret stayed; the case wasn't
+/// it (owner's bug, 2026-12-02: "under some conditions" the caret stayed; the case wasn't
 /// found among these, but a table's last cell was one: Right stayed there). The caret moves on
 /// screen, not only in the source (hidden syntax could swallow a step).
 #[test]

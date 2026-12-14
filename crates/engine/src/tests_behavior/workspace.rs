@@ -155,7 +155,7 @@ fn close_other_tabs_keeps_the_tab_asked_for() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Ouverture : onglets par défaut »: a session that keeps its tabs (the desktop
+/// Owner's bug « Opening: default tabs »: a session that keeps its tabs (the desktop
 /// app) saves them in `.pyrite/workspace.json` and reopens them with the vault, the active
 /// one active; the "Reopen tabs at startup" setting turns it off.
 #[test]
@@ -242,7 +242,7 @@ fn the_tabs_come_back_when_the_vault_opens_again() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Mode Plein Écran »: F11 toggles full screen, never Focus Mode; Mod+F11 and its
+/// Owner's bug « Full screen mode »: F11 toggles full screen, never Focus Mode; Mod+F11 and its
 /// Shift variants toggle Focus Mode, as Settings › Full screen says (dim the other paragraphs,
 /// deleting allowed or not, the line kept centred). Defaults: normal paragraphs, deleting
 /// allowed, not centred.
@@ -371,7 +371,7 @@ fn panes_split_and_follow_the_active_tab() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Bug "Barre supérieure fusionnée": the window's own buttons are commands; each leaves its
+/// Owner's bug « Merged top bar »: the window's own buttons are commands; each leaves its
 /// request for the window. Help lists the main commands with their shortcuts.
 #[test]
 fn window_buttons_and_help_are_commands() {

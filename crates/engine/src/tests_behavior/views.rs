@@ -2,7 +2,7 @@
 
 use super::*;
 
-/// BUGS.md « Vue Graphe : this note / everything »: the graph button opens the open note's
+/// Owner's bug « Graph view: this note / everything »: the graph button opens the open note's
 /// local graph (depth: the setting, 2 by default), else the whole vault's; Mod+click opens
 /// the whole vault's in a new tab. Each tab keeps its own graph.
 #[test]
@@ -47,7 +47,7 @@ fn the_graph_button_opens_the_local_graph_of_the_open_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Vue Graphe : zoom »: commands zoom the graph (the window applies each once).
+/// Owner's bug « Graph view: zoom »: commands zoom the graph (the window applies each once).
 #[test]
 fn zoom_commands_ask_the_graph_view_to_zoom() {
     let (dir, mut s) = temp_vault("graphzoom");
@@ -204,7 +204,7 @@ fn canvases_hold_cards_and_arrows() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Bug "Barre supérieure fusionnée": a canvas takes a medium of the vault (Add media from
+/// Owner's bug « Merged top bar »: a canvas takes a medium of the vault (Add media from
 /// vault): without a file, the vault's pictures, PDFs, sounds and videos to choose from; a
 /// note or a missing file is refused.
 #[test]

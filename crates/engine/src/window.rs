@@ -122,7 +122,7 @@ pub fn file() -> Option<std::path::PathBuf> {
 mod tests {
     use super::*;
 
-    /// bugs/Ouverture fenêtre maximisée - toujours pas: under Wayland the window system never
+    /// Owner's bug « The window still doesn't open maximized »: under Wayland the window system never
     /// gives the window's position, egui then gives no window rectangle at all, and the size
     /// was read only from it: nothing was ever kept, `window.json` never written.
     #[test]

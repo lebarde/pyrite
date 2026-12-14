@@ -29,6 +29,6 @@
   <key>NSHighResolutionCapable</key>
   <true/>
   <key>NSHumanReadableCopyright</key>
-  <string>Copyright © 2026 Pyrite Team. MIT License.</string>
+  <string>Copyright © 2026 Pyrite Team and the Pyrite contributors. MIT License.</string>
 </dict>
 </plist>

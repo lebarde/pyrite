@@ -26,7 +26,7 @@ VIAddVersionKey /LANG=0 "ProductName" "Pyrite"
 VIAddVersionKey /LANG=0 "FileDescription" "Pyrite installer"
 VIAddVersionKey /LANG=0 "ProductVersion" "${VERSION}"
 VIAddVersionKey /LANG=0 "FileVersion" "${VERSION}"
-VIAddVersionKey /LANG=0 "LegalCopyright" "Copyright 2026 Pyrite Team. MIT License."
+VIAddVersionKey /LANG=0 "LegalCopyright" "Copyright 2026 Pyrite Team and the Pyrite contributors. MIT License."
 
 !include "MUI2.nsh"
 !include "FileFunc.nsh"

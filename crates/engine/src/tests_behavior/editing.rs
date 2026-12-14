@@ -414,7 +414,7 @@ fn up_and_down_keep_the_column_and_stop_at_the_ends() {
     assert_eq!(s.tab.sel.focus, s.tab.doc.start());
 }
 
-/// BUGS.md: Replace run without parameters (from the command palette) must not delete the
+/// Owner's bug: Replace run without parameters (from the command palette) must not delete the
 /// selected text; it asks for `replace`.
 #[test]
 fn replace_without_a_replacement_changes_nothing() {

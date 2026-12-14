@@ -154,7 +154,7 @@ fn deleting_a_note_moves_it_to_the_vault_trash() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// Owner's bug (2026-11-04, « Vault temporaire »): a folder opened as a temporary vault gets
+/// Owner's bug (2026-11-04, « Temporary vault »): a folder opened as a temporary vault gets
 /// nothing written in it but the notes edited: no `.pyrite/` (settings, options, bookmarks,
 /// tabs), no `.trash/` (deleted notes go to the session's trash, in the user's cache folder),
 /// and it isn't added to the recent vaults.
@@ -437,7 +437,7 @@ fn new_notes_go_where_the_setting_says() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Renommer la note ouverte la marque modifiée » : renaming is no edit of the text
+/// Owner's bug « Renaming the open note marks it modified »: renaming is no edit of the text
 /// (no modified mark, no undo step), and undoing an earlier edit keeps the new name.
 #[test]
 fn renaming_the_open_note_is_not_an_edit() {
@@ -494,7 +494,7 @@ fn a_template_is_inserted_with_its_placeholders_filled() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « options sur les nœuds »: Copy path (three ways) and Move file to a folder.
+/// Owner's bug « Options on the nodes »: Copy path (three ways) and Move file to a folder.
 #[test]
 fn notes_paths_are_copied_and_notes_moved_into_folders() {
     let (dir, mut s) = temp_vault("copypath");

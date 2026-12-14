@@ -89,7 +89,7 @@ impl App {
     /// After End, the caret's line laid out again: showing the syntax around the caret (Live
     /// Preview's `**`, a link's target) or hiding it can wrap the line elsewhere. Its row as
     /// shown now isn't the one End went to the end of: End goes again, to this one's (owner's
-    /// bug, 2026-12-14: from before `**État :**`, End went to the middle of the row).
+    /// bug, 2026-12-14: from before a bold run opening the line, End went to the middle of the row).
     pub(crate) fn settle_row(&mut self) {
         let Some((at, was, shift)) = self.row_move.take() else { return };
         if self.session.tab.sel.focus != at || !self.session.tab.others.is_empty() {

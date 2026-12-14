@@ -56,7 +56,7 @@ The order is the work order. Numbers are stable ids, not ranks: closed gaps keep
 | More settings (#7) | 2026-11-05: Settings › CSS snippets (the files of `.pyrite/snippets/`, a switch each; read again on Reload, not watched), Settings › Hotkeys (one key per command, kept with the vault as in Obsidian; Obsidian's `hotkeys.json` isn't read; a view's keys (Escape, the graph's + − 0, Mod+1…9) are declared on their commands, `Binding`, and aren't the user's to change; the board's, the time-lapse's and a table's stay the window's, as they depend on what it alone knows) |
 | Search, the rest (#6) | 2026-11-05: the query language, replace across the vault (`search.replaceAll`, beyond Obsidian 1.8.10), saved searches (bookmarks), embedded searches (a ` ```query ` fence lists the notes, by name; Obsidian's options of the block aren't read, the PDF shows its text) |
 | CSS theming and visual polish (#5) | 2026-11-05: CSS subset, variable tiers, a theme for each scheme, polish pass (owner's review), the system's fonts in the settings; a theme naming a system family and the PDF keep the bundled fonts ([theming.md](theming.md)) |
-| Hand check of the alpha gate (#1) | 2026-11-04: the owner's hand use since 2026-10-21, its bugs fixed (`bugs/CORRIGÉ_*`); alpha |
+| Hand check of the alpha gate (#1) | 2026-11-04: the owner's hand use since 2026-10-21, its bugs fixed; alpha |
 | Local vault storage and index | M1, G5.1 (index kept current), G5.2 (vault picker) |
 | Wikilinks and backlinks engine | M1.4–M1.5, G4.4 (follow at the position), G5.1 (hashed resolution, backlinks panel) |
 | Quick Switcher and command palette | M3.1, G4.3 (palette fixes), G5.1 (switcher in the desktop app) |

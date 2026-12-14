@@ -234,7 +234,7 @@ fn the_window_zooms_and_stays_on_top() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md: the graph button opens the open note's local graph; Mod+click opens the whole
+/// Owner's bug: the graph button opens the open note's local graph; Mod+click opens the whole
 /// vault's in a new tab; zoom keys zoom; a right click on a dot opens its menu (its name,
 /// then its commands with their icons), whose Copy path puts the path on the clipboard.
 #[test]
@@ -335,7 +335,7 @@ fn the_graph_cycle_stops_the_time_lapse() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md: without a vault the graph view shows what it will be, and offers to open one.
+/// Owner's bug: without a vault the graph view shows what it will be, and offers to open one.
 #[test]
 fn the_graph_view_without_a_vault_explains_itself() {
     let mut h = harness(Session::new(sample_document()));
@@ -350,7 +350,7 @@ fn the_graph_view_without_a_vault_explains_itself() {
     assert!(h.state().picker.is_some(), "the vault picker opens");
 }
 
-/// BUGS.md: F11 asks the window for full screen, the panels staying; Mod+F11, Shift+F11 or both
+/// Owner's bug: F11 asks the window for full screen, the panels staying; Mod+F11, Shift+F11 or both
 /// go to Focus Mode: only the note shows, its other paragraphs dimmed when asked; Escape leaves
 /// it.
 #[test]
@@ -909,7 +909,7 @@ fn split_panes_show_their_notes() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Menu déroulant bouton droit sur texte sélectionné » : a right click on the
+/// Owner's bug « Right-click menu on selected text »: a right click on the
 /// selection opens the editor's menu (links, Format, Paragraph, Insert, clipboard) and its
 /// rows run on the selection; a right click elsewhere moves the caret first.
 #[test]
@@ -1009,7 +1009,7 @@ fn local_history_restores_a_snapshot() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// bugs/Renommage.md: renaming shows the current name (greyed) and the new name selected
+/// Owner's bug « Rename »: renaming shows the current name (greyed) and the new name selected
 /// whole, so typing replaces it; no JSON. F2 asks the same about the open note.
 #[test]
 fn rename_asks_for_a_name_not_json() {
@@ -1040,7 +1040,7 @@ fn rename_asks_for_a_name_not_json() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// bugs/Renommage.md: the note's name shows on top as an H1 title, without `.md`; editing
+/// Owner's bug « Rename »: the note's name shows on top as an H1 title, without `.md`; editing
 /// it renames the file (Escape gives up); the setting hides it.
 #[test]
 fn the_inline_title_renames_the_note() {
@@ -1067,7 +1067,7 @@ fn the_inline_title_renames_the_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// bugs/Nom de fichier : un Slash ne doit pas pouvoir être entré — a `/` (or `:`…) typed
+/// Owner's bug « File name: a slash must not be typed in » — a `/` (or `:`…) typed
 /// in the title never entered it; before, the rename failed on Enter and the title went
 /// back to the old name, losing what was typed.
 #[test]
@@ -1955,7 +1955,7 @@ fn an_edit_from_the_palettes_form_is_saved_after_a_pause() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md « Une note modifiée hors de Pyrite » : autosave never writes over a change made
+/// Owner's bug « A note changed outside Pyrite »: autosave never writes over a change made
 /// by another program; the window asks, and "Keep both" keeps each version.
 #[test]
 fn autosave_asks_before_overwriting_an_outside_change() {
@@ -2113,7 +2113,7 @@ fn the_vault_picker_offers_the_recent_vaults() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// BUGS.md: Down moves to the next visual row, and Up comes back.
+/// Owner's bug: Down moves to the next visual row, and Up comes back.
 #[test]
 fn up_and_down_move_the_caret_between_lines() {
     let mut s = Session::new(sample_document());
@@ -2168,7 +2168,7 @@ fn home_and_end_go_to_the_ends_of_the_row_on_screen() {
     assert_eq!(off(&h), line.len(), "the last row ends with the line");
 }
 
-/// BUGS.md: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
+/// Owner's bug: Ctrl+arrows move by word and paragraph, Ctrl+Shift extends, Ctrl+Backspace
 /// and Ctrl+Delete delete a word.
 #[test]
 fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
@@ -2205,7 +2205,7 @@ fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
     assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext ");
 }
 
-/// BUGS.md: the palette's arrows move the selection, Enter runs the command.
+/// Owner's bug: the palette's arrows move the selection, Enter runs the command.
 #[test]
 fn the_palette_moves_with_arrows_and_runs_with_enter() {
     let mut h = harness(no_properties());
@@ -2242,7 +2242,7 @@ fn the_palette_asks_for_required_parameters() {
     assert!(before.contains("command"));
 }
 
-/// Bug "Barre supérieure fusionnée": one bar at the top holds the left panel's toggle, the
+/// Owner's bug « Merged top bar »: one bar at the top holds the left panel's toggle, the
 /// tabs and the right panel's toggle; the toggles collapse the panels (commands) and the
 /// ribbon stays, down the left side under the left toggle, with Settings and Help at its
 /// foot while the panel is collapsed.
@@ -8005,7 +8005,7 @@ fn the_window_in_french_lacks_no_translation() {
 }
 
 /// Down from a row's start goes down a row each time, the caret shown at the start of the row
-/// it reaches (owner's bug, 2026-11-13 « fins de ligne »: in a long paragraph the caret went
+/// it reaches (owner's bug, 2026-11-13 « line ends »: in a long paragraph the caret went
 /// to the end of the row above, the same place in the text, and Down then stayed there).
 #[test]
 fn down_from_a_rows_start_goes_down_every_row() {

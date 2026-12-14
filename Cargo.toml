@@ -6,6 +6,8 @@ members = ["crates/*", "apps/*", "xtask"]
 version = "0.7.3"
 edition = "2024"
 license = "MIT"
+repository = "https://github.com/lebarde/pyrite"
+homepage = "https://github.com/lebarde/pyrite"
 rust-version = "1.88"
 
 [workspace.dependencies]

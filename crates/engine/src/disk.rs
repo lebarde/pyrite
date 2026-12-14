@@ -259,7 +259,7 @@ mod tests {
         std::fs::File::options().write(true).open(path).unwrap().set_modified(later).unwrap();
     }
 
-    /// BUGS.md « Une note modifiée hors de Pyrite est écrasée sans prévenir »: a save never
+    /// Owner's bug « A note changed outside Pyrite is overwritten without warning »: a save never
     /// writes over a change made outside; each way out keeps what it says.
     #[test]
     fn a_save_never_overwrites_an_outside_change() {

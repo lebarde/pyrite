@@ -30,6 +30,6 @@ other proprietary product.
 | `assets/fonts/LICENSE-NotoSansArabic.txt` | The Noto Project Authors | Noto Sans Arabic distribution | the licence text of the fonts above (SIL OFL 1.1) |
 | `assets/map/world.bin` | Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso and contributors): the 1:50m countries (outlines, label places, names in 22 languages) and populated places (names, places, ranks), converted by `assets/map/world.py` (coordinates to hundredths of a degree); a base's map view | https://www.naturalearthdata.com (vector data, release of github.com/nvkelso/natural-earth-vector, `geojson/ne_50m_admin_0_countries`, `ne_50m_populated_places_simple`) | Public domain |
 | `assets/map/world.py` | Pyrite's contributors (the converter that makes `world.bin`) | original, made for Pyrite | MIT (as the project) |
-| `assets/pyrite.svg` | Pyrite Team (the owner) | original, made for Pyrite | MIT (as the project) |
+| `assets/pyrite.svg` | the Pyrite Team | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/outline.pdf` | Pyrite's contributors (written by hand for the tests: two blank pages and an outline) | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/locked.pdf` | Pyrite's contributors (`outline.pdf` encrypted with `pdftk`, AES-128, password "sesame") | original, made for Pyrite | MIT (as the project) |

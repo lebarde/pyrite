@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (Rig adopted, the first chat built)
 
-The assistant in Pyrite's chat, and the harness under it. The origin is the owner's note of 2026-12-10 (`bugs/2026-12-10_harnais-ia.md`).
+The assistant in Pyrite's chat, and the harness under it. The origin is the owner's note of 2026-12-10.
 
 **Built:** the chat in the right panel, which reads the vault's notes and can't change them, over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)). **Next:** editing notes after a yes ([pyrite.md](pyrite.md#steps), A4).
 

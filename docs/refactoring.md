@@ -193,7 +193,7 @@ Another engine function is long too, measured, not urgent: `engine::icons::for_c
 
 ## The review of 2026-10-23
 
-The owner asked for a review of the whole code (`bugs/grande-revue-de-code.md`): technical
+The owner asked for a review of the whole code: technical
 debt, refactorings, the ratio of comments to code, performance on colossal data, and the
 general level, toward code that anyone discovering it can understand. Measured that day:
 about 34,100 lines of production code (tests left out), 379 tests, 9.5 % of the production

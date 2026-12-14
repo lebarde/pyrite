@@ -111,7 +111,7 @@ fn themes_apply_without_a_window() {
     assert!(stdout.contains("#123456") && stdout.contains("40"), "{stdout}");
 }
 
-/// BUGS.md « Vault par défaut »: `pyrite-cli` starts in the last vault opened; `--vault-here`
+/// Owner's bug « Default vault »: `pyrite-cli` starts in the last vault opened; `--vault-here`
 /// opens the current folder; `--no-vault` and `--file` open none.
 #[test]
 fn the_last_vault_opened_is_the_default() {

@@ -22,7 +22,7 @@ use crate::{cargo, root, run};
 
 /// Who answers for the packages (their `Maintainer` and `Vendor`).
 const MAINTAINER: &str = "Pyrite Team <pyrite@garamond.fr>";
-/// The macOS bundle's identifier: `garamond.fr`, the owner's domain (2026-11-12), as on Android.
+/// The macOS bundle's identifier: under `garamond.fr`, the project's domain, as on Android.
 const BUNDLE_ID: &str = "fr.garamond.pyrite";
 /// The one-line description.
 const SUMMARY: &str = "Linked notes in Markdown";
@@ -515,7 +515,7 @@ fn deb(job: &Job, bin: &Path) -> Result<PathBuf, String> {
     let copyright = format!(
         "Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/\n\
          Upstream-Name: Pyrite\n\n\
-         Files: *\nCopyright: 2026 Pyrite Team\nLicense: MIT\n\n\
+         Files: *\nCopyright: 2026 Pyrite Team and the Pyrite contributors\nLicense: MIT\n\n\
          Files: fonts/*\nCopyright: see ATTRIBUTION.md\nLicense: OFL-1.1\n\n\
          License: MIT\n{}\n",
         read_text(&root().join("LICENSE"))?

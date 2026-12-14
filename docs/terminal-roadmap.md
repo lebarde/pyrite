@@ -19,7 +19,7 @@ This page is a work order. It is written for a coding agent that did not take pa
 ### The branch
 
 ```sh
-git switch main && git status --short      # only bugs/Programme private 2026-2027.md may show (untracked: leave it)
+git switch main && git status --short      # clean
 git switch -c terminal-weekend
 ```
 
@@ -53,7 +53,7 @@ Every step must say `ok`. If one fails before you changed anything, stop and rep
 
 - **One task, one commit** (or two: a refactoring first, then the change). The message starts with the task id: `T1: bench_frames_terminal, a full screen of colour each frame`. The body says what was checked and what was traded (AGENTS.md § *Say what you traded*).
 - **The gate before every commit, in a command of its own**: `cargo xtask ci > $W/ci.txt 2>&1; tail -15 $W/ci.txt`. Read the summary. Commit only if every step says `ok`. Never chain `cargo xtask ci && git commit`.
-- **Stage files by path** (`git add crates/ui/src/bench.rs docs/performance.md`), never `git add -A` or `git add .`: the owner's untracked file in `bugs/` must never be committed.
+- **Stage files by path** (`git add crates/ui/src/bench.rs docs/performance.md`), never `git add -A` or `git add .`: nothing of the owner's `bugs/` folder is ever committed.
 - **Two failures, stop** (AGENTS.md § Autonomous protocol, 5): if a fix fails twice, `git checkout` the files of that task, write down `(expected, actual)` and the invariant, and either start that task again from scratch once or skip it and say so in the report.
 - **Don't widen the task.** Touch only the files a task names, plus the 52 catalogs when a task adds a text, plus the docs it names. No renaming, no reformatting of code you don't change, no new dependency.
 - **Don't decide for the owner.** These are settled and must stay as they are: the key policy (Ctrl+Shift for Pyrite's keys in a terminal, ⌘ on macOS; Ctrl+W, Ctrl+P, Ctrl+C go to the program); no command that types into a terminal (no `terminal.write`, on purpose: agents must not run programs through it); terminals in a new tab from the palette; the close and quit confirmations.
@@ -216,4 +216,4 @@ The last message, in French, for the owner, with:
 - for each task: done, partly done or not done, and what was checked (test names, benchmark numbers, the gate's summary);
 - the screenshots under `target/weekend/shots/`, each with « looked at » or « not looked at »;
 - what you traded or left open, and anything that surprised you;
-- the state of the tree: `git status --short` (only the owner's file in `bugs/` untracked) and no `Xvfb`, `pyrite` or emulator process left running.
+- the state of the tree: `git status --short` (clean) and no `Xvfb`, `pyrite` or emulator process left running.

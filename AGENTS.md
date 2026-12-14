@@ -6,7 +6,7 @@ macOS, Windows and Linux, and on the web via WASM.
 
 ## Start every session here
 
-1. Read [`ROADMAP.md`](ROADMAP.md) (stage, what's next), then the open files of [`bugs/`](bugs/) and the top of [`docs/gaps.md`](docs/gaps.md).
+1. Read [`ROADMAP.md`](ROADMAP.md) (stage, what's next), then the open files of `bugs/` (the owner's own folder: see « Bugs » below) and the top of [`docs/gaps.md`](docs/gaps.md).
 2. Work autonomously (protocol below). Stop and ask only for decisions that belong to the owner.
 
 ## Never crash
@@ -132,7 +132,7 @@ Pyrite speaks 52 languages (owner's requests: 2026-11-03, in three steps: French
 
 ## Bugs
 
-The owner files bugs in `bugs/`, preferably one Markdown file per bug, following [`bugs/README.md`](bugs/README.md) (the rules are there; read them). The folder may be open as a vault in Pyrite (its `.pyrite/` and `.trash/` are ignored). The owner's text is precious: never change or delete it, and never delete a bug file. An agent only adds: the **État :** line at the top of the file, and, once a bug is fixed (with a regression test, the cause and the test in the commit message), `git mv` to a `CORRIGÉ_` prefix and a `# CORRIGÉ` section at the end with that commit's message copied in, all in the fix's commit. A file holding several bugs is renamed only once all are fixed; until then its **État :** line says which are. Stage files by path: never commit the owner's work in progress there.
+The owner files bugs in `bugs/`, preferably one Markdown file per bug, following `bugs/README.md` (the rules are there; read them). The folder is the owner's and private: git ignores it, it is never published, and nothing outside it names its files. The folder may be open as a vault in Pyrite (its `.pyrite/` and `.trash/` are ignored). The owner's text is precious: never change or delete it, and never delete a bug file. An agent only adds: the **État :** line at the top of the file, and, once a bug is fixed (with a regression test, the cause and the test in the commit message), a rename to a `CORRIGÉ_` prefix and a `# CORRIGÉ` section at the end with the fix's commit message copied in. A file holding several bugs is renamed only once all are fixed; until then its **État :** line says which are. Stage files by path, and never force git to add a file of `bugs/`.
 
 ## Behaviour follows Obsidian
 

@@ -104,7 +104,7 @@ pub fn install(data: &Path, exe: &Path) -> Result<Vec<PathBuf>, CmdError> {
 mod tests {
     use super::*;
 
-    /// bugs/« Icône application - pas visible sous GNOME »: under Wayland the icon comes from
+    /// Owner's bug « App icon not shown under GNOME »: under Wayland the icon comes from
     /// the desktop entry named after the app id; installing writes it and the icon.
     /// The packages (#10) carry `packaging/linux/pyrite.desktop`: the entry that
     /// `--install-desktop` writes, for the program found on the `PATH`.
@@ -133,7 +133,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// bugs/« Icône d'application sous GNOME (ALT + TAB) »: an icon cache left by another
+    /// Owner's bug « App icon under GNOME (Alt+Tab) »: an icon cache left by another
     /// program hid Pyrite's icon; it is found so it can be rebuilt.
     #[test]
     fn an_icon_cache_left_in_the_theme_is_found() {

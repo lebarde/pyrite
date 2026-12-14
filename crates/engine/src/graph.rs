@@ -517,7 +517,7 @@ mod tests {
         assert_eq!(g.notes_with_tag("t"), Vec::<VaultPath>::new());
     }
 
-    /// BUGS.md « Ouvrir un gros coffre » : indexing was quadratic (5,000 notes took minutes).
+    /// Owner's bug « Opening a large vault »: indexing was quadratic (5,000 notes took minutes).
     #[test]
     fn indexing_thousands_of_notes_is_fast() {
         let n = 5_000;

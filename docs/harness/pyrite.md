@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-14 · **Change:** minor (step A1: the notes' commands by path; the chat reads by range and follows links)
 
-What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note, `bugs/2026-12-10_harnais-ia.md` § 1.
+What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note of 2026-12-10, § 1.
 
 ## The chat, as built
 

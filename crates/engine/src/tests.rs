@@ -41,7 +41,7 @@ fn every_command_is_documented() {
     }
 }
 
-/// BUGS.md: every command has its icon, so menus show an icon beside each label.
+/// Owner's bug: every command has its icon, so menus show an icon beside each label.
 #[test]
 fn every_command_has_an_icon() {
     let s = session();
@@ -573,7 +573,7 @@ A[^1]
     assert_eq!(r["lines"][1]["shown"], json!("x²"));
 }
 
-/// BUGS.md « Vault par défaut »: `vault.open` records the vault; `vault.openLast` reopens the
+/// Owner's bug « Default vault »: `vault.open` records the vault; `vault.openLast` reopens the
 /// most recent one that still exists, as the app and the CLI do at launch.
 #[test]
 fn the_last_opened_vault_is_reopened() {

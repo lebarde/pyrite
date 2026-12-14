@@ -16,8 +16,8 @@
 /.envrc
 /.direnv/
 
-# The bugs folder opened as a vault: Pyrite's own state there is local.
-bugs/.pyrite/
+# The owner's bugs folder: private, never published.
+bugs/
 /result
 .trash
 .pyrite

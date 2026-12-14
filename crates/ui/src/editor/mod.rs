@@ -1523,7 +1523,7 @@ impl Editor {
             .margin(egui::Margin::ZERO);
         let resp = ui.put(rect, edit);
         self.title_rect = Some(rect);
-        // bugs/Nom de fichier : a character a name can't hold never enters the field (it used
+        // Owner's bug « File name »: a character a name can't hold never enters the field (it used
         // to, and the rename then failed and the title went back to the old name).
         // Only what is typed: a name that already holds one (made elsewhere) shows as it is.
         if resp.changed()

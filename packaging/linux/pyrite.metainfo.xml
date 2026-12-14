@@ -26,6 +26,9 @@
   <developer id="fr.garamond">
     <name>Pyrite Team</name>
   </developer>
+  <url type="homepage">https://github.com/lebarde/pyrite</url>
+  <url type="bugtracker">https://github.com/lebarde/pyrite/issues</url>
+  <url type="vcs-browser">https://github.com/lebarde/pyrite</url>
   <categories>
     <category>Office</category>
     <category>Utility</category>

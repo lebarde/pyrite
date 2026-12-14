@@ -989,13 +989,7 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::Select(obj, inner) => {
-            if let Some(span) = object::span(&s.tab.doc, st.vim.head, obj, inner) {
-                st.vim.anchor = span.start;
-                st.vim.head = s.tab.doc.prev(span.end).filter(|p| *p >= span.start).unwrap_or(span.start);
-                if span.lines {
-                    st.mode = Mode::VisualLine;
-                }
-            }
+            select_object(s, st, obj, inner);
             None
         }
         Act::Put { after } => put(s, st, cmd.register, after, n)?,
@@ -1021,11 +1015,7 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::SetMark(name) => {
-            let at = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
-            if st.vim.marks.len() >= MAX_MARKS {
-                st.vim.marks.pop_first();
-            }
-            st.vim.marks.insert((s.tab.id, name), at);
+            set_mark(s, st, name);
             None
         }
         Act::Record(name) => {
@@ -1034,22 +1024,11 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
         }
         Act::Play(name) => play(s, st, name, n)?,
         Act::Scroll { down } => {
-            let rows = if st.view_rows == 0 { DEFAULT_VIEW_ROWS } else { st.view_rows };
-            let m = if down { Motion::NextLineStart } else { Motion::PrevLineStart };
-            let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
-            let cx = Context { count: Some((rows / 2).max(1)), ..Context::default() };
-            let at = motion::go(&s.tab.doc, from, m, cx).at;
-            if st.mode.is_visual() {
-                st.vim.head = at;
-            } else {
-                s.tab.sel = Selection::caret(at);
-            }
+            scroll_half(s, st, down);
             None
         }
         Act::ReplaceMode => {
-            st.mode = Mode::Replace;
-            st.vim.insert =
-                Some(Insert { keys: typed.to_vec(), at: s.tab.sel.focus, count: n, block: None, replaced: Vec::new() });
+            replace_mode(s, st, typed, n);
             None
         }
         Act::Jump { back } => {
@@ -1061,20 +1040,11 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
             None
         }
         Act::OtherColumn => {
-            let doc = &s.tab.doc;
-            let (ac, hc) = (motion::column_of(doc, st.vim.anchor), motion::column_of(doc, st.vim.head));
-            st.vim.anchor = motion::at_column(doc, st.vim.anchor.block, hc);
-            st.vim.head = motion::at_column(doc, st.vim.head.block, ac);
+            other_column(s, st);
             None
         }
         Act::Reselect => {
-            if let Some((tab, anchor, head, mode)) = st.vim.last_visual
-                && tab == s.tab.id
-            {
-                st.vim.anchor = anchor;
-                st.vim.head = head;
-                st.mode = mode;
-            }
+            reselect(s, st);
             None
         }
     };
@@ -1082,6 +1052,68 @@ fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Optio
         st.vim.column = None;
     }
     Ok(copied)
+}
+
+/// `iw`, `ap`… in visual mode: the selection becomes the object around its head (a whole
+/// line's object makes it linewise).
+fn select_object(s: &Session, st: &mut State, obj: Object, inner: bool) {
+    if let Some(span) = object::span(&s.tab.doc, st.vim.head, obj, inner) {
+        st.vim.anchor = span.start;
+        st.vim.head = s.tab.doc.prev(span.end).filter(|p| *p >= span.start).unwrap_or(span.start);
+        if span.lines {
+            st.mode = Mode::VisualLine;
+        }
+    }
+}
+
+/// `ma`: mark `name` where the caret (or the visual head) is, in this tab; the oldest goes past
+/// [`MAX_MARKS`].
+fn set_mark(s: &Session, st: &mut State, name: char) {
+    let at = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+    if st.vim.marks.len() >= MAX_MARKS {
+        st.vim.marks.pop_first();
+    }
+    st.vim.marks.insert((s.tab.id, name), at);
+}
+
+/// `<C-d>`, `<C-u>`: half the view's rows down or up (the caret, or the visual head).
+fn scroll_half(s: &mut Session, st: &mut State, down: bool) {
+    let rows = if st.view_rows == 0 { DEFAULT_VIEW_ROWS } else { st.view_rows };
+    let m = if down { Motion::NextLineStart } else { Motion::PrevLineStart };
+    let from = if st.mode.is_visual() { st.vim.head } else { s.tab.sel.focus };
+    let cx = Context { count: Some((rows / 2).max(1)), ..Context::default() };
+    let at = motion::go(&s.tab.doc, from, m, cx).at;
+    if st.mode.is_visual() {
+        st.vim.head = at;
+    } else {
+        s.tab.sel = Selection::caret(at);
+    }
+}
+
+/// `R`: replace mode, remembered as an insert (for `.` and `<Esc>`'s count).
+fn replace_mode(s: &Session, st: &mut State, typed: &[Key], n: usize) {
+    st.mode = Mode::Replace;
+    st.vim.insert =
+        Some(Insert { keys: typed.to_vec(), at: s.tab.sel.focus, count: n, block: None, replaced: Vec::new() });
+}
+
+/// `O` in visual block mode: each end takes the other's column.
+fn other_column(s: &Session, st: &mut State) {
+    let doc = &s.tab.doc;
+    let (ac, hc) = (motion::column_of(doc, st.vim.anchor), motion::column_of(doc, st.vim.head));
+    st.vim.anchor = motion::at_column(doc, st.vim.anchor.block, hc);
+    st.vim.head = motion::at_column(doc, st.vim.head.block, ac);
+}
+
+/// `gv`: the last visual selection again, if it was in this tab.
+fn reselect(s: &Session, st: &mut State) {
+    if let Some((tab, anchor, head, mode)) = st.vim.last_visual
+        && tab == s.tab.id
+    {
+        st.vim.anchor = anchor;
+        st.vim.head = head;
+        st.mode = mode;
+    }
 }
 
 /// A move (`w`, `j`, `f`…) `count` times: the caret goes, or the visual selection's head;

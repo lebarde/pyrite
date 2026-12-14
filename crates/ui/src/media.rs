@@ -6,12 +6,13 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::Arc;
 
 use egui::{Color32, Rect, Sense, TextureHandle, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::media::pdf::{OutlineEntry, PageText, PdfFile};
 use pyrite_engine::media::{MediaKind, MediaView, Zoom};
-use pyrite_engine::style::Node;
+use pyrite_engine::style::{ComputedStyle, Node};
 use pyrite_i18n::{fill, tr};
 use serde_json::{Value, json};
 
@@ -43,6 +44,29 @@ pub enum MediaAsk {
 struct PageTex {
     tex: TextureHandle,
     scale: f32,
+}
+
+/// How a PDF's pages look: a page, the current one, a place found, the one shown, the text
+/// chosen.
+struct PageLooks {
+    page: Arc<ComputedStyle>,
+    current: Arc<ComputedStyle>,
+    found: Arc<ComputedStyle>,
+    here: Arc<ComputedStyle>,
+    chosen: Color32,
+}
+
+impl PageLooks {
+    fn of(look: &mut Look) -> PageLooks {
+        let chosen = look.style(&[MEDIA, Node::new("::selection")]);
+        PageLooks {
+            page: look.style(&[MEDIA, Node::new("page")]),
+            current: look.style(&[MEDIA, Node::with("page", &["is-current"])]),
+            found: look.style(&[MEDIA, Node::new("found")]),
+            here: look.style(&[MEDIA, Node::with("found", &["is-current"])]),
+            chosen: tint(chosen.background, &chosen),
+        }
+    }
 }
 
 /// Text chosen on a PDF's page by dragging: the page, and the letters at each end (indices of
@@ -464,11 +488,8 @@ impl MediaPane {
         pdf: &PdfFile,
         asks: &mut Vec<MediaAsk>,
     ) {
-        let page_style = look.style(&[MEDIA, Node::new("page")]);
-        let current_style = look.style(&[MEDIA, Node::with("page", &["is-current"])]);
-        let found_style = look.style(&[MEDIA, Node::new("found")]);
-        let here_style = look.style(&[MEDIA, Node::with("found", &["is-current"])]);
-        let gap = page_style.margin.bottom.max(4.0);
+        let looks = PageLooks::of(look);
+        let gap = looks.page.margin.bottom.max(4.0);
         let widest = self.sizes.iter().map(|s| turned(*s, m.turns).0).fold(1.0_f32, f32::max);
         let room = ui.available_width() - MARGIN * 2.0;
         let fit = (room / widest).max(0.05);
@@ -502,10 +523,6 @@ impl MediaPane {
         let mut wanted: Vec<usize> = Vec::new();
         // Text is chosen by dragging with a mouse; a finger drags the pages along.
         let choosing = !look.finger;
-        let chosen_fill = {
-            let st = look.style(&[MEDIA, Node::new("::selection")]);
-            tint(st.background, &st)
-        };
         let out = area.show_viewport(ui, |ui, viewport| {
             let width = total.x.max(ui.available_width());
             let sense = if choosing { Sense::click_and_drag() } else { Sense::hover() };
@@ -513,8 +530,9 @@ impl MediaPane {
             let mut shown: Vec<(usize, Rect)> = Vec::new();
             let painter = ui.painter().clone();
             let painter = &painter;
-            for (i, size) in self.sizes.iter().enumerate() {
-                let (w, h) = turned(*size, m.turns);
+            for i in 0..self.sizes.len() {
+                let size = self.sizes.get(i).copied().unwrap_or_default();
+                let (w, h) = turned(size, m.turns);
                 let top = tops.get(i).copied().unwrap_or(0.0);
                 let local = Rect::from_min_size(pos2((width - w * scale) / 2.0, top), vec2(w * scale, h * scale));
                 if local.bottom() < viewport.top() - 200.0 || local.top() > viewport.bottom() + 200.0 {
@@ -523,43 +541,11 @@ impl MediaPane {
                 wanted.push(i);
                 let at = local.translate(rect.min.to_vec2());
                 painter.rect_filled(at, 0.0, Color32::WHITE);
-                let goal = quantized(scale * ppp);
-                let stale = self.pages.get(&i).is_none_or(|p| (p.scale - goal).abs() > f32::EPSILON);
-                if stale && rendered < RENDERS_PER_FRAME {
-                    rendered += 1;
-                    if let Ok(r) = pdf.render(i, goal) {
-                        let img =
-                            egui::ColorImage::from_rgba_premultiplied([r.width as usize, r.height as usize], &r.rgba);
-                        let tex = ui.ctx().load_texture(
-                            format!("pdf:{}:{i}", m.path.display()),
-                            img,
-                            egui::TextureOptions::LINEAR,
-                        );
-                        self.pages.insert(i, PageTex { tex, scale: goal });
-                    }
-                } else if stale {
-                    ui.ctx().request_repaint();
-                }
+                self.rasterize(ui.ctx(), pdf, m, i, quantized(scale * ppp), &mut rendered);
                 if let Some(p) = self.pages.get(&i) {
                     paint_turned(painter, p.tex.id(), at, m.turns);
                 }
-                let st = if i == m.page { &current_style } else { &page_style };
-                let mut frame = (**st).clone();
-                frame.background.a = 0;
-                paint_box(painter, at, &frame);
-                // The places found on this page, over it.
-                for (n, (_, r)) in m.matches.iter().enumerate().filter(|(_, (p, _))| *p == i) {
-                    let st = if n == m.found { &here_style } else { &found_style };
-                    paint_box(painter, on_screen(*r, *size, m.turns, at, scale), st);
-                }
-                // The text chosen on it.
-                if let (Some(c), Some(text)) = (self.chosen.filter(|c| c.page == i), self.texts.get(&i)) {
-                    for l in text.letters.iter().skip(*c.range().start()).take(c.range().count()) {
-                        if l.rect != [0.0; 4] {
-                            painter.rect_filled(on_screen(l.rect, *size, m.turns, at, scale), 0.0, chosen_fill);
-                        }
-                    }
-                }
+                self.paint_over(painter, &looks, m, i, at, scale);
                 shown.push((i, at));
             }
             if choosing {
@@ -583,6 +569,54 @@ impl MediaPane {
         if moved && !jumped && at != m.page {
             self.scrolled_to = Some(at);
             asks.push(MediaAsk::Run("media.goToPage", json!({"page": at + 1})));
+        }
+    }
+
+    /// Page `i` rasterized at `goal` pixels a point, unless it is already or this frame made
+    /// enough (`rendered` of [`RENDERS_PER_FRAME`]): then the next frame does it.
+    fn rasterize(
+        &mut self,
+        ctx: &egui::Context,
+        pdf: &PdfFile,
+        m: &MediaView,
+        i: usize,
+        goal: f32,
+        rendered: &mut usize,
+    ) {
+        let stale = self.pages.get(&i).is_none_or(|p| (p.scale - goal).abs() > f32::EPSILON);
+        if !stale {
+            return;
+        }
+        if *rendered >= RENDERS_PER_FRAME {
+            ctx.request_repaint();
+            return;
+        }
+        *rendered += 1;
+        if let Ok(r) = pdf.render(i, goal) {
+            let img = egui::ColorImage::from_rgba_premultiplied([r.width as usize, r.height as usize], &r.rgba);
+            let tex = ctx.load_texture(format!("pdf:{}:{i}", m.path.display()), img, egui::TextureOptions::LINEAR);
+            self.pages.insert(i, PageTex { tex, scale: goal });
+        }
+    }
+
+    /// Over page `i`, shown at `at`: its frame (the current page's apart), the places found on
+    /// it, the text chosen on it.
+    fn paint_over(&self, painter: &egui::Painter, looks: &PageLooks, m: &MediaView, i: usize, at: Rect, scale: f32) {
+        let size = self.sizes.get(i).copied().unwrap_or_default();
+        let st = if i == m.page { &looks.current } else { &looks.page };
+        let mut frame = (**st).clone();
+        frame.background.a = 0;
+        paint_box(painter, at, &frame);
+        for (n, (_, r)) in m.matches.iter().enumerate().filter(|(_, (p, _))| *p == i) {
+            let st = if n == m.found { &looks.here } else { &looks.found };
+            paint_box(painter, on_screen(*r, size, m.turns, at, scale), st);
+        }
+        if let (Some(c), Some(text)) = (self.chosen.filter(|c| c.page == i), self.texts.get(&i)) {
+            for l in text.letters.iter().skip(*c.range().start()).take(c.range().count()) {
+                if l.rect != [0.0; 4] {
+                    painter.rect_filled(on_screen(l.rect, size, m.turns, at, scale), 0.0, looks.chosen);
+                }
+            }
         }
     }
 

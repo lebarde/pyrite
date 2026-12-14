@@ -458,7 +458,11 @@ impl GraphPane {
             crate::preview::hovering(ui.ctx(), n.id.clone(), around, "graph");
         }
         if resp.drag_started() && !filming {
-            self.drag = Some(match self.hover {
+            // The dot where the button went down: egui calls it a drag only once the pointer
+            // has moved a few points, often off a small dot by then (owner's bug, 2026-12-14).
+            let origin = ui.input(|i| i.pointer.press_origin());
+            let under = origin.map_or(self.hover, |p| self.hit(r, &base, p));
+            self.drag = Some(match under {
                 Some(i) => Drag::Node(i),
                 None => Drag::Pan,
             });

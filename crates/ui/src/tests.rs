@@ -188,6 +188,52 @@ fn the_graph_view_shows_the_vault_and_opens_a_note() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Owner's bug: a drag that starts on a dot moves that dot, not the whole graph. egui calls it a
+/// drag only once the pointer has moved a few points, often off the dot by then: what counts is
+/// where the button went down.
+#[test]
+fn a_drag_from_a_dot_moves_that_dot() {
+    let (dir, s) = vault("graphdrag");
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().session.run("graph.openGlobal", &json!({})).unwrap();
+    h.run_steps(400);
+    let a = h.state().graph.screen_pos("A.md").expect("A is drawn");
+    let b = h.state().graph.screen_pos("sub/B.md").expect("B is drawn");
+    // Away from B: the drag stretches the link, where a pan would keep the dots as they were.
+    let away = (a - b).normalized();
+    h.hover_at(a);
+    h.run_steps(2); // the layout moves: it never stops repainting
+    h.event(egui::Event::PointerButton {
+        pos: a,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.run_steps(2);
+    // A quick hand: the first frame of the drag already finds the pointer well off the dot.
+    let mut p = a;
+    for step in [20.0, 10.0, 10.0, 10.0] {
+        p += away * step;
+        h.event(egui::Event::PointerMoved(p));
+        h.run_steps(2);
+    }
+    let a2 = h.state().graph.screen_pos("A.md").expect("A is drawn");
+    let b2 = h.state().graph.screen_pos("sub/B.md").expect("B is drawn");
+    assert!(a2.distance(p) < 8.0, "A follows the pointer: {a2:?} for {p:?}");
+    // A pan moves both dots alike (the gap between them changed by 0.1 point before the fix);
+    // B follows A only by its link.
+    assert!(((a2 - b2) - (a - b)).length() > 8.0, "A moved apart from B: {a:?} {b:?} -> {a2:?} {b2:?}");
+    h.event(egui::Event::PointerButton {
+        pos: p,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.run_steps(2);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Mod+= and Mod+- zoom the whole window, Mod+0 puts it back; over the graph, they zoom the graph
 /// instead. Keep the Window on Top asks the window to.
 #[test]

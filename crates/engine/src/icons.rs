@@ -932,6 +932,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setIndentTabs"
         | "editor.setIndentWidth"
         | "editor.setReadableLength"
+        | "editor.setWideTables"
         | "editor.setLineNumbers" => "enter",
         "editor.setRtl" => "arrow-left",
         "link.copyBlockLink" | "link.copyHeadingLink" => "link",
@@ -961,7 +962,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.outgoing" | "workspace.showOutgoing" => "external",
         "link.followLink" => "external",
         "link.openInSplit" => "split",
-        "link.extractSelection" | "file.extractHeading" => "file-export",
+        "link.extractSelection" | "file.extractHeading" | "file.splitByHeadings" => "file-export",
         "file.merge" => "file-merge",
         "workspaces.save" => "save",
         "workspaces.load" => "tabs",

@@ -6242,3 +6242,39 @@ msgstr "Ingen"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Sidenumre"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Opdel note efter overskrifter"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Overskriftsniveau at opdele ved"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Når en note opdeles efter overskrifter, bliver hver overskrift på dette niveau en note"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Opdel note"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Opdel “{from}” i disse noter i dens mappe?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Opdel"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Brede tabeller"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Brede tabeller"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "En tabel, der er bredere end den læsbare linje, får den plads, den behøver, op til rudens bredde"

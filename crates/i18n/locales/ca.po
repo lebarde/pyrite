@@ -6250,3 +6250,39 @@ msgstr "Cap"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Números de pàgina"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Divideix la nota per encapçalaments"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Nivell d'encapçalament per dividir"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "En dividir una nota per encapçalaments, cada encapçalament d'aquest nivell es converteix en una nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Divideix la nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Vols dividir «{from}» en aquestes notes, a la seva carpeta?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Divideix"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Taules amples"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Taules amples"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Una taula més ampla que la línia llegible ocupa l'espai que necessita, fins a l'amplada del panell"

@@ -6245,3 +6245,39 @@ msgstr "Yok"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Sayfa numaraları"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Notu başlıklara göre böl"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Bölünecek başlık düzeyi"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Bir not başlıklara göre bölündüğünde bu düzeydeki her başlık ayrı bir not olur"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Notu böl"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "“{from}” kendi klasöründe bu notlara bölünsün mü?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Böl"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Geniş tablolar"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Geniş tablolar"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Okunabilir satırdan geniş bir tablo, bölme genişliğine kadar ihtiyaç duyduğu yeri kaplar"

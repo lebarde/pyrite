@@ -340,6 +340,7 @@ impl App {
             && self.settings.is_none()
             && self.confirm_delete.is_none()
             && self.confirm_merge.is_none()
+            && self.confirm_split.is_none()
             && self.confirm_replace.is_none()
             && self.question.is_none()
             && self.download.is_none()
@@ -998,6 +999,7 @@ impl App {
         self.file_dialog_answer(ctx);
         self.confirm_delete(ctx);
         self.confirm_merge(ctx);
+        self.confirm_split(ctx);
         self.confirm_close(ctx);
         self.confirm_replace(ctx);
         self.question(ctx);

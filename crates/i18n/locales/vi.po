@@ -6232,3 +6232,39 @@ msgstr "Không có"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Số trang"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Tách ghi chú theo tiêu đề"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Cấp tiêu đề để tách"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Khi tách ghi chú theo tiêu đề, mỗi tiêu đề ở cấp này trở thành một ghi chú"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Tách ghi chú"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Tách “{from}” thành các ghi chú này, trong thư mục của nó?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Tách"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Bảng rộng"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Bảng rộng"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Bảng rộng hơn dòng dễ đọc sẽ chiếm khoảng trống cần thiết, tối đa bằng chiều rộng khung"

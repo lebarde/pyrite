@@ -6243,3 +6243,39 @@ msgstr "Ingen"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Sidetall"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Del notat etter overskrifter"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Overskriftsnivå å dele ved"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Når et notat deles etter overskrifter, blir hver overskrift på dette nivået et eget notat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Del notat"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Dele «{from}» i disse notatene, i mappen?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Del"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Brede tabeller"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Brede tabeller"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "En tabell som er bredere enn den lesbare linjen, tar plassen den trenger, opp til rutens bredde"

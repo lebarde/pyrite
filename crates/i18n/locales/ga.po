@@ -6282,3 +6282,39 @@ msgstr "Gan imeall"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Uimhreacha leathanaigh"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Roinn an nóta de réir ceannteideal"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Leibhéal ceannteidil le roinnt air"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Nuair a roinntear nóta de réir ceannteideal, déantar nóta de gach ceannteideal ar an leibhéal seo"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Roinn nóta"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "An roinnfear “{from}” sna nótaí seo, ina fhillteán?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Roinn"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Táblaí leathana"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Táblaí leathana"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tógann tábla atá níos leithne ná an líne inléite an spás a theastaíonn uaidh, suas go leithead na pána"

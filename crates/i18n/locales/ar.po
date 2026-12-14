@@ -6276,3 +6276,39 @@ msgstr "بلا هوامش"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "أرقام الصفحات"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "تقسيم الملاحظة حسب العناوين"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "مستوى العنوان للتقسيم"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "عند تقسيم ملاحظة حسب العناوين، يصبح كل عنوان من هذا المستوى ملاحظة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "تقسيم الملاحظة"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "تقسيم «{from}» إلى هذه الملاحظات، في مجلدها؟"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "تقسيم"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "جداول عريضة"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "جداول عريضة"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "يأخذ الجدول الأعرض من السطر المقروء المساحة التي يحتاجها، حتى عرض اللوحة"

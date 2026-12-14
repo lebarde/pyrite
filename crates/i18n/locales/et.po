@@ -6244,3 +6244,39 @@ msgstr "Puuduvad"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Leheküljenumbrid"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Jaga märkmed pealkirjade järgi"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Jagamise pealkirjatase"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Märkme jagamisel pealkirjade järgi saab selle taseme igast pealkirjast eraldi märge"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Jaga märge"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Kas jagada „{from}” nendeks märkmeteks selle kaustas?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Jaga"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Laiad tabelid"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Laiad tabelid"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Loetavast reast laiem tabel võtab vajaliku ruumi, kuni paani laiuseni"

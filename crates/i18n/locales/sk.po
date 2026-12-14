@@ -6256,3 +6256,39 @@ msgstr "Žiadne"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Čísla strán"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Rozdeliť poznámku podľa nadpisov"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Úroveň nadpisov na rozdelenie"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Pri rozdelení poznámky podľa nadpisov sa z každého nadpisu tejto úrovne stane samostatná poznámka"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Rozdeliť poznámku"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Rozdeliť „{from}“ na tieto poznámky v jej priečinku?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Rozdeliť"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Široké tabuľky"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Široké tabuľky"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tabuľka širšia ako čitateľný riadok zaberie potrebné miesto, až do šírky panela"

@@ -506,3 +506,46 @@ fn a_wide_right_to_left_table_wraps_its_cells() {
     let cell = cells.get(2).copied().unwrap_or(egui::Rect::NOTHING);
     assert!(cell.x_range().contains(at.x) && body.y_range().contains(at.y), "{at:?} in {cell:?}");
 }
+
+/// A table wider than the readable line takes the pane's room before its cells wrap (owner's
+/// request, 2026-12-14: Settings › Editor › Wide tables, on by default); off, it keeps to the
+/// readable line.
+#[test]
+fn a_wide_table_takes_the_panes_room() {
+    let long = "dessins à main levée dans le coffre, lus puis édités dans un éditeur natif à venir";
+    let text = format!(
+        "Intro\n\n| # | Plugin | Ce qu'il fait | Réponse |\n|---|---|---|---|\n| 1 | Excalidraw | {long} | {long} |"
+    );
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(&text).unwrap());
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(1600.0, 700.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    );
+    h.run();
+    let spans = |h: &Harness<'static, App>| {
+        let st = h.state();
+        let note = st.editor.line_frame(0).expect("the paragraph");
+        let (cells, row) = st.editor.table_cells(4).expect("the body row");
+        let left = cells.iter().map(|c| c.left()).fold(f32::INFINITY, f32::min);
+        let right = cells.iter().map(|c| c.right()).fold(0.0, f32::max);
+        (note, left, right, row.height())
+    };
+    let (note, left, right, tall) = spans(&h);
+    assert!(right - left > note.width() + 100.0, "wider than the readable line: {left}..{right}, the note {note:?}");
+    assert!(left >= 0.0 && right <= 1600.0, "in the pane: {left}..{right}");
+    let middle = (left + right) / 2.0;
+    assert!((middle - note.center().x).abs() < 2.0, "centred on the text: {middle} under {:?}", note.center());
+    h.state_mut().session.run("editor.setWideTables", &json!({"value": false})).unwrap();
+    h.run();
+    let (note, left, right, wrapped) = spans(&h);
+    assert!(
+        left >= note.left() - 0.5 && right <= note.right() + 0.5,
+        "off: in the readable line, {left}..{right} {note:?}"
+    );
+    assert!(wrapped > tall, "its cells wrap more: {wrapped} then {tall}");
+}

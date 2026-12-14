@@ -6223,3 +6223,39 @@ msgstr "없음"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "쪽 번호"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "제목별로 노트 분할"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "분할할 제목 수준"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "제목별로 노트를 분할하면 이 수준의 각 제목이 별도의 노트가 됩니다"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "노트 분할"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "“{from}”을(를) 같은 폴더에 이 노트들로 분할할까요?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "분할"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "넓은 표"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "넓은 표"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "읽기 좋은 줄 너비보다 넓은 표는 창 너비까지 필요한 만큼 공간을 차지합니다"

@@ -47,11 +47,26 @@ struct Jump {
 }
 
 /// Where the lines go this frame: the text's left edge, its width, and the first line's top
-/// (below the inline title).
+/// (below the inline title); and the room the pane has across, readable line or not (where a
+/// wide table can go: Settings › Editor › Wide tables).
+#[derive(Clone, Copy)]
 struct Geometry {
     left: f32,
     wrap: f32,
     first_top: f32,
+    room_left: f32,
+    room: f32,
+}
+
+impl Geometry {
+    /// The same, `need` wide (no wider than the pane's room), centred on the text where the
+    /// pane leaves room for it.
+    fn widened(&self, need: f32) -> Geometry {
+        let wrap = need.min(self.room).max(self.wrap);
+        let centre = self.left + self.wrap / 2.0;
+        let left = (centre - wrap / 2.0).clamp(self.room_left, (self.room_left + self.room - wrap).max(self.room_left));
+        Geometry { left, wrap, ..*self }
+    }
 }
 
 /// A line laid out and placed ([`Editor::place_line`]): what a [`Line`] is made of.
@@ -535,7 +550,9 @@ impl Editor {
                 if block.is_some() {
                     y += self.properties_height;
                 }
-                let at = Geometry { left, wrap, first_top: y };
+                let room_left = ui.max_rect().left() + pad.left + gutter;
+                let pane_room = (full - pad.left - pad.right - gutter).max(wrap);
+                let at = Geometry { left, wrap, first_top: y, room_left, room: pane_room };
                 let rule = self.measure(look, &editor_style, &st, view, mode, rebuilt, wrap);
                 let runs = self.runs(&st, view, viewport, at.first_top - top);
                 let (lines, rule_rect) = self.place(ui, look, s, &st, view, &at, runs, rule.as_ref());
@@ -935,14 +952,20 @@ impl Editor {
             Some(figure) if in_place => Kind::Diagram(figure.is_error()),
             _ => info.kind,
         };
-        // A rendered table gets its column grid (measured over all its rows).
+        // A rendered table gets its column grid (measured over all its rows), in the pane's
+        // width when it may go past the readable line (Wide tables).
+        let grid_room = if s.options.wide_tables { at.room } else { wrap };
         let cols = match info.table {
             Some(t) if mode != Mode::Source && !info.active => grids
                 .entry(t)
-                .or_insert_with(|| st.table(t).map(|tb| self.columns(ui, look, doc, tb, mode, wrap)))
+                .or_insert_with(|| st.table(t).map(|tb| self.columns(ui, look, doc, tb, mode, grid_room)))
                 .as_ref(),
             _ => None,
         };
+        // A table wider than the readable line takes the room it needs.
+        let widened = cols.map(|c| c.total() + c.inset).filter(|need| *need > wrap + 0.5).map(|need| at.widened(need));
+        let at = widened.as_ref().unwrap_or(at);
+        let wrap = at.wrap;
         // A rendered table shows no delimiter row.
         if cols.is_some() && kind == Kind::Row(table::Role::Delimiter) {
             return None;

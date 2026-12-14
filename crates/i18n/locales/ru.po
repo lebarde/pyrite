@@ -6258,3 +6258,39 @@ msgstr "Без полей"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Номера страниц"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Разделить заметку по заголовкам"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Уровень заголовков для разделения"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "При разделении заметки по заголовкам каждый заголовок этого уровня становится отдельной заметкой"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Разделить заметку"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Разделить «{from}» на эти заметки в её папке?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Разделить"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Широкие таблицы"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Широкие таблицы"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Таблица шире удобочитаемой строки занимает нужное ей место, вплоть до ширины панели"

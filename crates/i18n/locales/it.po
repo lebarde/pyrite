@@ -6348,3 +6348,39 @@ msgstr "Nessuno"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Numeri di pagina"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Dividi nota per intestazioni"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Livello di intestazione per la divisione"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Dividendo una nota per intestazioni, ogni intestazione di questo livello diventa una nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Dividi nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Dividere «{from}» in queste note, nella sua cartella?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Dividi"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Tabelle larghe"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Tabelle larghe"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Una tabella più larga della riga leggibile occupa lo spazio che le serve, fino alla larghezza del riquadro"

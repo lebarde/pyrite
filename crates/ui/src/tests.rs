@@ -8054,3 +8054,30 @@ fn end_goes_to_the_end_of_the_row_as_shown() {
     assert_eq!(focus.off + 1, first.end, "End at {:?}, the first row {first:?} ({row:?})", text.get(..focus.off));
     assert!(focus.off > 20, "{}", focus.off);
 }
+
+/// Split Note by Headings asks first (owner's request, 2026-12-14): the notes it will make
+/// are named; Cancel leaves everything, Split splits.
+#[test]
+fn a_split_is_confirmed_first() {
+    let (dir, mut s) = vault("confirm-split");
+    std::fs::write(dir.join("Cours.md"), "Intro\n\n## Bach\nCantates\n\n## Mozart\nRequiem").unwrap();
+    s.run("file.open", &json!({"path": "Cours.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.splitByHeadings", json!({}));
+    h.run();
+    h.get_by_label("Split “Cours” into these notes, in its folder?");
+    h.get_by_label("• Bach");
+    h.get_by_label("• Mozart");
+    h.get_by_label("Cancel").click();
+    h.run();
+    assert!(!dir.join("Bach.md").exists() && h.query_by_label("• Bach").is_none());
+    h.state_mut().run("file.splitByHeadings", json!({}));
+    h.run();
+    h.get_by_label("Split").click();
+    h.run();
+    assert_eq!(std::fs::read_to_string(dir.join("Bach.md")).unwrap(), "Cantates");
+    assert_eq!(std::fs::read_to_string(dir.join("Mozart.md")).unwrap(), "Requiem");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "Intro\n\n[[Bach]]\n\n[[Mozart]]");
+    let _ = std::fs::remove_dir_all(&dir);
+}

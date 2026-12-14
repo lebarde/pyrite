@@ -6253,3 +6253,39 @@ msgstr "Wala"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Mga numero ng pahina"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Hatiin ang tala ayon sa mga heading"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Antas ng heading na hahatian"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Kapag hinati ang tala ayon sa mga heading, bawat heading sa antas na ito ay nagiging tala"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Hatiin ang tala"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Hatiin ang “{from}” sa mga talang ito, sa folder nito?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Hatiin"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Malalapad na talahanayan"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Malalapad na talahanayan"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Ang talahanayang mas malapad sa nababasang linya ay kumukuha ng espasyong kailangan nito, hanggang sa lapad ng pane"

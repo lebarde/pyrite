@@ -6248,3 +6248,39 @@ msgstr "Asnjë"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Numrat e faqeve"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Ndaje shënimin sipas titujve"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Niveli i titullit për ndarje"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Kur një shënim ndahet sipas titujve, çdo titull i këtij niveli bëhet shënim më vete"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Ndaje shënimin"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Ta ndaj “{from}” në këto shënime, në dosjen e tij?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Ndaje"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Tabela të gjera"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Tabela të gjera"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Një tabelë më e gjerë se rreshti i lexueshëm zë hapësirën që i duhet, deri në gjerësinë e panelit"

@@ -331,6 +331,9 @@ pub struct Options {
     /// Note Composer: the window asks before a note merges into another (Obsidian's "Confirm
     /// file merge"). Agents and the command line aren't asked.
     pub confirm_merge: bool,
+    /// Note Composer: the level of the headings Split Note by Headings makes notes of (1 to 6;
+    /// 2: the `##` parts, as Split by Heading's usual choice).
+    pub split_level: usize,
     /// Focus Mode: the paragraphs other than the caret's are dimmed.
     pub focus_dim: bool,
     /// Focus Mode: text can be deleted (off: only writing forward, like a writing sprint).
@@ -385,6 +388,9 @@ pub struct Options {
     pub auto_pair_markdown: bool,
     /// Notes keep the theme's width (`--line-width`) instead of filling the pane.
     pub readable_length: bool,
+    /// A rendered table wider than the readable line takes the room it needs, up to the pane's
+    /// width, before its cells wrap (owner's request, 2026-12-14).
+    pub wide_tables: bool,
     /// The editing views number the note's lines in a margin.
     pub line_numbers: bool,
     /// Right-to-left: a note's properties go from the right (Obsidian 1.15.1). Lines go their
@@ -465,6 +471,7 @@ impl Default for Options {
             extract_leaves: ExtractLeaves::Link,
             composer_template: String::new(),
             confirm_merge: true,
+            split_level: 2,
             focus_dim: false,
             focus_allow_delete: true,
             focus_typewriter: false,
@@ -489,6 +496,7 @@ impl Default for Options {
             auto_pair_brackets: true,
             auto_pair_markdown: true,
             readable_length: true,
+            wide_tables: true,
             line_numbers: false,
             rtl: false,
             indent_tabs: true,

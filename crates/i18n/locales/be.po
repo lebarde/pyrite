@@ -6256,3 +6256,39 @@ msgstr "Без палёў"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Нумары старонак"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Падзяліць нататку па загалоўках"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Узровень загалоўкаў для падзелу"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Пры падзеле нататкі па загалоўках кожны загаловак гэтага ўзроўню становіцца нататкай"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Падзяліць нататку"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Падзяліць «{from}» на гэтыя нататкі ў яе папцы?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Падзяліць"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Шырокія табліцы"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Шырокія табліцы"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Табліца, шырэйшая за чытэльны радок, займае патрэбнае месца, да шырыні панэлі"

@@ -6290,3 +6290,39 @@ msgstr "Dim"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Rhifau tudalennau"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Rhannu'r nodyn yn ôl penawdau"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Lefel pennawd i rannu arni"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Wrth rannu nodyn yn ôl penawdau, mae pob pennawd ar y lefel hon yn dod yn nodyn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Rhannu nodyn"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Rhannu “{from}” yn y nodiadau hyn, yn ei ffolder?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Rhannu"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Tablau llydan"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Tablau llydan"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Mae tabl sy'n lletach na'r llinell ddarllenadwy yn cymryd y lle sydd ei angen, hyd at led y cwarel"

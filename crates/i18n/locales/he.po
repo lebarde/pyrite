@@ -6243,3 +6243,39 @@ msgstr "ללא"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "מספרי עמודים"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "פיצול הפתק לפי כותרות"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "רמת הכותרת לפיצול"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "בפיצול פתק לפי כותרות, כל כותרת ברמה זו הופכת לפתק"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "פיצול פתק"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "לפצל את „{from}” לפתקים האלה, בתיקייה שלו?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "פיצול"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "טבלאות רחבות"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "טבלאות רחבות"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "טבלה רחבה מהשורה הקריאה תופסת את המקום שהיא צריכה, עד רוחב החלונית"

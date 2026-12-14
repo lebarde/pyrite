@@ -6248,3 +6248,39 @@ msgstr "Inga"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Sidnummer"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Dela anteckning efter rubriker"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Rubriknivå att dela vid"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "När en anteckning delas efter rubriker blir varje rubrik på den här nivån en egen anteckning"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Dela anteckning"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Dela “{from}” i de här anteckningarna, i dess mapp?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Dela"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Breda tabeller"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Breda tabeller"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "En tabell som är bredare än den läsbara raden tar det utrymme den behöver, upp till fönsterrutans bredd"

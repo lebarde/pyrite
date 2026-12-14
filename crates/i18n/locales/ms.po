@@ -6234,3 +6234,39 @@ msgstr "Tiada"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Nombor halaman"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Pisahkan nota mengikut tajuk"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Aras tajuk untuk dipisahkan"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Apabila nota dipisahkan mengikut tajuk, setiap tajuk pada aras ini menjadi nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Pisahkan nota"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Pisahkan “{from}” kepada nota-nota ini, dalam foldernya?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Pisahkan"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Jadual lebar"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Jadual lebar"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Jadual yang lebih lebar daripada baris boleh baca mengambil ruang yang diperlukan, hingga selebar anak tetingkap"

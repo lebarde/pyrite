@@ -6257,3 +6257,39 @@ msgstr "Без маргина"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Бројеви страница"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Подели белешку по насловима"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Ниво наслова за поделу"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "При подели белешке по насловима сваки наслов овог нивоа постаје засебна белешка"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Подели белешку"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Поделити „{from}” на ове белешке, у њеној фасцикли?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Подели"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Широке табеле"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Широке табеле"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Табела шира од читљивог реда заузима простор који јој треба, до ширине окна"

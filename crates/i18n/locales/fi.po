@@ -6251,3 +6251,39 @@ msgstr "Ei marginaaleja"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Sivunumerot"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Jaa muistiinpano otsikoiden mukaan"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Jakamisen otsikkotaso"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Kun muistiinpano jaetaan otsikoiden mukaan, jokaisesta tämän tason otsikosta tulee oma muistiinpanonsa"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Jaa muistiinpano"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Jaetaanko “{from}” näiksi muistiinpanoiksi sen kansioon?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Jaa"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Leveät taulukot"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Leveät taulukot"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Luettavaa riviä leveämpi taulukko vie tarvitsemansa tilan, ruudun leveyteen asti"

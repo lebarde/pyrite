@@ -6222,3 +6222,39 @@ msgstr "無"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "頁碼"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "依標題拆分筆記"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "拆分的標題層級"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "依標題拆分筆記時，此層級的每個標題都會成為一篇筆記"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "拆分筆記"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "將「{from}」拆分為以下筆記，放在其所在資料夾中？"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "拆分"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "寬表格"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "寬表格"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "比可讀行寬更寬的表格會佔用所需的空間，最寬到窗格寬度"

@@ -1222,3 +1222,41 @@ fn the_composer_template_wraps_what_is_extracted_or_merged() {
     assert!(dir.join("Moved.md").exists());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Split Note by Headings (owner's request, 2026-12-14, as the community plugin Split by
+/// Heading): each `##` part becomes a note in the note's folder, named after its heading, with
+/// the text under it, deeper headings included; a link takes its place, the text before the
+/// first part and a higher heading stay; a taken name gets a number; one undo puts the note
+/// back. `dryRun` lists the notes first, and the level is a setting.
+#[test]
+fn a_note_splits_into_notes_by_its_headings() {
+    let (dir, mut s) = temp_vault("split-headings");
+    std::fs::create_dir_all(dir.join("cours")).unwrap();
+    let text = "---\ntags: [x]\n---\nIntro\n\n## Bach\nCantates\n### BWV 4\nChrist lag\n\n## Mozart\nRequiem\n\n# Annexe\nfin\n## Bach\nencore";
+    std::fs::write(dir.join("cours/Programme.md"), text).unwrap();
+    std::fs::write(dir.join("cours/Mozart.md"), "déjà là").unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "cours/Programme.md"})).unwrap();
+    let dry = s.run("file.splitByHeadings", &json!({"dryRun": true})).unwrap();
+    assert_eq!(dry["notes"], json!(["cours/Bach.md", "cours/Mozart 1.md", "cours/Bach 1.md"]));
+    assert!(!dir.join("cours/Bach.md").exists(), "a dry run writes nothing");
+    s.run("file.splitByHeadings", &json!({})).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join("cours/Bach.md")).unwrap(), "Cantates\n### BWV 4\nChrist lag");
+    assert_eq!(std::fs::read_to_string(dir.join("cours/Mozart 1.md")).unwrap(), "Requiem");
+    assert_eq!(std::fs::read_to_string(dir.join("cours/Bach 1.md")).unwrap(), "encore");
+    assert_eq!(std::fs::read_to_string(dir.join("cours/Mozart.md")).unwrap(), "déjà là");
+    // No heading of the level is left.
+    s.run("file.splitByHeadings", &json!({"dryRun": true})).unwrap_err();
+    assert_eq!(s.tab.doc.plain_text(), "Intro\n\n[[Bach]]\n\n[[Mozart 1]]\n\n# Annexe\nfin\n[[Bach 1]]");
+    s.run("file.save", &json!({})).unwrap();
+    assert!(std::fs::read_to_string(dir.join("cours/Programme.md")).unwrap().starts_with("---\ntags: [x]\n---\nIntro"));
+    s.run("edit.undo", &json!({})).unwrap();
+    let body = text.trim_start_matches("---\ntags: [x]\n---\n");
+    assert_eq!(s.tab.doc.plain_text(), body, "one undo puts the note back");
+    // The level is a setting; a note without a heading of that level can't be split.
+    s.run("composer.setOptions", &json!({"splitLevel": 3})).unwrap();
+    assert_eq!(s.run("file.splitByHeadings", &json!({"dryRun": true})).unwrap()["notes"], json!(["cours/BWV 4.md"]));
+    assert!(s.run("composer.setOptions", &json!({"splitLevel": 7})).is_err());
+    assert!(s.run("file.splitByHeadings", &json!({"level": 5})).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

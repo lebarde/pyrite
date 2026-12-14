@@ -494,13 +494,19 @@ pub(super) struct Columns {
     pub(super) w: Vec<f32>,
     pub(super) pad: f32,
     pub(super) aligns: Vec<table::Align>,
+    /// What a row's box adds across (its padding and borders).
+    pub(super) inset: f32,
 }
 
 impl Columns {
+    /// How wide the columns are together.
+    pub(super) fn total(&self) -> f32 {
+        self.x.last().zip(self.w.last()).map_or(0.0, |(x, w)| x + w)
+    }
+
     /// Where column `k` starts in a right-to-left table: its first column at the right.
     pub(super) fn mirrored_x(&self, k: usize) -> Option<f32> {
-        let total = self.x.last().zip(self.w.last()).map_or(0.0, |(x, w)| x + w);
-        Some(total - self.x.get(k)? - self.w.get(k)?)
+        Some(self.total() - self.x.get(k)? - self.w.get(k)?)
     }
 
     /// A cache key: the same grid gives the same row layout.
@@ -1255,7 +1261,7 @@ impl Editor {
             x.push(at);
             at += cw;
         }
-        Columns { x, w, pad, aligns: t.aligns.clone() }
+        Columns { x, w, pad, aligns: t.aligns.clone(), inset }
     }
 
     /// The lines, as last placed, that show a formula's preview under them (tests).

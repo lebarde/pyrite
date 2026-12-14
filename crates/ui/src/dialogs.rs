@@ -637,6 +637,55 @@ impl App {
         }
     }
 
+    /// Confirm before the open note is split by its headings (Split Note by Headings): the
+    /// notes it will make, in its folder.
+    pub(crate) fn confirm_split(&mut self, ctx: &egui::Context) {
+        /// The most notes named; the others are counted.
+        const SHOWN: usize = 12;
+        let Some((params, notes)) = self.confirm_split.clone() else { return };
+        let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
+        let from =
+            self.session.tab.path.as_deref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned());
+        egui::Window::new(tr("Split note"))
+            .id(egui::Id::new("confirm-split"))
+            .collapsible(false)
+            .resizable(false)
+            .anchor(Align2::CENTER_TOP, [0.0, 80.0])
+            .show(ctx, |ui| {
+                crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
+                    let from = from.as_deref().unwrap_or("");
+                    ui.label(fill(tr("Split “{from}” into these notes, in its folder?"), &[("from", &from)]));
+                    for note in notes.iter().take(SHOWN) {
+                        let name = std::path::Path::new(note)
+                            .file_stem()
+                            .map_or_else(|| note.clone(), |n| n.to_string_lossy().into_owned());
+                        ui.label(format!("• {name}"));
+                    }
+                    if notes.len() > SHOWN {
+                        ui.label(format!("• … (+{})", notes.len() - SHOWN));
+                    }
+                    ui.horizontal(|ui| {
+                        // Split has the focus: Enter confirms, Escape cancels.
+                        let split = ui.button(tr("Split"));
+                        self.dialog_focus.default_button("split", &split);
+                        if split.clicked() {
+                            self.split_confirmed = true;
+                            self.run("file.splitByHeadings", params.clone());
+                            self.split_confirmed = false;
+                            done = true;
+                        }
+                        if ui.button(tr("Cancel")).clicked() {
+                            done = true;
+                        }
+                    });
+                })
+            });
+        if done {
+            self.dialog_focus.closed("split");
+            self.confirm_split = None;
+        }
+    }
+
     /// Whether the window asks for the access to all files: the system said no, the open
     /// vault is elsewhere than the app's own folders, and the user didn't say not now.
     pub(crate) fn files_access_asking(&self) -> bool {

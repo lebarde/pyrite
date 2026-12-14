@@ -6224,3 +6224,39 @@ msgstr "なし"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "ページ番号"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "見出しでノートを分割"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "分割する見出しのレベル"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "見出しでノートを分割すると、このレベルの各見出しが個別のノートになります"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "ノートを分割"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "「{from}」を同じフォルダー内のこれらのノートに分割しますか？"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "分割"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "幅の広い表"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "幅の広い表"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "読みやすい行幅より広い表は、ペインの幅まで必要な幅を使います"

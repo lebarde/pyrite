@@ -6254,3 +6254,39 @@ msgstr "Χωρίς"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Αριθμοί σελίδων"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Διαίρεση σημείωσης ανά επικεφαλίδες"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Επίπεδο επικεφαλίδας για διαίρεση"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Όταν μια σημείωση διαιρείται ανά επικεφαλίδες, κάθε επικεφαλίδα αυτού του επιπέδου γίνεται σημείωση"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Διαίρεση σημείωσης"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Διαίρεση της «{from}» σε αυτές τις σημειώσεις, στον φάκελό της;"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Διαίρεση"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Πλατιοί πίνακες"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Πλατιοί πίνακες"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Ένας πίνακας πλατύτερος από την ευανάγνωστη γραμμή παίρνει τον χώρο που χρειάζεται, έως το πλάτος του πλαισίου"

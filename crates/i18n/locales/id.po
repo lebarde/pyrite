@@ -6236,3 +6236,39 @@ msgstr "Tanpa margin"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Nomor halaman"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Pisahkan catatan berdasarkan judul"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Tingkat judul untuk memisahkan"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Saat catatan dipisah berdasarkan judul, setiap judul pada tingkat ini menjadi catatan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Pisahkan catatan"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Pisahkan “{from}” menjadi catatan-catatan ini, di foldernya?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Pisahkan"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Tabel lebar"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Tabel lebar"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tabel yang lebih lebar dari baris terbaca mengambil ruang yang dibutuhkan, hingga selebar panel"

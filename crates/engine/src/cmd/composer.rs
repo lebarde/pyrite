@@ -1,8 +1,12 @@
 //! Note Composer (Obsidian's core plugin): text extracted to a new note, a selection or a
 //! heading's section, and a note merged into another; its options say what an extraction
-//! leaves and where a merged note's text goes.
+//! leaves and where a merged note's text goes. Besides, a note split by its headings into
+//! notes of their own (as the community plugin Split by Heading does).
 
-use pyrite_model::{Pos, VaultPath};
+use std::ops::Range;
+use std::path::{Path, PathBuf};
+
+use pyrite_model::{Document, Pos, VaultPath};
 use serde_json::json;
 
 use crate::options::{ExtractLeaves, MergePlace};
@@ -25,6 +29,15 @@ params! {
 }
 
 params! {
+    pub struct Split {
+        /// The level of the headings that become notes (1 to 6); default: Composer Options'.
+        level: Option<usize>,
+        /// Only list the notes it would make (the window shows them before asking).
+        dry_run: Option<bool>,
+    }
+}
+
+params! {
     pub struct ComposerOptions {
         /// Where a merged note's text goes.
         merge_at: Option<MergePlace>,
@@ -35,6 +48,8 @@ params! {
         template: Option<String>,
         /// Whether the window asks before a merge.
         confirm_merge: Option<bool>,
+        /// The level of the headings Split Note by Headings makes notes of (1 to 6).
+        split_level: Option<usize>,
     }
 }
 
@@ -51,6 +66,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .shows(Shows::Picks("path", List::Files))
             .note("the open note's text goes into the one chosen (at its end, or its start: Composer Options), its properties that one lacks too; the links to it lead there; it is deleted as Delete File does")
             .example(r#"{"path": "Archive.md"}"#)
+            .when(in_vault)
+            .files(),
+        CommandSpec::new("file.splitByHeadings", "Split Note by Headings", "Links › Refactor", split_by_headings)
+            .note("each heading of the level (Composer Options' split level, `##` by default) becomes a note in the open note's folder, named after it (with a number when the name is taken), holding the text under it, deeper headings included; a link takes its place (Composer Options); the text before the first such heading stays; `dryRun` lists the notes it would make; the window asks first")
+            .example(r#"{"level": 2}"#)
             .when(in_vault)
             .files(),
         CommandSpec::new("composer.setOptions", "Composer Options", "Settings › Note composer", set_options)
@@ -127,9 +147,19 @@ fn extract(s: &mut Session, title: &str, text: &str, a: Pos, b: Pos) -> CmdResul
     let from = open_note(s).map(|n| n.note_name().to_string()).unwrap_or_default();
     let new_title = path.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let text = &composed(s, text, &from, &new_title)?;
-    crate::io::write_text(&s.access, &path, text)?;
-    let note = crate::vault::note_path(s, &path)
-        .ok_or_else(|| CmdError::Params("the new note is outside the vault".into()))?;
+    let (note, link) = write_note(s, &path, text)?;
+    let at = s.tab.doc.delete_range(a, b)?;
+    let to = s.tab.doc.insert_text(at, &link)?;
+    s.tab.sel = crate::Selection::caret(to);
+    Ok(json!({"extractedTo": path, "note": note.as_str(), "link": link}))
+}
+
+/// A new note at `path` (outside the open one): written, indexed; and what takes the place of
+/// its text where it came from: a link to it, the note embedded or nothing (Composer Options).
+fn write_note(s: &mut Session, path: &Path, text: &str) -> Result<(VaultPath, String), CmdError> {
+    crate::io::write_text(&s.access, path, text)?;
+    let note =
+        crate::vault::note_path(s, path).ok_or_else(|| CmdError::Params("the new note is outside the vault".into()))?;
     s.graph.index_note(&note, text);
     s.files_version = s.files_version.wrapping_add(1);
     // By its name, unless another note has it: then by its path.
@@ -142,10 +172,100 @@ fn extract(s: &mut Session, title: &str, text: &str, a: Pos, b: Pos) -> CmdResul
         ExtractLeaves::Embed => format!("!{link}"),
         ExtractLeaves::Nothing => String::new(),
     };
-    let at = s.tab.doc.delete_range(a, b)?;
-    let to = s.tab.doc.insert_text(at, &link)?;
-    s.tab.sel = crate::Selection::caret(to);
-    Ok(json!({"extractedTo": path, "note": note.as_str(), "link": link}))
+    Ok((note, link))
+}
+
+/// Split by Heading: each heading of the level becomes a note of its own in the open note's
+/// folder, named after it, holding the text under it (deeper headings with it), and a link
+/// (or the note embedded, or nothing: Composer Options) takes its place. The text before the
+/// first such heading, and a higher heading, stay. One undo step puts the note back; the new
+/// notes stay.
+fn split_by_headings(s: &mut Session, v: Split) -> CmdResult {
+    let source = open_note(s).ok_or_else(|| CmdError::Disabled("open a note of the vault first".into()))?;
+    let level = v.level.unwrap_or(s.options.split_level);
+    if !(1..=6).contains(&level) {
+        return Err(CmdError::Params("`level` is a heading's level, 1 to 6".into()));
+    }
+    let parts = parts_at(&s.tab.doc, level);
+    if parts.is_empty() {
+        return Err(CmdError::Disabled(format!("the note has no heading of level {level}")));
+    }
+    if let Some((lines, _)) = parts.iter().find(|(_, title)| title.is_empty()) {
+        let line = lines.start.saturating_add(1);
+        return Err(CmdError::Params(format!("the heading on line {line} has no text to name a note")));
+    }
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let dir = root.join(source.as_str()).parent().map_or_else(|| root.clone(), Path::to_path_buf);
+    let mut paths: Vec<PathBuf> = Vec::with_capacity(parts.len());
+    for (_, title) in &parts {
+        let path = free_name_besides(&dir, title, &paths);
+        paths.push(path);
+    }
+    let names: Vec<String> = paths.iter().filter_map(|p| crate::io::vault_relative(&root, p)).collect();
+    if v.dry_run == Some(true) {
+        return Ok(json!({"level": level, "notes": names}));
+    }
+    let from = source.note_name().to_string();
+    let mut leaves = Vec::with_capacity(parts.len());
+    for ((lines, _), path) in parts.iter().zip(&paths) {
+        let body: Vec<&str> =
+            lines.clone().skip(1).filter_map(|i| s.tab.doc.block(i)).map(|b| b.text.as_str()).collect();
+        let body = body.join("\n").trim_matches('\n').to_string();
+        let title = path.file_stem().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let text = composed(s, &body, &from, &title)?;
+        leaves.push(write_note(s, path, &text)?.1);
+    }
+    // From the last part up: the lines before keep their places.
+    for ((lines, _), leave) in parts.iter().zip(&leaves).rev() {
+        replace_lines(&mut s.tab.doc, lines.clone(), leave)?;
+    }
+    let first = parts.first().map_or(0, |(lines, _)| lines.start);
+    s.tab.sel = crate::Selection::caret(s.tab.doc.clamp(Pos::new(first, 0)));
+    Ok(json!({"level": level, "notes": names, "links": leaves}))
+}
+
+/// The parts of `doc` under its headings of `level`: each one's lines (its heading first, to
+/// the next heading as high) and the name of a note it makes.
+fn parts_at(doc: &Document, level: usize) -> Vec<(Range<usize>, String)> {
+    let level = u8::try_from(level).unwrap_or(u8::MAX);
+    doc.blocks
+        .iter()
+        .enumerate()
+        .filter(|(_, b)| b.kind.heading_level() == Some(level))
+        .map(|(i, b)| {
+            let lines = crate::cmd::anchors::heading_section(doc, i);
+            (lines, note_name_from(&crate::cmd::document::heading_text(b)))
+        })
+        .collect()
+}
+
+/// A free name for a note `stem` in `dir`: neither a file there nor one of `taken` (the notes
+/// a split makes before it), with a number when it is.
+fn free_name_besides(dir: &Path, stem: &str, taken: &[PathBuf]) -> PathBuf {
+    let free = |p: &PathBuf| !crate::fsys::exists(p) && !taken.contains(p);
+    let first = dir.join(format!("{stem}.md"));
+    if free(&first) {
+        return first;
+    }
+    (1..10_000u32).map(|n| dir.join(format!("{stem} {n}.md"))).find(free).unwrap_or(first)
+}
+
+/// Lines `lines` of `doc` give way to `leave` (a link, an embed), the blank lines that end them
+/// kept; to nothing, their own line goes too.
+fn replace_lines(doc: &mut Document, lines: Range<usize>, leave: &str) -> Result<(), CmdError> {
+    let start = lines.start;
+    let last = lines.clone().rev().find(|i| doc.block(*i).is_some_and(|b| !b.text.trim().is_empty())).unwrap_or(start);
+    let end = Pos::new(last, doc.block(last).map_or(0, |b| b.text.len()));
+    let at = doc.delete_range(Pos::new(start, 0), end)?;
+    if !leave.is_empty() {
+        doc.insert_text(at, leave)?;
+    } else if start.saturating_add(1) < doc.blocks.len() {
+        doc.delete_range(Pos::new(start, 0), Pos::new(start.saturating_add(1), 0))?;
+    } else if let Some(before) = start.checked_sub(1) {
+        let end_of = doc.block(before).map_or(0, |b| b.text.len());
+        doc.delete_range(Pos::new(before, end_of), Pos::new(start, 0))?;
+    }
+    Ok(())
 }
 
 /// The open note, as a note of the vault.
@@ -276,12 +396,18 @@ fn set_options(s: &mut Session, v: ComposerOptions) -> CmdResult {
     if let Some(confirm) = v.confirm_merge {
         s.options.confirm_merge = confirm;
     }
+    if let Some(level) = v.split_level {
+        if !(1..=6).contains(&level) {
+            return Err(CmdError::Params("`splitLevel` is a heading's level, 1 to 6".into()));
+        }
+        s.options.split_level = level;
+    }
     if let Some(template) = v.template {
         s.options.composer_template = template.trim().trim_matches('/').to_string();
     }
     let report = s.options.save(&s.access, s.settings_dir().as_deref());
     Ok(
-        json!({"mergeAt": s.options.merge_at.as_str(), "afterExtract": s.options.extract_leaves.as_str(), "template": s.options.composer_template, "confirmMerge": s.options.confirm_merge, "settings": report}),
+        json!({"mergeAt": s.options.merge_at.as_str(), "afterExtract": s.options.extract_leaves.as_str(), "template": s.options.composer_template, "confirmMerge": s.options.confirm_merge, "splitLevel": s.options.split_level, "settings": report}),
     )
 }
 

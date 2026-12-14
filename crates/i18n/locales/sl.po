@@ -6266,3 +6266,39 @@ msgstr "Brez"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Številke strani"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Razdeli zapisek po naslovih"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Raven naslovov za razdelitev"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Pri razdelitvi zapiska po naslovih postane vsak naslov te ravni samostojen zapisek"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Razdeli zapisek"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Razdelim »{from}« na te zapiske v njegovi mapi?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Razdeli"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Široke tabele"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Široke tabele"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tabela, širša od berljive vrstice, zavzame prostor, ki ga potrebuje, do širine podokna"

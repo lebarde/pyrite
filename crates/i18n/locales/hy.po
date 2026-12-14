@@ -6248,3 +6248,39 @@ msgstr "Առանց լուսանցքի"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Էջահամարներ"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Բաժանել նշումը ըստ վերնագրերի"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Բաժանման վերնագրի մակարդակ"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Նշումը ըստ վերնագրերի բաժանելիս այս մակարդակի յուրաքանչյուր վերնագիր դառնում է նշում"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Բաժանել նշումը"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Բաժանե՞լ «{from}»-ը այս նշումների՝ իր թղթապանակում"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Բաժանել"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Լայն աղյուսակներ"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Լայն աղյուսակներ"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Ընթեռնելի տողից լայն աղյուսակը զբաղեցնում է իրեն անհրաժեշտ տեղը՝ մինչև վահանակի լայնությունը"

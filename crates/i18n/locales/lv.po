@@ -6257,3 +6257,39 @@ msgstr "Bez piemalēm"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Lappušu numuri"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Sadalīt piezīmi pēc virsrakstiem"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Sadalīšanas virsraksta līmenis"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Sadalot piezīmi pēc virsrakstiem, katrs šī līmeņa virsraksts kļūst par atsevišķu piezīmi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Sadalīt piezīmi"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Sadalīt “{from}” šajās piezīmēs tās mapē?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Sadalīt"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Platas tabulas"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Platas tabulas"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tabula, kas ir platāka par lasāmo rindu, aizņem vajadzīgo vietu līdz rūts platumam"

@@ -175,6 +175,11 @@ pub struct App {
     confirm_merge: Option<String>,
     /// The merge confirmed: the next `file.merge` runs without asking.
     merge_confirmed: bool,
+    /// A split waiting for the user to confirm it (Split Note by Headings): what it was asked
+    /// with, and the notes it will make.
+    confirm_split: Option<(Value, Vec<String>)>,
+    /// The split confirmed: the next `file.splitByHeadings` runs without asking.
+    split_confirmed: bool,
     /// A replace across the vault waiting for the user to confirm it.
     confirm_replace: Option<dialogs::ReplacePlan>,
     /// What a command's answer left to decide, being asked.
@@ -391,6 +396,8 @@ impl App {
             row_move: None,
             started: false,
             merge_confirmed: false,
+            confirm_split: None,
+            split_confirmed: false,
             question: None,
             rename: None,
             picker: None,
@@ -619,6 +626,20 @@ impl App {
             && !std::mem::take(&mut self.merge_confirmed)
         {
             self.confirm_merge = Some(into.to_string());
+            return Ok(Value::Null);
+        }
+        // A note split by its headings asks first, the notes it will make shown (owner's
+        // request, 2026-12-14).
+        if id == "file.splitByHeadings" && params.get("dryRun").is_none() && !std::mem::take(&mut self.split_confirmed)
+        {
+            let mut dry = params.as_object().cloned().unwrap_or_default();
+            dry.insert("dryRun".into(), json!(true));
+            let found = self.session.run(id, &Value::Object(dry))?;
+            let notes = found
+                .get("notes")
+                .and_then(Value::as_array)
+                .map_or_else(Vec::new, |n| n.iter().filter_map(Value::as_str).map(str::to_string).collect());
+            self.confirm_split = Some((params, notes));
             return Ok(Value::Null);
         }
         let before = self.session.tab.dirty;

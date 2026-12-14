@@ -6248,3 +6248,39 @@ msgstr "Engar"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Blaðsíðutöl"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Skipta minnispunkti eftir fyrirsögnum"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Fyrirsagnastig til að skipta við"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Þegar minnispunkti er skipt eftir fyrirsögnum verður hver fyrirsögn á þessu stigi að minnispunkti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Skipta minnispunkti"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Skipta „{from}“ í þessa minnispunkta, í möppu hans?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Skipta"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Breiðar töflur"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Breiðar töflur"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Tafla sem er breiðari en læsilega línan tekur það pláss sem hún þarf, upp að breidd svæðisins"

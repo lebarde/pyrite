@@ -219,6 +219,9 @@ pub fn specs() -> Vec<CommandSpec> {
         editor_toggle("editor.setReadableLength", "Readable Line Length", |s, v| {
             toggled(s, v, "readableLength", |o| &mut o.readable_length)
         }),
+        editor_toggle("editor.setWideTables", "Wide Tables", |s, v| {
+            toggled(s, v, "wideTables", |o| &mut o.wide_tables)
+        }),
         editor_toggle("editor.setLineNumbers", "Show Line Numbers", |s, v| {
             toggled(s, v, "lineNumbers", |o| &mut o.line_numbers)
         }),

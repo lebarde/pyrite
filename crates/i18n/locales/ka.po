@@ -6245,3 +6245,39 @@ msgstr "გარეშე"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "გვერდების ნომრები"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "ჩანაწერის დაყოფა სათაურების მიხედვით"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "დაყოფის სათაურის დონე"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "ჩანაწერის სათაურებით დაყოფისას ამ დონის ყოველი სათაური ცალკე ჩანაწერი ხდება"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "ჩანაწერის დაყოფა"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "დაიყოს „{from}“ ამ ჩანაწერებად, მის საქაღალდეში?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "დაყოფა"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "ფართო ცხრილები"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "ფართო ცხრილები"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "წასაკითხ სტრიქონზე ფართო ცხრილი იკავებს საჭირო ადგილს, პანელის სიგანემდე"

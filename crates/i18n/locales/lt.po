@@ -6258,3 +6258,39 @@ msgstr "Be paraščių"
 #: crates/ui/src/export_pdf.rs
 msgid "Page numbers"
 msgstr "Puslapių numeriai"
+
+#: label file.splitByHeadings
+msgid "Split Note by Headings"
+msgstr "Skaidyti užrašą pagal antraštes"
+
+#: crates/ui
+msgid "Heading level to split at"
+msgstr "Skaidymo antraštės lygis"
+
+#: crates/ui
+msgid "Split Note by Headings makes a note of each heading of this level"
+msgstr "Skaidant užrašą pagal antraštes, kiekviena šio lygio antraštė tampa atskiru užrašu"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split note"
+msgstr "Skaidyti užrašą"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split “{from}” into these notes, in its folder?"
+msgstr "Suskaidyti „{from}“ į šiuos užrašus jo aplanke?"
+
+#: crates/ui/src/dialogs.rs
+msgid "Split"
+msgstr "Skaidyti"
+
+#: label editor.setWideTables
+msgid "Wide Tables"
+msgstr "Plačios lentelės"
+
+#: crates/ui
+msgid "Wide tables"
+msgstr "Plačios lentelės"
+
+#: crates/ui
+msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
+msgstr "Lentelė, platesnė už skaitomą eilutę, užima reikiamą vietą, iki srities pločio"

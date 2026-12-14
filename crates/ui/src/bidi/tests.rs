@@ -89,8 +89,8 @@ fn arabic_letters_are_joined_and_placed_from_the_right() {
     // its glyph between two letters).
     assert!(x[0] > x[1] && x[1] >= x[2] && x[2] >= x[3] && x[3] > x[5], "{x:?}");
     // Caret: before the first letter, at the right; at the end, at the left.
-    let first = caret_rect(g, Some(&Bidi::from(&s)), 0).left();
-    let last = caret_rect(g, Some(&Bidi::from(&s)), n).left();
+    let first = caret_rect(g, Some(&Bidi::from(&s)), 0, false).left();
+    let last = caret_rect(g, Some(&Bidi::from(&s)), n, false).left();
     assert!(first > last && first > x[0], "{first} {last}");
 }
 
@@ -104,7 +104,7 @@ fn a_click_puts_the_caret_by_the_side_it_lands_on() {
     assert_eq!(hit(g, Some(&b), pos2(0.0, y)), 5, "the left: the end");
     // Each caret position is found again by a click on it.
     for c in 0..=5 {
-        let r = caret_rect(g, Some(&b), c);
+        let r = caret_rect(g, Some(&b), c, false);
         assert_eq!(hit(g, Some(&b), r.center()), c);
     }
 }

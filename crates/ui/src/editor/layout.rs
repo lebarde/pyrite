@@ -270,8 +270,15 @@ impl Line {
 
     /// The caret rectangle (zero width) of a source offset, on screen.
     pub(super) fn caret_rect(&self, text: &str, off: usize) -> Rect {
+        self.caret_rect_ahead(text, off, false)
+    }
+
+    /// The same, `ahead`: where a line wraps, at the start of the row after rather than the
+    /// end of the row before (the same place in the text).
+    pub(super) fn caret_rect_ahead(&self, text: &str, off: usize, ahead: bool) -> Rect {
         let c = self.cursor_of(text, off);
-        crate::bidi::caret_rect(&self.layout.galley, self.layout.bidi.as_deref(), c).translate(self.origin.to_vec2())
+        crate::bidi::caret_rect(&self.layout.galley, self.layout.bidi.as_deref(), c, ahead)
+            .translate(self.origin.to_vec2())
     }
 
     /// The galley character before which a click at screen point `p` puts the caret.

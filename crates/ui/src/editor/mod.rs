@@ -224,6 +224,9 @@ pub struct Editor {
     pub lines: Vec<Line>,
     /// The x the caret keeps while moving up and down (screen coordinates).
     goal_x: Option<f32>,
+    /// Where Up or Down put the caret at the start of a row the line wraps to: it shows there,
+    /// not at the end of the row before (the same place in the text). Only while it stays.
+    ahead: Option<Pos>,
     /// The note's properties being edited on top of it.
     properties: crate::props::Editing,
     /// The height they took at the last frame.
@@ -392,6 +395,7 @@ impl Editor {
 
     pub fn reset_goal(&mut self) {
         self.goal_x = None;
+        self.ahead = None;
     }
 
     /// Where a block's checkbox is drawn (tests click it).
@@ -411,7 +415,7 @@ impl Editor {
     /// Where the caret at `p` is drawn on screen (tests).
     pub fn caret_on_screen(&self, doc: &Document, p: Pos) -> Option<Rect> {
         let line = self.lines.iter().find(|l| l.block == p.block)?;
-        let r = line.caret_rect(doc.block(p.block).map_or("", |b| b.text.as_str()), p.off);
+        let r = line.caret_rect_ahead(doc.block(p.block).map_or("", |b| b.text.as_str()), p.off, self.ahead == Some(p));
         Some(r.translate(line.origin.to_vec2()))
     }
 
@@ -612,6 +616,7 @@ impl Editor {
         self.content_h = scroll.content_size.y;
         if asked.is_some() {
             self.goal_x = None;
+            self.ahead = None;
         }
         asked
     }
@@ -1134,11 +1139,12 @@ impl Editor {
     /// Where the rows on screen below and above `at` begin, at its column (a keymap's `gj`
     /// and `gk`): what Down and Up do, without changing the column they keep.
     pub fn rows_around(&mut self, doc: &Document, at: Pos) -> (Option<Pos>, Option<Pos>) {
-        let kept = self.goal_x.take();
+        let (kept, ahead) = (self.goal_x.take(), self.ahead);
         let down = self.vertical(doc, at, true, false);
         self.goal_x = None;
+        self.ahead = ahead;
         let up = self.vertical(doc, at, false, false);
-        self.goal_x = kept;
+        (self.goal_x, self.ahead) = (kept, ahead);
         (down, up)
     }
 
@@ -1155,7 +1161,7 @@ impl Editor {
         let Some(line) = lines.iter().find(|l| l.block == focus.block) else { return };
         let caret_width = editor_style.var_length("--caret-width").unwrap_or(2.0).clamp(1.0, 8.0);
         let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
-        let r = line.caret_rect(text, focus.off);
+        let r = line.caret_rect_ahead(text, focus.off, self.ahead == Some(focus));
         self.row_h = r.height();
         let ls = &line.layout.style;
         if self.block_caret && view.sel.is_collapsed() {
@@ -1558,7 +1564,7 @@ impl Editor {
         let li = self.lines.iter().position(|l| l.block == from.block)?;
         let line = self.lines.get(li)?;
         let text = doc.block(from.block).map_or("", |b| b.text.as_str());
-        let caret = line.caret_rect(text, from.off);
+        let caret = line.caret_rect_ahead(text, from.off, self.ahead == Some(from));
         let x = *self.goal_x.get_or_insert(caret.left());
         let step = if page { (self.viewport_h - 40.0).max(40.0) } else { caret.height().max(1.0) * 0.5 + 2.0 };
         // A point just past the caret's row, then the row there.
@@ -1607,7 +1613,18 @@ impl Editor {
         if y > last.rect().bottom() && ends {
             return Some(doc.end());
         }
-        hit_lines(&self.lines, doc, pos2(x, y))
+        let to = hit_lines(&self.lines, doc, pos2(x, y))?;
+        self.ahead = self.shows_ahead(doc, to, y).then_some(to);
+        Some(to)
+    }
+
+    /// Whether `to`, where a move to the row at `y` went, is the start of that row, and the end
+    /// of the row before in the text (where a line wraps): the caret shows on the row at `y`.
+    fn shows_ahead(&self, doc: &Document, to: Pos, y: f32) -> bool {
+        let Some(line) = self.lines.iter().find(|l| l.block == to.block) else { return false };
+        let text = doc.block(to.block).map_or("", |b| b.text.as_str());
+        let (ahead, behind) = (line.caret_rect_ahead(text, to.off, true), line.caret_rect(text, to.off));
+        ahead.top() != behind.top() && ahead.y_range().contains(y)
     }
 
     /// The row on screen the caret at `at` is on, as where it starts and ends in its line

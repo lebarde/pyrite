@@ -180,9 +180,9 @@ impl Bidi {
 /// In a line laid out by [`lay_out`] (`bidi`): at the side of the character after it where
 /// its writing starts (a right-to-left one's right), past a row's end at the end of its last
 /// character. Else where egui puts it.
-pub(crate) fn caret_rect(galley: &Galley, bidi: Option<&Bidi>, c: usize) -> Rect {
+pub(crate) fn caret_rect(galley: &Galley, bidi: Option<&Bidi>, c: usize, ahead: bool) -> Rect {
     let Some((bidi, (start, row))) = bidi.zip(caret_row(galley, c)) else {
-        return galley.pos_from_cursor(CCursor::new(c));
+        return galley.pos_from_cursor(CCursor { index: c.into(), prefer_next_row: ahead });
     };
     let glyphs = &row.row.glyphs;
     let k = c.saturating_sub(start);

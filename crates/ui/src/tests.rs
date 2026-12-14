@@ -7995,3 +7995,31 @@ fn the_window_in_french_lacks_no_translation() {
     let _ = std::fs::remove_dir_all(&dir);
     assert!(missed.is_empty(), "{} texts without a French translation: {missed:#?}", missed.len());
 }
+
+/// Down from a row's start goes down a row each time, the caret shown at the start of the row
+/// it reaches (owner's bug, 2026-11-13 « fins de ligne »: in a long paragraph the caret went
+/// to the end of the row above, the same place in the text, and Down then stayed there).
+#[test]
+fn down_from_a_rows_start_goes_down_every_row() {
+    let para = "Une phrase assez longue pour que le paragraphe passe à la ligne plusieurs fois. ".repeat(12);
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(&format!("{para}\n\nfin")).unwrap());
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let shown = |h: &Harness<'static, App>| {
+        let st = h.state();
+        st.editor.caret_on_screen(&st.session.tab.doc, st.session.tab.sel.focus).expect("the caret")
+    };
+    let rows = h.state().editor.line_frame(0).map(|r| r.height()).expect("the paragraph") / shown(&h).height();
+    assert!(rows > 9.0, "the paragraph wraps: {rows} rows");
+    let mut last = shown(&h);
+    // Rows in view, the view not scrolled.
+    for k in 1..=8 {
+        h.key_press(Key::ArrowDown);
+        h.run();
+        let now = shown(&h);
+        assert!(now.top() > last.top() + 1.0, "Down {k}: the caret stays at {now:?}, from {last:?}");
+        assert!((now.left() - last.left()).abs() < 1.0, "Down {k}: at the row's start, {now:?} under {last:?}");
+        last = now;
+    }
+}

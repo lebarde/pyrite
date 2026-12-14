@@ -66,7 +66,7 @@ impl Frame {
         }
         let (p, s) = (range.primary.index.0, range.secondary.index.0);
         let (a, b) = (p.min(s), p.max(s));
-        self.caret = Some(super::caret_rect(galley, Some(bidi), range.primary.index.0).translate(pos.to_vec2()));
+        self.caret = Some(super::caret_rect(galley, Some(bidi), range.primary.index.0, false).translate(pos.to_vec2()));
         let anchor = self.last.as_ref().filter(|f| f.id == id).and_then(|f| f.anchor);
         self.found = Some(Field { id, galley: Arc::clone(galley), pos, bidi: Arc::clone(bidi), anchor });
         if a == b {

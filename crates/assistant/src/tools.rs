@@ -70,7 +70,7 @@ fn list_notes(s: &mut Session, _: &Value) -> Result<String, String> {
 /// for JSON cut short would be read as nothing.
 fn search(s: &mut Session, p: &Value) -> Result<String, String> {
     let params = json!({"query": text(p, "query")?, "limit": MAX_FOUND});
-    let found = s.run("search.global", &params).map_err(|e| e.to_string())?;
+    let found = command(s, "search.global", &params)?;
     let notes = found.get("results").and_then(Value::as_array).map_or(&[][..], Vec::as_slice);
     let mut results: Vec<Value> = notes.iter().map(note_found).collect();
     let mut truncated = found.get("truncated").and_then(Value::as_bool).unwrap_or(false);
@@ -120,7 +120,7 @@ fn read_note(s: &mut Session, p: &Value) -> Result<String, String> {
             o.insert(bound.into(), json!(n));
         }
     }
-    let read = s.run("note.read", &params).map_err(|e| e.to_string())?;
+    let read = command(s, "note.read", &params)?;
     let from = read.get("from").and_then(Value::as_u64).unwrap_or(1);
     let total = read.get("total").and_then(Value::as_u64).unwrap_or(0);
     let lines = read.get("text").and_then(Value::as_str).unwrap_or_default();
@@ -139,8 +139,18 @@ fn read_note(s: &mut Session, p: &Value) -> Result<String, String> {
 }
 
 fn links(s: &mut Session, p: &Value) -> Result<String, String> {
-    let found = s.run("note.links", &json!({"path": text(p, "path")?})).map_err(|e| e.to_string())?;
+    let found = command(s, "note.links", &json!({"path": text(p, "path")?}))?;
     Ok(cut(&found.to_string()))
+}
+
+/// A command for the model. Its error goes back to the model as the tool's answer, and the status
+/// bar keeps what it showed: there it would read as the person's own mistake.
+fn command(s: &mut Session, id: &str, params: &Value) -> Result<Value, String> {
+    let status = s.status.clone();
+    s.run(id, params).map_err(|e| {
+        s.status = status;
+        e.to_string()
+    })
 }
 
 fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {

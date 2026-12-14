@@ -87,12 +87,14 @@ fn a_long_note_is_cut_and_says_so() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// Only the vault's notes, and the person's tab stays as it is.
+/// Only the vault's notes, and the person's tab stays as it is. A call that fails answers the
+/// model and leaves the status bar alone: there it would read as the person's own mistake.
 #[test]
 fn it_reads_nothing_else_and_moves_nothing() {
     let (dir, mut s) = vault("nothing");
     s.run("file.open", &json!({"path": "Choir/Spring.md"})).unwrap();
-    let before = (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace);
+    s.status = "what the person last did".into();
+    let before = (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace, s.status.clone());
     for path in ["../secret.md", "/etc/passwd", "Choir/../../secret.md", "nothing.md", "", ".pyrite/app.json"] {
         let outcomes = run(&mut s, vec![read(path)]);
         assert!(matches!(outcomes[..], [Outcome::Failed(_)]), "{path}: {outcomes:?}");
@@ -102,7 +104,7 @@ fn it_reads_nothing_else_and_moves_nothing() {
             run(&mut s, vec![calls(tool, junk.clone())]);
         }
     }
-    assert_eq!(before, (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace));
+    assert_eq!(before, (s.tab.path.clone(), s.tab.sel, s.tab.doc.plain_text(), s.workspace, s.status.clone()));
     std::fs::remove_dir_all(dir).unwrap();
 }
 

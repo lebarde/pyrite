@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | The chat: a tool call of the model's that fails (a base read as a note, a search with nothing to look for) answers the model and leaves the status bar alone, where it read as the person's own mistake |
 | 2026-12-14 | The graph: a drag that starts on a dot moves that dot (owner's bug). It used to pan the whole graph unless the hand was slow: a drag is recognised only once the pointer has moved a few points, often off a small dot by then, and the dot was looked for there rather than where the button went down |
 | 2026-12-14 | Dark by default, with a warm accent (owner's choice, to set Pyrite apart): a vault that never chose a scheme opens dark, and the default theme's accent is a yellow-orange taken from the pyrite stone, in place of the green (a deeper ochre in the light scheme, so links stay readable). The web page is dark while it loads. A vault that chose a scheme keeps it |
 | 2026-12-14 | The README rewritten for publication (owner's request): what Pyrite is at a glance, a tour in screenshots of a demo vault of our own text (Live Preview, Bases, Canvas, maths, Mermaid, the graph, the commands, several cursors, the themes), the chat answering from the notes with a local model, the measurements beside Obsidian, each platform's state. The images are in `docs/images/`, each listed in ATTRIBUTION.md |

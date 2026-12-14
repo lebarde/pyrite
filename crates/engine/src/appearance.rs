@@ -58,7 +58,7 @@ impl Sheet {
 crate::choice! {
     /// How the colour scheme is chosen: always light, always dark, or as the system is (Zed's
     /// model: a scheme, and a theme for each).
-    pub enum SchemeMode default Light {
+    pub enum SchemeMode default Dark {
         Light = "light",
         Dark = "dark",
         /// as the system is
@@ -361,9 +361,9 @@ pub struct Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         let mut a = Appearance {
-            scheme_mode: SchemeMode::Light,
+            scheme_mode: SchemeMode::Dark,
             system_scheme: Scheme::Light,
-            scheme: Scheme::Light,
+            scheme: Scheme::Dark,
             mode: Mode::LivePreview,
             themes: Themes::default(),
             snippets: Vec::new(),

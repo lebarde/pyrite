@@ -324,9 +324,12 @@ fn the_registry_describes_every_command() {
 fn appearance_themes_snippets_and_inspection() {
     let mut s = session();
     let accent = |s: &mut Session| s.run("appearance.inspect", &json!({"path": "editor a"})).unwrap()["color"].clone();
-    assert_eq!(accent(&mut s), json!("#2f6f5e"));
+    // Dark by default, a warm accent in each scheme.
+    assert_eq!(accent(&mut s), json!("#f0a43c"));
+    s.run("appearance.setScheme", &json!({"scheme": "light"})).unwrap();
+    assert_eq!(accent(&mut s), json!("#9c5a0c"));
     s.run("appearance.setScheme", &json!({"scheme": "dark"})).unwrap();
-    assert_eq!(accent(&mut s), json!("#6fc2a8"));
+    assert_eq!(accent(&mut s), json!("#f0a43c"));
 
     // A theme overrides the variables; a snippet comes after the theme.
     let r = s
@@ -338,7 +341,7 @@ fn appearance_themes_snippets_and_inspection() {
     assert_eq!(accent(&mut s), json!("#0000ff"));
     s.run("appearance.removeSnippet", &json!({"name": "blue-links"})).unwrap();
     s.run("appearance.setTheme", &json!({})).unwrap();
-    assert_eq!(accent(&mut s), json!("#6fc2a8"));
+    assert_eq!(accent(&mut s), json!("#f0a43c"));
 
     let check = s.run("appearance.checkTheme", &json!({"css": "h1 { colour: red }\np[x] {}"})).unwrap();
     assert_eq!(check["ok"], json!(false));
@@ -361,8 +364,8 @@ fn theme_settings_override_every_theme() {
     .unwrap();
     s.run("appearance.setAccentColor", &json!({"color": "rebeccapurple"})).unwrap();
     assert_eq!(inspect(&mut s, "editor a")["color"], json!("#663399"));
-    // The selection is mixed from the accent: it changes too.
-    assert_eq!(inspect(&mut s, "editor p ::selection")["background"], json!("#6633993d"));
+    // The selection is mixed from the accent: it changes too (30 % in the dark scheme).
+    assert_eq!(inspect(&mut s, "editor p ::selection")["background"], json!("#6633994d"));
     s.run("appearance.setFontSize", &json!({"size": 20})).unwrap();
     s.run("appearance.setFont", &json!({"role": "text", "family": "Liberation Serif"})).unwrap();
     let p = inspect(&mut s, "editor > p");
@@ -381,12 +384,12 @@ fn theme_settings_override_every_theme() {
     assert_eq!(s.appearance.settings.fonts(crate::appearance::FontRole::Text), ["Charter", "Liberation Serif"]);
     let vars =
         s.run("appearance.inspect", &json!({"path": "editor", "vars": ["--selection", "--radius", "--nope"]})).unwrap();
-    assert_eq!(vars["vars"], json!({"--selection": "#6633993d", "--radius": "4px", "--nope": null}));
+    assert_eq!(vars["vars"], json!({"--selection": "#6633994d", "--radius": "4px", "--nope": null}));
     // Back to the theme's own values.
     s.run("appearance.setAccentColor", &json!({})).unwrap();
     s.run("appearance.setFont", &json!({"role": "text"})).unwrap();
     s.run("appearance.setFontSize", &json!({})).unwrap();
-    assert_eq!(inspect(&mut s, "editor a")["color"], json!("#2f6f5e"));
+    assert_eq!(inspect(&mut s, "editor a")["color"], json!("#f0a43c"));
     assert_eq!(inspect(&mut s, "editor > p")["font_size"], json!(16.0));
     // A step goes one pixel from the size shown (the theme's own when none is set), within bounds.
     let r = s.run("appearance.stepFontSize", &json!({"step": "larger"})).unwrap();

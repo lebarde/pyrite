@@ -2221,7 +2221,8 @@ fn the_palette_moves_with_arrows_and_runs_with_enter() {
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().palette.is_none());
-    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Dark);
+    // The toggle leaves the default dark scheme.
+    assert_eq!(h.state().session.appearance.scheme(), pyrite_engine::style::Scheme::Light);
 }
 
 /// A command with required parameters asks for them instead of running with none.

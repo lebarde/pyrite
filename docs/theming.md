@@ -143,7 +143,7 @@ and the links with it.
 
 ## A scheme, and a theme for each
 
-The colour scheme is light, dark, or the system's (`appearance.setScheme {"scheme": "system"}`: the window tells the session what the system uses, `appearance.setSystemScheme`, and the scheme follows it as it changes). Each scheme has its own theme, as in Zed (owner's choice, 2026-11-04): Settings › Appearance has a *Light theme* and a *Dark theme*, so switching scheme always shows something made for it, and a theme never has to be written for both.
+The colour scheme is light, dark, or the system's (`appearance.setScheme {"scheme": "system"}`: the window tells the session what the system uses, `appearance.setSystemScheme`, and the scheme follows it as it changes). A vault that never chose one is dark (owner's choice, 2026-12-14), and the default theme's accent is warm, a yellow-orange taken from the pyrite stone (`#f0a43c` in the dark scheme, a deeper ochre, `#9c5a0c`, in the light one, dark enough for links on its paper). Each scheme has its own theme, as in Zed (owner's choice, 2026-11-04): Settings › Appearance has a *Light theme* and a *Dark theme*, so switching scheme always shows something made for it, and a theme never has to be written for both.
 
 A theme says which schemes it is made for by its rules (`Stylesheet::variants`): a rule is for one scheme when it is in `@media (prefers-color-scheme: …)` or when every selector asks for the scheme's class (`.theme-dark …`); any other rule (`:root { … }`, `editor h1 { … }`) is for both. So a theme written for Obsidian's two schemes (`.theme-light` and `.theme-dark`, or `:root` and `.theme-dark`) is one theme for both, and a theme of `.theme-dark` rules only is a dark theme.
 

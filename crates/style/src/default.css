@@ -47,7 +47,7 @@
 
 :root {
   /* Palette */
-  --accent: #2f6f5e;
+  --accent: #9c5a0c;
   --background: #f4f3ef;
   --background-secondary: #e8e6e0;
   --text: #1f1e1c;
@@ -157,13 +157,13 @@
 }
 
 .theme-dark {
-  --accent: #6fc2a8;
+  --accent: #f0a43c;
   --background: #1e1f21;
   --background-secondary: #26272a;
   --text: #e6e4df;
   --text-muted: #a09d96;
   --text-faint: #6f6c66;
-  --text-on-accent: #10201b;
+  --text-on-accent: #2a1c08;
   --text-error: #e3796d;
   --background-hover: color-mix(in srgb, var(--text) 9%, transparent);
   --selection: color-mix(in srgb, var(--accent) 30%, transparent);

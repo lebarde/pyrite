@@ -569,14 +569,7 @@ impl Editor {
                 if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
                     paint_box(ui.painter(), r, rs);
                 }
-                let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
-                let found = look.style(&[EDITOR, Node::with("span", &["search-match"])]);
-                let marks = Marks {
-                    misspelled: tint(misspelled.color, &misspelled),
-                    found: tint(found.background, &found),
-                    highlighted: &|text| pyrite_engine::keymap::highlighted(s, text),
-                };
-                self.paint(ui, &lines, view, &editor_style, marks, &s.sound);
+                self.paint_marked(ui, look, s, &lines, view, &editor_style);
                 // A picture's corner, over the text's area (it gets its drag first) and over the
                 // picture.
                 if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
@@ -589,17 +582,7 @@ impl Editor {
                 if let (Some(style), Some(font)) = (&numbers, number_font) {
                     paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
                 }
-                if view.active
-                    && !view.preview
-                    && let Some(a) = fold_arrows(ui, look, s, &lines, view)
-                {
-                    asked = Some(a);
-                }
-                // A table's `+` under it and at its right (Live Preview, the pointer over it).
-                if view.active
-                    && mode == Mode::LivePreview
-                    && let Some(a) = table_handles(ui, look, &st, &lines, view)
-                {
+                if let Some(a) = handles(ui, look, s, &st, &lines, view, mode) {
                     asked = Some(a);
                 }
                 if mode != Mode::Reading && view.active {
@@ -630,6 +613,27 @@ impl Editor {
             self.goal_x = None;
         }
         asked
+    }
+
+    /// Paint the placed lines ([`Editor::paint`]) with what is marked over their text: the
+    /// misspelled words' wavy line, a search's matches (Vim's).
+    fn paint_marked(
+        &self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        lines: &[Line],
+        view: View<'_>,
+        editor_style: &ComputedStyle,
+    ) {
+        let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
+        let found = look.style(&[EDITOR, Node::with("span", &["search-match"])]);
+        let marks = Marks {
+            misspelled: tint(misspelled.color, &misspelled),
+            found: tint(found.background, &found),
+            highlighted: &|text| pyrite_engine::keymap::highlighted(s, text),
+        };
+        self.paint(ui, lines, view, editor_style, marks, &s.sound);
     }
 
     /// The properties over the note's first line, in `room`: their height, when it changed,
@@ -1626,6 +1630,25 @@ fn table_way(doc: &Document, t: &table::Table) -> Direction {
     let Some(head) = doc.block(t.blocks.start) else { return Direction::Ltr };
     let first = table::cells(&head.text).into_iter().next().and_then(|r| head.text.get(r));
     first.and_then(pyrite_engine::model::line::direction).unwrap_or(Direction::Ltr)
+}
+
+/// The handles beside the active note's lines: the fold arrows in the margin, a table's `+`
+/// under it and at its right (Live Preview, the pointer over it). What a click on one asks.
+fn handles(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    st: &Structure,
+    lines: &[Line],
+    view: View<'_>,
+    mode: Mode,
+) -> Option<Action> {
+    if !view.active {
+        return None;
+    }
+    let fold = if view.preview { None } else { fold_arrows(ui, look, s, lines, view) };
+    let table = if mode == Mode::LivePreview { table_handles(ui, look, st, lines, view) } else { None };
+    table.or(fold)
 }
 
 /// What is marked over a note's text, besides the selection: the wavy line's colour under a

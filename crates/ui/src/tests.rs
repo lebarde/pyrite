@@ -5356,6 +5356,29 @@ fn a_line_after_a_right_to_left_one_turns_its_box_but_code_and_tables_have_their
     assert!(head.len() == 2 && head[0].left() > head[1].left(), "the first column at the right: {head:?}");
 }
 
+/// #34: a column marked `:--` sets a right-to-left cell at its left (HTML's `text-align:
+/// left`); unmarked, `---`, the cell starts where its text does, at its right.
+#[test]
+fn a_left_aligned_column_keeps_a_right_to_left_cell_at_its_left() {
+    let start_of_cell = |delimiter: &str| {
+        let text = format!("| שלום עולם רב | x |\n|{delimiter}|---|\n| א | ב |");
+        let doc = pyrite_engine::model::Document::from_text(&text).unwrap();
+        let mut h = harness(Session::new(doc));
+        h.run();
+        let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
+        let (cells, _) = ed.table_cells(2).expect("the body row");
+        let column = cells.iter().max_by(|a, b| a.left().total_cmp(&b.left())).copied().unwrap();
+        // The cell's letter: its x against its column (the table goes right to left: the
+        // first column is the one at the right).
+        let x = ed.x_of(doc, 2, 2).unwrap();
+        (x - column.left(), column.right() - x)
+    };
+    let (from_left, _) = start_of_cell(":--");
+    assert!(from_left < 30.0, ":-- at the left: {from_left}");
+    let (_, from_right) = start_of_cell("---");
+    assert!(from_right < 30.0, "--- at the right: {from_right}");
+}
+
 #[test]
 fn a_right_to_left_language_turns_the_window() {
     // Obsidian 1.15.1 in Arabic: the left panel and the ribbon on the right, the tabs from the

@@ -384,3 +384,32 @@ fn right_to_left_paragraphs_and_tables_keep_to_the_right() {
     let paras = paragraphs(&doc, &Options::default(), 11.0);
     assert!(paras.iter().all(|p| p.spans.iter().all(|s| !s.text.contains('\t'))), "no tab printed");
 }
+
+/// #34: a right-to-left cell under `:--` starts at its column's left; under `---` at its right
+/// (where its text starts); under `:-:` in its middle.
+#[test]
+fn a_right_to_left_cells_alignment_is_its_columns() {
+    // The x of each piece of text drawn, in order: the header's, then the body cell's.
+    let xs = |delimiter: &str| -> Vec<f32> {
+        let text = format!("| שלום עולם רב מאוד |\n|{delimiter}|\n| א |");
+        contents(&export(&Document::from_text(&text).unwrap(), &Options::default()).unwrap().0)
+            .lines()
+            .filter(|l| l.ends_with("Tj ET") || l.ends_with("TJ ET"))
+            .filter_map(|l| {
+                let before: Vec<&str> = l.split(" Td").next()?.split(' ').collect();
+                before.get(before.len().checked_sub(2)?)?.parse().ok()
+            })
+            .collect()
+    };
+    let at = |delimiter: &str| {
+        let x = xs(delimiter);
+        let head_left = x.iter().take(x.len() - 1).copied().fold(f32::INFINITY, f32::min);
+        (x.last().copied().unwrap() - head_left, x)
+    };
+    let (left, x) = at(":--");
+    assert!(left.abs() < 1.0, ":-- at the column's left: {x:?}");
+    let (start, x) = at("---");
+    assert!(start > 40.0, "--- where the text starts, at the right: {x:?}");
+    let (centre, x) = at(":-:");
+    assert!(centre > 10.0 && centre < start - 10.0, ":-: in the middle: {x:?}");
+}

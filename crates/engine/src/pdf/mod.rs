@@ -564,11 +564,16 @@ impl Pager {
                             px + fonts.width(sp.font, sp.text.trim_end(), span_size(p, sp))
                         }
                     });
-                    let free = (w - 2.0 * pad_x - used).max(0.0);
+                    // A right-to-left cell's line was set against its right: its text starts
+                    // at `first`.
+                    let first = l.pieces.first().map_or(0.0, |(px, _, _)| *px);
+                    let free = (w - 2.0 * pad_x - (used - first)).max(0.0);
                     let shift = match t.aligns.get(k) {
-                        Some(Align::Center) => free / 2.0,
-                        Some(Align::Right) => free,
-                        _ => 0.0,
+                        Some(Align::Center) => free / 2.0 - first,
+                        Some(Align::Right) => free - first,
+                        Some(Align::Left) => -first,
+                        // Where the text starts: the left, or the right of a right-to-left cell.
+                        Some(Align::Start) | None => 0.0,
                     };
                     let line_top = top - pad_y - li as f32 * line_h;
                     let baseline = line_top - size * ABOVE_BASELINE;

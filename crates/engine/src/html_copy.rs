@@ -295,7 +295,9 @@ impl Writer {
             let align = match aligns.get(k) {
                 Some(Align::Center) => ";text-align:center",
                 Some(Align::Right) => ";text-align:right",
-                Some(Align::Left) | None => ";text-align:left",
+                Some(Align::Left) => ";text-align:left",
+                // No alignment asked: the text's own start (the right, in Arabic or Hebrew).
+                Some(Align::Start) | None => "",
             };
             let _ = write!(self.out, "<{tag} style=\"{CELL_STYLE}{align}\">");
             let cell =

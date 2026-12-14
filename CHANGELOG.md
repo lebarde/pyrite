@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | Tables: a column marked `:--` keeps a right-to-left cell (Arabic, Hebrew) at its left, as HTML's `text-align: left` does. An unmarked column (`---`) starts each cell where its text starts. The editor, the PDF export and copied HTML all follow this. In the PDF, a centred or right-aligned right-to-left cell is also placed correctly now. `document.render` reports `start` for an unmarked column, instead of `left`. |
 | 2026-12-14 | PDF export: a right-to-left paragraph (Arabic, Hebrew) has its indent and its quote bar on the right, and a table whose first header cell goes right to left sets its columns from the right. Fixed: a table cell exactly as wide as its widest word no longer cuts that word through a rounding error, and a nested list item no longer prints its tab as `?`. |
 | 2026-12-14 | A PDF's text can be chosen by dragging over a page, as in Obsidian's PDF view, and copied with Mod+C. A click elsewhere lets it go. On a touch screen, dragging still moves the pages. |
 | 2026-12-14 | Vim: key mappings, as Vim makes them. `:map`, `:noremap`, `:unmap` and `:mapclear` work, alone or with `n`, `v`/`x` or `i` in front, and so do `<Leader>` and `let mapleader`. The mappings in a vault's `.obsidian.vimrc` (the file of Obsidian's Vimrc Support plugin) are read when Vim first takes keys there. In insert mode, `imap jk <Esc>` works from the keyboard. |

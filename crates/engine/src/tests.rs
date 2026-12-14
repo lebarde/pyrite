@@ -468,7 +468,7 @@ fn view_modes_and_rendered_lines() {
     // Tables render as rows with cells; their alignments are listed.
     let mut s = Session::new(pyrite_model::Document::from_text("| A | B |\n|---|--:|\n| 1 | 2 |").unwrap());
     let r = s.run("document.render", &json!({"mode": "reading"})).unwrap();
-    assert_eq!(r["tables"][0]["aligns"], json!(["left", "right"]));
+    assert_eq!(r["tables"][0]["aligns"], json!(["start", "right"]));
     assert_eq!(r["lines"][0]["elem"]["tag"], json!("tr"));
     assert_eq!(r["lines"][2]["shown"], json!("12"));
 

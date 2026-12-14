@@ -15,6 +15,10 @@ pub const MAX_COLUMNS: usize = 64;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Align {
+    /// `---`: no alignment asked; a cell starts where its text does (at the right when it
+    /// goes right to left).
+    Start,
+    /// `:--`: at the left, whichever way the text goes (as HTML's `text-align: left`).
     Left,
     Center,
     Right,
@@ -140,7 +144,8 @@ fn delimiter(text: &str) -> Option<Vec<Align>> {
             Some(match (left, right) {
                 (true, true) => Align::Center,
                 (false, true) => Align::Right,
-                _ => Align::Left,
+                (true, false) => Align::Left,
+                (false, false) => Align::Start,
             })
         })
         .collect()
@@ -265,6 +270,8 @@ mod tests {
         assert_eq!(t.len(), 1);
         assert_eq!(t[0].blocks, 1..5);
         assert_eq!(t[0].aligns, vec![Align::Left, Align::Center, Align::Right]);
+        let plain = tables(&Document::from_text("| A |\n|---|").unwrap_or_default());
+        assert_eq!(plain[0].aligns, vec![Align::Start], "no colon: where the text starts");
         assert_eq!(t[0].role(2), Some(Role::Delimiter));
         assert_eq!(t[0].role(4), Some(Role::Body));
         // A delimiter with a different number of cells is no table.

@@ -779,7 +779,7 @@ impl Run<'_> {
     }
 
     /// Where cell `k`'s text starts in the row: at its column, aligned (a cell going right to
-    /// left at its right, unless its column says otherwise). `None` past the row's cells.
+    /// left at its right, unless its column says otherwise: `:--` is the left). `None` past the row's cells.
     fn text_x(&self, c: &Columns, k: usize) -> Option<f32> {
         let width = *self.own.get(k)?;
         let col_w = c.w.get(k).copied().unwrap_or(width);
@@ -787,6 +787,8 @@ impl Run<'_> {
         let shift = match c.aligns.get(k) {
             Some(table::Align::Center) => free / 2.0,
             Some(table::Align::Right) => free,
+            // `:--` is the left, even for a cell going right to left.
+            Some(table::Align::Left) => 0.0,
             _ if self.cell_rtl.get(k).copied().unwrap_or(false) => free,
             _ => 0.0,
         };

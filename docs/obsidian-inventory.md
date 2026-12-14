@@ -151,7 +151,7 @@ The query language is covered (operators, property searches, regex, `query` bloc
 | Copy the results | done (2026-11-11): the notes found, in the pane's order, as links (written as new links are), paths or names, with their lines if asked | `search.copyResults` | done |
 | Search the selected text | done (2026-11-11): the selection as an exact phrase (Mod+Shift+F also takes the selection, as before) | `search.selection` | done |
 | Recent searches | done (2026-11-11): the last ten, most recent first, kept when Enter is pressed or a result opened; offered while the field is empty; cleared from their header | `search.recent` | done |
-| After 1.8.10: by relevance, ignoring accents (1.15.1) | ignoring accents done (2026-11-20, `search.setIgnoreAccents`); relevance left | gap #33 | M |
+| After 1.8.10: by relevance, ignoring accents (1.15.1) | done: ignoring accents (2026-11-20, `search.setIgnoreAccents`), by relevance (2026-11-21, `search.setSort`) | gap #33 | done |
 
 ## Canvas (gap #30)
 

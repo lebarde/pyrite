@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-14 · **Change:** minor (a running window takes pyrite:// links; a PDF's text chosen by dragging) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-14 · **Change:** minor (a running window takes pyrite:// links; a PDF's text chosen by dragging; two rows done since 2026-11-22 marked so) · **Target:** Obsidian 1.15.1
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -64,7 +64,7 @@ On 2026-11-20 Obsidian 1.15.1 listed 227 commands with every core plugin on. Eac
 | Pictures resized by dragging (1.12), copied (1.12.2), full screen (1.13.2) | done (2026-11-22): copied (a right click on a picture), full screen (a click in Reading view, the arrows between a note's pictures), resized by its corner while editing (the width written in the embed; the height follows, a `WxH` size becomes a width) | `embed.resizeImage`, `embed.copyImage`, `embed.lightbox` | done |
 | Footnotes view (1.9) | done (2026-11-21): in the right panel, numbered as Reading view numbers them, a click goes to one | `workspace.showFootnotes` | done |
 | Focus the tab group left, right, above or below | done (2026-11-20) | `workspace.focusGroup` | done |
-| A tab moved to a new window | one window (gap #9) | `workspace.moveToWindow` | L |
+| A tab moved to a new window | done (2026-11-22): `workspace.moveToWindow`, `workspace.openInWindow`, an egui viewport for each | `workspace.moveToWindow` | done |
 | The window kept on top | done | `window.toggleAlwaysOnTop` | S |
 | Default mode for new tabs (editing or reading) | done (2026-11-22): each tab keeps its view; a split's other pane is painted in the active tab's view until it is focused | `editor.setDefaultMode` | done |
 | A search in the settings (1.13), font size commands (1.14) | done (font size 2026-11-20; the settings' search 2026-11-21: every section's settings that match, translated, case and accents aside) | `workspace.searchSettings`, `appearance.stepFontSize` | — |
@@ -119,7 +119,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 |---|---|---|---|---|
 | Vim key bindings | a mode of the editor | done (2026-11-10): every mode, motions, operators, text objects, registers, search, the command line, marks, jumps, macros ([keymaps.md](keymaps.md)); left: search highlighting, a `.vimrc` | `editor.setKeymap`, `keys.press` | S left |
 | Right-to-left | setting | done (2026-11-20): Arabic and Hebrew in their order, a line by its first strong character, else the line before's, its box turned, tables the way of their first cell, the setting turning the properties (observed in 1.15.1); the rest in gap #34 | `editor.setRtl` | M left |
-| After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | absent | gap #33 | S to M |
+| After 1.8.10 | highlight colours (1.14), a URL pasted over a selection (1.11), pictures resized by dragging (1.12), copied (1.12.2), viewed full screen (1.13.2) | done (2026-11-20 to 22, see gap #33) | gap #33 | done |
 
 ## Links and navigation (gap #27)
 

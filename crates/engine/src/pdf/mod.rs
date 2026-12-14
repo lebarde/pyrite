@@ -457,6 +457,14 @@ impl Pager {
     fn text(&mut self, p: &Para, fonts: &mut Fonts) -> Result<(), CmdError> {
         let width = self.width();
         self.y -= p.space_before;
+        // A right-to-left paragraph has its indent and its bar on the right (its lines are set
+        // against the right of the measure).
+        let rtl = layout::goes_rtl(&p.spans);
+        let (x0, bar_x) = if rtl {
+            (self.margin, self.page_size.0 - self.margin - 4.5)
+        } else {
+            (self.margin + p.indent, self.margin + 2.0)
+        };
         for l in &break_lines(fonts, p, width - p.indent) {
             // A tall inline formula (a matrix) makes its line taller, above and below the text.
             let (above, below) =
@@ -470,7 +478,6 @@ impl Pager {
             let line_h = p.size * LINE + above + below;
             self.room(line_h)?;
             let (y, page) = (self.y, &mut self.page);
-            let x0 = self.margin + p.indent;
             let baseline = y - p.size * ABOVE_BASELINE - above;
             if let Some(bg) = p.background {
                 let _ = writeln!(
@@ -484,14 +491,8 @@ impl Pager {
                 );
             }
             if let Some(bar) = p.bar {
-                let _ = writeln!(
-                    page,
-                    "{} {:.2} {:.2} 2.5 {:.2} re f",
-                    color_op(bar, false),
-                    self.margin + 2.0,
-                    y - line_h,
-                    line_h
-                );
+                let _ =
+                    writeln!(page, "{} {:.2} {:.2} 2.5 {:.2} re f", color_op(bar, false), bar_x, y - line_h, line_h);
             }
             draw_pieces(page, fonts, p, l, x0, baseline, y - line_h, line_h);
             self.y -= line_h;
@@ -525,23 +526,31 @@ impl Pager {
         }
         let room = (self.width() - p.indent).max(size * 4.0);
         let wanted: Vec<f32> = natural.iter().map(|w| w + 2.0 * pad_x).collect();
+        // A table goes the way of its first header cell (as the editor shows it).
+        let rtl = t.rows.first().and_then(|(_, cells)| cells.first()).is_some_and(|c| layout::goes_rtl(c));
         let cols = fit_columns(&wanted, room);
         self.room(p.space_before)?;
         self.y -= p.space_before;
         for (head, cells) in &t.rows {
             let lines: Vec<Vec<layout::PlacedLine>> = (0..n)
                 .map(|k| {
-                    let w = cols.get(k).map_or(0.0, |c| (c - 2.0 * pad_x).max(size));
+                    // (A hundredth of a point more: the column was made as wide as its widest
+                    // word, and the padding taken off again may round it a hair short.)
+                    let w = cols.get(k).map_or(0.0, |c| (c - 2.0 * pad_x).max(size) + 0.01);
                     cells.get(k).map_or_else(Vec::new, |c| break_lines(fonts, &cell_para(c), w))
                 })
                 .collect();
             let rows = lines.iter().map(Vec::len).max().unwrap_or(1).max(1);
             let row_h = rows as f32 * line_h + 2.0 * pad_y;
             self.room(row_h)?;
+            // Left to right, from the indent; right to left, from the measure's right.
+            let mut x = if rtl { self.margin + self.width() } else { self.margin + p.indent };
             let (top, page) = (self.y, &mut self.page);
-            let mut x = self.margin + p.indent;
             for (k, cell) in lines.iter().enumerate() {
                 let w = cols.get(k).copied().unwrap_or(0.0);
+                if rtl {
+                    x -= w;
+                }
                 if *head {
                     let _ =
                         writeln!(page, "{} {x:.2} {:.2} {w:.2} {row_h:.2} re f", color_op(CODE_BG, false), top - row_h);
@@ -567,7 +576,9 @@ impl Pager {
                 }
                 let _ =
                     writeln!(page, "{} 0.6 w {x:.2} {:.2} {w:.2} {row_h:.2} re S", color_op(RULE, true), top - row_h);
-                x += w;
+                if !rtl {
+                    x += w;
+                }
             }
             self.y -= row_h;
         }

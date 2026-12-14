@@ -234,6 +234,13 @@ pub(super) fn para_of(
         return Some(p);
     }
     p.spans = spans_of(rl.runs.iter(), text, role, &look, palette);
+    // A list item's indentation is its indent, not text (a tab has no glyph: it would print as
+    // `?`, at the end of a right-to-left item).
+    if rl.elem.tag == "li" {
+        let lead =
+            p.spans.iter().take_while(|s| s.glyph.is_none() && s.math.is_none() && s.text.trim().is_empty()).count();
+        p.spans.drain(..lead);
+    }
     if p.spans.iter().all(|s| s.text.trim().is_empty() && s.glyph.is_none()) && p.background.is_none() {
         // An empty line: a little space.
         p.spans.clear();
@@ -297,6 +304,13 @@ pub(super) fn justify(line: &mut PlacedLine, fonts: &mut Fonts, p: &Para, width:
 /// One placed line of a paragraph: its pieces (x from the indent, span) and height.
 pub(super) struct PlacedLine {
     pub(super) pieces: Vec<(f32, Span, f32)>,
+}
+
+/// Text of `spans` goes right to left (its first strong letter is Arabic or Hebrew, as
+/// Unicode's bidirectional algorithm finds a paragraph's way).
+pub(super) fn goes_rtl(spans: &[Span]) -> bool {
+    let all: String = spans.iter().map(|s| s.text.as_str()).collect();
+    pyrite_render::shape::direction(&all, line::Direction::Ltr) == line::Direction::Rtl
 }
 
 /// Break a paragraph into lines no wider than `width` (words stay whole unless longer).

@@ -347,3 +347,40 @@ fn hebrew_and_arabic_are_printed_from_the_right() {
     assert!(String::from_utf8_lossy(&pdf).contains("/NotoSansArabic-Regular"));
     assert!(contents(&pdf).contains("] TJ"), "shaped glyphs with their moves");
 }
+
+/// #34: a right-to-left quote has its bar on the right, a list item its indent there; a table
+/// whose first header cell goes right to left sets its columns from the right.
+#[test]
+fn right_to_left_paragraphs_and_tables_keep_to_the_right() {
+    let c = |text: &str| contents(&export(&Document::from_text(text).unwrap(), &Options::default()).unwrap().0);
+    let right_bar = format!("{:.2} ", A4.0 - MARGIN - 4.5);
+    assert!(c("> שלום עולם").lines().any(|l| l.contains(&right_bar) && l.ends_with("re f")), "the bar on the right");
+    assert!(c("> hello world").lines().any(|l| l.contains(" 58.00 ") && l.ends_with("re f")), "on the left");
+    // Each cell's frame, in the order drawn: the first column's x, then the second's.
+    let xs = |text: &str| -> Vec<f32> {
+        c(text)
+            .lines()
+            .filter(|l| l.ends_with("re S"))
+            .filter_map(|l| l.split(" w ").nth(1)?.split(' ').next()?.parse().ok())
+            .take(2)
+            .collect()
+    };
+    let rtl = xs("| שם | גיל |\n|---|---|\n| דן | 30 |");
+    assert!(rtl[0] > rtl[1], "the first column on the right: {rtl:?}");
+    let ltr = xs("| name | age |\n|---|---|\n| Dan | 30 |");
+    assert!(ltr[0] < ltr[1], "{ltr:?}");
+    assert!((ltr[0] - MARGIN).abs() < 0.01);
+    // A header cell as wide as its word keeps it whole (a rounding cut it): the header row is
+    // as tall as the other.
+    let heights: Vec<String> = c("| שם | גיל |\n|---|---|\n| דן | 30 |")
+        .lines()
+        .filter(|l| l.ends_with("re S"))
+        .filter_map(|l| l.split(" w ").nth(1)?.split(' ').nth(3).map(String::from))
+        .collect();
+    assert_eq!(heights.len(), 4);
+    assert!(heights.iter().all(|h| *h == heights[0]), "{heights:?}");
+    // A nested list item prints no `?` for its tab.
+    let doc = Document::from_text("- פריט\n\t- משני").unwrap();
+    let paras = paragraphs(&doc, &Options::default(), 11.0);
+    assert!(paras.iter().all(|p| p.spans.iter().all(|s| !s.text.contains('\t'))), "no tab printed");
+}

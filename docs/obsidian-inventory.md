@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-11-22 · **Change:** minor (#33: the sandbox vault, the ribbon, backlinks from canvases) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-14 · **Change:** minor (a running window takes pyrite:// links) · **Target:** Obsidian 1.15.1
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -125,7 +125,7 @@ Bases came with Obsidian 1.9.0 (May 2025): a `.base` file, in YAML, describes a 
 
 | Feature | Obsidian | Pyrite today | Id | Size |
 |---|---|---|---|---|
-| URI scheme, the rest | `overwrite`, `append`; a running window takes the link; Windows and macOS register the scheme | handled: `open`, `new`, `daily`, `search`, callbacks (Linux entry; a new window per link) | `uri.*` | M |
+| URI scheme, the rest | `overwrite`, `append`; Windows and macOS register the scheme; a running window on Windows takes the link | handled: `open`, `new`, `daily`, `search`, callbacks (Linux entry); a running window takes the link, on Linux and macOS (2026-12-14) | `uri.*` | M |
 | After 1.8.10 | `unique`, `choose-vault`, append under a heading | done but appending under a heading | gap #33 | S |
 
 ## Files (gap #28)

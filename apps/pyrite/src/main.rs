@@ -20,6 +20,8 @@ struct Desktop {
     window: Option<WindowState>,
     /// The state it was left in, asked of the window system again once the window shows.
     reopen: Reopen,
+    /// `pyrite://` links handed over by later processes ([`links`]).
+    links: Option<mpsc::Receiver<String>>,
 }
 
 /// Maximized or full screen as the window was left, asked again once it shows. eframe makes
@@ -86,6 +88,8 @@ impl Desktop {
 
 #[cfg(feature = "sound")]
 mod film;
+#[cfg(unix)]
+mod links;
 #[cfg(any(
     target_os = "linux",
     target_os = "freebsd",
@@ -101,6 +105,12 @@ mod sound;
 
 impl eframe::App for Desktop {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        // Links opened elsewhere on the desktop: here, and the window comes forward.
+        while let Some(uri) = self.links.as_ref().and_then(|r| r.try_recv().ok()) {
+            self.app.run("uri.handle", json!({"uri": uri}));
+            ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(false));
+            ctx.send_viewport_cmd(egui::ViewportCommand::Focus);
+        }
         self.app.logic(ctx);
         let (cmds, again) = self.reopen.commands();
         for cmd in cmds {
@@ -170,6 +180,11 @@ fn main() -> ExitCode {
     // Diagnostics first, so that opening the vault is logged too.
     let verbose = pyrite_engine::log::take_verbose(&mut args) || pyrite_engine::log::verbose_from_env();
     pyrite_engine::log::set_verbose(verbose);
+    // Only links: the window already open takes them, as Obsidian's does.
+    #[cfg(unix)]
+    if links::only_links(&args) && links::hand_over(&args) {
+        return ExitCode::SUCCESS;
+    }
     let mut session = remembered_session();
     let control = match open_as_asked(&mut session, &args) {
         Ok(control) => control,
@@ -222,9 +237,18 @@ fn main() -> ExitCode {
                     }
                 });
             }
-            Ok(Box::new(Desktop { app, window: saved, reopen: Reopen::new(saved.as_ref()) }))
+            #[cfg(unix)]
+            let links = {
+                let ctx = cc.egui_ctx.clone();
+                links::listen(move || ctx.request_repaint())
+            };
+            #[cfg(not(unix))]
+            let links = None;
+            Ok(Box::new(Desktop { app, window: saved, reopen: Reopen::new(saved.as_ref()), links }))
         }),
     );
+    #[cfg(unix)]
+    links::forget();
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {

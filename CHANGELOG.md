@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | A `pyrite://` link goes to the window already open, as in Obsidian: it opens there and the window comes forward, instead of a second window opening (Linux and macOS: through `window.sock` in the profile's folder, readable by its user only). |
 | 2026-12-14 | Export to PDF from the window asks first, as Obsidian does: the note's name as title, A4 or Letter, landscape, margins, page numbers. The choices are kept for the next export. Agents and the command line still give the options directly. |
 | 2026-12-14 | Export to PDF takes `landscape` and `margins` (default, small, none), as Obsidian's export does; page numbers keep their room at the foot whatever the margin (#13). |
 | 2026-12-14 | Fold arrows in the note's margin, as in Obsidian: beside a heading or a list item that folds, while the pointer is over it, and always beside one that is folded; a click folds or unfolds it. Themes style them as `editor button.fold`. |

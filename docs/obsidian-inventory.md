@@ -1,6 +1,6 @@
 # What Obsidian has and Pyrite doesn't
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-14 · **Change:** minor (a running window takes pyrite:// links) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-14 · **Change:** minor (a running window takes pyrite:// links; a PDF's text chosen by dragging) · **Target:** Obsidian 1.15.1
 
 The inventory behind the widened catalog: every feature of Obsidian found missing from Pyrite on 2026-11-09, then on 2026-11-20 when the target moved to 1.15.1 (§ [Observed in Obsidian 1.15.1](#observed-in-obsidian-1151-gap-33)), what Pyrite does instead, and where the work is tracked. The ids are the ones in `crates/engine/src/catalog.rs`; the coverage is [`parity-checklist.md`](parity-checklist.md); the ranked work is gaps #24 to #32 of [`gaps.md`](gaps.md).
 
@@ -163,7 +163,7 @@ Done on 2026-11-10: duplicate (`canvas.duplicate`), align (`canvas.align`), dist
 |---|---|---|---|
 | Audio and video in a note | done (2026-11-22): sounds play (`embed.audio`), a bar under the line and in their tab, on the system's output (ALSA's C library on Linux); videos play (`embed.video`) on a 16:9 screen over the same bar, in the note and in their tab, decoded by the system's FFmpeg programs (`ffprobe`, `ffmpeg`, run as processes: pictures as raw RGBA at most 1280 wide and 60 a second, the sound on the same output); one at a time; without FFmpeg, the bar says it is needed | `embed.audio`, `embed.video` | done |
 | PDF in a note or a tab (`#page=`, `#height=`) | done (2026-11-10): drawn by `hayro` (pure Rust, MIT/Apache-2.0), pages one under the other, the bar's page field, zoom, rotation, find with the places highlighted; `![[x.pdf#page=3&height=400]]` shows the page in a note (the height in points at a 700-point width) | `media.goToPage`, `media.find`, `media.rotate` | done |
-| A PDF's text | a page's text copied (`media.copyText`), every page's for agents (`media.pdfText`); not selected by dragging | `media.copyText` | S for the selection |
+| A PDF's text | a page's text copied (`media.copyText`), every page's for agents (`media.pdfText`); chosen by dragging on a page and copied with Mod+C (2026-12-14) | `media.copyText` | done |
 | A PDF's thumbnails and outline (pdf.js's sidebar) | done (2026-11-11): the right sidebar's Outline view (the bar's first button; the owner's choice, 2026-11-12: as a note's headings) lists the outline, each entry indented by its depth and leading to its page (an explicit destination, a `GoTo` action or a named one), then a thumbnail of each page, the current one framed; `media.showOutline` answers the outline for agents | `media.showOutline` | done |
 | A PDF protected by a password | done (2026-11-11): the tab asks for the password (`media.unlock`), kept in memory while the tab is open, never saved nor shown | `media.unlock` | done |
 | A picture in its own tab | done (2026-11-10): as big as fits (never bigger than its size), zoomed (the bar, + − 0 1, Mod and the wheel), turned (R), dragged around | `media.open` | done |

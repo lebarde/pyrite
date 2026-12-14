@@ -9,7 +9,7 @@ use std::path::PathBuf;
 
 use egui::{Color32, Rect, Sense, TextureHandle, pos2, vec2};
 use pyrite_engine::Session;
-use pyrite_engine::media::pdf::{OutlineEntry, PdfFile};
+use pyrite_engine::media::pdf::{OutlineEntry, PageText, PdfFile};
 use pyrite_engine::media::{MediaKind, MediaView, Zoom};
 use pyrite_engine::style::Node;
 use pyrite_i18n::{fill, tr};
@@ -45,6 +45,22 @@ struct PageTex {
     scale: f32,
 }
 
+/// Text chosen on a PDF's page by dragging: the page, and the letters at each end (indices of
+/// its [`PageText`]'s letters).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Chosen {
+    page: usize,
+    anchor: usize,
+    focus: usize,
+}
+
+impl Chosen {
+    /// The letters chosen, first to last.
+    fn range(self) -> std::ops::RangeInclusive<usize> {
+        self.anchor.min(self.focus)..=self.anchor.max(self.focus)
+    }
+}
+
 /// What a media tab keeps between frames, for the file it shows.
 #[derive(Default)]
 pub struct MediaPane {
@@ -71,6 +87,12 @@ pub struct MediaPane {
     find_field: String,
     /// The system has a program to hand the file to ([`Session::system_apps`]).
     system_apps: bool,
+    /// The pages' text, read when text is first chosen on them.
+    texts: HashMap<usize, PageText>,
+    /// The text chosen by dragging, if any: Mod+C copies it.
+    chosen: Option<Chosen>,
+    /// The pages shown in the last frame, and where.
+    shown: Vec<(usize, Rect)>,
 }
 
 fn quantized(scale: f32) -> f32 {
@@ -478,10 +500,19 @@ impl MediaPane {
         let ppp = ui.ctx().pixels_per_point();
         let mut rendered = 0;
         let mut wanted: Vec<usize> = Vec::new();
+        // Text is chosen by dragging with a mouse; a finger drags the pages along.
+        let choosing = !look.finger;
+        let chosen_fill = {
+            let st = look.style(&[MEDIA, Node::new("::selection")]);
+            tint(st.background, &st)
+        };
         let out = area.show_viewport(ui, |ui, viewport| {
             let width = total.x.max(ui.available_width());
-            let (rect, _) = ui.allocate_exact_size(vec2(width, total.y), Sense::hover());
-            let painter = ui.painter();
+            let sense = if choosing { Sense::click_and_drag() } else { Sense::hover() };
+            let (rect, resp) = ui.allocate_exact_size(vec2(width, total.y), sense);
+            let mut shown: Vec<(usize, Rect)> = Vec::new();
+            let painter = ui.painter().clone();
+            let painter = &painter;
             for (i, size) in self.sizes.iter().enumerate() {
                 let (w, h) = turned(*size, m.turns);
                 let top = tops.get(i).copied().unwrap_or(0.0);
@@ -518,14 +549,23 @@ impl MediaPane {
                 paint_box(painter, at, &frame);
                 // The places found on this page, over it.
                 for (n, (_, r)) in m.matches.iter().enumerate().filter(|(_, (p, _))| *p == i) {
-                    let box_ = Rect::from_min_max(pos2(r[0], r[1]), pos2(r[2], r[3]));
-                    let box_ = turn_box(box_, *size, m.turns);
-                    let on =
-                        Rect::from_min_max(at.min + box_.min.to_vec2() * scale, at.min + box_.max.to_vec2() * scale);
                     let st = if n == m.found { &here_style } else { &found_style };
-                    paint_box(painter, on, st);
+                    paint_box(painter, on_screen(*r, *size, m.turns, at, scale), st);
                 }
+                // The text chosen on it.
+                if let (Some(c), Some(text)) = (self.chosen.filter(|c| c.page == i), self.texts.get(&i)) {
+                    for l in text.letters.iter().skip(*c.range().start()).take(c.range().count()) {
+                        if l.rect != [0.0; 4] {
+                            painter.rect_filled(on_screen(l.rect, *size, m.turns, at, scale), 0.0, chosen_fill);
+                        }
+                    }
+                }
+                shown.push((i, at));
             }
+            if choosing {
+                self.choose(ui, &resp, &shown, pdf, m.turns, scale);
+            }
+            self.shown = shown;
             viewport
         });
         // Textures far from what shows go.
@@ -544,6 +584,94 @@ impl MediaPane {
             self.scrolled_to = Some(at);
             asks.push(MediaAsk::Run("media.goToPage", json!({"page": at + 1})));
         }
+    }
+
+    /// Choosing text by dragging over a page (as in Obsidian's PDF view): a press puts one end
+    /// at the letter under the pointer (or the nearest), the drag moves the other end on that
+    /// page; a click elsewhere lets it go. Mod+C copies it. The pointer is a text cursor over
+    /// the pages.
+    fn choose(
+        &mut self,
+        ui: &egui::Ui,
+        resp: &egui::Response,
+        shown: &[(usize, Rect)],
+        pdf: &PdfFile,
+        turns: u8,
+        scale: f32,
+    ) {
+        let pointer = resp.interact_pointer_pos().or_else(|| resp.hover_pos());
+        let over = pointer.and_then(|p| shown.iter().find(|(_, r)| r.contains(p)).copied());
+        if over.is_some() && resp.hovered() {
+            ui.ctx().set_cursor_icon(egui::CursorIcon::Text);
+        }
+        if resp.drag_started() || resp.clicked() {
+            self.chosen = None;
+            // A drag starts once the pointer has moved a little: from where it was pressed.
+            let origin = ui.input(|i| i.pointer.press_origin()).or(pointer);
+            let on = origin.and_then(|p| shown.iter().find(|(_, r)| r.contains(p)).copied());
+            if let (Some(p), Some((page, at))) = (origin, on)
+                && resp.drag_started()
+                && let Some(i) = self.letter_at(pdf, page, p, at, turns, scale)
+            {
+                self.chosen = Some(Chosen { page, anchor: i, focus: i });
+            }
+        } else if resp.dragged()
+            && let (Some(p), Some(c)) = (pointer, self.chosen)
+            && let Some((_, at)) = shown.iter().find(|(i, _)| *i == c.page)
+            && let Some(i) = self.letter_at(pdf, c.page, p, *at, turns, scale)
+        {
+            self.chosen = Some(Chosen { focus: i, ..c });
+        }
+        let copy = ui.input(|i| i.events.iter().any(|e| matches!(e, egui::Event::Copy)));
+        if copy && let Some(text) = self.chosen_text() {
+            ui.ctx().copy_text(text);
+        }
+    }
+
+    /// The letter of `page` (shown at `at`) under `p`, or the nearest one; its text is read
+    /// the first time.
+    fn letter_at(
+        &mut self,
+        pdf: &PdfFile,
+        page: usize,
+        p: egui::Pos2,
+        at: Rect,
+        turns: u8,
+        scale: f32,
+    ) -> Option<usize> {
+        let size = *self.sizes.get(page)?;
+        let text = match self.texts.entry(page) {
+            std::collections::hash_map::Entry::Occupied(e) => e.into_mut(),
+            std::collections::hash_map::Entry::Vacant(e) => e.insert(pdf.text(page).unwrap_or_default()),
+        };
+        let distance = |r: Rect| {
+            let dx = (r.left() - p.x).max(p.x - r.right()).max(0.0);
+            let dy = (r.top() - p.y).max(p.y - r.bottom()).max(0.0);
+            // A letter on the pointer's line is nearer than one above or under it.
+            dx + dy * 4.0
+        };
+        text.letters
+            .iter()
+            .enumerate()
+            .filter(|(_, l)| l.rect != [0.0; 4])
+            .map(|(i, l)| (i, distance(on_screen(l.rect, size, turns, at, scale))))
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(i, _)| i)
+    }
+
+    /// The pages shown in the last frame, and where.
+    #[cfg(test)]
+    pub(crate) fn shown_pages(&self) -> &[(usize, Rect)] {
+        &self.shown
+    }
+
+    /// The text chosen, if any.
+    pub(crate) fn chosen_text(&self) -> Option<String> {
+        let c = self.chosen?;
+        let text = self.texts.get(&c.page)?;
+        let chosen: String =
+            text.letters.iter().skip(*c.range().start()).take(c.range().count()).map(|l| l.text.as_str()).collect();
+        (!chosen.trim().is_empty()).then_some(chosen)
     }
 
     /// A file it can't show: why, and a way to open it elsewhere.
@@ -652,6 +780,13 @@ fn turn_box(r: Rect, size: (f32, f32), turns: u8) -> Rect {
         _ => p,
     };
     Rect::from_two_pos(map(r.min), map(r.max))
+}
+
+/// A box of a page (points from its top left corner) on the screen, the page turned `turns`
+/// times and shown at `at`, `scale` pixels a point.
+fn on_screen(r: [f32; 4], size: (f32, f32), turns: u8, at: Rect, scale: f32) -> Rect {
+    let b = turn_box(Rect::from_min_max(pos2(r[0], r[1]), pos2(r[2], r[3])), size, turns);
+    Rect::from_min_max(at.min + b.min.to_vec2() * scale, at.min + b.max.to_vec2() * scale)
 }
 
 /// A size in bytes as people read it.

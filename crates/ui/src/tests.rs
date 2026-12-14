@@ -5059,6 +5059,70 @@ fn media_tabs_draw_and_take_their_keys() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// #31: text chosen on a PDF's page by dragging over it (as in Obsidian's PDF view), shown as
+/// a selection; Mod+C copies it; a click lets it go.
+#[test]
+fn a_pdfs_text_is_chosen_by_dragging_and_copied() {
+    let (dir, mut s) = vault("media-choose");
+    std::fs::write(dir.join("Choose.md"), "The quick brown fox.\n\nIt jumps.").unwrap();
+    s.run("file.open", &json!({"path": "Choose.md"})).unwrap();
+    s.run("file.exportPdf", &json!({"title": false})).unwrap();
+    s.run("file.open", &json!({"path": "Choose.pdf"})).unwrap();
+    let mut h = harness(s);
+    for _ in 0..3 {
+        h.run();
+    }
+    let (_, page) = *h.state().media_view.shown_pages().first().expect("the page shows");
+    // From the page's top left corner (the first letter is the nearest) to its middle, under
+    // the text (the last letter is).
+    let from = page.min + egui::vec2(2.0, 2.0);
+    let to = page.center();
+    h.event(egui::Event::PointerMoved(from));
+    h.event(egui::Event::PointerButton {
+        pos: from,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    for k in 1..=4 {
+        h.event(egui::Event::PointerMoved(from + (to - from) * (k as f32 / 4.0)));
+        h.run();
+    }
+    h.event(egui::Event::PointerButton {
+        pos: to,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    assert_eq!(h.state().media_view.chosen_text().as_deref(), Some("The quick brown fox.\nIt jumps."));
+    h.event(egui::Event::Copy);
+    h.step();
+    let copied = h
+        .output()
+        .platform_output
+        .commands
+        .iter()
+        .any(|c| matches!(c, egui::OutputCommand::CopyText(t) if t.starts_with("The quick")));
+    assert!(copied, "{:?}", h.output().platform_output.commands);
+    h.event(egui::Event::PointerButton {
+        pos: to,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.event(egui::Event::PointerButton {
+        pos: to,
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+    assert_eq!(h.state().media_view.chosen_text(), None, "a click lets it go");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn a_locked_pdf_asks_its_password_then_shows_its_outline() {
     let (dir, mut s) = vault("media-locked");

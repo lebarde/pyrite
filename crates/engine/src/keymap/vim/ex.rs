@@ -67,8 +67,24 @@ pub(super) fn run(s: &mut Session, st: &mut State, text: &str) -> Result<(), Cmd
             st.vim.highlighted = None;
             Ok(())
         }
-        other => Err(failed(format!("not an editor command: {}", other.chars().take(40).collect::<String>()))),
+        "let" => st.vim.maps.let_(args).map_err(failed),
+        other => match st.vim.maps.command(other, args) {
+            Ok(true) => Ok(()),
+            Ok(false) => Err(failed(format!("not an editor command: {}", other.chars().take(40).collect::<String>()))),
+            Err(e) => Err(failed(e)),
+        },
     }
+}
+
+/// A line of a `.vimrc`: a mapping command or `let mapleader`.
+pub(super) fn mapping(st: &mut State, line: &str) -> Result<(), String> {
+    let name: String = line.chars().take_while(char::is_ascii_alphabetic).collect();
+    let after = line.get(name.len()..).unwrap_or_default();
+    let args = after.strip_prefix('!').unwrap_or(after).trim_start();
+    if name == "let" {
+        return st.vim.maps.let_(args);
+    }
+    st.vim.maps.command(&name, args).and_then(|ok| if ok { Ok(()) } else { Err("not a mapping".into()) })
 }
 
 /// `:q`: the tab closes.

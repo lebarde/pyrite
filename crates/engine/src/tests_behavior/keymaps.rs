@@ -266,6 +266,49 @@ fn vim_highlights_a_searchs_matches_until_nohlsearch() {
     assert!(highlighted(&s, "one").is_empty(), "Vim off: none");
 }
 
+/// `:map` and its kin: keys standing for others, mapped again or not, with a count and `.`;
+/// keys that begin a longer mapping wait; `<Leader>`; a mapping that never ends is stopped.
+#[test]
+fn vim_maps_keys_to_others() {
+    check("|one\ntwo\nthree", ":nnoremap x dd<CR>x", "|two\nthree");
+    check("|one\ntwo\nthree", ":nnoremap x dd<CR>2x", "|three");
+    check("|one\ntwo\nthree", ":nnoremap x dd<CR>x.", "|three");
+    check("|abc", ":nmap a x<CR>:nmap b a<CR>b", "|bc");
+    check("|abc", ":nmap a x<CR>:nnoremap b a<CR>bZ<Esc>", "a|Zbc");
+    check("|one\ntwo", ":nmap gq dd<CR>gq", "|two");
+    check("|one", ":nmap ab dd<CR>ax<Esc>", "o|xne");
+    check("|one\ntwo", ":let mapleader = \",\"<CR>:nmap <lt>Leader>d dd<CR>,d", "|two");
+    check("|one", ":imap jk <lt>Esc><CR>ixjk", "|xone");
+    check("|one", ":vmap q d<CR>vlq", "|e");
+    check("|one", ":nmap d x<CR>vld", "|e");
+    let mut s = vim("|abc");
+    press(&mut s, ":nmap a a<CR>");
+    assert!(s.run("keys.press", &json!({"keys": "a"})).is_err(), "a mapping without end is stopped");
+    assert!(s.run("keys.press", &json!({"keys": ":nmap <lt>expr> a b<CR>"})).is_err());
+    press(&mut s, ":nunmap a<CR>");
+    press(&mut s, "x");
+    assert_eq!(shown(&s), "|bc");
+}
+
+/// The vault's `.obsidian.vimrc` (Obsidian's Vim users keep their mappings there): its
+/// mappings are read when Vim first takes keys; its other lines are left.
+#[test]
+fn vim_reads_the_mappings_of_the_vaults_vimrc() {
+    let (dir, mut s) = temp_vault("vimrc");
+    std::fs::write(
+        dir.join(".obsidian.vimrc"),
+        "\" mine\nset clipboard=unnamed\nlet mapleader=\" \"\nnnoremap <Space>x dd\nexmap back obcommand app:go-back\n",
+    )
+    .unwrap();
+    std::fs::write(dir.join("notes/A.md"), "one\ntwo").unwrap();
+    s.run("file.open", &json!({"path": "notes/A.md"})).unwrap();
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    press(&mut s, " x");
+    assert_eq!(s.tab.doc.plain_text(), "two");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn vim_shows_the_line_being_typed() {
     let mut s = vim("|one");

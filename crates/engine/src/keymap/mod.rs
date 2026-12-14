@@ -105,6 +105,15 @@ pub struct State {
     pub(crate) vim: vim::Memory,
 }
 
+impl State {
+    /// In insert mode, whether `text` typed goes to the keymap (`keys.press`) rather than
+    /// straight into the note: it begins one of Vim's insert mappings (`:imap jk <Esc>`), or
+    /// follows keys held for one.
+    pub fn takes_typed(&self, text: &str) -> bool {
+        vim::takes_typed(self, text)
+    }
+}
+
 /// The matches the note highlights, as `(start, end)` byte ranges of `text` (a block's), at
 /// most [`MAX_HIGHLIGHTED`]: Vim's last search, while Vim is the keymap and `:nohlsearch`
 /// hasn't hidden them.

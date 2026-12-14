@@ -4870,6 +4870,35 @@ fn vim_keys_are_commands_in_normal_mode_and_text_in_insert_mode() {
     assert!(h.state().palette.is_some(), "Mod+P is still the palette");
 }
 
+/// Vim's insert mappings from the keyboard (`:imap jk <Esc>`): `j` waits, `k` after it leaves
+/// insert mode; `j` and another character type both; text that begins no mapping is typed as
+/// ever.
+#[test]
+fn vim_insert_mappings_from_the_keyboard() {
+    let mut s = Session::new(pyrite_engine::model::Document::from_text("abc").unwrap());
+    s.run("editor.setKeymap", &json!({"keymap": "vim"})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}})).unwrap();
+    s.run("keys.press", &json!({"keys": ":imap jk <lt>Esc><CR>"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let typed = |h: &mut Harness<'static, App>, key: Key, text: &str| {
+        h.key_press(key);
+        h.input_mut().events.push(egui::Event::Text(text.into()));
+        h.run();
+    };
+    let text = |h: &Harness<'static, App>| h.state().session.tab.doc.plain_text();
+    typed(&mut h, Key::I, "i");
+    typed(&mut h, Key::Z, "z");
+    typed(&mut h, Key::J, "j");
+    assert_eq!(text(&h), "zabc", "j waits");
+    typed(&mut h, Key::X, "x");
+    assert_eq!(text(&h), "zjxabc", "then it is typed, with what follows");
+    typed(&mut h, Key::J, "j");
+    typed(&mut h, Key::K, "k");
+    assert_eq!(text(&h), "zjxabc");
+    assert_eq!(h.state().session.keys.mode, pyrite_engine::keymap::Mode::Normal, "jk leaves insert mode");
+}
+
 /// Vim's line at the bottom: `/` opens it in the status bar, what is typed goes into it, Enter
 /// searches; `Ctrl+D` goes down half the view.
 #[test]

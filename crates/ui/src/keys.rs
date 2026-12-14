@@ -150,7 +150,10 @@ impl App {
             return false;
         }
         let keys = match e {
-            egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text)) if commands => {
+            // In insert mode, text for Vim's insert mappings (`:imap jk <Esc>`).
+            egui::Event::Text(text) | egui::Event::Ime(egui::ImeEvent::Commit(text))
+                if commands || self.session.keys.takes_typed(text) =>
+            {
                 text.chars().map(|c| if c == '<' { "<lt>".to_string() } else { c.to_string() }).collect()
             }
             egui::Event::Key { key, pressed: true, modifiers, .. } => match keymap_name(*key, *modifiers) {

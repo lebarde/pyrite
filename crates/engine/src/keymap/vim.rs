@@ -7,6 +7,7 @@
 
 mod block;
 mod ex;
+mod map;
 mod pattern;
 
 use std::collections::BTreeMap;
@@ -62,6 +63,8 @@ pub(crate) struct Memory {
     /// The last search compiled, while its matches are highlighted in the note (Vim's
     /// `hlsearch`, on in Obsidian's Vim): from a search until `:nohlsearch`, and again on `n`.
     pub(crate) highlighted: Option<regex::Regex>,
+    /// `:map` and its kin, and the keys that may begin a mapping.
+    maps: map::Maps,
     /// The line typed at the bottom (`/`, `?`, `:`), until Enter or Escape.
     prompt: Option<Prompt>,
     /// `ma`: the marks, by tab and name.
@@ -592,12 +595,97 @@ pub struct Pressed {
     pub copied: Option<String>,
 }
 
-/// Press `keys` in Vim, one after the other.
+/// Press `keys` in Vim, one after the other, through the mappings (`:map`).
 pub fn press(s: &mut Session, st: &mut State, keys: &[Key]) -> Result<Pressed, CmdError> {
     st.vim.budget = KEY_BUDGET;
     st.vim.playing = 0;
     st.vim.replaying = false;
-    feed(s, st, keys)
+    st.vim.maps.depth = 0;
+    read_vimrc(s, st);
+    feed_mapped(s, st, keys)
+}
+
+/// The vault's `.obsidian.vimrc`, its mappings (and `let mapleader`) only, read when Vim
+/// first takes keys in the vault. A line that can't be read is skipped (the file is often
+/// shared with Obsidian's plugins, which know more commands).
+fn read_vimrc(s: &Session, st: &mut State) {
+    let Some(root) = s.vault_root.as_ref() else { return };
+    if st.vim.maps.read_for.as_ref() == Some(root) {
+        return;
+    }
+    st.vim.maps.read_for = Some(root.clone());
+    let path = root.join(".obsidian.vimrc");
+    let Ok(text) = crate::io::read_text(&s.access, &path, map::MAX_VIMRC) else { return };
+    for line in map::vimrc_lines(&text) {
+        if let Err(e) = ex::mapping(st, line) {
+            crate::log::debug(&format!(".obsidian.vimrc: {line}: {e}"));
+        }
+    }
+}
+
+/// Run `keys` through the mappings: keys that begin a longer mapping are held for the next
+/// key; a mapping's keys run its right side (mapped again unless it came from `:noremap`).
+/// Only keys pressed are mapped: `.` and macros replay keys already mapped.
+fn feed_mapped(s: &mut Session, st: &mut State, keys: &[Key]) -> Result<Pressed, CmdError> {
+    let mut out = Pressed { handled: true, copied: None };
+    for key in keys {
+        let on = map::On::of(st.mode).filter(|on| {
+            st.vim.prompt.is_none()
+                // Nothing typed yet but a count: a mapping's keys start a command.
+                && st.pending.iter().all(|k| matches!(k, Key::Char(c) if c.is_ascii_digit()))
+                && st.vim.maps.any(*on)
+        });
+        let Some(on) = on else {
+            out = merge(out, feed(s, st, std::slice::from_ref(key))?);
+            continue;
+        };
+        st.vim.maps.held.push(*key);
+        loop {
+            let held = st.vim.maps.held.clone();
+            if held.is_empty() {
+                break;
+            }
+            match st.vim.maps.find(on, &held) {
+                map::Found::Wait => break,
+                map::Found::Use { used, rhs, again } => {
+                    st.vim.maps.held = held.get(used..).unwrap_or_default().to_vec();
+                    let rest = std::mem::take(&mut st.vim.maps.held);
+                    if st.vim.maps.depth >= map::MAX_DEPTH {
+                        return Err(CmdError::Failed(format!("mappings more than {} deep", map::MAX_DEPTH)));
+                    }
+                    st.vim.maps.depth += 1;
+                    let ran = if again { feed_mapped(s, st, &rhs) } else { feed(s, st, &rhs) };
+                    st.vim.maps.depth -= 1;
+                    out = merge(out, ran?);
+                    st.vim.maps.held = rest;
+                }
+                map::Found::Plain => {
+                    // The first key is itself; the others may still begin a mapping.
+                    let (first, others) = held.split_at(1);
+                    st.vim.maps.held = others.to_vec();
+                    out = merge(out, feed(s, st, first)?);
+                }
+            }
+            if map::On::of(st.mode) != Some(on) {
+                // The mode changed: the keys held are mapped in the new one.
+                let rest = std::mem::take(&mut st.vim.maps.held);
+                out = merge(out, feed_mapped(s, st, &rest)?);
+                break;
+            }
+        }
+    }
+    Ok(out)
+}
+
+/// In insert mode, whether `text` typed goes to Vim's mappings ([`map::Maps::takes_typed`])
+/// rather than straight into the note.
+pub(crate) fn takes_typed(st: &State, text: &str) -> bool {
+    st.mode == Mode::Insert && st.vim.maps.takes_typed(text)
+}
+
+/// What two runs of keys did, together: the last one's `handled`, any text copied.
+fn merge(a: Pressed, b: Pressed) -> Pressed {
+    Pressed { handled: b.handled, copied: b.copied.or(a.copied) }
 }
 
 /// Run `keys`: those pressed, or those `.` and macros replay.

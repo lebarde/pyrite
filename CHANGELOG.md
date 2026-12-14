@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-14 | Vim: key mappings, as Vim makes them. `:map`, `:noremap`, `:unmap` and `:mapclear` work, alone or with `n`, `v`/`x` or `i` in front, and so do `<Leader>` and `let mapleader`. The mappings in a vault's `.obsidian.vimrc` (the file of Obsidian's Vimrc Support plugin) are read when Vim first takes keys there. In insert mode, `imap jk <Esc>` works from the keyboard. |
 | 2026-12-14 | Vim: a search's matches are highlighted in the note until `:nohlsearch`, and `n` shows them again, as in Obsidian's Vim mode. Themes style them as `editor span.search-match`. |
 | 2026-12-14 | A `pyrite://` link goes to the window already open, as in Obsidian: it opens there and the window comes forward, instead of a second window opening (Linux and macOS: through `window.sock` in the profile's folder, readable by its user only). |
 | 2026-12-14 | Export to PDF from the window asks first, as Obsidian does: the note's name as title, A4 or Letter, landscape, margins, page numbers. The choices are kept for the next export. Agents and the command line still give the options directly. |

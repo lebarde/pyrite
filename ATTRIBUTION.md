@@ -31,5 +31,17 @@ other proprietary product.
 | `assets/map/world.bin` | Natural Earth (Tom Patterson, Nathaniel Vaughn Kelso and contributors): the 1:50m countries (outlines, label places, names in 22 languages) and populated places (names, places, ranks), converted by `assets/map/world.py` (coordinates to hundredths of a degree); a base's map view | https://www.naturalearthdata.com (vector data, release of github.com/nvkelso/natural-earth-vector, `geojson/ne_50m_admin_0_countries`, `ne_50m_populated_places_simple`) | Public domain |
 | `assets/map/world.py` | Pyrite's contributors (the converter that makes `world.bin`) | original, made for Pyrite | MIT (as the project) |
 | `assets/pyrite.svg` | the Pyrite Team | original, made for Pyrite | MIT (as the project) |
+| `docs/images/hero.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a note and the chat's answer (a local model reading the notes)) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/note.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a note in Live Preview: properties, a callout, a Gantt chart) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/bases-gallery.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a base shown as cards, with covers drawn for the demo vault) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/bases-table.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a base shown as a table, with formulas) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/bases-board.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a base shown as a board) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/canvas.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a canvas) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/math.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: a note with maths) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/diagrams.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: five Mermaid diagrams as Pyrite draws them) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/graph.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: the graph view) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/commands.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: the command palette) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/themes.png` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: the built-in themes) | original, made for Pyrite | MIT (as the project) |
+| `docs/images/multicursor.gif` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: several cursors editing at once (an animation)) | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/outline.pdf` | Pyrite's contributors (written by hand for the tests: two blank pages and an outline) | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/locked.pdf` | Pyrite's contributors (`outline.pdf` encrypted with `pdftk`, AES-128, password "sesame") | original, made for Pyrite | MIT (as the project) |

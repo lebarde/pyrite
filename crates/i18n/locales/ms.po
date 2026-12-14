@@ -6198,3 +6198,39 @@ msgstr "Edit nota"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Cipta nota"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Nama nota sebagai tajuk"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Saiz halaman"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (AS)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Jidar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Lalai"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Kecil"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Tiada"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Nombor halaman"

@@ -6213,3 +6213,39 @@ msgstr "Уреди белешка"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Создај белешка"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Името на белешката како наслов"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Големина на страница"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (САД)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Маргини"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Стандардни"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Мали"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Без маргини"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Броеви на страници"

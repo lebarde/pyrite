@@ -6215,3 +6215,39 @@ msgstr "Muokkaa muistiinpanoa"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Luo muistiinpano"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Muistiinpanon nimi otsikoksi"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Sivukoko"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marginaalit"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Oletus"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Kapeat"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Ei marginaaleja"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Sivunumerot"

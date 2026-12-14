@@ -6208,3 +6208,39 @@ msgstr "Qeydi redaktə et"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Qeyd yarat"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Qeydin adı başlıq kimi"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Səhifə ölçüsü"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ABŞ)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Kənar boşluqlar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Standart"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Kiçik"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Yoxdur"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Səhifə nömrələri"

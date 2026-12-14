@@ -6196,3 +6196,39 @@ msgstr "Sửa ghi chú"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Tạo ghi chú"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Tên ghi chú làm tiêu đề"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Khổ giấy"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (Mỹ)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Lề"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Mặc định"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Hẹp"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Không có"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Số trang"

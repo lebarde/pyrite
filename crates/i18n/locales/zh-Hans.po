@@ -6186,3 +6186,39 @@ msgstr "编辑笔记"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "创建笔记"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "以笔记名称作为标题"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "纸张大小"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter（美国）"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "页边距"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "默认"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "窄"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "无"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "页码"

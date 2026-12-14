@@ -6220,3 +6220,39 @@ msgstr "Змінити нотатку"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Створити нотатку"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Назва нотатки як заголовок"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Розмір сторінки"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (США)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Поля"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Типові"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Вузькі"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Без полів"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Номери сторінок"

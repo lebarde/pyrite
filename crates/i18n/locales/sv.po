@@ -6212,3 +6212,39 @@ msgstr "Redigera en anteckning"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Skapa en anteckning"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Anteckningens namn som rubrik"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Sidstorlek"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marginaler"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Standard"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Små"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Inga"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Sidnummer"

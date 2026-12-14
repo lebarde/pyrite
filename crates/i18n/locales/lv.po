@@ -6221,3 +6221,39 @@ msgstr "Rediģēt piezīmi"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Izveidot piezīmi"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Piezīmes nosaukums kā virsraksts"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Lapas izmērs"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ASV)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Piemales"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Noklusējuma"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Šauras"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Bez piemalēm"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Lappušu numuri"

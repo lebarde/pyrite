@@ -6207,3 +6207,39 @@ msgstr "עריכת פתק"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "יצירת פתק"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "שם הפתק ככותרת"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "גודל עמוד"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ארה״ב)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "שוליים"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "ברירת מחדל"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "צרים"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "ללא"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "מספרי עמודים"

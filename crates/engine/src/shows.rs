@@ -74,6 +74,9 @@ pub enum Dialog {
     Download,
     /// A file of the computer, in the system's file dialog (its `path`).
     OpenFile,
+    /// Export to PDF's options (the title, the page's size and side, the margins, the
+    /// numbers), as Obsidian asks before it exports.
+    ExportPdf,
 }
 
 /// A list the window picks from ([`Shows::Picks`]).

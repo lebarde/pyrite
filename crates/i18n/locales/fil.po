@@ -6217,3 +6217,39 @@ msgstr "I-edit ang isang tala"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Gumawa ng tala"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Ang pangalan ng tala bilang pamagat"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Laki ng pahina"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (US)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Mga margin"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Default"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Maliit"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Wala"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Mga numero ng pahina"

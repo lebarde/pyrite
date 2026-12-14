@@ -6214,3 +6214,39 @@ msgstr "Notitie bewerken"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Notitie maken"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "De naam van de notitie als titel"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Paginaformaat"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (VS)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marges"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Standaard"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Smal"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Geen"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Paginanummers"

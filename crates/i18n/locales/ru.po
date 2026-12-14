@@ -6222,3 +6222,39 @@ msgstr "Изменить заметку"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Создать заметку"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Название заметки как заголовок"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Размер страницы"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (США)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Поля"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Обычные"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Узкие"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Без полей"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Номера страниц"

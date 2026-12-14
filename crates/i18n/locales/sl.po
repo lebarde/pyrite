@@ -6230,3 +6230,39 @@ msgstr "Uredi zapisek"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Ustvari zapisek"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Ime zapiska kot naslov"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Velikost strani"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ZDA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Robovi"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Privzeti"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Ozki"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Brez"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Številke strani"

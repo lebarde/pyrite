@@ -4690,6 +4690,39 @@ fn a_folded_list_item_hides_what_is_under_it() {
     assert_eq!(shown, vec![0, 3]);
 }
 
+/// Export to PDF from the window asks for its options first, as Obsidian does; Escape asks no
+/// more; the choices are kept for the next time.
+#[test]
+fn export_to_pdf_asks_for_its_options() {
+    let (dir, mut s) = vault("export-pdf");
+    s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.exportPdf", json!({}));
+    h.run();
+    assert!(!dir.join("A.pdf").exists(), "it asks first");
+    h.get_by_label("Landscape").click();
+    h.run();
+    h.get_by_label("Page numbers").click();
+    h.run();
+    use egui_kittest::kittest::NodeT;
+    let is_button = |n: &egui_kittest::Node<'_>| n.accesskit_node().role() == egui::accesskit::Role::Button;
+    h.query_all_by_label("Export to PDF").rfind(is_button).unwrap().click();
+    h.run();
+    let pdf = String::from_utf8_lossy(&std::fs::read(dir.join("A.pdf")).unwrap()).into_owned();
+    assert!(pdf.contains("/MediaBox [0 0 841.89 595.28]"), "on its side");
+    assert!(h.query_by_label("Page numbers").is_none(), "the dialog closed");
+    // Again: the same choices, ticked; Escape closes without exporting.
+    std::fs::remove_file(dir.join("A.pdf")).unwrap();
+    h.state_mut().run("file.exportPdf", json!({}));
+    h.run();
+    assert_eq!(NodeT::accesskit_node(&h.get_by_label("Landscape")).toggled(), Some(egui::accesskit::Toggled::True));
+    h.key_press(egui::Key::Escape);
+    h.run();
+    assert!(h.query_by_label("Page numbers").is_none() && !dir.join("A.pdf").exists());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The fold arrows in the margin (Obsidian's): none while the pointer is elsewhere; beside a
 /// heading the pointer is over; always beside a folded one; a click folds and unfolds.
 #[test]

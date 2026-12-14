@@ -6222,3 +6222,39 @@ msgstr "Uredi bilješku"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Stvori bilješku"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Naziv bilješke kao naslov"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Veličina stranice"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (SAD)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Margine"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Zadane"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Male"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Bez margina"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Brojevi stranica"

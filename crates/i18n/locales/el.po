@@ -6218,3 +6218,39 @@ msgstr "Επεξεργασία σημείωσης"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Δημιουργία σημείωσης"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Το όνομα της σημείωσης ως τίτλος"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Μέγεθος σελίδας"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ΗΠΑ)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Περιθώρια"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Προεπιλογή"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Μικρά"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Χωρίς"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Αριθμοί σελίδων"

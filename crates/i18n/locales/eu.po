@@ -6214,3 +6214,39 @@ msgstr "Editatu ohar bat"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Sortu ohar bat"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Oharraren izena izenburu gisa"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Orriaren tamaina"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (AEB)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marjinak"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Lehenetsiak"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Txikiak"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Bat ere ez"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Orrialde-zenbakiak"

@@ -6209,3 +6209,39 @@ msgstr "ჩანაწერის რედაქტირება"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "ჩანაწერის შექმნა"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "ჩანაწერის სახელი სათაურად"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "გვერდის ზომა"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (აშშ)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "ველები"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "ნაგულისხმევი"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "ვიწრო"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "გარეშე"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "გვერდების ნომრები"

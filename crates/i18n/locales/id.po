@@ -6200,3 +6200,39 @@ msgstr "Sunting catatan"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Buat catatan"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Nama catatan sebagai judul"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Ukuran halaman"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (AS)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Margin"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Bawaan"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Kecil"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Tanpa margin"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Nomor halaman"

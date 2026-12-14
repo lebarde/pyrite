@@ -312,7 +312,11 @@ pub fn specs() -> Vec<CommandSpec> {
             .when(|s| if s.vault_root.is_some() { None } else { Some("no vault is open") })
             .keeps_document(),
         CommandSpec::new("file.exportPdf", "Export to PDF", "File › Export", export_pdf).files()
-            .note("pictures embedded alone on a line are drawn")
+            .shows(Shows::Asks(
+                &["path", "pageSize", "fontSize", "title", "pageNumbers", "typeface", "landscape", "margins"],
+                Dialog::ExportPdf,
+            ))
+            .note("pictures embedded alone on a line are drawn; from the window without options, it asks for them first")
             .when(|s| if s.tab.path.is_some() || s.vault_root.is_some() { None } else { Some("save the note first (or run it with `path` from a vault)") })
             .keeps_document(),
         CommandSpec::new("file.copyUrl", "Copy Pyrite URL", "File › Copy Path", copy_url)

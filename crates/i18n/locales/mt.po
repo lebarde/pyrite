@@ -6235,3 +6235,39 @@ msgstr "Editja nota"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Oħloq nota"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "L-isem tan-nota bħala titlu"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Daqs tal-paġna"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marġini"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Default"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Żgħar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Xejn"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Numri tal-paġni"

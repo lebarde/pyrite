@@ -6254,3 +6254,39 @@ msgstr "Golygu nodyn"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Creu nodyn"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Enw’r nodyn yn deitl"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Maint y dudalen"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (UDA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Ymylon"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Rhagosodedig"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Bach"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Dim"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Rhifau tudalennau"

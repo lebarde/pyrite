@@ -342,6 +342,7 @@ impl App {
             && self.confirm_replace.is_none()
             && self.question.is_none()
             && self.download.is_none()
+            && self.export_pdf.is_none()
             && self.rename.is_none()
             && !self.files_access_asking()
             && self.session.disk.conflict.is_none()
@@ -1001,6 +1002,7 @@ impl App {
         self.question(ctx);
         self.files_access_dialog(ctx);
         self.download_dialog(ctx);
+        self.export_pdf_dialog(ctx);
         self.rename_dialog(ctx);
         self.conflict(ctx);
         self.picker(ctx);

@@ -6208,3 +6208,39 @@ msgstr "Muuda märget"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Loo märge"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Märkme nimi pealkirjaks"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Lehe suurus"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Veerised"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Vaikimisi"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Väikesed"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Puuduvad"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Leheküljenumbrid"

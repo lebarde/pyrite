@@ -6209,3 +6209,39 @@ msgstr "Notu düzenle"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Not oluştur"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Notun adı başlık olarak"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Sayfa boyutu"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (ABD)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Kenar boşlukları"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Varsayılan"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Dar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Yok"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Sayfa numaraları"

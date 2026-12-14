@@ -6219,3 +6219,39 @@ msgstr "Upravit poznámku"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Vytvořit poznámku"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Název poznámky jako nadpis"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Velikost stránky"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Okraje"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Výchozí"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Malé"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Žádné"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Čísla stránek"

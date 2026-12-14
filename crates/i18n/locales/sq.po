@@ -6212,3 +6212,39 @@ msgstr "Përpuno një shënim"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Krijo një shënim"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Emri i shënimit si titull"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Madhësia e faqes"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (SHBA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Kufijtë"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Parazgjedhje"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Të vegjël"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Asnjë"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Numrat e faqeve"

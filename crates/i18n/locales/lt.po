@@ -6222,3 +6222,39 @@ msgstr "Redaguoti pastabą"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Sukurti pastabą"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Pastabos pavadinimas kaip antraštė"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Puslapio dydis"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (JAV)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Paraštės"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Numatytosios"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Siauros"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Be paraščių"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Puslapių numeriai"

@@ -6215,3 +6215,39 @@ msgstr "Редактиране на бележка"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Създаване на бележка"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Името на бележката като заглавие"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Размер на страницата"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (САЩ)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Полета"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Стандартни"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Малки"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Без полета"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Номера на страниците"

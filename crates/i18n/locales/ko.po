@@ -6187,3 +6187,39 @@ msgstr "노트 편집"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "노트 만들기"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "노트 이름을 제목으로"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "용지 크기"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "레터(미국)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "여백"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "기본"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "좁게"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "없음"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "쪽 번호"

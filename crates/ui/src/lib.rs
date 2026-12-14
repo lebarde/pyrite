@@ -37,6 +37,7 @@ mod canvas_menu;
 pub mod chat;
 pub mod editor;
 pub mod embeds;
+mod export_pdf;
 pub mod film;
 pub mod font_preview;
 pub mod graph;
@@ -141,6 +142,10 @@ pub struct App {
     bookmarks: bookmarks::BookmarksPane,
     /// The dictionary download's dialog, while it is open.
     download: Option<spelling::Download>,
+    /// Export to PDF's dialog, while it is open.
+    export_pdf: Option<export_pdf::Choices>,
+    /// What the last export from the window chose: the dialog opens with it.
+    export_choices: export_pdf::Choices,
     /// The page preview of a link.
     preview: preview::Preview,
     outgoing: shell::Outgoing,
@@ -350,6 +355,8 @@ impl App {
             bookmarks: bookmarks::BookmarksPane::default(),
             preview: preview::Preview::default(),
             download: None,
+            export_pdf: None,
+            export_choices: Default::default(),
             outgoing: shell::Outgoing::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
@@ -671,6 +678,8 @@ impl App {
             }
             // A dictionary to download: the dialog says what it means first.
             Dialog::Download => self.ask_download(),
+            // Export to PDF from the window: its options first, as Obsidian asks.
+            Dialog::ExportPdf => self.ask_export_pdf(),
             // A file of the computer: the system's dialog, on its own thread.
             Dialog::OpenFile => {
                 let Some(dialog) = self.pick_file else {

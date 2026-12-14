@@ -6212,3 +6212,39 @@ msgstr "Breyta minnispunkti"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Búa til minnispunkt"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Heiti minnispunktsins sem titill"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Síðustærð"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (BNA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Spássíur"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Sjálfgefnar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Litlar"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Engar"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Blaðsíðutöl"

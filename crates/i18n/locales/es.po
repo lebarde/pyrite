@@ -6311,3 +6311,39 @@ msgstr "Editar una nota"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Crear una nota"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "El nombre de la nota como título"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Tamaño de página"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Carta (EE. UU.)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Márgenes"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Predeterminados"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Pequeños"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Ninguno"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Números de página"

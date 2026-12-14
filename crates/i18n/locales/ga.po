@@ -6246,3 +6246,39 @@ msgstr "Cuir nóta in eagar"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Cruthaigh nóta"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Ainm an nóta mar theideal"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Méid an leathanaigh"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (SAM)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Imeallacha"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Réamhshocrú"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Beaga"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Gan imeall"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Uimhreacha leathanaigh"

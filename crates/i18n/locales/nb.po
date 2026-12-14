@@ -6207,3 +6207,39 @@ msgstr "Rediger et notat"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "Opprett et notat"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "Notatets navn som tittel"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "Sidestørrelse"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "Letter (USA)"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "Marger"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "Standard"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "Små"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "Ingen"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "Sidetall"

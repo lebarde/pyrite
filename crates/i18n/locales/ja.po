@@ -6188,3 +6188,39 @@ msgstr "ノートを編集"
 #: crates/engine/src/cmd/notes.rs
 msgid "Create a Note"
 msgstr "ノートを作成"
+
+#: crates/ui/src/export_pdf.rs
+msgid "The note's name as title"
+msgstr "ノート名をタイトルにする"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page size"
+msgstr "用紙サイズ"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "paper"
+msgid "Letter"
+msgstr "レター（米国）"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Margins"
+msgstr "余白"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Default"
+msgstr "既定"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "Small"
+msgstr "狭い"
+
+#: crates/ui/src/export_pdf.rs
+msgctxt "margin"
+msgid "None"
+msgstr "なし"
+
+#: crates/ui/src/export_pdf.rs
+msgid "Page numbers"
+msgstr "ページ番号"

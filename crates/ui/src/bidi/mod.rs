@@ -202,14 +202,7 @@ pub(crate) fn caret_rect(galley: &Galley, bidi: Option<&Bidi>, c: usize) -> Rect
 /// the side it is on. Else where egui puts it.
 pub(crate) fn hit(galley: &Galley, bidi: Option<&Bidi>, p: Pos2) -> usize {
     let Some(bidi) = bidi else { return galley.cursor_from_pos(p.to_vec2()).index.0 };
-    let mut under: Option<(usize, &PlacedRow)> = None;
-    for (start, row) in rows(galley) {
-        under = Some((start, row));
-        if p.y < row.pos.y + row.row.size.y {
-            break;
-        }
-    }
-    let Some((start, row)) = under else { return 0 };
+    let Some((start, row)) = nearest_row(galley, p) else { return 0 };
     let x = p.x - row.pos.x;
     let mut nearest = (f32::INFINITY, start);
     for (k, g) in row.row.glyphs.iter().enumerate() {
@@ -223,6 +216,28 @@ pub(crate) fn hit(galley: &Galley, bidi: Option<&Bidi>, p: Pos2) -> usize {
         }
     }
     nearest.1
+}
+
+/// The row under `p`, or the nearest one: the rows of a table row's cells are side by side,
+/// not in order from top to bottom.
+fn nearest_row(galley: &Galley, p: Pos2) -> Option<(usize, &PlacedRow)> {
+    let mut best: Option<((f32, f32), (usize, &PlacedRow))> = None;
+    for (start, row) in rows(galley) {
+        let (top, bottom) = (row.pos.y, row.pos.y + row.row.size.y);
+        let dy = if p.y < top {
+            top - p.y
+        } else if p.y >= bottom {
+            p.y - bottom + 0.001
+        } else {
+            0.0
+        };
+        let (left, right) = (row.pos.x, row.pos.x + row.row.size.x);
+        let dx = (left - p.x).max(p.x - right).max(0.0);
+        if best.is_none_or(|(d, _)| (dy, dx) < d) {
+            best = Some(((dy, dx), (start, row)));
+        }
+    }
+    best.map(|(_, r)| r)
 }
 
 /// The selection of characters `from..to` of `galley`, from its top-left: on each row, the

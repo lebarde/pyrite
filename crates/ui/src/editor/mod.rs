@@ -6,6 +6,7 @@
 //! What is shown is not always the source (Live Preview hides `**`, `[[…|`, `## `…): each line
 //! keeps a map from shown characters to source bytes, so positions go both ways.
 
+mod cells;
 mod heights;
 mod hit;
 mod layout;
@@ -931,9 +932,10 @@ impl Editor {
         };
         // A rendered table gets its column grid (measured over all its rows).
         let cols = match info.table {
-            Some(t) if mode != Mode::Source && !info.active => {
-                grids.entry(t).or_insert_with(|| st.table(t).map(|tb| self.columns(ui, look, doc, tb, mode))).as_ref()
-            }
+            Some(t) if mode != Mode::Source && !info.active => grids
+                .entry(t)
+                .or_insert_with(|| st.table(t).map(|tb| self.columns(ui, look, doc, tb, mode, wrap)))
+                .as_ref(),
             _ => None,
         };
         // A rendered table shows no delimiter row.
@@ -1566,13 +1568,14 @@ impl Editor {
             caret.top() - if page { step } else { 2.0 }
         };
         if !page {
-            // Within this galley, find the next row's middle.
+            // Within this galley, find the next row's middle (a table row's cells have their
+            // rows side by side: the nearest one).
             let row_y = |l: &Line, r: &egui::epaint::text::PlacedRow| l.origin.y + r.pos.y + r.row.size.y / 2.0;
-            let rows: Vec<f32> = line.galley().rows.iter().map(|r| row_y(line, r)).collect();
+            let rows = line.galley().rows.iter().map(|r| row_y(line, r));
             let next = if down {
-                rows.iter().copied().find(|ry| *ry > caret.bottom())
+                rows.filter(|ry| *ry > caret.bottom()).reduce(f32::min)
             } else {
-                rows.iter().rev().copied().find(|ry| *ry < caret.top())
+                rows.filter(|ry| *ry < caret.top()).reduce(f32::max)
             };
             y = match next {
                 Some(ry) => ry,

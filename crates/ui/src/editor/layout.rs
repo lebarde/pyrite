@@ -160,8 +160,17 @@ struct LayoutKey {
 pub(super) struct Measured {
     pub(super) block: Arc<Block>,
     pub(super) key: (Mode, u64, u64, Kind),
-    pub(super) widths: Arc<Vec<f32>>,
+    pub(super) widths: Arc<Widths>,
     pub(super) used: bool,
+}
+
+/// The widths of a table row's cells: of each one's text, and of its longest word; and what
+/// the row's box takes of the room (its padding and borders, left and right).
+#[derive(Default)]
+pub(super) struct Widths {
+    pub(super) text: Vec<f32>,
+    pub(super) word: Vec<f32>,
+    pub(super) inset: f32,
 }
 
 /// One placed block, from the last frame.
@@ -680,6 +689,46 @@ fn cell_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
         .collect()
 }
 
+/// The width of each cell's longest word (a table row's): the narrowest its column can be
+/// without cutting one. A word goes on across the pieces it is made of (`(`, code, `)`), each
+/// part in its piece's style.
+fn word_widths(ui: &egui::Ui, pieces: &[Piece]) -> Vec<f32> {
+    let n = pieces.iter().filter_map(|p| p.cell).max().map_or(0, |m| m.saturating_add(1));
+    let mut out = vec![0.0f32; n];
+    let mut word = LayoutJob::default();
+    let mut last: Option<usize> = None;
+    let mut measure = |word: &mut LayoutJob, k: Option<usize>| {
+        if let Some(slot) = k.and_then(|k| out.get_mut(k))
+            && !word.text.is_empty()
+        {
+            let job = std::mem::take(word);
+            *slot = slot.max(ui.ctx().fonts_mut(|f| f.layout_job(job)).size().x);
+        }
+        *word = LayoutJob::default();
+    };
+    for p in pieces.iter().filter(|p| p.display != Display::Hidden && p.cell.is_some()) {
+        if p.cell != last {
+            measure(&mut word, last);
+            last = p.cell;
+        }
+        if let Some(m) = &p.math {
+            word.append("", m.layout.width * m.em, p.format.clone());
+        }
+        let pad = boxed(p).map_or(0.0, |(l, r)| l + r);
+        let mut lead = pad;
+        for (i, part) in p.text.split(char::is_whitespace).enumerate() {
+            if i > 0 {
+                measure(&mut word, last);
+            }
+            if !part.is_empty() {
+                word.append(part, std::mem::take(&mut lead), p.format.clone());
+            }
+        }
+    }
+    measure(&mut word, last);
+    out
+}
+
 /// The running text of a block as it is laid out, piece after piece: the job for the fonts, and
 /// what the shown characters will have to be matched with.
 struct Run<'a> {
@@ -715,6 +764,10 @@ struct Run<'a> {
     started: Option<usize>,
     /// Where each cell after the first starts (galley characters): ordered on its own.
     cells: Vec<usize>,
+    /// The cells are laid out each on its own, wrapped in its column ([`super::cells`]): where
+    /// each starts in the job's text (its column, a byte), and no room is left before it.
+    wrapped: bool,
+    marks: Vec<(usize, usize)>,
     /// The right padding of the inline box just laid out: room before what follows it.
     carry: f32,
 }
@@ -763,6 +816,12 @@ impl Run<'_> {
         self.started = Some(k);
         if self.chars > 0 {
             self.cells.push(self.chars);
+        }
+        self.marks.push((k, self.job.text.len()));
+        // The room after an inline box ending the cell before isn't this one's.
+        self.carry = 0.0;
+        if self.wrapped {
+            return 0.0;
         }
         let width = self.own.get(k).copied().unwrap_or(0.0);
         let target = self.text_x(c, k).unwrap_or(self.x);
@@ -929,6 +988,10 @@ fn layout_block(
     let room = math_room(ui, &pieces);
     let line_format = look.text_format(&line_style);
     let (line_ascent, _) = font_metrics(ui, &line_format);
+    let own = if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() };
+    // A cell wider than its column: the row's cells wrap, each in its column.
+    let wrapped = cols
+        .is_some_and(|c| own.iter().enumerate().any(|(k, w)| c.w.get(k).is_some_and(|cw| *w > cw - 2.0 * c.pad + 0.5)));
     let mut run = Run {
         ui,
         kind,
@@ -937,7 +1000,7 @@ fn layout_block(
         line_format: &line_format,
         line_ascent,
         cols,
-        own: if cols.is_some() { cell_widths(ui, &pieces) } else { Vec::new() },
+        own,
         cell_rtl: if cols.is_some() { cell_ways(&pieces) } else { Vec::new() },
         turned: cols.is_some() && dir == Direction::Rtl,
         job: LayoutJob { wrap: wrapping, ..LayoutJob::default() },
@@ -951,12 +1014,27 @@ fn layout_block(
         x: 0.0,
         started: None,
         cells: Vec::new(),
+        wrapped,
+        marks: Vec::new(),
         carry: 0.0,
     };
     for p in &pieces {
         run.add(p);
     }
-    let Run { mut job, mut segs, boxes, bullets, icons, pending, backs, chars, cells: cell_starts, .. } = run;
+    let Run {
+        mut job,
+        mut segs,
+        boxes,
+        bullets,
+        icons,
+        pending,
+        backs,
+        chars,
+        cells: cell_starts,
+        marks,
+        cell_rtl,
+        ..
+    } = run;
     // A rendered `$$` block: one placeholder as tall as the formula, which is centred on it.
     let block_math = rl.math.as_deref().map(|tex| {
         let m = block_math_look(look, &rl.elem, tex);
@@ -978,9 +1056,15 @@ fn layout_block(
     {
         first.leading_space = lead;
     }
-    let (galley, bidi) = match right_to_left(ui, &job, inner, cols.is_some(), &cell_starts, dir) {
-        Some((g, b)) => (g, Some(b)),
-        None => (ui.ctx().fonts_mut(|f| f.layout_job(job)), None),
+    let turned = dir == Direction::Rtl;
+    let cut =
+        cols.filter(|_| wrapped).and_then(|c| super::cells::wrap_cells(ui.ctx(), &job, &marks, c, &cell_rtl, turned));
+    let (galley, bidi) = match cut {
+        Some((g, b)) => (g, Some(Arc::new(b))),
+        None => match right_to_left(ui, &job, inner, cols.is_some(), &cell_starts, dir) {
+            Some((g, b)) => (g, Some(b)),
+            None => (ui.ctx().fonts_mut(|f| f.layout_job(job)), None),
+        },
     };
     let above = if block_math.is_none() { (line_leading(ui, &line_format) / 2.0).round() } else { 0.0 };
     let above = if above >= 1.0 && above.is_finite() { above } else { 0.0 };
@@ -1103,7 +1187,7 @@ impl Editor {
         layout
     }
 
-    /// The cell widths of a rendered table row, cached like layouts.
+    /// The widths of a rendered table row's cells, cached like layouts.
     pub(super) fn widths(
         &mut self,
         ui: &egui::Ui,
@@ -1111,7 +1195,7 @@ impl Editor {
         block: &Arc<Block>,
         role: table::Role,
         mode: Mode,
-    ) -> Arc<Vec<f32>> {
+    ) -> Arc<Widths> {
         let key = (mode, look.theme.version(), look.fonts_key(), Kind::Row(role));
         let addr = Arc::as_ptr(block) as usize;
         if let Some(m) = self.measured.get_mut(&addr)
@@ -1121,13 +1205,15 @@ impl Editor {
             m.used = true;
             return Arc::clone(&m.widths);
         }
-        let (p, _, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None, None);
-        let widths = Arc::new(cell_widths(ui, &p));
+        let (p, line, _, _) = pieces(look, block, Kind::Row(role), "", mode, false, None, None);
+        let inset = line.padding.left + line.padding.right + line.border_width.left + line.border_width.right;
+        let widths = Arc::new(Widths { text: cell_widths(ui, &p), word: word_widths(ui, &p), inset });
         self.measured.insert(addr, Measured { block: Arc::clone(block), key, widths: Arc::clone(&widths), used: true });
         widths
     }
 
-    /// The column grid of a rendered table: each column as wide as its widest cell.
+    /// The column grid of a rendered table: each column as wide as its widest cell, the
+    /// widest narrowed for the table to fit `room` ([`super::cells::fit`]).
     pub(super) fn columns(
         &mut self,
         ui: &egui::Ui,
@@ -1135,26 +1221,33 @@ impl Editor {
         doc: &Document,
         t: &table::Table,
         mode: Mode,
+        room: f32,
     ) -> Columns {
         let cell = look.style(&[EDITOR, Node::with("tr", &[]), Node::new("td")]);
         let pad = cell.padding.left.max(cell.padding.right);
         let mut w: Vec<f32> = vec![0.0; t.aligns.len()];
+        let mut words: Vec<f32> = vec![0.0; t.aligns.len()];
+        let mut inset = 0.0f32;
         for i in t.blocks.clone() {
             let Some(role) = t.role(i).filter(|r| *r != table::Role::Delimiter) else { continue };
             let Some(block) = doc.blocks.get(i) else { continue };
-            for (k, cw) in self.widths(ui, look, block, role, mode).iter().enumerate() {
-                if let Some(col) = w.get_mut(k) {
-                    *col = col.max(*cw + 2.0 * pad);
-                }
+            let measured = self.widths(ui, look, block, role, mode);
+            inset = inset.max(measured.inset);
+            for (col, cw) in w.iter_mut().zip(&measured.text) {
+                *col = col.max(*cw + 2.0 * pad);
+            }
+            for (col, cw) in words.iter_mut().zip(&measured.word) {
+                *col = col.max(*cw + 2.0 * pad);
             }
         }
+        let w: Vec<f32> = w.into_iter().map(|cw| cw.max(2.0 * pad + 8.0)).collect();
+        let w = super::cells::fit(&w, &words, room - inset);
         let mut x = Vec::with_capacity(w.len());
         let mut at = 0.0f32;
         for cw in &w {
             x.push(at);
-            at += cw.max(2.0 * pad + 8.0);
+            at += cw;
         }
-        let w = w.into_iter().map(|cw| cw.max(2.0 * pad + 8.0)).collect();
         Columns { x, w, pad, aligns: t.aligns.clone() }
     }
 

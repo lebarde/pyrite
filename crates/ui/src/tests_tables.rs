@@ -424,3 +424,85 @@ fn the_arrows_leave_a_table_at_its_edges() {
     key(&mut h, Key::ArrowRight);
     assert_eq!(caret(&h), (2, 7), "the note's end: the caret stays");
 }
+
+/// A table wider than the note fits it, its cells' text wrapped in their columns (owner's bug,
+/// 2026-12-14: a wide table went off the note at its right).
+#[test]
+fn a_wide_table_wraps_its_cells_to_fit_the_note() {
+    let long = "dessins à main levée dans le coffre, lus puis édités dans un éditeur natif à venir";
+    let answer = "format : afficher le dessin en lecture, puis un éditeur natif, peut-être plus tard";
+    let text = format!(
+        "Intro\n\n| # | Plugin | Ce qu'il fait | Réponse |\n|---|---|---|---|\n| 1 | Excalidraw | {long} | {answer} |"
+    );
+    let h = table_at(&text, 0, 0);
+    let st = h.state();
+    let doc = &st.session.tab.doc;
+    let note = st.editor.line_frame(0).expect("the paragraph");
+    let (cells, row) = st.editor.table_cells(4).expect("the body row");
+    let (_, head) = st.editor.table_cells(2).expect("the header");
+    let right = cells.iter().map(|c| c.right()).fold(0.0, f32::max);
+    assert!(right <= note.right() + 0.5, "the table ends at {right}, the note at {}", note.right());
+    assert!(row.height() > 2.0 * head.height(), "the row's cells wrap: {row:?} under {head:?}");
+    // Each cell's text shows in its column, its last word too.
+    let row_text = doc.block(4).map(|b| b.text.clone()).unwrap_or_default();
+    for (k, word) in [(2, "venir"), (3, "tard")] {
+        let off = row_text.find(word).expect("the word");
+        let at = st.editor.point_of(doc, pyrite_engine::model::Pos { block: 4, off }).expect("shown");
+        let cell = cells.get(k).copied().unwrap_or(egui::Rect::NOTHING);
+        assert!(cell.x_range().contains(at.x) && row.y_range().contains(at.y), "{word} at {at:?}, its cell {cell:?}");
+        assert!(at.y > head.bottom() + head.height(), "{word} is on a row of its cell under the first: {at:?}");
+    }
+}
+
+/// A click on a wrapped cell's second row puts the caret on the word clicked.
+#[test]
+fn a_click_in_a_wrapped_cell_finds_its_word() {
+    let long = "dessins à main levée dans le coffre, lus puis édités dans un éditeur natif à venir";
+    let text = format!("Intro\n\n| # | Plugin | Ce qu'il fait |\n|---|---|---|\n| 1 | Excalidraw | {long} {long} |");
+    let mut h = table_at(&text, 0, 0);
+    let row_text = row(&h, 4);
+    let off = row_text.rfind("natif").expect("the word");
+    let at = {
+        let st = h.state();
+        st.editor.point_of(&st.session.tab.doc, pyrite_engine::model::Pos { block: 4, off: off + 2 }).expect("shown")
+    };
+    h.hover_at(at);
+    h.run();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+    }
+    h.run();
+    let (block, got) = caret(&h);
+    assert_eq!(block, 4);
+    assert!(got.abs_diff(off + 2) <= 1, "the caret at {got}, the click on {}", off + 2);
+}
+
+/// A wide table going right to left fits the note too: its first column at the right, each
+/// cell's text wrapped in its column.
+#[test]
+fn a_wide_right_to_left_table_wraps_its_cells() {
+    let long = "שלום עולם ".repeat(14);
+    let text = format!("Intro\n\n| מספר | תיאור | הערה |\n|---|---|---|\n| 1 | {long} | {long} |");
+    let h = table_at(&text, 0, 0);
+    let st = h.state();
+    let note = st.editor.line_frame(0).expect("the paragraph");
+    let (cells, body) = st.editor.table_cells(4).expect("the body row");
+    let (_, head) = st.editor.table_cells(2).expect("the header");
+    let (left, right) = cells.iter().fold((f32::INFINITY, 0.0f32), |(l, r), c| (l.min(c.left()), r.max(c.right())));
+    assert!(left >= note.left() - 0.5 && right <= note.right() + 0.5, "{left}..{right} in {note:?}");
+    assert!(body.height() > 2.0 * head.height(), "the row's cells wrap: {body:?} under {head:?}");
+    let first = cells.first().map_or(0.0, |c| c.left());
+    let last = cells.last().map_or(0.0, |c| c.left());
+    assert!(first > last, "the first column is at the right: {cells:?}");
+    // The text shows in its cell.
+    let row_text = row(&h, 4);
+    let off = row_text.rfind("עולם").expect("the word");
+    let at = st.editor.point_of(&st.session.tab.doc, pyrite_engine::model::Pos { block: 4, off }).expect("shown");
+    let cell = cells.get(2).copied().unwrap_or(egui::Rect::NOTHING);
+    assert!(cell.x_range().contains(at.x) && body.y_range().contains(at.y), "{at:?} in {cell:?}");
+}

@@ -97,6 +97,17 @@ struct Line {
     number: usize,
 }
 
+/// YAML's blanks: spaces and tabs, and a line's `\r`. Other white space (a no-break space, a
+/// form feed) is part of a value, as YAML reads it.
+fn is_space(c: char) -> bool {
+    matches!(c, ' ' | '\t' | '\r')
+}
+
+/// `text` without the blanks around it.
+fn trim(text: &str) -> &str {
+    text.trim_matches(is_space)
+}
+
 /// Read a YAML text. An empty text is `Null`.
 pub fn parse(text: &str) -> Result<Yaml, YamlError> {
     if text.len() > MAX_BYTES {
@@ -110,7 +121,7 @@ pub fn parse(text: &str) -> Result<Yaml, YamlError> {
             return Err(YamlError { line: i + 1, message: "a tab can't indent YAML".into() });
         }
         let indent = raw.len() - body.len();
-        lines.push(Line { indent, text: body.trim_end().to_string(), number: i + 1 });
+        lines.push(Line { indent, text: body.trim_end_matches(is_space).to_string(), number: i + 1 });
     }
     let mut p = Parser { lines, at: 0 };
     p.skip_blank();
@@ -266,7 +277,7 @@ impl Parser {
                 return Err(self.error("a key is expected here (`key: value`)"));
             };
             let key = key_text(key).map_err(|m| YamlError { line: line.number, message: m })?;
-            let rest = strip_comment(rest).trim().to_string();
+            let rest = trim(strip_comment(rest)).to_string();
             self.at += 1;
             let value = if rest.is_empty() {
                 self.skip_blank();
@@ -332,7 +343,7 @@ struct Block {
 }
 
 fn block_style(rest: &str) -> Option<Block> {
-    let rest = strip_comment(rest).trim();
+    let rest = trim(strip_comment(rest));
     let folded = match rest.chars().next()? {
         '|' => false,
         '>' => true,
@@ -367,25 +378,54 @@ fn split_key(text: &str) -> Option<(&str, &str)> {
     if text.starts_with('[') || text.starts_with('{') {
         return None;
     }
+    let found = outside_quotes(
+        text,
+        |i, _| i == 0,
+        |i, c, prev| match c {
+            '#' if prev == ' ' => Some(None),
+            ':' => {
+                let after = text.get(i + 1..).unwrap_or("");
+                (after.is_empty() || after.starts_with(' '))
+                    .then(|| text.get(..i).map(|key| (key.trim_end_matches(is_space), after)))
+            }
+            _ => None,
+        },
+    );
+    found.0.flatten()
+}
+
+/// Walk `text`'s characters outside its quoted texts, `visit(index, char, previous char)` each
+/// until it answers. A quote opens where `opens(index, previous char)` allows; within it, `\"`
+/// (double quotes) and `''` (single quotes) don't close it. The answer, and whether the text
+/// ends within a quote.
+fn outside_quotes<R>(
+    text: &str,
+    opens: impl Fn(usize, char) -> bool,
+    mut visit: impl FnMut(usize, char, char) -> Option<R>,
+) -> (Option<R>, bool) {
     let mut quote: Option<char> = None;
     let mut prev = ' ';
-    for (i, c) in text.char_indices() {
+    let mut chars = text.char_indices().peekable();
+    while let Some((i, c)) = chars.next() {
         match quote {
+            Some('"') if c == '\\' => {
+                chars.next();
+            }
+            Some('\'') if c == '\'' && chars.peek().is_some_and(|&(_, next)| next == '\'') => {
+                chars.next();
+            }
             Some(q) if c == q => quote = None,
             Some(_) => {}
-            None if (c == '"' || c == '\'') && i == 0 => quote = Some(c),
-            None if c == '#' && prev == ' ' => return None,
-            None if c == ':' => {
-                let after = text.get(i + 1..).unwrap_or("");
-                if after.is_empty() || after.starts_with(' ') {
-                    return Some((text.get(..i)?.trim_end(), after));
+            None if (c == '"' || c == '\'') && opens(i, prev) => quote = Some(c),
+            None => {
+                if let Some(answer) = visit(i, c, prev) {
+                    return (Some(answer), false);
                 }
             }
-            None => {}
         }
         prev = c;
     }
-    None
+    (None, quote.is_some())
 }
 
 /// A key as written: unquoted.
@@ -399,62 +439,34 @@ fn key_text(key: &str) -> Result<String, String> {
 
 /// The text before a ` # comment` (outside quotes).
 fn strip_comment(text: &str) -> &str {
-    let mut quote: Option<char> = None;
-    let mut prev = ' ';
-    for (i, c) in text.char_indices() {
-        match quote {
-            Some(q) if c == q => quote = None,
-            Some(_) => {}
-            None if c == '"' || c == '\'' => {
-                if prev == ' ' || prev == '[' || prev == '{' || prev == ',' || prev == ':' || i == 0 {
-                    quote = Some(c);
-                }
-            }
-            None if c == '#' && (prev == ' ' || i == 0) => return text.get(..i).unwrap_or(text).trim_end(),
-            None => {}
-        }
-        prev = c;
-    }
-    text
+    let opens = |i, prev| i == 0 || matches!(prev, ' ' | '[' | '{' | ',' | ':');
+    let (comment, _) = outside_quotes(text, opens, |i, c, prev| (c == '#' && (prev == ' ' || i == 0)).then_some(i));
+    comment.and_then(|i| text.get(..i)).map_or(text, |t| t.trim_end_matches(is_space))
 }
 
 fn flow_balanced(text: &str) -> bool {
     let mut depth = 0i64;
-    let mut quote: Option<char> = None;
-    for c in text.chars() {
-        match quote {
-            Some(q) if c == q => quote = None,
-            Some(_) => {}
-            None => match c {
-                '"' | '\'' => quote = Some(c),
-                '[' | '{' => depth += 1,
-                ']' | '}' => depth -= 1,
-                _ => {}
-            },
+    let count = |_, c, _| {
+        match c {
+            '[' | '{' => depth += 1,
+            ']' | '}' => depth -= 1,
+            _ => {}
         }
-    }
-    depth <= 0 && quote.is_none()
+        None::<()>
+    };
+    let (_, in_quote) = outside_quotes(text, |_, _| true, count);
+    depth <= 0 && !in_quote
 }
 
+/// Whether the quote `text` starts with closes in it.
 fn quote_closed(text: &str) -> bool {
-    let mut chars = text.chars();
-    let Some(q) = chars.next() else { return true };
-    let mut escaped = false;
-    for c in chars {
-        if escaped {
-            escaped = false;
-        } else if q == '"' && c == '\\' {
-            escaped = true;
-        } else if c == q {
-            return true;
-        }
-    }
-    false
+    let (_, in_quote) = outside_quotes(text, |i, _| i == 0, |_, _, _| Some(()));
+    !in_quote
 }
 
 /// A scalar, or a `[…]` / `{…}` value.
 fn scalar_or_flow(text: &str, depth: usize) -> Result<Yaml, String> {
-    let t = text.trim();
+    let t = trim(text);
     if t.starts_with('[') || t.starts_with('{') {
         let mut f = Flow { chars: t.chars().collect(), at: 0 };
         let v = f.value(depth)?;
@@ -469,7 +481,7 @@ fn scalar_or_flow(text: &str, depth: usize) -> Result<Yaml, String> {
 
 /// A scalar's value: a quoted text, or a plain one read as null, a boolean, a number or a text.
 fn scalar(t: &str) -> Result<Yaml, String> {
-    let t = t.trim();
+    let t = trim(t);
     if let Some(inner) = t.strip_prefix('\'') {
         let Some(inner) = inner.strip_suffix('\'') else { return Err("a quote never closes".into()) };
         return Ok(Yaml::Str(inner.replace("''", "'")));
@@ -546,7 +558,7 @@ impl Flow {
     }
 
     fn space(&mut self) {
-        while self.peek().is_some_and(char::is_whitespace) {
+        while self.peek().is_some_and(|c| is_space(c) || c == '\n') {
             self.at += 1;
         }
     }
@@ -592,6 +604,9 @@ impl Flow {
                     } else {
                         Yaml::Null
                     };
+                    if entries.iter().any(|(k, _)| *k == key) {
+                        return Err(format!("the key `{key}` is written twice"));
+                    }
                     entries.push((key, value));
                     self.space();
                     match self.peek() {
@@ -612,7 +627,8 @@ impl Flow {
             self.at += 1;
             while let Some(c) = self.peek() {
                 self.at += 1;
-                if c == '\\' && q == '"' {
+                let doubled = q == '\'' && c == q && self.peek() == Some(q);
+                if (c == '\\' && q == '"') || doubled {
                     self.at += 1;
                 } else if c == q {
                     break;
@@ -621,14 +637,15 @@ impl Flow {
         } else {
             while let Some(c) = self.peek() {
                 let ends = c == ',' || c == ']' || c == '}' || (key && c == ':');
-                let colon_ends = c == ':' && self.chars.get(self.at + 1).is_none_or(|n| n.is_whitespace());
+                let colon_ends = c == ':' && self.chars.get(self.at + 1).is_none_or(|n| is_space(*n) || *n == '\n');
                 if ends || colon_ends {
                     break;
                 }
                 self.at += 1;
             }
         }
-        self.chars.get(start..self.at).map(|s| s.iter().collect::<String>()).unwrap_or_default().trim().to_string()
+        let text = self.chars.get(start..self.at).map(|s| s.iter().collect::<String>()).unwrap_or_default();
+        trim(&text).to_string()
     }
 }
 
@@ -659,7 +676,7 @@ fn write_map(out: &mut String, m: &[(String, Yaml)], indent: usize) {
                 let _ = writeln!(out, "{pad}{key}:");
                 write_list(out, inner, indent + 2);
             }
-            Yaml::Str(s) if s.contains('\n') => {
+            Yaml::Str(s) if s.contains('\n') && literal_keeps(s) => {
                 let _ = writeln!(out, "{pad}{key}: |{}", if s.ends_with('\n') { "" } else { "-" });
                 for l in s.trim_end_matches('\n').split('\n') {
                     if l.is_empty() {
@@ -701,6 +718,18 @@ fn write_list(out: &mut String, l: &[Yaml], indent: usize) {
     }
 }
 
+/// Whether a text with line breaks reads back the same as a literal block (`|`); else it is
+/// written double-quoted. A block can't keep white space at a line's start before the first
+/// (it would set the indent), at a line's end, a line of nothing but spaces, more than one
+/// final line break, or a control character.
+fn literal_keeps(s: &str) -> bool {
+    let body = s.strip_suffix('\n').unwrap_or(s);
+    !body.starts_with(char::is_whitespace)
+        && !body.ends_with('\n')
+        && body.split('\n').all(|l| !l.ends_with(char::is_whitespace))
+        && !s.chars().any(|c| c.is_control() && c != '\n')
+}
+
 /// A value on one line: scalars, and `[…]` / `{…}` for lists and maps.
 fn inline(v: &Yaml) -> String {
     match v {
@@ -727,6 +756,10 @@ pub fn quote_if_needed(s: &str, key: bool) -> String {
     ]);
     let bare = !s.is_empty()
         && !special_start
+        // White space around a text is kept by quotes only; a control character needs them.
+        && !s.starts_with(char::is_whitespace)
+        && !s.ends_with(char::is_whitespace)
+        && !s.contains(char::is_control)
         && !s.ends_with([' ', ':'])
         && !s.contains(": ")
         && !s.contains(" #")
@@ -763,6 +796,36 @@ mod tests {
 
     fn s(t: &str) -> Yaml {
         Yaml::Str(t.into())
+    }
+
+    /// A quote escaped within a quoted text (`''`, `\"`) doesn't end it: a ` #` after it is
+    /// the text's, not a comment (found by fuzzing).
+    #[test]
+    fn an_escaped_quote_keeps_its_text_whole() {
+        let y = parse("a: 'l''été #1' # c\nb: \"il dit \\\"oui\\\" #2\"\nc: [ 'x'' #', \"]\" ]").unwrap();
+        assert_eq!(y.get("a"), Some(&s("l'été #1")));
+        assert_eq!(y.get("b"), Some(&s("il dit \"oui\" #2")));
+        assert_eq!(y.get("c"), Some(&Yaml::List(vec![s("x' #"), s("]")])));
+        // A key twice is refused on one line as on several (written back, it could not be read).
+        assert!(parse("a: {'': 1, '': 2}").is_err());
+    }
+
+    /// White space other than spaces and tabs is part of a value, and what Pyrite writes reads
+    /// back the same: a French text ending in a no-break space, a control character (found by
+    /// fuzzing: a property edited elsewhere in the note lost them).
+    #[test]
+    fn white_space_around_a_value_survives_writing() {
+        assert_eq!(parse("a: x\u{a0}").unwrap().get("a"), Some(&s("x\u{a0}")));
+        assert_eq!(parse("a: '\u{b}'  # c").unwrap().get("a"), Some(&s("\u{b}")));
+        let texts = ["\u{a0}Note", "Époque\u{202f}", "\u{b}", "\u{c}|", "tn\"\u{b}", " x", "\u{85}"];
+        // Several lines: a block (`|`) keeps them unless white space or a control character
+        // is where it can't.
+        let lines = [" y\nz\n", "a\n\n", "a  \nb", "a\n  \nb", "\tcode\n", "a\n\tb", "a\nb\n", "a\n\nb"];
+        for text in texts.into_iter().chain(lines) {
+            let v = Yaml::Map(vec![("k".into(), s(text))]);
+            let written = write(&v);
+            assert_eq!(parse(&written).unwrap(), v, "{written}");
+        }
     }
 
     #[test]

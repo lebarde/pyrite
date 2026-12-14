@@ -3637,6 +3637,9 @@ msgstr "Muudetud"
 msgid "Embeds"
 msgstr "Põimingud"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Seda baasi ei saa lugeda: {error}"
 

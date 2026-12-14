@@ -3625,6 +3625,9 @@ msgstr "更新日時"
 msgid "Embeds"
 msgstr "埋め込み"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "このベースを読み込めません: {error}"
 

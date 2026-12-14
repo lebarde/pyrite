@@ -3624,6 +3624,9 @@ msgstr "수정한 날짜"
 msgid "Embeds"
 msgstr "삽입 항목"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "이 베이스를 읽을 수 없습니다: {error}"
 

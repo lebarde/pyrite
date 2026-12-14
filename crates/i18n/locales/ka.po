@@ -3638,6 +3638,9 @@ msgstr "შეცვლილი"
 msgid "Embeds"
 msgstr "ჩასმები"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "ამ ბაზის წაკითხვა შეუძლებელია: {error}"
 

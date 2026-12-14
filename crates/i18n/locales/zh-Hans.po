@@ -3623,6 +3623,9 @@ msgstr "修改时间"
 msgid "Embeds"
 msgstr "嵌入"
 
+msgid "{property}: {value}"
+msgstr "{property}：{value}"
+
 msgid "This base can't be read: {error}"
 msgstr "无法读取此数据库：{error}"
 

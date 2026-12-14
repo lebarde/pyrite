@@ -212,7 +212,8 @@ pub fn link_value(t: &str) -> Option<Value> {
         return None;
     }
     let (target, display) = match inner.split_once('|') {
-        Some((a, b)) => (a, Some(Arc::from(b))),
+        // In a table the alias bar is escaped: `[[Note\|alias]]`.
+        Some((a, b)) => (a.trim_end().strip_suffix('\\').unwrap_or(a), Some(Arc::from(b))),
         None => (inner, None),
     };
     Some(Value::Link { target: target.trim().into(), display })

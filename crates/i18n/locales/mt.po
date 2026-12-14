@@ -3648,6 +3648,9 @@ msgstr "Mibdul"
 msgid "Embeds"
 msgstr "Inkorporazzjonijiet"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Din il-bażi ma tistax tinqara: {error}"
 

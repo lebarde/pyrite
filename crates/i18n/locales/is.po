@@ -3641,6 +3641,9 @@ msgstr "Breytt"
 msgid "Embeds"
 msgstr "Ívafningar"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Ekki er hægt að lesa þennan grunn: {error}"
 

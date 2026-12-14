@@ -3381,6 +3381,22 @@ fn snippets_show_their_line_rendered() {
     assert!(colours.len() > 1, "the link and the tag in their colour");
 }
 
+/// A canvas card's done task is struck through, not underlined: its text, scaled with the board,
+/// keeps a line height to its size, so egui's strike (half the row's height) crosses the letters
+/// (seen in the launch screenshots, 2026-12-14).
+#[test]
+fn a_card_strikes_its_done_task_through_the_letters() {
+    let mut h = harness(Session::new(sample_document()));
+    h.run();
+    let job = crate::editor::markdown_job(&mut h.state_mut().look, "- [x] Done\n- [ ] Open", 400.0, 0.5);
+    let struck: Vec<_> = job.sections.iter().filter(|s| s.format.strikethrough != egui::Stroke::NONE).collect();
+    assert!(!struck.is_empty(), "the done task is struck");
+    for s in &job.sections {
+        let (size, height) = (s.format.font_id.size, s.format.line_height.unwrap_or(0.0));
+        assert!(height < size * 2.5, "a line height to the scaled size: {size} {height}");
+    }
+}
+
 /// #18: in Live Preview, a `$$` block being edited shows its formula under its last line, where
 /// it will show once the caret leaves; not in Source mode, nor once the caret is elsewhere.
 #[test]

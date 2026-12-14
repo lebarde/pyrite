@@ -3647,6 +3647,9 @@ msgstr "Τροποποιήθηκε"
 msgid "Embeds"
 msgstr "Ενσωματώσεις"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Αυτή η βάση δεν μπορεί να διαβαστεί: {error}"
 

@@ -3651,6 +3651,9 @@ msgstr "Newidiwyd"
 msgid "Embeds"
 msgstr "Mewnosodiadau"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Nid oes modd darllen y sylfaen hon: {error}"
 

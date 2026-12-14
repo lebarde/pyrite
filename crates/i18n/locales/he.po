@@ -3629,6 +3629,9 @@ msgstr "שונה"
 msgid "Embeds"
 msgstr "הטמעות"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "אי אפשר לקרוא את הבסיס הזה: {error}"
 

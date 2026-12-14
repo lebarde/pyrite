@@ -3633,6 +3633,9 @@ msgstr "Đã sửa"
 msgid "Embeds"
 msgstr "Nội dung nhúng"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Không đọc được cơ sở này: {error}"
 

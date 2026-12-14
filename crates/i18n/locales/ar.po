@@ -3638,6 +3638,9 @@ msgstr "التعديل"
 msgid "Embeds"
 msgstr "التضمينات"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "لا يمكن قراءة هذه القاعدة: {error}"
 

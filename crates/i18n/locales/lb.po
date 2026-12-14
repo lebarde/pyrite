@@ -3646,6 +3646,9 @@ msgstr "Geännert"
 msgid "Embeds"
 msgstr "Abettungen"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Dës Basis kann net gelies ginn: {error}"
 

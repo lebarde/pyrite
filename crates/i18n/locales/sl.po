@@ -3643,6 +3643,9 @@ msgstr "Spremenjeno"
 msgid "Embeds"
 msgstr "Vdelave"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Te baze ni mogoče prebrati: {error}"
 

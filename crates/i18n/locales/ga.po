@@ -3651,6 +3651,9 @@ msgstr "Athraithe"
 msgid "Embeds"
 msgstr "Leabuithe"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Ní féidir an bonn seo a léamh: {error}"
 

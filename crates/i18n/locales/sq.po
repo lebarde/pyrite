@@ -3641,6 +3641,9 @@ msgstr "Ndryshuar"
 msgid "Embeds"
 msgstr "Ngulitje"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Kjo bazë nuk mund të lexohet: {error}"
 

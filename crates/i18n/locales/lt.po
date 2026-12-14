@@ -3643,6 +3643,9 @@ msgstr "Pakeista"
 msgid "Embeds"
 msgstr "Įterpiniai"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Šios bazės nepavyksta perskaityti: {error}"
 

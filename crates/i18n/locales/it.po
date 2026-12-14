@@ -3741,6 +3741,9 @@ msgstr "Modificato"
 msgid "Embeds"
 msgstr "Incorporamenti"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Impossibile leggere questa base: {error}"
 

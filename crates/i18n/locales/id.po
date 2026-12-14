@@ -3637,6 +3637,9 @@ msgstr "Diubah"
 msgid "Embeds"
 msgstr "Sematan"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Basis ini tidak dapat dibaca: {error}"
 

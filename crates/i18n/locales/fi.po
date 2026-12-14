@@ -3644,6 +3644,9 @@ msgstr "Muokattu"
 msgid "Embeds"
 msgstr "Upotukset"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Tätä basea ei voi lukea: {error}"
 

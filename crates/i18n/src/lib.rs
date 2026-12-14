@@ -687,6 +687,11 @@ msgstr "Supprimer {name} ?"
         assert_eq!(tr("No such text in the catalog"), "No such text in the catalog");
         assert_eq!(trn("{n} word", "{n} words", 0), "{n} mot", "0 is singular in French");
         assert_eq!(trn("{n} word", "{n} words", 2), "{n} mots");
+        // A base card's property and value: French puts a space before the colon.
+        assert_eq!(
+            fill(tr("{property}: {value}"), &[("property", &"Époque"), ("value", &"Baroque")]),
+            "Époque : Baroque"
+        );
         set_language(Lang::En);
         assert_eq!(trn("{n} word", "{n} words", 0), "{n} words");
         // Another thread starts in English.

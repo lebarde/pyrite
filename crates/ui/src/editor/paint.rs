@@ -265,17 +265,21 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
         let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None, None);
         let done = rl.elem.classes.contains(&"done");
         if i > 0 {
-            let mut f = look.text_format(&line_style);
-            f.font_id.size *= scale;
-            job.append("\n", 0.0, f);
+            job.append("\n", 0.0, scaled(look.text_format(&line_style), scale));
         }
         for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
-            let mut f = p.format.clone();
-            f.font_id.size = (f.font_id.size * scale).max(1.0);
-            job.append(glyph_text(p, done), 0.0, f);
+            job.append(glyph_text(p, done), 0.0, scaled(p.format.clone(), scale));
         }
     }
     job
+}
+
+/// A run's format at `scale`: its line height too, else a small font sits at the top of a tall
+/// row and egui strikes it through the middle of the row, under the text.
+fn scaled(mut f: egui::TextFormat, scale: f32) -> egui::TextFormat {
+    f.font_id.size = (f.font_id.size * scale).max(1.0);
+    f.line_height = f.line_height.map(|h| (h * scale).max(1.0));
+    f
 }
 
 /// What a piece shows as text where the editor draws it in code (a box, a bullet).

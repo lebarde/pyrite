@@ -3643,6 +3643,9 @@ msgstr "Modificat"
 msgid "Embeds"
 msgstr "Încorporări"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Această bază nu poate fi citită: {error}"
 

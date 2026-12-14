@@ -525,7 +525,10 @@ pub fn wikilink_spans(text: &str) -> Vec<(std::ops::Range<usize>, WikiLink)> {
             && let Some(link) = parse_wikilink_inner(inner)
         {
             // The target is what comes before the first `|`, then before the first `#`.
-            let head = raw.split('|').next().unwrap_or("");
+            let head = match raw.split_once('|') {
+                Some((head, _)) => head.trim_end().strip_suffix('\\').unwrap_or(head),
+                None => raw,
+            };
             let target_raw = head.split('#').next().unwrap_or("");
             let lead = target_raw.len().saturating_sub(target_raw.trim_start().len());
             let from = inner_at.saturating_add(lead);
@@ -663,9 +666,16 @@ pub fn percent_encode_path(s: &str) -> String {
     out
 }
 
+/// What comes before a link's alias bar, without the `\` a table escapes the bar with.
+fn unescape_bar(head: &str) -> &str {
+    let head = head.trim();
+    head.strip_suffix('\\').map_or(head, str::trim)
+}
+
 fn parse_wikilink_inner(inner: &str) -> Option<WikiLink> {
     let (target_and_heading, alias) = match inner.split_once('|') {
-        Some((th, a)) => (th.trim(), Some(a.trim().to_string())),
+        // In a table the alias bar is escaped: `[[Note\|alias]]`.
+        Some((th, a)) => (unescape_bar(th), Some(a.trim().to_string())),
         None => (inner.trim(), None),
     };
     let (target, heading) = match target_and_heading.split_once('#') {
@@ -756,6 +766,24 @@ mod tests {
                 ("", "".into()),
                 ("x", "x".into()),
                 ("É", "É".into())
+            ]
+        );
+    }
+
+    /// In a table the alias bar is escaped (`\|`): the `\` belongs to neither the target nor its
+    /// heading (a ghost note « X.base\ » showed in the graph, 2026-12-14).
+    #[test]
+    fn a_table_escaped_alias_bar_is_not_part_of_the_target() {
+        let text = "| [[Composers.base\\|the base]] | [[Note#Sec \\| s]] |";
+        let got: Vec<(&str, String, Option<String>, Option<String>)> = wikilink_spans(text)
+            .into_iter()
+            .map(|(r, l)| (text.get(r).unwrap(), l.target, l.heading, l.alias))
+            .collect();
+        assert_eq!(
+            got,
+            vec![
+                ("Composers.base", "Composers.base".into(), None, Some("the base".into())),
+                ("Note", "Note".into(), Some("Sec".into()), Some("s".into())),
             ]
         );
     }

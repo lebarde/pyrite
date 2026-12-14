@@ -3635,6 +3635,9 @@ msgstr "Ændret"
 msgid "Embeds"
 msgstr "Indlejringer"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Basen kan ikke læses: {error}"
 

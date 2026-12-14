@@ -3641,6 +3641,9 @@ msgstr "Zmenené"
 msgid "Embeds"
 msgstr "Vloženia"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Túto bázu nemožno prečítať: {error}"
 

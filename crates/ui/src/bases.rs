@@ -1132,7 +1132,8 @@ impl BasePane {
             .filter(|(c, _)| c.key != "file.name")
             .filter_map(|(c, cell)| {
                 let t = cell_text(c, &row.path, cell);
-                (!t.is_empty()).then(|| format!("{}: {t}", label_of(c)))
+                // The colon as the language writes it (a space before it in French).
+                (!t.is_empty()).then(|| fill(tr("{property}: {value}"), &[("property", &label_of(c)), ("value", &t)]))
             })
             .take(CARD_LINES)
             .collect();

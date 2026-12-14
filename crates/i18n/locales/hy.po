@@ -3641,6 +3641,9 @@ msgstr "Փոփոխված"
 msgid "Embeds"
 msgstr "Ներդրումներ"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Այս բազան չի կարող կարդացվել: {error}"
 

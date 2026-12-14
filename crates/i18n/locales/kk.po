@@ -3639,6 +3639,9 @@ msgstr "Өзгертілген"
 msgid "Embeds"
 msgstr "Ендірулер"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Бұл базаны оқу мүмкін емес: {error}"
 

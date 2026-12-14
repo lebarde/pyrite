@@ -3635,6 +3635,9 @@ msgstr "Diubah suai"
 msgid "Embeds"
 msgstr "Benaman"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Pangkalan ini tidak dapat dibaca: {error}"
 

@@ -3642,6 +3642,9 @@ msgstr "Измењено"
 msgid "Embeds"
 msgstr "Уградње"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Ова база не може да се прочита: {error}"
 

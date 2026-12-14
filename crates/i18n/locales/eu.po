@@ -3643,6 +3643,9 @@ msgstr "Aldatua"
 msgid "Embeds"
 msgstr "Txertaketak"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Ezin da oinarri hau irakurri: {error}"
 

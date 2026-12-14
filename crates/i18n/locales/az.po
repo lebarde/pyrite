@@ -3637,6 +3637,9 @@ msgstr "Dəyişdirilib"
 msgid "Embeds"
 msgstr "Yerləşdirmələr"
 
+msgid "{property}: {value}"
+msgstr "{property}: {value}"
+
 msgid "This base can't be read: {error}"
 msgstr "Bu baza oxuna bilmir: {error}"
 

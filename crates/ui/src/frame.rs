@@ -101,6 +101,7 @@ impl App {
         self.ready(&ctx);
         self.back_button(&ctx);
         self.ask_before_quitting(&ctx);
+        self.settle_row();
         if self.keyboard_is_free(&ctx) && self.session.tab.terminal.is_some() {
             self.terminal_keyboard(&ctx);
         } else if self.keyboard_is_free(&ctx) {

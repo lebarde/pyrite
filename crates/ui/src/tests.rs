@@ -200,7 +200,15 @@ fn the_window_zooms_and_stays_on_top() {
     h.run();
     assert_eq!(h.state().session.appearance.zoom, 1.1);
     assert!((h.ctx.zoom_factor() - 1.1).abs() < 0.001, "{}", h.ctx.zoom_factor());
-    h.key_press_modifiers(Modifiers::COMMAND, Key::Minus);
+    // `+` with Mod, Shift or not (an AZERTY keyboard's, the keypad's), zooms in too.
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::Plus);
+    h.run();
+    assert_eq!(h.state().session.appearance.zoom, 1.25);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Plus);
+    h.run();
+    assert!(h.state().session.appearance.zoom > 1.25, "{}", h.state().session.appearance.zoom);
+    h.key_press_modifiers(Modifiers::COMMAND, Key::Num0);
+    h.run();
     h.key_press_modifiers(Modifiers::COMMAND, Key::Minus);
     h.run();
     assert_eq!(h.state().session.appearance.zoom, 0.9);
@@ -8022,4 +8030,27 @@ fn down_from_a_rows_start_goes_down_every_row() {
         assert!((now.left() - last.left()).abs() < 1.0, "Down {k}: at the row's start, {now:?} under {last:?}");
         last = now;
     }
+}
+
+/// End from before a bold run that opens a long paragraph goes to the end of the row as it
+/// shows once the caret has left the run (owner's bug, 2026-12-14: Live Preview showed the
+/// `**` around the caret, End found the row's end with them, and the row, laid out again
+/// without them, went on past the caret).
+#[test]
+fn end_goes_to_the_end_of_the_row_as_shown() {
+    let para = format!("**État :** {}", "une phrase assez longue pour passer à la ligne plusieurs fois. ".repeat(8));
+    let mut s = Session::new(pyrite_engine::model::Document::from_text(&format!("{para}\n\nfin")).unwrap());
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press(Key::End);
+    h.run();
+    let st = h.state();
+    let (doc, focus) = (&st.session.tab.doc, st.session.tab.sel.focus);
+    let row = st.editor.caret_row(doc, focus).expect("the caret's row");
+    let text = doc.block(0).map(|b| b.text.clone()).unwrap_or_default();
+    // The caret ends the first row as shown, before the space it breaks after.
+    let first = st.editor.caret_row(doc, pyrite_engine::model::Pos::new(0, 0)).expect("the first row");
+    assert_eq!(focus.off + 1, first.end, "End at {:?}, the first row {first:?} ({row:?})", text.get(..focus.off));
+    assert!(focus.off > 20, "{}", focus.off);
 }

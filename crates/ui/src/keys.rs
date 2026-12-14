@@ -86,6 +86,22 @@ impl App {
         }
     }
 
+    /// After End, the caret's line laid out again: showing the syntax around the caret (Live
+    /// Preview's `**`, a link's target) or hiding it can wrap the line elsewhere. Its row as
+    /// shown now isn't the one End went to the end of: End goes again, to this one's (owner's
+    /// bug, 2026-12-14: from before `**État :**`, End went to the middle of the row).
+    pub(crate) fn settle_row(&mut self) {
+        let Some((at, was, shift)) = self.row_move.take() else { return };
+        if self.session.tab.sel.focus != at || !self.session.tab.others.is_empty() {
+            return;
+        }
+        let Some(row) = self.editor.caret_row(&self.session.tab.doc, at) else { return };
+        if row == was {
+            return;
+        }
+        self.run("caret.lineEnd", json!({"extend": shift, "rowStart": row.start, "rowEnd": row.end}));
+    }
+
     fn walk_the_road(&mut self, back: bool) {
         let id = if back { "nav.back" } else { "nav.forward" };
         if self.session.registry().get(id).is_some_and(|spec| self.session.why_off(spec).is_none()) {
@@ -350,13 +366,18 @@ impl App {
         };
         let focus = self.session.tab.sel.focus;
         let alone = self.session.tab.others.is_empty();
-        let params = match self.editor.caret_row(&self.session.tab.doc, focus).filter(|_| alone) {
+        let row = self.editor.caret_row(&self.session.tab.doc, focus).filter(|_| alone);
+        let params = match &row {
             Some(row) => json!({"extend": modifiers.shift, "rowStart": row.start, "rowEnd": row.end}),
             None => json!({"extend": modifiers.shift}),
         };
         self.editor.reset_goal();
         self.run(id, params);
         self.editor.reveal = true;
+        if let Some(row) = row.filter(|_| key == Key::End) {
+            self.row_move = Some((self.session.tab.sel.focus, row, modifiers.shift));
+            ctx.request_repaint();
+        }
         true
     }
 
@@ -450,6 +471,9 @@ pub(crate) fn mac_keys(key: Key, modifiers: Modifiers) -> (Key, Modifiers) {
 }
 /// The portable shortcut name of a key press: `Mod+Shift+B`, `Enter`, `F4`.
 pub fn shortcut_name(key: egui::Key, command: bool, shift: bool, alt: bool) -> String {
+    // Mod with `+` is Mod+= (Zoom In), as in a browser: `+` is Shift+= on a QWERTY keyboard,
+    // a key of its own on an AZERTY one (Shift with it there) and on the keypad.
+    let (key, shift) = if command && key == egui::Key::Plus { (egui::Key::Equals, false) } else { (key, shift) };
     let mut s = String::new();
     if command {
         s.push_str("Mod+");

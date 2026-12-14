@@ -168,6 +168,9 @@ pub struct App {
     /// The note takes the keyboard at the next frame, from whatever field has it
     /// (`workspace.focusEditor`).
     focus_editor: bool,
+    /// End just put the caret at a row's end, from the row as it was laid out: where it went,
+    /// that row (bytes of the line), and whether Shift held the anchor ([`App::settle_row`]).
+    row_move: Option<(pyrite_engine::model::Pos, std::ops::Range<usize>, bool)>,
     /// A merge waiting for the user to confirm it (Confirm file merge): the note it goes into.
     confirm_merge: Option<String>,
     /// The merge confirmed: the next `file.merge` runs without asking.
@@ -385,6 +388,7 @@ impl App {
             confirm_replace: None,
             confirm_merge: None,
             focus_editor: false,
+            row_move: None,
             started: false,
             merge_confirmed: false,
             question: None,

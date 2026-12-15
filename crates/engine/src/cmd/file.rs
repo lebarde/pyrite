@@ -1100,6 +1100,7 @@ fn leave_vault(s: &mut Session, discard: bool) -> Result<(), CmdError> {
     s.close_all_tabs();
     s.saved_tabs = None;
     s.tabs_file = crate::tabs::saved::TabsFile::Unread;
+    s.unopened_tabs.clear();
     Ok(())
 }
 

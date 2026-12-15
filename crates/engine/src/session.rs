@@ -291,6 +291,9 @@ pub struct Session {
     pub(crate) saved_tabs: Option<(PathBuf, crate::tabs::saved::SavedTabs)>,
     /// Whether the vault's saved tabs' file was read, so that it may be written.
     pub(crate) tabs_file: crate::tabs::saved::TabsFile,
+    /// Saved tabs whose notes couldn't be opened yet (refused, not gone): saved again with the
+    /// others, opened when the vault is reloaded.
+    pub(crate) unopened_tabs: Vec<crate::tabs::saved::SavedTab>,
     /// Set by a command that loaded a document (open, new): it is no edit, and starts a fresh
     /// undo history.
     pub(crate) loaded: bool,
@@ -372,6 +375,7 @@ impl Session {
             keep_tabs: false,
             saved_tabs: None,
             tabs_file: crate::tabs::saved::TabsFile::Unread,
+            unopened_tabs: Vec::new(),
             loaded: false,
             last_command: None,
             recording: None,

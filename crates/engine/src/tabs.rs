@@ -668,7 +668,18 @@ pub mod saved {
             layout.forget_sizes();
         }
         out.panes = layout.saved(&|t| places.iter().position(|p| *p == t));
+        // The saved tabs whose notes couldn't be opened yet stay saved, after the others.
+        out.tabs.extend(s.unopened_tabs.iter().cloned());
+        out.tabs.truncate(MAX_TABS);
         out
+    }
+
+    /// Whether a saved tab that didn't open may open later: its note is there but couldn't be
+    /// read (Android's storage before the access to all files), or the system won't say.
+    /// A note that is gone is let go.
+    fn still_there(s: &Session, t: &SavedTab) -> bool {
+        let (Some(root), Some(path)) = (s.vault_root.as_ref(), t.path.as_deref()) else { return false };
+        !matches!(io::is_there(&s.access, &root.join(path)), Ok(false))
     }
 
     /// The vault's saved tabs' file, in its settings folder (a temporary vault has none).
@@ -761,6 +772,9 @@ pub mod saved {
     /// Open the saved tabs after the active one (the first in the active tab when it is empty),
     /// then make the saved active tab active. Notes that are gone are skipped.
     pub fn restore(s: &mut Session, saved: &SavedTabs) -> Value {
+        s.unopened_tabs.clear();
+        // A note that won't open says so in the report, not in the status bar.
+        let status = s.status.clone();
         let mut opened = 0usize;
         let mut skipped = Vec::new();
         let mut active_id = None;
@@ -791,8 +805,12 @@ pub mod saved {
                 }
             } else {
                 skipped.push(t.path.clone().unwrap_or_default());
+                if still_there(s, t) {
+                    s.unopened_tabs.push(t.clone());
+                }
             }
         }
+        s.status = status;
         if let Some(panes) = &saved.panes {
             s.set_saved_panes(panes, &ids);
         }

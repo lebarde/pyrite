@@ -1190,3 +1190,48 @@ fn saved_tabs_the_session_couldnt_read_are_never_written_over() {
 
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Found on the phone too (2026-12-15), after the fix above: the saved tabs could be read (the
+/// app had written them), but their notes, written by another app, were refused until the
+/// access to all files came; the tabs were dropped and the file saved without them. A tab
+/// whose note is there but won't open stays saved, and comes back with the reload; one whose
+/// note is gone is let go, as before. The note's error doesn't stay in the status bar.
+#[cfg(unix)]
+#[test]
+fn a_saved_tab_whose_note_is_refused_stays_saved_until_it_opens() {
+    use std::os::unix::fs::PermissionsExt;
+    let (dir, _) = temp_vault("refused-notes");
+    let note = dir.join("A.md");
+    std::fs::write(&note, "alpha").unwrap();
+    std::fs::write(dir.join("B.md"), "beta").unwrap();
+    std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
+    let file = dir.join(".pyrite/workspace.json");
+    std::fs::write(&file, r#"{"tabs": [{"path": "A.md"}, {"path": "Gone.md"}, {"path": "B.md"}], "active": 0}"#)
+        .unwrap();
+    let mode = |m| std::fs::set_permissions(&note, std::fs::Permissions::from_mode(m)).unwrap();
+    mode(0o000);
+    if std::fs::read(&note).is_ok() {
+        // Run as root: nothing is refused.
+        mode(0o644);
+        let _ = std::fs::remove_dir_all(&dir);
+        return;
+    }
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.remember_workspace();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert_eq!(tab_titles(&s), ["B"]);
+    assert!(s.status.is_empty(), "{}", s.status);
+    s.save_workspace();
+    let saved = std::fs::read_to_string(&file).unwrap();
+    assert!(saved.contains("A.md") && saved.contains("B.md"), "{saved}");
+    assert!(!saved.contains("Gone.md"), "{saved}");
+    // The access comes: reloaded, the refused note opens in its tab.
+    mode(0o644);
+    s.run("app.reload", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["B", "A"]);
+    s.save_workspace();
+    let saved = std::fs::read_to_string(&file).unwrap();
+    assert_eq!(saved.matches("A.md").count(), 1, "{saved}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

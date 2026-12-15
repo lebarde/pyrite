@@ -8,6 +8,7 @@ mod assets;
 mod bench;
 mod docs;
 mod i18n;
+mod ios;
 mod layers;
 mod package;
 mod parity;
@@ -38,6 +39,9 @@ commands:
   android [--abi a,b] [--debug] [--install] [--check]
                     the Android APK (no Gradle): inside `nix develop path:nix/android`;
                     `android --help`
+  ios [--sim|--device] [--release] [--out DIR]
+                    the iPhone and iPad app (a Mac only): the .app bundle for the simulator
+                    (ad-hoc signed) or a device; `ios --help`
   release-notes --version X.Y.Z --repo OWNER/NAME [--previous vA.B.C] [--commits FILE]
                     a release's text on GitHub: packaging/release-notes.md, « What's Changed »
                     (the commits and their authors) and the comparison link; `release-notes --help`
@@ -60,6 +64,7 @@ fn main() -> ExitCode {
         Some("bench") => bench::run(&rest),
         Some("package") => package::run_package(&rest),
         Some("android") => android::run(&rest),
+        Some("ios") => ios::run(&rest),
         Some("release-notes") => release_notes::run(&root(), &rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");

@@ -1,0 +1,23 @@
+[package]
+name = "pyrite-ios"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite on iPhone and iPad"
+publish = false
+
+# Only for iOS: on any other system this crate builds nothing.
+[target.'cfg(target_os = "ios")'.dependencies]
+pyrite-engine = { workspace = true }
+pyrite-build = { workspace = true }
+# The engine of the chat's assistant, as on a computer and on Android.
+pyrite-harness-rig = { workspace = true }
+pyrite-ui = { path = "../../crates/ui" }
+# The wgpu backend (Metal): the glow backend needs OpenGL through glutin, which iOS doesn't have.
+eframe = { version = "0.36", default-features = false, features = ["default_fonts", "wgpu", "persistence"] }
+egui = "0.36"
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[lints]
+workspace = true

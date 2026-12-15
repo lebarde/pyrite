@@ -1,0 +1,103 @@
+# The iPhone and iPad app, checked where Apple's tools are: on a Mac, in the iOS simulator.
+# `cargo xtask ios --sim` builds and bundles Pyrite; an iPhone simulator starts it; the
+# screenshot and the logs are kept as artifacts, and the job fails when the app isn't running
+# (docs/ios.md, the plan's step I1).
+name: iOS
+
+on:
+  push:
+    branches: [ios]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  BUNDLE_ID: fr.garamond.pyrite
+  OUT: ios-artifacts
+
+jobs:
+  simulator:
+    name: iPhone simulator
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-apple-ios-sim
+      - name: Build and bundle the app
+        run: cargo xtask ios --sim
+
+      - name: Pick an available iPhone simulator
+        id: device
+        run: |
+          udid=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          found = []
+          for runtime, items in devices.items():
+              if "iOS" not in runtime:
+                  continue
+              found += [d for d in items if d["name"].startswith("iPhone")]
+          # The iPhone 16 when the runner has it, else the first iPhone there is.
+          found.sort(key=lambda d: d["name"] != "iPhone 16")
+          if not found:
+              sys.exit("no iPhone simulator")
+          print(found[0]["udid"])
+          ')
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+          echo "simulator $udid"
+
+      - name: Boot the simulator
+        run: |
+          xcrun simctl boot "${{ steps.device.outputs.udid }}" || true
+          xcrun simctl bootstatus "${{ steps.device.outputs.udid }}" -b
+
+      - name: Install and launch Pyrite
+        run: |
+          udid="${{ steps.device.outputs.udid }}"
+          xcrun simctl install "$udid" target/ios/Pyrite.app
+          mkdir -p "$OUT"
+          # The app's console (its standard error) is kept while it runs; launch returns
+          # only when the app ends.
+          nohup xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE_ID" \
+            > "$OUT/launch.log" 2>&1 &
+          sleep 20
+
+      - name: Screenshot and logs
+        if: always()
+        run: |
+          udid="${{ steps.device.outputs.udid }}"
+          mkdir -p "$OUT"
+          xcrun simctl io "$udid" screenshot "$OUT/shot-iphone.png" || true
+          xcrun simctl spawn "$udid" log show --last 2m --predicate 'process == "pyrite"' > "$OUT/os-log.txt" || true
+
+      - name: The app is running
+        if: always()
+        run: |
+          udid="${{ steps.device.outputs.udid }}"
+          if xcrun simctl spawn "$udid" launchctl list | grep -q "$BUNDLE_ID"; then
+            echo "Pyrite is running"
+          else
+            echo "Pyrite is not running; its console:"
+            cat "$OUT/launch.log" || true
+            exit 1
+          fi
+
+      - name: Keep the screenshot and the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator
+          path: ${{ env.OUT }}/
+          if-no-files-found: warn

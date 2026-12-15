@@ -70,6 +70,8 @@ jobs:
 
       - name: Boot the simulator
         run: |
+          # The soft keyboard shows only while no hardware keyboard is connected.
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           xcrun simctl boot "${{ steps.device.outputs.udid }}" || true
           xcrun simctl bootstatus "${{ steps.device.outputs.udid }}" -b
 
@@ -80,7 +82,8 @@ jobs:
           mkdir -p "$OUT"
           # The app's console (its standard error) is kept while it runs; launch returns
           # only when the app ends.
-          nohup xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE_ID" \
+          # PYRITE_IOS_SELFTEST: the app types into its note 45 s after the launch (docs/ios.md).
+          SIMCTL_CHILD_PYRITE_IOS_SELFTEST=1 nohup xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE_ID" \
             > "$OUT/launch-${{ matrix.family }}.log" 2>&1 &
           # The app is up once launchd lists it; then 20 s for its first frames.
           for _ in $(seq 1 24); do
@@ -108,6 +111,27 @@ jobs:
           tail -n 400 "$HOME/Library/Logs/CoreSimulator/$udid/system.log" > "$OUT/simulator-system-$family.log" 2>/dev/null || true
           mkdir -p "$OUT/crashes-$family"
           cp "$HOME"/Library/Logs/DiagnosticReports/*[Pp]yrite* "$OUT/crashes-$family/" 2>/dev/null || true
+
+      - name: Typed text in the note, and its screenshot
+        if: always()
+        run: |
+          udid="${{ steps.device.outputs.udid }}"
+          family="${{ matrix.family }}"
+          container=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null || true)
+          log="$container/Library/Application Support/Pyrite/pyrite.log"
+          # The app logs its verdict (selftest ok, or selftest failed: ...) once it has saved the note.
+          for _ in $(seq 1 40); do
+            grep -q "selftest \(ok\|failed\)" "$log" 2>/dev/null && break
+            sleep 5
+          done
+          cp "$log" "$OUT/pyrite-$family.log" 2>/dev/null || true
+          grep "selftest" "$log" > "$OUT/selftest-$family.txt" 2>/dev/null || true
+          cp "$container/Documents/Pyrite/Welcome.md" "$OUT/Welcome-$family.md" 2>/dev/null || true
+          # The keyboard is up in this shot (the note has the focus).
+          xcrun simctl io "$udid" screenshot "$OUT/shot-$(echo "$family" | tr 'A-Z' 'a-z')-typed.png" || true
+          # The note on disk holds the text (Return made the line, Backspace removed the letter).
+          grep -q "Typed on iOS" "$OUT/Welcome-$family.md" || { echo "the note has no typed text"; exit 1; }
+          grep -q "selftest ok" "$OUT/selftest-$family.txt" || { echo "the app's check failed:"; cat "$OUT/selftest-$family.txt"; exit 1; }
 
       - name: The app is running
         if: always()

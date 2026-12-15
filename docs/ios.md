@@ -1,6 +1,6 @@
 # Pyrite on iOS and iPadOS
 
-> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** new (the iOS sub-project's scope, architecture and plan); the language from the system, the terminal off, the iPad run and the bin's name · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** the soft keyboard (its height from UIKit, the typing check in the simulator; Return still missing, see State) · **Target:** Obsidian 1.15.1
 
 Pyrite's iPhone and iPad app is the same window as on a computer and on Android: the same Rust, `pyrite-ui` over `pyrite-engine`, started by winit inside UIKit. No Swift, no Xcode project: `cargo xtask ios` builds the program and puts the `.app` bundle together, as `cargo xtask android` does the APK. Apple builds only on a Mac, so the app is built and tried by GitHub's macOS machines ([ios.yml](../.github/workflows/ios.yml)), in the iOS simulator.
 
@@ -35,8 +35,9 @@ xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--release] [--o
 - **Rendering:** eframe's `wgpu` backend (Metal). The `glow` backend Pyrite uses elsewhere needs OpenGL through glutin, which has no iOS. Nothing in `pyrite-ui` draws with OpenGL itself.
 - **Starting:** winit's iOS event loop runs `UIApplicationMain` and never returns; eframe::run_native is called from `main`. `Info.plist` names no storyboard.
 - **Folders:** the vault in `<app>/Documents/Pyrite` (`UIFileSharingEnabled` and `LSSupportsOpeningDocumentsInPlace` make Documents show in Files); what Pyrite remembers in `<app>/Library/Application Support/Pyrite` (`engine::io::set_app_dir`), as Android's internal folder.
-- **The soft keyboard:** winit 0.30's iOS view takes text when the window allows IME (`set_ime_allowed`); egui's IME request drives it, as on Android (a touch of the note asks for it; [android.md](android.md) § The soft keyboard says when).
+- **The soft keyboard:** winit 0.30's iOS view takes text when the window allows IME (`set_ime_allowed` calls `becomeFirstResponder`); egui's IME request drives it, as on Android (a touch of the note asks for it; [android.md](android.md) § The soft keyboard says when). Typed characters come as key events with their text, Backspace as a key. winit 0.30 doesn't tell the window the keyboard's height, and the window keeps its size: `keyboard.rs` follows UIKit's `UIKeyboardWillShow`/`WillHide` notifications (the one objc2 observer, allowed in `xtask layers`), and the content's bottom takes the keyboard's height (`raw_input_hook`), so the mobile toolbar sits above it.
 - **Safe area:** the window's content stays inside UIKit's safe area (egui's safe-area insets from winit's `safe_area`), so nothing is under the notch or the home indicator.
+- **Typing check:** with `PYRITE_IOS_SELFTEST=1` (`SIMCTL_CHILD_PYRITE_IOS_SELFTEST=1` in the simulator), the app runs its own commands and sends the events a keyboard sends, 45 s after its launch: focus on the note, the text, Return, a letter and Backspace, the save; it logs `selftest ok` or `selftest failed: …`, and the CI reads the note's file ([selftest.rs](../apps/pyrite-ios/src/selftest.rs)).
 - **Saving:** eframe's `save` hook runs on `Suspended` (the app leaves the screen), as on Android (`persistence` feature, a `persistence_path` in Application Support); the 2 s autosave goes on.
 - **The engine's switches:** `SOFT_KEYBOARD`, `SYSTEM_APPS` and the system trash already know `target_os = "ios"`; `desktop::TERMINAL` (false on iOS) takes `terminal.open` and `terminal.openHere` out of the menus and the palette, and refuses them.
 - **Network:** `NSAppTransportSecurity › NSAllowsLocalNetworking` (a model at home over plain HTTP) and `NSLocalNetworkUsageDescription` (iOS asks the user once).

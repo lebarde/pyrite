@@ -2,6 +2,7 @@
 //! time in Documents, which Files shows), and the eframe wrapper that hands each frame to
 //! `pyrite_ui`.
 
+use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -11,6 +12,8 @@ use pyrite_engine::{FileAccess, Session};
 use pyrite_harness_rig::RigAgent;
 use pyrite_ui::App;
 use serde_json::json;
+
+use crate::{keyboard, selftest};
 
 /// The vault's folder, in the app's Documents folder.
 const VAULT: &str = "Pyrite";
@@ -22,6 +25,13 @@ pub fn run() {
     let home = pyrite_engine::io::home();
     let documents = home.as_ref().map(|h| h.join("Documents"));
     let session = session(documents.as_deref());
+    // The keyboard's height follows UIKit's notifications (the window's content stays above it).
+    keyboard::watch();
+    let note = documents.as_ref().map(|d| d.join(VAULT).join(FIRST_NOTE)).unwrap_or_default();
+    let selftest = std::env::var_os("PYRITE_IOS_SELFTEST").map(|_| {
+        log::info!("selftest: typing starts {SELFTEST_START} s after the launch");
+        SelfTest { steps: script(), wait: 0, note, begun: false }
+    });
     // eframe saves through `App::save` when UIKit suspends the app; its storage file sits in
     // the app's own folder.
     let storage = home.map(|h| h.join("Library/Application Support/Pyrite/eframe.ron"));
@@ -46,7 +56,7 @@ pub fn run() {
                 let key = server.key.as_ref().map(Key::reveal);
                 pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
-            Ok(Box::new(Phone { app }))
+            Ok(Box::new(Phone { app, selftest }))
         }),
     );
     if let Err(e) = result {
@@ -113,6 +123,99 @@ fn wgpu_options() -> eframe::WgpuConfiguration {
 
 struct Phone {
     app: App,
+    selftest: Option<SelfTest>,
+}
+
+/// The self-test starts this many seconds after the launch: after the CI's first screenshot.
+const SELFTEST_START: f64 = 45.0;
+
+/// The self-test's steps (one a frame): the commands and events the user's own actions send, then
+/// the save, then the check of the saved note (`selftest.rs`).
+fn script() -> VecDeque<Step> {
+    VecDeque::from([
+        Step::Run("workspace.focusEditor"),
+        Step::Wait(30),
+        Step::Press(egui::Key::End, true),
+        Step::Type(selftest::TYPED),
+        Step::Press(egui::Key::Enter, false),
+        Step::Type(selftest::DELETED),
+        Step::Press(egui::Key::Backspace, false),
+        Step::Wait(60),
+        Step::Save,
+        Step::Check,
+    ])
+}
+
+enum Step {
+    /// A command, as the palette or a shortcut runs it.
+    Run(&'static str),
+    /// A key pressed and released (with Ctrl or not).
+    Press(egui::Key, bool),
+    /// Text typed, as the keyboard sends it.
+    Type(&'static str),
+    /// Frames to wait.
+    Wait(u32),
+    Save,
+    /// Reads the note and logs `selftest ok` or `selftest failed: …`.
+    Check,
+}
+
+struct SelfTest {
+    steps: VecDeque<Step>,
+    wait: u32,
+    note: PathBuf,
+    begun: bool,
+}
+
+impl SelfTest {
+    fn drive(&mut self, app: &mut App, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        if !self.begun {
+            if pyrite_engine::log::since_start().is_some_and(|s| s >= SELFTEST_START) {
+                self.begun = true;
+            } else {
+                ctx.request_repaint_after(std::time::Duration::from_millis(500));
+                return;
+            }
+        }
+        if self.wait > 0 {
+            self.wait -= 1;
+            ctx.request_repaint();
+            return;
+        }
+        let Some(step) = self.steps.pop_front() else { return };
+        match step {
+            Step::Run(id) => app.run(id, json!({})),
+            Step::Press(key, ctrl) => {
+                raw.events.push(key_event(key, true, ctrl));
+                raw.events.push(key_event(key, false, ctrl));
+            }
+            Step::Type(text) => raw.events.push(egui::Event::Text(text.to_owned())),
+            Step::Wait(frames) => self.wait = frames,
+            Step::Save => app.save_now(),
+            Step::Check => {
+                let checked = std::fs::read_to_string(&self.note)
+                    .map_err(|e| e.to_string())
+                    .and_then(|text| selftest::verdict(&text));
+                match checked {
+                    Ok(()) => log::info!("selftest ok"),
+                    Err(e) => log::error!("selftest failed: {e}"),
+                }
+            }
+        }
+        if !self.steps.is_empty() {
+            ctx.request_repaint();
+        }
+    }
+}
+
+fn key_event(key: egui::Key, pressed: bool, ctrl: bool) -> egui::Event {
+    egui::Event::Key {
+        key,
+        physical_key: None,
+        pressed,
+        repeat: false,
+        modifiers: egui::Modifiers { ctrl, command: ctrl, ..Default::default() },
+    }
 }
 
 impl eframe::App for Phone {
@@ -122,8 +225,19 @@ impl eframe::App for Phone {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
     }
-    fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {
-        self.app.raw_input(ctx, raw_input);
+    fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        let height = keyboard::height();
+        if height > 0.0 || raw.safe_area_insets.is_some() {
+            let mut insets = raw.safe_area_insets.unwrap_or_default();
+            // The keyboard covers the bottom of the window: the content ends at its top.
+            insets.0.bottom = insets.0.bottom.max(height);
+            raw.safe_area_insets = Some(insets);
+        }
+        self.app.soft_keyboard_shown(height > 0.0);
+        self.app.raw_input(ctx, raw);
+        if let Some(test) = self.selftest.as_mut() {
+            test.drive(&mut self.app, ctx, raw);
+        }
     }
     /// UIKit suspends the app when it leaves the screen: the open note and the workspace are
     /// saved then, straight from the lifecycle.

@@ -241,6 +241,31 @@ public class PyriteActivity extends NativeActivity {
             return android.text.Selection.getSelectionEnd(e);
         }
 
+        /** The most keys sent for one deletion the copy doesn't hold: a keyboard never asks for
+         *  more than a few words back, and this keeps a wild request from flooding Rust. */
+        private static final int MAX_MISSING = 1000;
+
+        /** A deletion asked beyond the copy's text (after a touch, the copy is empty, yet the
+         *  keyboard's ⌫ removes the word before the caret) is in the note only: `before` and
+         *  `after` characters past the caret go to Rust as Backspace and Delete, before the copy's
+         *  own change. The copy stays the text since its last forgetting, as before. */
+        private void missing(int before, int after) {
+            int b = Math.min(MAX_MISSING, Math.max(0, before));
+            int a = Math.min(MAX_MISSING, Math.max(0, after));
+            if (b > 0 || a > 0) {
+                typed(placeholder(b), placeholder(a), "");
+            }
+        }
+
+        /** `count` characters: Rust counts them, the text itself isn't used. */
+        private static String placeholder(int count) {
+            StringBuilder s = new StringBuilder(count);
+            for (int i = 0; i < count; i++) {
+                s.append(' ');
+            }
+            return s.toString();
+        }
+
         @Override
         public boolean commitText(CharSequence t, int caret) {
             mark();
@@ -260,6 +285,7 @@ public class PyriteActivity extends NativeActivity {
         @Override
         public boolean deleteSurroundingText(int before, int after) {
             mark();
+            missing(before - caretWas, after - (was.length() - caretWas));
             boolean done = super.deleteSurroundingText(before, after);
             tell();
             return done;
@@ -268,6 +294,9 @@ public class PyriteActivity extends NativeActivity {
         @Override
         public boolean deleteSurroundingTextInCodePoints(int before, int after) {
             mark();
+            // Rust counts keys by code point, as the request does.
+            missing(before - Character.codePointCount(was, 0, caretWas),
+                    after - Character.codePointCount(was, caretWas, was.length()));
             boolean done = super.deleteSurroundingTextInCodePoints(before, after);
             tell();
             return done;

@@ -154,6 +154,9 @@ pub struct Session {
     pub graph: LinkGraph,
     /// The last message for the status bar (errors included).
     pub status: String,
+    /// The error the status bar shows, when a command failed with it: the next top-level command
+    /// that works clears it, unless it has set a message of its own ([`Session::run`]).
+    pub(crate) status_error: Option<String>,
     /// Who edits: recorded on changes; agents should set their own name.
     pub author: String,
     /// What files commands may read and write (agents are confined).
@@ -321,6 +324,7 @@ impl Session {
             vault_temporary: false,
             graph: LinkGraph::new(),
             status: String::new(),
+            status_error: None,
             author: "Pyrite User".into(),
             access: FileAccess::Unrestricted,
             appearance: Appearance::default(),
@@ -494,7 +498,7 @@ impl Session {
         let Some(spec) = reg.get(id) else { return Err(CmdError::Unknown(id.chars().take(80).collect())) };
         if let Some(why) = self.why_off(spec) {
             let e = CmdError::Disabled(format!("{id}: {why}"));
-            self.status = e.to_string();
+            self.show_error(&e);
             return Err(e);
         }
         if self.depth >= MAX_DEPTH {
@@ -509,7 +513,12 @@ impl Session {
         }
         self.ran = self.ran.wrapping_add(1);
         match &result {
-            Ok(_) => self.succeeded(spec, params, &before),
+            Ok(_) => {
+                if self.depth == 0 {
+                    self.clear_error_status();
+                }
+                self.succeeded(spec, params, &before);
+            }
             Err(e) => self.failed(e, before),
         }
         if crate::log::verbose() {
@@ -683,7 +692,25 @@ impl Session {
         } else if before.checkpoint {
             self.tab.history.pop();
         }
-        self.status = e.to_string();
+        self.show_error(e);
+    }
+
+    /// The status bar says what failed, as the error's own text.
+    fn show_error(&mut self, e: &CmdError) {
+        let text = e.to_string();
+        self.status_error = Some(text.clone());
+        self.status = text;
+    }
+
+    /// After a command that worked: the error the status bar shows goes, unless the command
+    /// (or a message set since) replaced it. A nested failure inside a command that worked leaves
+    /// nothing behind either.
+    fn clear_error_status(&mut self) {
+        if let Some(error) = self.status_error.take()
+            && self.status == error
+        {
+            self.status.clear();
+        }
     }
 
     /// Run `f` as one step of undo, from inside a command declared without one

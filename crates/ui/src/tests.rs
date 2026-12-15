@@ -3684,6 +3684,32 @@ fn a_merge_is_confirmed_first() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// An error in the status bar goes by itself after ten seconds (as a toast), and a message set
+/// again later shows again for its own ten seconds.
+#[test]
+fn an_error_in_the_status_bar_goes_after_ten_seconds() {
+    let (dir, s) = vault("status-time");
+    let mut h = harness(s);
+    h.input_mut().time = Some(10.0);
+    h.run();
+    h.state_mut().run("file.open", json!({"path": "Missing.md"}));
+    h.run();
+    let shown = |h: &Harness<'_, App>| h.state().status_parts().iter().any(|p| p.contains("Missing.md"));
+    assert!(shown(&h), "the error shows: {:?}", h.state().status_parts());
+    h.input_mut().time = Some(19.0);
+    h.run();
+    assert!(shown(&h), "still shown before ten seconds");
+    h.input_mut().time = Some(20.5);
+    h.run();
+    assert!(!shown(&h), "gone after ten seconds: {:?}", h.state().status_parts());
+    assert!(h.state().session.status.is_empty());
+    h.state_mut().run("file.open", json!({"path": "Missing.md"}));
+    h.input_mut().time = Some(25.0);
+    h.run();
+    assert!(shown(&h), "the same error set again shows again");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Settings › General › Slow startup alert (#35, M38), off as in Obsidian: on, a start longer
 /// than 3 s says how long in the status bar; a quick one says nothing.
 #[test]

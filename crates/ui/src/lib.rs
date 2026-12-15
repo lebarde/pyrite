@@ -270,6 +270,8 @@ pub struct App {
     drawer_slides: (slide::Slide, slide::Slide),
     /// A message shown over the top of the window until a time (`now`), as a phone's toast.
     notice: Option<(String, f64)>,
+    /// The status bar's message as it was first seen, and when (see `status_clock`).
+    status_seen: (String, f64),
     /// Where the active pane showed its content at this frame: the phone's navigation floats
     /// over its foot.
     note_room: Option<egui::Rect>,
@@ -424,6 +426,7 @@ impl App {
             swipe: swipe::Swipe::default(),
             drawer_slides: Default::default(),
             notice: None,
+            status_seen: (String::new(), 0.0),
             note_room: None,
             font_pinch: 1.0,
             bars_hidden: false,

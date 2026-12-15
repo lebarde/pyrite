@@ -40,6 +40,8 @@ const SCROLL_TURN: f32 = 4.0;
 const FONT_PINCH_STEP: f32 = 1.1;
 /// How long a notice shows, in seconds (the time to press Back again, too).
 const NOTICE_TIME: f64 = 2.0;
+/// How long the status bar keeps its message, in seconds: an error goes by itself, as a toast.
+const STATUS_TIME: f64 = 10.0;
 /// How far under the top of the window a notice shows, in points (under the title).
 const NOTICE_TOP: f32 = 48.0;
 const DRAWER_SHARE: f32 = 0.85;
@@ -199,6 +201,7 @@ impl App {
     fn ready(&mut self, ctx: &egui::Context) {
         self.ready_fonts(ctx);
         self.now = ctx.input(|i| i.time);
+        self.status_clock(ctx);
         self.check_outside_changes(ctx);
         self.autosave(ctx);
         self.attach_dropped_files(ctx);
@@ -408,6 +411,25 @@ impl App {
             } else {
                 self.notice = Some((again, self.now + NOTICE_TIME));
             }
+        }
+    }
+
+    /// The status bar's message goes after [`STATUS_TIME`] seconds, counted from when it was
+    /// first shown: a message set again after it went starts its time anew.
+    fn status_clock(&mut self, ctx: &egui::Context) {
+        if self.session.status.trim().is_empty() {
+            self.status_seen = (String::new(), self.now);
+            return;
+        }
+        if self.status_seen.0 != self.session.status {
+            self.status_seen = (self.session.status.clone(), self.now);
+        }
+        let until = self.status_seen.1 + STATUS_TIME;
+        if self.now >= until {
+            self.session.status.clear();
+            self.status_seen = (String::new(), self.now);
+        } else {
+            ctx.request_repaint_after(std::time::Duration::from_secs_f64(until - self.now));
         }
     }
 

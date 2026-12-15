@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | An error in the status bar no longer stays until the app restarts (found testing on the owner's phone): it goes when the next command that works is run by the person, such as opening a note or a vault, and in any case after ten seconds, as a toast does. A message a command sets itself is kept. It used to stay until a restart, even after the note it failed on had opened |
 | 2026-12-15 | Android: the settings' search field keeps the keyboard and its focus as you type: the settings that match show under it, in whichever section they are, and clearing the field brings the sections back (found testing on the owner's phone). It used to replace the field with a header, which closed the keyboard, and list every setting |
 | 2026-12-15 | Android: the system's Back button closes a text selection's menu (⋮, with the apps that act on the text) first, then the selection itself, then goes back in the tab, as it closes the other things open over the note (found testing on the owner's phone). It used to say « Press Back again to exit » with the menu still open |
 | 2026-12-15 | Android: a quick sideways swipe that starts on the formatting toolbar only scrolls the toolbar; it no longer also opens the left or right drawer (found testing on the owner's phone). A swipe on the note still opens them |

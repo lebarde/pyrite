@@ -262,6 +262,66 @@ fn a_panicking_command_is_contained() {
     assert!(s.run("text.insert", &json!({"text": "still alive"})).is_ok());
 }
 
+/// A registry with three test commands: one that fails, one that succeeds after a failure it
+/// ignored, and one that sets a message of its own.
+fn status_registry() -> Arc<Registry> {
+    fn fail(_: &mut Session, _: &Value) -> crate::CmdResult {
+        Err(CmdError::Failed("test.fail: no".into()))
+    }
+    fn fail_inside(s: &mut Session, _: &Value) -> crate::CmdResult {
+        let _ = s.run("test.fail", &json!({}));
+        Ok(json!(null))
+    }
+    fn own_message(s: &mut Session, _: &Value) -> crate::CmdResult {
+        s.status = "Done: 3 items".into();
+        Ok(json!(null))
+    }
+    let mut specs = cmd::registry().all().to_vec();
+    specs.push(CommandSpec::raw("test.fail", "Fail", "Tests", fail));
+    specs.push(CommandSpec::raw("test.failInside", "Fail inside", "Tests", fail_inside));
+    specs.push(CommandSpec::raw("test.ownMessage", "Own message", "Tests", own_message));
+    Arc::new(Registry::new(specs))
+}
+
+#[test]
+fn a_working_command_clears_the_error_a_failed_one_showed() {
+    let mut s = Session::with_registry(sample_document(), status_registry());
+    assert!(s.run("test.fail", &json!({})).is_err());
+    assert_eq!(s.status, "test.fail: no");
+    assert!(s.run("caret.docEnd", &json!({})).is_ok());
+    assert!(s.status.is_empty(), "the error went: {}", s.status);
+}
+
+#[test]
+fn a_nested_failure_inside_a_working_command_leaves_no_message() {
+    let mut s = Session::with_registry(sample_document(), status_registry());
+    assert!(s.run("test.failInside", &json!({})).is_ok());
+    assert!(s.status.is_empty(), "the nested error stayed: {}", s.status);
+}
+
+#[test]
+fn a_working_command_keeps_the_message_it_sets_itself() {
+    let mut s = Session::with_registry(sample_document(), status_registry());
+    assert!(s.run("test.fail", &json!({})).is_err());
+    assert!(s.run("test.ownMessage", &json!({})).is_ok());
+    assert_eq!(s.status, "Done: 3 items");
+}
+
+#[test]
+fn opening_a_note_clears_the_error_of_a_note_that_would_not_open() {
+    let dir = std::env::temp_dir().join(format!("pyrite-status-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    let mut s = Session::new(model::Document::new());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(s.run("file.open", &json!({"path": "Missing.md"})).is_err());
+    assert!(!s.status.is_empty(), "the failure says why");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    assert!(s.status.is_empty(), "the error went: {}", s.status);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn typing_is_one_undo_step_and_caret_moves_split_it() {
     let mut s = session();

@@ -774,7 +774,7 @@ pub mod saved {
     pub fn restore(s: &mut Session, saved: &SavedTabs) -> Value {
         s.unopened_tabs.clear();
         // A note that won't open says so in the report, not in the status bar.
-        let status = s.status.clone();
+        let (status, error) = (s.status.clone(), s.status_error.clone());
         let mut opened = 0usize;
         let mut skipped = Vec::new();
         let mut active_id = None;
@@ -810,7 +810,7 @@ pub mod saved {
                 }
             }
         }
-        s.status = status;
+        (s.status, s.status_error) = (status, error);
         if let Some(panes) = &saved.panes {
             s.set_saved_panes(panes, &ids);
         }

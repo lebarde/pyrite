@@ -188,10 +188,21 @@ Each release's page holds the packages; the [packaging guide](docs/packaging.md)
 |---|---|---|
 | Linux (x86_64, ARM 64 and 32-bit, x86 32-bit, RISC-V) | `.deb`, `.rpm`, AppImage, `.tar.gz` | used by hand on real vaults; installed and run on Debian, Ubuntu and Fedora |
 | Android | APK (`cargo xtask android`, [android.md](docs/android.md)) | used by hand on a phone |
+| iOS (iPhone, iPad) | — | the next target, on the same code |
 | Web | files to host | runs in the browser, the vault kept there |
 | Windows (x86_64, ARM, x86 32-bit) | installer, portable `.zip` | tests pass; the window not yet tried by hand |
 | macOS (Apple Silicon and Intel) | `.dmg` | built; not supported in this version |
 | FreeBSD | `.tar.gz` | tests pass |
+
+### On Android, over USB
+
+The releases don't hold an APK yet: build it on a computer and install it over USB debugging.
+
+1. On the phone, turn the developer options on (Settings › About phone, tap *Build number* seven times), then Settings › System › Developer options › *USB debugging*.
+2. Plug the phone in and accept the computer's key when the phone asks. `adb devices` lists it.
+3. Build and install: `nix develop path:nix/android --command cargo xtask android --install`. With an APK already built: `adb install -r target/android/pyrite-<version>-arm64-v8a.apk`.
+
+The first start makes a vault in the app's own folder. A vault elsewhere (Documents, a synced folder) needs the access to all files, which Pyrite asks for. Uninstalling the app deletes its own folder, notes included. More in [android.md](docs/android.md).
 
 ### From the sources
 
@@ -216,7 +227,7 @@ New to the code? [A tour](docs/tour.md) follows a key press from the window to t
 
 ## Status
 
-Pyrite is in **alpha**: its author uses it on real vaults, on a computer and on a phone, and it still changes fast. Where it stands and what comes next: [ROADMAP.md](ROADMAP.md); what landed: [CHANGELOG.md](CHANGELOG.md); where it falls short: [docs/gaps.md](docs/gaps.md).
+Pyrite is in **alpha**: its author uses it on real vaults, on a computer and on Android, and it still changes fast. Where it stands and what comes next: [ROADMAP.md](ROADMAP.md); what landed: [CHANGELOG.md](CHANGELOG.md); where it falls short: [docs/gaps.md](docs/gaps.md).
 
 ## Licence
 

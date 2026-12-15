@@ -1028,6 +1028,23 @@ fn the_active_tab_and_carets_come_back_after_closing() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Leaving the app saves the open note at once, without a frame: Android suspends the window
+/// and runs none (the phone's bug, 2026-12-15: text typed, then Home within 2 s, was lost).
+#[test]
+fn leaving_saves_the_typed_note_without_a_frame() {
+    let (dir, mut s) = vault("leave");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().session.run("caret.docEnd", &json!({})).unwrap();
+    h.state_mut().session.run("text.insert", &json!({"text": " beta"})).unwrap();
+    // No frame runs here: the save on leaving must not wait for one.
+    h.state_mut().save_on_exit();
+    let on_disk = std::fs::read_to_string(dir.join("A.md")).unwrap();
+    assert!(on_disk.contains("alpha beta"), "{on_disk:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// File recovery: Open Local History lists the note's snapshots and puts one back.
 #[test]
 fn local_history_restores_a_snapshot() {

@@ -19,7 +19,7 @@ pyrite-build = { workspace = true }
 pyrite-harness-rig = { workspace = true }
 pyrite-ui = { path = "../../crates/ui" }
 # NativeActivity: Android's own activity, so the APK needs no Java or Kotlin.
-eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "android-native-activity"] }
+eframe = { version = "0.36", default-features = false, features = ["default_fonts", "glow", "android-native-activity", "persistence"] }
 egui = "0.36"
 # Already in the tree through eframe: named here for `AndroidApp`, the type Android hands over.
 winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }

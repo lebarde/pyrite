@@ -35,10 +35,13 @@ pub fn run(android: AndroidApp) {
     }
     // The app's own folders: a vault elsewhere needs the access to all files.
     let own: Vec<PathBuf> = [android.external_data_path(), internal.clone()].into_iter().flatten().collect();
-    let shared = android.external_data_path().or(internal);
+    let shared = android.external_data_path().or_else(|| internal.clone());
     let session = session(&android, shared.as_deref());
     let activity = android.clone();
-    let options = eframe::NativeOptions { android_app: Some(android), ..Default::default() };
+    // eframe saves through `App::save` when Android suspends the window (and on exit): its
+    // storage file sits in the app's own folder, so the save reaches the notes at once.
+    let storage = internal.as_ref().map(|dir| dir.join("eframe.ron"));
+    let options = eframe::NativeOptions { android_app: Some(android), persistence_path: storage, ..Default::default() };
     let result = eframe::run_native(
         "Pyrite",
         options,
@@ -283,6 +286,12 @@ impl eframe::App for Mobile {
         }
         raw_input.events.extend(crate::java::take_typed());
         self.app.raw_input(ctx, raw_input);
+    }
+    /// Android suspends the window when the app leaves the screen (its surface goes): eframe
+    /// calls this then, straight from the lifecycle, without a frame. The storage itself is
+    /// not used, only the save.
+    fn save(&mut self, _storage: &mut dyn eframe::Storage) {
+        self.app.save_on_exit();
     }
     fn on_exit(&mut self, _gl: Option<&eframe::glow::Context>) {
         self.app.save_on_exit();

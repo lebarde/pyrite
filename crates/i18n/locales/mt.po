@@ -438,8 +438,8 @@ msgid "Clear"
 msgstr "Ħassar kollox"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Ħassar in-nota"
+msgid "Don't ask again"
+msgstr "Tibqax tistaqsi"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

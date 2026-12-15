@@ -439,8 +439,8 @@ msgid "Clear"
 msgstr "Počisti"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Izbriši zapisek"
+msgid "Don't ask again"
+msgstr "Ne sprašuj več"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

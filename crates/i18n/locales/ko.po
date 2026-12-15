@@ -427,8 +427,8 @@ msgid "Clear"
 msgstr "지우기"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "노트 삭제"
+msgid "Don't ask again"
+msgstr "다시 묻지 않기"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

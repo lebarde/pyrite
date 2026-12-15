@@ -430,8 +430,8 @@ msgid "Clear"
 msgstr "Xóa sạch"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Xóa ghi chú"
+msgid "Don't ask again"
+msgstr "Không hỏi lại"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

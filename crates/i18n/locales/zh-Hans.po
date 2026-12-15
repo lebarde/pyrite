@@ -427,8 +427,8 @@ msgid "Clear"
 msgstr "清除"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "删除笔记"
+msgid "Don't ask again"
+msgstr "不再询问"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

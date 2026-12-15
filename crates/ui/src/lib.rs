@@ -161,8 +161,13 @@ pub struct App {
     pub media_view: media::MediaPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
-    /// A note waiting for the user to confirm its deletion.
-    confirm_delete: Option<Vec<String>>,
+    /// Files waiting for the user to confirm their deletion: their names, and the parameters
+    /// the command was run with (run again once confirmed).
+    confirm_delete: Option<(Vec<String>, Value)>,
+    /// The deletion confirmed: the next `file.delete` runs without asking.
+    delete_confirmed: bool,
+    /// The delete dialog's "Don't ask again" is ticked.
+    delete_dont_ask: bool,
     /// The first frame was drawn: the time to start is known (Slow startup alert).
     started: bool,
     /// The note takes the keyboard at the next frame, from whatever field has it
@@ -392,6 +397,8 @@ impl App {
             clipboard_html: None,
             copy_html: None,
             confirm_delete: None,
+            delete_confirmed: false,
+            delete_dont_ask: false,
             confirm_replace: None,
             confirm_merge: None,
             focus_editor: false,
@@ -624,6 +631,17 @@ impl App {
         // Closing what ends programs in terminals asks first.
         if let Some(closing) = self.closing_ends_programs(id, &params) {
             self.confirm_close = Some(closing);
+            return Ok(Value::Null);
+        }
+        // Deleting a file asks first (Confirm file deletion), from the palette, the keys and the
+        // menus alike; agents and scripts run `file.delete` directly.
+        if id == "file.delete"
+            && self.session.options.confirm_delete
+            && !std::mem::take(&mut self.delete_confirmed)
+            && let Some(names) = self.delete_names(&params)
+        {
+            self.delete_dont_ask = false;
+            self.confirm_delete = Some((names, params));
             return Ok(Value::Null);
         }
         // A note merging into another asks first (Note composer's Confirm file merge).
@@ -1034,17 +1052,29 @@ impl App {
         }
     }
 
-    /// Delete these files and folders: at once when the setting doesn't ask, else after the
-    /// dialog.
+    /// Delete these files and folders (the window asks first when the setting says so).
     fn delete(&mut self, paths: Vec<String>) {
-        if paths.is_empty() {
-            return;
-        }
-        if self.session.options.confirm_delete {
-            self.confirm_delete = Some(paths);
-        } else {
+        if !paths.is_empty() {
             self.run("file.delete", json!({"paths": paths}));
         }
+    }
+
+    /// The names of the files a `file.delete` with these parameters deletes, for its dialog:
+    /// `paths`, else `path`, else the open note. None when there is nothing to name.
+    fn delete_names(&self, params: &Value) -> Option<Vec<String>> {
+        if let Some(paths) = params.get("paths").and_then(Value::as_array) {
+            let names: Vec<String> = paths.iter().filter_map(Value::as_str).map(str::to_string).collect();
+            return (!names.is_empty()).then_some(names);
+        }
+        if let Some(path) = params.get("path").and_then(Value::as_str) {
+            return Some(vec![path.to_string()]);
+        }
+        let path = self.session.tab.path.as_deref()?;
+        let shown = match self.session.vault_root.as_deref() {
+            Some(root) => path.strip_prefix(root).unwrap_or(path),
+            None => path,
+        };
+        Some(vec![shown.to_string_lossy().into_owned()])
     }
 
     /// Run what the base view asked for.

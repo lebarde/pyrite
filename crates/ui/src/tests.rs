@@ -2892,19 +2892,84 @@ fn confirmations_have_their_default_button_focused() {
     let (dir, s) = vault("confirmfocus");
     let mut h = harness(s);
     h.run();
-    h.state_mut().confirm_delete = Some(vec!["A.md".into()]);
+    h.state_mut().confirm_delete = Some((vec!["A.md".into()], json!({"path": "A.md"})));
     h.run();
     h.key_press(Key::Tab);
     h.run();
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().confirm_delete.is_none() && dir.join("A.md").exists(), "Tab, Enter: Cancel");
-    h.state_mut().confirm_delete = Some(vec!["A.md".into()]);
+    h.state_mut().confirm_delete = Some((vec!["A.md".into()], json!({"path": "A.md"})));
     h.run();
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().confirm_delete.is_none());
     assert!(!dir.join("A.md").exists(), "Enter: Delete");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (found on the phone, 2026-12-15): the palette preselects the last command, so
+/// palette and Enter deleted the open note. Deleting a file asks first, from the palette too;
+/// Escape cancels and the file stays.
+#[test]
+fn deleting_from_the_palette_asks_first() {
+    let (dir, mut s) = vault("palettedelete");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).last().expect("the palette's field").type_text("Delete file");
+    h.run();
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().palette.is_none());
+    assert_eq!(h.state().confirm_delete.as_ref().map(|(names, _)| names.clone()), Some(vec!["A.md".to_string()]));
+    assert!(dir.join("A.md").exists(), "not yet deleted");
+    h.key_press(Key::Escape);
+    h.run();
+    assert!(h.state().confirm_delete.is_none() && dir.join("A.md").exists(), "Escape: Cancel");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The dialog's Delete (its default button, so Enter) sends the file to the vault's .trash, and
+/// the note's own run keeps its effects (the tab closes).
+#[test]
+fn the_delete_dialog_moves_the_file_to_the_trash() {
+    let (dir, mut s) = vault("deletedialog");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.delete", json!({"path": "A.md"}));
+    h.run();
+    assert!(h.state().confirm_delete.is_some() && dir.join("A.md").exists());
+    h.key_press(Key::Enter);
+    h.run();
+    assert!(h.state().confirm_delete.is_none());
+    assert!(!dir.join("A.md").exists() && dir.join(".trash/A.md").exists(), "Enter: Delete, to .trash");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// "Don't ask again" in the delete dialog turns Confirm file deletion off, so the next delete
+/// runs at once.
+#[test]
+fn dont_ask_again_turns_the_confirmation_off() {
+    let (dir, mut s) = vault("dontaskdelete");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("file.delete", json!({"path": "A.md"}));
+    h.run();
+    h.get_by_label("Don't ask again").click();
+    h.run();
+    // Clicked, not Enter: the checkbox has the keyboard now.
+    h.get_by_label("Delete").click();
+    h.run();
+    assert!(!dir.join("A.md").exists() && dir.join(".trash/A.md").exists());
+    assert!(!h.state().session.options.confirm_delete, "the setting is off");
+    h.state_mut().run("file.delete", json!({"path": "sub/B.md"}));
+    h.run();
+    assert!(h.state().confirm_delete.is_none() && dir.join(".trash/B.md").exists(), "no dialog this time");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

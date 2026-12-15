@@ -442,8 +442,8 @@ msgid "Clear"
 msgstr "Glan"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Scrios an nóta"
+msgid "Don't ask again"
+msgstr "Ná fiafraigh arís"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

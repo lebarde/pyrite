@@ -434,8 +434,8 @@ msgid "Clear"
 msgstr "Εκκαθάριση"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Διαγραφή σημείωσης"
+msgid "Don't ask again"
+msgstr "Μην ξαναρωτάς"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

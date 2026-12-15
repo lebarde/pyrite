@@ -157,6 +157,22 @@ fn only_the_known_types_when_all_types_are_off() {
     assert!(!tree.contains("b.zip") && tree.contains("c.png") && tree.contains("a.md"), "{tree}");
 }
 
+/// Confirm file deletion is on by default, and its setting is saved in the vault's options.
+#[test]
+fn confirm_file_deletion_is_on_and_saved() {
+    let (dir, mut s) = temp_vault("files-confirm");
+    assert!(s.options.confirm_delete, "on by default");
+    s.run("files.setConfirmDelete", &json!({"value": false})).unwrap();
+    let saved = std::fs::read_to_string(dir.join(".pyrite/options.json")).unwrap();
+    assert!(saved.contains("\"confirmDelete\": false"), "{saved}");
+    let mut again = Session::new(Document::new());
+    again.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(!again.options.confirm_delete, "reopened without asking");
+    again.run("files.setConfirmDelete", &json!({"value": true})).unwrap();
+    assert!(again.options.confirm_delete);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn another_settings_folder_for_this_device() {
     let (dir, mut s) = temp_vault("files-config");

@@ -434,8 +434,8 @@ msgid "Clear"
 msgstr "Törlés"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Jegyzet törlése"
+msgid "Don't ask again"
+msgstr "Ne kérdezze újra"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

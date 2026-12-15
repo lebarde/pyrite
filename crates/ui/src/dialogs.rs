@@ -552,11 +552,14 @@ impl App {
             .unwrap_or_default();
     }
 
-    /// Confirm before files go where Deleted files says (the trash, or nowhere).
+    /// Confirm before files go where Deleted files says (the trash, or nowhere); "Don't ask
+    /// again" turns Confirm file deletion off when they go.
     pub(crate) fn confirm_delete(&mut self, ctx: &egui::Context) {
-        let Some(paths) = self.confirm_delete.clone() else { return };
+        let Some((paths, params)) = self.confirm_delete.clone() else { return };
         let mut done = ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape));
-        let title = if paths.len() > 1 { tr("Delete files") } else { tr("Delete note") };
+        let title = if paths.len() > 1 { tr("Delete files") } else { tr("Delete file") };
+        // A permanent delete (the command's `permanent`) says so whatever the setting.
+        let permanent = params.get("permanent") == Some(&json!(true));
         egui::Window::new(title)
             .id(egui::Id::new("confirm-delete"))
             .collapsible(false)
@@ -576,13 +579,23 @@ impl App {
                             ui.label(fill(tr("Delete {n} files?"), &[("n", &paths.len().to_string())]));
                         }
                     }
-                    ui.label(tr(where_deleted(&self.session)));
+                    ui.label(tr(if permanent {
+                        "It is deleted for good: it can't be recovered."
+                    } else {
+                        where_deleted(&self.session)
+                    }));
+                    ui.checkbox(&mut self.delete_dont_ask, tr("Don't ask again"));
                     ui.horizontal(|ui| {
                         // Delete has the focus: Enter confirms, Tab goes to Cancel, Escape cancels.
                         let delete = ui.button(tr("Delete"));
                         self.dialog_focus.default_button("delete", &delete);
                         if delete.clicked() {
-                            self.run("file.delete", json!({"paths": paths}));
+                            if self.delete_dont_ask {
+                                self.run("files.setConfirmDelete", json!({"value": false}));
+                            }
+                            self.delete_confirmed = true;
+                            self.run("file.delete", params.clone());
+                            self.delete_confirmed = false;
                             done = true;
                         }
                         if ui.button(tr("Cancel")).clicked() {

@@ -433,8 +433,8 @@ msgid "Clear"
 msgstr "Temizle"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Notu sil"
+msgid "Don't ask again"
+msgstr "Bir daha sorma"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

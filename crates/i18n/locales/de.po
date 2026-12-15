@@ -435,8 +435,8 @@ msgid "Clear"
 msgstr "Leeren"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "Notiz löschen"
+msgid "Don't ask again"
+msgstr "Nicht mehr fragen"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

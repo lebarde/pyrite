@@ -428,8 +428,8 @@ msgid "Clear"
 msgstr "消去"
 
 #: crates/ui/src/dialogs.rs
-msgid "Delete note"
-msgstr "ノートを削除"
+msgid "Don't ask again"
+msgstr "今後は確認しない"
 
 #: crates/ui/src/dialogs.rs
 msgid "Delete “{name}”?"

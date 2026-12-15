@@ -7722,6 +7722,57 @@ fn the_palette_over_a_touched_note_alone_asks_for_the_keyboard() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A phone's keyboard waits for the note to be touched: a dialog or a menu that takes the window
+/// for a while (the palette, the settings, the status bar's view menu) doesn't bring it back when
+/// it closes, over the note touched before.
+#[test]
+fn closing_an_overlay_does_not_bring_the_keyboard_back() {
+    let (dir, mut s) = vault("keyboard-overlays");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).expect("laid out");
+    tap(&mut h, note);
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "touched: asks for the keyboard");
+    // The palette: the keyboard waits for the next touch once it closes.
+    h.state_mut().run("workspace.commandPalette", json!({}));
+    h.run();
+    h.key_press(Key::Escape);
+    h.run();
+    h.run();
+    assert!(h.state().palette.is_none());
+    assert!(h.output().platform_output.ime.is_none(), "the palette closed: no keyboard");
+    // The settings, closed with Back.
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    h.key_press(Key::BrowserBack);
+    h.run();
+    h.run();
+    assert!(h.state().settings.is_none());
+    assert!(h.output().platform_output.ime.is_none(), "the settings closed: no keyboard");
+    // The status bar's view menu: a view picked.
+    h.state_mut().soft_keyboard_shown(false);
+    h.get_by_label("Live Preview").click();
+    h.run();
+    h.get_by_label("Source").click();
+    h.run();
+    h.run();
+    assert!(h.output().platform_output.ime.is_none(), "the view picked: no keyboard");
+    // Touched again, it asks.
+    tap(&mut h, note);
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "touched again: asks");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Create new vault (#35, M35, as Obsidian's): on a computer, from the vault picker, in the
 /// folder it names; the name typed, the window says which folder it makes; Enter makes the
 /// vault and opens it. Escape goes back to the picker.

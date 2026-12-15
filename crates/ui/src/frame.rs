@@ -130,6 +130,16 @@ impl App {
         }
         // After the swipe, which may have opened the palette (the quick action).
         self.editor.keyboard_taken = !self.keyboard_is_free(&ctx);
+        // A field or a dialog that takes the keys releases the phone's keyboard: it comes back
+        // only on a touch of the note, not when they close.
+        if self.editor.keyboard_taken {
+            self.editor.touched = false;
+        }
+        // Another tab's note (opened, switched to, a terminal's closed) waits for a touch too.
+        if self.shown_tab != Some(self.session.tab.id) {
+            self.shown_tab = Some(self.session.tab.id);
+            self.editor.touched = false;
+        }
 
         let focus = self.session.focus_mode();
         self.top_strips.clear();

@@ -274,6 +274,53 @@ mod shell {
         let _ = std::fs::remove_dir_all(&dir2);
     }
 
+    /// On a phone, the note touched before a terminal was opened and closed (its program running,
+    /// "Close anyway") waits for a touch again: the keyboard doesn't pop up over it by itself.
+    #[test]
+    fn a_closed_terminal_leaves_the_keyboard_to_a_touch_of_the_note() {
+        let (dir, mut s) = vault("close-keyboard");
+        s.run("file.open", &json!({"path": "A.md"})).unwrap();
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(900.0, 600.0))
+            .with_step_dt(1.0 / 60.0)
+            .with_max_steps(240)
+            .build_ui_state(
+                |ui, app: &mut App| {
+                    let ctx = ui.ctx().clone();
+                    app.logic(&ctx);
+                    app.ui(ui);
+                },
+                App::new(s).touch_screen(),
+            );
+        h.run();
+        let note = |h: &Harness<'static, App>| h.state().editor.lines.first().map(|l| l.screen_rect().center());
+        let at = note(&h).expect("laid out");
+        clicks(&mut h, at, 1);
+        h.run();
+        assert!(h.output().platform_output.ime.is_some(), "touched: asks for the keyboard");
+        h.state_mut().run("terminal.setShell", json!({"program": "/bin/sh"}));
+        h.state_mut().run("workspace.newTab", json!({}));
+        h.run();
+        h.get_by_label("Open terminal").click();
+        h.step();
+        h.step();
+        wait(&mut h, "the shell", |h| h.state().session.tab.terminal.as_ref().is_some_and(|t| t.running()));
+        type_line(&mut h, "sleep 30");
+        wait(&mut h, "sleep", |h| terminal(h).runs_a_program());
+        h.state_mut().run("workspace.closeTab", json!({}));
+        h.run();
+        h.get_by_label("Close anyway").click();
+        h.run();
+        h.run();
+        assert!(h.state().session.tab.terminal.is_none(), "the note's tab shows");
+        assert!(h.output().platform_output.ime.is_none(), "the terminal closed: no keyboard over the note");
+        let at = note(&h).expect("laid out");
+        clicks(&mut h, at, 1);
+        h.run();
+        assert!(h.output().platform_output.ime.is_some(), "touched again: asks for the keyboard");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     #[test]
     fn closing_the_window_asks_while_a_shell_runs() {
         let (dir, mut h) = shell("quit");

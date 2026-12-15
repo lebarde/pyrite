@@ -62,6 +62,10 @@ pub(crate) struct Swipe {
     pub rooms: Vec<Rect>,
     /// Where a pull down may start: the note, when it shows from its top (last frame's).
     pub pull_room: Option<Rect>,
+    /// Where a finger that starts there is not a swipe, though a room holds it: a bar that
+    /// scrolls sideways itself, such as a phone's formatting toolbar, drawn over the note's room
+    /// (last frame's). The bar scrolls; no drawer opens.
+    pub bars: Vec<Rect>,
 }
 
 impl Swipe {
@@ -82,8 +86,9 @@ impl Swipe {
                         released = Some(Gesture::Side { toward, dx: t.at.x - t.from.x, released: Some(0.0) });
                     }
                     let alone = self.down.len() == 1;
-                    let pulls = self.pull_room.is_some_and(|r| r.contains(pos));
-                    self.track = (alone && self.rooms.iter().any(|r| r.contains(pos))).then_some(Track {
+                    let on_bar = self.bars.iter().any(|r| r.contains(pos));
+                    let pulls = !on_bar && self.pull_room.is_some_and(|r| r.contains(pos));
+                    self.track = (alone && !on_bar && self.rooms.iter().any(|r| r.contains(pos))).then_some(Track {
                         id,
                         from: pos,
                         at: pos,

@@ -806,6 +806,7 @@ impl App {
         let time = ctx.input(|i| i.time);
         let gesture = ctx.input(|i| self.swipe.read(&i.events, time));
         self.swipe.rooms.clear();
+        self.swipe.bars.clear();
         self.swipe.pull_room = None;
         self.editor.finger_down = self.swipe.finger_down();
         let gesture = gesture.filter(|_| !self.session.focus_mode() && !self.dialog_open());

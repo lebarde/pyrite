@@ -166,6 +166,9 @@ impl App {
                 .filter_map(|id| registry.get(id))
                 .map(|spec| spec.id)
                 .collect();
+            // A finger that slides along it scrolls it, and no drawer opens (the note's room
+            // holds the bar, drawn over it).
+            self.swipe.bars.push(ui.max_rect());
             egui::ScrollArea::horizontal()
                 .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
                 .show(ui, |ui| {

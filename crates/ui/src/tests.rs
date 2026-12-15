@@ -5662,6 +5662,37 @@ fn a_swipe_opens_and_closes_the_side_panels() {
     let _ = std::fs::remove_dir_all(&dir2);
 }
 
+/// A quick sideways swipe that starts on a phone's formatting toolbar only scrolls the toolbar
+/// (the owner's bug, 2026-12-15): no drawer opens, either way. The same swipe on the note still
+/// pulls the left drawer out, so the gesture itself works.
+#[test]
+fn a_swipe_on_the_toolbar_opens_no_drawer() {
+    let (dir, mut s) = vault("swipe-toolbar");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let sides = |h: &Harness<'_, App>| {
+        let w = h.state().session.workspace;
+        (w.left_sidebar, w.right_sidebar)
+    };
+    let bar = h.get_by_label("Undo").rect().center();
+    swipe(&mut h, bar, 250.0);
+    assert_eq!(sides(&h), (false, false), "toward the right: the toolbar scrolls, no drawer");
+    swipe(&mut h, bar, -250.0);
+    assert_eq!(sides(&h), (false, false), "toward the left: no drawer");
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
+    swipe(&mut h, note, 250.0);
+    assert_eq!(sides(&h), (true, false), "the note still pulls the left drawer out");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A finger dragged from `from` by `dy` down, in steps.
 fn pull(h: &mut Harness<'static, App>, from: egui::Pos2, dy: f32) {
     let touch = |phase, pos| egui::Event::Touch {

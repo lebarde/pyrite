@@ -72,6 +72,11 @@ jobs:
           # only when the app ends.
           nohup xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE_ID" \
             > "$OUT/launch.log" 2>&1 &
+          # The app is up once launchd lists it; then 20 s for its first frames.
+          for _ in $(seq 1 24); do
+            xcrun simctl spawn "$udid" launchctl list | grep -q "$BUNDLE_ID" && break
+            sleep 5
+          done
           sleep 20
 
       - name: Screenshot and logs
@@ -80,7 +85,16 @@ jobs:
           udid="${{ steps.device.outputs.udid }}"
           mkdir -p "$OUT"
           xcrun simctl io "$udid" screenshot "$OUT/shot-iphone.png" || true
-          xcrun simctl spawn "$udid" log show --last 2m --predicate 'process == "pyrite"' > "$OUT/os-log.txt" || true
+          xcrun simctl spawn "$udid" log show --last 5m --info --predicate 'process == "pyrite" OR eventMessage CONTAINS "garamond"' > "$OUT/os-log.txt" || true
+          xcrun simctl spawn "$udid" launchctl list > "$OUT/launchctl.txt" || true
+          # The app's own log file (pyrite.log in its Application Support folder).
+          container=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null || true)
+          cp "$container/Library/Application Support/Pyrite/pyrite.log" "$OUT/" 2>/dev/null || true
+          ps aux | grep -Ei "simctl|pyrite" | grep -v grep > "$OUT/processes.txt" || true
+          # The simulator's own log (launchd, crashes) and the crash reports of the app.
+          tail -n 400 "$HOME/Library/Logs/CoreSimulator/$udid/system.log" > "$OUT/simulator-system.log" 2>/dev/null || true
+          mkdir -p "$OUT/crashes"
+          cp "$HOME"/Library/Logs/DiagnosticReports/*[Pp]yrite* "$OUT/crashes/" 2>/dev/null || true
 
       - name: The app is running
         if: always()
@@ -91,6 +105,8 @@ jobs:
           else
             echo "Pyrite is not running; its console:"
             cat "$OUT/launch.log" || true
+            echo "launchd's list:"
+            grep -i garamond "$OUT/launchctl.txt" || true
             exit 1
           fi
 

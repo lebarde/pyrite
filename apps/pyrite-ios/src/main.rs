@@ -9,14 +9,17 @@ mod ios;
 /// `UIApplicationMain` inside `run_native` and never returns from it.
 #[cfg(target_os = "ios")]
 fn main() {
-    logging();
     // The app's own folder: what Pyrite keeps (the recent vaults, the workspace), under
     // Application Support, as the system asks for an app's data.
-    if let Some(home) = pyrite_engine::io::home() {
-        let support = home.join("Library/Application Support/Pyrite");
-        if std::fs::create_dir_all(&support).is_ok() && !pyrite_engine::io::set_app_dir(support) {
-            log::error!("the app's folder was already set");
-        }
+    let support = pyrite_engine::io::home().map(|home| home.join("Library/Application Support/Pyrite"));
+    if let Some(dir) = &support {
+        let _ = std::fs::create_dir_all(dir);
+    }
+    logging(support.as_deref());
+    if let Some(dir) = support
+        && !pyrite_engine::io::set_app_dir(dir)
+    {
+        log::error!("the app's folder was already set");
     }
     ios::run();
 }
@@ -25,26 +28,44 @@ fn main() {
 #[cfg(not(target_os = "ios"))]
 fn main() {}
 
-/// Standard error is the one place the simulator's log shows the app's lines
-/// (`xcrun simctl launch --console-pty`). Pyrite's diagnostics and the engine's go there, on
-/// while the app is young (`pyrite_engine::log`); typed text shows by its length only.
+/// Pyrite's diagnostics go to standard error (the simulator's console, `xcrun simctl launch
+/// --console-pty`) and to `pyrite.log` in the app's folder, written at once: a crash keeps
+/// what was logged before it. Typed text shows by its length only (`pyrite_engine::log`).
 #[cfg(target_os = "ios")]
-fn logging() {
-    struct Stderr;
-    impl log::Log for Stderr {
+fn logging(folder: Option<&std::path::Path>) {
+    use std::fs::File;
+    use std::io::Write;
+    use std::sync::Mutex;
+
+    struct Both {
+        file: Mutex<Option<File>>,
+    }
+    impl log::Log for Both {
         fn enabled(&self, metadata: &log::Metadata) -> bool {
             metadata.level() <= log::Level::Info
         }
         fn log(&self, record: &log::Record) {
-            if self.enabled(record.metadata()) {
-                // Not `eprintln!`: it panics when standard error can't be written.
-                use std::io::Write;
-                let _ = writeln!(std::io::stderr(), "pyrite {} {}", record.level(), record.args());
+            if !self.enabled(record.metadata()) {
+                return;
+            }
+            let line = format!("pyrite {} {}\n", record.level(), record.args());
+            // Not `eprintln!`: it panics when standard error can't be written.
+            let _ = std::io::stderr().write_all(line.as_bytes());
+            if let Ok(mut file) = self.file.lock()
+                && let Some(file) = file.as_mut()
+            {
+                let _ = file.write_all(line.as_bytes());
             }
         }
         fn flush(&self) {}
     }
-    static LOGGER: Stderr = Stderr;
+    static LOGGER: Both = Both { file: Mutex::new(None) };
+    if let Some(dir) = folder
+        && let Ok(file) = File::create(dir.join("pyrite.log"))
+        && let Ok(mut slot) = LOGGER.file.lock()
+    {
+        *slot = Some(file);
+    }
     if log::set_logger(&LOGGER).is_ok() {
         log::set_max_level(log::LevelFilter::Info);
     }

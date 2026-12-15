@@ -104,6 +104,10 @@ pub struct Canvas {
     pub edges: Vec<Edge>,
     #[serde(flatten)]
     pub extra: Map<String, Value>,
+    /// It held more than [`MAX_ITEMS`] cards or arrows: shown in part, never written back
+    /// (the rest would be lost).
+    #[serde(skip)]
+    pub cut: bool,
 }
 
 /// Longest arrow label kept, in characters.
@@ -144,6 +148,7 @@ impl Canvas {
         }
         let mut c: Canvas =
             serde_json::from_str(text).map_err(|e| CmdError::Failed(format!("not a JSON Canvas file: {e}")))?;
+        c.cut = c.nodes.len() > MAX_ITEMS || c.edges.len() > MAX_ITEMS;
         c.nodes.truncate(MAX_ITEMS);
         c.edges.truncate(MAX_ITEMS);
         for n in &mut c.nodes {
@@ -243,6 +248,9 @@ pub struct CanvasView {
 
 /// Why a read-only board refuses a change.
 pub const READ_ONLY: &str = "this canvas is read-only (canvas.setReadOnly)";
+/// Why a board too big to show whole refuses a change.
+pub const CUT: &str =
+    "this canvas holds more than 20000 cards or arrows: Pyrite shows the first ones and doesn't change it";
 
 impl CanvasView {
     pub fn open(access: &FileAccess, path: &Path) -> Result<CanvasView, CmdError> {
@@ -252,6 +260,9 @@ impl CanvasView {
     }
 
     pub fn save(&self, access: &FileAccess) -> Result<(), CmdError> {
+        if self.canvas.cut {
+            return Err(CmdError::Disabled(CUT.into()));
+        }
         io::write_text(access, &self.path, &self.canvas.to_text()).map(|_| ())
     }
 
@@ -264,6 +275,9 @@ impl CanvasView {
     ) -> Result<T, CmdError> {
         if self.read_only {
             return Err(CmdError::Disabled(READ_ONLY.into()));
+        }
+        if self.canvas.cut {
+            return Err(CmdError::Disabled(CUT.into()));
         }
         let before = self.canvas.clone();
         let out = match f(&mut self.canvas) {
@@ -295,6 +309,9 @@ impl CanvasView {
         if self.read_only {
             return Err(CmdError::Disabled(READ_ONLY.into()));
         }
+        if self.canvas.cut {
+            return Err(CmdError::Disabled(CUT.into()));
+        }
         let (from, to) = if back { (&mut self.undo, &mut self.redo) } else { (&mut self.redo, &mut self.undo) };
         let Some(prev) = from.pop() else { return Ok(false) };
         to.push(std::mem::replace(&mut self.canvas, prev));
@@ -312,6 +329,29 @@ impl CanvasView {
 
 #[cfg(test)]
 mod tests {
+    /// A canvas past MAX_ITEMS shows its first cards and is never written back: saved, it
+    /// lost the others (found in review).
+    #[test]
+    fn a_canvas_too_big_is_shown_in_part_and_left_as_it_is() {
+        let dir = std::env::temp_dir().join(format!("pyrite-canvas-cut-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("Huge.canvas");
+        let nodes: Vec<String> = (0..MAX_ITEMS + 5)
+            .map(|i| format!(r#"{{"id":"c{i}","type":"text","text":"x","x":0,"y":0,"width":10,"height":10}}"#))
+            .collect();
+        let text = format!(r#"{{"nodes":[{}],"edges":[]}}"#, nodes.join(","));
+        std::fs::write(&path, &text).unwrap();
+        let mut view = CanvasView::open(&FileAccess::Unrestricted, &path).unwrap();
+        assert_eq!(view.canvas.nodes.len(), MAX_ITEMS);
+        let changed = view.change(&FileAccess::Unrestricted, |c| {
+            c.nodes.pop();
+            Ok(())
+        });
+        assert!(changed.is_err());
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), text, "the file is untouched");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
     use super::*;
 
     #[test]

@@ -206,20 +206,23 @@ fn reindex_changed(s: &mut Session) -> IndexChanges {
             return None;
         }
         let file = root.join(note.as_str());
-        // A note that can't be read is still listed by the explorer: it stays in the index by
-        // its name, with no links, as in `vault::reindex`.
-        let read = match io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES) {
-            Ok(text) => crate::graph::read_note(&text),
-            Err(_) => crate::graph::read_note(""),
-        };
-        Some((now, read))
+        // A note that can't be read is still listed by the explorer: it is known by its name.
+        // What it holds is read once it can be (its stamp isn't recorded until then).
+        Some((now, io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES).ok().map(|t| crate::graph::read_note(&t))))
     });
     for (note, read) in notes.iter().zip(read) {
         let Some((now, read)) = read else { continue };
         let is_known = s.graph.contains(note);
-        s.graph.index_read(note, read);
-        if let Some(st) = now {
-            s.disk.notes.insert(note.clone(), st);
+        match read {
+            Some(read) => {
+                s.graph.index_read(note, read);
+                if let Some(st) = now {
+                    s.disk.notes.insert(note.clone(), st);
+                }
+            }
+            // Known: it keeps the links it had. New: its name, no links yet.
+            None if is_known => continue,
+            None => s.graph.index_read(note, crate::graph::read_note("")),
         }
         if is_known {
             out.changed = out.changed.saturating_add(1);
@@ -382,6 +385,11 @@ mod tests {
         s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
         assert_eq!(switcher_finds(&mut s, "Long"), ["Long.md"]);
         assert!(s.graph.contains(&pyrite_model::VaultPath::new("Long.md").unwrap()));
+        // Readable again: a refresh reads its links (its stamp wasn't kept while unread).
+        std::fs::set_permissions(&long, std::fs::Permissions::from_mode(0o644)).unwrap();
+        s.run("vault.refresh", &json!({})).unwrap();
+        let long_path = pyrite_model::VaultPath::new("Long.md").unwrap();
+        assert!(s.graph.outgoing_links(&long_path).iter().any(|l| l.target == "A"), "its link to A");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

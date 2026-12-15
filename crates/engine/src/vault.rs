@@ -42,7 +42,7 @@ pub fn reindex(s: &mut Session) -> Value {
     let mut skipped = 0usize;
     let mut stamps = std::collections::HashMap::new();
     for (note, (stamp, read)) in notes.into_iter().zip(read) {
-        if let Some(st) = stamp {
+        if let Some(st) = stamp.filter(|_| read.is_some()) {
             stamps.insert(note.clone(), st);
         }
         if read.is_none() {

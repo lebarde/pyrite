@@ -1262,7 +1262,6 @@ pub(crate) fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
     v.get(k).unwrap_or(&Value::Null)
 }
 
-/// A stroke in the theme's text colour (icons and separators).
 /// What the phone's soft keyboard is asked this frame, from the note's request (the output's
 /// `ime`): whether it is wanted, and the call to make on the system's keyboard, if any. The call
 /// is `show` when the wish changed from `last` (what was told before), or when the note asks
@@ -1284,6 +1283,7 @@ pub fn soft_keyboard_call(ctx: &egui::Context, last: Option<bool>) -> (bool, Opt
     (wanted, call)
 }
 
+/// A stroke in the theme's text colour (icons and separators).
 pub fn stroke(c: Color32) -> Stroke {
     Stroke::new(1.6, c)
 }

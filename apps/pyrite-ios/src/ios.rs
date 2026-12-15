@@ -31,7 +31,7 @@ pub fn run() {
     let note = documents.as_ref().map(|d| d.join(VAULT).join(FIRST_NOTE)).unwrap_or_default();
     let selftest = std::env::var_os("PYRITE_IOS_SELFTEST").map(|_| {
         log::info!("selftest: typing starts {SELFTEST_START} s after the launch");
-        SelfTest { steps: script(), wait: 0, note, begun: false, left: false }
+        SelfTest { steps: script(), wait: 0, note, begun: false, left: false, saved_on_leaving: false }
     });
     // eframe saves through `App::save` when UIKit suspends the app; its storage file sits in
     // the app's own folder.
@@ -45,6 +45,8 @@ pub fn run() {
         Box::new(move |cc| {
             pyrite_ui::look::install_fonts(&cc.egui_ctx);
             let mut app = App::new(session).fonts_installed().touch_screen().own_folders(own);
+            // The text typed before leaving is saved only when the app leaves, not by the autosave.
+            app.autosave = selftest.is_none();
             app.connect = Some(Box::new(|model, ctx| {
                 let ctx = ctx.clone();
                 let Server { address, key } = &model.server;
@@ -154,7 +156,8 @@ fn script() -> VecDeque<Step> {
     VecDeque::from([
         Step::Run("workspace.focusEditor"),
         Step::Wait(30),
-        Step::Press(egui::Key::End, false),
+        Step::Run("caret.docEnd"),
+        Step::Wait(5),
         Step::Insert("\n"),
         Step::Wait(5),
         Step::Insert(selftest::TYPED),
@@ -201,6 +204,8 @@ struct SelfTest {
     begun: bool,
     /// The app is told to leave: its save on leaving is logged from now on.
     left: bool,
+    /// The app has saved as it left the screen (the share waits for it).
+    saved_on_leaving: bool,
 }
 
 impl SelfTest {
@@ -248,7 +253,14 @@ impl SelfTest {
                 self.left = true;
                 log::info!("selftest ready to leave");
             }
-            Step::Share => app.run("file.share", json!({})),
+            // After the app has left and come back: the note's text went out with the save on leaving.
+            Step::Share => {
+                if self.saved_on_leaving {
+                    app.run("file.share", json!({}));
+                } else {
+                    self.steps.push_front(Step::Share);
+                }
+            }
         }
         if !self.steps.is_empty() {
             ctx.request_repaint();
@@ -314,10 +326,12 @@ impl eframe::App for Phone {
     /// UIKit suspends the app when it leaves the screen: the open note and the workspace are
     /// saved then, straight from the lifecycle.
     fn save(&mut self, _storage: &mut dyn eframe::Storage) {
-        if let Some(test) = &self.selftest
+        let unsaved = self.app.session.tab.dirty;
+        if let Some(test) = self.selftest.as_mut()
             && test.left
         {
-            log::info!("selftest: leaving with unsaved text: {}", self.app.session.tab.dirty);
+            log::info!("selftest: leaving with unsaved text: {unsaved}");
+            test.saved_on_leaving = true;
         }
         self.app.save_on_exit();
     }

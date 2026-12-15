@@ -261,6 +261,8 @@ pub struct App {
     words: std::cell::RefCell<pyrite_engine::model::WordCounter>,
     /// When the document was last changed from the window (for autosave), in egui time.
     last_edit: Option<f64>,
+    /// Whether the window autosaves (on by default; the iOS self-test turns it off to test the save on leaving).
+    pub autosave: bool,
     now: f64,
     fonts_installed: bool,
     /// The full screen state last asked of the window.
@@ -431,6 +433,7 @@ impl App {
             history: None,
             suggest: suggest::Suggest::default(),
             last_edit: None,
+            autosave: true,
             now: 0.0,
             fonts_installed: false,
             fullscreen: false,
@@ -943,6 +946,9 @@ impl App {
     /// Autosave once typing has paused for [`AUTOSAVE_AFTER`] seconds.
     fn autosave(&mut self, ctx: &egui::Context) {
         let Some(t) = self.last_edit else { return };
+        if !self.autosave {
+            return;
+        }
         // A conflict waits for the user's choice.
         if !self.session.tab.dirty || self.session.tab.path.is_none() || self.session.disk.conflict.is_some() {
             return;

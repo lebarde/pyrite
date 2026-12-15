@@ -1147,3 +1147,46 @@ fn tabs_go_to_windows_of_their_own_and_come_back() {
     assert_eq!(r["windows"].as_array().map(Vec::len), Some(2));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Found on a phone (2026-12-15): a vault opened before Android gave the access to all files
+/// showed no tab, its saved tabs refused; once the access came, the next save wrote that empty
+/// window over them, and a sync took the loss to the computer. A file the session couldn't
+/// read is now left as it is, and reloading the vault, as the app does when the access comes,
+/// brings its tabs back.
+#[cfg(unix)]
+#[test]
+fn saved_tabs_the_session_couldnt_read_are_never_written_over() {
+    use std::os::unix::fs::PermissionsExt;
+    let (dir, _) = temp_vault("unread-tabs");
+    std::fs::write(dir.join("A.md"), "alpha").unwrap();
+    std::fs::write(dir.join("B.md"), "beta").unwrap();
+    std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
+    let file = dir.join(".pyrite/workspace.json");
+    let saved = r#"{"tabs": [{"path": "A.md"}], "active": 0}"#;
+    std::fs::write(&file, saved).unwrap();
+    let mode = |m| std::fs::set_permissions(&file, std::fs::Permissions::from_mode(m)).unwrap();
+    mode(0o000);
+    if std::fs::read(&file).is_ok() {
+        // Run as root: nothing is refused.
+        mode(0o644);
+        let _ = std::fs::remove_dir_all(&dir);
+        return;
+    }
+    let mut s = Session::new(Document::new());
+    s.access = crate::FileAccess::Unrestricted;
+    s.remember_workspace();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    assert!(s.tab_is_empty());
+    // The access comes: the empty window is not saved over the tabs it never read.
+    mode(0o644);
+    s.run("workspace.newTab", &json!({})).unwrap();
+    s.save_workspace();
+    assert_eq!(std::fs::read_to_string(&file).unwrap(), saved);
+    // Reloaded, the vault's tabs come back, and they are saved from then on.
+    s.run("app.reload", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["A"]);
+    s.run("file.open", &json!({"path": "B.md", "newTab": true})).unwrap();
+    assert!(std::fs::read_to_string(&file).unwrap().contains("B.md"));
+
+    let _ = std::fs::remove_dir_all(&dir);
+}

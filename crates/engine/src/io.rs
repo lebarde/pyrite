@@ -333,6 +333,16 @@ pub fn exists(access: &FileAccess, p: &Path) -> bool {
     access.check_read(p).is_ok_and(|c| fs::exists(&c))
 }
 
+/// Whether a file is there, or why that can't be known (the system refuses to look, as Android
+/// does in the device's storage without the access to all files), where [`exists`] says no.
+pub fn is_there(access: &FileAccess, p: &Path) -> Result<bool, CmdError> {
+    match fs::metadata(p) {
+        Ok(_) => access.check_read(p).map(|_| true),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(false),
+        Err(e) => Err(CmdError::Failed(format!("{}: {e}", p.display()))),
+    }
+}
+
 /// `dir/stem.ext`, or `dir/stem 1.ext`, `dir/stem 2.ext`… the first that doesn't exist.
 pub fn free_name(dir: &Path, stem: &str, ext: &str) -> PathBuf {
     let dotted = if ext.is_empty() { String::new() } else { format!(".{ext}") };

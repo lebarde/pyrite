@@ -697,18 +697,63 @@ pub mod saved {
 
     fn write(s: &mut Session, key: (std::path::PathBuf, SavedTabs)) {
         let Some(f) = file(s) else { return };
+        // Only a file this session read, or made: one it couldn't read (Android's storage before
+        // the access to all files), or that came since it looked (a sync), holds tabs it never
+        // saw, which an empty window would replace.
+        let ours = match s.tabs_file {
+            TabsFile::Seen => true,
+            TabsFile::Absent => matches!(io::is_there(&s.access, &f), Ok(false)),
+            TabsFile::Unread => false,
+        };
+        if !ours {
+            crate::log::debug(&format!("{} left as it is: this session hasn't read it", f.display()));
+            return;
+        }
         if io::write_json::<SavedTabs>(&s.access, &f, MAX_BYTES, &current(s, true)).is_ok() {
             s.saved_tabs = Some(key);
+            s.tabs_file = TabsFile::Seen;
         }
     }
 
-    /// The vault's saved tabs (none when there is no file or it can't be read).
-    pub fn read(s: &Session) -> Result<SavedTabs, CmdError> {
+    /// What the session knows of the vault's saved tabs' file, which says whether it may write
+    /// it.
+    #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+    pub enum TabsFile {
+        /// Not read: it may hold tabs this session never saw.
+        #[default]
+        Unread,
+        /// There was none when the vault opened.
+        Absent,
+        /// Read, or written by this session.
+        Seen,
+    }
+
+    /// The vault's saved tabs (none when there is no file), and what the session now knows of
+    /// the file.
+    pub fn read(s: &mut Session) -> Result<SavedTabs, CmdError> {
         if s.vault_root.is_none() {
             return Err(CmdError::Disabled("no vault is open".into()));
         }
         let Some(f) = file(s) else { return Ok(SavedTabs::default()) };
-        let mut saved: SavedTabs = io::read_json(&s.access, &f, MAX_BYTES)?.unwrap_or_default();
+        let read = io::is_there(&s.access, &f)
+            .and_then(|there| if there { io::read_text(&s.access, &f, MAX_BYTES).map(Some) } else { Ok(None) });
+        // A file read that isn't tabs is seen all the same: writing sets it aside first.
+        let text = match read {
+            Ok(Some(text)) => {
+                s.tabs_file = TabsFile::Seen;
+                text
+            }
+            Ok(None) => {
+                s.tabs_file = TabsFile::Absent;
+                return Ok(SavedTabs::default());
+            }
+            Err(e) => {
+                s.tabs_file = TabsFile::Unread;
+                return Err(e);
+            }
+        };
+        let mut saved: SavedTabs =
+            serde_json::from_str(&text).map_err(|e| CmdError::Failed(format!("{}: {e}", f.display())))?;
         saved.tabs.truncate(MAX_TABS);
         Ok(saved)
     }

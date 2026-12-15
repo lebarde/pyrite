@@ -152,10 +152,23 @@ fn plain(text: &str) -> String {
 fn reload(s: &mut Session, _: NoParams) -> CmdResult {
     let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
     super::workspace::ready_to_close_all(s, false)?;
-    let tabs = crate::tabs::saved::current(s, true);
+    let mut tabs = crate::tabs::saved::current(s, true);
     s.close_all_tabs();
     let index = crate::vault::reindex(s);
     let settings = super::file::load_settings(s);
+    // The saved tabs, read again: those of a vault that couldn't be read (Android's storage
+    // before the access to all files) come back when the window has none of its own.
+    if s.keep_tabs {
+        s.saved_tabs = None;
+        let unread = s.tabs_file == crate::tabs::saved::TabsFile::Unread;
+        if let Ok(saved) = crate::tabs::saved::read(s)
+            && unread
+            && tabs.tabs.is_empty()
+            && s.options.restore_tabs
+        {
+            tabs = saved;
+        }
+    }
     let restored = crate::tabs::saved::restore(s, &tabs);
     // Notes opened, not edited.
     s.loaded = true;

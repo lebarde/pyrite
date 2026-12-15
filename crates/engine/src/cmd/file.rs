@@ -984,10 +984,15 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
     let remembered =
         if temporary { None } else { s.recent_vaults.as_deref().map(|f| crate::recent::record(f, &resolved).is_ok()) };
     // The tabs left open in this vault come back, in a window that shows nothing yet.
+    // Read even when they don't come back: the file may be written only once read.
     let mut tabs = Value::Null;
-    if s.keep_tabs && s.options.restore_tabs && s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty {
+    if s.keep_tabs {
+        let fresh = s.tab_count() == 1 && s.tab_is_empty() && !s.tab.dirty;
         s.saved_tabs = None;
-        if let Ok(saved) = crate::tabs::saved::read(s) {
+        if let Ok(saved) = crate::tabs::saved::read(s)
+            && s.options.restore_tabs
+            && fresh
+        {
             tabs = crate::tabs::saved::restore(s, &saved);
             // Notes opened, not edited: no undo step, not modified.
             s.loaded = true;
@@ -1094,6 +1099,7 @@ fn leave_vault(s: &mut Session, discard: bool) -> Result<(), CmdError> {
     }
     s.close_all_tabs();
     s.saved_tabs = None;
+    s.tabs_file = crate::tabs::saved::TabsFile::Unread;
     Ok(())
 }
 

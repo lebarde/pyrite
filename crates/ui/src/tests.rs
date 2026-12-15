@@ -7411,6 +7411,49 @@ fn a_new_folder_is_named_in_its_row() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Found on a phone (2026-12-15): a vault whose files Android refused until the access to all
+/// files came was only listed again then; its settings and saved tabs, never read, were later
+/// written over. Given the access, the window reloads the vault: its tabs come back.
+#[cfg(unix)]
+#[test]
+fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = std::env::temp_dir().join(format!("pyrite-ui-access-tabs-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
+    let file = dir.join(".pyrite/workspace.json");
+    std::fs::write(&file, r#"{"tabs": [{"path": "A.md"}], "active": 0}"#).unwrap();
+    let mode = |m| std::fs::set_permissions(&file, std::fs::Permissions::from_mode(m)).unwrap();
+    mode(0o000);
+    if std::fs::read(&file).is_ok() {
+        // Run as root: nothing is refused.
+        mode(0o644);
+        let _ = std::fs::remove_dir_all(&dir);
+        return;
+    }
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.remember_workspace();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen().own_folders(vec![std::env::temp_dir().join("pyrite-app-own")]),
+    );
+    h.state_mut().files_access_granted(false);
+    h.run();
+    assert!(h.state().session.tab_is_empty());
+    mode(0o644);
+    h.state_mut().files_access_granted(true);
+    h.run();
+    let titles: Vec<String> = h.state().session.tabs().into_iter().map(|t| t.title).collect();
+    assert_eq!(titles, ["A"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A phone's vault in the device's storage (#35, M35): without the system's access to all
 /// files the window asks for it, says why, and Allow… asks the app to open the system's
 /// setting; given, it doesn't ask any more. A vault in the app's own folders needs none.

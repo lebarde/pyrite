@@ -289,6 +289,8 @@ pub struct Session {
     pub(crate) links_left: Vec<crate::relink::Moved>,
     /// The tabs last saved, and in which vault (saved again only when they change).
     pub(crate) saved_tabs: Option<(PathBuf, crate::tabs::saved::SavedTabs)>,
+    /// Whether the vault's saved tabs' file was read, so that it may be written.
+    pub(crate) tabs_file: crate::tabs::saved::TabsFile,
     /// Set by a command that loaded a document (open, new): it is no edit, and starts a fresh
     /// undo history.
     pub(crate) loaded: bool,
@@ -369,6 +371,7 @@ impl Session {
             keys: crate::keymap::State::default(),
             keep_tabs: false,
             saved_tabs: None,
+            tabs_file: crate::tabs::saved::TabsFile::Unread,
             loaded: false,
             last_command: None,
             recording: None,
@@ -430,6 +433,10 @@ impl Session {
     /// desktop app does; scripts and agents start from an empty tab).
     pub fn remember_workspace(&mut self) {
         self.keep_tabs = true;
+        // A vault already open: what its saved tabs' file is, so that it may be written.
+        if self.vault_root.is_some() {
+            let _ = crate::tabs::saved::read(self);
+        }
     }
 
     /// Save the open tabs now, with each note's caret (the window closes). Only in the

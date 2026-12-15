@@ -489,7 +489,11 @@ impl App {
     /// the vault is read again.
     pub fn files_access_granted(&mut self, granted: bool) {
         if granted && self.files_access.granted == Some(false) {
-            self.run("vault.refresh", json!({}));
+            // Its settings and saved tabs too, refused until now (else written over unread);
+            // its files alone when a new note keeps the vault from reloading.
+            if self.run_with("app.reload", json!({})).is_err() {
+                self.run("vault.refresh", json!({}));
+            }
         }
         self.files_access.granted = Some(granted);
     }

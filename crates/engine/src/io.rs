@@ -709,6 +709,7 @@ fn replace(dest: &Path, write: impl FnOnce(&Path) -> std::io::Result<()>) -> std
     let tmp = dest.with_file_name(format!(".pyrite-save-{}-{id}.tmp", fs::process_id()));
     let result = (|| {
         write(&tmp)?;
+        fs::keep_permissions(dest, &tmp)?;
         fs::rename(&tmp, dest)
     })();
     if result.is_err() {
@@ -771,6 +772,22 @@ mod tests {
         std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o755)).unwrap();
         let notes: Vec<String> = scanned.unwrap().notes().map(|p| p.as_str().to_string()).collect();
         assert_eq!(notes, ["ok/B.md", "A.md"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Saving a note through a new file keeps its rights: one readable by its owner only stays
+    /// so (it became readable by all, the system's default for a new file).
+    #[cfg(unix)]
+    #[test]
+    fn a_saved_file_keeps_its_rights() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = temp_dir("rights");
+        let p = dir.join("Private.md");
+        std::fs::write(&p, "a").unwrap();
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o600)).unwrap();
+        atomic_write(&p, b"b").unwrap();
+        assert_eq!(std::fs::metadata(&p).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_to_string(&p).unwrap(), "b");
         let _ = std::fs::remove_dir_all(&dir);
     }
 

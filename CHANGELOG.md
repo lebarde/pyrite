@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Saving a note keeps its file's rights (found in review): a note readable by its owner only became readable by every user of the computer when Pyrite saved it, through a new file that took the system's default rights |
 | 2026-12-15 | Changing a base keeps the rest of its file as it was (found by fuzzing). Each change rewrote the whole file from what Pyrite had read: a view's setting it couldn't read (a map's center it can't place), a formula that isn't a text, views past the hundredth were lost. What didn't change is now written as it was read, and what Pyrite doesn't read is kept |
 | 2026-12-15 | A canvas of more than 20 000 cards or arrows is shown in part and never written back (found in review): Pyrite kept its first 20 000, and the next change saved the board without the others. A change there now says why it is refused |
 | 2026-12-15 | A base can no longer take minutes and gigabytes to show (found in review: a formula making a list of lists on each of 2000 notes took 47 s and 21 GB). Each cell was bounded, not the whole view: a view now takes at most 20 million steps and keeps at most a million values, lists' items counted; the cells past them say so. That base now shows in 2 s |

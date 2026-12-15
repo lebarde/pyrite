@@ -361,6 +361,11 @@ pub fn read_dir(p: impl AsRef<Path>) -> Result<std::vec::IntoIter<Result<DirEntr
     Ok(entries.into_iter())
 }
 
+/// A memory file system has no rights to keep.
+pub fn keep_permissions(_from: &Path, _to: &Path) -> std::io::Result<()> {
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use std::path::Path;

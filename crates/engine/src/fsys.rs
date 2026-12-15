@@ -37,6 +37,15 @@ mod native {
         std::env::current_dir()
     }
 
+    /// Give `to` the rights `from` has (a note readable by its owner only stays so when it is
+    /// saved through a new file); nothing when `from` isn't there.
+    pub fn keep_permissions(from: &Path, to: &Path) -> std::io::Result<()> {
+        match std::fs::metadata(from) {
+            Ok(meta) => std::fs::set_permissions(to, meta.permissions()),
+            Err(_) => Ok(()),
+        }
+    }
+
     /// Who is running, for names no other process picks.
     pub fn process_id() -> u32 {
         std::process::id()

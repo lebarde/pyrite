@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Pyrite's cache and settings folders are made readable by their user only when Pyrite creates them: they hold copies of notes (File Recovery's snapshots, pictures from the internet) and the control channel's key, and some systems open home folders to every user. Folders already there keep their rights |
 | 2026-12-15 | Saving a note keeps its file's rights (found in review): a note readable by its owner only became readable by every user of the computer when Pyrite saved it, through a new file that took the system's default rights |
 | 2026-12-15 | Changing a base keeps the rest of its file as it was (found by fuzzing). Each change rewrote the whole file from what Pyrite had read: a view's setting it couldn't read (a map's center it can't place), a formula that isn't a text, views past the hundredth were lost. What didn't change is now written as it was read, and what Pyrite doesn't read is kept |
 | 2026-12-15 | A canvas of more than 20 000 cards or arrows is shown in part and never written back (found in review): Pyrite kept its first 20 000, and the next change saved the board without the others. A change there now says why it is refused |

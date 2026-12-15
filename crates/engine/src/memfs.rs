@@ -361,6 +361,11 @@ pub fn read_dir(p: impl AsRef<Path>) -> Result<std::vec::IntoIter<Result<DirEntr
     Ok(entries.into_iter())
 }
 
+/// A memory file system has no rights: a folder like another.
+pub fn create_private_dir(p: &Path) -> std::io::Result<()> {
+    create_dir_all(p)
+}
+
 /// A memory file system has no rights to keep.
 pub fn keep_permissions(_from: &Path, _to: &Path) -> std::io::Result<()> {
     Ok(())

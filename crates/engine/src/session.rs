@@ -386,6 +386,9 @@ impl Session {
 
     /// Keep the user's list of recent vaults (the app and the CLI do; see [`crate::recent`]).
     pub fn remember_vaults(&mut self) {
+        for dir in [crate::io::cache_dir(), crate::io::profile_dir()].into_iter().flatten() {
+            crate::io::private_folder(&dir);
+        }
         self.recent_vaults = crate::io::cache_dir().map(|d| d.join(crate::recent::FILE));
         self.sandbox = crate::io::cache_dir().map(|d| d.join(crate::cmd::about::SANDBOX_DIR));
         self.config_folders_file = crate::io::cache_dir().map(|d| d.join(crate::recent::CONFIG_FOLDERS_FILE));

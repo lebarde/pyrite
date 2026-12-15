@@ -37,6 +37,15 @@ mod native {
         std::env::current_dir()
     }
 
+    /// Make the folder `p` (and those above it), readable by its owner only on Unix.
+    pub fn create_private_dir(p: &Path) -> std::io::Result<()> {
+        let mut b = std::fs::DirBuilder::new();
+        b.recursive(true);
+        #[cfg(unix)]
+        std::os::unix::fs::DirBuilderExt::mode(&mut b, 0o700);
+        b.create(p)
+    }
+
     /// Give `to` the rights `from` has (a note readable by its owner only stays so when it is
     /// saved through a new file); nothing when `from` isn't there.
     pub fn keep_permissions(from: &Path, to: &Path) -> std::io::Result<()> {

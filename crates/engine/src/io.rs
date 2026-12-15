@@ -422,6 +422,15 @@ pub fn ensure_folder(access: &FileAccess, dir: &Path) -> Result<(), CmdError> {
     Ok(())
 }
 
+/// Make Pyrite's own folder `dir` (its cache, its profile) if it isn't there, readable by its
+/// user only: it holds copies of notes (snapshots, pictures) and keys, and a home folder may be
+/// open to the computer's other users. A folder already there keeps its rights.
+pub fn private_folder(dir: &Path) {
+    if !fs::exists(dir) {
+        let _ = fs::create_private_dir(dir);
+    }
+}
+
 /// The user's home folder (where a folder picker starts).
 pub fn home() -> Option<PathBuf> {
     std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from)
@@ -788,6 +797,22 @@ mod tests {
         atomic_write(&p, b"b").unwrap();
         assert_eq!(std::fs::metadata(&p).unwrap().permissions().mode() & 0o777, 0o600);
         assert_eq!(std::fs::read_to_string(&p).unwrap(), "b");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Pyrite's own folders are made readable by their user only; one already there keeps its
+    /// rights.
+    #[cfg(unix)]
+    #[test]
+    fn pyrites_folders_are_private() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = temp_dir("private");
+        let made = dir.join("cache/pyrite");
+        private_folder(&made);
+        assert_eq!(std::fs::metadata(&made).unwrap().permissions().mode() & 0o777, 0o700);
+        std::fs::set_permissions(&made, std::fs::Permissions::from_mode(0o755)).unwrap();
+        private_folder(&made);
+        assert_eq!(std::fs::metadata(&made).unwrap().permissions().mode() & 0o777, 0o755);
         let _ = std::fs::remove_dir_all(&dir);
     }
 

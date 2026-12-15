@@ -24,6 +24,20 @@ fn vault(name: &str) -> (PathBuf, Session) {
     (dir, s)
 }
 
+/// Where the system lets no app start programs (iOS), no terminal opens, in a new tab or in an
+/// empty one: the commands are refused, and the window leaves them out of its menus.
+#[test]
+fn where_the_system_lets_no_app_start_programs_no_terminal_opens() {
+    let (dir, mut s) = vault("no-system");
+    s.terminal = false;
+    let tabs = s.tab_count();
+    let refused = s.run("terminal.open", &json!({})).unwrap_err();
+    assert!(matches!(refused, CmdError::Disabled(_)), "{refused:?}");
+    assert!(s.run("terminal.openHere", &json!({})).is_err());
+    assert_eq!(s.tab_count(), tabs, "no tab");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn open_terminal_always_opens_a_new_tab_in_the_vaults_folder() {
     let (dir, mut s) = vault("open");

@@ -6303,3 +6303,7 @@ msgstr "Широкі таблиці"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Таблиця, ширша за зручний для читання рядок, займає потрібне їй місце, аж до ширини панелі"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "система не дозволяє застосунку запускати програми: тут немає термінала"

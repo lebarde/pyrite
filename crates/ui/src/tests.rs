@@ -6624,6 +6624,21 @@ fn without_the_systems_programs_their_commands_are_left_out() {
     }
 }
 
+/// Where the system lets no app start programs (iOS), the palette leaves out Open Terminal; a
+/// computer's palette offers it.
+#[test]
+fn without_the_systems_programs_there_is_no_terminal_in_the_palette() {
+    for terminal in [true, false] {
+        let (dir, mut s) = vault(if terminal { "terminal" } else { "no-terminal" });
+        s.terminal = terminal;
+        let mut h = harness(s);
+        h.run();
+        let listed = h.state().palette_commands("open terminal").iter().any(|c| c.id == "terminal.open");
+        assert_eq!(listed, terminal, "palette");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
 /// Share (#35, M10): where the system has a share sheet (a phone), a note's menu and the
 /// palette offer Share, which hands the note's name and text to the app; elsewhere neither.
 #[test]

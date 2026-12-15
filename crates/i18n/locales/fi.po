@@ -6298,3 +6298,7 @@ msgstr "Leveät taulukot"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Luettavaa riviä leveämpi taulukko vie tarvitsemansa tilan, ruudun leveyteen asti"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "järjestelmä ei anna sovelluksen käynnistää ohjelmia: täällä ei ole päätettä"

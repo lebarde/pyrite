@@ -6304,3 +6304,7 @@ msgstr "Platas tabulas"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Tabula, kas ir platāka par lasāmo rindu, aizņem vajadzīgo vietu līdz rūts platumam"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "sistēma neļauj lietotnei palaist programmas: šeit termināļa nav"

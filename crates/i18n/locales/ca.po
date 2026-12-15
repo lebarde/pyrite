@@ -6297,3 +6297,7 @@ msgstr "Taules amples"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Una taula més ampla que la línia llegible ocupa l'espai que necessita, fins a l'amplada del panell"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "el sistema no deixa que una aplicació iniciï programes: aquí no hi ha terminal"

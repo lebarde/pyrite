@@ -6292,3 +6292,7 @@ msgstr "Geniş tablolar"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Okunabilir satırdan geniş bir tablo, bölme genişliğine kadar ihtiyaç duyduğu yeri kaplar"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "sistem bir uygulamanın program başlatmasına izin vermiyor: burada terminal yok"

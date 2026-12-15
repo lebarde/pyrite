@@ -6269,3 +6269,7 @@ msgstr "宽表格"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "比可读行宽更宽的表格会占用所需的空间，最宽到窗格宽度"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "此系统不允许应用启动程序：这里没有终端"

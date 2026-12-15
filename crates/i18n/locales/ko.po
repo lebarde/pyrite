@@ -6270,3 +6270,7 @@ msgstr "넓은 표"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "읽기 좋은 줄 너비보다 넓은 표는 창 너비까지 필요한 만큼 공간을 차지합니다"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "이 시스템은 앱이 프로그램을 실행하지 못하게 해서 여기에는 터미널이 없습니다"

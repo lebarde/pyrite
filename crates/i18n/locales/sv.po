@@ -6295,3 +6295,7 @@ msgstr "Breda tabeller"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "En tabell som är bredare än den läsbara raden tar det utrymme den behöver, upp till fönsterrutans bredd"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "systemet tillåter inte att en app startar program: det finns ingen terminal här"

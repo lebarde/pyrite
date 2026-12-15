@@ -6300,3 +6300,7 @@ msgstr "Breet Tabellen"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Eng Tabell, déi méi breet ass wéi déi liesbar Zeil, hëlt déi Plaz, déi se brauch, bis zur Breet vum Beräich"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "d'System erlaabt enger App net, Programmer ze starten: hei gëtt et kee Terminal"

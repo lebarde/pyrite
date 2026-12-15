@@ -6281,3 +6281,7 @@ msgstr "Jadual lebar"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Jadual yang lebih lebar daripada baris boleh baca mengambil ruang yang diperlukan, hingga selebar anak tetingkap"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "sistem ini tidak membenarkan aplikasi memulakan program: tiada terminal di sini"

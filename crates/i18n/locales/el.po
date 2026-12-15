@@ -6301,3 +6301,7 @@ msgstr "Πλατιοί πίνακες"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Ένας πίνακας πλατύτερος από την ευανάγνωστη γραμμή παίρνει τον χώρο που χρειάζεται, έως το πλάτος του πλαισίου"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "το σύστημα δεν επιτρέπει σε μια εφαρμογή να εκκινεί προγράμματα: εδώ δεν υπάρχει τερματικό"

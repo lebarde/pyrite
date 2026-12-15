@@ -86,10 +86,12 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("terminal.open", "Open Terminal", "View › Terminal", open)
             .note("always in a new tab, in the folder Settings › Terminal names, running its shell; the window starts the program when it first shows the tab")
             .when(terminal::available)
+            .shows(Shows::Terminal)
             .keeps_document(),
         CommandSpec::new("terminal.openHere", "Open Terminal in This Tab", "View › Terminal", open_here)
             .note("an empty tab (a new tab's page) becomes a terminal")
             .when(empty_tab)
+            .shows(Shows::Terminal)
             .not_in_palette()
             .keeps_document(),
         CommandSpec::new("terminal.setShell", "Terminal: Set Shell", LOCATION, set_shell)

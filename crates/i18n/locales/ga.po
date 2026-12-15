@@ -6329,3 +6329,7 @@ msgstr "Táblaí leathana"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Tógann tábla atá níos leithne ná an líne inléite an spás a theastaíonn uaidh, suas go leithead na pána"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "ní cheadaíonn an córas do aip cláir a thosú: níl teirminéal ann anseo"

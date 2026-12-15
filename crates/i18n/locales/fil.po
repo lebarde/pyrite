@@ -6300,3 +6300,7 @@ msgstr "Malalapad na talahanayan"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Ang talahanayang mas malapad sa nababasang linya ay kumukuha ng espasyong kailangan nito, hanggang sa lapad ng pane"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "hindi pinapayagan ng sistemang ito na magpatakbo ng programa ang app: walang terminal dito"

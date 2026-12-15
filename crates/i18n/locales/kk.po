@@ -6293,3 +6293,7 @@ msgstr "Кең кестелер"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Оқылатын жолдан кең кесте өзіне қажет орынды, панельдің еніне дейін алады"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "жүйе қолданбаға бағдарлама іске қосуға рұқсат бермейді: мұнда терминал жоқ"

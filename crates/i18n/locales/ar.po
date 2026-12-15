@@ -6323,3 +6323,7 @@ msgstr "جداول عريضة"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "يأخذ الجدول الأعرض من السطر المقروء المساحة التي يحتاجها، حتى عرض اللوحة"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "هذا النظام لا يسمح لتطبيق بتشغيل البرامج: لا توجد محطة طرفية هنا"

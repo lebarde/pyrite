@@ -26,6 +26,10 @@ pub const SHARE_SHEET: bool = cfg!(target_os = "android");
 /// (`workspace.toggleKeyboard`): a phone's.
 pub const SOFT_KEYBOARD: bool = cfg!(any(target_os = "android", target_os = "ios"));
 
+/// Whether the system lets an app start programs, so that the window has terminals
+/// (`terminal.open`): not iOS, which forbids it (Android's terminals run its own shell).
+pub const TERMINAL: bool = cfg!(not(target_os = "ios"));
+
 /// Whether the system lists its keyboards for the user to pick the one that types
 /// (`workspace.changeKeyboard`): Android's, which the app reaches through Java. An app can't
 /// change the keyboard itself; the user picks it there (one made for terminals, in a terminal).

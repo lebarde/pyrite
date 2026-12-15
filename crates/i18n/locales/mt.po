@@ -6318,3 +6318,7 @@ msgstr "Tabelli wiesgħa"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Tabella usa' mil-linja li tinqara tieħu l-ispazju li għandha bżonn, sal-wisa' tal-pannell"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "is-sistema ma tippermettix lil app tiftaħ programmi: hawnhekk m'hemm l-ebda terminal"

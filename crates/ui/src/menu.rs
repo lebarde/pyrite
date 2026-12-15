@@ -120,7 +120,8 @@ pub fn detail(ui: &mut egui::Ui, look: &mut Look, text: &str) {
 /// A command's row: its icon, and `label` (or its own label); greyed out with the reason on
 /// hover when the command can't run now. Whether it was clicked (and can run).
 /// Whether the window offers `spec`: not a command handing something to the system's programs
-/// where there are none (a phone), nor to a share sheet where there is none (a computer).
+/// where there are none (a phone), nor to a share sheet where there is none (a computer), nor a
+/// terminal where the system lets no app start programs (iOS).
 pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
     use pyrite_engine::shows::Shows;
     match spec.shows {
@@ -129,6 +130,7 @@ pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
         Some(Shows::Picks(_, pyrite_engine::shows::List::TextApps)) => !s.text_apps.is_empty(),
         Some(Shows::Keyboard) => s.soft_keyboard,
         Some(Shows::KeyboardChooser) => s.keyboard_chooser,
+        Some(Shows::Terminal) => s.terminal,
         _ => true,
     }
 }

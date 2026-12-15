@@ -6305,3 +6305,7 @@ msgstr "Tabele late"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "Un tabel mai lat decât rândul lizibil ocupă spațiul de care are nevoie, până la lățimea panoului"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "sistemul nu lasă o aplicație să pornească programe: aici nu există terminal"

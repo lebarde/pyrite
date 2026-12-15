@@ -39,6 +39,8 @@ pub const PADDINGS: std::ops::RangeInclusive<f64> = 0.0..=48.0;
 
 /// Why the web has no terminal.
 pub const NO_TERMINAL_HERE: &str = "the web version has no terminal: a page can't start a program";
+/// Why there is no terminal where the system doesn't let an app start programs (iOS).
+pub const NO_TERMINAL_SYSTEM: &str = "this system doesn't let an app start programs: no terminal here";
 
 crate::choice! {
     /// Where a new terminal starts.
@@ -424,8 +426,14 @@ impl Session {
 }
 
 /// Whether this build has terminals (`None`), or why not.
-pub fn available(_: &Session) -> Option<&'static str> {
-    if cfg!(target_arch = "wasm32") { Some(NO_TERMINAL_HERE) } else { None }
+pub fn available(s: &Session) -> Option<&'static str> {
+    if cfg!(target_arch = "wasm32") {
+        Some(NO_TERMINAL_HERE)
+    } else if !s.terminal {
+        Some(NO_TERMINAL_SYSTEM)
+    } else {
+        None
+    }
 }
 
 #[cfg(not(target_arch = "wasm32"))]

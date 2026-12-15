@@ -52,6 +52,9 @@ pub enum Shows {
     /// The system's list of keyboards opens, for the user to pick the one that types
     /// ([`crate::Session::keyboard_chooser`]).
     KeyboardChooser,
+    /// A terminal opens in a tab: only where the system lets an app start programs
+    /// ([`crate::Session::terminal`]); elsewhere the command is left out of the menus.
+    Terminal,
     /// The new note's name is selected in its inline title: typing replaces it.
     Title,
     /// The answer shows in a popover at the caret (a page preview).

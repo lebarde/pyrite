@@ -800,6 +800,8 @@ impl App {
             }
             // Where the system has such a list (Android's).
             Shows::KeyboardChooser => self.keyboard_chooser |= self.session.keyboard_chooser,
+            // The terminal's tab is the command's own work: the window has nothing to add.
+            Shows::Terminal => {}
             Shows::Agents => self.agent_window = true,
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),

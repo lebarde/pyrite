@@ -6271,3 +6271,7 @@ msgstr "幅の広い表"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "読みやすい行幅より広い表は、ペインの幅まで必要な幅を使います"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "このシステムではアプリがプログラムを起動できないため、ここにはターミナルがありません"

@@ -6290,3 +6290,7 @@ msgstr "טבלאות רחבות"
 #: crates/ui
 msgid "A table wider than the readable line takes the room it needs, up to the pane's width"
 msgstr "טבלה רחבה מהשורה הקריאה תופסת את המקום שהיא צריכה, עד רוחב החלונית"
+
+#: crates/engine/src/terminal.rs
+msgid "this system doesn't let an app start programs: no terminal here"
+msgstr "המערכת לא מאפשרת ליישום להפעיל תוכניות: אין כאן טרמינל"

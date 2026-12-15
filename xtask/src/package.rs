@@ -253,7 +253,11 @@ pub fn run_package(rest: &[&str]) -> Result<(), String> {
         .to_string();
     let job = Job {
         work: target_dir.join("package").join(&target.triple),
-        out: out.unwrap_or_else(|| target_dir.join("dist")),
+        // Absolute: the archivers run from the work folder.
+        out: match out {
+            Some(dir) => std::path::absolute(&dir).map_err(|e| format!("{}: {e}", dir.display()))?,
+            None => target_dir.join("dist"),
+        },
         epoch: git(&["log", "-1", "--format=%ct"])?,
         date: git(&["log", "-1", "--format=%cs"])?,
         target,
@@ -388,6 +392,9 @@ fn completions(job: &Job, bin: &Path) -> Result<Vec<(String, String)>, String> {
     } else {
         let mut c = cargo();
         c.args(["build", "--locked", "-p", "pyrite", "-p", "pyrite-cli"]);
+        if !job.sound {
+            c.arg("--no-default-features");
+        }
         run(c, "cargo build --locked -p pyrite -p pyrite-cli (for the completion scripts)")?;
         target_dir(&crate::metadata()?).join("debug")
     };

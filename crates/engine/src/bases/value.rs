@@ -279,6 +279,21 @@ impl Value {
         }
     }
 
+    /// How many values this is: 1, and a list's or an object's own, however deep.
+    pub fn size(&self) -> usize {
+        let mut n = 0usize;
+        let mut todo = vec![self];
+        while let Some(v) = todo.pop() {
+            n = n.saturating_add(1);
+            match v {
+                Value::List(items) => todo.extend(items.iter()),
+                Value::Object(fields) => todo.extend(fields.iter().map(|(_, f)| f)),
+                _ => {}
+            }
+        }
+        n
+    }
+
     /// No value: null, an empty text, list or object.
     pub fn is_empty(&self) -> bool {
         match self {

@@ -21,6 +21,9 @@ pub const MAX_ITEMS: usize = 100_000;
 pub const MAX_TEXT: usize = 1 << 20;
 /// How deep formulas read formulas.
 pub const MAX_FORMULA_DEPTH: usize = 32;
+/// The most steps a whole view takes, all its rows together: each cell's own bound times
+/// thousands of rows would keep the window busy for minutes (a few seconds' work at most).
+pub const MAX_VIEW_STEPS: u64 = 20_000_000;
 
 pub type Result<T> = std::result::Result<T, String>;
 
@@ -38,6 +41,8 @@ pub struct Ctx<'a> {
     /// The moment `now()` gives (one for a whole view).
     pub now: i64,
     steps: Cell<u64>,
+    /// The steps of the view this row is one of ([`MAX_VIEW_STEPS`]), when it counts them.
+    view_steps: Option<&'a Cell<u64>>,
     memo: RefCell<HashMap<String, Value>>,
     reading: RefCell<Vec<String>>,
 }
@@ -73,6 +78,7 @@ impl<'a> Ctx<'a> {
             this,
             now,
             steps: Cell::new(0),
+            view_steps: None,
             memo: RefCell::default(),
             reading: RefCell::default(),
         }
@@ -89,7 +95,20 @@ impl<'a> Ctx<'a> {
         self.value(e, locals)
     }
 
+    /// Count this evaluation's steps in `view_steps` too, the whole view's.
+    pub fn in_view(mut self, view_steps: &'a Cell<u64>) -> Ctx<'a> {
+        self.view_steps = Some(view_steps);
+        self
+    }
+
     fn step(&self) -> Result<()> {
+        if let Some(view) = self.view_steps {
+            let n = view.get().saturating_add(1);
+            view.set(n);
+            if n > MAX_VIEW_STEPS {
+                return Err(format!("the view takes more than {MAX_VIEW_STEPS} steps"));
+            }
+        }
         let n = self.steps.get().saturating_add(1);
         self.steps.set(n);
         if n > MAX_STEPS { Err(format!("the expression takes more than {MAX_STEPS} steps")) } else { Ok(()) }

@@ -192,12 +192,16 @@ pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now:
         group: Value,
     }
     let mut kept: Vec<Kept> = Vec::new();
+    // The whole view's work and the values it keeps are bounded, not only each cell's: a
+    // formula making a long list on each of thousands of rows took minutes and gigabytes.
+    let view_steps = std::cell::Cell::new(0u64);
+    let mut values_kept = 0usize;
     for file in &files.rows {
-        let ctx = Ctx::new(files, &formulas, Some(Arc::clone(&file.path)), this.clone(), now);
+        let ctx = Ctx::new(files, &formulas, Some(Arc::clone(&file.path)), this.clone(), now).in_view(&view_steps);
         if !filters.iter().all(|f| holds(f, &ctx, &mut errors)) {
             continue;
         }
-        let cells: Vec<Cell> = col_exprs.iter().map(|e| ctx.eval(e)).collect();
+        let cells: Vec<Cell> = col_exprs.iter().map(|e| keep(ctx.eval(e), &mut values_kept)).collect();
         if !needle.is_empty()
             && !file.name.to_lowercase().contains(&needle)
             && !cells.iter().any(|c| c.as_ref().is_ok_and(|v| v.display().to_lowercase().contains(&needle)))
@@ -372,6 +376,19 @@ pub fn summary(
     })
 }
 
+/// The most values a view's cells keep, lists' items counted.
+pub const MAX_VIEW_VALUES: usize = 1_000_000;
+
+/// A cell's value, kept if the view's cells hold fewer than [`MAX_VIEW_VALUES`] with it.
+fn keep(cell: Cell, kept: &mut usize) -> Cell {
+    let v = cell?;
+    *kept = kept.saturating_add(v.size());
+    if *kept > MAX_VIEW_VALUES {
+        return Err(format!("the view holds more than {MAX_VIEW_VALUES} values"));
+    }
+    Ok(v)
+}
+
 /// The results as JSON, for agents: each row's values by column key.
 pub fn to_json(base: &Base, r: &Results) -> Json {
     let cell = |c: &Cell| match c {
@@ -521,6 +538,33 @@ mod tests {
         let csv = to_csv(&r);
         assert!(csv.starts_with("file name,status,double\r\nC.md,todo,14\r\n"), "{csv}");
         assert!(to_markdown(&r).contains("| C.md | todo | 14 |"));
+    }
+
+    /// A formula making a long list, on many rows: the view stops at its budgets (steps and
+    /// values kept) and says so in the cells past them, rather than taking minutes and
+    /// gigabytes (a hostile base found in review: 21 GB for 2000 notes).
+    #[test]
+    fn a_costly_formula_is_bounded_over_the_whole_view() {
+        let items: Vec<String> = (0..50).map(|i| i.to_string()).collect();
+        let row = |i: usize| {
+            let mut r = FileRow::new(&format!("N{i}.md"));
+            r.props.insert("l".into(), PropValue::List(items.clone()));
+            r
+        };
+        let rows = (0..100).map(row).collect();
+        let files = Files::new(rows, Default::default());
+        let b = Base::parse(
+            "formulas:\n  big: \"l.map(l.map(l.map(value)))\"\nviews:\n  - type: table\n    name: T\n    order: [formula.big]\n",
+        )
+        .unwrap();
+        let r = run(&b, 0, &files, None, 0, "");
+        let cells: Vec<&Cell> = r.rows().map(|row| &row.cells[0]).collect();
+        assert_eq!(cells.len(), 100);
+        let first = cells[0].as_ref().map(Value::size);
+        assert!(first.is_ok_and(|n| n > 100_000), "{:?}", first.map_err(|e| e.clone()));
+        let kept: usize = cells.iter().filter_map(|c| c.as_ref().ok()).map(Value::size).sum();
+        assert!(kept <= MAX_VIEW_VALUES, "{kept}");
+        assert!(cells.last().unwrap().as_ref().is_err_and(|e| e.contains("the view")));
     }
 
     #[test]

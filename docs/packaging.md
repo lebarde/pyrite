@@ -114,9 +114,9 @@ The tools build the packages; none is a dependency of Pyrite.
 
 1. Change `version` in `Cargo.toml`'s `[workspace.package]` (the packages, the flake and the programs' `--version` all read it), and add the release's line to the [CHANGELOG](../CHANGELOG.md).
 2. `cargo xtask ci`, commit, push.
-3. Tag, and push that tag alone: `git tag -a v0.7.4 -m 0.7.4 && git push github v0.7.4` (`github` being the remote on GitHub). Older tags go all in one push: GitHub starts no workflow for a push of more than three tags, where one tag at a time would make a release of each.
-4. The Release workflow builds everything (about an hour), checks that the tag is the version, and publishes the release « Pyrite v0.7.4 ». Its text comes from `cargo xtask release-notes` ([xtask/src/release_notes.rs](../xtask/src/release_notes.rs)): [packaging/release-notes.md](../packaging/release-notes.md) (how to install, what was checked), then « What's Changed », one line per commit since the previous tag with its author's GitHub name, and « Full Changelog », the comparison of the two tags. GitHub shows the authors named there under « Contributors », with their pictures. The release is marked the latest.
-5. To change it afterwards: `gh release edit v0.7.4 --notes-file notes.md`; to take it back, `gh release delete v0.7.4` (the tag stays).
+3. Tag, and push that tag alone: `git tag -a v0.7.5 -m 0.7.5 && git push github v0.7.5` (`github` being the remote on GitHub). Older tags go all in one push: GitHub starts no workflow for a push of more than three tags, where one tag at a time would make a release of each.
+4. The Release workflow builds everything (about an hour), checks that the tag is the version, and publishes the release « Pyrite v0.7.5 ». Its text comes from `cargo xtask release-notes` ([xtask/src/release_notes.rs](../xtask/src/release_notes.rs)): [packaging/release-notes.md](../packaging/release-notes.md) (how to install, what was checked), then « What's Changed », one line per commit since the previous tag with its author's GitHub name, and « Full Changelog », the comparison of the two tags. GitHub shows the authors named there under « Contributors », with their pictures. The release is marked the latest.
+5. To change it afterwards: `gh release edit v0.7.5 --notes-file notes.md`; to take it back, `gh release delete v0.7.5` (the tag stays).
 
 Actions › Release › Run workflow builds all the packages without a release, to try them: they are
 in the run's artifacts.

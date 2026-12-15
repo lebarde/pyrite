@@ -273,7 +273,8 @@ fn a_recording_is_embedded_in_the_note() {
     let r = s.run("audio.toggleRecording", &json!({})).unwrap();
     assert_eq!(r["recording"], true);
     let file = s.recorder.file.clone().unwrap();
-    assert!(file.starts_with(dir.join("audio")), "{file:?}");
+    // The vault's folder as the system names it (macOS's temporary folder is a link).
+    assert!(file.starts_with(crate::fsys::canonicalize(&dir).unwrap().join("audio")), "{file:?}");
     let name = file.file_name().unwrap().to_string_lossy().into_owned();
     assert!(
         name.starts_with("Recording ") && name.ends_with(".wav") && name.len() == "Recording 20261122153100.wav".len()

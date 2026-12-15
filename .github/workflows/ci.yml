@@ -93,6 +93,8 @@ jobs:
           var=$(echo "${{ matrix.target }}" | tr 'a-z-' 'A-Z_')
           export "CARGO_TARGET_${var}_LINKER=${{ matrix.gnu }}-gcc"
           export "CARGO_TARGET_${var}_RUNNER=${{ matrix.qemu }} -L /usr/${{ matrix.gnu }}"
+          # The programs the tests start themselves run through the system's QEMU: its libraries.
+          export QEMU_LD_PREFIX=/usr/${{ matrix.gnu }}
           cargo test --workspace --locked --target ${{ matrix.target }} --no-default-features
 
   freebsd:

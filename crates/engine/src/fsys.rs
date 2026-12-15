@@ -7,13 +7,42 @@ pub use crate::memfs::*;
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use std::fs::{
-    Metadata, canonicalize, copy, create_dir, create_dir_all, metadata, read, read_dir, remove_dir_all, remove_file,
-    rename, symlink_metadata,
+    Metadata, copy, create_dir, create_dir_all, metadata, read, read_dir, remove_dir_all, remove_file, rename,
+    symlink_metadata,
 };
 
 // (Only `io`'s tests write directly.)
 #[cfg(all(test, not(target_arch = "wasm32")))]
 pub use std::fs::write;
+
+/// A verbatim Windows path (`\\?\C:\…`) in its plain form (`C:\…`), when that form names
+/// the same file: a drive's absolute path, shorter than Windows' old limit, no part a device
+/// name (`NUL`, `COM1`…) or ending with a dot or a space, which the plain form would change.
+#[cfg_attr(target_arch = "wasm32", allow(dead_code))]
+fn plain_windows_path(p: &str) -> Option<&str> {
+    let rest = p.strip_prefix(r"\\?\")?;
+    let bytes = rest.as_bytes();
+    let drive = bytes.first().is_some_and(u8::is_ascii_alphabetic)
+        && bytes.get(1) == Some(&b':')
+        && bytes.get(2) == Some(&b'\\');
+    if !drive || rest.len() >= 260 || rest.contains('/') {
+        return None;
+    }
+    let device = |part: &str| {
+        let stem = part.split('.').next().unwrap_or("").trim_end().to_ascii_uppercase();
+        matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$")
+            || (stem.len() == 4
+                && (stem.starts_with("COM") || stem.starts_with("LPT"))
+                && stem.as_bytes().get(3).is_some_and(|d| (b'1'..=b'9').contains(d)))
+    };
+    let parts = rest.get(3..).unwrap_or("").split('\\').filter(|part| !part.is_empty());
+    for part in parts {
+        if part == "." || part == ".." || part.ends_with('.') || part.ends_with(' ') || device(part) {
+            return None;
+        }
+    }
+    Some(rest)
+}
 
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
@@ -35,6 +64,20 @@ mod native {
 
     pub fn current_dir() -> std::io::Result<std::path::PathBuf> {
         std::env::current_dir()
+    }
+
+    /// The path with its links followed, as the system writes it for people: on Windows,
+    /// without the `\\?\` that `std::fs::canonicalize` puts before it, which the terminal's
+    /// shells, other programs and the paths Pyrite shows would carry (`cmd.exe` can't start in
+    /// such a folder). Kept where the plain form would mean something else.
+    pub fn canonicalize(p: impl AsRef<Path>) -> std::io::Result<std::path::PathBuf> {
+        let c = std::fs::canonicalize(p)?;
+        if cfg!(windows)
+            && let Some(plain) = c.to_str().and_then(super::plain_windows_path)
+        {
+            return Ok(std::path::PathBuf::from(plain));
+        }
+        Ok(c)
     }
 
     /// Make the folder `p` (and those above it), readable by its owner only on Unix.
@@ -90,3 +133,24 @@ mod native {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use native::*;
+
+#[cfg(test)]
+mod tests {
+    use super::plain_windows_path as plain;
+
+    /// Windows' verbatim paths lose their `\\?\` where the plain path names the same file.
+    #[test]
+    fn a_verbatim_windows_path_is_shown_plain_where_it_can_be() {
+        assert_eq!(plain(r"\\?\C:\Users\Ana\Notes"), Some(r"C:\Users\Ana\Notes"));
+        assert_eq!(plain(r"\\?\d:\"), Some(r"d:\"));
+        assert_eq!(plain(r"C:\Users"), None, "already plain");
+        assert_eq!(plain(r"\\?\UNC\server\share"), None);
+        assert_eq!(plain(r"\\?\C:\notes\nul.md"), None, "a device name");
+        assert_eq!(plain(r"\\?\C:\notes\Com3"), None);
+        assert_eq!(plain(r"\\?\C:\notes\COM0"), Some(r"C:\notes\COM0"));
+        assert_eq!(plain(r"\\?\C:\notes\trailing."), None);
+        assert_eq!(plain(r"\\?\C:\notes\trailing "), None);
+        let long = format!(r"\\?\C:\{}", "a".repeat(300));
+        assert_eq!(plain(&long), None, "past the old limit");
+    }
+}

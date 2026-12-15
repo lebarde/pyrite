@@ -15,6 +15,8 @@ fn vault(name: &str) -> (PathBuf, Session) {
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Projects")).unwrap();
     std::fs::write(dir.join("Projects/Plan.md"), "# Plan\n").unwrap();
+    // As the system names it (macOS's temporary folder is a link, Windows' a short name).
+    let dir = crate::fsys::canonicalize(&dir).unwrap();
     let mut s = Session::new(Document::new());
     s.access = FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();

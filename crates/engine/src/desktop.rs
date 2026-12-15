@@ -111,7 +111,8 @@ mod tests {
     #[test]
     fn the_packaged_entry_is_the_installed_one() {
         let packaged = include_str!("../../../packaging/linux/pyrite.desktop");
-        assert_eq!(entry(Path::new("pyrite")).unwrap(), packaged);
+        // (Checked out on Windows, its lines may end in `\r\n`.)
+        assert_eq!(entry(Path::new("pyrite")).unwrap(), packaged.replace("\r\n", "\n"));
     }
 
     #[test]

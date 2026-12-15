@@ -787,6 +787,11 @@ mod tests {
         std::fs::create_dir_all(&locked).unwrap();
         std::fs::write(locked.join("C.md"), "c").unwrap();
         std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o000)).unwrap();
+        if std::fs::read_dir(&locked).is_ok() {
+            // Run as root (FreeBSD's CI machine): nothing is refused.
+            let _ = std::fs::remove_dir_all(&dir);
+            return;
+        }
         let scanned = scan_vault(&FileAccess::Unrestricted, &dir);
         std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o755)).unwrap();
         let notes: Vec<String> = scanned.unwrap().notes().map(|p| p.as_str().to_string()).collect();

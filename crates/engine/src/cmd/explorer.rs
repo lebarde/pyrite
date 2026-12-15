@@ -445,7 +445,7 @@ fn set_show_all(s: &mut Session, v: Toggle) -> CmdResult {
 
 fn set_deleted(s: &mut Session, v: SetDeleted) -> CmdResult {
     if v.location == DeletedLocation::System && !crate::system_trash::supported() {
-        return Err(CmdError::Params(
+        return Err(CmdError::Disabled(
             "Pyrite can't reach this system's trash yet: choose the vault's .trash folder".into(),
         ));
     }

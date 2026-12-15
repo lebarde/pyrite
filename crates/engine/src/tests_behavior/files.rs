@@ -82,19 +82,28 @@ fn deleted_files_go_where_the_setting_says() {
     assert!(dir.join(".trash/a.md").exists() && dir.join(".trash/F/e.md").exists());
     assert!(s.graph.resolve("e").is_none());
 
-    // The system's trash.
-    s.system_trash = Some(dir.join("SystemTrash"));
-    s.run("files.setDeletedLocation", &json!({"location": "system"})).unwrap();
-    s.run("file.delete", &json!({"path": "b.md"})).unwrap();
-    if cfg!(target_os = "macos") {
-        assert!(dir.join("SystemTrash/b.md").exists());
+    // The system's trash, where Pyrite reaches it (not yet on Windows: the setting says so).
+    if !crate::system_trash::supported() {
+        assert!(matches!(
+            s.run("files.setDeletedLocation", &json!({"location": "system"})),
+            Err(crate::CmdError::Disabled(_))
+        ));
     } else {
-        assert!(dir.join("SystemTrash/files/b.md").exists() && dir.join("SystemTrash/info/b.md.trashinfo").exists());
+        s.system_trash = Some(dir.join("SystemTrash"));
+        s.run("files.setDeletedLocation", &json!({"location": "system"})).unwrap();
+        s.run("file.delete", &json!({"path": "b.md"})).unwrap();
+        if cfg!(target_os = "macos") {
+            assert!(dir.join("SystemTrash/b.md").exists());
+        } else {
+            assert!(
+                dir.join("SystemTrash/files/b.md").exists() && dir.join("SystemTrash/info/b.md.trashinfo").exists()
+            );
+        }
+        // A session without it says so, and keeps the file.
+        s.system_trash = None;
+        assert!(s.run("file.delete", &json!({"path": "c.md"})).is_err());
+        assert!(dir.join("c.md").exists());
     }
-    // A session without it says so, and keeps the file.
-    s.system_trash = None;
-    assert!(s.run("file.delete", &json!({"path": "c.md"})).is_err());
-    assert!(dir.join("c.md").exists());
 
     // For good.
     s.run("files.setDeletedLocation", &json!({"location": "permanent"})).unwrap();

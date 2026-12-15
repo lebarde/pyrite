@@ -1290,7 +1290,8 @@ fn a_new_vault_is_made_where_asked_and_opened() {
     // `Documents` missing: made too.
     let parent = dir.join("Documents");
     let r = s.run("vault.create", &json!({"name": " Projets ", "parent": parent.to_str().unwrap()})).unwrap();
-    let made = parent.join("Projets");
+    // As the system names it (macOS's temporary folder is a link, Windows' a short name).
+    let made = crate::fsys::canonicalize(&parent).unwrap().join("Projets");
     assert!(made.join(".pyrite").is_dir(), "a vault, in a folder made for it");
     assert_eq!(r["created"], json!(made));
     assert_eq!(s.vault_root.as_deref(), Some(made.as_path()), "opened");

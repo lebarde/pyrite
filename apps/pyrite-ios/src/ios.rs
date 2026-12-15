@@ -67,7 +67,7 @@ pub fn run() {
                     }
                 });
             }
-            Ok(Box::new(Phone { app, selftest }))
+            Ok(Box::new(Phone { app, selftest, safe_area: None }))
         }),
     );
     if let Err(e) = result {
@@ -135,6 +135,8 @@ fn wgpu_options() -> eframe::WgpuConfiguration {
 struct Phone {
     app: App,
     selftest: Option<SelfTest>,
+    /// The system's safe area, as egui-winit last gave it (it changes on a resize only).
+    safe_area: Option<egui::SafeAreaInsets>,
 }
 
 /// The self-test starts this many seconds after the launch: after the CI's first screenshot.
@@ -147,6 +149,7 @@ fn script() -> VecDeque<Step> {
         Step::Run("workspace.focusEditor"),
         Step::Wait(30),
         Step::Press(egui::Key::End, true),
+        Step::Press(egui::Key::Enter, false),
         Step::Type(selftest::TYPED),
         Step::Press(egui::Key::Enter, false),
         Step::Type(selftest::DELETED),
@@ -238,10 +241,13 @@ impl eframe::App for Phone {
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
         let height = keyboard::height();
-        if height > 0.0 || raw.safe_area_insets.is_some() {
-            let mut insets = raw.safe_area_insets.unwrap_or_default();
+        if raw.safe_area_insets.is_some() {
+            self.safe_area = raw.safe_area_insets;
+        }
+        if let Some(system) = self.safe_area {
             // The keyboard covers the bottom of the window: the content ends at its top.
-            insets.0.bottom = insets.0.bottom.max(height);
+            let mut insets = system;
+            insets.0.bottom = system.0.bottom.max(height);
             raw.safe_area_insets = Some(insets);
         }
         self.app.soft_keyboard_shown(height > 0.0);

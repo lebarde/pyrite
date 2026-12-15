@@ -16,6 +16,9 @@ pub fn verdict(note: &str) -> Result<(), String> {
     if !note.contains(&line) {
         return Err("Return made no new line after the text".into());
     }
+    if !note.contains(&format!("\n{line}")) {
+        return Err("the text is not on a line of its own".into());
+    }
     if note.contains(&format!("{line}{DELETED}")) {
         return Err("Backspace did not delete the letter".into());
     }
@@ -39,6 +42,11 @@ mod tests {
     #[test]
     fn no_new_line_after_the_text_fails() {
         assert!(verdict(&format!("# Title\n{TYPED}")).is_err());
+    }
+
+    #[test]
+    fn text_joined_to_the_line_before_fails() {
+        assert!(verdict(&format!("# Title\nSome text.{TYPED}\n")).is_err());
     }
 
     #[test]

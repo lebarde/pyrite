@@ -119,6 +119,11 @@ impl Editor {
         &self.touch.knobs
     }
 
+    /// The system's Back closes the text bar's ⋮ list, if it is open over `sel`: whether it did.
+    pub fn close_text_bar_menu(&mut self, sel: Selection) -> bool {
+        self.touch.overflow.take_if(|open| *open == sel).is_some()
+    }
+
     /// The handles and the text bar, on a touch screen; what they ask for. `tapped`: the note
     /// was tapped in this frame; `menu`: the note's context menu, which ⋮ opens.
     #[allow(clippy::too_many_arguments)]

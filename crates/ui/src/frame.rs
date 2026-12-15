@@ -361,9 +361,9 @@ impl App {
     }
 
     /// The system's Back button (a phone's), as in Obsidian on a phone: it closes what is open
-    /// over the note (a drawer, a menu, a dialog) as Escape does; else it goes back in the tab;
-    /// else, on a touch screen, it leaves the app (on a computer, a keyboard's Back key stops
-    /// there).
+    /// over the note (a drawer, a menu, a dialog) as Escape does; then, on a phone, the text
+    /// bar's ⋮ list and the selection; else it goes back in the tab; else, on a touch screen, it
+    /// leaves the app (on a computer, a keyboard's Back key stops there).
     fn back_button(&mut self, ctx: &egui::Context) {
         if !ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::BrowserBack)) {
             return;
@@ -384,6 +384,17 @@ impl App {
                 });
             });
             return;
+        }
+        // On a phone, the text bar's ⋮ list, then the selection under it, go before the tab.
+        if self.editor.keyboard_on_touch {
+            if self.editor.close_text_bar_menu(self.session.tab.sel) {
+                return;
+            }
+            let sel = self.session.tab.sel;
+            if !sel.is_collapsed() {
+                self.run("select.set", json!({"anchor": sel.focus, "focus": sel.focus}));
+                return;
+            }
         }
         let can_go_back = self.session.registry().get("nav.back").is_some_and(|c| (c.enabled)(&self.session).is_none());
         if can_go_back {

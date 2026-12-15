@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Android: the system's Back button closes a text selection's menu (⋮, with the apps that act on the text) first, then the selection itself, then goes back in the tab, as it closes the other things open over the note (found testing on the owner's phone). It used to say « Press Back again to exit » with the menu still open |
 | 2026-12-15 | Android: a quick sideways swipe that starts on the formatting toolbar only scrolls the toolbar; it no longer also opens the left or right drawer (found testing on the owner's phone). A swipe on the note still opens them |
 | 2026-12-15 | Android: the soft keyboard's ⌫ deletes again after a tap at the end of a word, in a note and in a terminal tab (found testing on the owner's phone): the keyboard's copy of the text is empty after a touch, so its deletion of the word before the caret removed nothing. The deletion beyond the copy now goes to Rust as Backspaces (or Deletes after the caret) |
 | 2026-12-15 | Android: text typed in a note and followed at once by leaving Pyrite (Home, another app) is saved then, not only when the app comes back (found testing on the owner's phone): Android suspends the window without running a frame, so the save on leaving never ran, and a kill lost the text. Pyrite now saves from the suspend itself |

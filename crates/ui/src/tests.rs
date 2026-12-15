@@ -7827,6 +7827,43 @@ fn a_phone_hands_a_selection_to_an_app() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Owner's bug (2026-12-15, found testing on the owner's phone): with a word selected and the
+/// text bar's ⋮ list open, the system's Back said « Press Back again to exit » and a second one
+/// left the app with the list still open. As docs/android.md says, Back closes what is open over
+/// the note first: the ⋮ list, then the selection (its bar with it), then it goes back in the tab.
+#[test]
+fn back_closes_the_text_bars_menu_then_the_selection() {
+    use pyrite_engine::Selection;
+    use pyrite_engine::model::Pos;
+    let (dir, mut h) = on_a_phone("back-selection", "alpha beta gamma\n");
+    h.state_mut().session.text_apps = vec!["Translate".into(), "Read aloud".into()];
+    h.state_mut().session.tab.sel = Selection { anchor: Pos::new(0, 6), focus: Pos::new(0, 10) };
+    h.run();
+    h.get_by_label("More options").click();
+    h.run();
+    assert!(h.query_by_label("Translate").is_some(), "the ⋮ list is open");
+    let closed = |h: &Harness<'_, App>| {
+        h.output()
+            .viewport_output
+            .get(&egui::ViewportId::ROOT)
+            .is_some_and(|v| v.commands.contains(&egui::ViewportCommand::Close))
+    };
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.query_by_label("Translate").is_none(), "the ⋮ list closes first");
+    assert!(!h.state().session.tab.sel.is_collapsed(), "the selection stays");
+    assert!(h.query_by_label("Press Back again to exit").is_none(), "no notice");
+    assert!(!closed(&h), "the app stays open");
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.state().session.tab.sel.is_collapsed(), "then the selection goes");
+    assert_eq!(h.state().session.tab.sel.focus, Pos::new(0, 10), "the caret stays where it was");
+    assert!(h.query_by_label("More options").is_none(), "the bar goes with it");
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Note.md")), "still in the note");
+    assert!(!closed(&h), "the app stays open");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A canvas by touch (#35, M19), as Obsidian's on a phone: its buttons in a column at the
 /// right edge, clear of the navigation bar; a long touch opens its menu with what to add; a
 /// card touched gets a bar (remove, zoom, write, ⋮).

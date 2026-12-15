@@ -117,3 +117,10 @@ test = false
 doc = false
 bench = false
 
+[[bin]]
+name = "props_edit"
+path = "fuzz_targets/props_edit.rs"
+test = false
+doc = false
+bench = false
+

@@ -26,6 +26,7 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
 | `mermaid` | a diagram: parsed, laid out, drawn | |
 | `base` | a `.base` file, a formula evaluated over notes whose properties come from the input | |
 | `base_rewrite` | a `.base` file Pyrite rewrites untouched | it reads back as the same YAML (keys' order, a view's default name and type, `and: x` as `and: [x]` aside) |
+| `props_edit` | a note's frontmatter, a property added then one changed | the other properties keep their values |
 | `canvas` | a `.canvas` file, its bounds and groups | |
 | `query` | a search (operators, regular expressions, properties) | |
 | `html_paste` | HTML on the clipboard, pasted as Markdown | |

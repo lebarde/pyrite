@@ -5430,6 +5430,10 @@ msgstr "Fokus na urejevalnik"
 msgid "Toggle Keyboard"
 msgstr "Prikaži/skrij tipkovnico"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Spremeni tipkovnico"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Vse"

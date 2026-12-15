@@ -5441,6 +5441,10 @@ msgstr "Fócas ar an eagarthóir"
 msgid "Toggle Keyboard"
 msgstr "Taispeáin/folaigh an méarchlár"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Athraigh an méarchlár"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Gach ceann"

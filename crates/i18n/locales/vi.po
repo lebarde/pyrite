@@ -5411,6 +5411,10 @@ msgstr "Tập trung vào trình soạn thảo"
 msgid "Toggle Keyboard"
 msgstr "Hiện/ẩn bàn phím"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Đổi bàn phím"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Tất cả"

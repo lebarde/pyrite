@@ -209,6 +209,9 @@ pub struct Session {
     /// The keyboard is the system's on the screen ([`crate::desktop::SOFT_KEYBOARD`]): the
     /// window offers `workspace.toggleKeyboard`.
     pub soft_keyboard: bool,
+    /// The system lists its keyboards for the user to pick one
+    /// ([`crate::desktop::KEYBOARD_CHOOSER`]): the window offers `workspace.changeKeyboard`.
+    pub keyboard_chooser: bool,
     /// The list of recent vaults (`vaults.json` in the user's cache folder), when this session
     /// keeps it: `vault.open` records each vault there. `None` (the default): no list.
     pub recent_vaults: Option<PathBuf>,
@@ -341,6 +344,7 @@ impl Session {
             text_apps: Vec::new(),
             text_action: None,
             soft_keyboard: crate::desktop::SOFT_KEYBOARD,
+            keyboard_chooser: crate::desktop::KEYBOARD_CHOOSER,
             recent_vaults: None,
             sandbox: None,
             recent_commands: Vec::new(),

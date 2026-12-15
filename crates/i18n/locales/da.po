@@ -5416,6 +5416,10 @@ msgstr "Fokus på editoren"
 msgid "Toggle Keyboard"
 msgstr "Vis/skjul tastatur"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Skift tastatur"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Alle"

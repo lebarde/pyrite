@@ -5444,6 +5444,10 @@ msgstr "Ffocysu ar y golygydd"
 msgid "Toggle Keyboard"
 msgstr "Dangos/cuddio'r bysellfwrdd"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Newid y bysellfwrdd"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Pob un"

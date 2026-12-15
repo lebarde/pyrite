@@ -5426,6 +5426,10 @@ msgstr "Fokusēt redaktoru"
 msgid "Toggle Keyboard"
 msgstr "Rādīt/slēpt tastatūru"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Mainīt tastatūru"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Visi"

@@ -5412,6 +5412,10 @@ msgstr "מיקוד בעורך"
 msgid "Toggle Keyboard"
 msgstr "הצגה/הסתרה של המקלדת"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "החלפת המקלדת"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "הכול"

@@ -5430,6 +5430,10 @@ msgstr "التركيز على المحرر"
 msgid "Toggle Keyboard"
 msgstr "إظهار/إخفاء لوحة المفاتيح"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "تغيير لوحة المفاتيح"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "الكل"

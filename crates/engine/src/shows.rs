@@ -49,6 +49,9 @@ pub enum Shows {
     Editor,
     /// The system's keyboard on the screen shows, or hides ([`crate::Session::soft_keyboard`]).
     Keyboard,
+    /// The system's list of keyboards opens, for the user to pick the one that types
+    /// ([`crate::Session::keyboard_chooser`]).
+    KeyboardChooser,
     /// The new note's name is selected in its inline title: typing replaces it.
     Title,
     /// The answer shows in a popover at the caret (a page preview).
@@ -187,6 +190,8 @@ mod tests {
         assert_eq!(shows("file.copyPath"), Some(Shows::Clipboard));
         assert_eq!(shows("edit.copy"), Some(Shows::Clipboard));
         assert_eq!(shows("file.showInSystemExplorer"), Some(Shows::System("folder")));
+        assert_eq!(shows("workspace.toggleKeyboard"), Some(Shows::Keyboard));
+        assert_eq!(shows("workspace.changeKeyboard"), Some(Shows::KeyboardChooser));
         assert_eq!(shows("canvas.addMedia"), Some(Shows::Picks("file", List::Media)));
         assert_eq!(shows("format.bold"), None);
     }

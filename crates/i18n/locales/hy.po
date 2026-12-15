@@ -5422,6 +5422,10 @@ msgstr "Կենտրոնանալ խմբագրիչի վրա"
 msgid "Toggle Keyboard"
 msgstr "Ցույց տալ/թաքցնել ստեղնաշարը"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Փոխել ստեղնաշարը"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Բոլորը"

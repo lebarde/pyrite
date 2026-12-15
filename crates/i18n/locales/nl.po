@@ -5424,6 +5424,10 @@ msgstr "Focus op de editor"
 msgid "Toggle Keyboard"
 msgstr "Toetsenbord tonen/verbergen"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Toetsenbord wijzigen"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Alle"

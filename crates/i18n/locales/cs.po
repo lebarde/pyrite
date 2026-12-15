@@ -5424,6 +5424,10 @@ msgstr "Zaměřit editor"
 msgid "Toggle Keyboard"
 msgstr "Zobrazit/skrýt klávesnici"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Změnit klávesnici"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Vše"

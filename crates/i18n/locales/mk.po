@@ -5423,6 +5423,10 @@ msgstr "Фокус на уредувачот"
 msgid "Toggle Keyboard"
 msgstr "Прикажи/скриј тастатура"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Смени тастатура"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Сите"

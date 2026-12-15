@@ -55,6 +55,7 @@ pub fn run(android: AndroidApp) {
             let mut app =
                 App::new(session).fonts_installed().touch_screen().own_folders(own).vault_places(places.0, places.1);
             app.files_access_granted(crate::java::all_files_access(&activity));
+            app.keyboard_for_terminals(crate::java::terminal_keyboard(&activity));
             app.connect = Some(Box::new(|model, ctx| {
                 let ctx = ctx.clone();
                 let Server { address, key } = &model.server;
@@ -67,7 +68,7 @@ pub fn run(android: AndroidApp) {
                 let key = server.key.as_ref().map(Key::reveal);
                 pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
-            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None }))
+            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None, raw: None }))
         }),
     );
     if let Err(e) = result {
@@ -192,6 +193,8 @@ struct Mobile {
     drawn: Arc<Mutex<Option<Room>>>,
     /// Whether the window last wanted the soft keyboard (`None`: not asked yet).
     keyboard: Option<bool>,
+    /// Whether the keyboard last was told its text is raw (`None`: not told yet).
+    raw: Option<bool>,
 }
 
 /// The margins, in points, that the system's bars and the soft keyboard take from a window of
@@ -233,10 +236,15 @@ impl eframe::App for Mobile {
         // Back from elsewhere (Android's setting for the access to all files, perhaps).
         if !self.focused && focused {
             self.app.files_access_granted(crate::java::all_files_access(&self.activity));
+            // The owner may have turned a keyboard for terminals on, or picked another, meanwhile.
+            self.app.keyboard_for_terminals(crate::java::terminal_keyboard(&self.activity));
         }
         self.focused = focused;
         if self.app.take_files_access_request() {
             crate::java::ask_all_files_access(&self.activity);
+        }
+        if self.app.take_keyboard_chooser_request() {
+            crate::java::choose_keyboard(&self.activity);
         }
         if let Some(asked) = self.app.take_text_action() {
             crate::java::process_text(&self.activity, asked.app, &asked.text, !asked.editable);
@@ -247,6 +255,16 @@ impl eframe::App for Mobile {
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
+        // The kind of text the note asks for, told to the keyboard before it shows: a terminal's
+        // and a password's are raw (no capitals, corrections or suggestions).
+        let purpose = ui.ctx().output(|o| o.ime.as_ref().map(|i| i.purpose));
+        if let Some(purpose) = purpose {
+            let raw = matches!(purpose, egui::IMEPurpose::Terminal | egui::IMEPurpose::Password);
+            if self.raw != Some(raw) {
+                self.raw = Some(raw);
+                crate::java::raw_text(&self.activity, raw);
+            }
+        }
         // The keyboard over the Java class's field, which the keyboard writes in: NativeActivity
         // would show it over its own view, which takes no text. What the note asks is decided by
         // pyrite_ui (`soft_keyboard_call`), the interrupt it asks taken there.

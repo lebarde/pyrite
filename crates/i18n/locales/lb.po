@@ -5427,6 +5427,10 @@ msgstr "Fokus op den Editor"
 msgid "Toggle Keyboard"
 msgstr "Tastatur weisen/verstoppen"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Tastatur wiesselen"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "All"

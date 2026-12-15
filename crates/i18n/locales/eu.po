@@ -5424,6 +5424,10 @@ msgstr "Fokua editorean"
 msgid "Toggle Keyboard"
 msgstr "Erakutsi/ezkutatu teklatua"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Aldatu teklatua"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Guztiak"

@@ -10,10 +10,50 @@
 //! palette; Ctrl+Shift+C and Ctrl+Shift+V copy and paste), and Ctrl+Tab, Ctrl+Page Up and Page
 //! Down (the tabs) and F11 (full screen).
 //!
+//! **A phone's keyboard.** A terminal asks the system for a keyboard that types raw text
+//! ([`egui::IMEPurpose::Terminal`]: no capitals, corrections or suggestions; the app tells its
+//! keyboard). Where a keyboard made for terminals is turned on ([`TerminalKeyboard`]), the key row
+//! has a key that opens the system's list of keyboards (`workspace.changeKeyboard`); the first
+//! time a terminal takes the keyboard while another one types, the list opens by itself, once.
+//!
 //! Not on the web: a page can't start a program, and `pyrite-terminal` isn't built there.
 
 #[cfg(not(target_arch = "wasm32"))]
 pub(crate) use live::*;
+
+/// A keyboard made for terminals among the system's (on Android: Unexpected Keyboard, Hacker's
+/// Keyboard…, with Ctrl, Esc, Tab and the arrows on their keys), as the app tells the window
+/// ([`crate::App::keyboard_for_terminals`]). An app can't change the keyboard; the user picks one in
+/// the system's list.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum TerminalKeyboard {
+    /// None is turned on (a computer's window: always).
+    #[default]
+    Absent,
+    /// One is turned on in the system's settings, but another keyboard types.
+    TurnedOn,
+    /// One types.
+    InUse,
+}
+
+/// The packages of the keyboards made for terminals (Unexpected Keyboard, Hacker's Keyboard,
+/// CodeBoard): the keys of a phone's keyboard that carry Ctrl, Esc and the arrows.
+const MADE_FOR_TERMINALS: [&str; 3] = ["juloo.keyboard2", "org.pocketworkstation.pckeyboard", "com.gazlaws.codeboard"];
+
+impl TerminalKeyboard {
+    /// What the system tells, from the packages of the keyboards turned on (`enabled`) and the
+    /// package of the one that types (`in_use`, empty when unknown).
+    pub fn of_system(enabled: &[String], in_use: &str) -> Self {
+        let made_for_terminals = |package: &str| MADE_FOR_TERMINALS.contains(&package);
+        if !enabled.iter().any(|package| made_for_terminals(package)) {
+            Self::Absent
+        } else if made_for_terminals(in_use) {
+            Self::InUse
+        } else {
+            Self::TurnedOn
+        }
+    }
+}
 
 /// The web's: no terminal, so nothing to draw or send.
 #[cfg(target_arch = "wasm32")]
@@ -21,6 +61,8 @@ mod none {
     use crate::App;
 
     impl App {
+        /// No terminal, so no keyboard for one.
+        pub fn keyboard_for_terminals(&mut self, _: super::TerminalKeyboard) {}
         pub(crate) fn terminal_keyboard(&mut self, _: &egui::Context) {}
         pub(crate) fn terminal_pane(&mut self, _: &mut egui::Ui, _: u64, _: bool) -> bool {
             false
@@ -45,9 +87,17 @@ mod live {
     use pyrite_terminal as term;
     use serde_json::json;
 
+    use super::TerminalKeyboard;
     use crate::App;
     use crate::keys::{mac_keys, shortcut_name};
 
+    /// The command that opens the system's list of keyboards.
+    const CHANGE_KEYBOARD: &str = "workspace.changeKeyboard";
+    /// The keys of the phone's row besides the one to the list of keyboards: Esc, Tab, Ctrl,
+    /// Alt and the four arrows.
+    const ROW_KEYS: usize = 8;
+    /// The keyboard drawn on its key, a share of the key's shorter side (the arrows' size).
+    const KEY_ICON: f32 = 0.6;
     /// How long a blinking cursor shows, then hides, in seconds.
     const BLINK: f64 = 0.53;
     /// How long the visual bell flashes, in seconds.
@@ -60,13 +110,18 @@ mod live {
     const CURSOR_LINE: f32 = 2.0;
 
     /// What the window keeps for its terminals: per tab, what the mouse is doing; the palette,
-    /// made from the theme and the settings once; Ctrl and Alt held on the phone's key bar.
+    /// made from the theme and the settings once; Ctrl and Alt held on the phone's key bar; the
+    /// phone's keyboards.
     #[derive(Default)]
     pub(crate) struct TerminalViews {
         views: HashMap<u64, View>,
         pub(crate) palette: Option<(PaletteKey, term::Palette)>,
         /// Ctrl and Alt touched on the key bar: they go with the next key typed.
         sticky: term::Mods,
+        /// A keyboard made for terminals, as the app says ([`App::keyboard_for_terminals`]).
+        keyboard: TerminalKeyboard,
+        /// The system's list of keyboards opened by itself once already ([`App::terminal_ime`]).
+        keyboard_offered: bool,
         /// The tabs whose terminal this frame painted ([`App::terminals_end_frame`] tells them).
         drawn: Vec<u64>,
         /// The shapes of the characters drawn by hand, measured for the cells' size.
@@ -171,6 +226,13 @@ mod live {
     }
 
     impl App {
+        /// Whether a keyboard made for terminals is turned on, and types (a phone's app tells it
+        /// at the start and each time it comes back: the user may have turned one on, or picked
+        /// another).
+        pub fn keyboard_for_terminals(&mut self, keyboard: TerminalKeyboard) {
+            self.terminals.keyboard = keyboard;
+        }
+
         /// Whether the active tab's terminal takes the keys typed now.
         fn terminal_takes_keys(&self) -> bool {
             self.session.tab.terminal.as_ref().is_some_and(|t| t.terminal().is_some())
@@ -368,7 +430,9 @@ mod live {
         }
 
         /// The system's text input (a phone's keyboard, a language's input method) at the
-        /// cursor, while the terminal has the keys; on a touch screen, once it was touched.
+        /// cursor, while the terminal has the keys; on a touch screen, once it was touched. It
+        /// asks for raw text: a command typed with a capital, corrected or completed by the
+        /// keyboard would be another command.
         fn terminal_ime(&mut self, ui: &egui::Ui, id: u64, inner: Rect, screen: &term::Screen, m: &Metrics) {
             let touched = self.terminals.views.get(&id).is_some_and(|v| v.touched);
             if self.look.finger && !touched {
@@ -378,13 +442,31 @@ mod live {
             let cursor = Rect::from_min_size(inner.min + vec2(col as f32 * m.cell.x, line as f32 * m.cell.y), m.cell);
             ui.ctx().output_mut(|o| {
                 o.ime = Some(egui::output::IMEOutput {
-                    purpose: egui::IMEPurpose::Normal,
+                    purpose: egui::IMEPurpose::Terminal,
                     rect: inner,
                     cursor_rect: cursor,
                     should_interrupt_composition: false,
                 });
             });
+            // A keyboard made for terminals is turned on but another types: the system's list
+            // of keyboards opens, to pick it (the owner's request, 2026-12-15: a terminal opens
+            // a developer's keyboard if there is one; an app can't switch it alone). Once a
+            // session: someone who keeps theirs isn't asked again and again.
+            if self.terminals.keyboard == TerminalKeyboard::TurnedOn && !self.terminals.keyboard_offered {
+                self.terminals.keyboard_offered = true;
+                self.run(CHANGE_KEYBOARD, json!({}));
+            }
         }
+    }
+
+    /// The size of each of the `count` keys of the phone's row: `side` square, as a finger
+    /// needs, but narrower when the row would be wider than its room. A phone held upright is
+    /// about 410 points wide: nine keys 44 points wide and the room between them would push the
+    /// last ones off the screen.
+    fn key_size(ui: &egui::Ui, side: f32, count: usize) -> Vec2 {
+        let n = count.max(1) as f32;
+        let share = (ui.available_width() - ui.spacing().item_spacing.x * (n - 1.0)) / n;
+        vec2(share.clamp(1.0, side), side)
     }
 
     /// How many cells fit in `inner`.
@@ -717,15 +799,17 @@ mod live {
         }
 
         /// The phone's row of keys over its keyboard, which has none of them: Escape, Tab, Ctrl
-        /// and Alt (held for the next key), the arrows.
+        /// and Alt (held for the next key), the arrows; with a keyboard made for terminals turned
+        /// on, a last key opens the system's list of keyboards, to pick it (or go back).
         pub(crate) fn terminal_keybar(&mut self, ui: &mut egui::Ui) {
             let Some(tab) = self.session.tab.terminal.clone() else { return };
             let Some(t) = tab.terminal() else { return };
-            let side = self.look.target(22.0);
+            let chooser = self.offers_keyboard_change();
+            let size = key_size(ui, self.look.target(22.0), ROW_KEYS + usize::from(chooser));
             let sticky = self.terminals.sticky;
             ui.horizontal(|ui| {
                 let key = |ui: &mut egui::Ui, label: String, on: bool| {
-                    ui.add(egui::Button::new(label).selected(on).min_size(Vec2::splat(side))).clicked()
+                    ui.add_sized(size, egui::Button::new(label).selected(on)).clicked()
                 };
                 let plain = term::Mods { ctrl: sticky.ctrl, alt: sticky.alt, shift: false };
                 if key(ui, trc("key", "Esc").to_string(), false) {
@@ -750,7 +834,29 @@ mod live {
                         self.terminals.sticky = term::Mods::default();
                     }
                 }
+                if chooser && self.keyboard_key(ui, size) {
+                    self.run(CHANGE_KEYBOARD, json!({}));
+                }
             });
+        }
+
+        /// Whether the key row has the key to the system's list of keyboards: one made for
+        /// terminals is turned on, and the system has the list.
+        fn offers_keyboard_change(&self) -> bool {
+            self.terminals.keyboard != TerminalKeyboard::Absent
+                && self.session.registry().get(CHANGE_KEYBOARD).is_some_and(|c| crate::menu::offered(&self.session, c))
+        }
+
+        /// The key to the system's list of keyboards, `size` big, drawn as the row's other keys
+        /// with a keyboard on it, named by its command. Whether it was touched.
+        fn keyboard_key(&self, ui: &mut egui::Ui, size: Vec2) -> bool {
+            let label = tr(self.session.registry().get(CHANGE_KEYBOARD).map_or("", |c| c.label));
+            let resp = ui.add_sized(size, egui::Button::new(""));
+            let ink = ui.style().interact(&resp).text_color();
+            let icon = Rect::from_center_size(resp.rect.center(), Vec2::splat(size.min_elem() * KEY_ICON));
+            crate::icons::paint("keyboard", ui.painter(), icon, ink);
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
+            resp.on_hover_text(label).clicked()
         }
 
         /// Settings › Terminal changed: the open terminals take the history's length and the

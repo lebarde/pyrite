@@ -5427,6 +5427,10 @@ msgstr "Фокус на редакторе"
 msgid "Toggle Keyboard"
 msgstr "Показать/скрыть клавиатуру"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Сменить клавиатуру"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Все"

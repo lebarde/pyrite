@@ -24,6 +24,11 @@
             <action android:name="android.intent.action.PROCESS_TEXT" />
             <data android:mimeType="text/plain" />
         </intent>
+        <!-- The keyboards (the input methods), which the app lists to find a keyboard made for
+             terminals: from Android 11, an app sees only those it names. -->
+        <intent>
+            <action android:name="android.view.InputMethod" />
+        </intent>
     </queries>
     <!-- The window is drawn with OpenGL ES (egui's glow). -->
     <uses-feature android:glEsVersion="0x00020000" android:required="true" />

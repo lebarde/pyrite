@@ -5421,6 +5421,10 @@ msgstr "Enfocar o editor"
 msgid "Toggle Keyboard"
 msgstr "Amosar/agochar o teclado"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Cambiar o teclado"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Todos"

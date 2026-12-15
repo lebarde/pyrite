@@ -5435,6 +5435,10 @@ msgstr "Iffoka fuq l-editur"
 msgid "Toggle Keyboard"
 msgstr "Uri/aħbi t-tastiera"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Ibdel it-tastiera"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Kollha"

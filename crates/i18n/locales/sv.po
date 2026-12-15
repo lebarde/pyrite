@@ -5422,6 +5422,10 @@ msgstr "Fokusera redigeraren"
 msgid "Toggle Keyboard"
 msgstr "Visa/dölj tangentbord"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Byt tangentbord"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Alla"

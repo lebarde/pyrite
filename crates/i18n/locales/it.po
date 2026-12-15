@@ -5522,6 +5522,10 @@ msgstr "Metti a fuoco l'editor"
 msgid "Toggle Keyboard"
 msgstr "Mostra/nascondi tastiera"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Cambia tastiera"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Tutti"

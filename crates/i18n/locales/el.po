@@ -5428,6 +5428,10 @@ msgstr "Εστίαση στον επεξεργαστή"
 msgid "Toggle Keyboard"
 msgstr "Εμφάνιση/απόκρυψη πληκτρολογίου"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Αλλαγή πληκτρολογίου"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Όλα"

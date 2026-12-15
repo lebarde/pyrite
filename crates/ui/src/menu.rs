@@ -128,6 +128,7 @@ pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
         Some(Shows::Share) => s.share_sheet,
         Some(Shows::Picks(_, pyrite_engine::shows::List::TextApps)) => !s.text_apps.is_empty(),
         Some(Shows::Keyboard) => s.soft_keyboard,
+        Some(Shows::KeyboardChooser) => s.keyboard_chooser,
         _ => true,
     }
 }

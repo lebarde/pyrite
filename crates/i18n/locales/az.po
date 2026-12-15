@@ -5418,6 +5418,10 @@ msgstr "Redaktora fokuslan"
 msgid "Toggle Keyboard"
 msgstr "Klaviaturanı göstər/gizlət"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Klaviaturanı dəyiş"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Hamısı"

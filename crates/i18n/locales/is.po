@@ -5422,6 +5422,10 @@ msgstr "Beina að ritlinum"
 msgid "Toggle Keyboard"
 msgstr "Sýna/fela lyklaborð"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Skipta um lyklaborð"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Allt"

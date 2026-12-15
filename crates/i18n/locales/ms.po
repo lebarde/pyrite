@@ -5413,6 +5413,10 @@ msgstr "Fokus pada editor"
 msgid "Toggle Keyboard"
 msgstr "Tunjuk/sembunyi papan kekunci"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Tukar papan kekunci"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Semua"

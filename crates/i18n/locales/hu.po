@@ -5423,6 +5423,10 @@ msgstr "Fókusz a szerkesztőre"
 msgid "Toggle Keyboard"
 msgstr "Billentyűzet megjelenítése/elrejtése"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Billentyűzet váltása"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Mind"

@@ -5422,6 +5422,10 @@ msgstr "Fokuso redaktuesin"
 msgid "Toggle Keyboard"
 msgstr "Shfaq/fshih tastierën"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Ndrysho tastierën"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Të gjitha"

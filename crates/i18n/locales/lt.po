@@ -5427,6 +5427,10 @@ msgstr "Fokusuoti redaktorių"
 msgid "Toggle Keyboard"
 msgstr "Rodyti/slėpti klaviatūrą"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Keisti klaviatūrą"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Visi"

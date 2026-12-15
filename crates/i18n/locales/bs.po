@@ -5427,6 +5427,10 @@ msgstr "Fokus na uređivač"
 msgid "Toggle Keyboard"
 msgstr "Prikaži/sakrij tastaturu"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Promijeni tastaturu"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Sve"

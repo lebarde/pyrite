@@ -21,6 +21,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
 import android.view.View;
@@ -28,6 +29,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
+import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import java.util.ArrayList;
 import java.util.List;
@@ -69,6 +71,57 @@ public class PyriteActivity extends NativeActivity {
                 field.forget();
             }
         });
+    }
+
+    /** From Rust, on any thread: the text the window asks for is raw (a terminal's, or a
+     *  password's): no capitals, corrections or suggestions. The keyboard forgets its text and
+     *  starts afresh with the new kind. */
+    public void rawText(final boolean raw) {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                field.raw(raw);
+            }
+        });
+    }
+
+    /** From Rust, on any thread: Android's list of keyboards opens, to pick the one that types
+     *  (a keyboard made for terminals is picked there; an app can't pick it alone). */
+    public void chooseKeyboard() {
+        runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                InputMethodManager m = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                if (m != null) {
+                    m.showInputMethodPicker();
+                }
+            }
+        });
+    }
+
+    /** From Rust: the packages of the keyboards turned on in the system's settings. */
+    public String[] keyboards() {
+        InputMethodManager m = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+        if (m == null) {
+            return new String[0];
+        }
+        List<InputMethodInfo> enabled = m.getEnabledInputMethodList();
+        String[] packages = new String[enabled.size()];
+        for (int i = 0; i < packages.length; i++) {
+            packages[i] = enabled.get(i).getPackageName();
+        }
+        return packages;
+    }
+
+    /** From Rust: the package of the keyboard that types now, or an empty string when unknown. */
+    public String keyboardInUse() {
+        try {
+            String id = Settings.Secure.getString(getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD);
+            ComponentName component = ComponentName.unflattenFromString(id);
+            return component == null ? "" : component.getPackageName();
+        } catch (RuntimeException e) {
+            return "";
+        }
     }
 
     /** From Rust: the names of the apps that act on a selected text (Translate…), as Android's
@@ -126,6 +179,8 @@ public class PyriteActivity extends NativeActivity {
     /** The view the keyboard writes in: never seen (one pixel, drawn over by Rust). */
     static final class Field extends View {
         private Connection connection;
+        /** Whether the text is raw (a terminal's, a password's): see `rawText`. */
+        private boolean raw;
 
         Field(Context context) {
             super(context);
@@ -140,10 +195,19 @@ public class PyriteActivity extends NativeActivity {
 
         @Override
         public InputConnection onCreateInputConnection(EditorInfo info) {
-            info.inputType = InputType.TYPE_CLASS_TEXT
-                    | InputType.TYPE_TEXT_FLAG_MULTI_LINE
-                    | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
-                    | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT;
+            if (raw) {
+                // A command typed as it is: no capital, no correction, no suggestion. Enter still
+                // sends a line (the keyboard's Enter is "\n", as before).
+                info.inputType = InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                        | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+                        | InputType.TYPE_TEXT_FLAG_MULTI_LINE;
+            } else {
+                info.inputType = InputType.TYPE_CLASS_TEXT
+                        | InputType.TYPE_TEXT_FLAG_MULTI_LINE
+                        | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                        | InputType.TYPE_TEXT_FLAG_AUTO_CORRECT;
+            }
             info.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN
                     | EditorInfo.IME_FLAG_NO_EXTRACT_UI
                     | EditorInfo.IME_ACTION_NONE;
@@ -170,6 +234,14 @@ public class PyriteActivity extends NativeActivity {
                 m.showSoftInput(this, 0);
             } else {
                 m.hideSoftInputFromWindow(getWindowToken(), 0);
+            }
+        }
+
+        /** The kind of text asked for: told again, the keyboard restarts with it. */
+        void raw(boolean raw) {
+            if (this.raw != raw) {
+                this.raw = raw;
+                forget();
             }
         }
 

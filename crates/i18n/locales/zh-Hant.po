@@ -5401,6 +5401,10 @@ msgstr "聚焦編輯器"
 msgid "Toggle Keyboard"
 msgstr "顯示/隱藏鍵盤"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "切換鍵盤"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "全部"

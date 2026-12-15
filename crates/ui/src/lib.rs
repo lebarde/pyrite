@@ -90,6 +90,7 @@ use dialogs::{History, Rename};
 pub use keys::shortcut_name;
 use palette::{Choices, Palette, media_list};
 use pyrite_i18n::{fill, tr, trc, trn};
+pub use terminal::TerminalKeyboard;
 
 use std::sync::mpsc::{Receiver, Sender};
 
@@ -247,6 +248,9 @@ pub struct App {
     copied: Option<(String, Option<String>)>,
     /// A note handed to the system's share sheet (`file.share`), waiting for the app to take it.
     shared: Option<Shared>,
+    /// The system's list of keyboards was asked for (`workspace.changeKeyboard`), waiting for
+    /// the app to open it.
+    keyboard_chooser: bool,
     /// A picture of the vault to copy to the clipboard (`embed.copyImage`).
     copy_picture: Option<String>,
     /// A note's pictures full screen (`embed.lightbox`).
@@ -418,6 +422,7 @@ impl App {
             recent: Vec::new(),
             copied: None,
             shared: None,
+            keyboard_chooser: false,
             copy_picture: None,
             lightbox: None,
             slides: slides::SlideView::default(),
@@ -522,6 +527,12 @@ impl App {
     /// the app hands it to the system's share sheet.
     pub fn take_share_request(&mut self) -> Option<Shared> {
         self.shared.take()
+    }
+
+    /// Whether the user asked, since the last call, for the system's list of keyboards
+    /// (`workspace.changeKeyboard`, the terminal's key for it): the app opens it.
+    pub fn take_keyboard_chooser_request(&mut self) -> bool {
+        std::mem::take(&mut self.keyboard_chooser)
     }
 
     /// The selected text the user handed, since the last call, to one of the apps that act on
@@ -787,6 +798,8 @@ impl App {
                     self.focus_editor = true;
                 }
             }
+            // Where the system has such a list (Android's).
+            Shows::KeyboardChooser => self.keyboard_chooser |= self.session.keyboard_chooser,
             Shows::Agents => self.agent_window = true,
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),

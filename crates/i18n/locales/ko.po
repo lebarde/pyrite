@@ -5402,6 +5402,10 @@ msgstr "편집기에 포커스"
 msgid "Toggle Keyboard"
 msgstr "키보드 표시/숨기기"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "키보드 변경"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "모두"

@@ -5420,6 +5420,10 @@ msgstr "Редакторға назар аудару"
 msgid "Toggle Keyboard"
 msgstr "Пернетақтаны көрсету/жасыру"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Пернетақтаны өзгерту"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Барлығы"

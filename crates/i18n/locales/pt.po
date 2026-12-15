@@ -5519,6 +5519,10 @@ msgstr "Focar no editor"
 msgid "Toggle Keyboard"
 msgstr "Mostrar/ocultar teclado"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Mudar o teclado"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Todos"

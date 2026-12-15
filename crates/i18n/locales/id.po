@@ -5415,6 +5415,10 @@ msgstr "Fokus ke editor"
 msgid "Toggle Keyboard"
 msgstr "Tampilkan/sembunyikan keyboard"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Ganti keyboard"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Semua"

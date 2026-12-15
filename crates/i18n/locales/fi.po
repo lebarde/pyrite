@@ -5425,6 +5425,10 @@ msgstr "Kohdista editoriin"
 msgid "Toggle Keyboard"
 msgstr "Näytä/piilota näppäimistö"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "Vaihda näppäimistöä"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "Kaikki"

@@ -51,10 +51,29 @@ fn vault(name: &str) -> (std::path::PathBuf, Session) {
     (dir, s)
 }
 
+/// A phone held upright (a Pixel's 412 by 915 points), its window made for a finger; the
+/// system lists its keyboards for the user to pick one (Android's).
+fn phone(mut s: Session) -> Harness<'static, App> {
+    s.keyboard_chooser = true;
+    Harness::builder().with_size(egui::vec2(412.0, 915.0)).with_step_dt(1.0 / 60.0).with_max_steps(240).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    )
+}
+
 /// A window whose active tab is a terminal without a program: the test writes its screen.
 fn offline(name: &str) -> (std::path::PathBuf, Harness<'static, App>) {
+    offline_in(name, harness)
+}
+
+/// [`offline`] in the window `window` makes.
+fn offline_in(name: &str, window: fn(Session) -> Harness<'static, App>) -> (std::path::PathBuf, Harness<'static, App>) {
     let (dir, s) = vault(name);
-    let mut h = harness(s);
+    let mut h = window(s);
     h.run();
     h.state_mut().run("terminal.open", json!({}));
     let tab = h.state().session.tab.terminal.clone().expect("a terminal tab");
@@ -191,6 +210,114 @@ fn the_terminal_settings_are_drawn() {
     let palette = h.state().terminals.palette.as_ref().map(|(_, p)| p.background);
     assert_eq!(palette, Some([0x10, 0x20, 0x30]));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// What the window asks of the system's keyboard at the last frame: none, or its purpose.
+fn keyboard_purpose(h: &Harness<'static, App>) -> Option<egui::IMEPurpose> {
+    h.output().platform_output.ime.as_ref().map(|i| i.purpose)
+}
+
+/// Touch the terminal's middle with a finger.
+fn touch_terminal(h: &mut Harness<'static, App>) {
+    let (inner, _) = h.state().terminals.drawn(h.state().session.tab.id).expect("drawn");
+    clicks(h, inner.center(), 1);
+    h.run();
+}
+
+/// A terminal asks the system for a keyboard that types raw text (no capitals, corrections or
+/// suggestions: a phone's app tells its keyboard, the owner's request of 2026-12-15); a note
+/// asks for the usual one again.
+#[test]
+fn a_terminal_asks_for_a_keyboard_that_types_raw_text() {
+    let (dir, mut h) = offline("purpose");
+    assert_eq!(keyboard_purpose(&h), Some(egui::IMEPurpose::Terminal));
+    h.state_mut().run("file.open", json!({"path": "A.md", "newTab": true}));
+    h.run();
+    assert_eq!(keyboard_purpose(&h), Some(egui::IMEPurpose::Normal), "the note's");
+    let _ = std::fs::remove_dir_all(&dir);
+    // On a phone, the keyboard waits for a touch on the terminal, then types raw text.
+    let (dir, mut h) = offline_in("purpose-phone", phone);
+    assert_eq!(keyboard_purpose(&h), None, "not touched yet");
+    touch_terminal(&mut h);
+    assert_eq!(keyboard_purpose(&h), Some(egui::IMEPurpose::Terminal));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The key to the system's list of keyboards: in a phone's key row when a keyboard made for
+/// terminals is turned on (whether or not it types), on the row with the others; touched, the
+/// app is asked to open the list. Not without such a keyboard, nor where the system has no list.
+#[test]
+fn the_key_row_has_a_key_to_the_list_of_keyboards() {
+    let (dir, mut h) = offline_in("keyboard-key", phone);
+    assert!(h.query_by_label("Esc").is_some(), "the key row shows");
+    assert!(h.query_by_label("Change Keyboard").is_none(), "no keyboard for terminals");
+    h.state_mut().keyboard_for_terminals(crate::TerminalKeyboard::InUse);
+    h.run();
+    let width = h.ctx.content_rect().width();
+    for name in ["Esc", "→", "Change Keyboard"] {
+        let r = h.get_by_label(name).rect();
+        assert!(r.left() >= 0.0 && r.right() <= width, "{name} at {r:?}, in a window {width} wide");
+    }
+    assert!(!h.state_mut().take_keyboard_chooser_request());
+    h.get_by_label("Change Keyboard").click();
+    h.run();
+    assert!(h.state_mut().take_keyboard_chooser_request(), "the app opens the list");
+    assert!(!h.state_mut().take_keyboard_chooser_request(), "once");
+    // The palette has it too.
+    assert!(h.state().palette_commands("keyboard").iter().any(|c| c.id == "workspace.changeKeyboard"));
+    // A system without the list (a computer's) has neither.
+    h.state_mut().session.keyboard_chooser = false;
+    h.run();
+    assert!(h.query_by_label("Change Keyboard").is_none());
+    assert!(!h.state().palette_commands("keyboard").iter().any(|c| c.id == "workspace.changeKeyboard"));
+    h.state_mut().run("workspace.changeKeyboard", json!({}));
+    assert!(!h.state_mut().take_keyboard_chooser_request());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The first time a terminal takes a phone's keyboard while a keyboard made for terminals is
+/// turned on but another types, the app is asked to open the list of keyboards, once a session;
+/// never when that keyboard types already, nor without one.
+#[test]
+fn the_list_of_keyboards_opens_by_itself_once() {
+    use crate::TerminalKeyboard::{Absent, InUse, TurnedOn};
+    for (keyboard, offered) in [(Absent, false), (InUse, false), (TurnedOn, true)] {
+        let (dir, mut h) = offline_in("keyboard-offer", phone);
+        h.state_mut().keyboard_for_terminals(keyboard);
+        h.run();
+        assert!(!h.state_mut().take_keyboard_chooser_request(), "{keyboard:?}: not before the keyboard is asked");
+        touch_terminal(&mut h);
+        assert_eq!(h.state_mut().take_keyboard_chooser_request(), offered, "{keyboard:?}");
+        // A second terminal, touched: not again.
+        h.state_mut().run("terminal.open", json!({}));
+        let tab = h.state().session.tab.terminal.clone().expect("a second terminal");
+        let size = pyrite_terminal::Size::default();
+        assert!(tab.attach(pyrite_terminal::Terminal::offline(&pyrite_terminal::Options::default(), size)));
+        h.run();
+        touch_terminal(&mut h);
+        assert_eq!(keyboard_purpose(&h), Some(egui::IMEPurpose::Terminal), "{keyboard:?}");
+        assert!(!h.state_mut().take_keyboard_chooser_request(), "{keyboard:?}: once a session");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+}
+
+/// The keyboards made for terminals, as the system tells them: none turned on; one turned on
+/// while another types; one typing; a keyboard made for terminals known only by its package.
+#[test]
+fn the_system_tells_the_keyboards_made_for_terminals() {
+    use crate::TerminalKeyboard::{Absent, InUse, TurnedOn};
+    let packages = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+    let gboard = "com.google.android.inputmethod.latin";
+    assert_eq!(crate::TerminalKeyboard::of_system(&packages(&[gboard]), gboard), Absent);
+    assert_eq!(crate::TerminalKeyboard::of_system(&packages(&[gboard, "juloo.keyboard2"]), gboard), TurnedOn);
+    assert_eq!(
+        crate::TerminalKeyboard::of_system(
+            &packages(&["juloo.keyboard2", "com.gazlaws.codeboard"]),
+            "com.gazlaws.codeboard"
+        ),
+        InUse
+    );
+    assert_eq!(crate::TerminalKeyboard::of_system(&packages(&["org.pocketworkstation.pckeyboard"]), ""), TurnedOn);
 }
 
 /// With a real shell (Unix): it starts as its tab is drawn, typed text reaches it, Ctrl+C stops

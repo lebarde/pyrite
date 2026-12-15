@@ -5403,6 +5403,10 @@ msgstr "エディタにフォーカス"
 msgid "Toggle Keyboard"
 msgstr "キーボードの表示/非表示"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "キーボードを変更"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "すべて"

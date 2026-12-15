@@ -2,7 +2,8 @@
 //! owner's decision of 2026-11-24): the access to all files, for a vault in the device's
 //! storage (#35, M35), as Obsidian asks for one; where that storage keeps documents; the
 //! share sheet, handing a note to another app (M10); the soft keyboard's text, which Pyrite's
-//! one Java class (`packaging/android/java`, the owner's decision of 2026-11-26) hands over.
+//! one Java class (`packaging/android/java`, the owner's decision of 2026-11-26) hands over; the
+//! kind of text the keyboard types (raw in a terminal), and the system's list of keyboards.
 //!
 //! The `jni` crate does the calls, checked against their signatures; the two `unsafe` here take
 //! the activity Android handed over as a Java object ([`with_activity`]), and register the
@@ -13,6 +14,7 @@ use std::sync::{Mutex, OnceLock};
 
 use jni::objects::{JClass, JObject, JString, JValue};
 use jni::{Env, JavaVM, NativeMethod, jni_sig, jni_str, native_method};
+use pyrite_ui::TerminalKeyboard;
 use winit::platform::android::activity::AndroidApp;
 
 /// Android 11 (API 30): from it, the access to all files is a setting the user turns on
@@ -267,20 +269,66 @@ pub fn forget_typed(app: &AndroidApp) {
     }
 }
 
+/// The strings of a Java `String[]`.
+fn string_array(env: &mut Env, array: JObject) -> jni::errors::Result<Vec<String>> {
+    let names = env.cast_local::<jni::objects::JObjectArray<JString>>(array)?;
+    let mut out = Vec::new();
+    for i in 0..names.len(env)? {
+        let name = names.get_element(env, i)?;
+        out.push(name.try_to_string(env)?);
+    }
+    Ok(out)
+}
+
 /// The names of the apps that act on a selected text (Translate…), as Android's text bar lists
 /// them.
 pub fn text_apps(app: &AndroidApp) -> Vec<String> {
     let found = with_activity(app, |env, activity| {
         let names = env.call_method(activity, jni_str!("textApps"), jni_sig!(() -> java.lang.String[]), &[])?.l()?;
-        let names = env.cast_local::<jni::objects::JObjectArray<JString>>(names)?;
-        let mut out = Vec::new();
-        for i in 0..names.len(env)? {
-            let name = names.get_element(env, i)?;
-            out.push(name.try_to_string(env)?);
-        }
-        Ok(out)
+        string_array(env, names)
     });
     found.map_err(|e| log::error!("couldn't list the apps that act on a text: {e}")).unwrap_or_default()
+}
+
+/// Tell the keyboard the kind of text the window asks for: raw (no capitals, corrections or
+/// suggestions) in a terminal or a password. The keyboard restarts with it.
+pub fn raw_text(app: &AndroidApp, raw: bool) {
+    let done = with_activity(app, |env, activity| {
+        env.call_method(activity, jni_str!("rawText"), jni_sig!((raw: jboolean) -> void), &[JValue::Bool(raw)])
+            .map(|_| ())
+    });
+    if let Err(e) = done {
+        log::error!("couldn't tell the keyboard the kind of text: {e}");
+    }
+}
+
+/// Open Android's list of keyboards, to pick the one that types.
+pub fn choose_keyboard(app: &AndroidApp) {
+    let done = with_activity(app, |env, activity| {
+        env.call_method(activity, jni_str!("chooseKeyboard"), jni_sig!(() -> void), &[]).map(|_| ())
+    });
+    if let Err(e) = done {
+        log::error!("couldn't open the list of keyboards: {e}");
+    }
+}
+
+/// Which keyboard made for terminals the system has (none, one turned on, or one that types),
+/// from the keyboards turned on and the one that types.
+pub fn terminal_keyboard(app: &AndroidApp) -> TerminalKeyboard {
+    let found = with_activity(app, |env, activity| {
+        let enabled = env.call_method(activity, jni_str!("keyboards"), jni_sig!(() -> java.lang.String[]), &[])?.l()?;
+        let enabled = string_array(env, enabled)?;
+        let in_use = env.call_method(activity, jni_str!("keyboardInUse"), jni_sig!(() -> JString), &[])?.l()?;
+        let in_use = env.cast_local::<JString>(in_use)?.try_to_string(env)?;
+        Ok((enabled, in_use))
+    });
+    match found {
+        Ok((enabled, in_use)) => TerminalKeyboard::of_system(&enabled, &in_use),
+        Err(e) => {
+            log::error!("couldn't tell the keyboards: {e}");
+            TerminalKeyboard::Absent
+        }
+    }
 }
 
 /// Hand `text` to the app `index` of [`text_apps`]; unless `read_only`, what it gives back is

@@ -887,6 +887,7 @@ pub fn for_command(id: &str) -> &'static str {
         "link.setPreviewModifier" => "settings",
         "workspace.focusEditor" => "text-cursor",
         "workspace.toggleKeyboard" => "type",
+        "workspace.changeKeyboard" => "keyboard",
         "switcher.setExistingOnly" | "switcher.setShowAttachments" => "settings",
         "link.insertWikilink" | "link.suggest" | "link.completeWikilink" => "wikilink",
         "link.insertMarkdownLink" => "link",

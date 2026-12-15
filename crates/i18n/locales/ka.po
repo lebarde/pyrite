@@ -5419,6 +5419,10 @@ msgstr "რედაქტორზე ფოკუსი"
 msgid "Toggle Keyboard"
 msgstr "კლავიატურის ჩვენება/დამალვა"
 
+#: crates/engine/src/cmd/workspace.rs
+msgid "Change Keyboard"
+msgstr "კლავიატურის შეცვლა"
+
 #: crates/ui/src/hotkeys.rs
 msgid "All"
 msgstr "ყველა"

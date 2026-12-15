@@ -164,6 +164,9 @@ public class PyriteActivity extends NativeActivity {
             }
             if (show) {
                 requestFocus();
+                // After the system's Back hid the keyboard, the field is no longer served: a
+                // show is ignored ("is not served") until the input restarts.
+                m.restartInput(this);
                 m.showSoftInput(this, 0);
             } else {
                 m.hideSoftInputFromWindow(getWindowToken(), 0);

@@ -1250,6 +1250,27 @@ pub(crate) fn at<'a>(v: &'a Value, k: &str) -> &'a Value {
 }
 
 /// A stroke in the theme's text colour (icons and separators).
+/// What the phone's soft keyboard is asked this frame, from the note's request (the output's
+/// `ime`): whether it is wanted, and the call to make on the system's keyboard, if any. The call
+/// is `show` when the wish changed from `last` (what was told before), or when the note asks
+/// again: a touch after the system's Back hid the keyboard, which `last` doesn't know of. The
+/// request's interrupt is taken here: winit would answer it by hiding and showing NativeActivity's
+/// view, which the system hides in the same frame as the field's show.
+pub fn soft_keyboard_call(ctx: &egui::Context, last: Option<bool>) -> (bool, Option<bool>) {
+    let (wanted, again) = ctx.output_mut(|o| {
+        let again = o.ime.as_mut().is_some_and(|i| std::mem::take(&mut i.should_interrupt_composition));
+        (o.ime.is_some(), again)
+    });
+    let call = if last != Some(wanted) {
+        Some(wanted)
+    } else if wanted && again {
+        Some(true)
+    } else {
+        None
+    };
+    (wanted, call)
+}
+
 pub fn stroke(c: Color32) -> Stroke {
     Stroke::new(1.6, c)
 }

@@ -7773,6 +7773,44 @@ fn closing_an_overlay_does_not_bring_the_keyboard_back() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A phone's keyboard, asked by the note: the call goes to the system once when the wish changes,
+/// and a touch after the system's Back hid it asks again (the note's interrupt), which the call
+/// takes over: winit's hide-and-show of the window's view would race the field's show.
+#[test]
+fn the_keyboard_is_asked_again_after_back_hid_it() {
+    let ctx = egui::Context::default();
+    // One frame: the note asks (with `again`, its interrupt) or not; the call and the interrupt
+    // left in the request after it.
+    let frame = |ctx: &egui::Context, asks: bool, again: bool, last: Option<bool>| {
+        let mut out = None;
+        let mut full = ctx.run_ui(egui::RawInput::default(), |ui| {
+            if asks {
+                ui.ctx().output_mut(|o| {
+                    o.ime = Some(egui::output::IMEOutput {
+                        purpose: egui::IMEPurpose::Normal,
+                        rect: egui::Rect::ZERO,
+                        cursor_rect: egui::Rect::ZERO,
+                        should_interrupt_composition: again,
+                    })
+                });
+            }
+            let (wanted, call) = super::soft_keyboard_call(ui.ctx(), last);
+            let left = ui.ctx().output(|o| o.ime.as_ref().map(|i| i.should_interrupt_composition));
+            out = Some((wanted, call, left));
+        });
+        full.textures_delta.clear();
+        out.expect("a frame ran")
+    };
+    // Touched: shown once.
+    assert_eq!(frame(&ctx, true, false, None), (true, Some(true), Some(false)));
+    // Asked on, frame after frame: nothing more to the system.
+    assert_eq!(frame(&ctx, true, false, Some(true)), (true, None, Some(false)));
+    // Back hid it (the app's wish is unchanged); touched again: asked again, the interrupt taken.
+    assert_eq!(frame(&ctx, true, true, Some(true)), (true, Some(true), Some(false)));
+    // Not asked any more (a dialog took the keys, say): hidden.
+    assert_eq!(frame(&ctx, false, false, Some(true)), (false, Some(false), None));
+}
+
 /// Create new vault (#35, M35, as Obsidian's): on a computer, from the vault picker, in the
 /// folder it names; the name typed, the window says which folder it makes; Enter makes the
 /// vault and opens it. Escape goes back to the picker.

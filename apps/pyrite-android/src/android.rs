@@ -248,11 +248,12 @@ impl eframe::App for Mobile {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
         // The keyboard over the Java class's field, which the keyboard writes in: NativeActivity
-        // would show it over its own view, which takes no text (winit asks it too, in vain).
-        let wants = ui.ctx().output(|o| o.ime.is_some());
-        if self.keyboard != Some(wants) {
-            self.keyboard = Some(wants);
-            crate::java::keyboard(&self.activity, wants);
+        // would show it over its own view, which takes no text. What the note asks is decided by
+        // pyrite_ui (`soft_keyboard_call`), the interrupt it asks taken there.
+        let (wants, call) = pyrite_ui::soft_keyboard_call(ui.ctx(), self.keyboard);
+        self.keyboard = Some(wants);
+        if let Some(show) = call {
+            crate::java::keyboard(&self.activity, show);
         }
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw_input: &mut egui::RawInput) {

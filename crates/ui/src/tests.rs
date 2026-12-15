@@ -3604,6 +3604,42 @@ fn the_settings_are_searched_in_their_window() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a phone (owner's bug, 2026-12-15), typing in the settings' search field keeps the field
+/// and the keyboard: the settings that match show, in whichever section they are, and the
+/// others don't; clearing the field brings the list of sections back.
+#[test]
+fn on_a_phone_the_settings_search_filters_in_place() {
+    let (dir, mut s) = vault("settings-search-phone");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    h.state_mut().run("workspace.openSettings", json!({}));
+    h.run();
+    // The settings' field, under the window's title (the note's title is another field).
+    h.get_all_by_role(egui::accesskit::Role::TextInput).find(|n| n.rect().top() < 70.0).unwrap().click();
+    h.run();
+    h.get_all_by_role(egui::accesskit::Role::TextInput).find(|n| n.rect().top() < 70.0).unwrap().type_text("vim");
+    h.run();
+    assert!(h.ctx.egui_wants_keyboard_input(), "the field keeps its focus");
+    assert!(h.output().platform_output.ime.is_some(), "the keyboard stays up");
+    h.get_by_label("Keymap");
+    assert!(h.query_by_label("Reopen tabs at startup").is_none(), "an unrelated setting is not shown");
+    for _ in 0..3 {
+        h.key_press(Key::Backspace);
+        h.run();
+    }
+    assert!(h.query_by_label("Keymap").is_none(), "cleared: the list of sections is back");
+    h.get_by_label("Editor");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Settings › File recovery › Clear history (#35, M33): the first click only arms the button,
 /// which says so; the second clears the vault's snapshots.
 #[test]

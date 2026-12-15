@@ -171,9 +171,10 @@ impl App {
     /// On a phone, one page at a time: the sections, then the one touched, under a line that
     /// goes back to them; what the search finds, under the field.
     fn settings_on_a_phone(&mut self, ui: &mut egui::Ui, dialog: &mut Dialog, page: &mut Page<'_>) {
-        if dialog.page || !dialog.query.trim().is_empty() {
+        let width = ui.available_width();
+        if dialog.page && dialog.query.trim().is_empty() {
             let title = page.sections.get(dialog.section).and_then(|s| at(s, "label").as_str()).unwrap_or("");
-            let title = if dialog.query.trim().is_empty() { tr(title) } else { tr("Search settings…") };
+            let title = tr(title);
             let icon = if crate::mirror::window() { "chevron-right" } else { "chevron-left" };
             ui.horizontal(|ui| {
                 let back =
@@ -185,11 +186,15 @@ impl App {
             });
             ui.separator();
             self.settings_page(ui, dialog, page);
-        } else {
-            let width = ui.available_width();
-            if sections_list(ui, dialog, page.sections, width, self.look.target(0.0)) {
-                dialog.page = true;
-            }
+            return;
+        }
+        // The search field stays where it is as the query changes: it keeps the keyboard and
+        // its focus. Under it, what the search finds, or the sections.
+        search_field(ui, dialog, width);
+        if !dialog.query.trim().is_empty() {
+            self.settings_page(ui, dialog, page);
+        } else if section_rows(ui, dialog, page.sections, width, self.look.target(0.0)) {
+            dialog.page = true;
         }
     }
 
@@ -241,14 +246,24 @@ struct Page<'a> {
     runs: &'a mut Vec<(String, Value)>,
 }
 
-/// The search field, then the sections, `width` wide, each row at least `height` tall (a
-/// finger's, on a touch screen): `true` when one was chosen.
-fn sections_list(ui: &mut egui::Ui, dialog: &mut Dialog, sections: &[Value], width: f32, height: f32) -> bool {
+/// The search field, `width` wide.
+fn search_field(ui: &mut egui::Ui, dialog: &mut Dialog, width: f32) {
     let field =
         ui.add(egui::TextEdit::singleline(&mut dialog.query).hint_text(tr("Search settings…")).desired_width(width));
     if std::mem::take(&mut dialog.focus_query) {
         field.request_focus();
     }
+}
+
+/// The search field, then the sections, `width` wide (the desktop's column).
+fn sections_list(ui: &mut egui::Ui, dialog: &mut Dialog, sections: &[Value], width: f32, height: f32) -> bool {
+    search_field(ui, dialog, width);
+    section_rows(ui, dialog, sections, width, height)
+}
+
+/// The sections, each row `width` wide and at least `height` tall (a finger's, on a touch
+/// screen): `true` when one was chosen.
+fn section_rows(ui: &mut egui::Ui, dialog: &mut Dialog, sections: &[Value], width: f32, height: f32) -> bool {
     let searching = !dialog.query.trim().is_empty();
     let mut chosen = false;
     // They scroll when the window is shorter than their list: they don't hold its height.

@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Android: the settings' search field keeps the keyboard and its focus as you type: the settings that match show under it, in whichever section they are, and clearing the field brings the sections back (found testing on the owner's phone). It used to replace the field with a header, which closed the keyboard, and list every setting |
 | 2026-12-15 | Android: the system's Back button closes a text selection's menu (⋮, with the apps that act on the text) first, then the selection itself, then goes back in the tab, as it closes the other things open over the note (found testing on the owner's phone). It used to say « Press Back again to exit » with the menu still open |
 | 2026-12-15 | Android: a quick sideways swipe that starts on the formatting toolbar only scrolls the toolbar; it no longer also opens the left or right drawer (found testing on the owner's phone). A swipe on the note still opens them |
 | 2026-12-15 | Android: the soft keyboard's ⌫ deletes again after a tap at the end of a word, in a note and in a terminal tab (found testing on the owner's phone): the keyboard's copy of the text is empty after a touch, so its deletion of the word before the caret removed nothing. The deletion beyond the copy now goes to Rust as Backspaces (or Deletes after the caret) |

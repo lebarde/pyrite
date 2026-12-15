@@ -1764,6 +1764,10 @@ msgstr "Қойындыны жабу"
 msgid "Graph view"
 msgstr "Граф көрінісі"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Жергілікті граф · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Жазбаға қайту"

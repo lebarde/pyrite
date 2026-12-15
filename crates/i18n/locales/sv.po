@@ -1764,6 +1764,10 @@ msgstr "Stäng flik"
 msgid "Graph view"
 msgstr "Grafvy"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokal graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Tillbaka till anteckningen"

@@ -1771,6 +1771,10 @@ msgstr "Agħlaq it-tab"
 msgid "Graph view"
 msgstr "Veduta tal-graff"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graff lokali · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Lura għan-nota"

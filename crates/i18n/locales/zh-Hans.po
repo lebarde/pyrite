@@ -1759,6 +1759,10 @@ msgstr "关闭标签页"
 msgid "Graph view"
 msgstr "关系图"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "局部关系图 · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "返回笔记"

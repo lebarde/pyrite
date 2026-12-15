@@ -2176,6 +2176,103 @@ fn the_vault_picker_offers_the_recent_vaults() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// On a phone (owner's bug, 2026-12-15), the vault picker fits the window: a recent vault
+/// whose path is 200 characters long shows that path elided, its name and buttons stay on
+/// the screen.
+#[test]
+fn on_a_phone_the_vault_picker_fits_a_long_path() {
+    let base = std::env::temp_dir().join(format!("pyrite-ui-long-path-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let dir = base.join("d".repeat(60)).join("e".repeat(60)).join("f".repeat(60)).join("Coffre");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    assert!(dir.to_str().unwrap().chars().count() >= 200);
+    let list = base.join("recent.json");
+    let mut s = Session::new(sample_document());
+    s.recent_vaults = Some(list);
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.vault_root = None;
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.state_mut().browse(None);
+    h.run();
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(412.0, 900.0));
+    for node in [h.get_by_label("Coffre"), h.get_by_label("Remove from list"), h.get_by_label("Create new vault…")] {
+        let rect = node.rect();
+        assert!(screen.contains_rect(rect), "{rect:?} is off the screen {screen:?}");
+    }
+    let path = h.get_by_label(dir.to_str().unwrap()).rect();
+    assert!(screen.contains_rect(path), "the path {path:?} is off the screen {screen:?}");
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+/// On a phone (owner's bug, 2026-12-15), the explorer's New note button makes the note and
+/// opens it, so the left drawer it was pressed from closes over the new note, as opening a
+/// note from it does.
+#[test]
+fn on_a_phone_new_note_from_the_drawer_closes_it() {
+    let (dir, s) = vault("new-note-phone");
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
+    h.run();
+    assert!(h.state().session.workspace.left_sidebar, "the drawer is open");
+    h.get_by_label("New note").click();
+    h.run();
+    assert!(dir.join("Untitled.md").exists());
+    assert!(h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with("Untitled.md")));
+    assert!(!h.state().session.workspace.left_sidebar, "the drawer closed over the new note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// On a phone (owner's bug, 2026-12-15), the graph's panel of filters and settings fits the
+/// window: its labels and sliders are on the screen, in French too (where « profondeur » ran
+/// past the right edge).
+#[test]
+fn on_a_phone_the_graph_settings_fit_the_window() {
+    let (dir, mut s) = vault("graph-phone");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    pyrite_i18n::set_language(pyrite_i18n::Lang::Fr);
+    h.run();
+    h.state_mut().run("graph.openLocal", json!({}));
+    h.run_steps(3);
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(412.0, 900.0));
+    // The graph's area is the screen less its margins: every label and field of the panel lies
+    // in it, the depth's name too (it ran past the edge, « profondeu… »).
+    let graph = screen.shrink(8.0);
+    let labels: Vec<egui::Rect> = h.get_all_by_role(egui::accesskit::Role::Label).map(|n| n.rect()).collect();
+    assert!(labels.iter().any(|r| r.width() > 50.0), "the labels are there");
+    for rect in labels.into_iter().chain(h.get_all_by_role(egui::accesskit::Role::TextInput).map(|n| n.rect())) {
+        assert!(
+            rect.right() <= graph.right() + 0.5 && rect.left() >= graph.left() - 0.5,
+            "{rect:?} runs past {graph:?}"
+        );
+    }
+    pyrite_i18n::set_language(pyrite_i18n::Lang::En);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Owner's bug: Down moves to the next visual row, and Up comes back.
 #[test]
 fn up_and_down_move_the_caret_between_lines() {
@@ -5604,7 +5701,7 @@ fn a_right_to_left_language_turns_the_window() {
         let mut h = harness(Session::new(doc));
         h.run();
         let graph = h.get_by_label(pyrite_i18n::tr("Open Graph")).rect().center().x;
-        let tab = h.get_by_label("Untitled").rect().center().x;
+        let tab = h.get_by_label(pyrite_i18n::tr("Untitled")).rect().center().x;
         let (ed, doc) = (&h.state().editor, &h.state().session.tab.doc);
         let text = ed.x_of(doc, 0, 0).unwrap();
         pyrite_i18n::set_language(pyrite_i18n::Lang::En);

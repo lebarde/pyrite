@@ -1774,6 +1774,10 @@ msgstr "إغلاق علامة التبويب"
 msgid "Graph view"
 msgstr "عرض الرسم البياني"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "الرسم البياني المحلي · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "العودة إلى الملاحظة"

@@ -1765,6 +1765,10 @@ msgstr "Pechar a lapela"
 msgid "Graph view"
 msgstr "Vista de grafo"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Grafo local · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Volver á nota"

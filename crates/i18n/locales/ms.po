@@ -1762,6 +1762,10 @@ msgstr "Tutup tab"
 msgid "Graph view"
 msgstr "Paparan graf"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graf setempat · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Kembali ke nota"

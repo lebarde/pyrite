@@ -161,18 +161,19 @@ fn graph_kind(g: Option<&GraphView>) -> Option<&'static str> {
 }
 
 fn title_of(doc: &Document, path: Option<&PathBuf>, blank: bool, graph: Option<&GraphView>) -> String {
+    use pyrite_i18n::{fill, tr};
     if graph.is_some_and(|g| !g.local) {
-        return "Graph view".into();
+        return tr("Graph view").into();
     }
     if blank {
-        return "New tab".into();
+        return tr("New tab").into();
     }
     let name = match path.and_then(|p| p.file_stem()).and_then(|s| s.to_str()) {
         Some(stem) => stem.to_string(),
-        None if doc.title.is_empty() => "Untitled".into(),
+        None if doc.title.is_empty() => tr("Untitled").into(),
         None => doc.title.clone(),
     };
-    if graph.is_some() { format!("Local graph · {name}") } else { name }
+    if graph.is_some() { fill(tr("Local graph · {note}"), &[("note", &name)]) } else { name }
 }
 
 /// Where `p` is after `from` moved to `to` (the same file, or a file inside the moved folder).

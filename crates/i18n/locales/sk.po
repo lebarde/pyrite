@@ -1768,6 +1768,10 @@ msgstr "Zavrieť kartu"
 msgid "Graph view"
 msgstr "Zobrazenie grafu"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Miestny graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Späť na poznámku"

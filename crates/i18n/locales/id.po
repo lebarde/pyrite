@@ -1762,6 +1762,10 @@ msgstr "Tutup tab"
 msgid "Graph view"
 msgstr "Tampilan grafik"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Grafik lokal · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Kembali ke catatan"

@@ -1769,6 +1769,10 @@ msgstr "Tab zoumaachen"
 msgid "Graph view"
 msgstr "Grafusiicht"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokalen Graph · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Zréck op d’Notiz"

@@ -1764,6 +1764,10 @@ msgstr "Sulge vahekaart"
 msgid "Graph view"
 msgstr "Graafivaade"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Kohalik graaf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Tagasi märkme juurde"

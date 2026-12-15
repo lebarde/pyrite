@@ -48,6 +48,24 @@ fn the_graph_button_opens_the_local_graph_of_the_open_note() {
 }
 
 /// Owner's bug « Graph view: zoom »: commands zoom the graph (the window applies each once).
+/// Owner's bug (found testing on the owner's phone, 2026-12-15): a graph tab's title is in the
+/// interface's language, « Local graph » included, with the note's name in it.
+#[test]
+fn the_graph_tab_titles_are_translated() {
+    let (dir, mut s) = temp_vault("graphtitles");
+    std::fs::write(dir.join("Test liens.md"), "[[B]]").unwrap();
+    std::fs::write(dir.join("B.md"), "b").unwrap();
+    s.run("file.open", &json!({"path": "Test liens.md"})).unwrap();
+    pyrite_i18n::set_language(pyrite_i18n::Lang::Fr);
+    s.run("graph.open", &json!({})).unwrap();
+    assert_eq!(tab_titles(&s), ["Graphe local · Test liens"]);
+    s.run("graph.close", &json!({})).unwrap();
+    s.run("graph.open", &json!({"global": true})).unwrap();
+    assert_eq!(tab_titles(&s), ["Vue graphique"]);
+    pyrite_i18n::set_language(pyrite_i18n::Lang::En);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 #[test]
 fn zoom_commands_ask_the_graph_view_to_zoom() {
     let (dir, mut s) = temp_vault("graphzoom");

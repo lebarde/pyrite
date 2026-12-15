@@ -1768,6 +1768,10 @@ msgstr "Zamknij kartę"
 msgid "Graph view"
 msgstr "Widok grafu"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokalny graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Wróć do notatki"

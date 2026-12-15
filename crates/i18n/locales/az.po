@@ -1764,6 +1764,10 @@ msgstr "Vərəqi bağla"
 msgid "Graph view"
 msgstr "Qraf görünüşü"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Yerli qraf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Qeydə qayıt"

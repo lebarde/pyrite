@@ -617,17 +617,37 @@ fn meta_sort_time(meta: &fs::Metadata, order: FileSort) -> Option<SystemTime> {
     }
 }
 
+/// A name split into its stem and its extension (`Alpha.md`: `Alpha` and `md`). A folder, or a
+/// name with no dot to split at, has none: its whole name is its stem.
+fn stem_and_extension(name: &str, file: bool) -> (&str, &str) {
+    match name.rsplit_once('.') {
+        Some((stem, ext)) if file && !stem.is_empty() => (stem, ext),
+        _ => (name, ""),
+    }
+}
+
+/// The explorer's order of two names: the stem as a reader expects (case and accents aside,
+/// a run of digits by its number, so `Alpha` < `Alpha 1` < `Alpha 2` < `Alpha 10`), then the
+/// extension, then the name itself.
+fn name_order(a: &str, b: &str, file: bool) -> std::cmp::Ordering {
+    use crate::fuzzy::sort_key;
+    let ((stem_a, ext_a), (stem_b, ext_b)) = (stem_and_extension(a, file), stem_and_extension(b, file));
+    crate::bases::value::natural(&sort_key(stem_a), &sort_key(stem_b))
+        .then_with(|| sort_key(ext_a).cmp(&sort_key(ext_b)))
+        .then_with(|| a.to_lowercase().cmp(&b.to_lowercase()))
+        .then_with(|| a.cmp(b))
+}
+
 /// A folder's items in `order`: its folders first, in name order (reversed by Z to A), then
-/// its notes. Names sort as a reader expects ([`crate::fuzzy::sort_key`]): `apple` before
-/// `Zebra`, `Été` among the E's.
+/// its notes. Names sort as a reader expects ([`name_order`]): `apple` before `Zebra`, `Été`
+/// among the E's, `Alpha 2` before `Alpha 10`, `Alpha.md` before `Alpha 1.md`.
 fn sorted_items(
     mut folders: Vec<VaultItem>,
     mut notes: Vec<(VaultItem, Option<SystemTime>)>,
     order: FileSort,
 ) -> Vec<VaultItem> {
-    let key = |name: &str| (crate::fuzzy::sort_key(name), name.to_lowercase(), name.to_string());
-    folders.sort_by_cached_key(|f| key(f.name()));
-    notes.sort_by_cached_key(|(n, _)| key(n.name()));
+    folders.sort_by(|a, b| name_order(a.name(), b.name(), false));
+    notes.sort_by(|(a, _), (b, _)| name_order(a.name(), b.name(), true));
     match order {
         FileSort::NameAsc => {}
         FileSort::NameDesc => {
@@ -739,6 +759,27 @@ fn replace(dest: &Path, write: impl FnOnce(&Path) -> std::io::Result<()>) -> std
 
 #[cfg(test)]
 mod tests {
+
+    /// The explorer's order of the stems: the number in a name counts as a number, the
+    /// extension comes after the stem (a tie), so `Alpha` < `Alpha 1` < `Alpha 2` < `Alpha 10`
+    /// and `Alpha.canvas` before `Alpha.md`.
+    #[test]
+    fn names_sort_by_their_stem_then_their_extension() {
+        let note =
+            |n: &str| (VaultItem::Note { path: VaultPath::new(n).unwrap(), name: n.to_string(), size_bytes: 0 }, None);
+        let notes = ["Alpha 10.md", "Alpha.md", "Alpha 2.md", "Alpha 1.md", "Alpha.canvas"].map(note).to_vec();
+        let items = sorted_items(vec![], notes, FileSort::NameAsc);
+        let names: Vec<&str> = items.iter().map(VaultItem::name).collect();
+        assert_eq!(names, ["Alpha.canvas", "Alpha.md", "Alpha 1.md", "Alpha 2.md", "Alpha 10.md"]);
+        let folders = ["v1.2", "v1"].map(|n| VaultItem::Folder {
+            path: VaultPath::new(n).unwrap(),
+            name: n.to_string(),
+            children: vec![],
+        });
+        let items = sorted_items(folders.to_vec(), vec![], FileSort::NameAsc);
+        let names: Vec<&str> = items.iter().map(VaultItem::name).collect();
+        assert_eq!(names, ["v1", "v1.2"], "a folder's dot is part of its name");
+    }
 
     /// A reader's order: case and accents aside (« Été » among the E's, not after « Zebra »),
     /// ties by the name itself, folders first.

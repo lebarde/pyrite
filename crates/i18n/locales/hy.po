@@ -1765,6 +1765,10 @@ msgstr "Փակել ներդիրը"
 msgid "Graph view"
 msgstr "Գրաֆի տեսք"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Տեղական գրաֆ · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Վերադառնալ նշմանը"

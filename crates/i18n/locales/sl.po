@@ -1771,6 +1771,10 @@ msgstr "Zapri zavihek"
 msgid "Graph view"
 msgstr "Pogled grafa"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokalni graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Nazaj na zapisek"

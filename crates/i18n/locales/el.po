@@ -1768,6 +1768,10 @@ msgstr "Κλείσιμο καρτέλας"
 msgid "Graph view"
 msgstr "Προβολή γράφου"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Τοπικός γράφος · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Πίσω στη σημείωση"

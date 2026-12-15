@@ -1768,6 +1768,10 @@ msgstr "Fermer l’onglet"
 msgid "Graph view"
 msgstr "Vue graphique"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graphe local · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Retour à la note"

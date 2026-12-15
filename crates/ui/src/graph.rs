@@ -60,6 +60,10 @@ const ARROW_ZOOM: f32 = 0.4;
 const ARROW_SIZE: f32 = 7.0;
 /// How warm a change of the forces makes the simulation.
 const REHEAT: f32 = 0.5;
+/// The filters' panel, over the graph's top right corner: its width, and its margin from the
+/// graph's edges.
+const CONTROLS_WIDTH: f32 = 210.0;
+const CONTROLS_MARGIN: f32 = 12.0;
 /// What the settings' sections leave of the panel's height for the rest.
 const CONTROLS_ROOM: f32 = 250.0;
 /// The least height the settings' sections get.
@@ -843,8 +847,14 @@ impl GraphPane {
         let q = &view.query;
         let id = if local { "graph.openLocal" } else { "graph.openGlobal" };
         let mut ask = None;
-        let w = 210.0f32.min(r.width() - 16.0).max(60.0);
-        let area = Rect::from_min_size(pos2(r.right() - w - 12.0, r.top() + 12.0), vec2(w, r.height() - 24.0));
+        // Room for two panels' width or more: the panel's own width. A narrower window (a
+        // phone's) gives it the room there is, less the margins, so its names keep their words.
+        let room = (r.width() - 2.0 * CONTROLS_MARGIN).max(60.0);
+        let w = if room < 2.0 * CONTROLS_WIDTH { room } else { CONTROLS_WIDTH };
+        let area = Rect::from_min_size(
+            pos2(r.right() - w - CONTROLS_MARGIN, r.top() + CONTROLS_MARGIN),
+            vec2(w, r.height() - 2.0 * CONTROLS_MARGIN),
+        );
         ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| {
             let shown = crate::look::frame(&frame_style).show(ui, |ui| {
                 ui.set_width(w - frame_style.padding.left - frame_style.padding.right);

@@ -1760,6 +1760,10 @@ msgstr "タブを閉じる"
 msgid "Graph view"
 msgstr "グラフビュー"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "ローカルグラフ · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "ノートに戻る"

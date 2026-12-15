@@ -1765,6 +1765,10 @@ msgstr "ჩანართის დახურვა"
 msgid "Graph view"
 msgstr "გრაფის ხედი"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "ლოკალური გრაფი · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "ჩანაწერზე დაბრუნება"

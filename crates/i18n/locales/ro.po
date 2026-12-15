@@ -1769,6 +1769,10 @@ msgstr "Închide fila"
 msgid "Graph view"
 msgstr "Vizualizarea grafului"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graf local · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Înapoi la notă"

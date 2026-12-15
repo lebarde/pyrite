@@ -1765,6 +1765,10 @@ msgstr "סגירת הכרטיסייה"
 msgid "Graph view"
 msgstr "תצוגת גרף"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "גרף מקומי · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "חזרה לפתק"

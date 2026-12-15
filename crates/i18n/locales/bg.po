@@ -1767,6 +1767,10 @@ msgstr "Затваряне на раздела"
 msgid "Graph view"
 msgstr "Изглед на графа"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Локален граф · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Обратно към бележката"

@@ -1765,6 +1765,10 @@ msgstr "Mbyll skedën"
 msgid "Graph view"
 msgstr "Pamja e grafit"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Grafi lokal · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Kthehu te shënimi"

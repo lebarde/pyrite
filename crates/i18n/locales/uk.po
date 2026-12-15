@@ -1768,6 +1768,10 @@ msgstr "Закрити вкладку"
 msgid "Graph view"
 msgstr "Граф"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Локальний граф · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Назад до нотатки"

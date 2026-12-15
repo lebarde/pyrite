@@ -1765,6 +1765,10 @@ msgstr "Sekmeyi kapat"
 msgid "Graph view"
 msgstr "Grafik görünümü"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Yerel grafik · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Nota geri dön"

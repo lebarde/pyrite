@@ -1763,6 +1763,10 @@ msgstr "Lukk fane"
 msgid "Graph view"
 msgstr "Grafvisning"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokal graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Tilbake til notatet"

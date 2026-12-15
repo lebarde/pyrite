@@ -1766,6 +1766,10 @@ msgstr "Chiudi scheda"
 msgid "Graph view"
 msgstr "Vista a grafo"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Grafo locale · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Torna alla nota"

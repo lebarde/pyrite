@@ -1762,6 +1762,10 @@ msgstr "Đóng thẻ"
 msgid "Graph view"
 msgstr "Chế độ xem đồ thị"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Đồ thị cục bộ · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Quay lại ghi chú"

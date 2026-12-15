@@ -1769,6 +1769,10 @@ msgstr "Tab schließen"
 msgid "Graph view"
 msgstr "Graphansicht"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokaler Graph · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Zurück zur Notiz"

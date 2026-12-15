@@ -1030,10 +1030,13 @@ impl App {
         }
         self.picker_dialog_answer(ctx, &mut chosen);
         let dialog = self.pick_folder.is_some().then_some(self.picking.is_some());
+        // A phone's window is narrower than the dialog's wish: it takes the width it has.
+        let room = (ctx.content_rect().width() - 2.0 * PICKER_MARGIN).max(0.0);
         egui::Window::new(tr("Open a vault"))
             .collapsible(false)
             .resizable(false)
-            .default_width(520.0)
+            .default_width(520.0_f32.min(room))
+            .max_width(room)
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
@@ -1213,6 +1216,9 @@ struct PickerChoice {
     create: bool,
 }
 
+/// The space the vault picker keeps from the window's edges.
+const PICKER_MARGIN: f32 = 8.0;
+
 /// The vaults opened lately, when there are any.
 fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice) {
     if recent.is_empty() {
@@ -1223,21 +1229,21 @@ fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice)
         let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
             continue;
         };
-        ui.horizontal(|ui| {
-            let exists = v["exists"].as_bool() == Some(true);
-            let label = if v["open"].as_bool() == Some(true) {
-                fill(tr("{name}   (open)"), &[("name", &name)])
-            } else {
-                name.to_string()
-            };
-            if ui.add_enabled(exists, egui::Button::new(label)).on_hover_text(path).clicked() {
-                chosen.open = Some(path.to_string());
-            }
-            ui.label(egui::RichText::new(path).small().weak());
-            if ui.small_button(tr("Remove from list")).clicked() {
-                chosen.forget = Some(path.to_string());
-            }
-        });
+        // One widget a line, each as wide as the dialog, so that none pushes another out of
+        // it: the path is elided at the end, and the whole path is on hover.
+        let exists = v["exists"].as_bool() == Some(true);
+        let label = if v["open"].as_bool() == Some(true) {
+            fill(tr("{name}   (open)"), &[("name", &name)])
+        } else {
+            name.to_string()
+        };
+        if ui.add_enabled(exists, egui::Button::new(label).truncate()).on_hover_text(path).clicked() {
+            chosen.open = Some(path.to_string());
+        }
+        ui.add(egui::Label::new(egui::RichText::new(path).small().weak()).truncate()).on_hover_text(path);
+        if ui.small_button(tr("Remove from list")).clicked() {
+            chosen.forget = Some(path.to_string());
+        }
     }
     ui.separator();
 }

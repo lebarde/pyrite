@@ -1767,6 +1767,10 @@ msgstr "Lap bezárása"
 msgid "Graph view"
 msgstr "Gráfnézet"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Helyi gráf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Vissza a jegyzethez"

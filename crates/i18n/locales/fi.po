@@ -1767,6 +1767,10 @@ msgstr "Sulje välilehti"
 msgid "Graph view"
 msgstr "Graafinäkymä"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Paikallinen graafi · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Takaisin muistiinpanoon"

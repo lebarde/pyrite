@@ -1769,6 +1769,10 @@ msgstr "Zatvori karticu"
 msgid "Graph view"
 msgstr "Prikaz grafa"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokalni graf · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Natrag na bilješku"

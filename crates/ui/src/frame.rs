@@ -818,8 +818,9 @@ impl App {
         // Touched beside it, or Escape: it goes (unless it is going already).
         let close = shown.should_close() && open;
         let ask = shown.inner;
-        // Opening a note closes the drawer: the note is what was wanted.
-        let opens = matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::Find(..) | Ask::Caret(_)));
+        // Opening a note (or making one, which opens it) closes the drawer: the note is wanted.
+        let opens =
+            matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::NewNote(_) | Ask::Find(..) | Ask::Caret(_)));
         if opens {
             // A note opened shows itself; the keyboard waits for it to be touched.
             self.editor.touched = false;

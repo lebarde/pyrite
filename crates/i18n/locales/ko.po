@@ -1759,6 +1759,10 @@ msgstr "탭 닫기"
 msgid "Graph view"
 msgstr "그래프 보기"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "로컬 그래프 · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "노트로 돌아가기"

@@ -1766,6 +1766,10 @@ msgstr "Itxi fitxa"
 msgid "Graph view"
 msgstr "Grafoaren ikuspegia"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Grafo lokala · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Itzuli oharrera"

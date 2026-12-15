@@ -1759,6 +1759,10 @@ msgstr "關閉分頁"
 msgid "Graph view"
 msgstr "關係圖"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "局部關係圖 · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "返回筆記"

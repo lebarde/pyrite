@@ -1769,6 +1769,10 @@ msgstr "Užverti kortelę"
 msgid "Graph view"
 msgstr "Grafo rodinys"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Vietinis grafas · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Atgal į pastabą"

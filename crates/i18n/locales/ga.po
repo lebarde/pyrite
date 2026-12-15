@@ -1776,6 +1776,10 @@ msgstr "Dún an cluaisín"
 msgid "Graph view"
 msgstr "Amharc graif"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graf áitiúil · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Ar ais go dtí an nóta"

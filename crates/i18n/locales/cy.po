@@ -1777,6 +1777,10 @@ msgstr "Cau’r tab"
 msgid "Graph view"
 msgstr "Golwg graff"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Graff lleol · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Yn ôl i’r nodyn"

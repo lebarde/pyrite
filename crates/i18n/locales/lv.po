@@ -1769,6 +1769,10 @@ msgstr "Aizvērt cilni"
 msgid "Graph view"
 msgstr "Grafa skats"
 
+#: crates/engine/src/tabs.rs
+msgid "Local graph · {note}"
+msgstr "Lokālais grafs · {note}"
+
 #: hint
 msgid "Back to the note"
 msgstr "Atpakaļ uz piezīmi"

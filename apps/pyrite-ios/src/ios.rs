@@ -3,6 +3,7 @@
 //! `pyrite_ui`.
 
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
 use pyrite_engine::chat::{Key, Server};
 use pyrite_engine::model::Document;
@@ -24,7 +25,8 @@ pub fn run() {
     // eframe saves through `App::save` when UIKit suspends the app; its storage file sits in
     // the app's own folder.
     let storage = home.map(|h| h.join("Library/Application Support/Pyrite/eframe.ron"));
-    let options = eframe::NativeOptions { persistence_path: storage, ..Default::default() };
+    let options =
+        eframe::NativeOptions { persistence_path: storage, wgpu_options: wgpu_options(), ..Default::default() };
     let own: Vec<PathBuf> = documents.iter().cloned().collect();
     let result = eframe::run_native(
         "Pyrite",
@@ -94,6 +96,19 @@ fn first_vault(documents: &Path) -> Result<PathBuf, String> {
         pyrite_engine::io::atomic_write(&note, text.as_bytes()).map_err(|e| e.to_string())?;
     }
     Ok(vault)
+}
+
+/// The GPU the device asks for: wgpu's defaults ask for more inter-stage shader variables (16)
+/// than a simulator's Metal reports (15), and wgpu then refuses the device. The device takes
+/// all the adapter's limits, which it always accepts.
+fn wgpu_options() -> eframe::WgpuConfiguration {
+    let mut setup = eframe::egui_wgpu::WgpuSetupCreateNew::without_display_handle();
+    setup.device_descriptor = Arc::new(|adapter| eframe::wgpu::DeviceDescriptor {
+        label: Some("pyrite"),
+        required_limits: adapter.limits(),
+        ..Default::default()
+    });
+    eframe::WgpuConfiguration { wgpu_setup: eframe::egui_wgpu::WgpuSetup::CreateNew(setup), ..Default::default() }
 }
 
 struct Phone {

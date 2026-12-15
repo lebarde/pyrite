@@ -603,6 +603,12 @@ fn search_tags(s: &mut Session, v: Tags) -> CmdResult {
 /// path): the notes, the canvases and bases, the attachments (Show attachments); then the names
 /// links give that no note has (unless Show existing only).
 fn quick_switcher(s: &mut Session, v: Switcher) -> CmdResult {
+    // Opened (no query yet): the index catches up with the vault first, so a note another
+    // program added while Pyrite was in front is found, as the explorer lists it. Typing
+    // doesn't walk the vault again.
+    if v.query.is_none() {
+        let _ = crate::disk::refresh(s);
+    }
     let query = v.query.as_deref().unwrap_or("").trim().to_string();
     let mut notes = vault_notes(s);
     let attachments = s.options.switcher_attachments;

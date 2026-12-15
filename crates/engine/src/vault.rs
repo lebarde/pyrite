@@ -20,7 +20,8 @@ pub fn note_path(s: &Session, p: &Path) -> Option<VaultPath> {
     VaultPath::new(&rel).ok().filter(VaultPath::is_markdown)
 }
 
-/// Read every note of the vault and index it (on `vault.open`).
+/// Read every note of the vault and index it (on `vault.open`). A note that can't be read is
+/// still a note: the explorer lists it, so the Quick Switcher and the links find it by name.
 pub fn reindex(s: &mut Session) -> Value {
     let Some(root) = s.vault_root.clone() else { return json!({"notes": 0}) };
     let (tree, scanned) = io::scan_vault_stamped(&s.access, &root).ok().unzip();
@@ -44,13 +45,10 @@ pub fn reindex(s: &mut Session) -> Value {
         if let Some(st) = stamp {
             stamps.insert(note.clone(), st);
         }
-        match read {
-            Some(read) => graph.index_read(note, read),
-            None => {
-                skipped = skipped.saturating_add(1);
-                graph.remove_note(note);
-            }
+        if read.is_none() {
+            skipped = skipped.saturating_add(1);
         }
+        graph.index_read(note, read.unwrap_or_else(|| crate::graph::read_note("")));
     }
     let indexed = graph.notes().count();
     graph.succeed(&s.graph);

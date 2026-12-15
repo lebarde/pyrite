@@ -383,6 +383,9 @@ fn open_local(s: &mut Session, v: OpenLocal) -> CmdResult {
 /// The graph button: the open note's local graph, else the whole vault's; `global` and
 /// `newTab` (what Mod+click on the button asks) open the whole vault's in a new tab.
 fn open(s: &mut Session, v: Open) -> CmdResult {
+    // The graph counts the notes of the vault as they are now: notes another program added
+    // since the index last caught up come in first.
+    let _ = crate::disk::refresh(s);
     let global = v.global == Some(true) || v.new_tab == Some(true);
     if global || active_note(s).is_none() {
         let new_tab = v.new_tab == Some(true);

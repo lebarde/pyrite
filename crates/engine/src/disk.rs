@@ -206,8 +206,13 @@ fn reindex_changed(s: &mut Session) -> IndexChanges {
             return None;
         }
         let file = root.join(note.as_str());
-        let text = io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES).ok()?;
-        Some((now, crate::graph::read_note(&text)))
+        // A note that can't be read is still listed by the explorer: it stays in the index by
+        // its name, with no links, as in `vault::reindex`.
+        let read = match io::read_text(access, &file, pyrite_model::MAX_DOC_BYTES) {
+            Ok(text) => crate::graph::read_note(&text),
+            Err(_) => crate::graph::read_note(""),
+        };
+        Some((now, read))
     });
     for (note, read) in notes.iter().zip(read) {
         let Some((now, read)) = read else { continue };
@@ -330,6 +335,53 @@ mod tests {
         // Nothing changed since: a second refresh finds nothing to index.
         let r = s.run("vault.refresh", &json!({})).unwrap();
         assert_eq!(r["indexed"], json!({"added": 0, "changed": 0, "removed": 0}), "{r}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The names the Quick Switcher lists for `query`.
+    fn switcher_finds(s: &mut Session, query: &str) -> Vec<String> {
+        let r = s.run("nav.quickSwitcher", &json!({"query": query})).unwrap();
+        r["notes"]
+            .as_array()
+            .map_or_else(Vec::new, |notes| notes.iter().filter_map(|n| n.as_str().map(str::to_string)).collect())
+    }
+
+    /// Owner's bug (found on the phone, 2026-12-15): a note another program adds while Pyrite is
+    /// in front is missing from the Quick Switcher, which opens with the index as it was. Opening
+    /// it catches the index up with the vault, as the explorer already lists the vault.
+    #[test]
+    fn the_switcher_finds_a_note_added_outside_when_opened() {
+        let (dir, mut s) = vault("opened");
+        std::fs::write(dir.join("Long.md"), "added outside\n").unwrap();
+        let opened = s.run("nav.quickSwitcher", &json!({})).unwrap();
+        assert!(opened["notes"].as_array().unwrap().iter().any(|n| n == "Long.md"), "{opened}");
+        assert_eq!(switcher_finds(&mut s, "Long"), ["Long.md"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// A note whose text can't be read (another app's file, say) is still a note of the vault: the
+    /// explorer lists it, so the Quick Switcher and the links find it by its name. Its content is
+    /// read once it can be.
+    #[cfg(unix)]
+    #[test]
+    fn a_note_that_cannot_be_read_is_found_by_name() {
+        use std::os::unix::fs::PermissionsExt;
+        let (dir, mut s) = vault("unreadable");
+        let long = dir.join("Long.md");
+        std::fs::write(&long, "# secret\n[[A]]\n").unwrap();
+        std::fs::set_permissions(&long, std::fs::Permissions::from_mode(0o000)).unwrap();
+        if std::fs::read(&long).is_ok() {
+            // Run as root: nothing is refused.
+            let _ = std::fs::remove_dir_all(&dir);
+            return;
+        }
+        // Found by a refresh (a note added while Pyrite was open)...
+        s.run("vault.refresh", &json!({})).unwrap();
+        assert_eq!(switcher_finds(&mut s, "Long"), ["Long.md"]);
+        // ...and by a full index (opening the vault).
+        s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+        assert_eq!(switcher_finds(&mut s, "Long"), ["Long.md"]);
+        assert!(s.graph.contains(&pyrite_model::VaultPath::new("Long.md").unwrap()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

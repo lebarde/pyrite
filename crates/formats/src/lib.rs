@@ -126,7 +126,7 @@ fn read_markdown(text: &str, bom: bool) -> Result<Document, FormatError> {
 
     // Frontmatter: `---` on the first line, up to the next `---` line. Without a closing line
     // there is no frontmatter (the note's text is never swallowed).
-    let mut source = SourceStyle { crlf, bom, final_newline, frontmatter: None };
+    let mut source = SourceStyle { crlf, bom, final_newline, frontmatter: None, ends_in_frontmatter: false };
     if lines.first().is_some_and(|l| is_delimiter(l))
         && let Some(close) = lines.iter().skip(1).position(|l| is_delimiter(l))
     {
@@ -135,8 +135,10 @@ fn read_markdown(text: &str, bom: bool) -> Result<Document, FormatError> {
         doc.frontmatter = parse_frontmatter(&fm);
         source.frontmatter = Some(fm);
         if lines.is_empty() {
-            // Nothing after the frontmatter: one empty line stands for the line break after it.
+            // Nothing after the frontmatter: one empty line stands for the line break after it,
+            // or for nothing when the file ends on the closing `---`.
             lines.push("");
+            source.ends_in_frontmatter = !final_newline;
             source.final_newline = false;
         }
     }
@@ -491,7 +493,12 @@ fn write_markdown(doc: &Document) -> String {
     if let Some(fm) = &fm {
         lines.extend(fm.iter().map(String::as_str));
     }
-    lines.extend(doc.blocks.iter().map(|b| b.text.as_str()));
+    let bare_end = fm.is_some()
+        && doc.source.ends_in_frontmatter
+        && matches!(doc.blocks.as_slice(), [only] if only.text.is_empty());
+    if !bare_end {
+        lines.extend(doc.blocks.iter().map(|b| b.text.as_str()));
+    }
     let mut out = String::new();
     if doc.source.bom {
         out.push('\u{feff}');
@@ -820,6 +827,8 @@ mod tests {
             "---\ntitle: \"Quoted\" # comment\ntags:\n  - a\n  - b\naliases: [x, y]\n\n---\n# Body\n",
             "---\nunclosed: frontmatter\nis just text\n",
             "---\nonly: frontmatter\n---\n",
+            "---\nonly: frontmatter\n---",
+            "---\r\nonly: frontmatter\r\n---",
             "| a | b |\n|---|---|\n| 1 | 2 |\n$$\nx^2\n$$\n<div>html</div>\n",
         ] {
             assert_eq!(round_trip(input), input, "{input:?}");

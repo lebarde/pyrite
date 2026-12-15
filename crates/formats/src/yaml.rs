@@ -232,6 +232,10 @@ impl Parser {
                 }
                 break;
             }
+            if depth >= MAX_DEPTH {
+                // An item is a level deeper, even an empty one (`-`, written back `- null`).
+                return Err(self.error("nested too deeply"));
+            }
             let rest = line.text.get(1..).unwrap_or("");
             let gap = rest.len() - rest.trim_start().len();
             let rest = rest.trim_start().to_string();
@@ -276,6 +280,10 @@ impl Parser {
             let Some((key, rest)) = split_key(&line.text) else {
                 return Err(self.error("a key is expected here (`key: value`)"));
             };
+            if depth >= MAX_DEPTH {
+                // A value is a level deeper, even an empty one (`key:`, written back `key: null`).
+                return Err(self.error("nested too deeply"));
+            }
             let key = key_text(key).map_err(|m| YamlError { line: line.number, message: m })?;
             let rest = trim(strip_comment(rest)).to_string();
             self.at += 1;
@@ -724,7 +732,8 @@ fn write_list(out: &mut String, l: &[Yaml], indent: usize) {
 /// final line break, or a control character.
 fn literal_keeps(s: &str) -> bool {
     let body = s.strip_suffix('\n').unwrap_or(s);
-    !body.starts_with(char::is_whitespace)
+    !body.is_empty()
+        && !body.starts_with(char::is_whitespace)
         && !body.ends_with('\n')
         && body.split('\n').all(|l| !l.ends_with(char::is_whitespace))
         && !s.chars().any(|c| c.is_control() && c != '\n')
@@ -814,13 +823,27 @@ mod tests {
     /// back the same: a French text ending in a no-break space, a control character (found by
     /// fuzzing: a property edited elsewhere in the note lost them).
     #[test]
+    fn an_empty_value_too_deep_is_refused_as_its_written_form_would_be() {
+        // `-` and `key:` hold a null a level deeper: past the limit, it is refused whichever
+        // way it is written.
+        for n in [MAX_DEPTH, MAX_DEPTH + 1] {
+            for text in ["- ".repeat(n) + "-", "- ".repeat(n) + "k:", "- ".repeat(n) + "- null"] {
+                assert!(parse(&text).is_err(), "{n} {text}");
+            }
+        }
+        let fits = "- ".repeat(MAX_DEPTH - 1) + "-";
+        let v = parse(&fits).unwrap();
+        assert_eq!(parse(&write(&v)).unwrap(), v);
+    }
+
+    #[test]
     fn white_space_around_a_value_survives_writing() {
         assert_eq!(parse("a: x\u{a0}").unwrap().get("a"), Some(&s("x\u{a0}")));
         assert_eq!(parse("a: '\u{b}'  # c").unwrap().get("a"), Some(&s("\u{b}")));
         let texts = ["\u{a0}Note", "Époque\u{202f}", "\u{b}", "\u{c}|", "tn\"\u{b}", " x", "\u{85}"];
         // Several lines: a block (`|`) keeps them unless white space or a control character
         // is where it can't.
-        let lines = [" y\nz\n", "a\n\n", "a  \nb", "a\n  \nb", "\tcode\n", "a\n\tb", "a\nb\n", "a\n\nb"];
+        let lines = [" y\nz\n", "a\n\n", "a  \nb", "a\n  \nb", "\tcode\n", "a\n\tb", "a\nb\n", "a\n\nb", "\n", "\n\n"];
         for text in texts.into_iter().chain(lines) {
             let v = Yaml::Map(vec![("k".into(), s(text))]);
             let written = write(&v);

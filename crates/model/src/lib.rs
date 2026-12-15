@@ -218,11 +218,14 @@ pub struct SourceStyle {
     /// The frontmatter lines as read, delimiters included (`None`: the note had none).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frontmatter: Option<Vec<String>>,
+    /// The file ended on the frontmatter's closing `---`, without a line break after it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub ends_in_frontmatter: bool,
 }
 
 impl Default for SourceStyle {
     fn default() -> Self {
-        SourceStyle { crlf: false, bom: false, final_newline: true, frontmatter: None }
+        SourceStyle { crlf: false, bom: false, final_newline: true, frontmatter: None, ends_in_frontmatter: false }
     }
 }
 

@@ -1,6 +1,6 @@
 # Fuzzing
 
-> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** new (the hardening phase's fuzz targets) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** the two-hour campaign's findings · **Target:** Obsidian 1.15.1
 
 Pyrite reads text and bytes it did not write: a vault someone shared, a paste, a PDF, a program in the terminal. Each parser and layout that takes them is fuzzed with coverage guidance (libFuzzer through `cargo-fuzz`), in `fuzz/`. The crate is not part of the workspace and is never shipped: libFuzzer, its engine, is C++. `cargo xtask ci` doesn't run it; run it before a release and after touching a parser.
 
@@ -38,4 +38,6 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
 
 - 2026-12-15, `yaml`: properties came back changed when Pyrite rewrote the frontmatter (white space around values, `''` and `\"` within quotes, several-line texts a block can't keep). Fixed in `bef3f1d`.
 - 2026-12-15, `base_rewrite`: a base rewritten after one change lost what Pyrite didn't read: a view's setting it couldn't make sense of, a formula that isn't a text, `formulas:` that isn't a map, views past the hundredth. Fixed: unchanged parts are written as read.
+- 2026-12-15, `yaml` (the two-hour campaign): a value of line breaks only (`"\n"`) was written as an empty `|` block and read back empty; a `-` item or a `key:` with nothing after it, one level past the nesting limit, was read, though its written form (`- null`) was refused. Fixed.
+- 2026-12-15, `markdown` (the two-hour campaign): a note that ends on its frontmatter's closing `---`, without a line break, got one when saved untouched. Fixed.
 - 2026-12-15, `pdf`: `vello_common` 0.3 (hayro's rasterizer) panics in `snap_to_tile_coordinates` on some PDFs (an `unwrap` on an overflow). Pyrite catches it and shows the PDF as unreadable; to report upstream.

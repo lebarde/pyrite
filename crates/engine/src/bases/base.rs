@@ -352,6 +352,59 @@ impl View {
     }
 }
 
+/// `new`'s entries, each written as `read` had it when it equals `was` (the read entry as
+/// Pyrite writes it): unchanged. A changed entry is `deeper`'s, if it answers, else `new`'s.
+/// Entries `read` had that Pyrite didn't read (`was` lacks them) are kept.
+fn merged(
+    new: &[(String, Yaml)],
+    was: &[(String, Yaml)],
+    read: &[(String, Yaml)],
+    deeper: impl Fn(&str, &Yaml, &Yaml, &Yaml) -> Option<Yaml>,
+) -> Vec<(String, Yaml)> {
+    let get = |m: &[(String, Yaml)], k: &str| m.iter().find(|(key, _)| key == k).map(|(_, v)| v.clone());
+    let mut out: Vec<(String, Yaml)> = new
+        .iter()
+        .map(|(k, n)| {
+            let v = match (get(was, k), get(read, k)) {
+                (Some(w), Some(r)) if w == *n => r,
+                (Some(w), Some(r)) => deeper(k, n, &w, &r).unwrap_or_else(|| n.clone()),
+                _ => n.clone(),
+            };
+            (k.clone(), v)
+        })
+        .collect();
+    for (k, r) in read {
+        if get(was, k).is_none() && get(new, k).is_none() {
+            out.push((k.clone(), r.clone()));
+        }
+    }
+    out
+}
+
+/// The views: each that didn't change as read (found among those read, wherever it moved),
+/// each that changed with its settings that didn't as read; the views past [`MAX_VIEWS`],
+/// which Pyrite doesn't read, kept.
+fn merged_views(new: &[Yaml], was: &[Yaml], read: &[Yaml]) -> Vec<Yaml> {
+    let mut out: Vec<Yaml> = new
+        .iter()
+        .enumerate()
+        .map(|(i, n)| {
+            if let Some(j) = was.iter().position(|w| w == n) {
+                return read.get(j).cloned().unwrap_or_else(|| n.clone());
+            }
+            // The same view changed: by its name, else by its place when no view came or went.
+            let name = |v: &Yaml| v.get("name").and_then(Yaml::as_text);
+            let same = was.iter().position(|w| name(w) == name(n)).or((was.len() == new.len()).then_some(i));
+            match same.and_then(|j| Some((was.get(j)?, read.get(j)?))) {
+                Some((w, r)) => Yaml::Map(merged(n.as_map(), w.as_map(), r.as_map(), |_, _, _, _| None)),
+                None => n.clone(),
+            }
+        })
+        .collect();
+    out.extend(read.iter().skip(MAX_VIEWS).cloned());
+    out
+}
+
 /// A whole `.base` file.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Base {
@@ -365,6 +418,21 @@ pub struct Base {
     pub summaries: Vec<(String, String)>,
     pub views: Vec<View>,
     pub extra: Vec<(String, Yaml)>,
+    /// The file as read, which writing it back keeps where nothing changed.
+    pub source: Source,
+}
+
+/// A base file's YAML as read: what [`Base::to_text`] writes for every part the base doesn't
+/// change, so that what Pyrite doesn't read, or reads only in part (a view's setting it can't
+/// make sense of, a formula that isn't a text, views past [`MAX_VIEWS`]), is kept. Not part of
+/// what the base says: two bases differing only by it are equal.
+#[derive(Clone, Debug, Default)]
+pub struct Source(Option<Vec<(String, Yaml)>>);
+
+impl PartialEq for Source {
+    fn eq(&self, _: &Source) -> bool {
+        true
+    }
 }
 
 impl Default for Base {
@@ -378,6 +446,7 @@ impl Default for Base {
             summaries: Vec::new(),
             views: vec![View::new(Layout::Table, "Table")],
             extra: Vec::new(),
+            source: Source::default(),
         }
     }
 }
@@ -394,6 +463,7 @@ impl Base {
             return Ok(Base::default());
         }
         let Yaml::Map(m) = y else { return Err("a base is a YAML map (`filters:`, `views:`…)".into()) };
+        b.source = Source(Some(m.clone()));
         for (k, v) in m {
             match k.as_str() {
                 "filters" => b.filters = if matches!(v, Yaml::Null) { None } else { Some(Filter::read(&v, 0)?) },
@@ -434,7 +504,23 @@ impl Base {
         Ok(b)
     }
 
+    /// The file's text: what changed since it was read written from the base, the rest as it
+    /// was ([`Source`]).
     pub fn to_text(&self) -> String {
+        let new = self.to_yaml();
+        let Source(Some(read)) = &self.source else { return yaml::write(&Yaml::Map(new)) };
+        // The file as read, as Pyrite would write it: what equals it in `new` didn't change.
+        let mut unchanged = Base::parse(&yaml::write(&Yaml::Map(read.clone()))).unwrap_or_default();
+        unchanged.source = Source(None);
+        let was = unchanged.to_yaml();
+        yaml::write(&Yaml::Map(merged(&new, &was, read, |k, n, w, r| match k {
+            "views" => Some(Yaml::List(merged_views(n.as_list(), w.as_list(), r.as_list()))),
+            _ => None,
+        })))
+    }
+
+    /// The base as YAML, from what it says (no [`Source`]).
+    fn to_yaml(&self) -> Vec<(String, Yaml)> {
         let mut m: Vec<(String, Yaml)> = Vec::new();
         if let Some(f) = &self.filters {
             m.push(("filters".into(), f.to_yaml()));
@@ -466,7 +552,7 @@ impl Base {
         }
         m.extend(self.extra.iter().cloned());
         m.push(("views".into(), Yaml::List(self.views.iter().map(View::to_yaml).collect())));
-        yaml::write(&Yaml::Map(m))
+        m
     }
 
     /// The view named `name`, else the first (the default view).
@@ -592,6 +678,32 @@ views:
       formula.ppu: Average
     myPluginKey: kept
 "#;
+
+    /// A base rewritten after one change keeps the rest as read: a setting Pyrite can't read
+    /// (a map's center it can't place), a formula that isn't a text, an unchanged view as
+    /// written, views past MAX_VIEWS (found by fuzzing the rewrite).
+    #[test]
+    fn a_rewritten_base_keeps_what_it_did_not_change() {
+        let mut views = String::new();
+        for i in 0..MAX_VIEWS + 2 {
+            views.push_str(&format!("  - type: table\n    name: V{i}\n"));
+        }
+        let text = format!(
+            "formulas:\n  odd: {{a: 1}}\n  ok: price * 2\nviews:\n  - type: map\n    name: Map\n    center: somewhere\n    order: [ file.name ]\n  - type: cards\n    name: Cards\n    order: [ file.name ]\n{views}"
+        );
+        let mut b = Base::parse(&text).unwrap();
+        b.views[1].limit = Some(5);
+        let y = yaml::parse(&b.to_text()).unwrap();
+        assert_eq!(y.get("formulas").unwrap().get("odd"), Some(&Yaml::Map(vec![("a".into(), Yaml::Number(1.0))])));
+        let read = y.get("views").unwrap().as_list();
+        assert_eq!(read[0].get("center"), Some(&Yaml::Str("somewhere".into())), "kept though unread");
+        assert_eq!(read[0].get("order"), Some(&Yaml::List(vec![Yaml::Str("file.name".into())])));
+        assert_eq!(read[1].get("limit"), Some(&Yaml::Number(5.0)), "the change");
+        assert_eq!(read.len(), MAX_VIEWS + 4, "views past the limit kept");
+        // Unchanged, the file is written back as it was read (as YAML).
+        let b = Base::parse(&text).unwrap();
+        assert_eq!(yaml::parse(&b.to_text()).unwrap(), yaml::parse(&text).unwrap());
+    }
 
     #[test]
     fn the_documented_base_reads_and_writes_back() {

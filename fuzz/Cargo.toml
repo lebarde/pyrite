@@ -110,3 +110,10 @@ test = false
 doc = false
 bench = false
 
+[[bin]]
+name = "base_rewrite"
+path = "fuzz_targets/base_rewrite.rs"
+test = false
+doc = false
+bench = false
+

@@ -25,6 +25,7 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
 | `math` | a formula, inline and displayed | |
 | `mermaid` | a diagram: parsed, laid out, drawn | |
 | `base` | a `.base` file, a formula evaluated over notes whose properties come from the input | |
+| `base_rewrite` | a `.base` file Pyrite rewrites untouched | it reads back as the same YAML (keys' order, a view's default name and type, `and: x` as `and: [x]` aside) |
 | `canvas` | a `.canvas` file, its bounds and groups | |
 | `query` | a search (operators, regular expressions, properties) | |
 | `html_paste` | HTML on the clipboard, pasted as Markdown | |
@@ -35,4 +36,5 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
 ## Found
 
 - 2026-12-15, `yaml`: properties came back changed when Pyrite rewrote the frontmatter (white space around values, `''` and `\"` within quotes, several-line texts a block can't keep). Fixed in `bef3f1d`.
+- 2026-12-15, `base_rewrite`: a base rewritten after one change lost what Pyrite didn't read: a view's setting it couldn't make sense of, a formula that isn't a text, `formulas:` that isn't a map, views past the hundredth. Fixed: unchanged parts are written as read.
 - 2026-12-15, `pdf`: `vello_common` 0.3 (hayro's rasterizer) panics in `snap_to_tile_coordinates` on some PDFs (an `unwrap` on an overflow). Pyrite catches it and shows the PDF as unreadable; to report upstream.

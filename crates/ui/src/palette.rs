@@ -64,8 +64,9 @@ pub(crate) struct Choices {
 }
 /// What a move asked from the palette takes (`vault.moveFile`'s `from`, `files.moveDragged`'s
 /// `paths`): `None` for no move; a file's name, or `Some(None)` for several.
-fn moved(base: &Value) -> Option<Option<String>> {
-    let name = |p: &str| p.rsplit('/').next().unwrap_or(p).to_string();
+pub(crate) fn moved(base: &Value) -> Option<Option<String>> {
+    // The file's name: after the last `/`, or the last `\` of a Windows path.
+    let name = |p: &str| p.rsplit(['/', '\\']).next().unwrap_or(p).to_string();
     if let Some(from) = base.get("from").and_then(Value::as_str) {
         return Some(Some(name(from)));
     }

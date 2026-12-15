@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | On Windows, moving a file into a new folder asks « Create this folder and move A.md into it? » with the file's name, not its whole path. |
 | 2026-12-15 | The tests pass on the systems GitHub's CI runs again (run 49591922142, 0.7.6): on Windows the expected paths are plain as the app shows them, on macOS the temporary folder is followed as the app does, the word keys and Ctrl+C are each system's, and the emulated RISC-V machine skips the indexing time bound. No change for users. |
 | 2026-12-15 | **Version 0.7.6**, asked for by the owner: since 0.7.5, the fixes from testing on the owner's phone (a note saved when leaving the app, the keyboard's delete, the toolbar's swipe, Back closing the selection, the settings' search, errors that go, Delete file asking first, notes added by other apps found, the keyboard waiting for a touch, the picker and graph on a phone, names sorted naturally, a terminal's keyboard without capitals), saved tabs kept when their notes are refused, plain Windows paths and the CI green on every system |
 | 2026-12-15 | A note that couldn't be read keeps the links it had in the index instead of losing them, and is read again at the next refresh once it can be (found reviewing the day's fixes) |

@@ -6274,7 +6274,8 @@ fn every_menu_rows_label_is_translated() {
     assert!(labels.contains("Delete file"), "{labels:?}");
     let locales = root.join("../i18n/locales");
     for entry in std::fs::read_dir(locales).unwrap().flatten() {
-        let po = std::fs::read_to_string(entry.path()).unwrap();
+        // A Windows checkout may turn the catalogs' lines into CRLF.
+        let po = std::fs::read_to_string(entry.path()).unwrap().replace("\r\n", "\n");
         let missing: Vec<_> = labels.iter().filter(|l| !po.contains(&format!("\nmsgid \"{l}\"\n"))).collect();
         assert!(missing.is_empty(), "{:?}: {missing:?}", entry.path().file_name());
     }
@@ -8629,4 +8630,15 @@ fn a_split_is_confirmed_first() {
     assert_eq!(std::fs::read_to_string(dir.join("Mozart.md")).unwrap(), "Requiem");
     assert_eq!(h.state().session.tab.doc.plain_text(), "Intro\n\n[[Bach]]\n\n[[Mozart]]");
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The name of a file moved, as the confirmation shows it: after the last `/`, or the last `\`
+/// of a Windows path (the question named the whole path there).
+#[test]
+fn a_moved_files_name_is_its_last_part_on_every_system() {
+    use crate::palette::moved;
+    assert_eq!(moved(&json!({"from": "/vault/A.md"})), Some(Some("A.md".to_string())));
+    assert_eq!(moved(&json!({"from": r"C:\Users\me\Vault\A.md"})), Some(Some("A.md".to_string())));
+    assert_eq!(moved(&json!({"paths": [r"D:\Notes\B.md"]})), Some(Some("B.md".to_string())));
+    assert_eq!(moved(&json!({"paths": ["a.md", "b.md"]})), Some(None));
 }

@@ -19,8 +19,8 @@ pub const ICON_SVG: &str = include_str!("../../../assets/pyrite.svg");
 pub const SYSTEM_APPS: bool = cfg!(not(any(target_os = "android", target_os = "ios")));
 
 /// Whether the system has a share sheet, handing a note's text to another app (`file.share`):
-/// Android's, which the app reaches through Java.
-pub const SHARE_SHEET: bool = cfg!(target_os = "android");
+/// Android's, which the app reaches through Java, and iOS's (UIKit's activity sheet).
+pub const SHARE_SHEET: bool = cfg!(any(target_os = "android", target_os = "ios"));
 
 /// Whether the system's keyboard is one on the screen, which shows and hides
 /// (`workspace.toggleKeyboard`): a phone's.

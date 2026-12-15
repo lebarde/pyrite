@@ -13,7 +13,8 @@ use pyrite_harness_rig::RigAgent;
 use pyrite_ui::App;
 use serde_json::json;
 
-use crate::{keyboard, selftest};
+use crate::keyboard::{self, View};
+use crate::{selftest, share};
 
 /// The vault's folder, in the app's Documents folder.
 const VAULT: &str = "Pyrite";
@@ -30,7 +31,7 @@ pub fn run() {
     let note = documents.as_ref().map(|d| d.join(VAULT).join(FIRST_NOTE)).unwrap_or_default();
     let selftest = std::env::var_os("PYRITE_IOS_SELFTEST").map(|_| {
         log::info!("selftest: typing starts {SELFTEST_START} s after the launch");
-        SelfTest { steps: script(), wait: 0, note, begun: false }
+        SelfTest { steps: script(), wait: 0, note, begun: false, left: false }
     });
     // eframe saves through `App::save` when UIKit suspends the app; its storage file sits in
     // the app's own folder.
@@ -67,7 +68,7 @@ pub fn run() {
                     }
                 });
             }
-            Ok(Box::new(Phone { app, selftest, safe_area: None }))
+            Ok(Box::new(Phone { app, selftest, safe_area: None, view: None, returns: false }))
         }),
     );
     if let Err(e) = result {
@@ -137,26 +138,39 @@ struct Phone {
     selftest: Option<SelfTest>,
     /// The system's safe area, as egui-winit last gave it (it changes on a resize only).
     safe_area: Option<egui::SafeAreaInsets>,
+    /// The window's view, once the window exists (the keyboard's text goes to it).
+    view: Option<View>,
+    /// Whether winit's `insertText:` is replaced (Return is taken from the keyboard).
+    returns: bool,
 }
 
 /// The self-test starts this many seconds after the launch: after the CI's first screenshot.
 const SELFTEST_START: f64 = 45.0;
 
-/// The self-test's steps (one a frame): the commands and events the user's own actions send, then
-/// the save, then the check of the saved note (`selftest.rs`).
+/// The self-test's steps (one a frame, or as the frames they wait for): the text the keyboard
+/// sends to the view (Return included), Backspace, the save, the check of the saved note
+/// (`selftest.rs`), then the text left unsaved and the share sheet.
 fn script() -> VecDeque<Step> {
     VecDeque::from([
         Step::Run("workspace.focusEditor"),
         Step::Wait(30),
-        Step::Press(egui::Key::End, true),
-        Step::Press(egui::Key::Enter, false),
-        Step::Type(selftest::TYPED),
-        Step::Press(egui::Key::Enter, false),
-        Step::Type(selftest::DELETED),
-        Step::Press(egui::Key::Backspace, false),
+        Step::Press(egui::Key::End, false),
+        Step::Insert("\n"),
+        Step::Wait(5),
+        Step::Insert(selftest::TYPED),
+        Step::Wait(5),
+        Step::Insert("\n"),
+        Step::Wait(5),
+        Step::Insert(selftest::DELETED),
+        Step::Wait(5),
+        Step::Delete,
         Step::Wait(60),
         Step::Save,
         Step::Check,
+        Step::Insert(selftest::LEFT),
+        Step::Wait(5),
+        Step::Ready,
+        Step::Share,
     ])
 }
 
@@ -165,13 +179,19 @@ enum Step {
     Run(&'static str),
     /// A key pressed and released (with Ctrl or not).
     Press(egui::Key, bool),
-    /// Text typed, as the keyboard sends it.
-    Type(&'static str),
+    /// Text given to the view's `insertText:`, as the keyboard gives it (a "\n" is Return).
+    Insert(&'static str),
+    /// Backspace, given to the view's `deleteBackward`, as the keyboard gives it.
+    Delete,
     /// Frames to wait.
     Wait(u32),
     Save,
     /// Reads the note and logs `selftest ok` or `selftest failed: …`.
     Check,
+    /// Logs `selftest ready to leave`: the CI backgrounds the app now, with the text unsaved.
+    Ready,
+    /// `file.share` on the open note: the share sheet.
+    Share,
 }
 
 struct SelfTest {
@@ -179,10 +199,12 @@ struct SelfTest {
     wait: u32,
     note: PathBuf,
     begun: bool,
+    /// The app is told to leave: its save on leaving is logged from now on.
+    left: bool,
 }
 
 impl SelfTest {
-    fn drive(&mut self, app: &mut App, ctx: &egui::Context, raw: &mut egui::RawInput) {
+    fn drive(&mut self, app: &mut App, ctx: &egui::Context, raw: &mut egui::RawInput, view: Option<&View>) {
         if !self.begun {
             if pyrite_engine::log::since_start().is_some_and(|s| s >= SELFTEST_START) {
                 self.begun = true;
@@ -203,7 +225,14 @@ impl SelfTest {
                 raw.events.push(key_event(key, true, ctrl));
                 raw.events.push(key_event(key, false, ctrl));
             }
-            Step::Type(text) => raw.events.push(egui::Event::Text(text.to_owned())),
+            Step::Insert(text) => match view {
+                Some(view) => keyboard::type_text(view, text),
+                None => log::error!("selftest: no view to type into"),
+            },
+            Step::Delete => match view {
+                Some(view) => keyboard::delete_backward(view),
+                None => log::error!("selftest: no view to delete in"),
+            },
             Step::Wait(frames) => self.wait = frames,
             Step::Save => app.save_now(),
             Step::Check => {
@@ -215,6 +244,11 @@ impl SelfTest {
                     Err(e) => log::error!("selftest failed: {e}"),
                 }
             }
+            Step::Ready => {
+                self.left = true;
+                log::info!("selftest ready to leave");
+            }
+            Step::Share => app.run("file.share", json!({})),
         }
         if !self.steps.is_empty() {
             ctx.request_repaint();
@@ -236,8 +270,24 @@ impl eframe::App for Phone {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.app.logic(ctx);
     }
-    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
+        if self.view.is_none() {
+            self.view = View::of(frame);
+        }
+        // The view exists, so winit has made its class: Return is counted from now on.
+        if self.view.is_some() && !self.returns {
+            self.returns = keyboard::install_return();
+            if !self.returns {
+                log::error!("the keyboard's Return couldn't be taken over: winit's view class is missing");
+            }
+        }
         self.app.ui(ui);
+        if let Some(note) = self.app.take_share_request() {
+            match &self.view {
+                Some(view) => share::present(view, &note.text),
+                None => log::error!("the share sheet has no window"),
+            }
+        }
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
         let height = keyboard::height();
@@ -250,15 +300,25 @@ impl eframe::App for Phone {
             insets.0.bottom = system.0.bottom.max(height);
             raw.safe_area_insets = Some(insets);
         }
+        // Each Return the keyboard pressed is an Enter key, pressed and released.
+        for _ in 0..keyboard::take_returns() {
+            raw.events.push(key_event(egui::Key::Enter, true, false));
+            raw.events.push(key_event(egui::Key::Enter, false, false));
+        }
         self.app.soft_keyboard_shown(height > 0.0);
         self.app.raw_input(ctx, raw);
         if let Some(test) = self.selftest.as_mut() {
-            test.drive(&mut self.app, ctx, raw);
+            test.drive(&mut self.app, ctx, raw, self.view.as_ref());
         }
     }
     /// UIKit suspends the app when it leaves the screen: the open note and the workspace are
     /// saved then, straight from the lifecycle.
     fn save(&mut self, _storage: &mut dyn eframe::Storage) {
+        if let Some(test) = &self.selftest
+            && test.left
+        {
+            log::info!("selftest: leaving with unsaved text: {}", self.app.session.tab.dirty);
+        }
         self.app.save_on_exit();
     }
     fn on_exit(&mut self) {

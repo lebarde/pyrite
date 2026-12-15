@@ -133,6 +133,40 @@ jobs:
           grep -q "Typed on iOS" "$OUT/Welcome-$family.md" || { echo "the note has no typed text"; exit 1; }
           grep -q "selftest ok" "$OUT/selftest-$family.txt" || { echo "the app's check failed:"; cat "$OUT/selftest-$family.txt"; exit 1; }
 
+      - name: Leave the app (the text left unsaved is saved), then the share sheet
+        if: always()
+        run: |
+          udid="${{ steps.device.outputs.udid }}"
+          family="${{ matrix.family }}"
+          lower=$(echo "$family" | tr 'A-Z' 'a-z')
+          container=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null || true)
+          log="$container/Library/Application Support/Pyrite/pyrite.log"
+          status=0
+          # The app types "Saved on leaving" after its last save, and says so when it is ready to leave.
+          for _ in $(seq 1 300); do
+            grep -q "selftest ready to leave" "$log" 2>/dev/null && break
+            sleep 0.2
+          done
+          # Settings comes to the front: Pyrite leaves the screen, and UIKit suspends it (the app saves then).
+          xcrun simctl launch "$udid" com.apple.Preferences > /dev/null || true
+          sleep 3
+          cp "$container/Documents/Pyrite/Welcome.md" "$OUT/Welcome-left-$family.md" 2>/dev/null || true
+          cp "$log" "$OUT/pyrite-left-$family.log" 2>/dev/null || true
+          grep "selftest\|leaving" "$log" > "$OUT/left-$family.txt" 2>/dev/null || true
+          grep -q "Saved on leaving" "$OUT/Welcome-left-$family.md" || { echo "the text typed before leaving is not in the note"; status=1; }
+          grep -q "leaving with unsaved text: true" "$OUT/left-$family.txt" || { echo "the app had no unsaved text when it left"; status=1; }
+          # Launched again without a terminate, Pyrite comes back to the front: file.share has shown its sheet.
+          xcrun simctl launch "$udid" "$BUNDLE_ID" > /dev/null || true
+          for _ in $(seq 1 60); do
+            grep -q "share sheet presented" "$log" 2>/dev/null && break
+            sleep 1
+          done
+          sleep 3
+          xcrun simctl io "$udid" screenshot "$OUT/shot-$lower-share.png" || true
+          grep -q "share sheet presented" "$log" || { echo "the share sheet didn't show"; status=1; }
+          cp "$log" "$OUT/pyrite-$family.log" 2>/dev/null || true
+          exit $status
+
       - name: The app is running
         if: always()
         run: |

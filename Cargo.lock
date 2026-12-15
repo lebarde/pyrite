@@ -3491,6 +3491,7 @@ dependencies = [
  "pyrite-engine",
  "pyrite-harness-rig",
  "pyrite-ui",
+ "raw-window-handle",
  "serde_json",
  "sys-locale",
 ]

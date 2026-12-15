@@ -328,11 +328,13 @@ fn without_lints(meta: &Value) -> Vec<Violation> {
 /// number of `#[allow(unsafe_code)]`. The workspace denies `unsafe_code`, and only these may
 /// lift it: Android's entry point, an exported `android_main` that `#[unsafe(no_mangle)]` makes
 /// (the owner's decision, 2026-11-12), and the iOS keyboard's height from UIKit's notifications
-/// (one objc2 observer, docs/ios.md).
+/// (one objc2 observer, docs/ios.md), the iOS keyboard's Return (the view's `insertText:`) and the
+/// share sheet (UIKit's `UIActivityViewController`, through objc2's messages).
 pub const UNSAFE_ALLOWED: &[(&str, usize)] = &[
     ("apps/pyrite-android/src/lib.rs", 1),
     ("apps/pyrite-android/src/java.rs", 2),
     ("apps/pyrite-ios/src/keyboard.rs", 1),
+    ("apps/pyrite-ios/src/share.rs", 1),
 ];
 
 /// How many attributes of `source` allow `unsafe_code` (`allow` or `expect`, on an item or a

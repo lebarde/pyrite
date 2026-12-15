@@ -8,6 +8,12 @@ mod ios;
 mod keyboard;
 #[cfg(any(target_os = "ios", test))]
 mod selftest;
+#[cfg(target_os = "ios")]
+mod share;
+// Only the keyboard uses it on iOS: on the other systems it is tested alone.
+#[cfg_attr(not(target_os = "ios"), allow(dead_code))]
+#[cfg(any(target_os = "ios", test))]
+mod typing;
 
 /// The process's entry point on iOS: the folders, the logs, then the window. winit runs
 /// `UIApplicationMain` inside `run_native` and never returns from it.

@@ -6,6 +6,10 @@
 pub const TYPED: &str = "Typed on iOS";
 /// A letter typed on the line after Return, and deleted with Backspace.
 pub const DELETED: &str = "Q";
+/// Typed after the last save, then left unsaved: the app saves it when it leaves the screen
+/// (the CI backgrounds the app and reads the note).
+#[cfg_attr(not(target_os = "ios"), allow(dead_code))] // typed on iOS only
+pub const LEFT: &str = "Saved on leaving";
 
 /// Whether the saved note holds the typed text on its own line, and not the deleted letter.
 pub fn verdict(note: &str) -> Result<(), String> {

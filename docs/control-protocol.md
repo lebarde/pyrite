@@ -1,6 +1,6 @@
 # Control protocol
 
-> **Last reviewed:** 2026-10-22 · **Last updated:** 2026-10-22 · **Change:** minor (parameter schemas) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** minor (connection limits, the key file made anew) · **Target:** Obsidian 1.8.10
 
 Start a control channel: `pyrite-cli serve --control 7981` (headless) or the desktop app with
 `--control 7981`. It listens on `127.0.0.1` only. Send one JSON object per line with the key;
@@ -23,7 +23,7 @@ The server writes a random 256-bit key (hex) to `<profile>/control-key.local-<po
 `~/.config/pyrite` (Linux), `~/Library/Application Support/Pyrite` (macOS),
 `%APPDATA%\Pyrite` (Windows). Send it as `"key"` with every request, or once with
 `{"method": "auth", "key": "…"}`. A wrong key, invalid JSON or a line over 1 MiB closes the
-connection; a connection must authenticate within 30 s.
+connection; a connection must authenticate within 30 s, however slowly its bytes come. At most 64 connections are served at once; past that, a new one is answered `too many connections` and closed. The key file is made anew at each start, readable by its user only.
 
 ## Methods
 

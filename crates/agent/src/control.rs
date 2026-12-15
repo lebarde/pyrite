@@ -17,6 +17,29 @@ use serde_json::{Value, json};
 
 pub const MAX_LINE: usize = 1024 * 1024;
 pub const AUTH_DEADLINE: Duration = Duration::from_secs(30);
+/// Connections served at once: agents open one or two; past this, a program opening them by
+/// the thousand (one thread each) is turned away.
+pub const MAX_CONNECTIONS: usize = 64;
+
+/// A connection's stream until it authenticates: a read past the deadline fails, so a client
+/// sending a byte now and then can't hold its thread longer than [`AUTH_DEADLINE`].
+struct UntilAuthorised {
+    stream: TcpStream,
+    deadline: Option<std::time::Instant>,
+}
+
+impl Read for UntilAuthorised {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        if let Some(deadline) = self.deadline {
+            let left = deadline.saturating_duration_since(std::time::Instant::now());
+            if left.is_zero() {
+                return Err(std::io::Error::new(std::io::ErrorKind::TimedOut, "not authorised in time"));
+            }
+            self.stream.set_read_timeout(Some(left))?;
+        }
+        self.stream.read(buf)
+    }
+}
 
 pub fn key_path(port: u16) -> Option<PathBuf> {
     pyrite_engine::io::profile_dir().map(|d| d.join(format!("control-key.local-{port}")))
@@ -52,8 +75,14 @@ pub fn write_key(path: &Path, key: &str) -> Result<KeyFile, String> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;
     }
+    // Made anew: a file left there (a crash) or put there keeps its own rights when opened, and
+    // a link would lead the key elsewhere.
+    match std::fs::remove_file(path) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(format!("{}: {e}", path.display())),
+        _ => {}
+    }
     let mut o = std::fs::OpenOptions::new();
-    o.write(true).create(true).truncate(true);
+    o.write(true).create_new(true);
     #[cfg(unix)]
     {
         use std::os::unix::fs::OpenOptionsExt;
@@ -98,17 +127,13 @@ pub fn session_handler(session: Arc<Mutex<Session>>) -> Handler {
 
 /// Serve one connection until it closes or misbehaves.
 pub fn serve_connection(stream: TcpStream, handler: &Handler, key: &str) {
-    let _ = stream.set_read_timeout(Some(AUTH_DEADLINE));
     let Ok(write_half) = stream.try_clone() else { return };
     let mut out = write_half;
-    let mut reader = BufReader::new(stream);
+    let deadline = Some(std::time::Instant::now() + AUTH_DEADLINE);
+    let mut reader = BufReader::new(UntilAuthorised { stream, deadline });
     let mut authorised = false;
-    let started = std::time::Instant::now();
     let reply = |out: &mut TcpStream, v: Value| -> bool { writeln!(out, "{v}").and_then(|_| out.flush()).is_ok() };
     loop {
-        if !authorised && started.elapsed() > AUTH_DEADLINE {
-            return;
-        }
         let line = match read_line(&mut reader) {
             Ok(Some(l)) => l,
             Ok(None) => return,
@@ -137,7 +162,8 @@ pub fn serve_connection(stream: TcpStream, handler: &Handler, key: &str) {
             }
             if !authorised {
                 authorised = true;
-                let _ = reader.get_ref().set_read_timeout(None);
+                reader.get_mut().deadline = None;
+                let _ = reader.get_ref().stream.set_read_timeout(None);
             }
         }
         if !authorised {
@@ -156,6 +182,23 @@ pub fn serve_connection(stream: TcpStream, handler: &Handler, key: &str) {
     }
 }
 
+/// One of the [`MAX_CONNECTIONS`] served at once, given back when dropped.
+struct Slot(Arc<std::sync::atomic::AtomicUsize>);
+
+impl Slot {
+    fn take(open: &Arc<std::sync::atomic::AtomicUsize>) -> Option<Slot> {
+        let slot = Slot(Arc::clone(open));
+        // Over the limit, the slot just taken is given back as it drops.
+        (open.fetch_add(1, std::sync::atomic::Ordering::AcqRel) < MAX_CONNECTIONS).then_some(slot)
+    }
+}
+
+impl Drop for Slot {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, std::sync::atomic::Ordering::AcqRel);
+    }
+}
+
 /// Bind 127.0.0.1:`port`, write the key file, serve connections (one thread each) forever.
 pub fn serve(handler: Handler, port: u16) -> Result<(), String> {
     let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, port)).map_err(|e| format!("127.0.0.1:{port}: {e}"))?;
@@ -163,10 +206,19 @@ pub fn serve(handler: Handler, port: u16) -> Result<(), String> {
     let path = key_path(port).ok_or("no profile folder: set PYRITE_PROFILE_DIR")?;
     let _guard = write_key(&path, &key)?;
     eprintln!("control: listening on 127.0.0.1:{port}, key in {}", path.display());
+    let open = Arc::new(std::sync::atomic::AtomicUsize::new(0));
     for stream in listener.incoming() {
         let Ok(stream) = stream else { continue };
+        let Some(slot) = Slot::take(&open) else {
+            let mut stream = stream;
+            let _ = writeln!(stream, "{}", json!({"ok": false, "error": "too many connections"}));
+            continue;
+        };
         let (handler, key) = (Arc::clone(&handler), key.clone());
-        std::thread::spawn(move || serve_connection(stream, &handler, &key));
+        std::thread::spawn(move || {
+            serve_connection(stream, &handler, &key);
+            drop(slot);
+        });
     }
     Ok(())
 }
@@ -193,6 +245,44 @@ mod tests {
             BufReader::new(c).lines().map_while(Result::ok).filter_map(|l| serde_json::from_str(&l).ok()).collect();
         server.join().unwrap();
         replies
+    }
+
+    /// Before it authenticates, a connection's reads fail past the deadline, however slowly
+    /// its bytes come; at most [`MAX_CONNECTIONS`] are served at once.
+    #[test]
+    fn a_slow_or_crowding_client_is_turned_away() {
+        let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+        let mut client = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let (stream, _) = listener.accept().unwrap();
+        client.write_all(b"{").unwrap();
+        let mut late = UntilAuthorised { stream, deadline: Some(std::time::Instant::now()) };
+        let err = late.read(&mut [0u8; 8]).unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::TimedOut);
+        let open = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+        let slots: Vec<Slot> = (0..MAX_CONNECTIONS).map_while(|_| Slot::take(&open)).collect();
+        assert_eq!(slots.len(), MAX_CONNECTIONS);
+        assert!(Slot::take(&open).is_none());
+        drop(slots);
+        assert!(Slot::take(&open).is_some(), "given back");
+    }
+
+    /// A key file left from before (a crash) with wider rights is made anew, readable by its
+    /// user only.
+    #[cfg(unix)]
+    #[test]
+    fn the_key_file_is_readable_by_its_user_only() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("pyrite-key-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("control-key.local-1");
+        std::fs::write(&path, "old").unwrap();
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
+        let guard = write_key(&path, "new").unwrap();
+        assert_eq!(std::fs::metadata(&path).unwrap().permissions().mode() & 0o777, 0o600);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "new");
+        drop(guard);
+        assert!(!path.exists());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

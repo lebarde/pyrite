@@ -340,8 +340,16 @@ pub fn free_name(dir: &Path, stem: &str, ext: &str) -> PathBuf {
     if !fs::exists(&first) {
         return first;
     }
-    (1..10_000u32).map(|n| dir.join(format!("{stem} {n}{dotted}"))).find(|p| !fs::exists(p)).unwrap_or(first)
+    let numbered = (1..MAX_NUMBERED).map(|n| dir.join(format!("{stem} {n}{dotted}")));
+    // Past them, a number from the clock: the name found is written to, so it must be free (a
+    // taken one was given back here, and its file written over).
+    let now = crate::clock::system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+    let stamped = (0..1000u32).map(|k| dir.join(format!("{stem} {now}-{k}{dotted}")));
+    numbered.chain(stamped).find(|p| !fs::exists(p)).unwrap_or(first)
 }
+
+/// The numbers [`free_name`] tries after the name itself (`stem 1` … `stem 9999`).
+const MAX_NUMBERED: u32 = 10_000;
 
 /// Create an empty file; never overwrites one.
 pub fn create_file(access: &FileAccess, p: &Path) -> Result<PathBuf, CmdError> {
@@ -640,8 +648,9 @@ fn scan_dir_rec(
     let mut notes = Vec::new();
     let mut stamps = Vec::new();
 
-    for entry in entries {
-        let entry = entry.map_err(|e| CmdError::Failed(format!("{}: {e}", current.display())))?;
+    // An entry that can't be read is left out, as a folder that can't be (below): the rest of
+    // the vault opens.
+    for entry in entries.flatten() {
         let path = entry.path();
         let file_name = entry.file_name().to_string_lossy().to_string();
 
@@ -650,7 +659,7 @@ fn scan_dir_rec(
             continue;
         }
 
-        let file_type = entry.file_type().map_err(|e| CmdError::Failed(format!("{}: {e}", path.display())))?;
+        let Ok(file_type) = entry.file_type() else { continue };
 
         if file_type.is_dir() {
             subfolders.push(path);
@@ -675,9 +684,14 @@ fn scan_dir_rec(
     };
     let mut folders = Vec::with_capacity(below.len());
     for scanned in below {
-        let (folder, inside) = scanned?;
-        folders.push(folder);
-        stamps.extend(inside);
+        match scanned {
+            Ok((folder, inside)) => {
+                folders.push(folder);
+                stamps.extend(inside);
+            }
+            // `lost+found` at a drive's root, another user's folder, one nested too deep.
+            Err(e) => crate::log::debug(&format!("vault scan: left out: {e}")),
+        }
     }
 
     Ok((VaultItem::Folder { path: folder_path, name, children: sorted_items(folders, notes, order) }, stamps))
@@ -737,6 +751,41 @@ mod tests {
         let asked = std::env::var_os("PYRITE_CACHE_DIR").filter(|d| !d.is_empty()).map(PathBuf::from);
         assert_eq!(cache_dir_in(Some(&app)), asked.or(Some(app)));
         assert!(!set_app_dir(PathBuf::from("relative/folder")));
+    }
+
+    /// A folder that can't be read (`lost+found` at a drive's root, another user's) is left
+    /// out: the rest of the vault opens.
+    #[cfg(unix)]
+    #[test]
+    fn an_unreadable_folder_leaves_the_vault_readable() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = temp_dir("unreadable");
+        std::fs::write(dir.join("A.md"), "a").unwrap();
+        std::fs::create_dir_all(dir.join("ok")).unwrap();
+        std::fs::write(dir.join("ok/B.md"), "b").unwrap();
+        let locked = dir.join("locked");
+        std::fs::create_dir_all(&locked).unwrap();
+        std::fs::write(locked.join("C.md"), "c").unwrap();
+        std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o000)).unwrap();
+        let scanned = scan_vault(&FileAccess::Unrestricted, &dir);
+        std::fs::set_permissions(&locked, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let notes: Vec<String> = scanned.unwrap().notes().map(|p| p.as_str().to_string()).collect();
+        assert_eq!(notes, ["ok/B.md", "A.md"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// Every numbered name taken, the name found is still a free one: it is written to.
+    #[test]
+    fn a_free_name_is_never_one_taken() {
+        let dir = temp_dir("free-name");
+        std::fs::write(dir.join("N.md"), "keep").unwrap();
+        for n in 1..MAX_NUMBERED {
+            std::fs::write(dir.join(format!("N {n}.md")), "keep").unwrap();
+        }
+        let p = free_name(&dir, "N", "md");
+        assert!(!p.exists(), "{}", p.display());
+        assert_eq!(p.parent(), Some(dir.as_path()));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     fn temp_dir(name: &str) -> PathBuf {

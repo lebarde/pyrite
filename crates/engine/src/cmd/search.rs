@@ -224,8 +224,8 @@ pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> Cmd
 }
 
 /// How a note found sorts: its date (for the orders by date), its relevance (for that order),
-/// its name as a reader orders it ([`crate::fuzzy::sort_key`]), in lower case, as written.
-type Rank = (Option<std::time::SystemTime>, usize, String, String, String);
+/// its file's name (ordered as the explorer orders names, [`io::name_order`]).
+type Rank = (Option<std::time::SystemTime>, usize, String);
 
 /// Points a name that matches is worth, against one per match in the text: the note named after
 /// what is looked for comes first.
@@ -314,7 +314,7 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
             None | Some(FileSort::NameAsc | FileSort::NameDesc) => None,
             Some(order) => root.as_ref().and_then(|r| io::sort_time(access, &r.join(note.as_str()), order)),
         };
-        let rank = (when, relevance, crate::fuzzy::sort_key(name), name.to_lowercase(), name.to_string());
+        let rank = (when, relevance, note.file_name().to_string());
         Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
     };
     // The notes are read in batches, each shared out between the cores, in the vault's order;
@@ -329,7 +329,7 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
             results.push(found);
         }
     }
-    let by_name = |a: &Rank, b: &Rank| (&a.2, &a.3, &a.4).cmp(&(&b.2, &b.3, &b.4));
+    let by_name = |a: &Rank, b: &Rank| io::name_order(&a.2, &b.2, true);
     match shape.sort {
         SearchSort::Relevance => results.sort_by(|a, b| b.0.1.cmp(&a.0.1).then_with(|| by_name(&a.0, &b.0))),
         SearchSort::NameAsc => results.sort_by(|a, b| by_name(&a.0, &b.0)),

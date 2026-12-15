@@ -250,3 +250,16 @@ fn a_search_can_leave_accents_aside() {
     assert_eq!(names(&s.run("search.global", &q).unwrap()), ["Été"]);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn search_names_sort_by_stem_then_number_as_the_explorer_does() {
+    let (dir, mut s) = temp_vault("search-name-order");
+    for name in ["Alpha 10", "Alpha", "Alpha 2", "Alpha 1"] {
+        std::fs::write(dir.join(format!("notes/{name}.md")), "entropy\n").unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let q = json!({"query": "entropy", "sort": "nameAsc"});
+    // The same order as the explorer's: « Alpha » < « Alpha 1 » < « Alpha 2 » < « Alpha 10 ».
+    assert_eq!(names(&s.run("search.global", &q).unwrap()), ["Alpha", "Alpha 1", "Alpha 2", "Alpha 10"]);
+    let _ = std::fs::remove_dir_all(&dir);
+}

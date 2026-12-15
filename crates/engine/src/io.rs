@@ -626,10 +626,10 @@ fn stem_and_extension(name: &str, file: bool) -> (&str, &str) {
     }
 }
 
-/// The explorer's order of two names: the stem as a reader expects (case and accents aside,
-/// a run of digits by its number, so `Alpha` < `Alpha 1` < `Alpha 2` < `Alpha 10`), then the
-/// extension, then the name itself.
-fn name_order(a: &str, b: &str, file: bool) -> std::cmp::Ordering {
+/// The explorer's order of two names, shared with search: the stem as a reader expects (case and
+/// accents aside, a run of digits by its number, so `Alpha` < `Alpha 1` < `Alpha 2` < `Alpha 10`),
+/// then the extension, then the name itself. `file` is false for a folder's name.
+pub(crate) fn name_order(a: &str, b: &str, file: bool) -> std::cmp::Ordering {
     use crate::fuzzy::sort_key;
     let ((stem_a, ext_a), (stem_b, ext_b)) = (stem_and_extension(a, file), stem_and_extension(b, file));
     crate::bases::value::natural(&sort_key(stem_a), &sort_key(stem_b))

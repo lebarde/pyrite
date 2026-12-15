@@ -2212,6 +2212,38 @@ fn on_a_phone_the_vault_picker_fits_a_long_path() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// On a wide window (1200 points), a recent vault in the picker is one row: its name, its path
+/// and « Remove from list » lie side by side, not stacked as on a phone.
+#[test]
+fn on_a_wide_window_a_recent_vault_is_one_row() {
+    let base = std::env::temp_dir().join(format!("pyrite-ui-wide-row-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&base);
+    let dir = base.join("Coffre");
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.recent_vaults = Some(base.join("recent.json"));
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.vault_root = None;
+    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s),
+    );
+    h.state_mut().browse(None);
+    h.run();
+    let name = h.get_by_label("Coffre").rect();
+    let path = h.get_by_label(dir.to_str().unwrap()).rect();
+    let remove = h.get_by_label("Remove from list").rect();
+    let same_row = |a: egui::Rect, b: egui::Rect| a.min.y < b.max.y && b.min.y < a.max.y;
+    assert!(same_row(name, path) && same_row(path, remove), "one row: {name:?} {path:?} {remove:?}");
+    assert!(name.max.x <= path.min.x && path.max.x <= remove.min.x, "in that order, left to right");
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// On a phone (owner's bug, 2026-12-15), the explorer's New note button makes the note and
 /// opens it, so the left drawer it was pressed from closes over the new note, as opening a
 /// note from it does.

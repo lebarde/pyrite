@@ -1040,7 +1040,7 @@ impl App {
             .anchor(Align2::CENTER_TOP, [0.0, 60.0])
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    recent_vaults(ui, &self.recent, &mut chosen);
+                    recent_vaults(ui, &self.recent, self.compact, &mut chosen);
                     folder_field(ui, &mut p, &answer);
                     folder_list(ui, &mut p, &answer, &matches, up || down, &mut chosen);
                     ui.separator();
@@ -1219,8 +1219,10 @@ struct PickerChoice {
 /// The space the vault picker keeps from the window's edges.
 const PICKER_MARGIN: f32 = 8.0;
 
-/// The vaults opened lately, when there are any.
-fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice) {
+/// The vaults opened lately, when there are any. On a narrow window (`compact`) each vault is
+/// three lines stacked, so that none pushes another out of the dialog; on a wide one, a row:
+/// the name, the path (elided at its end, whole on hover) and Remove.
+fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], compact: bool, chosen: &mut PickerChoice) {
     if recent.is_empty() {
         return;
     }
@@ -1229,20 +1231,31 @@ fn recent_vaults(ui: &mut egui::Ui, recent: &[Value], chosen: &mut PickerChoice)
         let (Some(path), name) = (v["path"].as_str(), v["name"].as_str().unwrap_or("")) else {
             continue;
         };
-        // One widget a line, each as wide as the dialog, so that none pushes another out of
-        // it: the path is elided at the end, and the whole path is on hover.
         let exists = v["exists"].as_bool() == Some(true);
         let label = if v["open"].as_bool() == Some(true) {
             fill(tr("{name}   (open)"), &[("name", &name)])
         } else {
             name.to_string()
         };
-        if ui.add_enabled(exists, egui::Button::new(label).truncate()).on_hover_text(path).clicked() {
-            chosen.open = Some(path.to_string());
-        }
-        ui.add(egui::Label::new(egui::RichText::new(path).small().weak()).truncate()).on_hover_text(path);
-        if ui.small_button(tr("Remove from list")).clicked() {
-            chosen.forget = Some(path.to_string());
+        if compact {
+            // One widget a line, each as wide as the dialog: the path is elided at the end.
+            if ui.add_enabled(exists, egui::Button::new(label).truncate()).on_hover_text(path).clicked() {
+                chosen.open = Some(path.to_string());
+            }
+            ui.add(egui::Label::new(egui::RichText::new(path).small().weak()).truncate()).on_hover_text(path);
+            if ui.small_button(tr("Remove from list")).clicked() {
+                chosen.forget = Some(path.to_string());
+            }
+        } else {
+            ui.horizontal(|ui| {
+                if ui.add_enabled(exists, egui::Button::new(label)).on_hover_text(path).clicked() {
+                    chosen.open = Some(path.to_string());
+                }
+                ui.add(egui::Label::new(egui::RichText::new(path).small().weak()).truncate()).on_hover_text(path);
+                if ui.small_button(tr("Remove from list")).clicked() {
+                    chosen.forget = Some(path.to_string());
+                }
+            });
         }
     }
     ui.separator();

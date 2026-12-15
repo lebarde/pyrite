@@ -1,7 +1,7 @@
-# The iPhone and iPad app, checked where Apple's tools are: on a Mac, in the iOS simulator.
-# `cargo xtask ios --sim` builds and bundles Pyrite; an iPhone simulator starts it; the
-# screenshot and the logs are kept as artifacts, and the job fails when the app isn't running
-# (docs/ios.md, the plan's step I1).
+# The app on iPhone and iPad, checked where Apple's tools are: on a Mac, in the iOS simulators.
+# `cargo xtask ios --sim` builds and bundles Pyrite; an iPhone and an iPad simulator start it;
+# each screenshot and the logs are kept as artifacts, and the job fails when the app isn't
+# running (docs/ios.md, the plan's steps I1 and I2).
 name: iOS
 
 on:
@@ -24,9 +24,15 @@ env:
 
 jobs:
   simulator:
-    name: iPhone simulator
+    name: ${{ matrix.family }} simulator
     runs-on: macos-15
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The iPhone shows the narrow layout (drawers, the mobile toolbar); the iPad the
+        # computer's (the window's shorter side is over 600 points there).
+        family: [iPhone, iPad]
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
@@ -38,21 +44,25 @@ jobs:
       - name: Build and bundle the app
         run: cargo xtask ios --sim
 
-      - name: Pick an available iPhone simulator
+      - name: Pick an available simulator of the family
         id: device
+        env:
+          FAMILY: ${{ matrix.family }}
         run: |
           udid=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
+          import json, os, sys
+          family = os.environ["FAMILY"]
+          # The iPhone 16 and the iPad Pro when the runner has them, else the first of the family.
+          preferred = "iPhone 16" if family == "iPhone" else "iPad Pro"
           devices = json.load(sys.stdin)["devices"]
           found = []
           for runtime, items in devices.items():
               if "iOS" not in runtime:
                   continue
-              found += [d for d in items if d["name"].startswith("iPhone")]
-          # The iPhone 16 when the runner has it, else the first iPhone there is.
-          found.sort(key=lambda d: d["name"] != "iPhone 16")
+              found += [d for d in items if d["name"].startswith(family)]
+          found.sort(key=lambda d: (d["name"] != preferred, not d["name"].startswith(preferred)))
           if not found:
-              sys.exit("no iPhone simulator")
+              sys.exit("no " + family + " simulator")
           print(found[0]["udid"])
           ')
           echo "udid=$udid" >> "$GITHUB_OUTPUT"
@@ -71,7 +81,7 @@ jobs:
           # The app's console (its standard error) is kept while it runs; launch returns
           # only when the app ends.
           nohup xcrun simctl launch --console-pty --terminate-running-process "$udid" "$BUNDLE_ID" \
-            > "$OUT/launch.log" 2>&1 &
+            > "$OUT/launch-${{ matrix.family }}.log" 2>&1 &
           # The app is up once launchd lists it; then 20 s for its first frames.
           for _ in $(seq 1 24); do
             xcrun simctl spawn "$udid" launchctl list | grep -q "$BUNDLE_ID" && break
@@ -83,18 +93,21 @@ jobs:
         if: always()
         run: |
           udid="${{ steps.device.outputs.udid }}"
+          family="${{ matrix.family }}"
           mkdir -p "$OUT"
-          xcrun simctl io "$udid" screenshot "$OUT/shot-iphone.png" || true
-          xcrun simctl spawn "$udid" log show --last 5m --info --predicate 'process == "pyrite" OR eventMessage CONTAINS "garamond"' > "$OUT/os-log.txt" || true
-          xcrun simctl spawn "$udid" launchctl list > "$OUT/launchctl.txt" || true
-          # The app's own log file (pyrite.log in its Application Support folder).
+          xcrun simctl io "$udid" screenshot "$OUT/shot-$(echo "$family" | tr 'A-Z' 'a-z').png" || true
+          xcrun simctl spawn "$udid" log show --last 5m --info --predicate 'process == "pyrite" OR eventMessage CONTAINS "garamond"' > "$OUT/os-log-$family.txt" || true
+          xcrun simctl spawn "$udid" launchctl list > "$OUT/launchctl-$family.txt" || true
+          # The app's own log file (pyrite.log in its Application Support folder), and what its
+          # Documents folder holds (the vault Files shows).
           container=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data 2>/dev/null || true)
-          cp "$container/Library/Application Support/Pyrite/pyrite.log" "$OUT/" 2>/dev/null || true
-          ps aux | grep -Ei "simctl|pyrite" | grep -v grep > "$OUT/processes.txt" || true
+          cp "$container/Library/Application Support/Pyrite/pyrite.log" "$OUT/pyrite-$family.log" 2>/dev/null || true
+          (cd "$container/Documents" 2>/dev/null && find . -print) > "$OUT/documents-$family.txt" 2>/dev/null || true
+          ps aux | grep -Ei "simctl|pyrite" | grep -v grep > "$OUT/processes-$family.txt" || true
           # The simulator's own log (launchd, crashes) and the crash reports of the app.
-          tail -n 400 "$HOME/Library/Logs/CoreSimulator/$udid/system.log" > "$OUT/simulator-system.log" 2>/dev/null || true
-          mkdir -p "$OUT/crashes"
-          cp "$HOME"/Library/Logs/DiagnosticReports/*[Pp]yrite* "$OUT/crashes/" 2>/dev/null || true
+          tail -n 400 "$HOME/Library/Logs/CoreSimulator/$udid/system.log" > "$OUT/simulator-system-$family.log" 2>/dev/null || true
+          mkdir -p "$OUT/crashes-$family"
+          cp "$HOME"/Library/Logs/DiagnosticReports/*[Pp]yrite* "$OUT/crashes-$family/" 2>/dev/null || true
 
       - name: The app is running
         if: always()
@@ -104,9 +117,9 @@ jobs:
             echo "Pyrite is running"
           else
             echo "Pyrite is not running; its console:"
-            cat "$OUT/launch.log" || true
+            cat "$OUT/launch-${{ matrix.family }}.log" || true
             echo "launchd's list:"
-            grep -i garamond "$OUT/launchctl.txt" || true
+            grep -i garamond "$OUT/launchctl-${{ matrix.family }}.txt" || true
             exit 1
           fi
 
@@ -114,6 +127,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ios-simulator
+          name: ios-simulator-${{ matrix.family }}
           path: ${{ env.OUT }}/
           if-no-files-found: warn

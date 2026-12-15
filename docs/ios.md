@@ -1,6 +1,6 @@
 # Pyrite on iOS and iPadOS
 
-> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** new (the iOS sub-project's scope, architecture and plan) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-15 · **Last updated:** 2026-12-15 · **Change:** new (the iOS sub-project's scope, architecture and plan); the language from the system, the terminal off, the iPad run and the bin's name · **Target:** Obsidian 1.15.1
 
 Pyrite's iPhone and iPad app is the same window as on a computer and on Android: the same Rust, `pyrite-ui` over `pyrite-engine`, started by winit inside UIKit. No Swift, no Xcode project: `cargo xtask ios` builds the program and puts the `.app` bundle together, as `cargo xtask android` does the APK. Apple builds only on a Mac, so the app is built and tried by GitHub's macOS machines ([ios.yml](../.github/workflows/ios.yml)), in the iOS simulator.
 
@@ -23,11 +23,12 @@ Out, by iOS's rules or for later: the terminal (iOS forbids starting programs: `
 
 ```
 apps/pyrite-ios/            the app: a binary for iOS, nothing on other systems
-  src/main.rs               start: logging (os_log via `log`), the app's folders, eframe::run_native
+  src/main.rs               start: logging (`log` to standard error and `pyrite.log`), the app's folders, eframe::run_native;
+                            the program is the binary `pyrite-ios`, copied as `pyrite` into the bundle
   src/ios.rs                the window's wrapper: eframe::App over pyrite_ui::App (as android.rs),
                             the keyboard, the safe area, save on suspend
 packaging/ios/Info.plist    the bundle's description ({{VERSION}}, {{BUNDLE_ID}} filled in)
-xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--check]`: build, icons, bundle
+xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--release] [--out DIR]`: build, icons, bundle
 .github/workflows/ios.yml   macOS: build for the simulator, run, screenshots, log, tests
 ```
 
@@ -37,7 +38,7 @@ xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--check]`: buil
 - **The soft keyboard:** winit 0.30's iOS view takes text when the window allows IME (`set_ime_allowed`); egui's IME request drives it, as on Android (a touch of the note asks for it; [android.md](android.md) § The soft keyboard says when).
 - **Safe area:** the window's content stays inside UIKit's safe area (egui's safe-area insets from winit's `safe_area`), so nothing is under the notch or the home indicator.
 - **Saving:** eframe's `save` hook runs on `Suspended` (the app leaves the screen), as on Android (`persistence` feature, a `persistence_path` in Application Support); the 2 s autosave goes on.
-- **The engine's switches:** `SOFT_KEYBOARD`, `SYSTEM_APPS` and the system trash already know `target_os = "ios"`; a `TERMINAL` switch turns the terminal off on iOS.
+- **The engine's switches:** `SOFT_KEYBOARD`, `SYSTEM_APPS` and the system trash already know `target_os = "ios"`; `desktop::TERMINAL` (false on iOS) takes `terminal.open` and `terminal.openHere` out of the menus and the palette, and refuses them.
 - **Network:** `NSAppTransportSecurity › NSAllowsLocalNetworking` (a model at home over plain HTTP) and `NSLocalNetworkUsageDescription` (iOS asks the user once).
 
 ## Mockups
@@ -90,4 +91,4 @@ Each step is done by a subagent, checked by the CI's simulator run, then the nex
 
 ## State
 
-Started on 2026-12-15: this page.
+Started on 2026-12-15: this page. I1 (the skeleton) is on the branch `ios` (49e281e, 3a54f69, a7885e4), checked by the CI's iPhone run. I2 is written on `ios`: the system's language, the terminal off, the first vault in Documents with its first note (as Android's), the iPad run in `ios.yml` (a matrix of an iPhone and an iPad simulator), the safe area kept as I1 made it. Not yet pushed: the owner pushes `ios`, then the CI's screenshots (iPhone narrow, iPad wide) are to be read.

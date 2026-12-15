@@ -63,7 +63,7 @@ fn session(documents: Option<&Path>) -> Session {
     session.remember_commands(None);
     session.keep_snapshots();
     session.remember_workspace();
-    session.remember_language(None);
+    session.remember_language(sys_locale::get_locale().as_deref());
     session.remember_spell();
     session.remember_chat();
     if session.run("vault.openLast", &json!({})).is_err() {

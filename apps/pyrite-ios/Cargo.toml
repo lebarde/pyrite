@@ -10,6 +10,9 @@ publish = false
 [target.'cfg(target_os = "ios")'.dependencies]
 pyrite-engine = { workspace = true }
 pyrite-build = { workspace = true }
+# The system's language at startup (i18n), as on a computer and on Android (CoreFoundation's
+# preferred languages on Apple's systems).
+sys-locale = "0.3"
 # The engine of the chat's assistant, as on a computer and on Android.
 pyrite-harness-rig = { workspace = true }
 pyrite-ui = { path = "../../crates/ui" }

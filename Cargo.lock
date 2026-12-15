@@ -3490,6 +3490,7 @@ dependencies = [
  "pyrite-harness-rig",
  "pyrite-ui",
  "serde_json",
+ "sys-locale",
 ]
 
 [[package]]

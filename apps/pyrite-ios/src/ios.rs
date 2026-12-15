@@ -56,6 +56,17 @@ pub fn run() {
                 let key = server.key.as_ref().map(Key::reveal);
                 pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
+            if selftest.is_some() {
+                // An idle window draws no frame, and the self-test runs in frames: a thread asks
+                // for one every 100 ms (egui's context may be used from any thread).
+                let ctx = cc.egui_ctx.clone();
+                std::thread::spawn(move || {
+                    loop {
+                        std::thread::sleep(std::time::Duration::from_millis(100));
+                        ctx.request_repaint();
+                    }
+                });
+            }
             Ok(Box::new(Phone { app, selftest }))
         }),
     );

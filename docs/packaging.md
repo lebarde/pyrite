@@ -1,6 +1,6 @@
 # Packaging and releases
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-11-12 · **Change:** minor (macOS's bundle id; Android's APK) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-15 · **Change:** minor (a pushed tag publishes the release, with its changes and contributors) · **Target:** Obsidian 1.8.10
 
 How Pyrite becomes files people install (#10, the owner's list of
 2026-11-04). One command makes every
@@ -112,14 +112,11 @@ The tools build the packages; none is a dependency of Pyrite.
 
 ## Making a release
 
-1. Change `version` in `Cargo.toml`'s `[workspace.package]` (the packages, the flake and the
-   programs' `--version` all read it), and add the release's line to the [CHANGELOG](../CHANGELOG.md).
+1. Change `version` in `Cargo.toml`'s `[workspace.package]` (the packages, the flake and the programs' `--version` all read it), and add the release's line to the [CHANGELOG](../CHANGELOG.md).
 2. `cargo xtask ci`, commit, push.
-3. Tag and push the tag: `git tag v0.5.0 && git push origin v0.5.0`.
-4. The Release workflow builds everything (about an hour), checks that the tag is the version, and
-   opens a **draft** release marked as a pre-release, with
-   [packaging/release-notes.md](../packaging/release-notes.md) and GitHub's list of changes.
-5. Read the draft, try a package or two, press **Publish**. That step is the owner's.
+3. Tag, and push that tag alone: `git tag -a v0.7.4 -m 0.7.4 && git push github v0.7.4` (`github` being the remote on GitHub). Older tags go all in one push: GitHub starts no workflow for a push of more than three tags, where one tag at a time would make a release of each.
+4. The Release workflow builds everything (about an hour), checks that the tag is the version, and publishes the release « Pyrite v0.7.4 ». Its text comes from `cargo xtask release-notes` ([xtask/src/release_notes.rs](../xtask/src/release_notes.rs)): [packaging/release-notes.md](../packaging/release-notes.md) (how to install, what was checked), then « What's Changed », one line per commit since the previous tag with its author's GitHub name, and « Full Changelog », the comparison of the two tags. GitHub shows the authors named there under « Contributors », with their pictures. The release is marked the latest.
+5. To change it afterwards: `gh release edit v0.7.4 --notes-file notes.md`; to take it back, `gh release delete v0.7.4` (the tag stays).
 
 Actions › Release › Run workflow builds all the packages without a release, to try them: they are
 in the run's artifacts.

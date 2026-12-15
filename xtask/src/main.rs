@@ -11,6 +11,7 @@ mod i18n;
 mod layers;
 mod package;
 mod parity;
+mod release_notes;
 mod stats;
 
 use std::path::PathBuf;
@@ -37,6 +38,9 @@ commands:
   android [--abi a,b] [--debug] [--install] [--check]
                     the Android APK (no Gradle): inside `nix develop path:nix/android`;
                     `android --help`
+  release-notes --version X.Y.Z --repo OWNER/NAME [--previous vA.B.C] [--commits FILE]
+                    a release's text on GitHub: packaging/release-notes.md, « What's Changed »
+                    (the commits and their authors) and the comparison link; `release-notes --help`
   bench [FILTER]    the performance benchmarks in release (colossal vaults, notes, canvases,
                     window frames): one table, medians over budget marked; not a CI gate
 ";
@@ -56,6 +60,7 @@ fn main() -> ExitCode {
         Some("bench") => bench::run(&rest),
         Some("package") => package::run_package(&rest),
         Some("android") => android::run(&rest),
+        Some("release-notes") => release_notes::run(&root(), &rest),
         Some("-h" | "--help" | "help") | None => {
             print!("{USAGE}");
             Ok(())

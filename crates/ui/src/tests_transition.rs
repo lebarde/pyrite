@@ -204,7 +204,7 @@ fn the_left_panel_slides() {
 #[test]
 fn the_right_panel_slides() {
     let mut s = note();
-    s.vault_root = Some(std::env::temp_dir());
+    s.vault_root = Some(crate::tests::temp_root());
     s.run("workspace.toggleRightSidebar", &json!({"value": false})).unwrap();
     let mut h = harness(s);
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(pyrite_harness::testing::Script::default())));
@@ -254,7 +254,7 @@ fn the_right_panel_slides() {
 /// doesn't make it look chosen anew, nor another row look left.
 #[test]
 fn a_row_moved_by_the_list_does_not_change_its_look() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-row-{}", std::process::id()));
+    let dir = crate::tests::temp_root().join(format!("pyrite-ui-row-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("F")).unwrap();
     for path in ["F/In.md", "F/Out.md", "Z.md"] {

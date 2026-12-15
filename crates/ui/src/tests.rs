@@ -41,7 +41,7 @@ fn shortcut_names_match_the_registry() {
 /// each view, the panels, the palette.
 #[test]
 fn the_ui_only_paints_nodes_of_the_vocabulary() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-vocab-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-vocab-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("folder")).unwrap();
     let note =
@@ -150,9 +150,21 @@ fn unchanged_lines_come_from_the_layout_cache() {
     assert_eq!(h.state().editor.laid_out, 1);
 }
 
+/// The system's temp folder as the app shows and stores paths: its links followed (on macOS
+/// `/var` is `/private/var`, which is what the app's canonical paths carry), and without the
+/// `\\?\` that `std::fs::canonicalize` puts on Windows.
+pub(crate) fn temp_root() -> std::path::PathBuf {
+    let tmp = std::env::temp_dir();
+    let Ok(real) = std::fs::canonicalize(&tmp) else { return tmp };
+    match real.to_str().and_then(|s| s.strip_prefix(r"\\?\")) {
+        Some(plain) => std::path::PathBuf::from(plain),
+        None => real,
+    }
+}
+
 /// A vault on disk for the shell tests: `A.md`, and `sub/B.md` linking to it.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-{name}-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
@@ -1593,7 +1605,7 @@ fn release_notes_footnotes_and_the_caret_menu_show() {
 /// copied from the menu of a right click on one.
 #[test]
 fn a_notes_pictures_show_full_screen_and_are_copied() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-lightbox-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-lightbox-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     for (name, shade) in [("a.png", 40u8), ("b.png", 200)] {
@@ -1644,7 +1656,7 @@ fn a_notes_pictures_show_full_screen_and_are_copied() {
 /// text; a click opens one.
 #[test]
 fn the_backlinks_show_at_the_notes_foot() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-foot-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-foot-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     std::fs::write(dir.join("Target.md"), "the target").unwrap();
@@ -1813,7 +1825,7 @@ fn the_palette_lists_recent_commands_first() {
 /// is forgotten.
 #[test]
 fn the_palette_remembers_recent_commands_between_sessions() {
-    let dir = std::env::temp_dir().join(format!("pyrite-recent-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-recent-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let file = dir.join("commands.json");
     let mut s = Session::new(sample_document());
@@ -2101,7 +2113,7 @@ fn the_vault_picker_opens_a_folder() {
     h.key_press(Key::Enter);
     h.run();
     assert!(h.state().picker.is_none());
-    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").canonicalize().unwrap().as_path()));
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.join("sub").as_path()));
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -2161,7 +2173,7 @@ fn the_vault_picker_offers_the_recent_vaults() {
     h.get_all_by_label(&name).next().unwrap().click();
     h.run();
     assert!(h.state().picker.is_none());
-    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.canonicalize().unwrap().as_path()));
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(dir.as_path()));
     // The left panel's vault switcher: Manage vaults… is the picker.
     h.get_by_label("Switch vault").click();
     h.run();
@@ -2181,7 +2193,7 @@ fn the_vault_picker_offers_the_recent_vaults() {
 /// the screen.
 #[test]
 fn on_a_phone_the_vault_picker_fits_a_long_path() {
-    let base = std::env::temp_dir().join(format!("pyrite-ui-long-path-{}", std::process::id()));
+    let base = temp_root().join(format!("pyrite-ui-long-path-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&base);
     let dir = base.join("d".repeat(60)).join("e".repeat(60)).join("f".repeat(60)).join("Coffre");
     std::fs::create_dir_all(&dir).unwrap();
@@ -2216,7 +2228,7 @@ fn on_a_phone_the_vault_picker_fits_a_long_path() {
 /// and « Remove from list » lie side by side, not stacked as on a phone.
 #[test]
 fn on_a_wide_window_a_recent_vault_is_one_row() {
-    let base = std::env::temp_dir().join(format!("pyrite-ui-wide-row-{}", std::process::id()));
+    let base = temp_root().join(format!("pyrite-ui-wide-row-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&base);
     let dir = base.join("Coffre");
     std::fs::create_dir_all(&dir).unwrap();
@@ -2369,13 +2381,15 @@ fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
     let mut h = harness(s);
     h.run();
     let focus = |h: &egui_kittest::Harness<'_, App>| h.state().session.tab.sel.focus;
-    h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowRight);
+    // Words take Ctrl, or Option on a Mac, where Cmd+arrows go to the ends of the line.
+    let word = if cfg!(target_os = "macos") { Modifiers::ALT } else { Modifiers::COMMAND };
+    h.key_press_modifiers(word, Key::ArrowRight);
     h.run();
     assert_eq!((focus(&h).block, focus(&h).off), (0, 3));
-    h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::ArrowRight);
+    h.key_press_modifiers(word | Modifiers::SHIFT, Key::ArrowRight);
     h.run();
     assert_eq!(h.state().session.selected_text(), " two");
-    h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowLeft);
+    h.key_press_modifiers(word, Key::ArrowLeft);
     h.run();
     assert_eq!((focus(&h).block, focus(&h).off), (0, 4));
     h.key_press_modifiers(Modifiers::COMMAND, Key::ArrowDown);
@@ -2387,12 +2401,12 @@ fn ctrl_keys_move_and_delete_by_word_and_paragraph() {
     assert_eq!(h.state().session.tab.sel.anchor.block, 2);
     h.key_press(Key::ArrowLeft);
     h.run();
-    h.key_press_modifiers(Modifiers::COMMAND, Key::Delete);
+    h.key_press_modifiers(word, Key::Delete);
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext para");
     h.key_press_modifiers(Modifiers::COMMAND, Key::End);
     h.run();
-    h.key_press_modifiers(Modifiers::COMMAND, Key::Backspace);
+    h.key_press_modifiers(word, Key::Backspace);
     h.run();
     assert_eq!(h.state().session.tab.doc.plain_text(), " two three\n\nnext ");
 }
@@ -2569,7 +2583,7 @@ fn the_vault_switcher_says_a_vault_is_temporary() {
 #[test]
 fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     let (dir, mut s) = vault("footer");
-    let other = std::env::temp_dir().join(format!("pyrite-ui-footer-other-{}", std::process::id()));
+    let other = temp_root().join(format!("pyrite-ui-footer-other-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&other);
     std::fs::create_dir_all(&other).unwrap();
     s.recent_vaults = Some(other.join("vaults.json"));
@@ -2591,7 +2605,7 @@ fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     let other_name = other.file_name().unwrap().to_string_lossy().into_owned();
     h.get_by_label(&other_name).click();
     h.run();
-    assert_eq!(h.state().session.vault_root.as_deref(), Some(other.canonicalize().unwrap().as_path()));
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(other.as_path()));
     // The other vault's note is gone with its vault (bug "changer de coffre").
     assert!(h.state().session.tab.path.is_none() && h.state().session.tab_is_empty());
     assert_eq!(h.state().session.tab_count(), 1);
@@ -2668,7 +2682,7 @@ fn the_canvas_adds_a_medium_of_the_vault() {
 /// every frame, forever (40 ms a frame on 20,000 notes). Idle frames change nothing now.
 #[test]
 fn idle_frames_read_nothing_again() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-idle-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-idle-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), "[[B]]").unwrap();
@@ -4038,7 +4052,7 @@ fn no_properties() -> Session {
 }
 
 fn note_with_properties(name: &str, body: &str) -> (std::path::PathBuf, Session) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-props-{name}-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-props-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), format!("---\n{body}\n---\n# Title\nbody\n")).unwrap();
@@ -4179,7 +4193,7 @@ fn a_notes_properties_can_be_hidden_or_shown_as_yaml() {
 
 /// A vault with these notes open in tabs of one pane.
 fn open_tabs(name: &str, notes: &[&str]) -> (std::path::PathBuf, Session) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-tabs-{name}-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-tabs-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     for n in notes {
@@ -4577,7 +4591,7 @@ fn the_selection_is_dragged_to_another_line() {
 
 /// A session using a small dictionary of our own, on `text`, the caret at its end.
 fn spelling(name: &str, text: &str) -> (std::path::PathBuf, Harness<'static, App>) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-spell-{name}-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-spell-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("xx.aff"), "SET UTF-8\nTRY abcdefghijklmnopqrstuvwxyz\n").unwrap();
@@ -4994,7 +5008,7 @@ fn the_line_numbers_take_a_margin_and_the_readable_width_lets_go() {
 
 #[test]
 fn back_and_forward_are_keys_and_buttons() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-road-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-road-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), "a").unwrap();
@@ -6733,8 +6747,7 @@ fn a_touch_screen_shows_no_shortcuts() {
     assert_eq!(ids, ["file.new", "bases.new", "canvas.new", "nav.quickSwitcher"]);
     assert!(crate::panes::empty_tab_actions(session, false).iter().any(|(_, key, _)| !key.is_empty()));
     let _ = std::fs::remove_dir_all(&dir);
-    let _ =
-        std::fs::remove_dir_all(std::env::temp_dir().join(format!("pyrite-ui-no-keys-touch-{}", std::process::id())));
+    let _ = std::fs::remove_dir_all(temp_root().join(format!("pyrite-ui-no-keys-touch-{}", std::process::id())));
 }
 
 /// On a touch screen (#32), what a finger touches is at least 44 points across, as phones
@@ -6932,7 +6945,7 @@ fn the_ribbon_shows_the_buttons_kept() {
 /// A canvas showing the note is among its backlinks, by its name; a click opens the board.
 #[test]
 fn a_canvas_is_among_the_backlinks() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-canvas-backlinks-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-canvas-backlinks-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("Target.md"), "the target").unwrap();
@@ -6981,7 +6994,7 @@ fn a_presentation_turns_its_pages_and_ends() {
 /// wikilink does.
 #[test]
 fn a_markdown_link_in_a_property_opens_its_note() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-props-mdlink-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-props-mdlink-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("B.md"), "b").unwrap();
@@ -7053,7 +7066,7 @@ fn a_file_from_outside_opens_through_the_system_dialog() {
     }
     assert!(h.state().session.tab_is_empty(), "cancelled: nothing opened");
     h.state_mut().pick_file = Some(|_| {
-        let file = std::env::temp_dir().join(format!("pyrite-ui-outside-{}.md", std::process::id()));
+        let file = temp_root().join(format!("pyrite-ui-outside-{}.md", std::process::id()));
         std::fs::write(&file, "from elsewhere").unwrap();
         Some(file)
     });
@@ -7240,7 +7253,7 @@ impl crate::sound::Player for FakeFilm {
 /// its pictures show there; another click pauses it. Its tab shows the same.
 #[test]
 fn a_video_in_a_note_plays_on_its_screen() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-video-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-video-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("trip.mp4"), b"....ftyp").unwrap();
@@ -7297,7 +7310,7 @@ impl crate::record::Recorder for FakeRecorder {
 /// and the recording is embedded in the note. Without a recorder, the window says so.
 #[test]
 fn a_recording_shows_in_the_status_bar_and_lands_in_the_note() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-record-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-record-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("Memo.md"), "Memo").unwrap();
@@ -7334,7 +7347,7 @@ fn a_recording_shows_in_the_status_bar_and_lands_in_the_note() {
 /// track moves through it; its tab has the same bar. Without a player, the bar says so.
 #[test]
 fn a_sound_in_a_note_plays_from_its_bar() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-sound-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-sound-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("memo.mp3"), b"ID3").unwrap();
@@ -7405,7 +7418,7 @@ fn picture_server(body: Vec<u8>) -> String {
 /// first; Show them loads it (from a server on this machine); the setting's Never keeps it out.
 #[test]
 fn a_picture_from_the_internet_loads_after_the_banner() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-remote-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-remote-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     let mut png = Vec::new();
@@ -7452,7 +7465,7 @@ fn a_picture_from_the_internet_loads_after_the_banner() {
 /// pin opens its note; the zoom buttons zoom.
 #[test]
 fn a_base_shows_its_notes_on_a_map_and_a_pin_opens_its_note() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-map-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-map-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     for (n, c) in [("Paris", "48.85, 2.35"), ("Tokyo", "35.68, 139.69"), ("Nowhere", "")] {
@@ -7722,7 +7735,7 @@ fn a_new_folder_is_named_in_its_row() {
 #[test]
 fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
     use std::os::unix::fs::PermissionsExt;
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-access-tabs-{}", std::process::id()));
+    let dir = temp_root().join(format!("pyrite-ui-access-tabs-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
@@ -7745,7 +7758,7 @@ fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
             app.logic(&ctx);
             app.ui(ui);
         },
-        App::new(s).touch_screen().own_folders(vec![std::env::temp_dir().join("pyrite-app-own")]),
+        App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]),
     );
     h.state_mut().files_access_granted(false);
     h.run();
@@ -7770,7 +7783,7 @@ fn a_vault_outside_the_apps_folders_asks_for_access_to_all_files() {
             app.logic(&ctx);
             app.ui(ui);
         },
-        App::new(s).touch_screen().own_folders(vec![std::env::temp_dir().join("pyrite-app-own")]),
+        App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]),
     );
     h.run();
     assert!(h.query_by_label("Access to your files").is_none(), "not told yet");
@@ -7959,7 +7972,7 @@ fn a_new_vault_is_created_from_the_picker() {
     h.run();
     h.event(egui::Event::Text("Projets".into()));
     h.run();
-    let made = dir.canonicalize().unwrap().join("Projets");
+    let made = dir.join("Projets");
     h.get_by_label(&format!("Pyrite creates the folder {}.", made.display()));
     h.key_press(Key::Enter);
     h.run();
@@ -8004,7 +8017,7 @@ fn a_phones_new_vault_goes_in_its_device_or_app_storage() {
     h.run();
     h.get_by_label("Create").click();
     h.run();
-    let made = own.canonicalize().unwrap().join("Carnet");
+    let made = own.join("Carnet");
     assert_eq!(h.state().session.vault_root.as_deref(), Some(made.as_path()));
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -8047,7 +8060,7 @@ fn a_links_menu_opens_creates_or_edits_it() {
     h.get_by_label("Create this file").click();
     h.run();
     assert!(dir.join("Missing.md").exists());
-    assert_eq!(h.state().session.tab.path.as_deref(), Some(dir.canonicalize().unwrap().join("Missing.md").as_path()));
+    assert_eq!(h.state().session.tab.path.as_deref(), Some(dir.join("Missing.md").as_path()));
     h.state_mut().run("file.open", json!({"path": "N.md"}));
     h.run();
     secondary(&mut h, 2);

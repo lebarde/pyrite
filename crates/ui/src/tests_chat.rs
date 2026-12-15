@@ -14,7 +14,7 @@ use crate::tests::{click, harness};
 
 /// A window on a vault of one note, whose assistant gives these answers.
 pub(crate) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-chat-{name}-{}", std::process::id()));
+    let dir = crate::tests::temp_root().join(format!("pyrite-ui-chat-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
     std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
@@ -236,7 +236,7 @@ fn another_vault_begins_another_conversation() {
 #[test]
 fn the_first_model_is_set_in_the_settings() {
     let mut s = Session::new(Document::new());
-    s.vault_root = Some(std::env::temp_dir());
+    s.vault_root = Some(crate::tests::temp_root());
     let mut h = harness(s);
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(Script::default())));
     h.state_mut().offered = Some(Box::new(|server, _| {
@@ -424,7 +424,7 @@ fn a_picture_from_the_internet_never_loads_in_the_chat() {
 /// smaller rather than leave the chat's alone on a second row.
 #[test]
 fn the_right_panels_buttons_stay_on_one_row() {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-chat-one-row-{}", std::process::id()));
+    let dir = crate::tests::temp_root().join(format!("pyrite-ui-chat-one-row-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("Note.md"), "A note.").unwrap();

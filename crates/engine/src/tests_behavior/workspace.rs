@@ -442,7 +442,7 @@ fn switching_vaults_keeps_an_unsaved_note_without_a_file() {
     assert!(s.tab.dirty && s.tab.path.is_none());
     let err = s.run("vault.open", &json!({"path": two.to_str().unwrap()})).unwrap_err().to_string();
     assert!(err.contains("discard"), "{err}");
-    assert_eq!(s.vault_root.as_deref(), Some(one.canonicalize().unwrap().as_path()));
+    assert_eq!(s.vault_root.as_deref(), Some(crate::fsys::canonicalize(&one).unwrap().as_path()));
     assert_eq!(s.tab.doc.plain_text(), "draft");
     s.run("vault.open", &json!({"path": two.to_str().unwrap(), "discard": true})).unwrap();
     assert!(s.tab_is_empty());

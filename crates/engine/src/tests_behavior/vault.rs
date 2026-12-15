@@ -229,7 +229,7 @@ fn a_folder_belongs_to_the_nearest_vault_above_it() {
     std::fs::create_dir_all(base.join("vault/a/inner/.pyrite")).unwrap();
     let access = crate::FileAccess::Unrestricted;
     let found = |p: &str| crate::io::enclosing_vault(&access, &base.join(p)).unwrap();
-    let canon = |p: &str| std::fs::canonicalize(base.join(p)).unwrap();
+    let canon = |p: &str| crate::fsys::canonicalize(base.join(p)).unwrap();
     assert_eq!(found("vault"), Some(canon("vault")));
     assert_eq!(found("vault/a/b"), Some(canon("vault")));
     assert_eq!(found("vault/a/inner"), Some(canon("vault/a/inner")));

@@ -42,7 +42,7 @@ const CTRL_SHIFT: Modifiers = Modifiers { shift: true, ..CTRL };
 
 /// A vault of one note.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
-    let dir = std::env::temp_dir().join(format!("pyrite-ui-terminal-{name}-{}", std::process::id()));
+    let dir = crate::tests::temp_root().join(format!("pyrite-ui-terminal-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
@@ -363,13 +363,18 @@ mod shell {
         assert_eq!(h.state().session.tab_count(), 2, "the empty tab became the terminal");
         type_line(&mut h, "echo pyrite$((40+2))");
         wait(&mut h, "the echo", |h| terminal(h).screen().text().iter().any(|l| l.contains("pyrite42")));
-        // Ctrl+C (a Copy event without Shift) interrupts the program running.
+        // Ctrl+C interrupts the program running: a Copy event without Shift elsewhere, a key
+        // press on a Mac, where a Copy event is ⌘C and copies.
         type_line(&mut h, "sleep 30");
         wait(&mut h, "sleep", |h| terminal(h).runs_a_program());
-        h.event(egui::Event::ModifiersChanged(CTRL));
-        h.event(egui::Event::Copy);
-        h.step();
-        h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+        if cfg!(target_os = "macos") {
+            h.key_press_modifiers(Modifiers::CTRL, Key::C);
+        } else {
+            h.event(egui::Event::ModifiersChanged(CTRL));
+            h.event(egui::Event::Copy);
+            h.step();
+            h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+        }
         wait(&mut h, "the interrupt", |h| !terminal(h).runs_a_program());
         let _ = std::fs::remove_dir_all(&dir);
     }

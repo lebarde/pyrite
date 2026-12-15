@@ -124,7 +124,7 @@ fn a_command_comes_before_the_assistant() {
 #[test]
 fn a_question_waits_for_a_model() {
     let mut s = Session::new(Document::new());
-    s.vault_root = Some(std::env::temp_dir());
+    s.vault_root = Some(crate::tests::temp_root());
     let mut h = harness(s);
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(pyrite_harness::testing::Script::default())));
     h.run();

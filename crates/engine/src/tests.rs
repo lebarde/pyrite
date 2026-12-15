@@ -665,7 +665,7 @@ fn the_last_opened_vault_is_reopened() {
 
     let mut next = fresh();
     next.run("vault.openLast", &json!({})).unwrap();
-    assert_eq!(next.vault_root, Some(std::fs::canonicalize(&b).unwrap()));
+    assert_eq!(next.vault_root, Some(crate::fsys::canonicalize(&b).unwrap()));
     let r = next.run("vault.recent", &json!({})).unwrap();
     assert_eq!(r["vaults"].as_array().map(Vec::len), Some(2));
     assert_eq!(r["vaults"][0]["open"], json!(true));
@@ -675,7 +675,7 @@ fn the_last_opened_vault_is_reopened() {
     std::fs::remove_dir_all(&b).unwrap();
     let mut after = fresh();
     after.run("vault.openLast", &json!({})).unwrap();
-    assert_eq!(after.vault_root, Some(std::fs::canonicalize(&a).unwrap()));
+    assert_eq!(after.vault_root, Some(crate::fsys::canonicalize(&a).unwrap()));
     assert_eq!(after.run("vault.forget", &json!({"path": a})).unwrap()["forgotten"], json!(true));
     assert!(a.is_dir());
     let r = after.run("vault.recent", &json!({})).unwrap();

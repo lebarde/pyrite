@@ -540,7 +540,10 @@ mod tests {
         assert_eq!(g.notes().count(), n);
         assert_eq!(g.incoming.len(), n);
         assert_eq!(g.incoming, bulk.incoming);
-        // Both, release: ~3 s; debug builds are ~10× slower. Quadratic took minutes.
-        assert!(elapsed.as_secs() < 30, "indexing {n} notes took {elapsed:?}");
+        // Both, release: ~3 s; debug builds are ~10× slower. Quadratic took minutes. Under QEMU
+        // (the emulated CI job sets `QEMU_LD_PREFIX`) the same code takes over a minute: the
+        // counts above still hold there, the bound is for native runs.
+        let emulated = std::env::var_os("QEMU_LD_PREFIX").is_some();
+        assert!(emulated || elapsed.as_secs() < 30, "indexing {n} notes took {elapsed:?}");
     }
 }

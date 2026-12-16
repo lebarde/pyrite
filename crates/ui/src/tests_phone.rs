@@ -1,14 +1,16 @@
 //! A phone's bars (2026-12-16, as Obsidian's): the editing toolbar shows only over the soft
-//! keyboard, and the navigation bar gives way to it. The keyboard is the window's bottom inset,
+//! keyboard, and the navigation bar gives way to it; a drawer is full width on a phone in
+//! portrait and capped on a wider window. The keyboard is the window's bottom inset,
 //! as the phone's glue gives it (Android's room, iOS's safe area).
 #![cfg(not(target_arch = "wasm32"))]
 
 use egui::Pos2;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
+use serde_json::json;
 
 use crate::App;
-use crate::tests_sheet::{PHONE, phone, tap, vault};
+use crate::tests_sheet::{PHONE, phone, rect_of, tap, vault};
 
 /// The soft keyboard's height in points, in a test (a phone's keyboard in portrait is about this).
 const KEYBOARD: f32 = 300.0;
@@ -40,5 +42,45 @@ fn the_editing_toolbar_shows_only_over_the_keyboard() {
     keyboard_up(&mut h, 0.0);
     assert!(h.query_by_label("Bold").is_none(), "the keyboard went: the toolbar goes");
     assert!(h.query_by_label("Navigate Back").is_some(), "and the navigation bar is back");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A drawer fills a phone held upright, and on a wider window (a phone turned sideways, 900 × 412)
+/// it takes at most 400 points, the note beside it visible; a tap on the note closes it.
+#[test]
+fn a_drawer_fills_a_phone_and_is_capped_on_a_wider_window() {
+    // Portrait: the drawer is as wide as the window.
+    let (dir, s) = vault("drawer-portrait");
+    let mut h = phone(s);
+    h.run();
+    h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
+    h.run();
+    let ctx = h.ctx.clone();
+    let width = crate::frame::drawer_size(&ctx).x;
+    assert_eq!(width, PHONE.0, "a phone in portrait: the drawer is all its width");
+    let _ = std::fs::remove_dir_all(&dir);
+
+    // Landscape: a 900 × 412 window keeps the phone's layout, and its drawer is capped.
+    let (dir, s) = vault("drawer-landscape");
+    let mut h = Harness::builder().with_size(egui::vec2(900.0, 412.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    assert!(h.state().compact, "a phone's layout on a wide window: the shorter side decides");
+    h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
+    h.run();
+    let ctx = h.ctx.clone();
+    let width = crate::frame::drawer_size(&ctx).x;
+    assert_eq!(width, 400.0, "capped at 400 points on a wide window");
+    assert!(rect_of(&h, "Switch vault").left() < 400.0, "the drawer's contents are in it");
+    // The note beside the drawer is visible: a tap there closes the drawer.
+    tap(&mut h, Pos2::new(800.0, 200.0));
+    h.run();
+    assert!(h.query_by_label("Switch vault").is_none(), "a tap on the note closed the drawer");
     let _ = std::fs::remove_dir_all(&dir);
 }

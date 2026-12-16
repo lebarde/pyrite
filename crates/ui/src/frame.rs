@@ -30,9 +30,10 @@ const PANEL_MIN: f32 = 140.0;
 pub(crate) const COMPACT: f32 = 600.0;
 /// Largest side of a picture copied to the clipboard, in pixels.
 const COPIED_SIDE: u32 = 8192;
-/// The widest a drawer opens in a window wider than high (a phone turned sideways), and its
-/// share of a narrower one (the note shows beside it, to be touched to close it).
-const DRAWER: f32 = 320.0;
+/// The widest a drawer opens in a window wider than high (a phone turned sideways, or a split
+/// screen), and its share of such a window's width (Obsidian's 83 % on a phone): the note shows
+/// beside it, dimmed, and a touch on it closes the drawer.
+const DRAWER: f32 = 400.0;
 /// How far the note scrolls in a frame, down or up, before a narrow window's bars hide or
 /// show again, in points (a finger's tremble doesn't).
 const SCROLL_TURN: f32 = 4.0;
@@ -44,12 +45,12 @@ const NOTICE_TIME: f64 = 2.0;
 const STATUS_TIME: f64 = 10.0;
 /// How far under the top of the window a notice shows, in points (under the title).
 const NOTICE_TOP: f32 = 48.0;
-const DRAWER_SHARE: f32 = 0.85;
+const DRAWER_SHARE: f32 = 0.83;
 
 /// A drawer's size, all the height of the room the system leaves: a phone held upright, all
-/// its width (the owner's request, 2026-11-24: long names show); turned sideways, its share of
+/// its width (the owner's request, 2026-11-24: long names show); in a wider window, its share of
 /// the width, up to `DRAWER`.
-fn drawer_size(ctx: &egui::Context) -> egui::Vec2 {
+pub(crate) fn drawer_size(ctx: &egui::Context) -> egui::Vec2 {
     let room = ctx.content_rect();
     let width = if room.height() > room.width() { room.width() } else { (room.width() * DRAWER_SHARE).min(DRAWER) };
     egui::vec2(width, room.height())

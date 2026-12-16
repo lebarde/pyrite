@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | On a phone turned sideways, or in a split window at least 600 points wide, a side drawer takes at most 400 points (83 % of a narrower window) and the note stays visible, dimmed, beside it; a tap on the note closes it; in portrait it is still full width (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the editing toolbar shows only while the keyboard is up for the note, right above it; the navigation bar hides while the keyboard is up, as before (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, a finger that starts on a menu or a sheet and goes down no longer pulls the note down, which opened the command palette: a menu or sheet open over the note takes the touches (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the vault switcher at the foot of the left drawer opens the vaults as a sheet, its rows as tall as a finger touches, the open vault checked, and Manage vaults… last (found testing on the owner's phone) |

@@ -5871,7 +5871,7 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     let drawer = h.ctx.memory(|m| m.area_rect(egui::Id::new(("drawer", true)))).expect("shown");
     assert_eq!(drawer.width(), 400.0);
     let (dir2, s) = vault("drawers-sideways");
-    // Turned sideways, its share of the width, the note beside it.
+    // Turned sideways, at most 400 points, the note beside it.
     let mut h = Harness::builder().with_size(egui::vec2(580.0, 400.0)).build_ui_state(
         |ui, app: &mut App| {
             let ctx = ui.ctx().clone();
@@ -5885,7 +5885,7 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     h.run();
     assert!(h.state().session.workspace.left_sidebar);
     let drawer = h.ctx.memory(|m| m.area_rect(egui::Id::new(("drawer", true)))).expect("shown");
-    assert_eq!(drawer.width(), 320.0);
+    assert_eq!(drawer.width(), 400.0, "capped at 400 points (83 % of 580 is more)");
     // Beside the drawer, at the window's right edge.
     let at = egui::pos2(570.0, 200.0);
     h.hover_at(at);

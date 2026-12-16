@@ -13,6 +13,33 @@ use objc2::{class, msg_send, sel};
 
 use crate::keyboard::{self, View};
 
+/// Take the soft keyboard down before the sheet shows: the window's view resigns, the application
+/// sends the resignation to whatever responder holds the keyboard, and the window ends its editing.
+/// UIKit drops the keyboard a moment later, so the sheet is shown after it (ios.rs).
+pub fn hide_keyboard(view: &View) {
+    let view = view.object();
+    // SAFETY: the same messages as `present`, to the window's view and application.
+    unsafe {
+        let window: *mut AnyObject = msg_send![view, window];
+        let resigned: bool = msg_send![view, resignFirstResponder];
+        let ended: bool = match window.as_ref() {
+            Some(window) => msg_send![window, endEditing: true],
+            None => false,
+        };
+        let app: *mut AnyObject = msg_send![class!(UIApplication), sharedApplication];
+        let sent: bool = match app.as_ref() {
+            Some(app) => {
+                msg_send![app, sendAction: sel!(resignFirstResponder), to: ptr::null_mut::<AnyObject>(), from: ptr::null_mut::<AnyObject>(), forEvent: ptr::null_mut::<AnyObject>()]
+            }
+            None => false,
+        };
+        let still: bool = msg_send![view, isFirstResponder];
+        log::info!(
+            "share sheet: keyboard down (resigned: {resigned}, ended: {ended}, sent: {sent}, still first: {still})"
+        );
+    }
+}
+
 /// Show the share sheet with `text` as its item (the apps that take text offer themselves).
 pub fn present(view: &View, text: &str) {
     let Ok(text) = CString::new(text) else {
@@ -33,24 +60,6 @@ pub fn present(view: &View, text: &str) {
             log::error!("the share sheet has no view controller to show from");
             return;
         };
-        // The soft keyboard goes down first: a sheet over a keyboard that stays up is hidden
-        // by nothing. The window's text field gives up the keyboard for good in the UI
-        // (ios.rs), so that the next frame doesn't bring it back.
-        let resigned: bool = msg_send![view, resignFirstResponder];
-        let ended: bool = msg_send![window, endEditing: true];
-        // The responder that holds the keyboard may not be the window's view: UIKit's application
-        // sends the resignation to the first responder wherever it is.
-        let app: *mut AnyObject = msg_send![class!(UIApplication), sharedApplication];
-        let sent: bool = match app.as_ref() {
-            Some(app) => {
-                msg_send![app, sendAction: sel!(resignFirstResponder), to: ptr::null_mut::<AnyObject>(), from: ptr::null_mut::<AnyObject>(), forEvent: ptr::null_mut::<AnyObject>()]
-            }
-            None => false,
-        };
-        let still: bool = msg_send![view, isFirstResponder];
-        log::info!(
-            "share sheet: keyboard down (resigned: {resigned}, ended: {ended}, sent: {sent}, still first: {still})"
-        );
         let body = keyboard::ns_string(&text);
         let items: *mut AnyObject = msg_send![class!(NSArray), arrayWithObject: body];
         let made: *mut AnyObject = msg_send![class!(UIActivityViewController), alloc];

@@ -70,7 +70,7 @@ pub fn run() {
                     }
                 });
             }
-            Ok(Box::new(Phone { app, selftest, safe_area: None, view: None, returns: false }))
+            Ok(Box::new(Phone { app, selftest, safe_area: None, view: None, returns: false, sharing: None }))
         }),
     );
     if let Err(e) = result {
@@ -144,7 +144,12 @@ struct Phone {
     view: Option<View>,
     /// Whether winit's `insertText:` is replaced (Return is taken from the keyboard).
     returns: bool,
+    /// A share sheet waiting for the keyboard to be gone: when it shows, and the note's text.
+    sharing: Option<(std::time::Instant, String)>,
 }
+
+/// The share sheet waits this long after the keyboard goes down (UIKit drops it a moment later).
+const SHARE_DELAY: std::time::Duration = std::time::Duration::from_millis(600);
 
 /// The self-test starts this many seconds after the launch: after the CI's first screenshot.
 const SELFTEST_START: f64 = 45.0;
@@ -297,7 +302,9 @@ impl eframe::App for Phone {
         if let Some(note) = self.app.take_share_request() {
             match &self.view {
                 Some(view) => {
-                    share::present(view, &note.text);
+                    share::hide_keyboard(view);
+                    self.sharing = Some((std::time::Instant::now() + SHARE_DELAY, note.text));
+                    ui.ctx().request_repaint_after(SHARE_DELAY);
                     // The note's field gives up its focus, so it asks for no keyboard next frame
                     // (a touch of the note asks for it again, as after the system's Back).
                     ui.ctx().memory_mut(|m| {
@@ -305,10 +312,15 @@ impl eframe::App for Phone {
                             m.surrender_focus(id);
                         }
                     });
-                    ui.ctx().request_repaint();
                 }
                 None => log::error!("the share sheet has no window"),
             }
+        }
+        if let (Some((due, text)), Some(view)) = (&self.sharing, &self.view)
+            && std::time::Instant::now() >= *due
+        {
+            share::present(view, text);
+            self.sharing = None;
         }
     }
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {

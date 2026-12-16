@@ -553,6 +553,11 @@ pub const ICONS: &[(&str, &str)] = &[
     // A callout's fold: open (down) or folded (right).
     // A menu: three lines.
     ("menu", "M4 6h16 M4 12h16 M4 18h16"),
+    // Three dots, down: a note's menu (a phone's ⋮). Each dot is a circle of two arcs.
+    (
+        "more",
+        "M10.5 5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M10.5 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
+    ),
     ("chevron-down", "M6 9l6 6 6-6"),
     ("chevron-right", "M9 6l6 6-6 6"),
     ("chevron-left", "M15 6l-6 6 6 6"),

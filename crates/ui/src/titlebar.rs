@@ -96,6 +96,23 @@ impl App {
         self.ribbon_width() + 6.0 + Self::icon_side(height) + 4.0
     }
 
+    /// The note's ⋮ on a phone: the note's menu, as a sheet (`menu::note_more`).
+    fn note_menu_button(&mut self, ui: &mut egui::Ui, rect: Rect) {
+        let resp = ui.interact(rect, ui.id().with("note-menu"), Sense::click());
+        self.title_taken.push(rect);
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Open the menu")));
+        let state = look::button_state(&resp, true);
+        let style = self.look.style_of(resp.id, &[TITLEBAR, Node::new("button").state(state)]);
+        look::paint_box(ui.painter(), rect, &style);
+        let glyph = Rect::from_center_size(rect.center(), Vec2::splat(rect.width() / 2.0));
+        icons::paint_styled("more", ui.painter(), glyph, &style);
+        let (session, look) = (&self.session, &mut self.look);
+        let chosen = crate::menu::show(egui::Popup::menu(&resp), |ui| crate::menu::note_more(ui, look, session));
+        if let Some((id, params)) = chosen.flatten() {
+            self.run(id, params);
+        }
+    }
+
     /// One of the title bar's buttons at `rect`: the command's icon (or `icon`), its label and
     /// shortcut as a tooltip. Whether it was clicked and can run.
     fn title_button(
@@ -212,6 +229,12 @@ impl App {
         // Turned, the rest goes from the left of the window's buttons.
         if rtl {
             x = v.right();
+        }
+        // On a phone, the note's menu is at the very end, as Obsidian's (⋮).
+        if self.compact {
+            x -= b + 4.0;
+            let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
+            self.note_menu_button(ui, r);
         }
         let right_open = self.session.workspace.right_sidebar;
         x -= b + 4.0;

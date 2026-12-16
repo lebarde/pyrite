@@ -11,6 +11,7 @@ use egui::{Align2, Id, Sense, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::style::{Node, State};
 use pyrite_i18n::tr;
+use serde_json::json;
 
 use crate::look::{Look, color, paint_box, tint};
 use crate::sheet;
@@ -336,6 +337,39 @@ pub fn show<R>(popup: egui::Popup<'_>, content: impl FnOnce(&mut egui::Ui) -> R)
 
 /// A command a menu chose, with its parameters.
 type Chosen = Option<(&'static str, serde_json::Value)>;
+
+/// A note's menu on a phone (the ⋮ of the title bar), as Obsidian's sheet: its commands in cards,
+/// as the computer's tab and note menus name them: the tab's close; the backlinks and the views;
+/// the note's own commands. The command chosen, with its parameters.
+pub fn note_more(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Chosen {
+    let groups: [&[&'static str]; 3] = [
+        &["workspace.closeTab"],
+        &["workspace.showBacklinks", "workspace.togglePreviewMode", "workspace.toggleSourceMode"],
+        &[
+            "workspace.togglePin",
+            "file.rename",
+            "vault.moveFile",
+            "bookmark.toggleFile",
+            "file.merge",
+            "workspace.showProperties",
+            "file.exportPdf",
+        ],
+    ];
+    let mut chosen: Chosen = None;
+    for (g, group) in groups.iter().enumerate() {
+        if g > 0 {
+            ui.add_space(sheet::INSET);
+        }
+        sheet::card(ui, |ui| {
+            for &id in group.iter() {
+                if command(ui, look, s, id, None) {
+                    chosen = Some((id, json!({})));
+                }
+            }
+        });
+    }
+    chosen
+}
 
 /// A row per command of `list` (its id and label), none of them with parameters: the one
 /// clicked goes to `chosen`.

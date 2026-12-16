@@ -147,3 +147,19 @@ fn a_swipe_down_on_the_grip_closes_the_sheet() {
     assert!(h.query_by_label("Open Command Palette").is_none(), "the swipe closed the sheet");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_note_menu_is_a_sheet_whose_entries_run_their_commands() {
+    let (dir, s) = vault("more");
+    let mut h = phone(s);
+    h.run();
+    h.get_by_label("Open the menu").click();
+    h.run();
+    let row = rect_of(&h, "Toggle Live Preview/Source Mode");
+    assert!(row.height() >= FINGER, "a row is {} tall", row.height());
+    assert!(rect_of(&h, "Close Active Tab").height() >= FINGER);
+    h.get_all_by_label("Toggle Live Preview/Source Mode").last().unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.appearance.mode, pyrite_engine::render::Mode::Source, "the entry ran");
+    let _ = std::fs::remove_dir_all(&dir);
+}

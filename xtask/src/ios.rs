@@ -237,8 +237,9 @@ fn write(to: &Path, bytes: &[u8]) -> Result<(), String> {
 mod tests {
     use super::*;
 
+    /// The template as the repository holds it: a Windows checkout may give it CRLF lines.
     fn template() -> String {
-        std::fs::read_to_string(crate::root().join("packaging/ios/Info.plist")).unwrap()
+        std::fs::read_to_string(crate::root().join("packaging/ios/Info.plist")).unwrap().replace("\r\n", "\n")
     }
 
     #[test]

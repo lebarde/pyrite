@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Under a terminal tab the status bar no longer shows the note's word count and view (« 0 mots · Aperçu en direct »): it shows nothing there, as a terminal has no text to count (found testing on the owner's phone) |
 | 2026-12-15 | On a phone, Back closes the settings at once when a search is typed in them, instead of clearing the search first, and a section's page still goes back to the list first; the commands close at once whatever is typed (found testing on the owner's phone) |
 | 2026-12-15 | Android: the soft keyboard takes its capitals from the words before the caret, so the first letter typed after « lien » in a sentence is no longer a capital, and one after a full stop still is (found testing on the owner's phone) |
 | 2026-12-16 | iOS and iPadOS app (simulator builds; App Store later): Pyrite runs on an iPhone and an iPad, as the computer's window laid out for each (the narrow one on the iPhone, the wide one on the iPad), with the vault in the app's own Documents folder, visible in Files, the soft keyboard with Return and Backspace, the safe area, the save when leaving, and the share sheet for a note's text; checked in the simulators by GitHub's CI, with screenshots kept as artifacts ([ios.md](docs/ios.md)) |

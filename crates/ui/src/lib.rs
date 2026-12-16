@@ -570,10 +570,13 @@ impl App {
     pub(crate) fn status_parts(&self) -> Vec<String> {
         let mut parts = Vec::new();
         let tab = &self.session.tab;
+        // A terminal's text is the shell's: the word count and the view of a note underneath don't
+        // belong to it.
         if tab.graph_view.is_none()
             && tab.canvas.is_none()
             && tab.base.is_none()
             && tab.media.is_none()
+            && tab.terminal.is_none()
             && !self.shows_empty_tab()
         {
             // A keymap's mode, and the keys of a command typed only in part (`d2`).

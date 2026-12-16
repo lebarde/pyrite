@@ -213,6 +213,22 @@ fn the_terminal_settings_are_drawn() {
 }
 
 /// What the window asks of the system's keyboard at the last frame: none, or its purpose.
+/// A terminal tab's status bar shows no word count and no view: those are the note's, under
+/// another tab (the owner's phone, 2026-12-16: « 0 mots · Aperçu en direct » under a terminal).
+#[test]
+fn a_terminal_tab_shows_no_word_count_or_view() {
+    let (dir, mut h) = offline("status-bar");
+    assert!(h.state().status_parts().is_empty(), "{:?}", h.state().status_parts());
+    h.state_mut().run("file.open", json!({"path": "A.md", "newTab": true}));
+    h.run();
+    assert!(h.state().status_parts().contains(&"Live Preview".to_string()), "a note shows its view");
+    h.state_mut().run("workspace.prevTab", json!({}));
+    h.run();
+    assert!(h.state().session.tab.terminal.is_some(), "back on the terminal");
+    assert!(h.state().status_parts().is_empty(), "{:?}", h.state().status_parts());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 fn keyboard_purpose(h: &Harness<'static, App>) -> Option<egui::IMEPurpose> {
     h.output().platform_output.ime.as_ref().map(|i| i.purpose)
 }

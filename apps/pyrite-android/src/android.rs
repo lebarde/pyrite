@@ -235,6 +235,11 @@ impl eframe::App for Mobile {
         }
         // Back from elsewhere (Android's setting for the access to all files, perhaps).
         if !self.focused && focused {
+            // Android may show the keyboard by itself as the window gets the focus back, after
+            // the note let it go (pyrite_ui releases it then): the next frame tells the system
+            // again what the note wants, hidden until it is touched (owner's request,
+            // 2026-12-17; the manifest's `stateAlwaysHidden` asks the same of Android).
+            self.keyboard = None;
             self.app.files_access_granted(crate::java::all_files_access(&self.activity));
             // The owner may have turned a keyboard for terminals on, or picked another, meanwhile.
             self.app.keyboard_for_terminals(crate::java::terminal_keyboard(&self.activity));

@@ -1,10 +1,11 @@
 //! A phone's bars (2026-12-16, as Obsidian's): the editing toolbar shows only over the soft
-//! keyboard, and the navigation bar gives way to it; a drawer is full width on a phone in
+//! keyboard, and the navigation bar gives way to it; a pull down on the note's top opens the
+//! command palette over the keyboard; a drawer is full width on a phone in
 //! portrait and capped on a wider window. The keyboard is the window's bottom inset,
 //! as the phone's glue gives it (Android's room, iOS's safe area).
 #![cfg(not(target_arch = "wasm32"))]
 
-use egui::Pos2;
+use egui::{Pos2, Rect};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 use serde_json::json;
@@ -21,6 +22,25 @@ fn keyboard_up(h: &mut Harness<'static, App>, height: f32) {
     h.input_mut().safe_area_insets =
         Some(egui::SafeAreaInsets(egui::epaint::MarginF32 { bottom: height, ..Default::default() }));
     h.state_mut().soft_keyboard_shown(height > 0.0);
+    h.run();
+}
+
+/// A finger pulled down from `from` by `down` points, released: the touches a touch screen sends.
+fn pull_down(h: &mut Harness<'static, App>, from: Pos2, down: f32) {
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(0),
+        id: egui::TouchId(7),
+        phase,
+        pos,
+        force: None,
+    };
+    h.event(touch(egui::TouchPhase::Start, from));
+    h.run();
+    for step in 1..=8 {
+        h.event(touch(egui::TouchPhase::Move, from + egui::vec2(0.0, down * step as f32 / 8.0)));
+        h.run();
+    }
+    h.event(touch(egui::TouchPhase::End, from + egui::vec2(0.0, down)));
     h.run();
 }
 
@@ -82,5 +102,28 @@ fn a_drawer_fills_a_phone_and_is_capped_on_a_wider_window() {
     tap(&mut h, Pos2::new(800.0, 200.0));
     h.run();
     assert!(h.query_by_label("Switch vault").is_none(), "a tap on the note closed the drawer");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A pull down on the note at its top runs the quick action, the command palette, whose field
+/// stays above the keyboard.
+#[test]
+fn a_pull_down_on_the_note_opens_the_palette_above_the_keyboard() {
+    let (dir, s) = vault("pull-palette");
+    let mut h = phone(s);
+    h.run();
+    tap(&mut h, Pos2::new(200.0, 300.0));
+    h.run();
+    keyboard_up(&mut h, KEYBOARD);
+    pull_down(&mut h, Pos2::new(200.0, 300.0), 120.0);
+    assert!(h.state().palette.is_some(), "the pull down opened the palette");
+    // The palette's field: the text input at the foot of the window (its hint is no label).
+    let field: Rect = h
+        .get_all_by_role(egui::accesskit::Role::TextInput)
+        .map(|n| n.rect())
+        .max_by(|a, b| a.top().total_cmp(&b.top()))
+        .expect("the palette's field");
+    let room = PHONE.1 - KEYBOARD;
+    assert!(field.bottom() <= room && field.bottom() > room - 60.0, "the field sits above the keyboard: {field:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }

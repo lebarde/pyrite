@@ -1,6 +1,6 @@
 # Behaviour parity with Obsidian
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-15 · **Change:** minor (Confirm file deletion asks from the palette, the keys and the menus, with « Don't ask again » in its dialog; the fold arrows in the margin; Export to PDF's dialog) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-16 · **Change:** minor (On a phone: the sheets of ☰, ⋮ and the vault switcher; the editing toolbar only over the keyboard; a drawer at most 400 points on a wide window; Confirm file deletion asks from the palette, the keys and the menus, with « Don't ask again » in its dialog; the fold arrows in the margin; Export to PDF's dialog) · **Target:** Obsidian 1.15.1
 
 What Obsidian does, observed black-box (the same input given to Obsidian and to Pyrite, results read back; the target is 1.15.1 since 2026-11-20: the rows marked *(1.15.1)* were observed on it, the others on 1.8.10) and pinned by tests in `crates/engine/src/tests_behavior/` (one file per theme). When behaviour changes, change it here and in the tests together. A row without a test is a wish, not parity.
 
@@ -169,6 +169,18 @@ What Obsidian does, observed black-box (the same input given to Obsidian and to 
 | Show all file types (Settings › Files and links) | off: the explorer lists only notes, canvases, the text formats Pyrite opens, pictures and the media a canvas holds | `only_the_known_types_when_all_types_are_off` |
 | Override config folder (Settings › Files and links) | this device reads and writes the vault's settings in another folder at its root, named with a leading dot (`.pyrite-laptop`), instead of `.pyrite`; the choice is the device's (the user's cache folder), not the vault's; the settings are read again from the new folder, nothing is copied; empty: `.pyrite` again | `another_settings_folder_for_this_device` |
 | Rebuild Vault Cache (Settings › Files and links) | every note read again from its file: links, tags, headings | `the_cache_is_rebuilt_from_the_files` |
+
+## On a phone
+
+The narrow window of a touch screen (a phone, or a window under 600 points on its shorter side), as Obsidian 1.15.1 shows it on Android. Pinned by `crates/ui/src/tests_sheet.rs` and `tests_phone.rs`.
+
+| Input | Obsidian 1.15.1's result | Test |
+|---|---|---|
+| ☰, the note's ⋮ and the vault switcher | each opens as a sheet risen from the foot of the window: a grip at its top (a swipe down closes it), the window dimmed (a tap there, or Back, closes it), rows as tall as a finger (48 dp); an entry runs its command | `the_ribbon_menu_rises_as_a_sheet_of_finger_sized_rows`, `the_note_menu_is_a_sheet_whose_entries_run_their_commands`, `the_vault_switcher_is_a_sheet_and_picking_a_vault_opens_it` (crates/ui) |
+| The editing toolbar (undo, redo, `[[ ]]`, B, I, S…) | shows only while the soft keyboard is up for the note, right above it; with no keyboard it is hidden. Reading view has none | `the_editing_toolbar_shows_only_over_the_keyboard` (crates/ui) |
+| The navigation bar (‹ ›, quick switcher, new tab, tabs, ☰) | hidden while the keyboard is up, back when it goes | `the_editing_toolbar_shows_only_over_the_keyboard` (crates/ui) |
+| A pull down on the note at its top (the note scrolled to its top) | runs the quick action, the command palette: its field at the foot of the window, above the keyboard, the rows going up from it; scrolled, the pull just scrolls; a finger on a menu or sheet over the note does not pull | `a_pull_down_on_the_note_opens_the_palette_above_the_keyboard` (crates/ui, tests_phone.rs); the sheet case: `a_finger_on_the_sheet_does_not_pull_the_note_down` (tests_sheet.rs) |
+| A drawer on a wide phone window (turned sideways, or a split window at least 600 points wide) | at most 400 points (83 % of a narrower window); the note stays visible, dimmed, beside it; a tap on the note closes it. In portrait, the full width | `a_drawer_fills_a_phone_and_is_capped_on_a_wider_window` (crates/ui) |
 
 ## Keymaps (Vim)
 

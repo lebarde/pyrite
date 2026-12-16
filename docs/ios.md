@@ -1,6 +1,6 @@
 # Pyrite on iOS and iPadOS
 
-> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** I5, the wrap-up: the README's platforms row, this state, the CHANGELOG; the share sheet asks the keyboard down first (done on the iPad; on the iPhone simulator it stays up), and the CI hides the keyboard's first-use tip · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** an unsigned `.ipa` for a device, built by `cargo xtask ios --device` and attached to each release, with « Installing on your own iPhone or iPad » (no paid Apple account for now) · **Target:** Obsidian 1.15.1
 
 Pyrite's iPhone and iPad app is the same window as on a computer and on Android: the same Rust, `pyrite-ui` over `pyrite-engine`, started by winit inside UIKit. No Swift, no Xcode project: `cargo xtask ios` builds the program and puts the `.app` bundle together, as `cargo xtask android` does the APK. Apple builds only on a Mac, so the app is built and tried by GitHub's macOS machines ([ios.yml](../.github/workflows/ios.yml)), in the iOS simulator.
 
@@ -9,9 +9,26 @@ Pyrite's iPhone and iPad app is the same window as on a computer and on Android:
 | Decision | What was chosen |
 |---|---|
 | Where it is checked | GitHub's macOS CI, in the simulator: each push to the branch `ios` builds the app, starts it in an iPhone and an iPad simulator, and keeps screenshots and the log |
-| Distribution | later: the simulator first; the Apple Developer account (99 $ a year), TestFlight and the App Store are decided afterwards |
+| Distribution | no paid Apple account for now (2026-12-16): each release holds the unsigned `pyrite-X.Y.Z-ios.ipa`, which people sign and install themselves with a free Apple ID (below); the Apple Developer account (99 $ a year), TestFlight and the App Store are decided afterwards |
 | Identifier | `fr.garamond.pyrite`, as on Android and macOS |
 | Devices | iPhone (portrait first, as Android) and iPad (the computer's layout, with touch) |
+
+## Installing on your own iPhone or iPad
+
+Pyrite is not signed by an Apple developer account, so it is not on TestFlight or the App Store. A tinkerer can still install it: the release's `.ipa` is signed with the tinkerer's own free Apple ID by a sideloading tool, on their own phone. This is unofficial and at your own risk: Apple does not check the app, and the tools re-sign it on your computer or phone.
+
+1. **Get the `.ipa`.** From the [release's page](https://github.com/lebarde/pyrite/releases), the file `pyrite-X.Y.Z-ios.ipa`. Or, for a build not yet released, from the artifacts of an iOS or Release run in GitHub's Actions (`ios-device-ipa`, kept 30 days).
+2. **Pick a tool.** [Sideloadly](https://sideloadly.io) (Windows or macOS, over USB): it signs and installs in one step. [AltStore](https://altstore.io) (AltServer on a computer, then the AltStore app on the phone, refreshing over Wi-Fi). [SideStore](https://sidestore.io) (on the phone itself, after a first setup with a computer).
+3. **Sign and install.** Sign in with your free Apple ID in the tool, choose the `.ipa`, and let it install Pyrite on the phone. Your phone must run iOS 16 or iPadOS 16 or later (`MinimumOSVersion` 16.0).
+4. **Turn on Developer Mode** (iOS 16 and later): Settings › Privacy & Security › Developer Mode, then restart. Then, if the phone asks, trust your Apple ID's developer app in Settings › General › VPN & Device Management.
+5. **Open Pyrite.** Its vault is in the app's own folder, shown in Files under « On My iPhone › Pyrite ».
+
+The limits of a free Apple ID:
+
+- **The signature lasts 7 days.** After that Pyrite won't open until the tool signs it again (AltStore and SideStore refresh it over the network; with Sideloadly, sign it again from the computer).
+- **Three sideloaded apps at a time** per free Apple ID.
+- **Deleting Pyrite deletes its vault** on the phone. Export your notes first (the vault is in Files, « On My iPhone › Pyrite »), or keep a copy on your computer.
+- Each new release is a new `.ipa`: install it over the old one with the same tool; the vault stays.
 
 ## Scope of the first version
 
@@ -28,8 +45,9 @@ apps/pyrite-ios/            the app: a binary for iOS, nothing on other systems
   src/ios.rs                the window's wrapper: eframe::App over pyrite_ui::App (as android.rs),
                             the keyboard, the safe area, save on suspend
 packaging/ios/Info.plist    the bundle's description ({{VERSION}}, {{BUNDLE_ID}} filled in)
-xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--release] [--out DIR]`: build, icons, bundle
-.github/workflows/ios.yml   macOS: build for the simulator, run, screenshots, log, tests
+xtask/src/ios.rs            `cargo xtask ios [--sim] [--device] [--release] [--out DIR]`: build, icons, bundle; `--device` also packs the unsigned `.ipa`
+.github/workflows/ios.yml   macOS: build for the simulator, run, screenshots, log, tests; and the device `.ipa` as an artifact
+.github/workflows/release.yml  the `.ipa` of each release, on macOS, attached to the release
 ```
 
 - **Rendering:** eframe's `wgpu` backend (Metal). The `glow` backend Pyrite uses elsewhere needs OpenGL through glutin, which has no iOS. Nothing in `pyrite-ui` draws with OpenGL itself.
@@ -94,12 +112,13 @@ Each step is done by a subagent, checked by the CI's simulator run, then the nex
 
 ## State
 
-The plan's steps I1 to I5 are done, checked in the iPhone simulator by GitHub's CI (run 49694571038 is green on both the iPhone and the iPad). What works in the simulators: the app starts and keeps its vault in Documents (made with its first note), Files shows it; the narrow layout on an iPhone and the wide one on an iPad; the soft keyboard comes up on a touch of the note, with Return, Backspace and the mobile toolbar over it; the self-test types into the note and the CI reads the file; saving when the app leaves the screen; `file.share` shows the share sheet, the window resigning the keyboard and the note giving up its keyboard request first (the keyboard goes on the iPad); the terminal is off; the network permission texts are in Info.plist. The screenshots of each run are kept as artifacts for 30 days.
+The plan's steps I1 to I5 are done, checked in the iPhone simulator by GitHub's CI (run 49694571038 is green on both the iPhone and the iPad). Each release (and each run of the iOS workflow) also builds the unsigned `pyrite-X.Y.Z-ios.ipa` for a device, for sideloading. What works in the simulators: the app starts and keeps its vault in Documents (made with its first note), Files shows it; the narrow layout on an iPhone and the wide one on an iPad; the soft keyboard comes up on a touch of the note, with Return, Backspace and the mobile toolbar over it; the self-test types into the note and the CI reads the file; saving when the app leaves the screen; `file.share` shows the share sheet, the window resigning the keyboard and the note giving up its keyboard request first (the keyboard goes on the iPad); the terminal is off; the network permission texts are in Info.plist. The screenshots of each run are kept as artifacts for 30 days.
 
 Known gaps:
 
 - No Back gesture, by design: a swipe right over the note already opens the left drawer, so Back stays Android's (`BrowserBack`).
-- No device signing, TestFlight or App Store: the simulator only, for now.
+- No signing for a device by the developer, TestFlight or App Store: no paid Apple account for now. The `.ipa` is unsigned: a sideloading tool signs it with a free Apple ID (« Installing on your own iPhone or iPad »).
+- The `.ipa` has not been installed on a device yet: its check is the CI's (the archive's contents, the description, the executable's mode).
 - The vault lives only in the app's Documents folder: a vault elsewhere (a folder in Files, iCloud Drive) needs security-scoped bookmarks, later.
 - A floating iPad keyboard counts its full height, so the content stays higher than it needs to.
 - A paste that mixes text and line breaks may reach the note in another order than typed (the text goes to winit's method and the Returns are counted, so the order inside one paste is not kept).

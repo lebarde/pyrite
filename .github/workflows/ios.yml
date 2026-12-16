@@ -2,6 +2,9 @@
 # `cargo xtask ios --sim` builds and bundles Pyrite; an iPhone and an iPad simulator start it;
 # each screenshot and the logs are kept as artifacts, and the job fails when the app isn't
 # running (docs/ios.md, the plan's steps I1 and I2).
+# The last job builds the unsigned .ipa for a device (`cargo xtask ios --device`), kept as an
+# artifact: sideloading tools sign it with a free Apple ID (docs/ios.md, « Installing on your own
+# iPhone or iPad »).
 name: iOS
 
 on:
@@ -191,4 +194,26 @@ jobs:
           name: ios-simulator-${{ matrix.family }}
           path: ${{ env.OUT }}/
           if-no-files-found: warn
+          retention-days: 30
+
+  device-ipa:
+    name: unsigned .ipa for a device
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-aarch64-apple-ios
+      - name: Build the .ipa
+        run: cargo xtask ios --device --release
+      - name: Keep the .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-device-ipa
+          path: target/ios/*.ipa
+          if-no-files-found: error
           retention-days: 30

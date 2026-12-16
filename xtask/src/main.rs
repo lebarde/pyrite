@@ -41,7 +41,7 @@ commands:
                     `android --help`
   ios [--sim|--device] [--release] [--out DIR]
                     the iPhone and iPad app (a Mac only): the .app bundle for the simulator
-                    (ad-hoc signed) or a device; `ios --help`
+                    (ad-hoc signed) or a device, and for a device the unsigned .ipa; `ios --help`
   release-notes --version X.Y.Z --repo OWNER/NAME [--previous vA.B.C] [--commits FILE]
                     a release's text on GitHub: packaging/release-notes.md, « What's Changed »
                     (the commits and their authors) and the comparison link; `release-notes --help`

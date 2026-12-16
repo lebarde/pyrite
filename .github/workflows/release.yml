@@ -151,6 +151,26 @@ jobs:
           path: dist/*
           if-no-files-found: error
 
+  ios:
+    name: iPhone and iPad (unsigned .ipa)
+    needs: version
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: release-aarch64-apple-ios
+      # Unsigned: the user's sideloading tool signs it with their own Apple ID (docs/ios.md).
+      - run: cargo xtask ios --device --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-device-ipa
+          path: target/ios/*.ipa
+          if-no-files-found: error
+
   web:
     name: web app and sources
     needs: version
@@ -181,7 +201,7 @@ jobs:
 
   publish:
     name: release
-    needs: [version, linux, freebsd, windows, macos, web]
+    needs: [version, linux, freebsd, windows, macos, ios, web]
     runs-on: ubuntu-latest
     permissions:
       contents: write

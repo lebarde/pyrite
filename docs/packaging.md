@@ -1,6 +1,6 @@
 # Packaging and releases
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-15 · **Change:** minor (a pushed tag publishes the release, with its changes and contributors) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-16 · **Change:** the iPhone and iPad app's unsigned `-ios.ipa`, for sideloading with a free Apple ID (a pushed tag publishes the release, with its changes and contributors) · **Target:** Obsidian 1.8.10
 
 How Pyrite becomes files people install (#10, the owner's list of
 2026-11-04). One command makes every
@@ -25,6 +25,7 @@ CI** (the workspace's tests pass on that system, on a real machine or under QEMU
 | FreeBSD | x86_64 | `.tar.gz` | GitHub, a FreeBSD 14.3 virtual machine | tests in CI |
 | Windows | x86_64, aarch64, i686 | `.zip` (portable), `-setup.exe` (installer) | GitHub, Windows (ARM for aarch64) | tests in CI; the installer tried under Wine; the window not yet by hand |
 | macOS | Apple Silicon and Intel, one app | `.dmg` | GitHub, macOS | tests in CI; **not supported in this version**: nobody has run it |
+| iOS and iPadOS | arm64 (iPhone, iPad) | `-ios.ipa` (unsigned, for sideloading) | GitHub, macOS | builds in CI; **not signed**: the user signs it with a free Apple ID ([ios.md](ios.md)); not yet installed on a device |
 | Web | wasm32 | `-web.zip` (files to host) | GitHub | run in Chromium (2026-11-06) |
 | Sources | — | `-src.tar.gz`, `-src.zip` | GitHub, `git archive` | — |
 
@@ -133,3 +134,4 @@ in the run's artifacts.
   the bundle id is `fr.garamond.pyrite` (the owner's domain, 2026-11-12, as on Android).
 - **Web**: hosting on GitHub Pages.
 - **Android**: its APK has its own command, `cargo xtask android` ([android.md](android.md)).
+- **iOS and iPadOS**: `cargo xtask ios --device --release` builds and packs the `.ipa` (the release workflow's `ios` job); no Apple account signs it ([ios.md](ios.md)).

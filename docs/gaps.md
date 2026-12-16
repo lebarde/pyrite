@@ -1,9 +1,9 @@
 # Where Pyrite falls short of Obsidian 1.15.1
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-14 · **Change:** minor (#33: names sorted as a reader expects; #26: the fold arrows in the margin; #13 done; #27: links to the running window; #26: Vim's search highlighted, its mappings; #31: a PDF's text chosen by dragging; #34: right-to-left in the PDF; stale rows of #29 and #31) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-16 · **Change:** minor (beta reached with 0.8.0; #33: names sorted as a reader expects; #26: the fold arrows in the margin; #13 done; #27: links to the running window; #26: Vim's search highlighted, its mappings; #31: a PDF's text chosen by dragging; #34: right-to-left in the PDF; stale rows of #29 and #31) · **Target:** Obsidian 1.15.1
 
 The work list. One entry per shortfall, ranked by how much it stops an Obsidian user from
-switching (**B** = blocks the next stage: beta now; alpha reached on 2026-11-04). Each says what's missing, the
+switching (**B** = blocks the next stage; alpha reached on 2026-11-04, beta on 2026-12-16 with 0.8.0). Each says what's missing, the
 evidence, who it hurts, an agent wall-clock estimate, and which parity document tracks it.
 Agents: pick from the top, and update this file and the parity doc when a gap closes.
 

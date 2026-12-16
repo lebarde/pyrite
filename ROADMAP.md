@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-15 · **Change:** minor (version 0.7.6) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-16 · **Change:** minor (version 0.8.0, beta) · **Target:** Obsidian 1.15.1
 
-**Stage: alpha** (version 0.7.6, asked for by the owner on 2026-12-15; 0.7.5 and 0.7.4 the same day; 0.7.3 on 2026-12-14, 0.7.2 on 2026-12-12, 0.7.1 the same day; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
+**Stage: beta** (version 0.8.0, the owner's call on 2026-12-16, by platform: beta on Linux and Android; Windows and macOS beta, built and tested by the CI but not yet tried by hand; iOS and iPadOS a preview, checked in the simulator, an unsigned `.ipa` to install yourself. Before: alpha, 0.7.6 on 2026-12-15, 0.7.5 and 0.7.4 the same day; 0.7.3 on 2026-12-14, 0.7.2 on 2026-12-12, 0.7.1 the same day; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
 Pyrite aims for the workflow of Obsidian 1.15.1 (1.8.10 until 2026-11-20), then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -18,9 +18,9 @@ Once the project is ready, the owner starts a new working session from a clean c
 
 Obsidian 1.15.1, the version on the owner's machine, is now the target, observed black-box (its commands first: [inventory](docs/obsidian-inventory.md#observed-in-obsidian-1151-gap-33)). The percentage fell again, on purpose: 88.1 % of 243 features became 73.8 % of 290. Pyrite keeps its own keyboard shortcuts.
 
-## Gate of the next stage (proposal, not confirmed by the owner)
+## The beta gate (confirmed by the owner on 2026-12-16, with 0.8.0)
 
-The next stage is reached when all of these hold, and the owner says so:
+Beta was reached when all of these held, and the owner said so:
 
 - the [alpha gate](CHANGELOG.md#the-alpha-gate-as-passed-on-2026-11-04) still passes;
 - none of the owner's open bugs loses work or stops daily use;

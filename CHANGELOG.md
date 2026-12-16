@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | **Version 0.8.0, beta**, the owner's call: beta on Linux and Android, Windows and macOS built and tested by the CI but not yet tried by hand, iOS and iPadOS a preview (simulator, an unsigned `.ipa` to install yourself). Since 0.7.6: the iPhone and iPad app, the phone made closer to Obsidian (menus as sheets, a ⋮ in the title bar, the editing toolbar only over the keyboard, a vault picker for a finger, a capped drawer on a wide window), the keyboard's capitals from the words before the caret, Back one layer per press, the launcher icon on black, and the CI green on every system |
 | 2026-12-16 | On a touch screen, the command palette's rows show no keyboard shortcuts (Ctrl+Z, Alt+↓…), which are noise without a keyboard; a computer keeps them (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, coming back to Pyrite from the Home screen no longer brings the keyboard up over the note by itself, which hid the editing toolbar under it: the keyboard stays down until the note is touched, as in Obsidian (found testing on the owner's phone) |
 | 2026-12-16 | Android: the launcher icon's crystal stands on black instead of the light theme's off-white, where the grey crystal looked washed out (the owner's Pixel) |

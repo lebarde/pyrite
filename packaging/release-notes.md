@@ -1,4 +1,4 @@
-Pyrite is in **alpha**: keep a copy of your notes. Its sources and everything below are MIT.
+Pyrite is in **beta** (Linux and Android; Windows and macOS not yet tried by hand; iOS a preview): keep a copy of your notes. Its sources and everything below are MIT.
 
 ## Install
 

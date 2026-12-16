@@ -15,7 +15,7 @@
   <img alt="Linux · Android · Web" src="https://img.shields.io/badge/runs%20on-Linux%20%C2%B7%20Android%20%C2%B7%20Web-9c5a0c?style=flat-square">
   <img alt="Windows and macOS: preview builds" src="https://img.shields.io/badge/Windows%20%C2%B7%20macOS-preview%20builds-6b7280?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a3a3a?style=flat-square">
-  <img alt="Status: alpha" src="https://img.shields.io/badge/status-alpha-c9a227?style=flat-square">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-c9a227?style=flat-square">
   <br>
   <img alt="553 commands" src="https://img.shields.io/badge/commands-553-9c5a0c?style=flat-square">
   <img alt="16 kinds of Mermaid diagram" src="https://img.shields.io/badge/Mermaid-16%20kinds%20of%20diagram-9c5a0c?style=flat-square">
@@ -227,7 +227,7 @@ New to the code? [A tour](docs/tour.md) follows a key press from the window to t
 
 ## Status
 
-Pyrite is in **alpha**: its author uses it on real vaults, on a computer and on Android, and it still changes fast. Where it stands and what comes next: [ROADMAP.md](ROADMAP.md); what landed: [CHANGELOG.md](CHANGELOG.md); where it falls short: [docs/gaps.md](docs/gaps.md).
+Pyrite is in **beta** since 0.8.0: its author uses it every day on real vaults, on Linux and on Android. Windows and macOS are built and tested by the CI but not yet tried by hand; iOS and iPadOS are a preview, checked in the simulator, with an `.ipa` to install yourself. Where it stands and what comes next: [ROADMAP.md](ROADMAP.md); what landed: [CHANGELOG.md](CHANGELOG.md); where it falls short: [docs/gaps.md](docs/gaps.md).
 
 ## Licence
 

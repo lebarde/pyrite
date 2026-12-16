@@ -1,6 +1,6 @@
 # Pyrite on iOS and iPadOS
 
-> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** an unsigned `.ipa` for a device, built by `cargo xtask ios --device` and attached to each release, with « Installing on your own iPhone or iPad » (no paid Apple account for now) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** a known gap added for the keyboard's capitals (winit's iOS view sets no autocapitalization, not checked on a device), after the unsigned `.ipa` for a device built by `cargo xtask ios --device` · **Target:** Obsidian 1.15.1
 
 Pyrite's iPhone and iPad app is the same window as on a computer and on Android: the same Rust, `pyrite-ui` over `pyrite-engine`, started by winit inside UIKit. No Swift, no Xcode project: `cargo xtask ios` builds the program and puts the `.app` bundle together, as `cargo xtask android` does the APK. Apple builds only on a Mac, so the app is built and tried by GitHub's macOS machines ([ios.yml](../.github/workflows/ios.yml)), in the iOS simulator.
 
@@ -123,4 +123,5 @@ Known gaps:
 - A floating iPad keyboard counts its full height, so the content stays higher than it needs to.
 - A paste that mixes text and line breaks may reach the note in another order than typed (the text goes to winit's method and the Returns are counted, so the order inside one paste is not kept).
 - On the iPhone simulator the soft keyboard stays up under the share sheet, although the window resigned it (the log says no view is still first responder); on the iPad it goes. To look at on a device.
+- The keyboard's capitals (not checked on a device): winit 0.30.13's view implements only UIKeyInput and an empty UITextInputTraits, so the keyboard can't read the text before the caret (as Android's does, B1) and may capitalize mid-sentence; (a) set the view's autocapitalizationType to none, the user taps Shift for capitals, or (b) leave it as is.
 - The iPad run has been green once (run 49685239241), but it got no macOS runner in earlier attempts.

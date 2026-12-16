@@ -163,3 +163,32 @@ fn the_note_menu_is_a_sheet_whose_entries_run_their_commands() {
     assert_eq!(h.state().session.appearance.mode, pyrite_engine::render::Mode::Source, "the entry ran");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn the_vault_switcher_is_a_sheet_and_picking_a_vault_opens_it() {
+    let (dir, mut s) = vault("switch");
+    let other = crate::tests::temp_root().join(format!("pyrite-ui-sheet-other-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&other);
+    std::fs::create_dir_all(&other).unwrap();
+    std::fs::write(other.join("B.md"), "# B\n").unwrap();
+    s.recent_vaults = Some(other.with_extension("json"));
+    s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    let mut h = phone(s);
+    h.run();
+    h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
+    h.run();
+    h.get_by_label("Switch vault").click();
+    h.run();
+    let other_name = other.file_name().unwrap().to_string_lossy().into_owned();
+    let row = rect_of(&h, &other_name);
+    assert!(row.height() >= FINGER, "a vault's row is {} tall", row.height());
+    let manage = rect_of(&h, "Manage vaults…");
+    assert!(manage.height() >= FINGER && manage.top() > row.top(), "Manage vaults… is the last row");
+    h.get_all_by_label(&other_name).last().unwrap().click();
+    h.run();
+    assert_eq!(h.state().session.vault_root.as_deref(), Some(other.as_path()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let _ = std::fs::remove_dir_all(&other);
+    let _ = std::fs::remove_file(other.with_extension("json"));
+}

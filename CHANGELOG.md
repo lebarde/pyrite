@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | On a phone, the vault switcher at the foot of the left drawer opens the vaults as a sheet, its rows as tall as a finger touches, the open vault checked, and Manage vaults… last (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the title bar has a ⋮ at its end (after the reading view and the right drawer's button, each as tall as a finger touches) that opens the note's menu as a sheet: Close; the backlinks, Reading view and Source; then Pin, Rename, Move, Bookmark, Merge, Properties and Export to PDF, the entries the computer's menus give, in cards as Obsidian's (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the ☰ menu and the other menus of a narrow window rise from the foot of the window as a sheet, as Obsidian's: a grip at its top (a swipe down closes it), the window dimmed behind it (a tap there, or Back, closes it), and rows as tall as a finger touches, 48 dp (found testing on the owner's phone) |
 | 2026-12-16 | Under a terminal tab the status bar no longer shows the note's word count and view (« 0 mots · Aperçu en direct »): it shows nothing there, as a terminal has no text to count (found testing on the owner's phone) |

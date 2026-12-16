@@ -391,7 +391,11 @@ impl App {
             let sp = ui.spacing_mut();
             sp.interact_size.y = side;
             sp.button_padding.y = ((side - text_h) / 2.0).max(sp.button_padding.y);
-            let combo = egui::ComboBox::from_id_salt("vault-switcher")
+            let hint = if temporary { tr("A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes.") } else { tr("Switch vault") };
+            let combo = if self.compact {
+                self.vault_sheet(ui, room, side, &shown, &vaults, &mut ask)
+            } else {
+                egui::ComboBox::from_id_salt("vault-switcher")
                 .selected_text(current)
                 .width(room)
                 .show_ui(ui, |ui| {
@@ -420,7 +424,8 @@ impl App {
                     }
                 })
                 .response
-                .on_hover_text(if temporary { tr("A temporary vault: Pyrite writes nothing in this folder but the notes you edit, and forgets its settings, tabs and bookmarks when it closes.") } else { tr("Switch vault") });
+            }
+            .on_hover_text(hint);
             // Read aloud: what it does, and the vault open (temporary or not).
             combo.widget_info(|| {
                 let mut info = egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, tr("Switch vault"));
@@ -443,6 +448,56 @@ impl App {
             Some(Footer::ManageVaults) => self.browse(None),
             None => {}
         }
+    }
+
+    /// The vault switcher on a phone: a button that opens the vaults as a sheet, the open one
+    /// checked, Manage vaults… last, every row as tall as a finger touches (`menu::item`).
+    fn vault_sheet(
+        &mut self,
+        ui: &mut egui::Ui,
+        width: f32,
+        side: f32,
+        shown: &str,
+        vaults: &[Value],
+        ask: &mut Option<Footer>,
+    ) -> egui::Response {
+        let resp = ui.add_sized([width, side], egui::Button::new(shown));
+        // The arrow of a drop-down, at the button's end.
+        let arrow =
+            Rect::from_center_size(pos2(resp.rect.right() - side / 2.0, resp.rect.center().y), Vec2::splat(side / 3.0));
+        crate::icons::paint("chevron-down", ui.painter(), arrow, ui.visuals().text_color());
+        resp.widget_info(|| {
+            let mut info = egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("Switch vault"));
+            info.current_text_value = Some(shown.to_string());
+            info
+        });
+        crate::menu::show(egui::Popup::menu(&resp), |ui| {
+            let open = vaults.iter().filter(|v| *at(v, "open") == json!(true));
+            let others = vaults.iter().filter(|v| *at(v, "open") != json!(true));
+            for v in open.chain(others) {
+                let (Some(path), name) = (at(v, "path").as_str(), at(v, "name").as_str().unwrap_or("")) else {
+                    continue;
+                };
+                let exists = *at(v, "exists") == json!(true);
+                let is_open = *at(v, "open") == json!(true);
+                let icon = if is_open { "check" } else { "" };
+                let row = crate::menu::item(ui, &mut self.look, icon, name, "", &[], exists);
+                if row.on_hover_text(path).clicked() {
+                    if !is_open {
+                        *ask = Some(Footer::Run("vault.open", json!({"path": path})));
+                    }
+                    ui.close();
+                }
+            }
+            if !vaults.is_empty() {
+                ui.separator();
+            }
+            if crate::menu::item(ui, &mut self.look, "", tr("Manage vaults…"), "", &[], true).clicked() {
+                *ask = Some(Footer::ManageVaults);
+                ui.close();
+            }
+        });
+        resp
     }
 
     /// The help window (`workspace.openHelp`): the main commands and their shortcuts.

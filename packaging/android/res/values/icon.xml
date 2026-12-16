@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The launcher icon's background: the notes' background in the default light theme. -->
+<!-- The launcher icon's background: black, under the grey crystal (the owner's choice, 2026-12-16:
+     grey on the light theme's off-white looked washed out). -->
 <resources>
-    <color name="ic_launcher_background">#F4F3EF</color>
+    <color name="ic_launcher_background">#000000</color>
 </resources>

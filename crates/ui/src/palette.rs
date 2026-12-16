@@ -561,7 +561,8 @@ impl App {
             .map(|spec| Item {
                 label: tr(spec.label).to_string(),
                 location: tr(spec.location).to_string(),
-                shortcut: self.session.key_shown(spec).to_string(),
+                // A touch screen has no keys to press (a computer keeps them shown).
+                shortcut: if self.look.finger { String::new() } else { self.session.key_shown(spec).to_string() },
                 example: spec.example,
                 params: params::needs_params(spec.shape.as_ref()),
                 enabled: self.session.why_off(spec).is_none(),
@@ -1081,5 +1082,18 @@ mod tests {
         let first_off = enabled.iter().position(|e| !e).unwrap_or(enabled.len());
         assert!(enabled[first_off..].iter().all(|e| !e), "none that can run after a greyed one: {enabled:?}");
         assert!(items.first().is_some_and(|i| i.enabled), "the row chosen at once runs");
+    }
+
+    /// The keys of the commands (Ctrl+Z, Alt+↓…) show at a computer's rows; on a touch screen
+    /// without a keyboard they are noise, so the rows carry none.
+    #[test]
+    fn a_touch_screen_shows_no_shortcuts() {
+        let shown = |app: &crate::App| -> Vec<String> {
+            app.palette_rows_of_commands("").into_iter().map(|i| i.shortcut).filter(|keys| !keys.is_empty()).collect()
+        };
+        let computer = crate::App::new(Session::new(Document::new()));
+        let phone = crate::App::new(Session::new(Document::new())).touch_screen();
+        assert!(!shown(&computer).is_empty(), "a computer shows the keys of its commands");
+        assert!(shown(&phone).is_empty(), "a touch screen shows none: {:?}", shown(&phone));
     }
 }

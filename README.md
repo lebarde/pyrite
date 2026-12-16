@@ -188,7 +188,7 @@ Each release's page holds the packages; the [packaging guide](docs/packaging.md)
 |---|---|---|
 | Linux (x86_64, ARM 64 and 32-bit, x86 32-bit, RISC-V) | `.deb`, `.rpm`, AppImage, `.tar.gz` | used by hand on real vaults; installed and run on Debian, Ubuntu and Fedora |
 | Android | APK (`cargo xtask android`, [android.md](docs/android.md)) | used by hand on a phone |
-| iOS (iPhone, iPad) | — | the next target, on the same code |
+| iOS and iPadOS (simulator builds; App Store later) | simulator `.app` (`cargo xtask ios --sim`, [ios.md](docs/ios.md)) | runs in the iPhone and iPad simulators, checked by GitHub's CI; not yet on a device |
 | Web | files to host | runs in the browser, the vault kept there |
 | Windows (x86_64, ARM, x86 32-bit) | installer, portable `.zip` | tests pass; the window not yet tried by hand |
 | macOS (Apple Silicon and Intel) | `.dmg` | built; not supported in this version |

@@ -33,6 +33,10 @@ pub fn present(view: &View, text: &str) {
             log::error!("the share sheet has no view controller to show from");
             return;
         };
+        // The soft keyboard goes down first: a sheet over a keyboard that stays up is hidden
+        // by nothing. The window's text field gives up the keyboard for good in the UI
+        // (ios.rs), so that the next frame doesn't bring it back.
+        let _: bool = msg_send![view, resignFirstResponder];
         let body = keyboard::ns_string(&text);
         let items: *mut AnyObject = msg_send![class!(NSArray), arrayWithObject: body];
         let made: *mut AnyObject = msg_send![class!(UIActivityViewController), alloc];

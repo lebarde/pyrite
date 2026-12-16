@@ -74,6 +74,9 @@ jobs:
           defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
           xcrun simctl boot "${{ steps.device.outputs.udid }}" || true
           xcrun simctl bootstatus "${{ steps.device.outputs.udid }}" -b
+          # The keyboard's first-use tip (slide to type) covers the keys in the screenshots: it
+          # is marked as shown before the app starts. The key is the keyboard's own preference.
+          xcrun simctl spawn "${{ steps.device.outputs.udid }}" defaults write com.apple.keyboard.preferences DidShowContinuousPathIntroduction -bool true || true
 
       - name: Install and launch Pyrite
         run: |
@@ -188,3 +191,4 @@ jobs:
           name: ios-simulator-${{ matrix.family }}
           path: ${{ env.OUT }}/
           if-no-files-found: warn
+          retention-days: 30

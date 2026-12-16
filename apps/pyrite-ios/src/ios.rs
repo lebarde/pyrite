@@ -296,7 +296,16 @@ impl eframe::App for Phone {
         self.app.ui(ui);
         if let Some(note) = self.app.take_share_request() {
             match &self.view {
-                Some(view) => share::present(view, &note.text),
+                Some(view) => {
+                    share::present(view, &note.text);
+                    // The note's field gives up its focus, so it asks for no keyboard next frame
+                    // (a touch of the note asks for it again, as after the system's Back).
+                    ui.ctx().memory_mut(|m| {
+                        if let Some(id) = m.focused() {
+                            m.surrender_focus(id);
+                        }
+                    });
+                }
                 None => log::error!("the share sheet has no window"),
             }
         }

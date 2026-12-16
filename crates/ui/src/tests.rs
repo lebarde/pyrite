@@ -8026,6 +8026,40 @@ fn closing_an_overlay_does_not_bring_the_keyboard_back() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Back from Home, the note touched before does not bring the phone's keyboard back on its own:
+/// Android shows the keyboard when the window gets the focus again, and it stays down until the
+/// note is touched (as Obsidian's).
+#[test]
+fn back_in_the_window_the_keyboard_waits_for_a_touch() {
+    let (dir, mut s) = vault("keyboard-back");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).expect("laid out");
+    tap(&mut h, note);
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "touched: asks for the keyboard");
+    h.state_mut().soft_keyboard_shown(true);
+    // Home: the window loses the focus, then gets it back.
+    h.input_mut().focused = false;
+    h.run();
+    h.input_mut().focused = true;
+    h.run();
+    h.run();
+    assert!(h.output().platform_output.ime.is_none(), "back in the window: no keyboard until a touch");
+    tap(&mut h, note);
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "touched again: asks for the keyboard");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A phone's keyboard, asked by the note: the call goes to the system once when the wish changes,
 /// and a touch after the system's Back hid it asks again (the note's interrupt), which the call
 /// takes over: winit's hide-and-show of the window's view would race the field's show.

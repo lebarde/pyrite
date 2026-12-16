@@ -941,8 +941,13 @@ impl App {
     /// vault (`vault.refresh`).
     fn check_outside_changes(&mut self, ctx: &egui::Context) {
         let focused = ctx.input(|i| i.focused);
-        if focused && !self.focused && (self.session.vault_root.is_some() || self.session.tab.path.is_some()) {
-            let _ = self.session.run("vault.refresh", &json!({}));
+        if focused && !self.focused {
+            // Android shows the phone's keyboard by itself when the window gets the focus back,
+            // over the note touched before: the keyboard waits for a touch again, as Obsidian's.
+            self.editor.release_keyboard();
+            if self.session.vault_root.is_some() || self.session.tab.path.is_some() {
+                let _ = self.session.run("vault.refresh", &json!({}));
+            }
         }
         self.focused = focused;
     }

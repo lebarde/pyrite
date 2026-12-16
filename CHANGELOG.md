@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | On a phone, coming back to Pyrite from the Home screen no longer brings the keyboard up over the note by itself, which hid the editing toolbar under it: the keyboard stays down until the note is touched, as in Obsidian (found testing on the owner's phone) |
 | 2026-12-16 | Android: the launcher icon's crystal stands on black instead of the light theme's off-white, where the grey crystal looked washed out (the owner's Pixel) |
 | 2026-12-16 | On a phone turned sideways, or in a split window at least 600 points wide, a side drawer takes at most 400 points (83 % of a narrower window) and the note stays visible, dimmed, beside it; a tap on the note closes it; in portrait it is still full width (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the editing toolbar shows only while the keyboard is up for the note, right above it; the navigation bar hides while the keyboard is up, as before (found testing on the owner's phone) |

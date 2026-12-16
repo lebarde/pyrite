@@ -120,8 +120,12 @@ impl App {
             }
             return (None, None);
         }
-        // A note, or an empty tab, is where a finger may swipe (a canvas or a graph pans).
-        self.swipe.rooms.push(ui.max_rect());
+        // A note, or an empty tab, is where a finger may swipe (a canvas or a graph pans). Not
+        // under a menu or a sheet open over it: a finger on that swipes the menu, not the note.
+        let under_a_menu = egui::Popup::is_any_open(ctx);
+        if !under_a_menu {
+            self.swipe.rooms.push(ui.max_rect());
+        }
         if self.shows_empty_tab() {
             return (None, self.empty_tab(ui));
         }
@@ -129,7 +133,7 @@ impl App {
         if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
             self.act(ctx, action);
         }
-        if self.editor.at_top {
+        if self.editor.at_top && !under_a_menu {
             self.swipe.pull_room = Some(room);
         }
         (None, None)

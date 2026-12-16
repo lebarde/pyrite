@@ -66,13 +66,13 @@ impl Dialog {
         dialog
     }
 
-    /// Back from a section's page, or from what the search found, to the list of sections:
-    /// `false` when the list showed.
+    /// Back on a phone: from a section's page to the list of sections, `true`. Otherwise
+    /// `false`, and the settings close: the list and its search are one layer (the search is not
+    /// a page of its own, so Back doesn't spend a press on clearing the query).
     fn leave_page(&mut self) -> bool {
-        let left = self.page || !self.query.trim().is_empty();
+        let on_page = self.page && self.query.trim().is_empty();
         self.page = false;
-        self.query.clear();
-        left
+        on_page
     }
 }
 

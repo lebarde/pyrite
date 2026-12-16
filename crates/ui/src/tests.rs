@@ -6103,6 +6103,52 @@ fn the_back_button_closes_then_goes_back_then_leaves() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Back takes one layer per press, the query included (the phone's bug, 2026-12-16: with
+/// « terminal » typed in the settings' search, Back cleared the query and the settings stayed
+/// open): the commands and the settings close at once, whatever is typed in them; a section's
+/// page goes back to the list first.
+#[test]
+fn back_takes_one_layer_per_press_whatever_the_query() {
+    let (dir, mut s) = vault("back-layers");
+    s.run("vault.refresh", &json!({})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    for query in ["tabl", "terminal"] {
+        h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
+        h.run();
+        h.event(egui::Event::Text(query.into()));
+        h.run();
+        assert_eq!(h.state().palette.as_ref().map(|p| p.query.as_str()), Some(query));
+        h.key_press(Key::BrowserBack);
+        h.run();
+        assert!(h.state().palette.is_none(), "{query:?}: one Back closes the commands");
+    }
+    for query in ["tabl", "terminal"] {
+        h.state_mut().settings = Some(crate::settings::Dialog::searching(query));
+        h.run();
+        h.key_press(Key::BrowserBack);
+        h.run();
+        assert!(h.state().settings.is_none(), "{query:?}: one Back closes the settings");
+    }
+    let at = crate::settings::Dialog::at(&h.state().session, "textFont");
+    h.state_mut().settings = Some(at);
+    h.run();
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.state().settings.is_some(), "a section's page goes back to the list");
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.state().settings.is_none(), "then the settings close");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// On a narrow window (#32), the formatting bar is the phone's toolbar, as in Obsidian: under
 /// the note (over the keyboard, which the window shrinks above), on one row that scrolls
 /// sideways, with Undo, Redo, Indent and Unindent; it acts on the note.

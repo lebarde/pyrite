@@ -1,6 +1,6 @@
 # Pyrite on iOS and iPadOS
 
-> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** I5, the wrap-up: the README's platforms row, this state, the CHANGELOG; the share sheet comes with the keyboard down (the window resigns its keyboard before the sheet), and the CI hides the keyboard's first-use tip · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-12-16 · **Last updated:** 2026-12-16 · **Change:** I5, the wrap-up: the README's platforms row, this state, the CHANGELOG; the share sheet asks the keyboard down first (done on the iPad; on the iPhone simulator it stays up), and the CI hides the keyboard's first-use tip · **Target:** Obsidian 1.15.1
 
 Pyrite's iPhone and iPad app is the same window as on a computer and on Android: the same Rust, `pyrite-ui` over `pyrite-engine`, started by winit inside UIKit. No Swift, no Xcode project: `cargo xtask ios` builds the program and puts the `.app` bundle together, as `cargo xtask android` does the APK. Apple builds only on a Mac, so the app is built and tried by GitHub's macOS machines ([ios.yml](../.github/workflows/ios.yml)), in the iOS simulator.
 
@@ -94,7 +94,7 @@ Each step is done by a subagent, checked by the CI's simulator run, then the nex
 
 ## State
 
-The plan's steps I1 to I5 are done, checked in the iPhone simulator by GitHub's CI (run 49685239241 is green on both the iPhone and the iPad). What works in the simulators: the app starts and keeps its vault in Documents (made with its first note), Files shows it; the narrow layout on an iPhone and the wide one on an iPad; the soft keyboard comes up on a touch of the note, with Return, Backspace and the mobile toolbar over it; the self-test types into the note and the CI reads the file; saving when the app leaves the screen; `file.share` shows the share sheet, and the soft keyboard goes down under it (the window resigns the keyboard before the sheet, and the note gives up its keyboard request, so it doesn't come back on the next frame); the terminal is off; the network permission texts are in Info.plist. The screenshots of each run are kept as artifacts for 30 days.
+The plan's steps I1 to I5 are done, checked in the iPhone simulator by GitHub's CI (run 49694571038 is green on both the iPhone and the iPad). What works in the simulators: the app starts and keeps its vault in Documents (made with its first note), Files shows it; the narrow layout on an iPhone and the wide one on an iPad; the soft keyboard comes up on a touch of the note, with Return, Backspace and the mobile toolbar over it; the self-test types into the note and the CI reads the file; saving when the app leaves the screen; `file.share` shows the share sheet, the window resigning the keyboard and the note giving up its keyboard request first (the keyboard goes on the iPad); the terminal is off; the network permission texts are in Info.plist. The screenshots of each run are kept as artifacts for 30 days.
 
 Known gaps:
 
@@ -103,5 +103,5 @@ Known gaps:
 - The vault lives only in the app's Documents folder: a vault elsewhere (a folder in Files, iCloud Drive) needs security-scoped bookmarks, later.
 - A floating iPad keyboard counts its full height, so the content stays higher than it needs to.
 - A paste that mixes text and line breaks may reach the note in another order than typed (the text goes to winit's method and the Returns are counted, so the order inside one paste is not kept).
-- The keyboard's first-use tip (slide to type) is turned off in the CI's simulator only by a preference that the run didn't confirm yet, so it may still cover the keys in a screenshot.
+- On the iPhone simulator the soft keyboard stays up under the share sheet, although the window resigned it (the log says no view is still first responder); on the iPad it goes. To look at on a device.
 - The iPad run has been green once (run 49685239241), but it got no macOS runner in earlier attempts.

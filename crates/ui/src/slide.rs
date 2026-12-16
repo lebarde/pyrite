@@ -29,6 +29,11 @@ impl Slide {
         if speed.abs() >= FLING { speed > 0.0 } else { self.shown >= 0.5 }
     }
 
+    /// Whether any of it shows (held, moving, or all in).
+    pub fn showing(&self) -> bool {
+        self.shown > 0.0
+    }
+
     /// No finger holds it any more (it went elsewhere): it goes where `shown` says.
     pub fn free(&mut self) {
         self.held = false;

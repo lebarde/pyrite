@@ -228,40 +228,62 @@ fn the_vault_switcher_is_a_sheet_and_picking_a_vault_opens_it() {
     let _ = std::fs::remove_file(other.with_extension("json"));
 }
 
-/// Owner's bug (2026-12-16, on the phone): a finger going down over an open drawer, left or
-/// right, opened the command palette, as if it pulled the note down. Over a drawer, it only
-/// scrolls the drawer.
+/// A finger pulled down from `from` by 200 points, as a phone sends it: touches, and the
+/// pointer they move.
+fn pull_down(h: &mut Harness<'static, App>, from: Pos2) {
+    let events = |phase, pos| {
+        let touch =
+            egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(9), phase, pos, force: None };
+        let mut events = vec![touch, egui::Event::PointerMoved(pos)];
+        if phase != egui::TouchPhase::Move {
+            let pressed = phase == egui::TouchPhase::Start;
+            let button = egui::PointerButton::Primary;
+            events.push(egui::Event::PointerButton { pos, button, pressed, modifiers: Modifiers::NONE });
+        }
+        events
+    };
+    for e in events(egui::TouchPhase::Start, from) {
+        h.event(e);
+    }
+    h.step();
+    for step in 1..=6 {
+        for e in events(egui::TouchPhase::Move, from + egui::vec2(0.0, 200.0 * step as f32 / 6.0)) {
+            h.event(e);
+        }
+        h.step();
+    }
+    for e in events(egui::TouchPhase::End, from + egui::vec2(0.0, 200.0)) {
+        h.event(e);
+    }
+    h.event(egui::Event::PointerGone);
+    h.run();
+}
+
+/// Owner's bugs (2026-12-16, on the phone): a finger going down over an open drawer, left or
+/// right, or over the list of tabs, opened the command palette, as if it pulled the note down.
+/// Over them, it only scrolls them; over the note alone, it still pulls.
 #[test]
-fn a_finger_down_over_a_drawer_does_not_pull_the_note_down() {
+fn a_finger_down_over_a_drawer_or_the_tabs_does_not_pull_the_note_down() {
     let (dir, s) = vault("pull-drawer");
     let mut h = phone(s);
     h.run();
+    let from = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.3);
     for side in ["workspace.toggleLeftSidebar", "workspace.toggleRightSidebar"] {
         h.state_mut().run(side, json!({"value": true}));
-        for _ in 0..30 {
-            h.run();
-        }
-        let from = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.3);
-        let touch = |phase, pos| egui::Event::Touch {
-            device_id: egui::TouchDeviceId(0),
-            id: egui::TouchId(9),
-            phase,
-            pos,
-            force: None,
-        };
-        h.event(touch(egui::TouchPhase::Start, from));
         h.run();
-        for step in 1..=6 {
-            h.event(touch(egui::TouchPhase::Move, from + egui::vec2(0.0, 200.0 * step as f32 / 6.0)));
-            h.run();
-        }
-        h.event(touch(egui::TouchPhase::End, from + egui::vec2(0.0, 200.0)));
-        h.run();
+        pull_down(&mut h, from);
         assert!(h.state().palette.is_none(), "{side}: the pull down opened the palette over the drawer");
         h.state_mut().run(side, json!({"value": false}));
-        for _ in 0..30 {
-            h.run();
-        }
+        h.run();
     }
+    h.get_by_label("List Tabs").click();
+    h.run();
+    assert!(egui::Popup::is_any_open(&h.ctx), "the tabs are listed");
+    pull_down(&mut h, Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.7));
+    assert!(h.state().palette.is_none(), "the pull down opened the palette over the tabs");
+    h.key_press(Key::BrowserBack);
+    h.run();
+    pull_down(&mut h, from);
+    assert!(h.state().palette.is_some(), "over the note alone, the pull opens the palette");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -856,7 +856,9 @@ impl App {
         self.editor.finger_down = self.swipe.finger_down();
         let gesture = gesture.filter(|_| !self.session.focus_mode() && !self.dialog_open());
         match gesture {
-            Some(crate::swipe::Gesture::Down) => {
+            // Checked again as the finger pulls: what covers the note now, not at the last
+            // frame drawn, decides.
+            Some(crate::swipe::Gesture::Down) if self.note_alone(ctx) => {
                 // The quick action (#35, M3): what the user chose, the palette at first.
                 let id = self.session.appearance.quick_action.clone();
                 self.run(&id, json!({}));
@@ -870,12 +872,30 @@ impl App {
                     self.docked_swipe(toward, dx);
                 }
             }
-            None => {}
+            Some(crate::swipe::Gesture::Down) | None => {}
         }
         if !matches!(gesture, Some(crate::swipe::Gesture::Side { released: None, .. })) {
             self.drawer_slides.0.free();
             self.drawer_slides.1.free();
         }
+    }
+
+    /// Whether the note is all a finger touches over it: no drawer shows over it (open,
+    /// or on its way in or out), no menu or sheet (the list of tabs), no dialog. Only then may a
+    /// finger pulled down run the quick action (owner's bugs on a phone, 2026-12-16: over a
+    /// drawer or the tabs it opened the palette, where the finger only scrolled them).
+    pub(crate) fn note_alone(&self, ctx: &egui::Context) -> bool {
+        let w = self.session.workspace;
+        let drawer = self.compact
+            && (w.left_sidebar
+                || w.right_sidebar
+                || self.drawers_open != (false, false)
+                || self.drawer_slides.0.showing()
+                || self.drawer_slides.1.showing());
+        !drawer
+            && !egui::Popup::is_any_open(ctx)
+            && ctx.memory(|m| m.top_modal_layer().is_none())
+            && !self.dialog_open()
     }
 
     /// On a narrow window (#35, the owner's request of 2026-11-24), as in Obsidian on a phone:

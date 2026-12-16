@@ -133,10 +133,7 @@ impl App {
         if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
             self.act(ctx, action);
         }
-        // Not under an open drawer either: a finger going down over it scrolls the drawer
-        // (owner's bug on a phone, 2026-12-16).
-        let under_a_drawer = self.drawers_open.0 || self.drawers_open.1;
-        if self.editor.at_top && !under_a_menu && !under_a_drawer {
+        if self.editor.at_top && self.note_alone(ctx) {
             self.swipe.pull_room = Some(room);
         }
         (None, None)

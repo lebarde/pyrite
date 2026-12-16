@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | On a phone, a finger pulled down opens the command palette only over the note alone: never while a drawer shows (open, opening or closing), over the list of tabs, a sheet or a dialog. The check now happens when the finger pulls, no longer only at the previous frame (the owner's phone) |
 | 2026-12-16 | Android: Pyrite no longer stays frozen on its splash screen when opened again after hours in the background. Android had destroyed the activity and kept the process, whose event loop can't start twice; the process now ends with its activity (seen on the owner's Pixel: two `android_main` threads, « Activity destroy timeout ») |
 | 2026-12-16 | **Version 0.8.1**, asked for by the owner right after 0.8.0: on a phone, a finger going down over an open side panel no longer opens the command palette; the CI's iOS test passes on Windows |
 | 2026-12-16 | On a phone, a finger going down over an open side panel (left or right) scrolls the panel instead of opening the command palette (the owner's phone) |

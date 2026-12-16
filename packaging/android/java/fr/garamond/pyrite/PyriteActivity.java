@@ -64,8 +64,8 @@ public class PyriteActivity extends NativeActivity {
      * one. NativeActivity's own onDestroy waits for `android_main` to return, and it never
      * does: winit keeps its event loop when the activity goes, and makes one per process,
      * never a second. The process stayed, and the next activity in it showed the splash screen
-     * forever (owner's bug, 2026-12-16; seen on the Pixel: two `android_main` threads, « Activity
-     * destroy timeout »). So the process ends before `super.onDestroy()`. The note is already
+     * forever (owner's bug, 2026-12-16; seen on the Pixel: « Activity destroy timeout », then a
+     * new activity in the same process, on the splash screen). So the process ends before `super.onDestroy()`. The note is already
      * saved: Android takes the window away before it destroys the activity, and Rust saves
      * when its window goes (`Mobile::save`, eframe's suspend). A configuration change doesn't
      * destroy the activity: the manifest handles them all in place.

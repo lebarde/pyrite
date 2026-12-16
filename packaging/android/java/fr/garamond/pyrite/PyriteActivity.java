@@ -24,6 +24,7 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.BaseInputConnection;
@@ -38,6 +39,10 @@ public class PyriteActivity extends NativeActivity {
     /** Rust's (registered by it): the keyboard removed `before` just before the caret and
      *  `after` just after it, then wrote `text` there. */
     static native void typed(String before, String after, String text);
+
+    /** Rust's: the text before the note's caret, which the keyboard takes its capitals from; null
+     *  when the window draws no note's caret (a search field's keyboard keeps its own). */
+    static native String caretBefore();
 
     /** A request to an app acting on a text (`processText`), told apart from others. */
     private static final int PROCESS_TEXT = 1;
@@ -339,6 +344,28 @@ public class PyriteActivity extends NativeActivity {
                 s.append(' ');
             }
             return s.toString();
+        }
+
+        /** The note's words before the caret, which Android's copy doesn't hold after a touch: the
+         *  keyboard reads them for its capitals (the first letter after « lien » came out a capital
+         *  when it read nothing). */
+        @Override
+        public CharSequence getTextBeforeCursor(int n, int flags) {
+            String before = caretBefore();
+            if (before == null || n < 0) {
+                return super.getTextBeforeCursor(n, flags);
+            }
+            return before.substring(Math.max(0, before.length() - n));
+        }
+
+        /** The capitals at the caret, from the same words. */
+        @Override
+        public int getCursorCapsMode(int reqModes) {
+            String before = caretBefore();
+            if (before == null) {
+                return super.getCursorCapsMode(reqModes);
+            }
+            return TextUtils.getCapsMode(before, before.length(), reqModes);
         }
 
         @Override

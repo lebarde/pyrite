@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-15 | Android: the soft keyboard takes its capitals from the words before the caret, so the first letter typed after « lien » in a sentence is no longer a capital, and one after a full stop still is (found testing on the owner's phone) |
 | 2026-12-16 | iOS and iPadOS app (simulator builds; App Store later): Pyrite runs on an iPhone and an iPad, as the computer's window laid out for each (the narrow one on the iPhone, the wide one on the iPad), with the vault in the app's own Documents folder, visible in Files, the soft keyboard with Return and Backspace, the safe area, the save when leaving, and the share sheet for a note's text; checked in the simulators by GitHub's CI, with screenshots kept as artifacts ([ios.md](docs/ios.md)) |
 | 2026-12-15 | On Windows, moving a file into a new folder asks « Create this folder and move A.md into it? » with the file's name, not its whole path. |
 | 2026-12-15 | The tests pass on the systems GitHub's CI runs again (run 49591922142, 0.7.6): on Windows the expected paths are plain as the app shows them, on macOS the temporary folder is followed as the app does, the word keys and Ctrl+C are each system's, and the emulated RISC-V machine skips the indexing time bound. No change for users. |

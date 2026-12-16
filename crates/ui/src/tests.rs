@@ -1057,6 +1057,44 @@ fn leaving_saves_the_typed_note_without_a_frame() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The words before the caret, as the soft keyboard is told them: the last 64 characters, never
+/// a cut inside a character, nothing for an offset that is not in the text.
+#[test]
+fn the_text_before_the_caret_is_its_last_characters() {
+    assert_eq!(text_before_caret("Note de test, lien vers", 14), "Note de test, ");
+    assert_eq!(text_before_caret("héllo wörld", "héllo".len()), "héllo");
+    assert_eq!(text_before_caret("héllo", 2), "", "inside the é: not a boundary");
+    assert_eq!(text_before_caret("abc", 9), "", "past the end");
+    let long = "x".repeat(100);
+    assert_eq!(text_before_caret(&long, 100).len(), CARET_CONTEXT_CHARS);
+}
+
+/// The soft keyboard capitalizes from the words before the caret, which Android can't see on
+/// its own after a touch: the note's text before the caret is handed to it each frame (the
+/// phone's bug, 2026-12-16: after « lien » the first letter typed came out a capital).
+#[test]
+fn the_keyboard_is_told_the_words_before_the_caret() {
+    let (dir, mut s) = vault("caret-context");
+    std::fs::write(dir.join("Lien.md"), "Note de test Alpha, lien vers Alpha.\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "Lien.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 25}, "focus": {"block": 0, "off": 25}}));
+    h.run();
+    assert_eq!(take_caret_context(&h.ctx).as_deref(), Some("Note de test Alpha, lien "));
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}}));
+    h.run();
+    assert_eq!(take_caret_context(&h.ctx).as_deref(), Some(""), "at the start of the note");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// File recovery: Open Local History lists the note's snapshots and puts one back.
 #[test]
 fn local_history_restores_a_snapshot() {

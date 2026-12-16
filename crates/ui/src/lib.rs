@@ -1291,6 +1291,35 @@ pub fn soft_keyboard_call(ctx: &egui::Context, last: Option<bool>) -> (bool, Opt
     (wanted, call)
 }
 
+/// How many characters before the caret the soft keyboard is told: enough to see the sentence
+/// the caret is in, which decides its capitals.
+pub const CARET_CONTEXT_CHARS: usize = 64;
+
+/// The last [`CARET_CONTEXT_CHARS`] characters of `text` before the byte offset `caret`: empty
+/// when the offset is not on a character boundary inside the text (never a panic).
+pub fn text_before_caret(text: &str, caret: usize) -> &str {
+    let Some(before) = text.get(..caret) else { return "" };
+    let start = before.char_indices().rev().nth(CARET_CONTEXT_CHARS - 1).map_or(0, |(i, _)| i);
+    before.get(start..).unwrap_or("")
+}
+
+/// The id of the note's caret context in the frame's temporary data.
+fn caret_context_id() -> egui::Id {
+    egui::Id::new("pyrite_caret_context")
+}
+
+/// The note's caret context (see [`text_before_caret`]), written in the frame by the editor
+/// that has the caret: the platform's soft keyboard reads it with [`take_caret_context`].
+pub fn set_caret_context(ctx: &egui::Context, before: &str) {
+    ctx.data_mut(|d| d.insert_temp(caret_context_id(), before.to_owned()));
+}
+
+/// The caret context the editor wrote this frame, taken away (`None` when no note's caret was
+/// drawn, so the keyboard keeps its own bookkeeping, as in a search field).
+pub fn take_caret_context(ctx: &egui::Context) -> Option<String> {
+    ctx.data_mut(|d| d.remove_temp::<String>(caret_context_id()))
+}
+
 /// A stroke in the theme's text colour (icons and separators).
 pub fn stroke(c: Color32) -> Stroke {
     Stroke::new(1.6, c)

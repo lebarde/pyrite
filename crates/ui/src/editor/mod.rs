@@ -1184,6 +1184,9 @@ impl Editor {
         let Some(line) = lines.iter().find(|l| l.block == focus.block) else { return };
         let caret_width = editor_style.var_length("--caret-width").unwrap_or(2.0).clamp(1.0, 8.0);
         let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
+        // The soft keyboard decides its capitals from the words before the caret (Android keeps
+        // no text of its own until the caret is touched).
+        crate::set_caret_context(ui.ctx(), crate::text_before_caret(text, focus.off));
         let r = line.caret_rect_ahead(text, focus.off, self.ahead == Some(focus));
         self.row_h = r.height();
         let ls = &line.layout.style;

@@ -255,6 +255,9 @@ impl eframe::App for Mobile {
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
+        // The words before the note's caret, for the keyboard's capitals (none when this frame
+        // drew no note's caret: a search field's keyboard keeps its own).
+        crate::java::set_caret_before(pyrite_ui::take_caret_context(ui.ctx()));
         // The kind of text the note asks for, told to the keyboard before it shows: a terminal's
         // and a password's are raw (no capitals, corrections or suggestions).
         let purpose = ui.ctx().output(|o| o.ime.as_ref().map(|i| i.purpose));

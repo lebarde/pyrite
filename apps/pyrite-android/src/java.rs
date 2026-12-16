@@ -198,6 +198,34 @@ pub fn share(app: &AndroidApp, title: &str, text: &str) {
 
 /// What the keyboard wrote since the last frame, as the editor's events.
 static TYPED: Mutex<Vec<egui::Event>> = Mutex::new(Vec::new());
+/// The text before the note's caret, from the last frame that drew it (`None`: no note's caret),
+/// which the keyboard reads for its capitals.
+static CARET_BEFORE: Mutex<Option<String>> = Mutex::new(None);
+
+/// `PyriteActivity.caretBefore`, which the Java class calls from the keyboard's thread.
+#[allow(deprecated)]
+const CARET_METHOD: NativeMethod = native_method! {
+    static fn caret_before() -> JString,
+};
+
+/// The text before the note's caret, or null when the frame drew no note's caret.
+fn caret_before<'local>(env: &mut Env<'local>, _class: JClass<'local>) -> jni::errors::Result<JString<'local>> {
+    let before = CARET_BEFORE.lock().ok().and_then(|c| c.clone());
+    match before {
+        Some(text) => env.new_string(text),
+        None => Ok(JString::null()),
+    }
+}
+
+/// Keep the caret's text for the keyboard, as this frame gave it: only the change is kept, so
+/// the keyboard reads the same value until the caret moves.
+pub fn set_caret_before(before: Option<String>) {
+    if let Ok(mut current) = CARET_BEFORE.lock()
+        && *current != before
+    {
+        *current = before;
+    }
+}
 /// The window, woken when the keyboard wrote.
 static WINDOW: OnceLock<egui::Context> = OnceLock::new();
 
@@ -241,7 +269,7 @@ pub fn start_typing(app: &AndroidApp, ctx: &egui::Context) {
         let class = env.get_object_class(activity)?;
         // SAFETY: `native_method!` checked `typed` against the signature it registers, the one
         // `PyriteActivity.typed` declares.
-        unsafe { env.register_native_methods(&class, &[TYPED_METHOD]) }
+        unsafe { env.register_native_methods(&class, &[TYPED_METHOD, CARET_METHOD]) }
     });
     if let Err(e) = registered {
         log::error!("the keyboard's text won't reach Pyrite: {e}");

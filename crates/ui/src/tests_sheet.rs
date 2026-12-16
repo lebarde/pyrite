@@ -13,12 +13,12 @@ use serde_json::json;
 use crate::App;
 
 /// The window of a phone, 412 × 900 points, touched.
-const PHONE: (f32, f32) = (412.0, 900.0);
+pub(crate) const PHONE: (f32, f32) = (412.0, 900.0);
 /// The least a touched row is tall (Android's 48 dp).
 const FINGER: f32 = 48.0;
 
 /// A phone showing the session's vault and note.
-fn phone(s: Session) -> Harness<'static, App> {
+pub(crate) fn phone(s: Session) -> Harness<'static, App> {
     Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).build_ui_state(
         |ui, app: &mut App| {
             let ctx = ui.ctx().clone();
@@ -30,7 +30,7 @@ fn phone(s: Session) -> Harness<'static, App> {
 }
 
 /// A vault on disk: `A.md`, and `Other.md` (for a second vault, in the list of vaults).
-fn vault(name: &str) -> (std::path::PathBuf, Session) {
+pub(crate) fn vault(name: &str) -> (std::path::PathBuf, Session) {
     let dir = crate::tests::temp_root().join(format!("pyrite-ui-sheet-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
@@ -42,7 +42,7 @@ fn vault(name: &str) -> (std::path::PathBuf, Session) {
 }
 
 /// A tap at `p`: a press and a release there.
-fn tap(h: &mut Harness<'static, App>, p: Pos2) {
+pub(crate) fn tap(h: &mut Harness<'static, App>, p: Pos2) {
     h.hover_at(p);
     h.step();
     for pressed in [true, false] {
@@ -57,7 +57,7 @@ fn tap(h: &mut Harness<'static, App>, p: Pos2) {
 }
 
 /// A drag from `from` down by `down` points, released.
-fn swipe_down(h: &mut Harness<'static, App>, from: Pos2, down: f32) {
+pub(crate) fn swipe_down(h: &mut Harness<'static, App>, from: Pos2, down: f32) {
     h.hover_at(from);
     h.step();
     h.event(egui::Event::PointerButton {
@@ -82,7 +82,7 @@ fn swipe_down(h: &mut Harness<'static, App>, from: Pos2, down: f32) {
 
 /// The rectangle of the labelled node, taken by its label exactly (the last one shown: a title
 /// bar's button can share a command's label).
-fn rect_of(h: &Harness<'static, App>, label: &str) -> Rect {
+pub(crate) fn rect_of(h: &Harness<'static, App>, label: &str) -> Rect {
     h.get_all_by_label(label).last().unwrap_or_else(|| panic!("no {label:?}")).rect()
 }
 

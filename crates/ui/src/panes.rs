@@ -307,8 +307,8 @@ impl App {
 
     /// The formatting bar, in the focused pane's frame (the eye finds it by the note): above
     /// the note, or under it (Settings › Editor › Formatting bar; always on a narrow window,
-    /// as a phone's toolbar), over a note being edited only (not in Reading view, where none of
-    /// its buttons can act).
+    /// as a phone's toolbar, shown only over the keyboard), over a note being edited only (not in
+    /// Reading view, where none of its buttons can act).
     pub(crate) fn pane_formatbar(&mut self, ui: &mut egui::Ui, pane: u64) {
         // A terminal on a touch screen: the keys its keyboard lacks, in the toolbar's place.
         if self.session.tab.terminal.is_some() {
@@ -329,6 +329,11 @@ impl App {
             && self.session.tab.media.is_none();
         let reading = a.mode == pyrite_engine::render::Mode::Reading;
         if !a.format_bar || !note || reading || self.shows_empty_tab() {
+            return;
+        }
+        // A phone's toolbar is for typing: it shows only while the keyboard is up for the note,
+        // right above it (Obsidian's; the window shrinks above the keyboard, so it sits there).
+        if self.compact && self.look.finger && !self.editor.keyboard_asked() {
             return;
         }
         // On a narrow window, the phone's toolbar: under the note, over the keyboard.

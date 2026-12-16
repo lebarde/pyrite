@@ -5990,12 +5990,16 @@ fn a_swipe_on_the_toolbar_opens_no_drawer() {
         let w = h.state().session.workspace;
         (w.left_sidebar, w.right_sidebar)
     };
+    // The toolbar shows over the keyboard only (a phone's): the keyboard is up for the note.
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
+    click(&mut h, note);
+    h.state_mut().soft_keyboard_shown(true);
+    h.run();
     let bar = h.get_by_label("Undo").rect().center();
     swipe(&mut h, bar, 250.0);
     assert_eq!(sides(&h), (false, false), "toward the right: the toolbar scrolls, no drawer");
     swipe(&mut h, bar, -250.0);
     assert_eq!(sides(&h), (false, false), "toward the left: no drawer");
-    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
     swipe(&mut h, note, 250.0);
     assert_eq!(sides(&h), (true, false), "the note still pulls the left drawer out");
     let _ = std::fs::remove_dir_all(&dir);
@@ -6870,7 +6874,14 @@ fn a_touch_screen_has_targets_for_a_finger() {
         let r = h.get_by_label(label).rect();
         assert!(r.height() >= 44.0, "{label}: {r:?}");
     };
-    for label in ["Bold", "Undo", "Toggle Left Sidebar", "Navigate Back"] {
+    // The navigation bar shows while the keyboard is down.
+    big(&h, "Navigate Back");
+    // The editing toolbar shows over the keyboard, which a touch on the note asks for.
+    let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
+    click(&mut h, note);
+    h.state_mut().soft_keyboard_shown(true);
+    h.run();
+    for label in ["Bold", "Undo", "Toggle Left Sidebar"] {
         big(&h, label);
     }
     h.get_by_label("Toggle Left Sidebar").click();

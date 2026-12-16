@@ -1340,6 +1340,8 @@ mod tests_dock;
 #[cfg(test)]
 mod tests_explorer;
 #[cfg(test)]
+mod tests_phone;
+#[cfg(test)]
 mod tests_sheet;
 #[cfg(test)]
 mod tests_tables;

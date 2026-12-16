@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | On a phone, the editing toolbar shows only while the keyboard is up for the note, right above it; the navigation bar hides while the keyboard is up, as before (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, a finger that starts on a menu or a sheet and goes down no longer pulls the note down, which opened the command palette: a menu or sheet open over the note takes the touches (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the vault switcher at the foot of the left drawer opens the vaults as a sheet, its rows as tall as a finger touches, the open vault checked, and Manage vaults… last (found testing on the owner's phone) |
 | 2026-12-16 | On a phone, the title bar has a ⋮ at its end (after the reading view and the right drawer's button, each as tall as a finger touches) that opens the note's menu as a sheet: Close; the backlinks, Reading view and Source; then Pin, Rename, Move, Bookmark, Merge, Properties and Export to PDF, the entries the computer's menus give, in cards as Obsidian's (found testing on the owner's phone) |

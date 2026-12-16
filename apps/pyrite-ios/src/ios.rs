@@ -305,6 +305,7 @@ impl eframe::App for Phone {
                             m.surrender_focus(id);
                         }
                     });
+                    ui.ctx().request_repaint();
                 }
                 None => log::error!("the share sheet has no window"),
             }

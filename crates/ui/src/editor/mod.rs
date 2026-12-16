@@ -272,7 +272,7 @@ pub struct Editor {
     /// tab is shown.
     pub scrolled: f32,
     /// The tab and scroll offset of the last frame.
-    last_offset: Option<(u64, f32)>,
+    pub(crate) last_offset: Option<(u64, f32)>,
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
     /// Where the note's view is on screen, at the last frame.
@@ -512,114 +512,111 @@ impl Editor {
         let (st, rebuilt) = self.structure_of(view.doc, mode);
         self.ways.follow(view.doc);
         let mut asked = None;
-        // Each tab keeps its own scroll position.
-        let scroll = egui::ScrollArea::vertical()
-            .id_salt(view.tab)
-            .stick_to_bottom(self.follows_end)
-            .auto_shrink([false, false])
-            .show_viewport(ui, |ui, viewport| {
-                let full = ui.available_width();
-                let readable = !view.preview && s.options.readable_length;
-                let width = editor_style.max_width.filter(|_| readable).map_or(full, |m| m.min(full));
-                let pad = if view.preview { Default::default() } else { editor_style.padding };
-                let top = ui.max_rect().top();
-                let numbers = (s.options.line_numbers && !view.preview && mode != Mode::Reading)
-                    .then(|| look.style(&[EDITOR, Node::with("span", &["line-number"])]));
-                let number_font = numbers.as_ref().map(|n| look.font(n));
-                let gutter = number_font.as_ref().map_or(0.0, |f| paint::gutter_width(ui, f, view.doc.blocks.len()));
-                let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left + gutter;
-                let wrap = (width - pad.left - pad.right - gutter).max(80.0);
-                // Typewriter scrolling: half a view of room above and below, so the first and
-                // last lines can sit in the middle too.
-                let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
-                let mut y = top + pad.top + room;
-                // The inline title takes its room above the first line; its field is placed
-                // after the text's own area, so it gets the clicks.
-                let title_style = look.style(&[EDITOR, Node::with("h1", &["inline-title"])]);
-                let title_rect = view.title.map(|_| {
-                    let h = title_style.font_size * title_style.line_height.max(1.0);
-                    let r = Rect::from_min_size(pos2(left, y + title_style.margin.top), vec2(wrap, h));
-                    y = r.bottom() + title_style.margin.bottom.max(8.0);
-                    r
-                });
-                // The properties take the room they took at the last frame, and are placed
-                // after the text's own area, so they get the clicks; a height that changed
-                // sets the frame again.
-                let block = self.properties_block(s, view, mode);
-                let block_top = y;
-                if block.is_some() {
-                    y += self.properties_height;
-                }
-                let room_left = ui.max_rect().left() + pad.left + gutter;
-                let pane_room = (full - pad.left - pad.right - gutter).max(wrap);
-                let at = Geometry { left, wrap, first_top: y, room_left, room: pane_room };
-                let rule = self.measure(look, &editor_style, &st, view, mode, rebuilt, wrap);
-                let runs = self.runs(&st, view, viewport, at.first_top - top);
-                let (lines, rule_rect) = self.place(ui, look, s, &st, view, &at, runs, rule.as_ref());
-                // The measures change the heights: the note's end moves with them.
-                self.heights.add_up(st.rule_at.zip(rule.as_ref()).map(|(k, (_, room))| (k, *room)));
-                let bottom = at.first_top + self.heights.total();
-                self.cache.retain(|_, c| c.used);
-                self.measured.retain(|_, m| m.used);
-                // The backlinks at the note's foot take the room they took at the last frame.
-                let footer = backlinks_at_foot(s, view);
-                let footer_room = if footer.is_some() { FOOTER_GAP + self.footer_height } else { 0.0 };
-                // At least the view's height: the blank room under a short note is the note's
-                // too, a touch there writes at its end (as in Obsidian).
-                let end = (bottom + footer_room + pad.bottom + room).max(top + viewport.height());
-                let content = Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), end));
-                // On a touch screen, a finger dragged scrolls the note (the scroll area gets
-                // the drag): it doesn't select.
-                let sense =
-                    if self.keyboard_on_touch || self.finger_down { Sense::click() } else { Sense::click_and_drag() };
-                let resp = ui.allocate_rect(content, sense);
-                if let (Some(name), Some(rect)) = (view.title, title_rect) {
-                    self.title_field(ui, look, &title_style, rect, &view, name);
-                }
-                if let Some(as_yaml) = block {
-                    let room = Rect::from_min_size(pos2(left, block_top), vec2(wrap, f32::INFINITY));
-                    if let Some(action) = self.properties_in_note(ui, look, s, view, room, as_yaml) {
-                        asked = Some(action);
-                    }
-                }
-                if let Some(sources) = footer {
-                    let room = Rect::from_min_size(pos2(left, bottom + FOOTER_GAP), vec2(wrap, f32::INFINITY));
-                    if let Some(action) = self.footer_in_note(ui, room, &sources) {
-                        asked = Some(action);
-                    }
-                }
-                if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
-                    paint_box(ui.painter(), r, rs);
-                }
-                self.paint_marked(ui, look, s, &lines, view, &editor_style);
-                // A picture's corner, over the text's area (it gets its drag first) and over the
-                // picture.
-                if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
-                    asked = Some(action);
-                }
-                if s.options.indent_guides && mode != Mode::Reading {
-                    let guide = look.style(&[EDITOR, Node::with("span", &["indent-guide"])]);
-                    paint::paint_indent_guides(ui, &lines, view.doc, s.options.indent_width, tint(guide.color, &guide));
-                }
-                if let (Some(style), Some(font)) = (&numbers, number_font) {
-                    paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
-                }
-                if let Some(a) = handles(ui, look, s, &st, &lines, view, mode) {
-                    asked = Some(a);
-                }
-                if mode != Mode::Reading && view.active {
-                    self.caret(ui, &lines, view, content, &editor_style);
-                }
-                self.mouse(ui, look, s, &resp, &lines, &st, view, mode, &at, &mut asked);
-                let menu = egui::Popup::default_response_id(&resp);
-                if let Some(action) = self.touch(ui, s, &lines, view, mode, resp.clicked(), menu) {
-                    asked = Some(action);
-                }
-                if view.active {
-                    self.caret_menu(ui, look, s, &lines, view, &mut asked);
-                }
-                self.lines = lines;
+        // Each tab keeps its own scroll position; a finger scrolls it as a phone's lists.
+        let area = egui::ScrollArea::vertical().stick_to_bottom(self.follows_end).auto_shrink([false, false]);
+        let scroll = crate::kinetic::show_viewport_salted(ui, area, view.tab, |ui, viewport| {
+            let full = ui.available_width();
+            let readable = !view.preview && s.options.readable_length;
+            let width = editor_style.max_width.filter(|_| readable).map_or(full, |m| m.min(full));
+            let pad = if view.preview { Default::default() } else { editor_style.padding };
+            let top = ui.max_rect().top();
+            let numbers = (s.options.line_numbers && !view.preview && mode != Mode::Reading)
+                .then(|| look.style(&[EDITOR, Node::with("span", &["line-number"])]));
+            let number_font = numbers.as_ref().map(|n| look.font(n));
+            let gutter = number_font.as_ref().map_or(0.0, |f| paint::gutter_width(ui, f, view.doc.blocks.len()));
+            let left = ui.max_rect().left() + ((full - width) / 2.0).max(0.0) + pad.left + gutter;
+            let wrap = (width - pad.left - pad.right - gutter).max(80.0);
+            // Typewriter scrolling: half a view of room above and below, so the first and
+            // last lines can sit in the middle too.
+            let room = if self.typewriter { self.viewport_h * 0.5 } else { 0.0 };
+            let mut y = top + pad.top + room;
+            // The inline title takes its room above the first line; its field is placed
+            // after the text's own area, so it gets the clicks.
+            let title_style = look.style(&[EDITOR, Node::with("h1", &["inline-title"])]);
+            let title_rect = view.title.map(|_| {
+                let h = title_style.font_size * title_style.line_height.max(1.0);
+                let r = Rect::from_min_size(pos2(left, y + title_style.margin.top), vec2(wrap, h));
+                y = r.bottom() + title_style.margin.bottom.max(8.0);
+                r
             });
+            // The properties take the room they took at the last frame, and are placed
+            // after the text's own area, so they get the clicks; a height that changed
+            // sets the frame again.
+            let block = self.properties_block(s, view, mode);
+            let block_top = y;
+            if block.is_some() {
+                y += self.properties_height;
+            }
+            let room_left = ui.max_rect().left() + pad.left + gutter;
+            let pane_room = (full - pad.left - pad.right - gutter).max(wrap);
+            let at = Geometry { left, wrap, first_top: y, room_left, room: pane_room };
+            let rule = self.measure(look, &editor_style, &st, view, mode, rebuilt, wrap);
+            let runs = self.runs(&st, view, viewport, at.first_top - top);
+            let (lines, rule_rect) = self.place(ui, look, s, &st, view, &at, runs, rule.as_ref());
+            // The measures change the heights: the note's end moves with them.
+            self.heights.add_up(st.rule_at.zip(rule.as_ref()).map(|(k, (_, room))| (k, *room)));
+            let bottom = at.first_top + self.heights.total();
+            self.cache.retain(|_, c| c.used);
+            self.measured.retain(|_, m| m.used);
+            // The backlinks at the note's foot take the room they took at the last frame.
+            let footer = backlinks_at_foot(s, view);
+            let footer_room = if footer.is_some() { FOOTER_GAP + self.footer_height } else { 0.0 };
+            // At least the view's height: the blank room under a short note is the note's
+            // too, a touch there writes at its end (as in Obsidian).
+            let end = (bottom + footer_room + pad.bottom + room).max(top + viewport.height());
+            let content = Rect::from_min_max(pos2(ui.max_rect().left(), top), pos2(ui.max_rect().right(), end));
+            // On a touch screen, a finger dragged scrolls the note (the scroll area gets
+            // the drag): it doesn't select.
+            let sense =
+                if self.keyboard_on_touch || self.finger_down { Sense::click() } else { Sense::click_and_drag() };
+            let resp = ui.allocate_rect(content, sense);
+            if let (Some(name), Some(rect)) = (view.title, title_rect) {
+                self.title_field(ui, look, &title_style, rect, &view, name);
+            }
+            if let Some(as_yaml) = block {
+                let room = Rect::from_min_size(pos2(left, block_top), vec2(wrap, f32::INFINITY));
+                if let Some(action) = self.properties_in_note(ui, look, s, view, room, as_yaml) {
+                    asked = Some(action);
+                }
+            }
+            if let Some(sources) = footer {
+                let room = Rect::from_min_size(pos2(left, bottom + FOOTER_GAP), vec2(wrap, f32::INFINITY));
+                if let Some(action) = self.footer_in_note(ui, room, &sources) {
+                    asked = Some(action);
+                }
+            }
+            if let (Some(r), Some((rs, _))) = (rule_rect, rule.as_ref()) {
+                paint_box(ui.painter(), r, rs);
+            }
+            self.paint_marked(ui, look, s, &lines, view, &editor_style);
+            // A picture's corner, over the text's area (it gets its drag first) and over the
+            // picture.
+            if let Some(action) = self.picture_handles(ui, &lines, view, mode) {
+                asked = Some(action);
+            }
+            if s.options.indent_guides && mode != Mode::Reading {
+                let guide = look.style(&[EDITOR, Node::with("span", &["indent-guide"])]);
+                paint::paint_indent_guides(ui, &lines, view.doc, s.options.indent_width, tint(guide.color, &guide));
+            }
+            if let (Some(style), Some(font)) = (&numbers, number_font) {
+                paint::paint_line_numbers(ui, &lines, left, font, tint(style.color, style));
+            }
+            if let Some(a) = handles(ui, look, s, &st, &lines, view, mode) {
+                asked = Some(a);
+            }
+            if mode != Mode::Reading && view.active {
+                self.caret(ui, &lines, view, content, &editor_style);
+            }
+            self.mouse(ui, look, s, &resp, &lines, &st, view, mode, &at, &mut asked);
+            let menu = egui::Popup::default_response_id(&resp);
+            if let Some(action) = self.touch(ui, s, &lines, view, mode, resp.clicked(), menu) {
+                asked = Some(action);
+            }
+            if view.active {
+                self.caret_menu(ui, look, s, &lines, view, &mut asked);
+            }
+            self.lines = lines;
+        });
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
         self.at_top = scroll.state.offset.y <= 0.5;

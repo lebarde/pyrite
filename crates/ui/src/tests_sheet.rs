@@ -287,3 +287,70 @@ fn a_finger_down_over_a_drawer_or_the_tabs_does_not_pull_the_note_down() {
     assert!(h.state().palette.is_some(), "over the note alone, the pull opens the palette");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Owner's bug (2026-12-16, on the phone): a long note scrolled by a finger seemed to go at one
+/// speed, then stop short (egui's glide loses the same speed every second). Flung, it glides on
+/// as the lists do, faster at first, slowing down all the way.
+#[test]
+fn a_long_note_flung_glides_and_slows_down() {
+    let (dir, s) = vault("note-glide");
+    let long: String = (0..400).map(|i| format!("Line {i}\n")).collect();
+    std::fs::write(dir.join("Long.md"), long).unwrap();
+    let mut s = s;
+    s.run("file.open", &json!({"path": "Long.md"})).unwrap();
+    // A phone's frames: sixty a second.
+    let mut h = Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).with_step_dt(1.0 / 60.0).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    let offset = |h: &Harness<'static, App>| h.state().editor.last_offset.map_or(0.0, |(_, y)| y);
+    let from = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.7);
+    let events = |phase, pos| {
+        let touch =
+            egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(4), phase, pos, force: None };
+        let mut events = vec![touch, egui::Event::PointerMoved(pos)];
+        if phase != egui::TouchPhase::Move {
+            let pressed = phase == egui::TouchPhase::Start;
+            let button = egui::PointerButton::Primary;
+            events.push(egui::Event::PointerButton { pos, button, pressed, modifiers: Modifiers::NONE });
+        }
+        events
+    };
+    for e in events(egui::TouchPhase::Start, from) {
+        h.event(e);
+    }
+    h.step();
+    // Up 240 points in six frames: about 1,400 points a second.
+    for k in 1..=6 {
+        for e in events(egui::TouchPhase::Move, from - egui::vec2(0.0, 40.0 * k as f32)) {
+            h.event(e);
+        }
+        h.step();
+    }
+    let held = offset(&h);
+    assert!(held > 150.0, "the note followed the finger: {held}");
+    for e in events(egui::TouchPhase::End, from - egui::vec2(0.0, 240.0)) {
+        h.event(e);
+    }
+    h.event(egui::Event::PointerGone);
+    h.step();
+    let mut steps = Vec::new();
+    for _ in 0..4 {
+        let a = offset(&h);
+        for _ in 0..6 {
+            h.step();
+        }
+        steps.push(offset(&h) - a);
+    }
+    assert!(steps[0] > 50.0, "it glides: {steps:?}");
+    assert!(steps.windows(2).all(|w| w[1] < w[0]), "slowing down all the way: {steps:?}");
+    // A glide that goes a constant step at first and stops short would show equal steps.
+    assert!(steps[1] < 0.95 * steps[0], "slowing from the start: {steps:?}");
+    assert!(h.state().palette.is_none(), "scrolled, not pulled");
+    let _ = std::fs::remove_dir_all(&dir);
+}

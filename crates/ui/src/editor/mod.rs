@@ -271,8 +271,8 @@ pub struct Editor {
     /// How far the note scrolled down since the last frame (up: below zero); 0 when another
     /// tab is shown.
     pub scrolled: f32,
-    /// The tab and scroll offset of the last frame.
-    pub(crate) last_offset: Option<(u64, f32)>,
+    /// The tab, scroll offset and view's top on the screen at the last frame.
+    pub(crate) last_offset: Option<(u64, f32, f32)>,
     /// The caret's row's height at the last frame (how many rows the view holds).
     row_h: f32,
     /// Where the note's view is on screen, at the last frame.
@@ -620,12 +620,17 @@ impl Editor {
         self.structure = Some(st);
         self.viewport_h = scroll.inner_rect.height();
         self.at_top = scroll.state.offset.y <= 0.5;
-        let offset = (view.tab, scroll.state.offset.y);
-        self.scrolled = match self.last_offset {
-            Some((tab, y)) if tab == view.tab => offset.1 - y,
-            _ => 0.0,
-        };
-        self.last_offset = Some(offset);
+        // How far the text moved up the screen: the scroll, less the view's own move (a phone's
+        // bars hiding move the view, and the scroll takes it back: the text stays). A frame to
+        // be drawn again counts only once, drawn.
+        if !ui.ctx().will_discard() {
+            let now = (view.tab, scroll.state.offset.y, scroll.inner_rect.top());
+            self.scrolled = match self.last_offset {
+                Some((tab, y, top)) if tab == view.tab => (now.1 - y) - (now.2 - top),
+                _ => 0.0,
+            };
+            self.last_offset = Some(now);
+        }
         self.view_rect = Some(scroll.inner_rect);
         self.content_h = scroll.content_size.y;
         if asked.is_some() {

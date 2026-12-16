@@ -308,7 +308,7 @@ fn a_long_note_flung_glides_and_slows_down() {
         App::new(s).touch_screen(),
     );
     h.run();
-    let offset = |h: &Harness<'static, App>| h.state().editor.last_offset.map_or(0.0, |(_, y)| y);
+    let offset = |h: &Harness<'static, App>| h.state().editor.last_offset.map_or(0.0, |(_, y, _)| y);
     let from = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.7);
     let events = |phase, pos| {
         let touch =
@@ -352,5 +352,66 @@ fn a_long_note_flung_glides_and_slows_down() {
     // A glide that goes a constant step at first and stops short would show equal steps.
     assert!(steps[1] < 0.95 * steps[0], "slowing from the start: {steps:?}");
     assert!(h.state().palette.is_none(), "scrolled, not pulled");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Owner's bug (2026-12-17, on the phone): the finger seemed not to grip the note. Among the
+/// causes, the bars hid as the note scrolled down and the note grew up into their room, its
+/// text jumping by a bar's height under the finger. Dragged up, the text follows the finger
+/// point for point at every frame, while the bars hide and when they come back.
+#[test]
+fn the_text_stays_under_the_finger_while_the_bars_hide_and_come_back() {
+    let (dir, s) = vault("note-grip");
+    let long: String = (0..400).map(|i| format!("Line {i}\n")).collect();
+    std::fs::write(dir.join("Long.md"), long).unwrap();
+    let mut s = s;
+    s.run("file.open", &json!({"path": "Long.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).with_step_dt(1.0 / 60.0).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.run();
+    assert!(!h.state().bars_hidden);
+    let finger = |h: &mut Harness<'static, App>, phase, pos| {
+        let touch =
+            egui::Event::Touch { device_id: egui::TouchDeviceId(0), id: egui::TouchId(5), phase, pos, force: None };
+        h.event(touch);
+        h.event(egui::Event::PointerMoved(pos));
+        if phase != egui::TouchPhase::Move {
+            let pressed = phase == egui::TouchPhase::Start;
+            let button = egui::PointerButton::Primary;
+            h.event(egui::Event::PointerButton { pos, button, pressed, modifiers: Modifiers::NONE });
+        }
+        h.step();
+    };
+    // A line in the middle of the screen, followed.
+    let line = 20;
+    let y = |h: &Harness<'static, App>| h.state().editor.line_frame(line).map(|r| r.top());
+    let mut at = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.8);
+    finger(&mut h, egui::TouchPhase::Start, at);
+    let (mut hid, mut followed) = (false, 0);
+    // Up by 6 points a frame, then down again: the bars hide, then come back.
+    let steps: Vec<f32> = std::iter::repeat_n(-6.0, 50).chain(std::iter::repeat_n(6.0, 50)).collect();
+    for dy in steps {
+        let before = y(&h);
+        at.y += dy;
+        finger(&mut h, egui::TouchPhase::Move, at);
+        hid |= h.state().bars_hidden;
+        if let (Some(a), Some(b)) = (before, y(&h)) {
+            // From the frame the touch is a scroll on, the line moves with the finger.
+            if (b - a).abs() > 0.0 {
+                followed += 1;
+                assert!((b - a - dy).abs() < 0.5, "the text jumped: {a} → {b} for a finger moving {dy}");
+            }
+        }
+    }
+    finger(&mut h, egui::TouchPhase::End, at);
+    assert!(hid, "the bars hid on the way");
+    assert!(!h.state().bars_hidden, "and came back");
+    assert!(followed > 80, "the line followed the finger: {followed} frames");
     let _ = std::fs::remove_dir_all(&dir);
 }

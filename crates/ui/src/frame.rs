@@ -158,7 +158,7 @@ impl App {
             self.side_panels(ui, &ctx);
         }
         let asks = self.panes(ui, &ctx, focus);
-        self.follow_the_scroll();
+        self.follow_the_scroll(&ctx);
         if !focus && self.compact {
             self.drawers(&ctx);
             let room = self.note_room.take();
@@ -940,13 +940,18 @@ impl App {
 
     /// Full screen on scroll (#35, M5), as Obsidian's on a phone: a narrow window's bars hide
     /// while the note scrolls down a few points, and come back when it scrolls up, reaches its
-    /// top, or the setting is off.
-    fn follow_the_scroll(&mut self) {
+    /// top, or the setting is off. They hide only once the note has scrolled by the room they
+    /// take above it: the note then grows up into that room with its text kept under the
+    /// finger (`kinetic`), where nearer its top the text would jump by a bar's height (owner's
+    /// bug, 2026-12-17: the finger seemed not to grip).
+    fn follow_the_scroll(&mut self, ctx: &egui::Context) {
         let on = self.compact && self.session.appearance.hide_bars_on_scroll;
         let scrolled = self.editor.scrolled;
+        let above = self.editor.view_rect.map_or(0.0, |r| r.top() - ctx.content_rect().top());
+        let room = self.editor.last_offset.is_some_and(|(_, offset, _)| offset >= above);
         if !on || self.editor.at_top || scrolled < -SCROLL_TURN {
             self.bars_hidden = false;
-        } else if scrolled > SCROLL_TURN {
+        } else if scrolled > SCROLL_TURN && room {
             self.bars_hidden = true;
         }
     }

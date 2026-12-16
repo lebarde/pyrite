@@ -9,7 +9,7 @@ use std::ffi::CString;
 use std::ptr;
 
 use objc2::runtime::AnyObject;
-use objc2::{class, msg_send};
+use objc2::{class, msg_send, sel};
 
 use crate::keyboard::{self, View};
 
@@ -38,7 +38,19 @@ pub fn present(view: &View, text: &str) {
         // (ios.rs), so that the next frame doesn't bring it back.
         let resigned: bool = msg_send![view, resignFirstResponder];
         let ended: bool = msg_send![window, endEditing: true];
-        log::info!("share sheet: keyboard down (resigned: {resigned}, ended: {ended})");
+        // The responder that holds the keyboard may not be the window's view: UIKit's application
+        // sends the resignation to the first responder wherever it is.
+        let app: *mut AnyObject = msg_send![class!(UIApplication), sharedApplication];
+        let sent: bool = match app.as_ref() {
+            Some(app) => {
+                msg_send![app, sendAction: sel!(resignFirstResponder), to: ptr::null_mut::<AnyObject>(), from: ptr::null_mut::<AnyObject>(), forEvent: ptr::null_mut::<AnyObject>()]
+            }
+            None => false,
+        };
+        let still: bool = msg_send![view, isFirstResponder];
+        log::info!(
+            "share sheet: keyboard down (resigned: {resigned}, ended: {ended}, sent: {sent}, still first: {still})"
+        );
         let body = keyboard::ns_string(&text);
         let items: *mut AnyObject = msg_send![class!(NSArray), arrayWithObject: body];
         let made: *mut AnyObject = msg_send![class!(UIActivityViewController), alloc];

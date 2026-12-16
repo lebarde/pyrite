@@ -415,3 +415,26 @@ fn the_text_stays_under_the_finger_while_the_bars_hide_and_come_back() {
     assert!(followed > 80, "the line followed the finger: {followed} frames");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Owner's request (2026-12-17, on the phone): a task's box is ticked with a tap, and the
+/// keyboard doesn't come for it (nor for a link or a fold: they act, they don't write). A tap
+/// on the text still brings it.
+#[test]
+fn ticking_a_box_does_not_bring_the_keyboard() {
+    let (dir, s) = vault("tick");
+    std::fs::write(dir.join("Tasks.md"), "intro\n- [ ] buy milk\n").unwrap();
+    let mut s = s;
+    s.run("file.open", &json!({"path": "Tasks.md"})).unwrap();
+    let mut h = phone(s);
+    h.run();
+    let p = h.state().editor.checkbox_center(1).expect("the box is drawn");
+    tap(&mut h, p);
+    h.run();
+    assert!(h.state().session.tab.doc.plain_text().starts_with("intro\n- [x] buy milk"), "ticked");
+    assert!(h.output().platform_output.ime.is_none(), "the tick brought the keyboard");
+    let text = h.state().editor.lines.first().map(|l| l.screen_rect().center()).expect("laid out");
+    tap(&mut h, text);
+    h.run();
+    assert!(h.output().platform_output.ime.is_some(), "a tap on the text brings it");
+    let _ = std::fs::remove_dir_all(&dir);
+}

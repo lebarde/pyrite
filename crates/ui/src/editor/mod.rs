@@ -322,6 +322,8 @@ pub struct Editor {
     pub finger_down: bool,
     /// The note was touched since it was opened: the soft keyboard may show.
     pub touched: bool,
+    /// A tap in this frame fell on the text (not on a box, a link…): the caret's handle shows.
+    tapped_text: bool,
     /// It was touched in this frame: the keyboard shows again, even if the system's Back
     /// button hid it.
     touched_now: bool,
@@ -609,7 +611,8 @@ impl Editor {
             }
             self.mouse(ui, look, s, &resp, &lines, &st, view, mode, &at, &mut asked);
             let menu = egui::Popup::default_response_id(&resp);
-            if let Some(action) = self.touch(ui, s, &lines, view, mode, resp.clicked(), menu) {
+            let tapped_text = std::mem::take(&mut self.tapped_text);
+            if let Some(action) = self.touch(ui, s, &lines, view, mode, tapped_text, menu) {
                 asked = Some(action);
             }
             if view.active {
@@ -1274,9 +1277,16 @@ impl Editor {
             }
             return;
         }
-        if resp.clicked() {
+        // What a line shows that acts when tapped (a box, a fold, a link, a footnote's mark, a
+        // listed note, a sound's bar, a picture) is touched to act, not to write: the phone's
+        // keyboard doesn't come for it (owner's request, 2026-12-17), nor the caret's handle;
+        // up already, it stays.
+        let tapped = resp.interact_pointer_pos().filter(|_| resp.clicked());
+        let target = tapped.and_then(|p| under.target(p, under.mods.command));
+        if tapped.is_some() && target.is_none() {
             self.touched = true;
             self.touched_now = true;
+            self.tapped_text = true;
         }
         if self.drag_text(ui, resp, lines, view, under.mods.command, asked) {
             return;
@@ -1284,7 +1294,6 @@ impl Editor {
         if let Some(p) = resp.interact_pointer_pos()
             && let Some(pos) = hit_lines(lines, view.doc, p)
         {
-            let target = if resp.clicked() { under.target(p, under.mods.command) } else { None };
             *asked = match target {
                 Some(target) => self.pressed_on(ui, s, &under, at, target),
                 None => under.pressed_text(resp, pos),

@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-16 | Android: Pyrite no longer stays frozen on its splash screen when opened again after hours in the background. Android had destroyed the activity and kept the process, whose event loop can't start twice; the process now ends with its activity (seen on the owner's Pixel: two `android_main` threads, « Activity destroy timeout ») |
 | 2026-12-16 | **Version 0.8.1**, asked for by the owner right after 0.8.0: on a phone, a finger going down over an open side panel no longer opens the command palette; the CI's iOS test passes on Windows |
 | 2026-12-16 | On a phone, a finger going down over an open side panel (left or right) scrolls the panel instead of opening the command palette (the owner's phone) |
 | 2026-12-16 | **Version 0.8.0, beta**, the owner's call: beta on Linux and Android, Windows and macOS built and tested by the CI but not yet tried by hand, iOS and iPadOS a preview (simulator, an unsigned `.ipa` to install yourself). Since 0.7.6: the iPhone and iPad app, the phone made closer to Obsidian (menus as sheets, a ⋮ in the title bar, the editing toolbar only over the keyboard, a vault picker for a finger, a capped drawer on a wide window), the keyboard's capitals from the words before the caret, Back one layer per press, the launcher icon on black, and the CI green on every system |

@@ -58,6 +58,24 @@ public class PyriteActivity extends NativeActivity {
         addContentView(field, new ViewGroup.LayoutParams(1, 1));
     }
 
+    /**
+     * The activity destroyed (Android trims a task left in the background for hours, or ends
+     * an activity gone idle): the process ends with it, so that the next launch starts a new
+     * one. NativeActivity's own onDestroy waits for `android_main` to return, and it never
+     * does: winit keeps its event loop when the activity goes, and makes one per process,
+     * never a second. The process stayed, and the next activity in it showed the splash screen
+     * forever (owner's bug, 2026-12-16; seen on the Pixel: two `android_main` threads, « Activity
+     * destroy timeout »). So the process ends before `super.onDestroy()`. The note is already
+     * saved: Android takes the window away before it destroys the activity, and Rust saves
+     * when its window goes (`Mobile::save`, eframe's suspend). A configuration change doesn't
+     * destroy the activity: the manifest handles them all in place.
+     */
+    @Override
+    protected void onDestroy() {
+        android.os.Process.killProcess(android.os.Process.myPid());
+        super.onDestroy();
+    }
+
     /** From Rust, on any thread: show or hide the soft keyboard. */
     public void keyboard(final boolean show) {
         runOnUiThread(new Runnable() {

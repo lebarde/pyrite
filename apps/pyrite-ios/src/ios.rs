@@ -338,4 +338,13 @@ impl eframe::App for Phone {
     fn on_exit(&mut self) {
         self.app.save_on_exit();
     }
+    /// eframe also saves on a timer: in the self-test only the save on leaving (and the exit)
+    /// may save the text, so the check proves what the suspension did.
+    fn auto_save_interval(&self) -> std::time::Duration {
+        if self.selftest.is_some() {
+            std::time::Duration::from_secs(86_400)
+        } else {
+            std::time::Duration::from_secs(30)
+        }
+    }
 }

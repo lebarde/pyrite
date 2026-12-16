@@ -1,0 +1,149 @@
+//! A phone's sheets (2026-12-16, as Obsidian's): the ☰ menu and the note's ⋮ rise from the foot
+//! of the window, their rows as tall as a finger touches; a tap on the dimmed window, Back or a
+//! swipe down on the grip closes them; an entry runs its command. The vault switcher of the
+//! left drawer is a sheet too.
+#![cfg(not(target_arch = "wasm32"))]
+
+use egui::{Key, Modifiers, Pos2, Rect};
+use egui_kittest::Harness;
+use egui_kittest::kittest::Queryable;
+use pyrite_engine::Session;
+use serde_json::json;
+
+use crate::App;
+
+/// The window of a phone, 412 × 900 points, touched.
+const PHONE: (f32, f32) = (412.0, 900.0);
+/// The least a touched row is tall (Android's 48 dp).
+const FINGER: f32 = 48.0;
+
+/// A phone showing the session's vault and note.
+fn phone(s: Session) -> Harness<'static, App> {
+    Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    )
+}
+
+/// A vault on disk: `A.md`, and `Other.md` (for a second vault, in the list of vaults).
+fn vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = crate::tests::temp_root().join(format!("pyrite-ui-sheet-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    (dir, s)
+}
+
+/// A tap at `p`: a press and a release there.
+fn tap(h: &mut Harness<'static, App>, p: Pos2) {
+    h.hover_at(p);
+    h.step();
+    for pressed in [true, false] {
+        h.event(egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: Modifiers::NONE,
+        });
+        h.step();
+    }
+}
+
+/// A drag from `from` down by `down` points, released.
+fn swipe_down(h: &mut Harness<'static, App>, from: Pos2, down: f32) {
+    h.hover_at(from);
+    h.step();
+    h.event(egui::Event::PointerButton {
+        pos: from,
+        button: egui::PointerButton::Primary,
+        pressed: true,
+        modifiers: Modifiers::NONE,
+    });
+    h.step();
+    for k in 1..=6 {
+        h.event(egui::Event::PointerMoved(from + egui::vec2(0.0, down * k as f32 / 6.0)));
+        h.step();
+    }
+    h.event(egui::Event::PointerButton {
+        pos: from + egui::vec2(0.0, down),
+        button: egui::PointerButton::Primary,
+        pressed: false,
+        modifiers: Modifiers::NONE,
+    });
+    h.run();
+}
+
+/// The rectangle of the labelled node, taken by its label exactly (the last one shown: a title
+/// bar's button can share a command's label).
+fn rect_of(h: &Harness<'static, App>, label: &str) -> Rect {
+    h.get_all_by_label(label).last().unwrap_or_else(|| panic!("no {label:?}")).rect()
+}
+
+#[test]
+fn the_ribbon_menu_rises_as_a_sheet_of_finger_sized_rows() {
+    let (dir, s) = vault("ribbon");
+    let mut h = phone(s);
+    h.run();
+    assert!(h.query_by_label("Open Command Palette").is_none(), "shut at first");
+    h.get_by_label("Ribbon").click();
+    h.run();
+    let row = rect_of(&h, "Open Command Palette");
+    assert!(row.height() >= FINGER, "a row is {} tall, not a finger's {FINGER}", row.height());
+    assert!(row.center().y > PHONE.1 / 2.0, "the sheet stands at the foot: {row:?}");
+    // An entry runs its command, and the sheet goes.
+    h.get_by_label("Open Command Palette").click();
+    h.run();
+    assert!(h.state().palette.is_some(), "the entry ran");
+    h.key_press(Key::Escape);
+    h.run();
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_tap_on_the_dimmed_window_or_back_closes_the_ribbon_menu() {
+    let (dir, s) = vault("dim");
+    let mut h = phone(s);
+    h.run();
+    h.get_by_label("Ribbon").click();
+    h.run();
+    assert!(h.query_by_label("Open Command Palette").is_some());
+    // The title bar is dimmed, not the sheet: a tap there closes the sheet.
+    tap(&mut h, Pos2::new(200.0, 30.0));
+    h.run();
+    assert!(h.query_by_label("Open Command Palette").is_none(), "the dim closed the sheet");
+    h.get_by_label("Ribbon").click();
+    h.run();
+    h.key_press(Key::BrowserBack);
+    h.run();
+    assert!(h.query_by_label("Open Command Palette").is_none(), "Back closed the sheet");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_swipe_down_on_the_grip_closes_the_sheet() {
+    let (dir, s) = vault("swipe");
+    let mut h = phone(s);
+    h.run();
+    h.get_by_label("Ribbon").click();
+    h.run();
+    // The sheet's topmost row: the grip is the strip above it.
+    let top = h
+        .get_all_by_role(egui::accesskit::Role::Button)
+        .map(|n| n.rect())
+        .filter(|r| r.bottom() <= PHONE.1 && r.top() > PHONE.1 * 0.45)
+        .map(|r| r.top())
+        .fold(f32::MAX, f32::min);
+    assert!(top < PHONE.1 * 0.75, "the sheet's top is {top}");
+    let grip = Pos2::new(PHONE.0 / 2.0, top - 12.0);
+    swipe_down(&mut h, grip, 120.0);
+    h.run();
+    assert!(h.query_by_label("Open Command Palette").is_none(), "the swipe closed the sheet");
+    let _ = std::fs::remove_dir_all(&dir);
+}

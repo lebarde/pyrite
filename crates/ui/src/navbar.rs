@@ -134,11 +134,13 @@ impl App {
         let mut chosen = None;
         let items = pyrite_engine::plugins::ribbon(&self.session);
         crate::menu::show(egui::Popup::menu(&resp).open_memory(open), |ui| {
-            for id in items.iter().map(String::as_str).chain(["workspace.openSettings"]) {
-                if crate::menu::command(ui, &mut self.look, &self.session, id, None) {
-                    chosen = Some(id.to_string());
+            crate::sheet::card(ui, |ui| {
+                for id in items.iter().map(String::as_str).chain(["workspace.openSettings"]) {
+                    if crate::menu::command(ui, &mut self.look, &self.session, id, None) {
+                        chosen = Some(id.to_string());
+                    }
                 }
-            }
+            });
         });
         if let Some(id) = chosen {
             self.run(&id, json!({}));

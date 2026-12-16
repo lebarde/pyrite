@@ -62,6 +62,7 @@ pub mod record;
 mod remote;
 mod rows;
 pub mod settings;
+mod sheet;
 pub mod shell;
 mod slide;
 mod slides;
@@ -1338,6 +1339,8 @@ mod tests_chat;
 mod tests_dock;
 #[cfg(test)]
 mod tests_explorer;
+#[cfg(test)]
+mod tests_sheet;
 #[cfg(test)]
 mod tests_tables;
 #[cfg(test)]

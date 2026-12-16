@@ -13,6 +13,7 @@ use pyrite_engine::style::{Node, State};
 use pyrite_i18n::tr;
 
 use crate::look::{Look, color, paint_box, tint};
+use crate::sheet;
 
 pub const MENU: Node<'static> = Node::new("menu");
 
@@ -51,7 +52,11 @@ pub fn item(
         ui.fonts_mut(|f| f.layout_no_wrap(hint.to_string(), font.clone(), color(base.color)).size().x) + 2.0 * GAP
     };
     let needed = pad.left + border.left + side + GAP + text_w + hint_w + pad.right + border.right;
-    let h = (base.font_size * base.line_height).max(side) + pad.top + pad.bottom + border.top + border.bottom;
+    let mut h = (base.font_size * base.line_height).max(side) + pad.top + pad.bottom + border.top + border.bottom;
+    // A sheet's row is a finger's size, as Android's (48 dp).
+    if sheets(ui.ctx()) {
+        h = h.max(sheet::ROW);
+    }
     // Every row of a menu is as wide as its widest (remembered from the frame before).
     // A sheet's rows, as wide as it.
     let w = if sheets(ui.ctx()) {
@@ -206,11 +211,6 @@ pub fn submenu<R>(
     r
 }
 
-/// Between a sheet and the window's edges, in points.
-const SHEET_MARGIN: f32 = 8.0;
-/// The most of the window's height a sheet takes.
-const SHEET_HEIGHT: f32 = 0.75;
-
 /// A sheet's state, kept between frames: which it is and the pass it last showed at; the
 /// submenus open, by name, outermost first; how deep the rows being drawn are; whether this
 /// frame's tap stays in the sheet (it opened or left a submenu).
@@ -246,10 +246,10 @@ pub(crate) fn set_sheets(ctx: &egui::Context, on: bool) {
     ctx.data_mut(|d| d.insert_temp(id, on));
 }
 
-/// Where a sheet stands, and how wide it is: at the foot of the window, across it.
+/// Where a sheet of a submenu stands, and how wide it is: at the foot of the window, across it.
 fn sheet_place(ctx: &egui::Context) -> (egui::Pos2, f32) {
     let screen = ctx.content_rect();
-    (egui::pos2(screen.center().x, screen.bottom() - SHEET_MARGIN), (screen.width() - 2.0 * SHEET_MARGIN).max(0.0))
+    (egui::pos2(screen.center().x, screen.bottom()), screen.width())
 }
 
 /// A submenu shown in a sheet's place: ‹ and its name on top (a tap comes back), then its
@@ -279,7 +279,7 @@ fn page<R>(
                     sheet.put(ctx);
                 }
                 ui.separator();
-                rows(ui, ctx, |ui| content(ui, look))
+                sheet::rows(ui, ctx.content_rect().height() * sheet::MAX_HEIGHT, |ui| content(ui, look))
             })
         });
     let r = shown.inner.inner;
@@ -288,14 +288,6 @@ fn page<R>(
         close_sheet(ctx);
     }
     Some(r)
-}
-
-/// A sheet's rows: scrolled when taller than the room. As tall as they are up to that, whatever
-/// room the sheet had the frame before (it stands on the window's foot, from its height then).
-fn rows<R>(ui: &mut egui::Ui, ctx: &egui::Context, content: impl FnOnce(&mut egui::Ui) -> R) -> R {
-    let height = ctx.content_rect().height() * SHEET_HEIGHT;
-    let area = egui::ScrollArea::vertical().max_height(height).min_scrolled_height(height);
-    crate::kinetic::show(ui, area, |ui| ui.scope_builder(egui::UiBuilder::new().closable(), content).inner).inner
 }
 
 /// The click of this frame leaves the menu open (a tick in it), as a sheet too.
@@ -324,47 +316,22 @@ pub fn show<R>(popup: egui::Popup<'_>, content: impl FnOnce(&mut egui::Ui) -> R)
     let pass = ctx.cumulative_pass_nr();
     // Every menu of the frame passes here, open or not: only an open one touches the state.
     let was_open = Sheet::get(&ctx).shown.is_some_and(|(shown, at)| shown == id && at + 1 >= pass);
+    // Under a submenu, the sheet itself shows nothing: its rows are laid out hidden, to keep
+    // the room the submenu's sheet is drawn over.
     let inner = was_open && !Sheet::get(&ctx).path.is_empty();
-    let (at, width) = sheet_place(&ctx);
-    // Under a submenu, the sheet itself shows nothing: its rows are drawn hidden, to reach the
-    // submenu's (shown over them).
-    let frame = if inner { egui::Frame::NONE } else { egui::Frame::popup(&ctx.global_style()) };
-    let margin = frame.total_margin().sum().x;
-    let popup = popup
-        .anchor(egui::PopupAnchor::Position(at))
-        .align(egui::RectAlign::TOP)
-        .align_alternatives(&[])
-        .gap(0.0)
-        .width(width)
-        .frame(frame)
-        .close_behavior(egui::PopupCloseBehavior::IgnoreClicks);
-    let shown = popup.show(|ui| {
+    let shown = sheet::show(popup, inner, |ui| {
         let mut sheet = if was_open { Sheet::get(&ctx) } else { Sheet::default() };
         sheet.shown = Some((id, pass));
         sheet.depth = 0;
         sheet.keep = false;
         sheet.put(&ctx);
-        // Hidden, its rows keep their room: the sheet stands where it did when they show again.
-        if inner {
-            ui.set_invisible();
-        }
-        ui.set_width(width - margin);
-        rows(ui, &ctx, content)
+        content(ui)
     })?;
-    if shown.response.should_close() {
-        egui::Popup::close_id(&ctx, id);
-    }
-    // The window behind, dimmed: a tap there puts the sheet away (and does nothing else).
-    let screen = ctx.content_rect();
-    egui::Area::new(Sheet::id().with("scrim")).order(egui::Order::Middle).fixed_pos(screen.min).show(&ctx, |ui| {
-        ui.allocate_rect(screen, Sense::click());
-        ui.painter().rect_filled(screen, 0.0, egui::Color32::from_black_alpha(96));
-    });
     // A tap chooses (or misses): the sheet goes, unless it opened or left a submenu.
     if was_open && ctx.input(|i| i.pointer.any_click()) && !Sheet::get(&ctx).keep {
         egui::Popup::close_id(&ctx, id);
     }
-    Some(shown.inner)
+    Some(shown)
 }
 
 /// A command a menu chose, with its parameters.

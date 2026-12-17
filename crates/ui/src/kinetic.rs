@@ -17,7 +17,8 @@
 //!   Flutter's trackers), not from two points: a finger's points come unevenly, and the last
 //!   two alone give a speed far off. A finger held still before it lifts flings nothing.
 //! - **It glides as Android's lists fling** (its `OverScroller`, whose curve is public, Apache
-//!   2.0, rewritten here): how far and how long follow from the speed by a physical friction,
+//!   2.0, rewritten here), with twice its friction ([`FRICTION`]) and its slow end cut
+//!   ([`SETTLED`]): how far and how long follow from the speed by a physical friction,
 //!   the distance growing faster than the speed (a slow flick goes a little way, briefly; a
 //!   fast one far), along a curve that starts at the finger's speed and slows to a stop. A
 //!   glide of the same length at every speed, or a longer one (UIScrollView's, which Pyrite
@@ -40,8 +41,11 @@ use std::collections::VecDeque;
 
 use egui::{Id, Pos2, Rect, ScrollArea, Sense, Ui, scroll_area::ScrollAreaOutput};
 
-/// The friction of a fling, Android's (`ViewConfiguration.getScrollFriction`).
-const FRICTION: f64 = 0.015;
+/// The friction of a fling: twice Android's (`ViewConfiguration.getScrollFriction`, 0.015).
+/// With Android's, a flick at 1,000 points a second glided 0.55 s; the owner found the glides
+/// far too long for the quick flicks made on a phone (2026-12-17). Twice the friction makes
+/// them about 0.6 times as long and as far.
+const FRICTION: f64 = 0.03;
 /// Earth's gravity in points (Android's dp, 160 an inch) a second squared, times Android's
 /// tuning of 0.84: with [`FRICTION`], the deceleration a fling starts with.
 const GRAVITY: f64 = 9.806_65 * 39.37 * 160.0 * 0.84;
@@ -57,6 +61,10 @@ const TIME_P2: f64 = INFLEXION;
 const PLACE_P1: f64 = 0.5;
 /// The least speed that flings (points a second): Android's 50 dp a second.
 const STOP: f32 = 50.0;
+/// Under this speed a glide has stopped (points a second): it moves less than a point in a
+/// frame, which reads as still. The end of the curve creeps on slower than that for about a
+/// fifth of its time; it is cut there, a few points short.
+const SETTLED: f32 = 60.0;
 /// Over this speed a glide touched is stopped, not chosen in.
 const CATCH: f32 = 60.0;
 /// The fastest one fling goes (points a second): Android's greatest fling speed, 8,000 dp a
@@ -224,8 +232,9 @@ impl Glide {
         self.distance * self.progress(now).1 as f32
     }
 
+    /// Whether it has stopped: at its end, or too slow to be seen moving.
     fn over(&self, now: f64) -> bool {
-        now - self.since >= self.duration
+        now - self.since >= self.duration || self.speed(now).abs() < SETTLED
     }
 }
 
@@ -487,15 +496,19 @@ mod tests {
 
     #[test]
     fn a_glide_goes_as_androids_fling_and_its_place_is_the_clocks() {
-        // Android's formula: a fling at 1,000 dp a second goes 194 dp in 0.555 s.
+        // Android's formula with twice its friction: a fling at 1,000 points a second goes 117
+        // points in a third of a second (Android's own: 194 in 0.555 s).
         let g = Glide::new(100.0, 1000.0, 1.0);
-        assert!((g.distance - 194.3).abs() < 1.0, "{}", g.distance);
-        assert!((g.duration - 0.555).abs() < 0.005, "{}", g.duration);
+        assert!((g.distance - 116.6).abs() < 1.0, "{}", g.distance);
+        assert!((g.duration - 0.333).abs() < 0.005, "{}", g.duration);
+        // Its slow end is cut: it stops, seen still, about 0.27 s after it was let go.
+        let stops = (1..1000).map(|k| 1.0 + f64::from(k) / 1000.0).find(|&t| g.over(t)).unwrap_or(2.0);
+        assert!((stops - 1.272).abs() < 0.01, "{stops}");
         // It starts at the finger's speed, slows down all the way, and stops there.
         assert_eq!(g.offset(1.0), 100.0);
         assert!((g.speed(1.0) - 1000.0).abs() < 5.0, "{}", g.speed(1.0));
         let stretch = |a: f64| g.offset(a + 0.1) - g.offset(a);
-        assert!(stretch(1.0) > stretch(1.1) && stretch(1.1) > stretch(1.2) && stretch(1.2) > stretch(1.3));
+        assert!(stretch(1.0) > stretch(1.1) && stretch(1.1) > stretch(1.2));
         assert!(g.speed(1.0 + 0.99 * g.duration) < 30.0, "{}", g.speed(1.0 + 0.99 * g.duration));
         assert!(g.over(1.6) && (g.offset(1.6) - (100.0 + g.distance)).abs() < 1e-3);
         // A fast flick goes far and a slow one a little way: four times the speed, eleven times
@@ -662,7 +675,7 @@ mod tests {
     }
 
     /// The owner's bugs (2026-12-16 and 17, on the phone): a scroll seemed to go at one speed,
-    /// then to slide on as on ice. Flung at a speed, the glide goes as far as Android's fling,
+    /// then to slide on as on ice. Flung at a speed, the glide goes as far as its curve says,
     /// slowing down from the start, whatever the frame rate.
     #[test]
     fn a_fling_glides_as_far_and_as_smoothly_at_any_frame_rate() {
@@ -673,18 +686,18 @@ mod tests {
             let frames = (0.1 / dt).round() as u32;
             p.flick(250.0, -120.0, frames);
             let from = p.offset;
-            // Its steps, a tenth of a second each: every one shorter than the one before.
+            // Its steps, 80 ms each: every one shorter than the one before.
             let mut steps = Vec::new();
-            for _ in 0..5 {
+            for _ in 0..3 {
                 let a = p.offset;
-                p.wait_for(0.1);
+                p.wait_for(0.08);
                 steps.push(p.offset - a);
             }
             assert!(steps.windows(2).all(|w| w[1] < w[0]), "at {dt}: {steps:?}");
             p.wait_for(5.0);
             let gone = p.offset - from;
-            let android = Glide::new(0.0, 1200.0, 0.0).distance;
-            assert!((gone - android).abs() < 0.12 * android, "at {dt}: {gone} against {android}");
+            let curve = Glide::new(0.0, 1200.0, 0.0).distance;
+            assert!((gone - curve).abs() < 0.12 * curve, "at {dt}: {gone} against {curve}");
             far.push(gone);
         }
         let (lo, hi) = far.iter().fold((f32::MAX, 0.0f32), |(lo, hi), &f| (lo.min(f), hi.max(f)));

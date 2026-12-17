@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-17 | On a touch screen, a fling glides about half as long as before: twice Android's friction, and its slow end, where the text no longer seems to move, cut off (a flick at 1,000 points a second glides 0.27 s instead of 0.55 s; the owner found 0.5 s far too long for the quick flicks made on a phone) |
 | 2026-12-17 | On a phone, the soft keyboard is down when Pyrite starts or comes back from another app: Android no longer shows it by itself, and the app tells it again what the note wants once back (the owner's phone) |
 | 2026-12-17 | On a phone, ticking a task's box no longer brings the keyboard up, nor does a tap on a link, a callout's fold, a footnote's mark, a listed note, a sound's bar or a picture: they act, they don't write; a tap on the text still brings it (the owner's request) |
 | 2026-12-17 | On a touch screen, the finger grips the note and the lists as in other Android apps: a fling goes as far and as long as Android's (its curve: a slow flick a little way, briefly; a fast one far), where it slid on as on ice; and on a phone the text no longer jumps under the finger when the bars hide or come back as the note scrolls, the bars hiding only once the note has scrolled by their height (the owner's phone) |

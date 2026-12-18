@@ -345,13 +345,19 @@ public class PyriteActivity extends NativeActivity {
          *  caret, and what replaced it. */
         private void tell() {
             String now = text.toString();
+            int caretNow = Math.max(0, getSelectionEnd(text));
+            // The unchanged ends stop at the caret, before and after the change: Rust writes at
+            // its caret, so "wrld" made "world" by the keyboard, the caret after the word, is
+            // "rld" removed and "orld" written, not an "o" written at the caret.
             int start = 0;
             int max = Math.min(was.length(), now.length());
-            while (start < max && was.charAt(start) == now.charAt(start)) {
+            int startMax = Math.min(caretWas, caretNow);
+            while (start < max && start < startMax && was.charAt(start) == now.charAt(start)) {
                 start++;
             }
             int end = 0;
-            while (end < max - start
+            int endMax = Math.min(was.length() - caretWas, now.length() - caretNow);
+            while (end < max - start && end < endMax
                     && was.charAt(was.length() - 1 - end) == now.charAt(now.length() - 1 - end)) {
                 end++;
             }

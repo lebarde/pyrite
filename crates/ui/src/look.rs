@@ -540,11 +540,10 @@ impl Look {
                 self.unknown.insert(format!("{}.{}", n.tag, n.classes.join(".")));
             }
         }
-        let root_class = [self.theme.scheme_class()];
-        let mobile = [self.theme.scheme_class(), "is-mobile"];
         // A touch screen packs the lists (the theme's `.is-mobile` rules) and sizes them for a finger.
-        let root = if self.finger { Node::with("app", &mobile) } else { Node::with("app", &root_class) };
-        let style = self.cache.get_under(&self.theme, root, path);
+        let both = [self.theme.scheme_class(), "is-mobile"];
+        let root_classes = if self.finger { &both[..] } else { &both[..1] };
+        let style = self.cache.get_under(&self.theme, Node::with("app", root_classes), path);
         // A right-to-left window's boxes are turned (a panel's border on its other side), not
         // what a note, a canvas or a graph holds: they go their own way.
         let own_way = path.first().is_some_and(|n| matches!(n.tag, "editor" | "canvas" | "graph"));

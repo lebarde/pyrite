@@ -6985,6 +6985,9 @@ fn a_touch_screen_has_targets_for_a_finger() {
     h.get_by_label("Toggle Left Sidebar").click();
     h.run();
     big(&h, "sub", crate::look::FINGER_ROW);
+    // A panel's row asks only the finger's row, not a button's 44: the drawer shows more rows.
+    let row = h.get_by_label("sub").rect().height();
+    assert!(row < crate::look::FINGER, "a panel's row is {row} tall, a button's {}", crate::look::FINGER);
     big(&h, "New note", crate::look::FINGER);
     let _ = std::fs::remove_dir_all(&dir);
 }

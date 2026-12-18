@@ -6721,6 +6721,44 @@ fn a_phone_selects_with_handles_and_a_text_bar() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A selection's handle dragged sideways by a finger is the selection's (the owner's bug on a
+/// phone, 2026-12-18): it grows, and the left drawer, which a finger swiped right over the note
+/// pulls out, stays in; nor does a long touch (which selects a word) then dragged sideways. A
+/// finger swiped on the text, away from the handles, still pulls it out.
+#[test]
+fn a_finger_on_a_selection_handle_opens_no_drawer() {
+    use pyrite_engine::Selection;
+    use pyrite_engine::model::Pos;
+    let (dir, mut h) = on_a_phone("touch-select-drawer", "alpha beta gamma delta epsilon\n\n\n\n\n\n\n\n\n\nend\n");
+    h.state_mut().session.tab.sel = Selection { anchor: Pos::new(0, 6), focus: Pos::new(0, 10) };
+    h.run();
+    let end = h.state().editor.touch_handles().get(1).copied().expect("the end's handle");
+    finger_frames(&mut h, end, egui::pos2(390.0, end.y), 0.0);
+    let sel = h.state().session.tab.sel;
+    assert!(sel.ordered().1.off > 10, "the selection grew: {sel:?}");
+    let drawers = |h: &Harness<'_, App>| {
+        let w = h.state().session.workspace;
+        (w.left_sidebar, w.right_sidebar)
+    };
+    assert_eq!(drawers(&h), (false, false), "no drawer for the handle");
+    // Away from the handles, lower in the note: a long touch, then sideways.
+    let y = h.state().editor.lines.iter().find(|l| l.block == 6).map(|l| l.screen_rect().center().y).unwrap();
+    h.state_mut().session.tab.sel = Selection::caret(Pos::new(10, 0));
+    h.run();
+    let word = h.state().editor.lines.iter().find(|l| l.block == 10).map(|l| l.screen_rect()).unwrap();
+    let at = egui::pos2(word.left() + 8.0, word.center().y);
+    finger_frames(&mut h, at, at + egui::vec2(270.0, 0.0), 1.0);
+    let sel = h.state().session.tab.sel;
+    assert_eq!(sel.ordered(), (Pos::new(10, 0), Pos::new(10, 3)), "the long touch selected the word");
+    assert_eq!(drawers(&h), (false, false), "no drawer after a long touch");
+    // A swipe.
+    h.state_mut().session.tab.sel = Selection::caret(Pos::new(10, 0));
+    h.run();
+    finger_frames(&mut h, egui::pos2(60.0, y), egui::pos2(330.0, y), 0.0);
+    assert!(h.state().session.workspace.left_sidebar, "a swipe on the text pulls the left drawer out");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// A tap on a phone places the caret with its handle under it (#35, M13); dragged, the caret
 /// follows; tapped, the bar offers Paste; typing puts the handle away.
 #[test]
@@ -7701,6 +7739,42 @@ fn finger_drag(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) 
     h.event(egui::Event::PointerGone);
     h.run();
     picked
+}
+
+/// A finger dragged from `from` to `to` in steps, each touch in the same frame as the pointer
+/// events it brings (as egui-winit sends them on a phone; `Harness::event` gives each event a
+/// frame of its own), after holding it still `hold` seconds where it touched.
+fn finger_frames(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2, hold: f64) {
+    let touch = |phase, pos| egui::Event::Touch {
+        device_id: egui::TouchDeviceId(1),
+        id: egui::TouchId(4),
+        phase,
+        pos,
+        force: None,
+    };
+    let button = |pos, pressed| egui::Event::PointerButton {
+        pos,
+        button: egui::PointerButton::Primary,
+        pressed,
+        modifiers: Modifiers::NONE,
+    };
+    let frame = |h: &mut Harness<'static, App>, events: Vec<egui::Event>| {
+        h.input_mut().events.extend(events);
+        h.step();
+    };
+    frame(h, vec![touch(egui::TouchPhase::Start, from), egui::Event::PointerMoved(from), button(from, true)]);
+    if hold > 0.0 {
+        let now = h.ctx.input(|i| i.time);
+        h.input_mut().time = Some(now + hold);
+        frame(h, Vec::new());
+    }
+    for k in 1..=8 {
+        let p = from + (to - from) * (k as f32 / 8.0);
+        frame(h, vec![touch(egui::TouchPhase::Move, p), egui::Event::PointerMoved(p)]);
+    }
+    frame(h, vec![touch(egui::TouchPhase::End, to), button(to, false), egui::Event::PointerGone]);
+    // Long enough for a drawer let go to get where it goes.
+    h.run_steps(60);
 }
 
 /// On a phone (#35), a finger dragged up or down the file explorer's drawer scrolls it, as in

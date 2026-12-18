@@ -849,6 +849,7 @@ impl App {
     /// sideways into a note). Not in Focus Mode, or over a dialog.
     fn swipe(&mut self, ctx: &egui::Context) {
         let time = ctx.input(|i| i.time);
+        self.swipe.see_claims(ctx);
         let gesture = ctx.input(|i| self.swipe.read(&i.events, time));
         self.swipe.rooms.clear();
         self.swipe.bars.clear();

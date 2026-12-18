@@ -6,6 +6,11 @@
 //!
 //! Only a finger counts (egui's touch events, which a mouse never sends), and only one: two are
 //! a pinch. A finger that goes up or down first scrolls, and the swipe is off until it lifts.
+//!
+//! A finger a widget took is that widget's, not a swipe (the owner's bug on a phone,
+//! 2026-12-18: a selection's handle dragged right pulled the left drawer out with it): one
+//! that drags it (a handle, a corner, a slider), or one held still long enough to be a long
+//! touch (which selects a word, or opens a menu).
 
 use egui::{Event, Pos2, Rect, TouchId, TouchPhase};
 
@@ -66,6 +71,9 @@ pub(crate) struct Swipe {
     /// scrolls sideways itself, such as a phone's formatting toolbar, drawn over the note's room
     /// (last frame's). The bar scrolls; no drawer opens.
     pub bars: Vec<Rect>,
+    /// Whether the finger on the screen is a widget's ([`Swipe::see_claims`]): while it hasn't
+    /// gone sideways, it is no swipe, nor a pull, until it lifts.
+    pub claimed: bool,
 }
 
 impl Swipe {
@@ -99,6 +107,9 @@ impl Swipe {
                     });
                 }
                 TouchPhase::Move => {
+                    if self.claimed && self.track.is_some_and(|t| t.id == id && t.side.is_none()) {
+                        self.track = None;
+                    }
                     let Some(t) = self.track.as_mut().filter(|t| t.id == id) else { continue };
                     t.at = pos;
                     let d = pos - t.from;
@@ -145,6 +156,10 @@ impl Swipe {
         if pulled {
             return Some(Gesture::Down);
         }
+        // Held still into a long touch, which moves nothing.
+        if self.claimed && self.track.is_some_and(|t| t.side.is_none()) {
+            self.track = None;
+        }
         released.or_else(|| {
             let t = self.track?;
             Some(Gesture::Side { toward: t.side?, dx: t.at.x - t.from.x, released: None })
@@ -154,6 +169,33 @@ impl Swipe {
     /// Whether a finger is on the screen.
     pub fn finger_down(&self) -> bool {
         !self.down.is_empty()
+    }
+
+    /// Whether the finger is a widget's at this frame, from egui's reading of it (before
+    /// `read`, while `rooms` are still the last frame's): held still as long as a long touch,
+    /// or dragging a widget. Not a widget that covers the room the finger started in (a ground,
+    /// as a scroll area's), which a swipe crosses; nor a row picked up to be dropped elsewhere,
+    /// which, dragged sideways, was a swipe (`App::swipe` lets it go).
+    pub fn see_claims(&mut self, ctx: &egui::Context) {
+        let options = ctx.options(|o| o.input_options);
+        let (origin, long_touch) = ctx.input(|i| {
+            let p = &i.pointer;
+            let still = p.total_drag_delta().is_some_and(|d| d.length() <= options.max_click_dist);
+            let held = p.press_start_time().is_some_and(|t| i.time - t > options.max_click_duration);
+            (p.press_origin(), i.any_touches() && p.primary_down() && still && held)
+        });
+        let dragged = ctx
+            .dragged_id()
+            .filter(|_| !egui::DragAndDrop::has_any_payload(ctx))
+            .and_then(|id| ctx.read_response(id))
+            .map(|r| r.rect);
+        self.claimed = long_touch || origin.zip(dragged).is_some_and(|(at, w)| self.takes(at, w));
+    }
+
+    /// Whether a widget dragged at `widget` takes a finger that started at `at`: unless it
+    /// covers the room the finger started in.
+    fn takes(&self, at: Pos2, widget: Rect) -> bool {
+        !self.rooms.iter().any(|room| room.contains(at) && widget.contains_rect(*room))
     }
 }
 
@@ -232,6 +274,44 @@ mod tests {
         s.read(&[touch(4, TouchPhase::Start, 100.0, 300.0), touch(4, TouchPhase::Move, 150.0, 300.0)], 1.0);
         assert_eq!(s.read(&[touch(5, TouchPhase::Start, 300.0, 300.0)], 1.1), side(Toward::Right, 50.0, Some(0.0)));
         assert_eq!(s.read(&[touch(4, TouchPhase::Move, 250.0, 300.0)], 1.2), None);
+    }
+
+    #[test]
+    fn a_finger_a_widget_took_is_no_swipe_nor_pull() {
+        let mut s = swipe();
+        s.pull_room = s.rooms.first().copied();
+        // A handle dragged: neither sideways nor down does anything.
+        s.read(&[touch(1, TouchPhase::Start, 100.0, 300.0), touch(1, TouchPhase::Move, 108.0, 300.0)], 0.0);
+        s.claimed = true;
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 200.0, 300.0)], 0.1), None, "the handle's");
+        s.claimed = false;
+        assert_eq!(s.read(&[touch(1, TouchPhase::Move, 300.0, 300.0)], 0.2), None, "until it lifts");
+        s.read(&[touch(1, TouchPhase::End, 300.0, 300.0)], 0.3);
+        s.read(&[touch(2, TouchPhase::Start, 100.0, 300.0)], 0.4);
+        s.claimed = true;
+        assert_eq!(s.read(&[touch(2, TouchPhase::Move, 100.0, 400.0)], 0.5), None, "no pull");
+        s.claimed = false;
+        s.read(&[touch(2, TouchPhase::End, 100.0, 400.0)], 0.6);
+        // Held still into a long touch, a frame without a move: then sideways, nothing.
+        s.read(&[touch(3, TouchPhase::Start, 100.0, 300.0)], 1.0);
+        s.claimed = true;
+        assert_eq!(s.read(&[], 2.0), None);
+        s.claimed = false;
+        assert_eq!(s.read(&[touch(3, TouchPhase::Move, 200.0, 300.0)], 2.1), None, "the long touch's");
+        s.read(&[touch(3, TouchPhase::End, 200.0, 300.0)], 2.2);
+        // A swipe under way stays one.
+        s.read(&[touch(4, TouchPhase::Start, 100.0, 300.0), touch(4, TouchPhase::Move, 150.0, 300.0)], 3.0);
+        s.claimed = true;
+        assert_eq!(s.read(&[touch(4, TouchPhase::Move, 200.0, 300.0)], 3.1), side(Toward::Right, 100.0, None));
+    }
+
+    #[test]
+    fn a_widget_takes_the_finger_unless_it_covers_its_room() {
+        let s = swipe();
+        let at = pos2(100.0, 300.0);
+        assert!(s.takes(at, Rect::from_center_size(at, egui::vec2(40.0, 40.0))), "a handle");
+        assert!(!s.takes(at, Rect::from_min_max(pos2(-1.0, -1.0), pos2(401.0, 801.0))), "a ground");
+        assert!(s.takes(pos2(500.0, 300.0), Rect::from_min_max(pos2(-1.0, -1.0), pos2(401.0, 801.0))), "no room");
     }
 
     #[test]

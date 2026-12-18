@@ -27,8 +27,10 @@ import android.os.Bundle;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
+import android.view.Display;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowManager;
 import android.view.inputmethod.BaseInputConnection;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
@@ -58,6 +60,33 @@ public class PyriteActivity extends NativeActivity {
         super.onCreate(saved);
         field = new Field(this);
         addContentView(field, new ViewGroup.LayoutParams(1, 1));
+        askFastestRate();
+    }
+
+    /**
+     * The window asks for the screen's fastest rate. Rust's GL surface is no view, so it told
+     * Android nothing, and Android ran it at 60 Hz on a 120 Hz screen: the Pixel 9 Pro (Android
+     * 17) drew a scroll's frames 16.7 ms apart, the text a frame late under the finger, measured
+     * 2026-12-18 with SurfaceFlinger's latency; 8.3 ms apart with this. A wish on the surface
+     * itself (`Surface.setFrameRate`) did nothing there. This is a ceiling, not a floor: an idle
+     * note posts no frame, and the screen slows down as before.
+     */
+    @SuppressWarnings("deprecation")
+    private void askFastestRate() {
+        Display display = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                ? getDisplay()
+                : getWindowManager().getDefaultDisplay();
+        Display.Mode now = display.getMode();
+        float fastest = now.getRefreshRate();
+        for (Display.Mode m : display.getSupportedModes()) {
+            if (m.getPhysicalWidth() == now.getPhysicalWidth()
+                    && m.getPhysicalHeight() == now.getPhysicalHeight()) {
+                fastest = Math.max(fastest, m.getRefreshRate());
+            }
+        }
+        WindowManager.LayoutParams attributes = getWindow().getAttributes();
+        attributes.preferredRefreshRate = fastest;
+        getWindow().setAttributes(attributes);
     }
 
     /**

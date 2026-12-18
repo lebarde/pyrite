@@ -1,8 +1,8 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-17 · **Change:** minor (version 0.8.2, beta) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-18 · **Change:** minor (version 0.8.3, beta) · **Target:** Obsidian 1.15.1
 
-**Stage: beta** (version 0.8.2 on 2026-12-17, a fix for Android after 0.8.1 and 0.8.0 on 2026-12-16, the owner's calls, by platform: beta on Linux and Android; Windows and macOS beta, built and tested by the CI but not yet tried by hand; iOS and iPadOS a preview, checked in the simulator, an unsigned `.ipa` to install yourself. Before: alpha, 0.7.6 on 2026-12-15, 0.7.5 and 0.7.4 the same day; 0.7.3 on 2026-12-14, 0.7.2 on 2026-12-12, 0.7.1 the same day; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
+**Stage: beta** (version 0.8.3 on 2026-12-18, fixes for Android after 0.8.2 on 2026-12-17, 0.8.1 and 0.8.0 on 2026-12-16, the owner's calls, by platform: beta on Linux and Android; Windows and macOS beta, built and tested by the CI but not yet tried by hand; iOS and iPadOS a preview, checked in the simulator, an unsigned `.ipa` to install yourself. Before: alpha, 0.7.6 on 2026-12-15, 0.7.5 and 0.7.4 the same day; 0.7.3 on 2026-12-14, 0.7.2 on 2026-12-12, 0.7.1 the same day; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
 Pyrite aims for the workflow of Obsidian 1.15.1 (1.8.10 until 2026-11-20), then goes further on speed, openness and agent control. This page says where the project stands and what comes next; what landed is in [`CHANGELOG.md`](CHANGELOG.md).
 

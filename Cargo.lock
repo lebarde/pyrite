@@ -3335,7 +3335,7 @@ checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
 
 [[package]]
 name = "pyrite"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "arboard",
  "eframe",
@@ -3355,7 +3355,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-agent"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "getrandom 0.3.4",
  "pyrite-engine",
@@ -3364,7 +3364,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-android"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "android_logger",
  "eframe",
@@ -3381,7 +3381,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-assistant"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "pyrite-engine",
  "pyrite-harness",
@@ -3390,11 +3390,11 @@ dependencies = [
 
 [[package]]
 name = "pyrite-build"
-version = "0.8.2"
+version = "0.8.3"
 
 [[package]]
 name = "pyrite-cli"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "pyrite-agent",
  "pyrite-build",
@@ -3405,7 +3405,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-engine"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "chrono",
  "hayro",
@@ -3430,7 +3430,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-formats"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "proptest",
  "pyrite-model",
@@ -3440,7 +3440,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-geom"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "proptest",
  "thiserror 2.0.21",
@@ -3448,7 +3448,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-harness"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "pyrite-harness",
  "serde",
@@ -3457,7 +3457,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-harness-rig"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "futures",
  "pyrite-harness",
@@ -3469,18 +3469,18 @@ dependencies = [
 
 [[package]]
 name = "pyrite-i18n"
-version = "0.8.2"
+version = "0.8.3"
 
 [[package]]
 name = "pyrite-icon"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "png",
 ]
 
 [[package]]
 name = "pyrite-ios"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "block2 0.5.1",
  "eframe",
@@ -3498,7 +3498,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-math"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "proptest",
  "pyrite-model",
@@ -3508,7 +3508,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-mermaid"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "pyrite-model",
  "serde",
@@ -3516,7 +3516,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-model"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "proptest",
  "pyrite-geom",
@@ -3528,7 +3528,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-render"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "harfrust",
  "proptest",
@@ -3541,7 +3541,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-style"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "proptest",
  "serde",
@@ -3549,7 +3549,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-terminal"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "alacritty_terminal",
  "rustix 1.1.6",
@@ -3557,7 +3557,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-ui"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "egui",
  "egui_kittest",
@@ -3577,7 +3577,7 @@ dependencies = [
 
 [[package]]
 name = "pyrite-web"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "eframe",
  "egui",
@@ -5833,7 +5833,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "xtask"
-version = "0.8.2"
+version = "0.8.3"
 dependencies = [
  "pyrite-icon",
  "serde_json",

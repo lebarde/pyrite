@@ -395,6 +395,10 @@ const MIRRORED_KEPT: usize = 4096;
 /// The least side of what a finger touches, in points: phones ask 44 to 48 (Apple's 44 pt,
 /// Android's 48 dp, egui's points being Android's dp).
 pub const FINGER: f32 = 44.0;
+/// The least side of a row of a side panel on a touch screen. A panel is a long list of full-width
+/// rows: at Apple's 44 pt the drawer of a phone shows barely ten of them and the margins around
+/// each word look empty; 40 keeps a row well under a fingertip (the owner's request, 2026-12-18).
+pub const FINGER_ROW: f32 = 40.0;
 
 impl Look {
     pub fn new(theme: Arc<Theme>) -> Self {
@@ -417,10 +421,16 @@ impl Look {
         }
     }
 
-    /// The side of something touched (a button, a row) meant to be `side`: on a touch screen,
-    /// at least [`FINGER`]; as meant with a mouse.
+    /// The side of something touched (a button, a tab) meant to be `side`: on a touch screen,
+    /// at least [`FINGER`]; as meant with a mouse. Panel rows use [`Look::row_target`].
     pub fn target(&self, side: f32) -> f32 {
         if self.finger { side.max(FINGER) } else { side }
+    }
+
+    /// The side of a row of a side panel meant to be `side`: on a touch screen, at least
+    /// [`FINGER_ROW`]; as meant with a mouse.
+    pub fn row_target(&self, side: f32) -> f32 {
+        if self.finger { side.max(FINGER_ROW) } else { side }
     }
 
     /// Follow the session's theme (a new version empties the cache; what it changes jumps).
@@ -520,7 +530,8 @@ impl Look {
         text_format(s, self.font(s))
     }
 
-    /// The style of a path under the root (`app` with the scheme class is prepended).
+    /// The style of a path under the root (`app` with the scheme class, plus `.is-mobile` on a
+    /// touch screen, is prepended).
     pub fn style(&mut self, path: &[Node<'_>]) -> Arc<ComputedStyle> {
         #[cfg(test)]
         for n in path {
@@ -530,7 +541,10 @@ impl Look {
             }
         }
         let root_class = [self.theme.scheme_class()];
-        let style = self.cache.get_under(&self.theme, Node::with("app", &root_class), path);
+        let mobile = [self.theme.scheme_class(), "is-mobile"];
+        // A touch screen packs the lists (the theme's `.is-mobile` rules) and sizes them for a finger.
+        let root = if self.finger { Node::with("app", &mobile) } else { Node::with("app", &root_class) };
+        let style = self.cache.get_under(&self.theme, root, path);
         // A right-to-left window's boxes are turned (a panel's border on its other side), not
         // what a note, a canvas or a graph holds: they go their own way.
         let own_way = path.first().is_some_and(|n| matches!(n.tag, "editor" | "canvas" | "graph"));

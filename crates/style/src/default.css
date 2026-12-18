@@ -238,6 +238,10 @@ sidebar item.folder { color: var(--text-muted); }
 sidebar item.action { color: var(--accent); }
 sidebar button { padding: 3px; color: var(--text-muted); }
 sidebar button.is-active { color: var(--accent); background: var(--active); }
+/* On a touch screen (the root's `.is-mobile`): the side panels sit in a narrow drawer, and
+ * their rows are targets for a finger — the margins stay tight (owner's request, 2026-12-18). */
+app.is-mobile sidebar { padding: 4px 6px; }
+app.is-mobile sidebar item { padding: 2px 4px; }
 span.hint { color: var(--text-faint); font-size: 0.85em; }
 
 /* The assistant at work, where its next words will come: an icon that moves while it waits,

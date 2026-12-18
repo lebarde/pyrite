@@ -6950,9 +6950,11 @@ fn a_touch_screen_shows_no_shortcuts() {
     let _ = std::fs::remove_dir_all(temp_root().join(format!("pyrite-ui-no-keys-touch-{}", std::process::id())));
 }
 
-/// On a touch screen (#32), what a finger touches is at least 44 points across, as phones
-/// ask (Android's 48 dp, Apple's 44 pt): the toolbar's and the title bar's buttons, the
-/// explorer's rows, a panel's buttons. The icons keep their size.
+/// On a touch screen (#32), what a finger touches is big enough for it, as phones ask: the
+/// toolbar's and the title bar's buttons, a panel's buttons, the navigation bar are at least
+/// 44 points across (Android's 48 dp, Apple's 44 pt); a panel's rows (files, tags, bookmarks)
+/// are at least 40 (the owner's request, 2026-12-18: at 44 the phone's drawer wasted its room).
+/// The icons keep their size.
 #[test]
 fn a_touch_screen_has_targets_for_a_finger() {
     let (dir, mut s) = vault("finger");
@@ -6966,25 +6968,42 @@ fn a_touch_screen_has_targets_for_a_finger() {
         App::new(s).touch_screen(),
     );
     h.run();
-    let big = |h: &Harness<'_, App>, label: &str| {
+    let big = |h: &Harness<'_, App>, label: &str, least: f32| {
         let r = h.get_by_label(label).rect();
-        assert!(r.height() >= 44.0, "{label}: {r:?}");
+        assert!(r.height() >= least, "{label}: {r:?}");
     };
     // The navigation bar shows while the keyboard is down.
-    big(&h, "Navigate Back");
+    big(&h, "Navigate Back", crate::look::FINGER);
     // The editing toolbar shows over the keyboard, which a touch on the note asks for.
     let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
     click(&mut h, note);
     h.state_mut().soft_keyboard_shown(true);
     h.run();
     for label in ["Bold", "Undo", "Toggle Left Sidebar"] {
-        big(&h, label);
+        big(&h, label, crate::look::FINGER);
     }
     h.get_by_label("Toggle Left Sidebar").click();
     h.run();
-    big(&h, "sub");
-    big(&h, "New note");
+    big(&h, "sub", crate::look::FINGER_ROW);
+    big(&h, "New note", crate::look::FINGER);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// On a touch screen (the owner's request, 2026-12-18), the built-in theme packs the side
+/// panels — the file explorer, Tags and Bookmarks drawers showed wide margins on a phone:
+/// the built-in theme answers the root's `.is-mobile` with tighter margins, and a row asks
+/// no more than the finger needs.
+#[test]
+fn the_phone_packs_the_side_panels() {
+    let mut look = crate::look::Look::new(Session::new(sample_document()).appearance.theme().clone());
+    let item = [crate::shell::EXPLORER, pyrite_engine::style::Node::new("item")];
+    let (panel, row) = (look.style(&[crate::shell::EXPLORER]).padding.left, look.style(&item).padding.left);
+    assert_eq!((panel, row), (8.0, 6.0), "the desktop panel");
+    look.finger = true;
+    let (panel, row) = (look.style(&[crate::shell::EXPLORER]).padding.left, look.style(&item).padding.left);
+    assert_eq!((panel, row), (6.0, 4.0), "the phone panel");
+    assert_eq!(look.row_target(20.0), crate::look::FINGER_ROW, "a row for a finger");
+    assert_eq!(look.target(20.0), crate::look::FINGER, "a button for a finger");
 }
 
 /// A touch on the note asks for the soft keyboard again (Back may have hidden it), but not

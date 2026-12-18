@@ -19,7 +19,7 @@ differences are listed [below](#differences-from-a-browser).
 summary:
 
 ```
-app (:root, .theme-light | .theme-dark)
+app (:root, .theme-light | .theme-dark | .is-mobile on a touch screen)
   titlebar > button (.is-active .close :hover :active :disabled)  the window's top bar
   toolbar > button (:hover :active :disabled)                     the ribbon, at the left
   formatbar (.top .bottom) > button (:hover :active :disabled)    Markdown buttons in the note's frame

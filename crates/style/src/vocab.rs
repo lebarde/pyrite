@@ -69,7 +69,13 @@ const QUOTE: &[&str] = &[
 
 /// Every node of the style tree.
 pub const NODES: &[NodeDef] = &[
-    node("app", &["theme-light", "theme-dark"], &[], &[], "the root (`:root`); its class is the colour scheme"),
+    node(
+        "app",
+        &["theme-light", "theme-dark", "is-mobile"],
+        &[],
+        &[],
+        "the root (`:root`); its classes: the colour scheme, and `.is-mobile` on a touch screen (a phone, a tablet), where the window packs its lists for a finger",
+    ),
     node(
         "titlebar",
         &[],

@@ -1300,6 +1300,17 @@ pub fn soft_keyboard_call(ctx: &egui::Context, last: Option<bool>) -> (bool, Opt
     (wanted, call)
 }
 
+/// Whether the phone's soft keyboard starts afresh this frame, its copy of the text taken again
+/// from the note's words before the caret: after a touch (the caret may move), and whenever
+/// those words changed (`was` to `now`, see [`take_caret_context`]) in a frame the keyboard
+/// wrote nothing in: the caret moved, or the text changed, by something else (a tap placing the
+/// caret, which acts after the frame it came in; a key; a button of the toolbar). The keyboard
+/// names places in its copy by their offsets: a copy that no longer ends with the note's words
+/// before the caret would have it change the wrong characters.
+pub fn soft_keyboard_restart(was: Option<&str>, now: Option<&str>, keyboard_wrote: bool, touched: bool) -> bool {
+    touched || now.is_some() && now != was && !keyboard_wrote
+}
+
 /// How many characters before the caret the soft keyboard is told: enough to see the sentence
 /// the caret is in, which decides its capitals.
 pub const CARET_CONTEXT_CHARS: usize = 64;

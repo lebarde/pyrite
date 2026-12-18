@@ -68,7 +68,17 @@ pub fn run(android: AndroidApp) {
                 let key = server.key.as_ref().map(Key::reveal);
                 pyrite_harness_rig::offered(&server.address, key, move || ctx.request_repaint())
             }));
-            Ok(Box::new(Mobile { app, focused: true, activity, safe: None, drawn, keyboard: None, raw: None }))
+            Ok(Box::new(Mobile {
+                app,
+                focused: true,
+                activity,
+                safe: None,
+                drawn,
+                keyboard: None,
+                raw: None,
+                keyboard_wrote: false,
+                touched: false,
+            }))
         }),
     );
     if let Err(e) = result {
@@ -195,6 +205,10 @@ struct Mobile {
     keyboard: Option<bool>,
     /// Whether the keyboard last was told its text is raw (`None`: not told yet).
     raw: Option<bool>,
+    /// This frame's input: whether the soft keyboard wrote, and whether a touch came, which
+    /// decide whether it starts afresh (`pyrite_ui::soft_keyboard_restart`).
+    keyboard_wrote: bool,
+    touched: bool,
 }
 
 /// The margins, in points, that the system's bars and the soft keyboard take from a window of
@@ -260,9 +274,17 @@ impl eframe::App for Mobile {
     }
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.app.ui(ui);
-        // The words before the note's caret, for the keyboard's capitals (none when this frame
-        // drew no note's caret: a search field's keyboard keeps its own).
-        crate::java::set_caret_before(pyrite_ui::take_caret_context(ui.ctx()));
+        // The words before the note's caret, which the keyboard's copy of the text starts with
+        // (none when this frame drew no note's caret: a search field's starts empty). Its copy
+        // is taken again once the caret moved, or the text changed, by anything but the keyboard,
+        // and after a touch: told after the frame, which placed the caret.
+        let now = pyrite_ui::take_caret_context(ui.ctx());
+        // Once a frame, should egui draw it twice.
+        let touched = std::mem::take(&mut self.touched);
+        let was = crate::java::set_caret_before(now.clone());
+        if pyrite_ui::soft_keyboard_restart(was.as_deref(), now.as_deref(), self.keyboard_wrote, touched) {
+            crate::java::forget_typed(&self.activity);
+        }
         // The kind of text the note asks for, told to the keyboard before it shows: a terminal's
         // and a password's are raw (no capitals, corrections or suggestions).
         let purpose = ui.ctx().output(|o| o.ime.as_ref().map(|i| i.purpose));
@@ -299,19 +321,18 @@ impl eframe::App for Mobile {
             }
             self.app.soft_keyboard_shown(keyboard_shown(window.height(), &content));
         }
-        // A touch may move the caret: the keyboard forgets the text it wrote before, so it
-        // won't correct it where the caret no longer is.
-        let touched = raw_input.events.iter().any(|e| {
+        // A touch may move the caret: the keyboard starts afresh after this frame (`ui`), so it
+        // won't correct its text where the caret no longer is.
+        self.touched = raw_input.events.iter().any(|e| {
             matches!(
                 e,
                 egui::Event::PointerButton { pressed: true, .. }
                     | egui::Event::Touch { phase: egui::TouchPhase::Start, .. }
             )
         });
-        if touched {
-            crate::java::forget_typed(&self.activity);
-        }
-        raw_input.events.extend(crate::java::take_typed());
+        let typed = crate::java::take_typed();
+        self.keyboard_wrote = !typed.is_empty();
+        raw_input.events.extend(typed);
         self.app.raw_input(ctx, raw_input);
     }
     /// Android suspends the window when the app leaves the screen (its surface goes): eframe

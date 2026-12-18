@@ -5,8 +5,10 @@
 //
 // So an invisible view takes the keyboard: the keyboard writes in its own small text, and each
 // change made to that text goes to Rust as the editor's keys (what was removed before and after
-// the caret, what was written), through `typed`, which Rust registers. The text is forgotten
-// when the caret moves elsewhere (a touch), so the keyboard never acts on a stale copy.
+// the caret, what was written), through `typed`, which Rust registers. The text starts as the
+// note's words before the caret (`caretBefore`), the caret after them, and starts so again when
+// the caret moves by anything but the keyboard (a touch, a key), so the keyboard never acts on
+// a stale copy.
 //
 // It also lists the apps that act on a selected text (Translate…), as Android's own text bar
 // offers them, and hands them the selection; what they give back replaces it.
@@ -20,11 +22,11 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.text.Editable;
 import android.text.InputType;
-import android.text.TextUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.BaseInputConnection;
@@ -40,8 +42,8 @@ public class PyriteActivity extends NativeActivity {
      *  `after` just after it, then wrote `text` there. */
     static native void typed(String before, String after, String text);
 
-    /** Rust's: the text before the note's caret, which the keyboard takes its capitals from; null
-     *  when the window draws no note's caret (a search field's keyboard keeps its own). */
+    /** Rust's: the text before the note's caret, which the keyboard's copy starts with; null when
+     *  the window draws no note's caret (a search field's keyboard starts from nothing). */
     static native String caretBefore();
 
     /** A request to an app acting on a text (`processText`), told apart from others. */
@@ -86,7 +88,8 @@ public class PyriteActivity extends NativeActivity {
         });
     }
 
-    /** From Rust, on any thread: the caret moved elsewhere; the keyboard starts afresh. */
+    /** From Rust, on any thread: the caret moved elsewhere; the keyboard starts afresh from the
+     *  note's words before it. */
     public void forget() {
         runOnUiThread(new Runnable() {
             @Override
@@ -234,10 +237,27 @@ public class PyriteActivity extends NativeActivity {
             info.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN
                     | EditorInfo.IME_FLAG_NO_EXTRACT_UI
                     | EditorInfo.IME_ACTION_NONE;
-            info.initialSelStart = 0;
-            info.initialSelEnd = 0;
-            connection = new Connection(this);
+            // The copy starts as the note's words before the caret, the caret after them: what
+            // the keyboard reads and the places it names agree (see `Connection`).
+            String before = noteBefore();
+            info.initialSelStart = before.length();
+            info.initialSelEnd = before.length();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                info.setInitialSurroundingText(before);
+            }
+            connection = new Connection(this, before);
             return connection;
+        }
+
+        /** The note's words before its caret, or nothing when no note's caret is drawn, or
+         *  before Rust registered `caretBefore` (the field may take the keyboard that early). */
+        private static String noteBefore() {
+            try {
+                String before = caretBefore();
+                return before == null ? "" : before;
+            } catch (UnsatisfiedLinkError e) {
+                return "";
+            }
         }
 
         private InputMethodManager manager() {
@@ -269,8 +289,10 @@ public class PyriteActivity extends NativeActivity {
         }
 
         void forget() {
+            // Restarting makes a new connection, from the words before the caret now; this one
+            // starts from them too, should it be kept.
             if (connection != null) {
-                connection.forget();
+                connection.reset(noteBefore());
             }
             InputMethodManager m = manager();
             if (m != null) {
@@ -279,15 +301,27 @@ public class PyriteActivity extends NativeActivity {
         }
     }
 
-    /** The keyboard's side: Android's own text bookkeeping, each change told to Rust. */
+    /**
+     * The keyboard's side: Android's own text bookkeeping, each change told to Rust.
+     *
+     * The copy holds the note's words before the caret, not only what the keyboard wrote: the
+     * keyboard reads the text before the caret (its capitals, the word it may take up again), and
+     * names places in the text by their offsets from its start (the composing region it sets, the
+     * caret it expects, which a keyboard takes from that text's length when the field says 0).
+     * When the note's words were answered while the copy started empty, the two disagreed: a
+     * region the keyboard set on a word fell past the copy's end (Android clamps it there), and
+     * a ⌫ shortening that word then wrote what was left after it instead of deleting (owner's
+     * bug, 2026-12-18: ⌫ misbehaved after typing a word).
+     */
     static final class Connection extends BaseInputConnection {
         private final Editable text = Editable.Factory.getInstance().newEditable("");
         /** The text and the caret before a change. */
         private String was = "";
         private int caretWas = 0;
 
-        Connection(View view) {
+        Connection(View view, String before) {
             super(view, true);
+            reset(before);
         }
 
         @Override
@@ -295,9 +329,11 @@ public class PyriteActivity extends NativeActivity {
             return text;
         }
 
-        void forget() {
+        /** Start again from `before`, the note's words before the caret, the caret after them. */
+        void reset(String before) {
             removeComposingSpans(text);
-            text.clear();
+            text.replace(0, text.length(), before);
+            android.text.Selection.setSelection(text, text.length());
         }
 
         private void mark() {
@@ -343,10 +379,10 @@ public class PyriteActivity extends NativeActivity {
          *  more than a few words back, and this keeps a wild request from flooding Rust. */
         private static final int MAX_MISSING = 1000;
 
-        /** A deletion asked beyond the copy's text (after a touch, the copy is empty, yet the
-         *  keyboard's ⌫ removes the word before the caret) is in the note only: `before` and
-         *  `after` characters past the caret go to Rust as Backspace and Delete, before the copy's
-         *  own change. The copy stays the text since its last forgetting, as before. */
+        /** A deletion asked beyond the copy's text (it holds the caret's line only, at most 64
+         *  characters of it: ⌫ at its start reaches the line before) is in the note only:
+         *  `before` and `after` characters past the caret go to Rust as Backspace and Delete,
+         *  before the copy's own change. The copy stays as it was since its last reset. */
         private void missing(int before, int after) {
             int b = Math.min(MAX_MISSING, Math.max(0, before));
             int a = Math.min(MAX_MISSING, Math.max(0, after));
@@ -362,28 +398,6 @@ public class PyriteActivity extends NativeActivity {
                 s.append(' ');
             }
             return s.toString();
-        }
-
-        /** The note's words before the caret, which Android's copy doesn't hold after a touch: the
-         *  keyboard reads them for its capitals (the first letter after « lien » came out a capital
-         *  when it read nothing). */
-        @Override
-        public CharSequence getTextBeforeCursor(int n, int flags) {
-            String before = caretBefore();
-            if (before == null || n < 0) {
-                return super.getTextBeforeCursor(n, flags);
-            }
-            return before.substring(Math.max(0, before.length() - n));
-        }
-
-        /** The capitals at the caret, from the same words. */
-        @Override
-        public int getCursorCapsMode(int reqModes) {
-            String before = caretBefore();
-            if (before == null) {
-                return super.getCursorCapsMode(reqModes);
-            }
-            return TextUtils.getCapsMode(before, before.length(), reqModes);
         }
 
         @Override

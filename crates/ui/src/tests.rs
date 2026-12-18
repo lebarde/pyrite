@@ -1095,6 +1095,64 @@ fn the_keyboard_is_told_the_words_before_the_caret() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The phone's keyboard keeps its copy of the text while it writes a word and deletes it with
+/// ⌫: what it sent shows in the words before the caret in the very frame it arrives, so it isn't
+/// restarted between its keys; the caret moved by something else (a tap, a command) restarts it,
+/// its copy taken again from the note (owner's bug, 2026-12-18: ⌫ misbehaved after a word was
+/// typed, the keyboard's copy disagreeing with the words it was told).
+#[test]
+fn the_keyboard_keeps_its_copy_while_it_writes_and_restarts_when_the_caret_moves() {
+    use crate::keys::from_keyboard;
+    let (dir, mut s) = vault("keyboard-copy");
+    std::fs::write(dir.join("Mots.md"), "Une ligne\n").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    s.run("file.open", &json!({"path": "Mots.md"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(
+        |ui, app: &mut App| {
+            let ctx = ui.ctx().clone();
+            app.logic(&ctx);
+            app.ui(ui);
+        },
+        App::new(s).touch_screen(),
+    );
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 9}, "focus": {"block": 0, "off": 9}}));
+    h.run();
+    let mut was = take_caret_context(&h.ctx);
+    assert_eq!(was.as_deref(), Some("Une ligne"));
+    // A space and a word as Gboard composes it, then ⌫ shortening it, then ⌫ removing the space.
+    let steps = [
+        (("", ""), " ", "Une ligne "),
+        (("", ""), "m", "Une ligne m"),
+        (("m", ""), "mo", "Une ligne mo"),
+        (("mo", ""), "mot", "Une ligne mot"),
+        (("mot", ""), "mo", "Une ligne mo"),
+        (("mo", ""), "m", "Une ligne m"),
+        (("m", ""), "", "Une ligne "),
+        ((" ", ""), "", "Une ligne"),
+    ];
+    for ((before, after), text, expected) in steps {
+        h.input_mut().events.extend(from_keyboard(before, after, text));
+        h.step();
+        let now = take_caret_context(&h.ctx);
+        assert_eq!(now.as_deref(), Some(expected), "after {before:?} → {text:?}");
+        assert!(!soft_keyboard_restart(was.as_deref(), now.as_deref(), true, false), "{expected:?}");
+        was = now;
+    }
+    // Nothing happened: nothing to restart.
+    h.step();
+    let now = take_caret_context(&h.ctx);
+    assert!(!soft_keyboard_restart(was.as_deref(), now.as_deref(), false, false));
+    // The caret moved without the keyboard: its copy is stale.
+    h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 3}, "focus": {"block": 0, "off": 3}}));
+    h.step();
+    let now = take_caret_context(&h.ctx);
+    assert_eq!(now.as_deref(), Some("Une"));
+    assert!(soft_keyboard_restart(was.as_deref(), now.as_deref(), false, false));
+    // A touch restarts it, whatever the words.
+    assert!(soft_keyboard_restart(now.as_deref(), now.as_deref(), false, true));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// File recovery: Open Local History lists the note's snapshots and puts one back.
 #[test]
 fn local_history_restores_a_snapshot() {

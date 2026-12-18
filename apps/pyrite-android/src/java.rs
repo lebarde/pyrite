@@ -198,8 +198,8 @@ pub fn share(app: &AndroidApp, title: &str, text: &str) {
 
 /// What the keyboard wrote since the last frame, as the editor's events.
 static TYPED: Mutex<Vec<egui::Event>> = Mutex::new(Vec::new());
-/// The text before the note's caret, from the last frame that drew it (`None`: no note's caret),
-/// which the keyboard reads for its capitals.
+/// The text before the note's caret, from the last frame (`None`: no note's caret), which the
+/// keyboard's copy of the text starts with.
 static CARET_BEFORE: Mutex<Option<String>> = Mutex::new(None);
 
 /// `PyriteActivity.caretBefore`, which the Java class calls from the keyboard's thread.
@@ -217,14 +217,10 @@ fn caret_before<'local>(env: &mut Env<'local>, _class: JClass<'local>) -> jni::e
     }
 }
 
-/// Keep the caret's text for the keyboard, as this frame gave it: only the change is kept, so
-/// the keyboard reads the same value until the caret moves.
-pub fn set_caret_before(before: Option<String>) {
-    if let Ok(mut current) = CARET_BEFORE.lock()
-        && *current != before
-    {
-        *current = before;
-    }
+/// Keep the caret's text for the keyboard, as this frame gave it; the one kept before is
+/// returned (`None` also when it can't be read).
+pub fn set_caret_before(before: Option<String>) -> Option<String> {
+    CARET_BEFORE.lock().ok().and_then(|mut current| std::mem::replace(&mut *current, before))
 }
 /// The window, woken when the keyboard wrote.
 static WINDOW: OnceLock<egui::Context> = OnceLock::new();
@@ -287,7 +283,8 @@ pub fn keyboard(app: &AndroidApp, show: bool) {
     }
 }
 
-/// The caret moved elsewhere (a touch): the keyboard starts afresh, its text forgotten.
+/// The caret moved elsewhere (a touch, a key): the keyboard starts afresh, its copy of the text
+/// taken again from the words before the caret ([`set_caret_before`]).
 pub fn forget_typed(app: &AndroidApp) {
     let done = with_activity(app, |env, activity| {
         env.call_method(activity, jni_str!("forget"), jni_sig!(() -> void), &[]).map(|_| ())

@@ -6346,3 +6346,78 @@ msgstr "Il-vleġeġ iċaqilqu l-kursuri kollha"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Vleġġa, Home jew End mingħajr Shift iċċaqlaq kull kursur; mitfi, l-oħrajn imorru u dak miżmum jiċċaqlaq"
+
+msgid "Allow"
+msgstr "Ippermetti"
+
+msgid "Allow? {change}"
+msgstr "Tippermetti? {change}"
+
+msgid "Always in this conversation"
+msgstr "Dejjem f'din il-konversazzjoni"
+
+msgid "Asks first"
+msgstr "Jistaqsi l-ewwel"
+
+msgid "Auto"
+msgstr "Awto"
+
+msgid "Changed {note}"
+msgstr "{note} inbidlet"
+
+msgid "Created {note}"
+msgstr "{note} inħolqot"
+
+msgid "Creates {note}"
+msgstr "Joħloq {note}"
+
+msgid "Edits {note}"
+msgstr "Jeditja {note}"
+
+msgid "Not put back: {why}"
+msgstr "Mhux imreġġa' lura: {why}"
+
+msgid "Put back"
+msgstr "Reġġa' lura"
+
+msgid "Reads only"
+msgstr "Qari biss"
+
+msgid "Refuse"
+msgstr "Irrifjuta"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "L-assistent jistaqsi qabel kull bidla (Shift+Tab: il-modalità li jmiss)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "L-assistent jagħmel il-bidliet li tista' treġġa' lura, u jistaqsi qabel l-oħrajn (Shift+Tab: il-modalità li jmiss)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "L-assistent jaqra n-noti tiegħek u ma jibdel xejn (Shift+Tab: il-modalità li jmiss)"
+
+msgid "created {notes}"
+msgstr "ħoloq {notes}"
+
+msgid "edited {notes}"
+msgstr "editja {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, imreġġa' lura"
+
+msgid "Set the Chat's Mode"
+msgstr "Agħżel il-modalità taċ-chat"
+
+msgid "The Assistant's Questions"
+msgstr "Il-mistoqsijiet tal-assistent"
+
+msgid "Answer the Assistant"
+msgstr "Wieġeb lill-assistent"
+
+msgid "Put Back a Change"
+msgstr "Reġġa' lura bidla"
+
+msgid "Open a Conversation"
+msgstr "Iftaħ konversazzjoni"
+
+msgid "Find a conversation…"
+msgstr "Sib konversazzjoni…"

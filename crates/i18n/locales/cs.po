@@ -6330,3 +6330,78 @@ msgstr "Šipky posouvají všechny kurzory"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Šipka, Home nebo End bez Shiftu posune každý kurzor; vypnuto: ostatní zmizí a ponechaný se posune"
+
+msgid "Allow"
+msgstr "Povolit"
+
+msgid "Allow? {change}"
+msgstr "Povolit? {change}"
+
+msgid "Always in this conversation"
+msgstr "Vždy v této konverzaci"
+
+msgid "Asks first"
+msgstr "Nejdřív se ptá"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "Změněno: {note}"
+
+msgid "Created {note}"
+msgstr "Vytvořeno: {note}"
+
+msgid "Creates {note}"
+msgstr "Vytváří {note}"
+
+msgid "Edits {note}"
+msgstr "Upravuje {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nevráceno: {why}"
+
+msgid "Put back"
+msgstr "Vrátit"
+
+msgid "Reads only"
+msgstr "Jen čtení"
+
+msgid "Refuse"
+msgstr "Odmítnout"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistent se ptá před každou změnou (Shift+Tab: další režim)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistent dělá změny, které můžete vrátit, a před ostatními se ptá (Shift+Tab: další režim)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistent čte vaše poznámky a nic nemění (Shift+Tab: další režim)"
+
+msgid "created {notes}"
+msgstr "vytvořil {notes}"
+
+msgid "edited {notes}"
+msgstr "upravil {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, vráceno"
+
+msgid "Set the Chat's Mode"
+msgstr "Nastavit režim chatu"
+
+msgid "The Assistant's Questions"
+msgstr "Otázky asistenta"
+
+msgid "Answer the Assistant"
+msgstr "Odpovědět asistentovi"
+
+msgid "Put Back a Change"
+msgstr "Vrátit změnu"
+
+msgid "Open a Conversation"
+msgstr "Otevřít konverzaci"
+
+msgid "Find a conversation…"
+msgstr "Najít konverzaci…"

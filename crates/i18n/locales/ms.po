@@ -6309,3 +6309,78 @@ msgstr "Kekunci anak panah menggerakkan semua kursor"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Anak panah, Home atau End tanpa Shift menggerakkan setiap kursor; jika dimatikan, yang lain hilang dan yang dikekalkan bergerak"
+
+msgid "Allow"
+msgstr "Benarkan"
+
+msgid "Allow? {change}"
+msgstr "Benarkan? {change}"
+
+msgid "Always in this conversation"
+msgstr "Sentiasa dalam perbualan ini"
+
+msgid "Asks first"
+msgstr "Bertanya dahulu"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} diubah"
+
+msgid "Created {note}"
+msgstr "{note} dicipta"
+
+msgid "Creates {note}"
+msgstr "Mencipta {note}"
+
+msgid "Edits {note}"
+msgstr "Menyunting {note}"
+
+msgid "Not put back: {why}"
+msgstr "Tidak dikembalikan: {why}"
+
+msgid "Put back"
+msgstr "Kembalikan"
+
+msgid "Reads only"
+msgstr "Baca sahaja"
+
+msgid "Refuse"
+msgstr "Tolak"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Pembantu bertanya sebelum setiap perubahan (Shift+Tab: mod seterusnya)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Pembantu membuat perubahan yang boleh anda kembalikan, dan bertanya sebelum yang lain (Shift+Tab: mod seterusnya)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Pembantu membaca nota anda dan tidak mengubah apa-apa (Shift+Tab: mod seterusnya)"
+
+msgid "created {notes}"
+msgstr "mencipta {notes}"
+
+msgid "edited {notes}"
+msgstr "menyunting {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, dikembalikan"
+
+msgid "Set the Chat's Mode"
+msgstr "Tetapkan mod sembang"
+
+msgid "The Assistant's Questions"
+msgstr "Soalan pembantu"
+
+msgid "Answer the Assistant"
+msgstr "Jawab pembantu"
+
+msgid "Put Back a Change"
+msgstr "Kembalikan perubahan"
+
+msgid "Open a Conversation"
+msgstr "Buka perbualan"
+
+msgid "Find a conversation…"
+msgstr "Cari perbualan…"

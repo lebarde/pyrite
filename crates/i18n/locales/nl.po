@@ -6325,3 +6325,78 @@ msgstr "Pijltoetsen verplaatsen alle cursors"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Een pijltoets, Home of End zonder Shift verplaatst elke cursor; uit, de andere verdwijnen en de behouden cursor beweegt"
+
+msgid "Allow"
+msgstr "Toestaan"
+
+msgid "Allow? {change}"
+msgstr "Toestaan? {change}"
+
+msgid "Always in this conversation"
+msgstr "Altijd in dit gesprek"
+
+msgid "Asks first"
+msgstr "Vraagt eerst"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} gewijzigd"
+
+msgid "Created {note}"
+msgstr "{note} gemaakt"
+
+msgid "Creates {note}"
+msgstr "Maakt {note}"
+
+msgid "Edits {note}"
+msgstr "Bewerkt {note}"
+
+msgid "Not put back: {why}"
+msgstr "Niet teruggezet: {why}"
+
+msgid "Put back"
+msgstr "Terugzetten"
+
+msgid "Reads only"
+msgstr "Alleen lezen"
+
+msgid "Refuse"
+msgstr "Weigeren"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "De assistent vraagt vóór elke wijziging (Shift+Tab: de volgende modus)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "De assistent maakt de wijzigingen die u kunt terugzetten en vraagt vóór de andere (Shift+Tab: de volgende modus)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "De assistent leest uw notities en wijzigt niets (Shift+Tab: de volgende modus)"
+
+msgid "created {notes}"
+msgstr "maakte {notes}"
+
+msgid "edited {notes}"
+msgstr "bewerkte {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, teruggezet"
+
+msgid "Set the Chat's Mode"
+msgstr "Modus van de chat instellen"
+
+msgid "The Assistant's Questions"
+msgstr "De vragen van de assistent"
+
+msgid "Answer the Assistant"
+msgstr "De assistent antwoorden"
+
+msgid "Put Back a Change"
+msgstr "Een wijziging terugzetten"
+
+msgid "Open a Conversation"
+msgstr "Een gesprek openen"
+
+msgid "Find a conversation…"
+msgstr "Een gesprek zoeken…"

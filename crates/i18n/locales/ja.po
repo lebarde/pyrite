@@ -6299,3 +6299,78 @@ msgstr "矢印キーですべてのカーソルを動かす"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Shift なしの矢印キー、Home、End がすべてのカーソルを動かします。オフでは、ほかは消えて残したカーソルが動きます"
+
+msgid "Allow"
+msgstr "許可"
+
+msgid "Allow? {change}"
+msgstr "許可しますか？ {change}"
+
+msgid "Always in this conversation"
+msgstr "この会話では常に許可"
+
+msgid "Asks first"
+msgstr "先に確認"
+
+msgid "Auto"
+msgstr "自動"
+
+msgid "Changed {note}"
+msgstr "{note} を変更しました"
+
+msgid "Created {note}"
+msgstr "{note} を作成しました"
+
+msgid "Creates {note}"
+msgstr "{note} を作成"
+
+msgid "Edits {note}"
+msgstr "{note} を編集"
+
+msgid "Not put back: {why}"
+msgstr "元に戻せませんでした：{why}"
+
+msgid "Put back"
+msgstr "元に戻す"
+
+msgid "Reads only"
+msgstr "読み取りのみ"
+
+msgid "Refuse"
+msgstr "拒否"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "アシスタントは変更のたびに確認します（Shift+Tab：次のモード）"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "アシスタントは元に戻せる変更をそのまま行い、ほかは確認します（Shift+Tab：次のモード）"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "アシスタントはノートを読むだけで何も変更しません（Shift+Tab：次のモード）"
+
+msgid "created {notes}"
+msgstr "{notes} を作成"
+
+msgid "edited {notes}"
+msgstr "{notes} を編集"
+
+msgid "{change}, put back"
+msgstr "{change}、元に戻しました"
+
+msgid "Set the Chat's Mode"
+msgstr "チャットのモードを設定"
+
+msgid "The Assistant's Questions"
+msgstr "アシスタントの質問"
+
+msgid "Answer the Assistant"
+msgstr "アシスタントに回答"
+
+msgid "Put Back a Change"
+msgstr "変更を元に戻す"
+
+msgid "Open a Conversation"
+msgstr "会話を開く"
+
+msgid "Find a conversation…"
+msgstr "会話を探す…"

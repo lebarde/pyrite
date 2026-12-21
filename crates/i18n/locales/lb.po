@@ -6328,3 +6328,78 @@ msgstr "Pfeiltaste beweegen all Cursoren"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Eng Pfeiltast, Home oder End ouni Shift beweegt all Cursor; aus, verschwannen déi aner an de behalene beweegt sech"
+
+msgid "Allow"
+msgstr "Erlaben"
+
+msgid "Allow? {change}"
+msgstr "Erlaben? {change}"
+
+msgid "Always in this conversation"
+msgstr "Ëmmer an dësem Gespréich"
+
+msgid "Asks first"
+msgstr "Freet als éischt"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} geännert"
+
+msgid "Created {note}"
+msgstr "{note} erstallt"
+
+msgid "Creates {note}"
+msgstr "Erstellt {note}"
+
+msgid "Edits {note}"
+msgstr "Ännert {note}"
+
+msgid "Not put back: {why}"
+msgstr "Net zréckgesat: {why}"
+
+msgid "Put back"
+msgstr "Zrécksetzen"
+
+msgid "Reads only"
+msgstr "Nëmme liesen"
+
+msgid "Refuse"
+msgstr "Refuséieren"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Den Assistent freet virun all Ännerung (Shift+Tab: de nächste Modus)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Den Assistent mécht d'Ännerungen, déi Dir zrécksetze kënnt, a freet virun deenen aneren (Shift+Tab: de nächste Modus)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Den Assistent liest Är Notizen an ännert näischt (Shift+Tab: de nächste Modus)"
+
+msgid "created {notes}"
+msgstr "huet {notes} erstallt"
+
+msgid "edited {notes}"
+msgstr "huet {notes} geännert"
+
+msgid "{change}, put back"
+msgstr "{change}, zréckgesat"
+
+msgid "Set the Chat's Mode"
+msgstr "Modus vum Chat setzen"
+
+msgid "The Assistant's Questions"
+msgstr "D'Froe vum Assistent"
+
+msgid "Answer the Assistant"
+msgstr "Dem Assistent äntweren"
+
+msgid "Put Back a Change"
+msgstr "Eng Ännerung zrécksetzen"
+
+msgid "Open a Conversation"
+msgstr "E Gespréich opmaachen"
+
+msgid "Find a conversation…"
+msgstr "E Gespréich sichen…"

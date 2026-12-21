@@ -6319,3 +6319,78 @@ msgstr "Nooleklahvid liigutavad kõiki kursoreid"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Nool, Home või End ilma Shiftita liigutab iga kursorit; väljas kaovad teised ja alles jäetu liigub"
+
+msgid "Allow"
+msgstr "Luba"
+
+msgid "Allow? {change}"
+msgstr "Lubada? {change}"
+
+msgid "Always in this conversation"
+msgstr "Alati selles vestluses"
+
+msgid "Asks first"
+msgstr "Küsib enne"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} muudetud"
+
+msgid "Created {note}"
+msgstr "{note} loodud"
+
+msgid "Creates {note}"
+msgstr "Loob {note}"
+
+msgid "Edits {note}"
+msgstr "Muudab {note}"
+
+msgid "Not put back: {why}"
+msgstr "Ei taastatud: {why}"
+
+msgid "Put back"
+msgstr "Taasta"
+
+msgid "Reads only"
+msgstr "Ainult lugemine"
+
+msgid "Refuse"
+msgstr "Keeldu"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Abiline küsib enne iga muudatust (Shift+Tab: järgmine režiim)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Abiline teeb muudatused, mida saad taastada, ja küsib enne teisi (Shift+Tab: järgmine režiim)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Abiline loeb su märkmeid ega muuda midagi (Shift+Tab: järgmine režiim)"
+
+msgid "created {notes}"
+msgstr "lõi {notes}"
+
+msgid "edited {notes}"
+msgstr "muutis {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, taastatud"
+
+msgid "Set the Chat's Mode"
+msgstr "Vali vestluse režiim"
+
+msgid "The Assistant's Questions"
+msgstr "Abilise küsimused"
+
+msgid "Answer the Assistant"
+msgstr "Vasta abilisele"
+
+msgid "Put Back a Change"
+msgstr "Taasta muudatus"
+
+msgid "Open a Conversation"
+msgstr "Ava vestlus"
+
+msgid "Find a conversation…"
+msgstr "Leia vestlus…"

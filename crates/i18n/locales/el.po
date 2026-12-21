@@ -6329,3 +6329,78 @@ msgstr "Τα βέλη μετακινούν όλους τους κέρσορες"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Ένα βέλος, Home ή End χωρίς Shift μετακινεί κάθε κέρσορα· απενεργοποιημένο, οι άλλοι φεύγουν και αυτός που μένει μετακινείται"
+
+msgid "Allow"
+msgstr "Να επιτραπεί"
+
+msgid "Allow? {change}"
+msgstr "Να επιτραπεί; {change}"
+
+msgid "Always in this conversation"
+msgstr "Πάντα σε αυτή τη συζήτηση"
+
+msgid "Asks first"
+msgstr "Ρωτά πρώτα"
+
+msgid "Auto"
+msgstr "Αυτόματο"
+
+msgid "Changed {note}"
+msgstr "Άλλαξε: {note}"
+
+msgid "Created {note}"
+msgstr "Δημιουργήθηκε: {note}"
+
+msgid "Creates {note}"
+msgstr "Δημιουργεί {note}"
+
+msgid "Edits {note}"
+msgstr "Επεξεργάζεται {note}"
+
+msgid "Not put back: {why}"
+msgstr "Δεν επαναφέρθηκε: {why}"
+
+msgid "Put back"
+msgstr "Επαναφορά"
+
+msgid "Reads only"
+msgstr "Μόνο ανάγνωση"
+
+msgid "Refuse"
+msgstr "Άρνηση"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Ο βοηθός ρωτά πριν από κάθε αλλαγή (Shift+Tab: η επόμενη λειτουργία)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Ο βοηθός κάνει τις αλλαγές που μπορείτε να επαναφέρετε και ρωτά πριν από τις άλλες (Shift+Tab: η επόμενη λειτουργία)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν αλλάζει τίποτα (Shift+Tab: η επόμενη λειτουργία)"
+
+msgid "created {notes}"
+msgstr "δημιούργησε {notes}"
+
+msgid "edited {notes}"
+msgstr "επεξεργάστηκε {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, επαναφέρθηκε"
+
+msgid "Set the Chat's Mode"
+msgstr "Ορισμός λειτουργίας της συνομιλίας"
+
+msgid "The Assistant's Questions"
+msgstr "Οι ερωτήσεις του βοηθού"
+
+msgid "Answer the Assistant"
+msgstr "Απάντηση στον βοηθό"
+
+msgid "Put Back a Change"
+msgstr "Επαναφορά μιας αλλαγής"
+
+msgid "Open a Conversation"
+msgstr "Άνοιγμα συζήτησης"
+
+msgid "Find a conversation…"
+msgstr "Εύρεση συζήτησης…"

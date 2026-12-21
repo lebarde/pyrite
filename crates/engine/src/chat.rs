@@ -81,6 +81,51 @@ pub struct ModelRow {
     pub default: bool,
 }
 
+crate::choice! {
+    /// What the assistant may do without asking (`Shift+Tab` in the chat goes round them).
+    pub enum ChatMode default Ask {
+        /// it reads the notes, and changes nothing
+        Plan = "plan",
+        /// it asks before each change
+        Ask = "ask",
+        /// it makes the changes that can be put back, and asks before the others
+        Auto = "auto",
+    }
+}
+
+impl ChatMode {
+    /// The next, round the three.
+    pub fn next(self) -> ChatMode {
+        match self {
+            ChatMode::Plan => ChatMode::Ask,
+            ChatMode::Ask => ChatMode::Auto,
+            ChatMode::Auto => ChatMode::Plan,
+        }
+    }
+}
+
+crate::choice! {
+    /// The person's answer to a question of the assistant's.
+    pub enum Answer default Allow {
+        /// this once
+        Allow = "allow",
+        /// this tool, until the conversation ends
+        Always = "always",
+        /// no: the model is told not to look for another way
+        Refuse = "refuse",
+    }
+}
+
+/// A change the assistant waits to make, as the window tells it: agents see it too.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Question {
+    /// The call's, for `chat.answer`.
+    pub id: String,
+    pub tool: String,
+    /// The note it would change, if it names one.
+    pub path: Option<String>,
+}
+
 /// What the file holds.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -89,6 +134,8 @@ struct Setup {
     /// `connector/name`.
     models: Vec<String>,
     default: Option<String>,
+    /// The mode conversations are in: the person's last choice.
+    mode: ChatMode,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -104,6 +151,12 @@ pub enum Request {
     Send(String),
     Stop,
     New,
+    /// The answer to the question of this call, or to the first one.
+    Answer(Option<String>, Answer),
+    /// Put back what this call changed.
+    PutBack(String),
+    /// Go on with this kept conversation ([`Session::conversations`]).
+    Resume(String),
 }
 
 #[derive(Clone, Debug, Default)]
@@ -114,6 +167,10 @@ pub struct Chat {
     pub busy: bool,
     /// Something was said in the conversation (the window says so).
     pub begun: bool,
+    /// The changes the assistant waits to make (the window says so), oldest first.
+    pub questions: Vec<Question>,
+    /// The calls whose change may be put back now (the window says so).
+    pub put_back: Vec<String>,
     setup: Setup,
     keys: BTreeMap<String, Key>,
     /// The model chosen for this conversation, rather than the default one.
@@ -134,6 +191,113 @@ impl Session {
     /// What the window's assistant must do, oldest first; taken.
     pub fn take_chat_requests(&mut self) -> Vec<Request> {
         std::mem::take(&mut self.chat.requests)
+    }
+
+    /// Where the vault's conversations are kept: its settings folder's `assistant/` (none for a
+    /// temporary vault).
+    fn conversations_dir(&self) -> Option<PathBuf> {
+        self.settings_dir().map(|d| d.join(CONVERSATIONS))
+    }
+
+    /// The vault's kept conversations, the last begun first.
+    pub fn conversations(&self) -> Vec<Kept> {
+        let Some(dir) = self.conversations_dir() else { return Vec::new() };
+        let files = io::list_files(&self.access, &dir, MAX_CONVERSATIONS).unwrap_or_default();
+        let mut kept: Vec<Kept> = files
+            .iter()
+            .filter_map(|(name, _)| name.strip_suffix(".jsonl").filter(|id| right_id(id)))
+            .filter_map(|id| {
+                let text = io::read_text(&self.access, &dir.join(format!("{id}.jsonl")), MAX_CONVERSATION).ok()?;
+                let head: Head = serde_json::from_str(text.lines().next()?).ok()?;
+                Some(Kept { id: id.to_string(), title: head.title, began: head.began })
+            })
+            .collect();
+        kept.sort_by(|a, b| b.id.cmp(&a.id));
+        kept
+    }
+
+    /// A kept conversation's lines, after its head: what the window wrote, one each.
+    pub fn read_conversation(&self, id: &str) -> Result<Vec<String>, CmdError> {
+        let file = self.conversation_file(id)?;
+        let text = io::read_text(&self.access, &file, MAX_CONVERSATION)?;
+        Ok(text.lines().skip(1).map(String::from).collect())
+    }
+
+    /// Keep a conversation: its title (what the person first said) and its lines, each one
+    /// line of JSON. A conversation too long to keep is kept no further.
+    pub fn keep_conversation(&self, id: &str, title: &str, lines: &[String]) -> Result<(), CmdError> {
+        let file = self.conversation_file(id)?;
+        let began = id.replace('_', " ");
+        let head = serde_json::to_string(&Head { title: one_line(title), began })
+            .map_err(|e| CmdError::Failed(e.to_string()))?;
+        let mut text = head;
+        for line in lines {
+            if line.contains('\n') {
+                return Err(CmdError::Failed("a record of the conversation isn't one line".into()));
+            }
+            text.push('\n');
+            text.push_str(line);
+        }
+        if text.len() > MAX_CONVERSATION {
+            return Err(CmdError::Failed("the conversation is too long to keep".into()));
+        }
+        if let Some(dir) = file.parent() {
+            io::ensure_folder(&self.access, dir)?;
+        }
+        io::write_text(&self.access, &file, &text)?;
+        Ok(())
+    }
+
+    fn conversation_file(&self, id: &str) -> Result<PathBuf, CmdError> {
+        if !right_id(id) {
+            return Err(CmdError::Params(format!("`{id}` isn't a conversation's id")));
+        }
+        let dir = self.conversations_dir().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+        Ok(dir.join(format!("{id}.jsonl")))
+    }
+}
+
+/// The folder of the conversations, in the vault's settings folder.
+pub const CONVERSATIONS: &str = "assistant";
+/// Conversations listed, at most.
+const MAX_CONVERSATIONS: usize = 1_000;
+/// Bytes of one conversation kept.
+const MAX_CONVERSATION: usize = 16 * 1024 * 1024;
+/// Characters of a conversation's title.
+const MAX_TITLE: usize = 120;
+
+/// A kept conversation, as the list shows it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Kept {
+    /// When it began, as its file is named: `2026-12-21_10-30-12`.
+    pub id: String,
+    pub title: String,
+    pub began: String,
+}
+
+/// A conversation file's first line.
+#[derive(Serialize, Deserialize)]
+struct Head {
+    title: String,
+    began: String,
+}
+
+/// A new conversation's id: when it begins, to the second.
+pub fn new_conversation_id() -> String {
+    let t = crate::clock::now();
+    format!("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}", t.year, t.month, t.day, t.hour, t.minute, t.second)
+}
+
+/// An id names a file of the folder and nothing else.
+fn right_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 40 && id.chars().all(|c| c.is_ascii_digit() || c == '-' || c == '_')
+}
+
+fn one_line(text: &str) -> String {
+    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    match line.char_indices().nth(MAX_TITLE) {
+        Some((end, _)) => format!("{}…", line.get(..end).unwrap_or_default()),
+        None => line,
     }
 }
 
@@ -260,6 +424,16 @@ impl Chat {
         self.save(setup, self.keys.clone())?;
         self.chosen = chosen;
         Ok(())
+    }
+
+    /// The mode conversations are in.
+    pub fn mode(&self) -> ChatMode {
+        self.setup.mode
+    }
+
+    pub(crate) fn set_mode(&mut self, mode: ChatMode) -> Result<(), CmdError> {
+        let setup = Setup { mode, ..self.setup.clone() };
+        self.save(setup, self.keys.clone())
     }
 
     /// A new conversation: with the default model.

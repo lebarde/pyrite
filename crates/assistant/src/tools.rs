@@ -60,6 +60,74 @@ pub fn reading() -> Vec<Tool<Session>> {
     ]
 }
 
+/// The tools that change notes, each of which can be put back ([`put_back`]).
+pub fn writing() -> Vec<Tool<Session>> {
+    vec![
+        Tool::new(
+            "edit_note",
+            "Replace a passage of a note by another: `old` must be in the note exactly once, as read_note gives it (without the line numbers). Read the note first.",
+            Effect::Undoable,
+            json!({"type": "object", "required": ["path", "old", "new"], "properties": {
+                "path": {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"},
+                "old": {"type": "string", "description": "The passage as it is, there once only"},
+                "new": {"type": "string", "description": "What it becomes"}}}),
+            edit_note,
+        ),
+        Tool::new(
+            "create_note",
+            "Create a note, never over another; its folders are made.",
+            Effect::Undoable,
+            json!({"type": "object", "required": ["path", "text"], "properties": {
+                "path": {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"},
+                "text": {"type": "string", "description": "Its Markdown"}}}),
+            create_note,
+        ),
+    ]
+}
+
+fn edit_note(s: &mut Session, p: &Value) -> Result<String, String> {
+    let params = json!({"path": text(p, "path")?, "old": text(p, "old")?, "new": text(p, "new")?});
+    let done = command(s, "note.edit", &params)?;
+    let line = done.get("line").and_then(Value::as_u64).unwrap_or(0);
+    Ok(format!("Done: {} changed at line {line}.", text(p, "path")?))
+}
+
+fn create_note(s: &mut Session, p: &Value) -> Result<String, String> {
+    let done = command(s, "note.create", &json!({"path": text(p, "path")?, "text": text(p, "text")?}))?;
+    let created = done.get("created").and_then(Value::as_str).unwrap_or_default();
+    Ok(format!("Done: {created} created."))
+}
+
+/// Put back what a call of [`writing`]'s tools changed: the passage it wrote becomes what it
+/// replaced; the note it created goes where deleted files go. Refused when that can't be
+/// told for sure: the note changed since, or the passage written was empty.
+pub fn put_back(s: &mut Session, tool: &str, p: &Value) -> Result<(), String> {
+    match tool {
+        "edit_note" => {
+            let (old, new) = (text(p, "old")?, text(p, "new")?);
+            if new.is_empty() {
+                return Err("a passage removed can't be put back from here: Undo in the note, or File recovery".into());
+            }
+            command(s, "note.edit", &json!({"path": text(p, "path")?, "old": new, "new": old})).map(|_| ())
+        }
+        "create_note" => {
+            let read = command(s, "note.read", &json!({"path": created_path(text(p, "path")?)}))?;
+            let now = read.get("text").and_then(Value::as_str).unwrap_or_default();
+            if now.trim_end() != text(p, "text")?.trim_end() {
+                return Err("the note changed since it was created: it stays".into());
+            }
+            command(s, "file.delete", &json!({"path": created_path(text(p, "path")?)})).map(|_| ())
+        }
+        _ => Err(format!("`{tool}` changes nothing that can be put back")),
+    }
+}
+
+/// The path `note.create` gave a note asked for as `path`.
+fn created_path(path: &str) -> String {
+    let path = path.trim();
+    if path.to_lowercase().ends_with(".md") { path.to_string() } else { format!("{path}.md") }
+}
+
 fn list_notes(s: &mut Session, _: &Value) -> Result<String, String> {
     let mut notes: Vec<&str> = s.graph.notes().map(VaultPath::as_str).collect();
     notes.sort_unstable();

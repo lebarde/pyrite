@@ -6351,3 +6351,78 @@ msgstr "الأسهم تحرّك كل المؤشرات"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "سهم أو Home أو End دون Shift يحرّك كل مؤشر؛ عند الإيقاف تزول الأخرى ويتحرك المُبقى"
+
+msgid "Allow"
+msgstr "سماح"
+
+msgid "Allow? {change}"
+msgstr "أتسمح؟ {change}"
+
+msgid "Always in this conversation"
+msgstr "دائمًا في هذه المحادثة"
+
+msgid "Asks first"
+msgstr "يسأل أولًا"
+
+msgid "Auto"
+msgstr "تلقائي"
+
+msgid "Changed {note}"
+msgstr "عُدّلت {note}"
+
+msgid "Created {note}"
+msgstr "أُنشئت {note}"
+
+msgid "Creates {note}"
+msgstr "ينشئ {note}"
+
+msgid "Edits {note}"
+msgstr "يعدّل {note}"
+
+msgid "Not put back: {why}"
+msgstr "لم يُرجَع: {why}"
+
+msgid "Put back"
+msgstr "إرجاع"
+
+msgid "Reads only"
+msgstr "قراءة فقط"
+
+msgid "Refuse"
+msgstr "رفض"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "يسأل المساعد قبل كل تعديل (Shift+Tab: الوضع التالي)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "يجري المساعد التعديلات التي يمكنك إرجاعها، ويسأل قبل غيرها (Shift+Tab: الوضع التالي)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "يقرأ المساعد ملاحظاتك ولا يغيّر شيئًا (Shift+Tab: الوضع التالي)"
+
+msgid "created {notes}"
+msgstr "أنشأ {notes}"
+
+msgid "edited {notes}"
+msgstr "عدّل {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}، أُرجِع"
+
+msgid "Set the Chat's Mode"
+msgstr "تعيين وضع المحادثة"
+
+msgid "The Assistant's Questions"
+msgstr "أسئلة المساعد"
+
+msgid "Answer the Assistant"
+msgstr "إجابة المساعد"
+
+msgid "Put Back a Change"
+msgstr "إرجاع تعديل"
+
+msgid "Open a Conversation"
+msgstr "فتح محادثة"
+
+msgid "Find a conversation…"
+msgstr "البحث عن محادثة…"

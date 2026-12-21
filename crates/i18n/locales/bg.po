@@ -6326,3 +6326,78 @@ msgstr "Стрелките местят всички курсори"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Стрелка, Home или End без Shift мести всеки курсор; изключено: другите изчезват, а запазеният се мести"
+
+msgid "Allow"
+msgstr "Разреши"
+
+msgid "Allow? {change}"
+msgstr "Да се разреши ли? {change}"
+
+msgid "Always in this conversation"
+msgstr "Винаги в този разговор"
+
+msgid "Asks first"
+msgstr "Пита първо"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Changed {note}"
+msgstr "Променено: {note}"
+
+msgid "Created {note}"
+msgstr "Създадено: {note}"
+
+msgid "Creates {note}"
+msgstr "Създава {note}"
+
+msgid "Edits {note}"
+msgstr "Редактира {note}"
+
+msgid "Not put back: {why}"
+msgstr "Не е върнато: {why}"
+
+msgid "Put back"
+msgstr "Върни"
+
+msgid "Reads only"
+msgstr "Само четене"
+
+msgid "Refuse"
+msgstr "Откажи"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Асистентът пита преди всяка промяна (Shift+Tab: следващият режим)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Асистентът прави промените, които можете да върнете, и пита преди другите (Shift+Tab: следващият режим)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Асистентът чете бележките ви и не променя нищо (Shift+Tab: следващият режим)"
+
+msgid "created {notes}"
+msgstr "създаде {notes}"
+
+msgid "edited {notes}"
+msgstr "редактира {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, върнато"
+
+msgid "Set the Chat's Mode"
+msgstr "Задай режима на чата"
+
+msgid "The Assistant's Questions"
+msgstr "Въпросите на асистента"
+
+msgid "Answer the Assistant"
+msgstr "Отговори на асистента"
+
+msgid "Put Back a Change"
+msgstr "Върни промяна"
+
+msgid "Open a Conversation"
+msgstr "Отвори разговор"
+
+msgid "Find a conversation…"
+msgstr "Намери разговор…"

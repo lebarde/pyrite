@@ -166,6 +166,28 @@ pub const NODES: &[NodeDef] = &[
         "in the chat, what a turn cost, after its answer: the model, the time, the tokens read and written, their speed; in full when hovered",
     ),
     node(
+        "div",
+        &["chat-change"],
+        &[],
+        &["sidebar"],
+        "in the chat, a note the assistant changed or created, under its steps; `span.chat-put-back` at its end puts the change back",
+    ),
+    node("span", &["chat-put-back"], &["hover"], &["div"], "the end of a change's line in the chat that puts it back"),
+    node(
+        "div",
+        &["chat-question"],
+        &[],
+        &["sidebar"],
+        "a change the assistant asks to make, boxed above the chat's field, with the buttons that answer",
+    ),
+    node(
+        "span",
+        &["chat-removed", "chat-added"],
+        &[],
+        &["div"],
+        "a line a change asked removes (`.chat-removed`) or writes (`.chat-added`)",
+    ),
+    node(
         "input",
         &["plain"],
         &["focus"],

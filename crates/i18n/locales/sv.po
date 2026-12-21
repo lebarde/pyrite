@@ -6323,3 +6323,78 @@ msgstr "Piltangenter flyttar alla markörer"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "En piltangent, Home eller End utan Skift flyttar varje markör; av försvinner de andra och den behållna flyttar sig"
+
+msgid "Allow"
+msgstr "Tillåt"
+
+msgid "Allow? {change}"
+msgstr "Tillåta? {change}"
+
+msgid "Always in this conversation"
+msgstr "Alltid i det här samtalet"
+
+msgid "Asks first"
+msgstr "Frågar först"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} ändrad"
+
+msgid "Created {note}"
+msgstr "{note} skapad"
+
+msgid "Creates {note}"
+msgstr "Skapar {note}"
+
+msgid "Edits {note}"
+msgstr "Redigerar {note}"
+
+msgid "Not put back: {why}"
+msgstr "Inte återställd: {why}"
+
+msgid "Put back"
+msgstr "Återställ"
+
+msgid "Reads only"
+msgstr "Endast läsning"
+
+msgid "Refuse"
+msgstr "Neka"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Assistenten frågar före varje ändring (Skift+Tabb: nästa läge)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Assistenten gör de ändringar du kan återställa och frågar före de andra (Skift+Tabb: nästa läge)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Assistenten läser dina anteckningar och ändrar ingenting (Skift+Tabb: nästa läge)"
+
+msgid "created {notes}"
+msgstr "skapade {notes}"
+
+msgid "edited {notes}"
+msgstr "redigerade {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, återställd"
+
+msgid "Set the Chat's Mode"
+msgstr "Välj chattens läge"
+
+msgid "The Assistant's Questions"
+msgstr "Assistentens frågor"
+
+msgid "Answer the Assistant"
+msgstr "Svara assistenten"
+
+msgid "Put Back a Change"
+msgstr "Återställ en ändring"
+
+msgid "Open a Conversation"
+msgstr "Öppna ett samtal"
+
+msgid "Find a conversation…"
+msgstr "Hitta ett samtal…"

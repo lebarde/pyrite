@@ -11,6 +11,8 @@ pub fn from_records(records: &[Record]) -> Vec<Message> {
     let mut said: Vec<AssistantContent> = Vec::new();
     let mut results: Vec<UserContent> = Vec::new();
     let mut open: Vec<&Call> = Vec::new();
+    // What the person put back since the model's last turn, said with their next message.
+    let mut put_back: Vec<String> = Vec::new();
     for record in records {
         match record {
             Record::Assistant(_) | Record::Called(_) => flush_results(&mut results, &mut messages),
@@ -19,10 +21,24 @@ pub fn from_records(records: &[Record]) -> Vec<Message> {
                 flush_said(&mut said, &mut messages);
                 flush_results(&mut results, &mut messages);
             }
-            Record::Thought(_) | Record::Failed(_) | Record::Spent(_) => {}
+            Record::Thought(_) | Record::Failed(_) | Record::Spent(_) | Record::PutBack(_) => {}
         }
         match record {
-            Record::User(text) => messages.push(Message::user(text)),
+            Record::User(text) if put_back.is_empty() => messages.push(Message::user(text)),
+            Record::User(text) => {
+                let said = std::mem::take(&mut put_back).join("\n");
+                messages.push(Message::user(format!("{said}\n\n{text}")));
+            }
+            Record::PutBack(id) => {
+                let tool = records.iter().find_map(|r| match r {
+                    Record::Called(call) if call.id == *id => Some(call.tool.as_str()),
+                    _ => None,
+                });
+                put_back.push(format!(
+                    "[I put back what your call `{}` ({id}) changed: it is as it was before.]",
+                    tool.unwrap_or("?")
+                ));
+            }
             Record::Assistant(text) => said.push(AssistantContent::text(text)),
             Record::Called(call) => {
                 let Ok(name) = ToolName::new(&call.tool) else { continue };

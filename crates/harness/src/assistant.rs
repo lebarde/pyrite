@@ -167,6 +167,26 @@ impl<S> Assistant<S> {
         }
     }
 
+    /// The call `id`, if it ran and its change wasn't put back yet: what the person may put
+    /// back, between two turns.
+    pub fn may_put_back(&self, id: &str) -> Option<&Call> {
+        let done = self.records.iter().any(|r| matches!(r, Record::Returned(r) if r.id == id && r.outcome.is_done()));
+        let back = self.records.iter().any(|r| matches!(r, Record::PutBack(back) if back == id));
+        let call = self.records.iter().find_map(|r| match r {
+            Record::Called(call) if call.id == id => Some(call),
+            _ => None,
+        });
+        call.filter(|_| done && !back && !self.busy())
+    }
+
+    /// The person put back what the call `id` changed (the application did it): it is noted,
+    /// for them and for the model.
+    pub fn put_back(&mut self, id: &str) {
+        if self.may_put_back(id).is_some() {
+            self.records.push(Record::PutBack(id.to_string()));
+        }
+    }
+
     /// Stop the turn: nothing more is said or run.
     pub fn stop(&mut self) {
         if self.busy() {
@@ -188,7 +208,12 @@ impl<S> Assistant<S> {
                         self.open.remove(i);
                     }
                 }
-                Record::User(_) | Record::Assistant(_) | Record::Thought(_) | Record::Failed(_) | Record::Spent(_) => {}
+                Record::User(_)
+                | Record::Assistant(_)
+                | Record::Thought(_)
+                | Record::Failed(_)
+                | Record::Spent(_)
+                | Record::PutBack(_) => {}
             }
         }
         self.records = records;

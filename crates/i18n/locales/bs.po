@@ -6333,3 +6333,78 @@ msgstr "Strelice pomjeraju sve kursore"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Strelica, Home ili End bez Shifta pomjera svaki kursor; isključeno: ostali nestaju, a zadržani se pomjera"
+
+msgid "Allow"
+msgstr "Dozvoli"
+
+msgid "Allow? {change}"
+msgstr "Dozvoliti? {change}"
+
+msgid "Always in this conversation"
+msgstr "Uvijek u ovom razgovoru"
+
+msgid "Asks first"
+msgstr "Prvo pita"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "Promijenjeno: {note}"
+
+msgid "Created {note}"
+msgstr "Kreirano: {note}"
+
+msgid "Creates {note}"
+msgstr "Kreira {note}"
+
+msgid "Edits {note}"
+msgstr "Uređuje {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nije vraćeno: {why}"
+
+msgid "Put back"
+msgstr "Vrati"
+
+msgid "Reads only"
+msgstr "Samo čitanje"
+
+msgid "Refuse"
+msgstr "Odbij"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistent pita prije svake promjene (Shift+Tab: sljedeći način)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistent pravi promjene koje možete vratiti, a prije ostalih pita (Shift+Tab: sljedeći način)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistent čita vaše bilješke i ništa ne mijenja (Shift+Tab: sljedeći način)"
+
+msgid "created {notes}"
+msgstr "kreirao {notes}"
+
+msgid "edited {notes}"
+msgstr "uredio {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, vraćeno"
+
+msgid "Set the Chat's Mode"
+msgstr "Postavi način razgovora"
+
+msgid "The Assistant's Questions"
+msgstr "Pitanja asistenta"
+
+msgid "Answer the Assistant"
+msgstr "Odgovori asistentu"
+
+msgid "Put Back a Change"
+msgstr "Vrati promjenu"
+
+msgid "Open a Conversation"
+msgstr "Otvori razgovor"
+
+msgid "Find a conversation…"
+msgstr "Pronađi razgovor…"

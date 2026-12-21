@@ -6320,3 +6320,78 @@ msgstr "Oklar tüm imleçleri taşır"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Shift olmadan bir ok, Home ya da End her imleci taşır; kapalıyken diğerleri kaybolur ve tutulan hareket eder"
+
+msgid "Allow"
+msgstr "İzin ver"
+
+msgid "Allow? {change}"
+msgstr "İzin verilsin mi? {change}"
+
+msgid "Always in this conversation"
+msgstr "Bu konuşmada her zaman"
+
+msgid "Asks first"
+msgstr "Önce sorar"
+
+msgid "Auto"
+msgstr "Otomatik"
+
+msgid "Changed {note}"
+msgstr "{note} değiştirildi"
+
+msgid "Created {note}"
+msgstr "{note} oluşturuldu"
+
+msgid "Creates {note}"
+msgstr "{note} oluşturuyor"
+
+msgid "Edits {note}"
+msgstr "{note} düzenliyor"
+
+msgid "Not put back: {why}"
+msgstr "Geri alınmadı: {why}"
+
+msgid "Put back"
+msgstr "Geri al"
+
+msgid "Reads only"
+msgstr "Yalnızca okuma"
+
+msgid "Refuse"
+msgstr "Reddet"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistan her değişiklikten önce sorar (Shift+Tab: sonraki kip)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistan geri alabileceğiniz değişiklikleri yapar, diğerlerinden önce sorar (Shift+Tab: sonraki kip)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistan notlarınızı okur ve hiçbir şeyi değiştirmez (Shift+Tab: sonraki kip)"
+
+msgid "created {notes}"
+msgstr "{notes} oluşturdu"
+
+msgid "edited {notes}"
+msgstr "{notes} düzenledi"
+
+msgid "{change}, put back"
+msgstr "{change}, geri alındı"
+
+msgid "Set the Chat's Mode"
+msgstr "Sohbetin kipini ayarla"
+
+msgid "The Assistant's Questions"
+msgstr "Asistanın soruları"
+
+msgid "Answer the Assistant"
+msgstr "Asistana yanıt ver"
+
+msgid "Put Back a Change"
+msgstr "Bir değişikliği geri al"
+
+msgid "Open a Conversation"
+msgstr "Bir konuşma aç"
+
+msgid "Find a conversation…"
+msgstr "Bir konuşma bul…"

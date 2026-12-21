@@ -6320,3 +6320,78 @@ msgstr "ისრები ყველა კურსორს ამოძრ
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "ისარი, Home ან End Shift-ის გარეშე ყველა კურსორს ამოძრავებს; გამორთულზე სხვები ქრება და შენარჩუნებული მოძრაობს"
+
+msgid "Allow"
+msgstr "დაშვება"
+
+msgid "Allow? {change}"
+msgstr "დავუშვა? {change}"
+
+msgid "Always in this conversation"
+msgstr "ყოველთვის ამ საუბარში"
+
+msgid "Asks first"
+msgstr "ჯერ ეკითხება"
+
+msgid "Auto"
+msgstr "ავტო"
+
+msgid "Changed {note}"
+msgstr "{note} შეიცვალა"
+
+msgid "Created {note}"
+msgstr "{note} შეიქმნა"
+
+msgid "Creates {note}"
+msgstr "ქმნის {note}-ს"
+
+msgid "Edits {note}"
+msgstr "არედაქტირებს {note}-ს"
+
+msgid "Not put back: {why}"
+msgstr "არ დაბრუნდა: {why}"
+
+msgid "Put back"
+msgstr "დაბრუნება"
+
+msgid "Reads only"
+msgstr "მხოლოდ კითხვა"
+
+msgid "Refuse"
+msgstr "უარყოფა"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "ასისტენტი ეკითხება ყოველი ცვლილების წინ (Shift+Tab: შემდეგი რეჟიმი)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "ასისტენტი აკეთებს ცვლილებებს, რომელთა დაბრუნებაც შეგიძლიათ, და დანარჩენების წინ ეკითხება (Shift+Tab: შემდეგი რეჟიმი)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "ასისტენტი კითხულობს თქვენს ჩანაწერებს და არაფერს ცვლის (Shift+Tab: შემდეგი რეჟიმი)"
+
+msgid "created {notes}"
+msgstr "შექმნა {notes}"
+
+msgid "edited {notes}"
+msgstr "დაარედაქტირა {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, დაბრუნდა"
+
+msgid "Set the Chat's Mode"
+msgstr "ჩატის რეჟიმის დაყენება"
+
+msgid "The Assistant's Questions"
+msgstr "ასისტენტის კითხვები"
+
+msgid "Answer the Assistant"
+msgstr "ასისტენტისთვის პასუხი"
+
+msgid "Put Back a Change"
+msgstr "ცვლილების დაბრუნება"
+
+msgid "Open a Conversation"
+msgstr "საუბრის გახსნა"
+
+msgid "Find a conversation…"
+msgstr "საუბრის პოვნა…"

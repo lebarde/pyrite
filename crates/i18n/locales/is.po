@@ -6323,3 +6323,78 @@ msgstr "Örvalyklar færa alla bendla"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Ör, Home eða End án Shift færir hvern bendil; slökkt hverfa hinir og sá sem heldur sér færist"
+
+msgid "Allow"
+msgstr "Leyfa"
+
+msgid "Allow? {change}"
+msgstr "Leyfa? {change}"
+
+msgid "Always in this conversation"
+msgstr "Alltaf í þessu samtali"
+
+msgid "Asks first"
+msgstr "Spyr fyrst"
+
+msgid "Auto"
+msgstr "Sjálfvirkt"
+
+msgid "Changed {note}"
+msgstr "{note} breytt"
+
+msgid "Created {note}"
+msgstr "{note} búin til"
+
+msgid "Creates {note}"
+msgstr "Býr til {note}"
+
+msgid "Edits {note}"
+msgstr "Breytir {note}"
+
+msgid "Not put back: {why}"
+msgstr "Ekki sett til baka: {why}"
+
+msgid "Put back"
+msgstr "Setja til baka"
+
+msgid "Reads only"
+msgstr "Aðeins lestur"
+
+msgid "Refuse"
+msgstr "Hafna"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Aðstoðarmaðurinn spyr fyrir hverja breytingu (Shift+Tab: næsti hamur)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Aðstoðarmaðurinn gerir breytingarnar sem þú getur sett til baka og spyr fyrir hinar (Shift+Tab: næsti hamur)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Aðstoðarmaðurinn les minnispunktana þína og breytir engu (Shift+Tab: næsti hamur)"
+
+msgid "created {notes}"
+msgstr "bjó til {notes}"
+
+msgid "edited {notes}"
+msgstr "breytti {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, sett til baka"
+
+msgid "Set the Chat's Mode"
+msgstr "Velja ham spjallsins"
+
+msgid "The Assistant's Questions"
+msgstr "Spurningar aðstoðarmannsins"
+
+msgid "Answer the Assistant"
+msgstr "Svara aðstoðarmanninum"
+
+msgid "Put Back a Change"
+msgstr "Setja breytingu til baka"
+
+msgid "Open a Conversation"
+msgstr "Opna samtal"
+
+msgid "Find a conversation…"
+msgstr "Finna samtal…"

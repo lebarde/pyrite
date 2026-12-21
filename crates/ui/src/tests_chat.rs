@@ -451,3 +451,55 @@ fn the_right_panels_buttons_stay_on_one_row() {
     assert!((first - chat).abs() < 1.0, "the chat's button on the backlinks' row: {first} {chat}");
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// Asks first: the change shows above the field, its lines removed and written; Allow makes
+/// it, and "Put back" on its line under the steps puts it back. The conversation is kept in the
+/// vault, and comes back from the list of those kept.
+#[test]
+fn a_change_is_asked_made_put_back_and_kept() {
+    let edit = calls("edit_note", json!({"path": "Choir/Spring.md", "old": "May", "new": "June"}));
+    let (dir, mut h) = window("change", vec![edit, says("Changed.")]);
+    let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text("Move the concert to June");
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(h.state().session.chat.questions.len(), 1, "{:?}", h.state().chat.records());
+    assert!(h.query_by_label("- May").is_some() && h.query_by_label("+ June").is_some(), "the change shows");
+    assert_eq!(note(), "The concert is in May.");
+    labelled(&mut h, "Allow");
+    assert_eq!(note(), "The concert is in June.");
+    assert!(h.state().session.chat.questions.is_empty());
+    assert_eq!(h.state().session.chat.put_back.len(), 1);
+    labelled(&mut h, "Put back");
+    assert_eq!(note(), "The concert is in May.");
+    assert!(h.state().session.chat.put_back.is_empty());
+    assert!(matches!(h.state().chat.records().last(), Some(Record::PutBack(_))));
+
+    let kept = h.state().session.conversations();
+    assert_eq!(kept.len(), 1, "kept in the vault");
+    assert_eq!(kept[0].title, "Move the concert to June");
+    h.state_mut().run("chat.new", json!({}));
+    settle(&mut h);
+    assert!(h.state().chat.records().is_empty());
+    h.state_mut().run("chat.history", json!({"id": kept[0].id}));
+    settle(&mut h);
+    assert!(matches!(h.state().chat.records().last(), Some(Record::PutBack(_))), "it comes back whole");
+    h.run_steps(30);
+    h.run();
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// Shift+Tab in the field goes round the modes; the button says the mode.
+#[test]
+fn shift_tab_goes_round_the_modes() {
+    let (dir, mut h) = window("modes", Vec::new());
+    assert!(h.query_by_label("Asks first").is_some());
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().focus();
+    settle(&mut h);
+    h.key_press_modifiers(egui::Modifiers::SHIFT, Key::Tab);
+    settle(&mut h);
+    assert_eq!(h.state().session.chat.mode(), pyrite_engine::chat::ChatMode::Auto);
+    assert!(h.query_by_label("Auto").is_some());
+    std::fs::remove_dir_all(dir).unwrap();
+}

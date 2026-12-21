@@ -6425,3 +6425,78 @@ msgstr "Les flèches déplacent tous les curseurs"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Une flèche, Début ou Fin sans Maj déplace chaque curseur ; désactivé, les autres partent et celui gardé se déplace"
+
+msgid "Allow"
+msgstr "Autoriser"
+
+msgid "Allow? {change}"
+msgstr "Autoriser ? {change}"
+
+msgid "Always in this conversation"
+msgstr "Toujours dans cette conversation"
+
+msgid "Asks first"
+msgstr "Demande d’abord"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} modifiée"
+
+msgid "Created {note}"
+msgstr "{note} créée"
+
+msgid "Creates {note}"
+msgstr "Crée {note}"
+
+msgid "Edits {note}"
+msgstr "Modifie {note}"
+
+msgid "Not put back: {why}"
+msgstr "Non remis : {why}"
+
+msgid "Put back"
+msgstr "Remettre"
+
+msgid "Reads only"
+msgstr "Lecture seule"
+
+msgid "Refuse"
+msgstr "Refuser"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "L’assistant demande avant chaque modification (Maj+Tab : le mode suivant)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "L’assistant fait les modifications que vous pouvez remettre, et demande avant les autres (Maj+Tab : le mode suivant)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "L’assistant lit vos notes et ne change rien (Maj+Tab : le mode suivant)"
+
+msgid "created {notes}"
+msgstr "créé {notes}"
+
+msgid "edited {notes}"
+msgstr "modifié {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, remise"
+
+msgid "Set the Chat's Mode"
+msgstr "Choisir le mode du chat"
+
+msgid "The Assistant's Questions"
+msgstr "Les questions de l’assistant"
+
+msgid "Answer the Assistant"
+msgstr "Répondre à l’assistant"
+
+msgid "Put Back a Change"
+msgstr "Remettre une modification"
+
+msgid "Open a Conversation"
+msgstr "Ouvrir une conversation"
+
+msgid "Find a conversation…"
+msgstr "Chercher une conversation…"

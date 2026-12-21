@@ -6324,3 +6324,78 @@ msgstr "A nyilak minden kurzort mozgatnak"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Egy nyíl, a Home vagy az End Shift nélkül minden kurzort mozgat; kikapcsolva a többi eltűnik, és a megtartott mozdul"
+
+msgid "Allow"
+msgstr "Engedélyezés"
+
+msgid "Allow? {change}"
+msgstr "Engedélyezi? {change}"
+
+msgid "Always in this conversation"
+msgstr "Mindig ebben a beszélgetésben"
+
+msgid "Asks first"
+msgstr "Előbb kérdez"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} módosítva"
+
+msgid "Created {note}"
+msgstr "{note} létrehozva"
+
+msgid "Creates {note}"
+msgstr "Létrehozza: {note}"
+
+msgid "Edits {note}"
+msgstr "Szerkeszti: {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nincs visszaállítva: {why}"
+
+msgid "Put back"
+msgstr "Visszaállítás"
+
+msgid "Reads only"
+msgstr "Csak olvasás"
+
+msgid "Refuse"
+msgstr "Elutasítás"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "A segéd minden módosítás előtt kérdez (Shift+Tab: a következő mód)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "A segéd elvégzi a visszaállítható módosításokat, a többi előtt kérdez (Shift+Tab: a következő mód)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "A segéd olvassa a jegyzeteit, és semmit sem módosít (Shift+Tab: a következő mód)"
+
+msgid "created {notes}"
+msgstr "létrehozta: {notes}"
+
+msgid "edited {notes}"
+msgstr "szerkesztette: {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, visszaállítva"
+
+msgid "Set the Chat's Mode"
+msgstr "A csevegés módjának beállítása"
+
+msgid "The Assistant's Questions"
+msgstr "A segéd kérdései"
+
+msgid "Answer the Assistant"
+msgstr "Válasz a segédnek"
+
+msgid "Put Back a Change"
+msgstr "Módosítás visszaállítása"
+
+msgid "Open a Conversation"
+msgstr "Beszélgetés megnyitása"
+
+msgid "Find a conversation…"
+msgstr "Beszélgetés keresése…"

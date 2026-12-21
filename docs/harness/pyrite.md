@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-14 · **Change:** minor (step A1: the notes' commands by path; the chat reads by range and follows links)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-21 · **Change:** minor (step A4: the assistant writes, as its mode lets it, each change put back from the chat; conversations kept in the vault)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note of 2026-12-10, § 1.
 
@@ -15,9 +15,13 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | The answer | shown as a note in Reading view: its links open the notes. Under it, faint, what the turn cost: the model, the time, the tokens read and written (as its server counts them) and how fast it wrote; hovered, the calls to the model, the time before its first word (the queue, loading the model, reading the conversation) and the time it wrote |
 | While it works | where its next words will come, an icon moves (a star that turns, by default), with what the model is doing: *Waiting for the model…* until something comes of it (the model may be loading), *Thinking…* while it thinks; past a second, how long the turn has taken. The theme picks the icon and its moves in CSS ([theming](../theming.md#animations)) |
 | How it got there | the model's steps between two things it says, what it thought (if its server sends it: `reasoning_content`, `reasoning`) and each call of a tool, sum up on a faint line, as in Claude Desktop (*Thought, searched for “concert”, read Spring*). A click unfolds them, a line each (a thought's first words, what a call did); a click on one shows what it holds: the thought, or what the tool was given (when its line doesn't say it) and all it gave back, laid out to be read: a note's text as it reads in the note (what it embeds, as a link), the notes found or listed as links, JSON as its fields, never as JSON. What it thought is never sent back to a model |
-| What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"). **It can't change anything** (`Mode::Plan`, and no tool that would) |
+| What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"); edit a note by passages, create one (A4, 2026-12-21), as its mode lets it |
+| Its mode | the button beside the model, or Shift+Tab in the field, goes round *Reads only* (`plan`: changes are refused), *Asks first* (`ask`, the default: each change waits for the person) and *Auto* (`auto`: the changes that can be put back are made, the others asked); kept for the user (`assistant.json`) |
+| A change asked | boxed above the field: what it does, the lines it removes and writes, then *Allow*, *Always in this conversation* (that tool), *Refuse* (the model is told not to look for another way) |
+| A change made | a line under the steps names the note, with *Put back*: the passage written becomes the one replaced, a note created goes where deleted files go. Refused when that isn't sure (a passage removed: Undo in the note, or File recovery; a note changed since). The model is told with the person's next message |
+| Kept | each conversation in the vault, `<settings folder>/assistant/<when it began>.jsonl` (a line for its title, then a record a line), at each record and when a turn ends; the clock button lists them (*Open a Conversation*), the last begun first, and one opened goes on where it was, a question left open asked again |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
-| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
+| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
 
 Four guards:
 
@@ -26,7 +30,7 @@ Four guards:
 - **Another vault begins another conversation**: what was said of one isn't sent about the next.
 - **The agents of the control channel** can write in the chat, not answer its questions (it has none yet).
 
-Not yet: conversations kept after closing, the notes of several folders, the web. The chat can't tell a model being loaded from one reading the conversation: both are *Waiting for the model…* until SoloLM says which (asked of SoloLM on 2026-12-11; its engine on Rig would read it in the stream, before Rig).
+Not yet: the notes of several folders, the web, moving and deleting notes. The chat can't tell a model being loaded from one reading the conversation: both are *Waiting for the model…* until SoloLM says which (asked of SoloLM on 2026-12-11; its engine on Rig would read it in the stream, before Rig).
 
 ## Connectors, models and keys
 
@@ -160,10 +164,10 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 | A1 | `note.read`, `note.links`, `note.edit`, `note.create`: commands with tests (`tests_behavior/notes.rs`), out of the palette, reachable through MCP and the command line; the chat's `read_note` (numbered lines, by range, the unsaved text of the note on the screen) and `links` over them. `note.edit` in the active tab is one undo step, elsewhere it writes the file after a File Recovery snapshot; the chat doesn't edit yet (A4) | **done**, on 2026-12-14 |
 | A2 | `pyrite-assistant` with a scripted model; the mailbox; `chat.*`; the layers' rule | **done** |
 | A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
-| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | next |
-| A5 | projects; Auto mode; `pyrite-cli acp` | |
+| A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | **done**, on 2026-12-21: `edit_note` and `create_note` (`Undoable`), the three modes, *Put back*, conversations kept in the vault |
+| A5 | Auto mode (built with A4; the owner's word awaited), `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | |
 | A6 | the dream and the review list | |
 
 ## Left to the owner
 
-From the note's section 7: the network is settled (yes), and the dream's rule is in the design. Still open here: **where conversations are kept**. Proposed: `.pyrite/assistant/`, hidden, one file of JSON lines each, with a command that makes a note of one.
+From the note's section 7: the network is settled (yes), and the dream's rule is in the design. Conversations are kept as proposed, in the vault's settings folder (`.pyrite/assistant/`, one file of JSON lines each), so that they follow the vault from one device to the next (the owner said go on 2026-12-21; to move elsewhere if they'd rather not). Still open: a command that makes a note of one.

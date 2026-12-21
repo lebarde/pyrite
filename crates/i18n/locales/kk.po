@@ -6321,3 +6321,78 @@ msgstr "Көрсеткілер барлық курсорды жылжытады"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Shift-сіз көрсеткі, Home немесе End әр курсорды жылжытады; өшірулі болса, басқалары кетеді, ал қалдырылғаны жылжиды"
+
+msgid "Allow"
+msgstr "Рұқсат ету"
+
+msgid "Allow? {change}"
+msgstr "Рұқсат етілсін бе? {change}"
+
+msgid "Always in this conversation"
+msgstr "Осы әңгімеде әрдайым"
+
+msgid "Asks first"
+msgstr "Алдымен сұрайды"
+
+msgid "Auto"
+msgstr "Авто"
+
+msgid "Changed {note}"
+msgstr "{note} өзгертілді"
+
+msgid "Created {note}"
+msgstr "{note} жасалды"
+
+msgid "Creates {note}"
+msgstr "{note} жасайды"
+
+msgid "Edits {note}"
+msgstr "{note} өңдейді"
+
+msgid "Not put back: {why}"
+msgstr "Қайтарылмады: {why}"
+
+msgid "Put back"
+msgstr "Қайтару"
+
+msgid "Reads only"
+msgstr "Тек оқу"
+
+msgid "Refuse"
+msgstr "Бас тарту"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Көмекші әр өзгеріс алдында сұрайды (Shift+Tab: келесі режим)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Көмекші қайтаруға болатын өзгерістерді жасайды, қалғандарының алдында сұрайды (Shift+Tab: келесі режим)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Көмекші жазбаларыңызды оқиды және ештеңе өзгертпейді (Shift+Tab: келесі режим)"
+
+msgid "created {notes}"
+msgstr "{notes} жасады"
+
+msgid "edited {notes}"
+msgstr "{notes} өңдеді"
+
+msgid "{change}, put back"
+msgstr "{change}, қайтарылды"
+
+msgid "Set the Chat's Mode"
+msgstr "Чат режимін орнату"
+
+msgid "The Assistant's Questions"
+msgstr "Көмекшінің сұрақтары"
+
+msgid "Answer the Assistant"
+msgstr "Көмекшіге жауап беру"
+
+msgid "Put Back a Change"
+msgstr "Өзгерісті қайтару"
+
+msgid "Open a Conversation"
+msgstr "Әңгімені ашу"
+
+msgid "Find a conversation…"
+msgstr "Әңгімені табу…"

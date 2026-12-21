@@ -878,6 +878,7 @@ impl App {
             List::Colors => "Choose a colour…",
             List::TextApps => "Choose an app…",
             List::Models => "Find a model…",
+            List::Conversations => "Find a conversation…",
             // A setting's folder: the setting's name says what for.
             List::Folders if id != "vault.moveFile" => self.session.registry().get(id).map_or("", |s| s.label),
             List::Folders => "Move to a folder…",

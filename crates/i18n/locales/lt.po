@@ -6333,3 +6333,78 @@ msgstr "Rodyklės perkelia visus žymeklius"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Rodyklė, Home ar End be Shift perkelia kiekvieną žymeklį; išjungus kiti dingsta, o paliktasis pasislenka"
+
+msgid "Allow"
+msgstr "Leisti"
+
+msgid "Allow? {change}"
+msgstr "Leisti? {change}"
+
+msgid "Always in this conversation"
+msgstr "Visada šiame pokalbyje"
+
+msgid "Asks first"
+msgstr "Pirma klausia"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} pakeista"
+
+msgid "Created {note}"
+msgstr "{note} sukurta"
+
+msgid "Creates {note}"
+msgstr "Kuria {note}"
+
+msgid "Edits {note}"
+msgstr "Redaguoja {note}"
+
+msgid "Not put back: {why}"
+msgstr "Neatkurta: {why}"
+
+msgid "Put back"
+msgstr "Atkurti"
+
+msgid "Reads only"
+msgstr "Tik skaitymas"
+
+msgid "Refuse"
+msgstr "Atsisakyti"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistentas klausia prieš kiekvieną pakeitimą (Shift+Tab: kita veiksena)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistentas atlieka pakeitimus, kuriuos galite atkurti, o prieš kitus klausia (Shift+Tab: kita veiksena)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistentas skaito jūsų pastabas ir nieko nekeičia (Shift+Tab: kita veiksena)"
+
+msgid "created {notes}"
+msgstr "sukūrė {notes}"
+
+msgid "edited {notes}"
+msgstr "redagavo {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, atkurta"
+
+msgid "Set the Chat's Mode"
+msgstr "Nustatyti pokalbio veikseną"
+
+msgid "The Assistant's Questions"
+msgstr "Asistento klausimai"
+
+msgid "Answer the Assistant"
+msgstr "Atsakyti asistentui"
+
+msgid "Put Back a Change"
+msgstr "Atkurti pakeitimą"
+
+msgid "Open a Conversation"
+msgstr "Atverti pokalbį"
+
+msgid "Find a conversation…"
+msgstr "Rasti pokalbį…"

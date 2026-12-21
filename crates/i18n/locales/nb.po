@@ -6318,3 +6318,78 @@ msgstr "Piltaster flytter alle markører"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "En piltast, Home eller End uten Shift flytter hver markør; av forsvinner de andre, og den beholdte flytter seg"
+
+msgid "Allow"
+msgstr "Tillat"
+
+msgid "Allow? {change}"
+msgstr "Tillate? {change}"
+
+msgid "Always in this conversation"
+msgstr "Alltid i denne samtalen"
+
+msgid "Asks first"
+msgstr "Spør først"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} endret"
+
+msgid "Created {note}"
+msgstr "{note} opprettet"
+
+msgid "Creates {note}"
+msgstr "Oppretter {note}"
+
+msgid "Edits {note}"
+msgstr "Redigerer {note}"
+
+msgid "Not put back: {why}"
+msgstr "Ikke satt tilbake: {why}"
+
+msgid "Put back"
+msgstr "Sett tilbake"
+
+msgid "Reads only"
+msgstr "Bare lesing"
+
+msgid "Refuse"
+msgstr "Avslå"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Assistenten spør før hver endring (Shift+Tab: neste modus)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Assistenten gjør endringene du kan sette tilbake, og spør før de andre (Shift+Tab: neste modus)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Assistenten leser notatene dine og endrer ingenting (Shift+Tab: neste modus)"
+
+msgid "created {notes}"
+msgstr "opprettet {notes}"
+
+msgid "edited {notes}"
+msgstr "redigerte {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, satt tilbake"
+
+msgid "Set the Chat's Mode"
+msgstr "Velg chattens modus"
+
+msgid "The Assistant's Questions"
+msgstr "Assistentens spørsmål"
+
+msgid "Answer the Assistant"
+msgstr "Svar assistenten"
+
+msgid "Put Back a Change"
+msgstr "Sett tilbake en endring"
+
+msgid "Open a Conversation"
+msgstr "Åpne en samtale"
+
+msgid "Find a conversation…"
+msgstr "Finn en samtale…"

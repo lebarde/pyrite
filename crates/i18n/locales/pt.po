@@ -6420,3 +6420,78 @@ msgstr "As setas movem todos os cursores"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Uma seta, Home ou End sem Shift move cada cursor; desativado, os outros saem e o mantido move-se"
+
+msgid "Allow"
+msgstr "Permitir"
+
+msgid "Allow? {change}"
+msgstr "Permitir? {change}"
+
+msgid "Always in this conversation"
+msgstr "Sempre nesta conversa"
+
+msgid "Asks first"
+msgstr "Pergunta antes"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} alterada"
+
+msgid "Created {note}"
+msgstr "{note} criada"
+
+msgid "Creates {note}"
+msgstr "Cria {note}"
+
+msgid "Edits {note}"
+msgstr "Edita {note}"
+
+msgid "Not put back: {why}"
+msgstr "Não reposto: {why}"
+
+msgid "Put back"
+msgstr "Repor"
+
+msgid "Reads only"
+msgstr "Só leitura"
+
+msgid "Refuse"
+msgstr "Recusar"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "O assistente pergunta antes de cada alteração (Shift+Tab: o modo seguinte)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "O assistente faz as alterações que pode repor e pergunta antes das outras (Shift+Tab: o modo seguinte)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "O assistente lê as suas notas e não altera nada (Shift+Tab: o modo seguinte)"
+
+msgid "created {notes}"
+msgstr "criou {notes}"
+
+msgid "edited {notes}"
+msgstr "editou {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, reposto"
+
+msgid "Set the Chat's Mode"
+msgstr "Definir o modo do chat"
+
+msgid "The Assistant's Questions"
+msgstr "As perguntas do assistente"
+
+msgid "Answer the Assistant"
+msgstr "Responder ao assistente"
+
+msgid "Put Back a Change"
+msgstr "Repor uma alteração"
+
+msgid "Open a Conversation"
+msgstr "Abrir uma conversa"
+
+msgid "Find a conversation…"
+msgstr "Procurar uma conversa…"

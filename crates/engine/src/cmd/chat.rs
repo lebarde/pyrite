@@ -2,7 +2,7 @@
 
 use serde_json::json;
 
-use crate::chat::{Key, Request};
+use crate::chat::{Answer, ChatMode, Key, Request};
 use crate::params::NoParams;
 use crate::shows::{List, Shows};
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
@@ -70,6 +70,37 @@ params! {
     }
 }
 
+params! {
+    pub struct SetMode {
+        /// `plan` (it reads only), `ask` (it asks before each change) or `auto` (it makes the
+        /// changes that can be put back, and asks before the others); absent: the next one
+        mode: Option<ChatMode>,
+    }
+}
+
+params! {
+    pub struct AnswerQuestion {
+        /// `allow`, `always` (this tool, for the conversation) or `refuse`
+        answer: Answer,
+        /// the call asked about (`chat.questions`); absent: the first question
+        id: Option<String>,
+    }
+}
+
+params! {
+    pub struct CallNamed {
+        /// a call of the assistant's that changed something
+        id: String,
+    }
+}
+
+params! {
+    pub struct Conversation {
+        /// a kept conversation's id; absent: answers those of the vault
+        id: Option<String>,
+    }
+}
+
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("chat.send", "Send a Message", "Agents", send)
@@ -82,6 +113,34 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("chat.new", "New Conversation", "Agents", new_conversation)
             .note("the window's conversation with the assistant is forgotten")
             .when(available)
+            .keeps_document(),
+        CommandSpec::new("chat.setMode", "Set the Chat's Mode", "Agents", set_mode)
+            .note("what the assistant may do without asking, for this conversation and the next ones; kept for the user")
+            .example(r#"{"mode": "ask"}"#)
+            .when(available)
+            .keeps_document(),
+        CommandSpec::new("chat.questions", "The Assistant's Questions", "Agents", questions)
+            .note("the changes the assistant waits to make, oldest first, and the calls whose change may be put back")
+            .when(available)
+            .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("chat.answer", "Answer the Assistant", "Agents", answer)
+            .note("allows or refuses the change the assistant asks to make")
+            .example(r#"{"answer": "allow"}"#)
+            .when(asking)
+            .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("chat.putBack", "Put Back a Change", "Agents", put_back)
+            .note("the note is as it was before that call of the assistant's; refused when it changed since")
+            .example(r#"{"id": "call-1"}"#)
+            .when(available)
+            .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("chat.history", "Open a Conversation", "Agents", history)
+            .note("goes on with a conversation kept in the vault (its settings folder's assistant/); without `id`, answers those there are, the last begun first")
+            .example(r#"{"id": "2026-12-21_10-30-12"}"#)
+            .when(has_vault_and_assistant)
+            .shows(Shows::Picks("id", List::Conversations))
             .keeps_document(),
         CommandSpec::new("chat.setModel", "Set the Chat's Model", "Agents", set_model)
             .note("the conversation goes on with it; the next one begins with the default model. Without `model`, answers the models to choose from")
@@ -123,6 +182,60 @@ pub fn specs() -> Vec<CommandSpec> {
 /// The window has an assistant.
 pub(crate) fn available(s: &Session) -> Option<&'static str> {
     (!s.chat.available).then_some("this window has no assistant")
+}
+
+fn asking(s: &Session) -> Option<&'static str> {
+    available(s).or(s.chat.questions.is_empty().then_some("the assistant asks nothing"))
+}
+
+fn has_vault_and_assistant(s: &Session) -> Option<&'static str> {
+    available(s).or(s.settings_dir().is_none().then_some("open a vault first"))
+}
+
+fn set_mode(s: &mut Session, v: SetMode) -> CmdResult {
+    let mode = v.mode.unwrap_or_else(|| s.chat.mode().next());
+    s.chat.set_mode(mode)?;
+    Ok(json!({"mode": mode.as_str()}))
+}
+
+fn questions(s: &mut Session, _: NoParams) -> CmdResult {
+    Ok(json!({"mode": s.chat.mode().as_str(), "questions": s.chat.questions, "putBack": s.chat.put_back}))
+}
+
+fn answer(s: &mut Session, v: AnswerQuestion) -> CmdResult {
+    let id = match v.id {
+        Some(id) if s.chat.questions.iter().any(|q| q.id == id) => id,
+        Some(id) => return Err(CmdError::Params(format!("the assistant asks nothing about `{id}`"))),
+        None => s.chat.questions.first().map(|q| q.id.clone()).unwrap_or_default(),
+    };
+    s.chat.questions.retain(|q| q.id != id);
+    s.chat.requests.push(Request::Answer(Some(id.clone()), v.answer));
+    Ok(json!({"id": id, "answer": v.answer.as_str()}))
+}
+
+fn put_back(s: &mut Session, v: CallNamed) -> CmdResult {
+    if !s.chat.put_back.contains(&v.id) {
+        return Err(CmdError::Params(format!("`{}` changed nothing that may be put back now", v.id)));
+    }
+    s.chat.requests.push(Request::PutBack(v.id.clone()));
+    Ok(json!({"id": v.id}))
+}
+
+fn history(s: &mut Session, v: Conversation) -> CmdResult {
+    let kept = s.conversations();
+    let Some(id) = v.id else {
+        if kept.is_empty() {
+            return Err(CmdError::Disabled("no conversation is kept in this vault".into()));
+        }
+        let ids: Vec<&str> = kept.iter().map(|k| k.id.as_str()).collect();
+        let labels: Vec<String> = kept.iter().map(|k| format!("{} · {}", k.title, k.began)).collect();
+        return Ok(json!({"conversations": ids, "labels": labels}));
+    };
+    if !kept.iter().any(|k| k.id == id) {
+        return Err(CmdError::Params(format!("no conversation `{id}` is kept in this vault")));
+    }
+    s.chat.requests.push(Request::Resume(id.clone()));
+    Ok(json!({"id": id}))
 }
 
 fn answering(s: &Session) -> Option<&'static str> {
@@ -345,5 +458,28 @@ mod tests {
         assert!(!said.contains("sk-secret"), "{said}");
         s.run("chat.setConnector", &json!({"name": "Cloud", "apikey": ""})).unwrap();
         assert!(!s.chat.connectors()[0].key);
+    }
+
+    /// The mode goes round with no parameter and is kept for the user; an answer must be to a
+    /// question there is; only a change the window offers may be put back.
+    #[test]
+    fn the_mode_questions_and_changes() {
+        let mut s = session();
+        let mode = |s: &mut Session, params| s.run("chat.setMode", &params).unwrap()["mode"].clone();
+        assert_eq!(s.chat.mode(), ChatMode::Ask, "asks first by default");
+        assert_eq!(mode(&mut s, json!({})), "auto");
+        assert_eq!(mode(&mut s, json!({})), "plan");
+        assert_eq!(mode(&mut s, json!({"mode": "ask"})), "ask");
+        assert!(s.run("chat.answer", &json!({"answer": "allow"})).is_err(), "nothing asked");
+        s.chat.questions = vec![crate::chat::Question { id: "c1".into(), tool: "edit_note".into(), path: None }];
+        assert!(s.run("chat.answer", &json!({"answer": "allow", "id": "c2"})).is_err());
+        assert_eq!(s.run("chat.answer", &json!({"answer": "refuse"})).unwrap()["id"], "c1");
+        assert!(s.chat.questions.is_empty());
+        assert!(s.run("chat.putBack", &json!({"id": "c1"})).is_err(), "not offered");
+        s.chat.put_back = vec!["c1".into()];
+        s.run("chat.putBack", &json!({"id": "c1"})).unwrap();
+        let requests = s.take_chat_requests();
+        assert_eq!(requests, vec![Request::Answer(Some("c1".into()), Answer::Refuse), Request::PutBack("c1".into())]);
+        assert!(s.run("chat.history", &json!({})).is_err(), "no vault");
     }
 }

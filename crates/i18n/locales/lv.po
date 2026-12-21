@@ -6332,3 +6332,78 @@ msgstr "Bultiņas pārvieto visus kursorus"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Bultiņa, Home vai End bez Shift pārvieto katru kursoru; izslēgts, citi pazūd un paturētais pārvietojas"
+
+msgid "Allow"
+msgstr "Atļaut"
+
+msgid "Allow? {change}"
+msgstr "Atļaut? {change}"
+
+msgid "Always in this conversation"
+msgstr "Vienmēr šajā sarunā"
+
+msgid "Asks first"
+msgstr "Vispirms jautā"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} mainīta"
+
+msgid "Created {note}"
+msgstr "{note} izveidota"
+
+msgid "Creates {note}"
+msgstr "Izveido {note}"
+
+msgid "Edits {note}"
+msgstr "Rediģē {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nav atjaunots: {why}"
+
+msgid "Put back"
+msgstr "Atjaunot"
+
+msgid "Reads only"
+msgstr "Tikai lasīšana"
+
+msgid "Refuse"
+msgstr "Atteikt"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistents jautā pirms katras izmaiņas (Shift+Tab: nākamais režīms)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistents veic izmaiņas, ko varat atjaunot, un jautā pirms pārējām (Shift+Tab: nākamais režīms)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistents lasa jūsu piezīmes un neko nemaina (Shift+Tab: nākamais režīms)"
+
+msgid "created {notes}"
+msgstr "izveidoja {notes}"
+
+msgid "edited {notes}"
+msgstr "rediģēja {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, atjaunots"
+
+msgid "Set the Chat's Mode"
+msgstr "Iestatīt tērzēšanas režīmu"
+
+msgid "The Assistant's Questions"
+msgstr "Asistenta jautājumi"
+
+msgid "Answer the Assistant"
+msgstr "Atbildēt asistentam"
+
+msgid "Put Back a Change"
+msgstr "Atjaunot izmaiņu"
+
+msgid "Open a Conversation"
+msgstr "Atvērt sarunu"
+
+msgid "Find a conversation…"
+msgstr "Atrast sarunu…"

@@ -6331,3 +6331,78 @@ msgstr "Стрэлкі рухаюць усе курсоры"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Стрэлка, Home або End без Shift рухае кожны курсор; выключана — іншыя знікаюць, а пакінуты рухаецца"
+
+msgid "Allow"
+msgstr "Дазволіць"
+
+msgid "Allow? {change}"
+msgstr "Дазволіць? {change}"
+
+msgid "Always in this conversation"
+msgstr "Заўсёды ў гэтай размове"
+
+msgid "Asks first"
+msgstr "Спачатку пытаецца"
+
+msgid "Auto"
+msgstr "Аўта"
+
+msgid "Changed {note}"
+msgstr "Зменена: {note}"
+
+msgid "Created {note}"
+msgstr "Створана: {note}"
+
+msgid "Creates {note}"
+msgstr "Стварае {note}"
+
+msgid "Edits {note}"
+msgstr "Змяняе {note}"
+
+msgid "Not put back: {why}"
+msgstr "Не вернута: {why}"
+
+msgid "Put back"
+msgstr "Вярнуць"
+
+msgid "Reads only"
+msgstr "Толькі чытанне"
+
+msgid "Refuse"
+msgstr "Адмовіць"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Памочнік пытаецца перад кожнай зменай (Shift+Tab — наступны рэжым)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Памочнік уносіць змены, якія можна вярнуць, і пытаецца перад астатнімі (Shift+Tab — наступны рэжым)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Памочнік чытае вашы нататкі і нічога не мяняе (Shift+Tab — наступны рэжым)"
+
+msgid "created {notes}"
+msgstr "стварыў {notes}"
+
+msgid "edited {notes}"
+msgstr "змяніў {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, вернута"
+
+msgid "Set the Chat's Mode"
+msgstr "Выбраць рэжым чата"
+
+msgid "The Assistant's Questions"
+msgstr "Пытанні памочніка"
+
+msgid "Answer the Assistant"
+msgstr "Адказаць памочніку"
+
+msgid "Put Back a Change"
+msgstr "Вярнуць змену"
+
+msgid "Open a Conversation"
+msgstr "Адкрыць размову"
+
+msgid "Find a conversation…"
+msgstr "Знайсці размову…"

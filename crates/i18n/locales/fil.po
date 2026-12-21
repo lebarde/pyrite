@@ -6328,3 +6328,78 @@ msgstr "Ginagalaw ng mga arrow ang lahat ng cursor"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Ginagalaw ng arrow, Home o End na walang Shift ang bawat cursor; kapag naka-off, nawawala ang iba at gumagalaw ang naiwan"
+
+msgid "Allow"
+msgstr "Payagan"
+
+msgid "Allow? {change}"
+msgstr "Payagan? {change}"
+
+msgid "Always in this conversation"
+msgstr "Palagi sa usapang ito"
+
+msgid "Asks first"
+msgstr "Nagtatanong muna"
+
+msgid "Auto"
+msgstr "Awto"
+
+msgid "Changed {note}"
+msgstr "Binago ang {note}"
+
+msgid "Created {note}"
+msgstr "Ginawa ang {note}"
+
+msgid "Creates {note}"
+msgstr "Ginagawa ang {note}"
+
+msgid "Edits {note}"
+msgstr "Ine-edit ang {note}"
+
+msgid "Not put back: {why}"
+msgstr "Hindi naibalik: {why}"
+
+msgid "Put back"
+msgstr "Ibalik"
+
+msgid "Reads only"
+msgstr "Basa lamang"
+
+msgid "Refuse"
+msgstr "Tanggihan"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Nagtatanong ang assistant bago ang bawat pagbabago (Shift+Tab: ang susunod na mode)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Ginagawa ng assistant ang mga pagbabagong maibabalik mo, at nagtatanong bago ang iba (Shift+Tab: ang susunod na mode)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Binabasa ng assistant ang iyong mga tala at walang binabago (Shift+Tab: ang susunod na mode)"
+
+msgid "created {notes}"
+msgstr "ginawa ang {notes}"
+
+msgid "edited {notes}"
+msgstr "in-edit ang {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, naibalik"
+
+msgid "Set the Chat's Mode"
+msgstr "Itakda ang mode ng chat"
+
+msgid "The Assistant's Questions"
+msgstr "Mga tanong ng assistant"
+
+msgid "Answer the Assistant"
+msgstr "Sagutin ang assistant"
+
+msgid "Put Back a Change"
+msgstr "Ibalik ang isang pagbabago"
+
+msgid "Open a Conversation"
+msgstr "Magbukas ng usapan"
+
+msgid "Find a conversation…"
+msgstr "Maghanap ng usapan…"

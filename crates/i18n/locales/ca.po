@@ -6325,3 +6325,78 @@ msgstr "Les fletxes mouen tots els cursors"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Una fletxa, Inici o Fi sense Maj mou cada cursor; desactivat, els altres se'n van i el conservat es mou"
+
+msgid "Allow"
+msgstr "Permet"
+
+msgid "Allow? {change}"
+msgstr "Permetre? {change}"
+
+msgid "Always in this conversation"
+msgstr "Sempre en aquesta conversa"
+
+msgid "Asks first"
+msgstr "Pregunta abans"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} canviada"
+
+msgid "Created {note}"
+msgstr "{note} creada"
+
+msgid "Creates {note}"
+msgstr "Crea {note}"
+
+msgid "Edits {note}"
+msgstr "Edita {note}"
+
+msgid "Not put back: {why}"
+msgstr "No restaurat: {why}"
+
+msgid "Put back"
+msgstr "Restaura"
+
+msgid "Reads only"
+msgstr "Només lectura"
+
+msgid "Refuse"
+msgstr "Rebutja"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "L'assistent pregunta abans de cada canvi (Maj+Tab: el mode següent)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "L'assistent fa els canvis que podeu restaurar i pregunta abans dels altres (Maj+Tab: el mode següent)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "L'assistent llegeix les vostres notes i no canvia res (Maj+Tab: el mode següent)"
+
+msgid "created {notes}"
+msgstr "ha creat {notes}"
+
+msgid "edited {notes}"
+msgstr "ha editat {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, restaurat"
+
+msgid "Set the Chat's Mode"
+msgstr "Tria el mode del xat"
+
+msgid "The Assistant's Questions"
+msgstr "Les preguntes de l'assistent"
+
+msgid "Answer the Assistant"
+msgstr "Respon a l'assistent"
+
+msgid "Put Back a Change"
+msgstr "Restaura un canvi"
+
+msgid "Open a Conversation"
+msgstr "Obre una conversa"
+
+msgid "Find a conversation…"
+msgstr "Cerca una conversa…"

@@ -6307,3 +6307,78 @@ msgstr "Phím mũi tên di chuyển mọi con trỏ"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Một phím mũi tên, Home hoặc End không có Shift di chuyển mọi con trỏ; tắt thì các con trỏ khác biến mất và con trỏ được giữ di chuyển"
+
+msgid "Allow"
+msgstr "Cho phép"
+
+msgid "Allow? {change}"
+msgstr "Cho phép? {change}"
+
+msgid "Always in this conversation"
+msgstr "Luôn cho phép trong cuộc trò chuyện này"
+
+msgid "Asks first"
+msgstr "Hỏi trước"
+
+msgid "Auto"
+msgstr "Tự động"
+
+msgid "Changed {note}"
+msgstr "Đã sửa {note}"
+
+msgid "Created {note}"
+msgstr "Đã tạo {note}"
+
+msgid "Creates {note}"
+msgstr "Tạo {note}"
+
+msgid "Edits {note}"
+msgstr "Sửa {note}"
+
+msgid "Not put back: {why}"
+msgstr "Không hoàn tác được: {why}"
+
+msgid "Put back"
+msgstr "Hoàn tác"
+
+msgid "Reads only"
+msgstr "Chỉ đọc"
+
+msgid "Refuse"
+msgstr "Từ chối"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Trợ lý hỏi trước mỗi thay đổi (Shift+Tab: chế độ kế tiếp)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Trợ lý thực hiện các thay đổi bạn có thể hoàn tác và hỏi trước các thay đổi khác (Shift+Tab: chế độ kế tiếp)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Trợ lý đọc ghi chú của bạn và không thay đổi gì (Shift+Tab: chế độ kế tiếp)"
+
+msgid "created {notes}"
+msgstr "đã tạo {notes}"
+
+msgid "edited {notes}"
+msgstr "đã sửa {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, đã hoàn tác"
+
+msgid "Set the Chat's Mode"
+msgstr "Đặt chế độ trò chuyện"
+
+msgid "The Assistant's Questions"
+msgstr "Câu hỏi của trợ lý"
+
+msgid "Answer the Assistant"
+msgstr "Trả lời trợ lý"
+
+msgid "Put Back a Change"
+msgstr "Hoàn tác một thay đổi"
+
+msgid "Open a Conversation"
+msgstr "Mở một cuộc trò chuyện"
+
+msgid "Find a conversation…"
+msgstr "Tìm một cuộc trò chuyện…"

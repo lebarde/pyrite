@@ -6323,3 +6323,78 @@ msgstr "Shigjetat lëvizin të gjithë kursorët"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Një shigjetë, Home ose End pa Shift lëviz çdo kursor; çaktivizuar, të tjerët ikin dhe i mbajturi lëviz"
+
+msgid "Allow"
+msgstr "Lejo"
+
+msgid "Allow? {change}"
+msgstr "Të lejohet? {change}"
+
+msgid "Always in this conversation"
+msgstr "Gjithmonë në këtë bisedë"
+
+msgid "Asks first"
+msgstr "Pyet më parë"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} u ndryshua"
+
+msgid "Created {note}"
+msgstr "{note} u krijua"
+
+msgid "Creates {note}"
+msgstr "Krijon {note}"
+
+msgid "Edits {note}"
+msgstr "Redakton {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nuk u rikthye: {why}"
+
+msgid "Put back"
+msgstr "Rikthe"
+
+msgid "Reads only"
+msgstr "Vetëm lexim"
+
+msgid "Refuse"
+msgstr "Refuzo"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistenti pyet para çdo ndryshimi (Shift+Tab: modaliteti tjetër)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistenti bën ndryshimet që mund t'i rikthesh dhe pyet para të tjerave (Shift+Tab: modaliteti tjetër)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistenti lexon shënimet e tua dhe nuk ndryshon asgjë (Shift+Tab: modaliteti tjetër)"
+
+msgid "created {notes}"
+msgstr "krijoi {notes}"
+
+msgid "edited {notes}"
+msgstr "redaktoi {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, u rikthye"
+
+msgid "Set the Chat's Mode"
+msgstr "Cakto modalitetin e bisedës"
+
+msgid "The Assistant's Questions"
+msgstr "Pyetjet e asistentit"
+
+msgid "Answer the Assistant"
+msgstr "Përgjigjju asistentit"
+
+msgid "Put Back a Change"
+msgstr "Rikthe një ndryshim"
+
+msgid "Open a Conversation"
+msgstr "Hap një bisedë"
+
+msgid "Find a conversation…"
+msgstr "Gjej një bisedë…"

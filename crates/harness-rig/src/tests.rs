@@ -172,3 +172,21 @@ fn answer(n: usize, reply: &Reply) -> String {
         body.len()
     )
 }
+
+/// A change the person put back is told to the model with their next message, once.
+#[test]
+fn the_model_is_told_what_was_put_back() {
+    let call = Call { id: "a".into(), tool: "add".into(), parameters: json!({"title": "a"}) };
+    let records = vec![
+        Record::User("add a".into()),
+        Record::Called(call),
+        Record::Returned(Returned { id: "a".into(), outcome: Outcome::Done("added a".into()) }),
+        Record::Assistant("Added.".into()),
+        Record::PutBack("a".into()),
+        Record::User("why?".into()),
+    ];
+    let messages = crate::messages::from_records(&records);
+    let said = serde_json::to_string(&messages).unwrap();
+    assert_eq!(said.matches("put back what your call `add` (a) changed").count(), 1, "{said}");
+    assert!(said.contains("why?"));
+}

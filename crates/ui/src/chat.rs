@@ -11,11 +11,12 @@ use std::path::PathBuf;
 
 use egui::{Key, KeyboardShortcut, Modifiers};
 use pyrite_engine::Session;
+use pyrite_engine::chat::ChatMode;
 use pyrite_engine::chat::{Model, Request};
 use pyrite_engine::model::Document;
 use pyrite_engine::style::{ComputedStyle, Node, State};
 use pyrite_harness::{Agent, Assistant, Record};
-use pyrite_i18n::tr;
+use pyrite_i18n::{fill, tr};
 use serde_json::json;
 
 use crate::App;
@@ -35,6 +36,8 @@ const FIELD_ROWS: usize = 3;
 const MENU_WIDTH: f32 = 340.0;
 /// The id of the field.
 const FIELD: &str = "chat-field";
+/// The height of the lines a question shows of a change, at most: more scroll.
+const QUESTION_HEIGHT: f32 = 180.0;
 
 /// Reaches a model; it asks the window for a frame each time something comes.
 pub type Connect = Box<dyn Fn(&Model, &egui::Context) -> Box<dyn Agent>>;
@@ -66,6 +69,25 @@ struct Talk {
     assistant: Assistant<Session>,
     model: Model,
     vault: Option<PathBuf>,
+    /// Its id once something was said: the file it is kept in.
+    id: Option<String>,
+    /// What was kept of it last: its records' count, and whether a turn was under way.
+    kept: (usize, bool),
+}
+
+impl Talk {
+    /// Keep the conversation in the vault when it has more to keep: at each record, and when
+    /// a turn ends (the last one grows while the model speaks).
+    fn keep(&mut self, s: &mut Session) {
+        let records = self.assistant.records();
+        let now = (records.len(), self.assistant.busy());
+        let Some(id) = self.id.as_deref().filter(|_| now != self.kept && !records.is_empty()) else { return };
+        let title = records.iter().find_map(|r| if let Record::User(t) = r { Some(t.as_str()) } else { None });
+        if let Err(e) = s.keep_conversation(id, title.unwrap_or_default(), &pyrite_assistant::kept_lines(records)) {
+            pyrite_engine::log::debug(&format!("the conversation isn't kept: {e}"));
+        }
+        self.kept = now;
+    }
 }
 
 impl App {
@@ -77,27 +99,93 @@ impl App {
         let Some(connect) = &self.connect else { return };
         let Some(model) = s.chat.model() else { return };
         let pane = &mut self.chat;
+        let mode = s.chat.mode();
         if !pane.talk.as_ref().is_some_and(|t| t.model == model && t.vault == s.vault_root) {
-            let mut assistant = pyrite_assistant::reader(connect(&model, ctx));
+            let mut assistant = pyrite_assistant::assistant(connect(&model, ctx), mode);
+            let (mut id, mut kept) = (None, (0, false));
             // Another model goes on with the conversation; another vault begins one.
             if let Some(old) = pane.talk.take().filter(|t| t.vault == s.vault_root) {
+                (id, kept) = (old.id, old.kept);
                 let mut old = old.assistant;
                 old.stop();
                 assistant.restore(old.records().to_vec());
             }
-            pane.talk = Some(Talk { assistant, model, vault: s.vault_root.clone() });
+            pane.talk = Some(Talk { assistant, model, vault: s.vault_root.clone(), id, kept });
         }
         let Some(talk) = &mut pane.talk else { return };
+        talk.assistant.mode = pyrite_assistant::mode_of(mode);
         for request in requests {
             match request {
-                Request::Send(text) => talk.assistant.send(&text),
+                Request::Send(text) => {
+                    talk.id.get_or_insert_with(pyrite_engine::chat::new_conversation_id);
+                    talk.assistant.send(&text);
+                }
                 Request::Stop => talk.assistant.stop(),
-                Request::New => talk.assistant.restore(Vec::new()),
+                Request::New => {
+                    talk.assistant.restore(Vec::new());
+                    (talk.id, talk.kept) = (None, (0, false));
+                }
+                Request::Answer(Some(id), answer) => talk.assistant.answer(&id, harness_answer(answer)),
+                Request::Answer(None, _) => {}
+                Request::PutBack(id) => {
+                    if let Err(why) = pyrite_assistant::put_back(&mut talk.assistant, s, &id) {
+                        s.status = fill(tr("Not put back: {why}"), &[("why", &why)]);
+                    }
+                }
+                Request::Resume(id) => match s.read_conversation(&id) {
+                    Ok(lines) => {
+                        let records = pyrite_assistant::records_of(&lines);
+                        talk.kept = (records.len(), false);
+                        talk.assistant.restore(records);
+                        talk.id = Some(id);
+                    }
+                    Err(e) => s.status = e.to_string(),
+                },
             }
         }
         talk.assistant.tick(s);
+        talk.keep(s);
         s.chat.busy = talk.assistant.busy();
         s.chat.begun = !talk.assistant.records().is_empty();
+        s.chat.questions = talk.assistant.questions().map(question).collect();
+        let records = talk.assistant.records();
+        let calls = records.iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.as_str()) } else { None });
+        s.chat.put_back = calls.filter(|id| talk.assistant.may_put_back(id).is_some()).map(String::from).collect();
+    }
+}
+
+/// The harness's answer for the chat's.
+fn harness_answer(answer: pyrite_engine::chat::Answer) -> pyrite_harness::Answer {
+    match answer {
+        pyrite_engine::chat::Answer::Allow => pyrite_harness::Answer::Allow,
+        pyrite_engine::chat::Answer::Always => pyrite_harness::Answer::AllowAlways,
+        pyrite_engine::chat::Answer::Refuse => pyrite_harness::Answer::Refuse,
+    }
+}
+
+/// A call waiting for the person, as the engine shows it to agents.
+fn question(call: &pyrite_harness::Call) -> pyrite_engine::chat::Question {
+    let path = call.parameters.get("path").and_then(serde_json::Value::as_str).map(String::from);
+    pyrite_engine::chat::Question { id: call.id.clone(), tool: call.tool.clone(), path }
+}
+
+/// The mode's name, on its button.
+fn mode_name(mode: ChatMode) -> &'static str {
+    match mode {
+        ChatMode::Plan => tr("Reads only"),
+        ChatMode::Ask => tr("Asks first"),
+        ChatMode::Auto => tr("Auto"),
+    }
+}
+
+/// What the mode lets the assistant do, when the pointer is on its button.
+fn mode_doc(mode: ChatMode) -> &'static str {
+    match mode {
+        ChatMode::Plan => tr("The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"),
+        ChatMode::Ask => tr("The assistant asks before each change it makes (Shift+Tab: the next mode)"),
+        ChatMode::Auto => tr(
+            "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)",
+        ),
     }
 }
 
@@ -223,7 +311,7 @@ impl ChatPane {
         let models = s.chat.models();
         let current = models.iter().find(|m| m.current);
         let shown = current.map_or_else(|| tr("Choose a model"), |m| m.name.as_str());
-        let button = chooser(ui, look, shown);
+        let button = chooser(ui, look, shown, tr("Set the Chat's Model"));
         let popup = egui::Popup::menu(&button).close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
         if std::mem::take(&mut self.choosing) {
             egui::Popup::open_id(ui.ctx(), popup.get_id());
@@ -258,6 +346,43 @@ impl ChatPane {
         .flatten()
     }
 
+    /// The change the assistant waits to make, the first one: what it is, the lines it
+    /// removes and writes, and the person's answers. The theme styles it (`.chat-question`,
+    /// `.chat-removed`, `.chat-added`).
+    fn question(&mut self, ui: &mut egui::Ui, look: &mut Look) -> Option<Ask> {
+        let call = self.talk.as_ref()?.assistant.questions().next()?.clone();
+        let boxed = look.style(&[BACKLINKS, Node::with("div", &["chat-question"])]);
+        let line_of = |look: &mut Look, class: &'static str| {
+            let style = look.style(&[BACKLINKS, Node::with("div", &["chat-question"]), Node::with("span", &[class])]);
+            (look.font(&style), color(style.color))
+        };
+        let (removed, added) = (line_of(look, "chat-removed"), line_of(look, "chat-added"));
+        let mut ask = None;
+        crate::look::frame(&boxed).show(ui, |ui| {
+            ui.set_width(ui.available_width());
+            let title = fill(tr("Allow? {change}"), &[("change", &written::title_of_call(&call))]);
+            ui.label(egui::RichText::new(title).color(color(boxed.color)).font(look.font(&boxed)));
+            egui::ScrollArea::vertical().max_height(QUESTION_HEIGHT).auto_shrink([false, true]).show(ui, |ui| {
+                for line in written::diff_lines(&call).iter().filter(|l| !l.starts_with("```")) {
+                    let (font, tint) = if line.starts_with('-') { removed.clone() } else { added.clone() };
+                    ui.label(egui::RichText::new(line.replace("`\u{200b}``", "```")).font(font).color(tint));
+                }
+            });
+            ui.horizontal_wrapped(|ui| {
+                for (label, answer) in
+                    [(tr("Allow"), "allow"), (tr("Always in this conversation"), "always"), (tr("Refuse"), "refuse")]
+                {
+                    let button = egui::Button::new(label).min_size(egui::vec2(0.0, look.target(0.0)));
+                    if ui.add(button).clicked() {
+                        ask = Some(Ask::Run("chat.answer", json!({"id": call.id, "answer": answer})));
+                    }
+                }
+            });
+        });
+        ui.add_space(4.0);
+        ask
+    }
+
     /// Write the person's last message in the field again, to change it or send it once more.
     fn recall(&mut self, ctx: &egui::Context) {
         let said =
@@ -272,8 +397,16 @@ impl ChatPane {
         let mut ask = None;
         ui.add_space(4.0);
         let id = egui::Id::new(FIELD);
+        // Shift+Tab: what the assistant may do, round the three modes. Before Tab, which
+        // takes Shift+Tab too.
+        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::Tab)) {
+            ask = Some(Ask::Run("chat.setMode", json!({})));
+        }
         if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
             self.asked = Some(ChatAsk::Commands);
+        }
+        if let Some(answer) = self.question(ui, look) {
+            ask = Some(answer);
         }
         // ↑ in an empty field: the last message again.
         if self.draft.is_empty()
@@ -323,6 +456,13 @@ impl ChatPane {
             if button("chat.new") {
                 ask = Some(Ask::Run("chat.new", json!({})));
             }
+            if button("chat.history") {
+                ask = Some(Ask::Run("chat.history", json!({})));
+            }
+            let mode = s.chat.mode();
+            if chooser(ui, look, mode_name(mode), mode_doc(mode)).clicked() {
+                ask = Some(Ask::Run("chat.setMode", json!({})));
+            }
             ask = self.model_menu(ui, look, s).or(ask.take());
         });
         ask
@@ -339,8 +479,9 @@ fn caret_to_end(ctx: &egui::Context, text: &str) {
     }
 }
 
-/// A button that opens a list, with what is chosen in it; at most as wide as the room left.
-fn chooser(ui: &mut egui::Ui, look: &mut Look, text: &str) -> egui::Response {
+/// A button that opens a list, with what is chosen in it, `hover` said under the pointer; at most
+/// as wide as the room left.
+fn chooser(ui: &mut egui::Ui, look: &mut Look, text: &str, hover: &str) -> egui::Response {
     const ARROW: f32 = 12.0;
     let path = |state| [BACKLINKS, Node::with("item", &[]).state(state)];
     let rest = look.style(&path(0));
@@ -365,7 +506,7 @@ fn chooser(ui: &mut egui::Ui, look: &mut Look, text: &str) -> egui::Response {
     let arrow = egui::Rect::from_center_size(egui::pos2(arrow, rect.center().y), egui::Vec2::splat(ARROW));
     crate::icons::paint("chevron-down", ui.painter(), arrow, color(style.color));
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::ComboBox, true, text));
-    resp.on_hover_text(tr("Set the Chat's Model"))
+    resp.on_hover_text(hover)
 }
 
 /// A field in the theme's box.
@@ -444,13 +585,17 @@ impl Page {
         };
         let area = ui.available_rect_before_wrap();
         let action = self.editor.show_view(ui, look, s, view);
-        if let Some(fold) = self.draw_lines(ui, look, area) {
-            if !self.open.remove(&fold) {
-                self.open.insert(fold);
+        match self.draw_lines(ui, look, area) {
+            Some(Clicked::Fold(fold)) => {
+                if !self.open.remove(&fold) {
+                    self.open.insert(fold);
+                }
+                self.key = None;
+                self.folded_now = true;
+                ui.ctx().request_repaint();
             }
-            self.key = None;
-            self.folded_now = true;
-            ui.ctx().request_repaint();
+            Some(Clicked::PutBack(id)) => return Some(Ask::Run("chat.putBack", json!({"id": id}))),
+            None => {}
         }
         let elapsed = self.began.map(|began| now - began);
         self.waiting(ui, look, area, doing(records), elapsed);
@@ -473,7 +618,7 @@ impl Page {
     /// click on which shows or hides what they hold (the fold clicked comes back), and what
     /// each turn cost, in full when hovered. The theme styles them (`.chat-steps`,
     /// `.chat-step`, `.chat-spent`).
-    fn draw_lines(&self, ui: &mut egui::Ui, look: &mut Look, area: egui::Rect) -> Option<Fold> {
+    fn draw_lines(&self, ui: &mut egui::Ui, look: &mut Look, area: egui::Rect) -> Option<Clicked> {
         let painter = ui.painter_at(area);
         let mut clicked = None;
         for (block, line) in self.editor.frames() {
@@ -508,7 +653,14 @@ impl Page {
                         egui::WidgetInfo::selected(egui::WidgetType::CollapsingHeader, true, *open, label)
                     });
                     if resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked() {
-                        clicked = Some(*fold);
+                        clicked = Some(Clicked::Fold(*fold));
+                    }
+                }
+                Kind::Change { id, may, back } => {
+                    let style = look.style(&[BACKLINKS, Node::with("div", &["chat-change"])]);
+                    paint_line(&painter, look, line, &style, &drawn.text, None);
+                    if *may && !*back && put_back_button(ui, look, &painter, line, area, id) {
+                        clicked = Some(Clicked::PutBack(id.clone()));
                     }
                 }
                 Kind::Spent { more } => {
@@ -564,6 +716,42 @@ impl Page {
             ui.ctx().request_repaint_after(std::time::Duration::from_secs(1));
         }
     }
+}
+
+/// "Put back", at the end of the line of the change `id` made (`.chat-put-back`): whether it was
+/// clicked.
+fn put_back_button(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    painter: &egui::Painter,
+    line: egui::Rect,
+    area: egui::Rect,
+    id: &str,
+) -> bool {
+    let key = egui::Id::new(("chat-put-back", id));
+    let path =
+        |state| [BACKLINKS, Node::with("div", &["chat-change"]), Node::with("span", &["chat-put-back"]).state(state)];
+    let text = tr("Put back");
+    let rest = look.style(&path(0));
+    let size = painter.layout_no_wrap(text.to_string(), look.font(&rest), color(rest.color)).size();
+    let x = if crate::mirror::window() { line.left() + 4.0 } else { line.right() - size.x - 4.0 };
+    let at = egui::pos2(x, line.center().y - size.y / 2.0);
+    let resp = ui.interact(egui::Rect::from_min_size(at, size).expand(4.0).intersect(area), key, egui::Sense::click());
+    let style = look.style_of(key, &path(if resp.hovered() { State::HOVER } else { 0 }));
+    painter.galley(
+        at,
+        painter.layout_no_wrap(text.to_string(), look.font(&style), color(style.color)),
+        egui::Color32::PLACEHOLDER,
+    );
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, text));
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+}
+
+/// What was clicked among the lines the chat draws.
+enum Clicked {
+    Fold(Fold),
+    /// "Put back", on the line of this call's change.
+    PutBack(String),
 }
 
 /// What the model is doing, said beside the icon that shows it at work: nothing once it speaks.

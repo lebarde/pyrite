@@ -11,7 +11,8 @@
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (.plain :focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
  *     sidebar.backlinks > div.chat-waiting > span.chat-waiting-icon (.wait-star .wait-crystal .wait-ring .wait-dots), span.chat-waiting-label, span.chat-waiting-time
- *     sidebar.backlinks > div.chat-steps (:hover), div.chat-step (.is-failed :hover) > span.chat-fold; div.chat-spent
+ *     sidebar.backlinks > div.chat-steps (:hover), div.chat-step (.is-failed :hover) > span.chat-fold; div.chat-spent;
+ *     div.chat-change > span.chat-put-back (:hover); div.chat-question > span.chat-removed, span.chat-added
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
  *     graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
@@ -277,6 +278,14 @@ div.chat-step { padding-left: 16px; }
 div.chat-step.is-failed { color: color-mix(in srgb, var(--text-error) 70%, var(--text-muted)); }
 span.chat-fold { color: var(--text-faint); font-size: 12px; }
 div.chat-spent { color: var(--text-faint); font-size: 0.85em; }
+/* A change the assistant made: the note, and a way to put it back; one it asks to make,
+ * boxed above the field, its lines removed and written. */
+div.chat-change { color: var(--text-muted); }
+span.chat-put-back { color: var(--accent); }
+span.chat-put-back:hover { color: var(--text); }
+div.chat-question { background: var(--background-secondary); border-radius: 6px; padding: 8px; color: var(--text); }
+span.chat-removed { color: var(--text-error); font-family: var(--font-monospace); font-size: 0.9em; }
+span.chat-added { color: var(--code-string); font-family: var(--font-monospace); font-size: 0.9em; }
 
 graph { background: var(--background); color: var(--text-muted); font-size: 12px; }
 node { background: var(--graph-node); padding: 4px; }

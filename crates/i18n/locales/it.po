@@ -6423,3 +6423,78 @@ msgstr "Le frecce spostano tutti i cursori"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Una freccia, Inizio o Fine senza Maiusc sposta ogni cursore; disattivato, gli altri spariscono e quello mantenuto si sposta"
+
+msgid "Allow"
+msgstr "Consenti"
+
+msgid "Allow? {change}"
+msgstr "Consentire? {change}"
+
+msgid "Always in this conversation"
+msgstr "Sempre in questa conversazione"
+
+msgid "Asks first"
+msgstr "Chiede prima"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} modificata"
+
+msgid "Created {note}"
+msgstr "{note} creata"
+
+msgid "Creates {note}"
+msgstr "Crea {note}"
+
+msgid "Edits {note}"
+msgstr "Modifica {note}"
+
+msgid "Not put back: {why}"
+msgstr "Non ripristinato: {why}"
+
+msgid "Put back"
+msgstr "Ripristina"
+
+msgid "Reads only"
+msgstr "Solo lettura"
+
+msgid "Refuse"
+msgstr "Rifiuta"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "L'assistente chiede prima di ogni modifica (Maiusc+Tab: la modalità successiva)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "L'assistente fa le modifiche che puoi ripristinare e chiede prima delle altre (Maiusc+Tab: la modalità successiva)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "L'assistente legge le tue note e non cambia nulla (Maiusc+Tab: la modalità successiva)"
+
+msgid "created {notes}"
+msgstr "ha creato {notes}"
+
+msgid "edited {notes}"
+msgstr "ha modificato {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, ripristinato"
+
+msgid "Set the Chat's Mode"
+msgstr "Imposta la modalità della chat"
+
+msgid "The Assistant's Questions"
+msgstr "Le domande dell'assistente"
+
+msgid "Answer the Assistant"
+msgstr "Rispondi all'assistente"
+
+msgid "Put Back a Change"
+msgstr "Ripristina una modifica"
+
+msgid "Open a Conversation"
+msgstr "Apri una conversazione"
+
+msgid "Find a conversation…"
+msgstr "Cerca una conversazione…"

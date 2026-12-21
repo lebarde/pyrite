@@ -6318,3 +6318,78 @@ msgstr "החצים מזיזים את כל הסמנים"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "חץ, Home או End בלי Shift מזיז כל סמן; כבוי, האחרים נעלמים והסמן שנשאר זז"
+
+msgid "Allow"
+msgstr "לאשר"
+
+msgid "Allow? {change}"
+msgstr "לאשר? {change}"
+
+msgid "Always in this conversation"
+msgstr "תמיד בשיחה הזו"
+
+msgid "Asks first"
+msgstr "שואל קודם"
+
+msgid "Auto"
+msgstr "אוטומטי"
+
+msgid "Changed {note}"
+msgstr "{note} שונתה"
+
+msgid "Created {note}"
+msgstr "{note} נוצרה"
+
+msgid "Creates {note}"
+msgstr "יוצר את {note}"
+
+msgid "Edits {note}"
+msgstr "עורך את {note}"
+
+msgid "Not put back: {why}"
+msgstr "לא הוחזר: {why}"
+
+msgid "Put back"
+msgstr "להחזיר"
+
+msgid "Reads only"
+msgstr "קריאה בלבד"
+
+msgid "Refuse"
+msgstr "לסרב"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "העוזר שואל לפני כל שינוי (Shift+Tab: המצב הבא)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "העוזר מבצע את השינויים שאפשר להחזיר, ושואל לפני האחרים (Shift+Tab: המצב הבא)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "העוזר קורא את הפתקים שלך ולא משנה דבר (Shift+Tab: המצב הבא)"
+
+msgid "created {notes}"
+msgstr "יצר את {notes}"
+
+msgid "edited {notes}"
+msgstr "ערך את {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, הוחזר"
+
+msgid "Set the Chat's Mode"
+msgstr "הגדרת מצב הצ'אט"
+
+msgid "The Assistant's Questions"
+msgstr "השאלות של העוזר"
+
+msgid "Answer the Assistant"
+msgstr "לענות לעוזר"
+
+msgid "Put Back a Change"
+msgstr "להחזיר שינוי"
+
+msgid "Open a Conversation"
+msgstr "לפתוח שיחה"
+
+msgid "Find a conversation…"
+msgstr "למצוא שיחה…"

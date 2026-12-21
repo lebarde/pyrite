@@ -6319,3 +6319,78 @@ msgstr "Oxlar bütün kursorları hərəkət etdirir"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Shift olmadan ox, Home və ya End hər kursoru hərəkət etdirir; söndürüləndə digərləri gedir və saxlanılan hərəkət edir"
+
+msgid "Allow"
+msgstr "İcazə ver"
+
+msgid "Allow? {change}"
+msgstr "İcazə verilsin? {change}"
+
+msgid "Always in this conversation"
+msgstr "Bu söhbətdə həmişə"
+
+msgid "Asks first"
+msgstr "Əvvəl soruşur"
+
+msgid "Auto"
+msgstr "Avto"
+
+msgid "Changed {note}"
+msgstr "{note} dəyişdirildi"
+
+msgid "Created {note}"
+msgstr "{note} yaradıldı"
+
+msgid "Creates {note}"
+msgstr "{note} yaradır"
+
+msgid "Edits {note}"
+msgstr "{note} redaktə edir"
+
+msgid "Not put back: {why}"
+msgstr "Geri qaytarılmadı: {why}"
+
+msgid "Put back"
+msgstr "Geri qaytar"
+
+msgid "Reads only"
+msgstr "Yalnız oxumaq"
+
+msgid "Refuse"
+msgstr "İmtina et"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Köməkçi hər dəyişiklikdən əvvəl soruşur (Shift+Tab: növbəti rejim)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Köməkçi geri qaytara biləcəyiniz dəyişiklikləri edir, digərlərindən əvvəl soruşur (Shift+Tab: növbəti rejim)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Köməkçi qeydlərinizi oxuyur və heç nəyi dəyişmir (Shift+Tab: növbəti rejim)"
+
+msgid "created {notes}"
+msgstr "{notes} yaratdı"
+
+msgid "edited {notes}"
+msgstr "{notes} redaktə etdi"
+
+msgid "{change}, put back"
+msgstr "{change}, geri qaytarıldı"
+
+msgid "Set the Chat's Mode"
+msgstr "Söhbətin rejimini təyin et"
+
+msgid "The Assistant's Questions"
+msgstr "Köməkçinin sualları"
+
+msgid "Answer the Assistant"
+msgstr "Köməkçiyə cavab ver"
+
+msgid "Put Back a Change"
+msgstr "Dəyişikliyi geri qaytar"
+
+msgid "Open a Conversation"
+msgstr "Söhbət aç"
+
+msgid "Find a conversation…"
+msgstr "Söhbət tap…"

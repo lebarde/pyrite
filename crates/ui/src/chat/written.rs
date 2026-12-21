@@ -46,7 +46,13 @@ pub(super) enum Kind {
     Fold { fold: Fold, open: bool, failed: bool },
     /// What a turn cost; `more` says it in full.
     Spent { more: String },
+    /// A note the model changed by the call `id`: `may` it be put back now, or was it.
+    Change { id: String, may: bool, back: bool },
 }
+
+/// The tools that change notes, which a line under the steps names, with a way to put back
+/// what they did.
+const CHANGES: [&str; 2] = ["edit_note", "create_note"];
 
 /// The conversation as a note.
 #[derive(Debug, Default, PartialEq)]
@@ -68,6 +74,7 @@ pub(super) fn written(records: &[Record], open: &BTreeSet<Fold>, busy: bool) -> 
         let steps = records.iter().skip(i).take_while(|r| is_step(r)).count();
         if steps > 0 {
             w.steps(i..i.saturating_add(steps));
+            w.changes(i..i.saturating_add(steps));
             w.blank();
             i = i.saturating_add(steps);
             continue;
@@ -84,8 +91,8 @@ pub(super) fn written(records: &[Record], open: &BTreeSet<Fold>, busy: bool) -> 
                 let (line, more) = said_of_spent(spent);
                 w.draw(Kind::Spent { more }, line);
             }
-            // Steps, above.
-            Record::Thought(_) | Record::Called(_) | Record::Returned(_) => {}
+            // Steps, above; a change put back says so on its own line.
+            Record::Thought(_) | Record::Called(_) | Record::Returned(_) | Record::PutBack(_) => {}
         }
         w.blank();
         i = i.saturating_add(1);
@@ -137,6 +144,32 @@ impl Writer<'_> {
             self.push(&if line.is_empty() { ">\n".to_string() } else { format!("> {line}\n") });
         }
         self.blank();
+    }
+
+    /// The notes the calls among `range`'s records changed, a line each, which may put the
+    /// change back between two turns.
+    fn changes(&mut self, range: Range<usize>) {
+        let records = self.records;
+        for record in records.iter().skip(range.start).take(range.len()) {
+            let Record::Called(call) = record else { continue };
+            if !CHANGES.contains(&call.tool.as_str()) {
+                continue;
+            }
+            let done =
+                records.iter().any(|r| matches!(r, Record::Returned(r) if r.id == call.id && r.outcome.is_done()));
+            if !done {
+                continue;
+            }
+            let back = records.iter().any(|r| matches!(r, Record::PutBack(id) if *id == call.id));
+            let note = note_name(text_of(call, "path"));
+            let said = if call.tool == "create_note" {
+                fill(tr("Created {note}"), &[("note", &note)])
+            } else {
+                fill(tr("Changed {note}"), &[("note", &note)])
+            };
+            let said = if back { fill(tr("{change}, put back"), &[("change", &said)]) } else { said };
+            self.draw(Kind::Change { id: call.id.clone(), may: !back && !self.busy, back }, said);
+        }
     }
 
     /// The steps among `range`'s records, summed up; unfolded, each of them on a line, and
@@ -204,6 +237,8 @@ enum Did {
     Read,
     ReadOpen,
     Listed,
+    Edited,
+    Created,
     Called,
 }
 
@@ -220,6 +255,8 @@ fn summary<'a>(steps: impl Iterator<Item = &'a Record>) -> String {
                 "read_note" => (Did::Read, note_name(text_of(call, "path"))),
                 "open_note" => (Did::ReadOpen, String::new()),
                 "list_notes" => (Did::Listed, String::new()),
+                "edit_note" => (Did::Edited, note_name(text_of(call, "path"))),
+                "create_note" => (Did::Created, note_name(text_of(call, "path"))),
                 tool => (Did::Called, one_line(tool, MAX_SHOWN)),
             },
             _ => continue,
@@ -254,6 +291,9 @@ fn said_of_steps(kind: Did, about: &[String]) -> String {
         }
         Did::ReadOpen => tr("read the open note").to_string(),
         Did::Listed => tr("listed the notes").to_string(),
+        // The notes changed are named, however many: each matters.
+        Did::Edited => fill(tr("edited {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Created => fill(tr("created {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Called => fill(tr("called {tool}"), &[("tool", &distinct.join(", "))]),
     }
 }
@@ -286,6 +326,11 @@ fn title_of_thought(text: &str) -> String {
 }
 
 /// What a call does, on a line.
+pub(super) fn title_of_call(call: &Call) -> String {
+    title_of(call)
+}
+
+/// What a call does, on a line.
 fn title_of(call: &Call) -> String {
     match call.tool.as_str() {
         "read_note" => {
@@ -295,8 +340,24 @@ fn title_of(call: &Call) -> String {
         "search" => fill(tr("Searches for “{words}”"), &[("words", &one_line(text_of(call, "query"), MAX_SHOWN))]),
         "open_note" => tr("Reads the open note").to_string(),
         "list_notes" => tr("Lists the notes").to_string(),
+        "edit_note" => fill(tr("Edits {note}"), &[("note", &note_name(text_of(call, "path")))]),
+        "create_note" => fill(tr("Creates {note}"), &[("note", &note_name(text_of(call, "path")))]),
         tool => one_line(tool, MAX_SHOWN),
     }
+}
+
+/// A change as a block of differences: the lines it removes, then those it writes.
+pub(super) fn diff_lines(call: &Call) -> Vec<String> {
+    let (old, new) = match call.tool.as_str() {
+        "edit_note" => (text_of(call, "old"), text_of(call, "new")),
+        "create_note" => ("", text_of(call, "text")),
+        _ => return Vec::new(),
+    };
+    let mut lines = vec!["```diff".to_string()];
+    lines.extend(old.lines().map(|l| format!("- {}", l.replace("```", "`\u{200b}``"))));
+    lines.extend(new.lines().map(|l| format!("+ {}", l.replace("```", "`\u{200b}``"))));
+    lines.push("```".to_string());
+    lines
 }
 
 /// A call whole, to be read, in lines of Markdown: what the model gave the tool, when its title
@@ -305,6 +366,7 @@ fn title_of(call: &Call) -> String {
 fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
     let mut lines = match call.tool.as_str() {
         "read_note" | "search" | "open_note" | "list_notes" => Vec::new(),
+        "edit_note" | "create_note" => diff_lines(call),
         _ => fields(&call.parameters, ""),
     };
     let said = |text: &str| format!("*{text}*");

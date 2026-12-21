@@ -6326,3 +6326,78 @@ msgstr "Nuolinäppäimet siirtävät kaikkia kohdistimia"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Nuoli, Home tai End ilman Vaihtoa siirtää jokaista kohdistinta; pois päältä muut poistuvat ja säilytetty siirtyy"
+
+msgid "Allow"
+msgstr "Salli"
+
+msgid "Allow? {change}"
+msgstr "Sallitaanko? {change}"
+
+msgid "Always in this conversation"
+msgstr "Aina tässä keskustelussa"
+
+msgid "Asks first"
+msgstr "Kysyy ensin"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} muutettu"
+
+msgid "Created {note}"
+msgstr "{note} luotu"
+
+msgid "Creates {note}"
+msgstr "Luo {note}"
+
+msgid "Edits {note}"
+msgstr "Muokkaa {note}"
+
+msgid "Not put back: {why}"
+msgstr "Ei palautettu: {why}"
+
+msgid "Put back"
+msgstr "Palauta"
+
+msgid "Reads only"
+msgstr "Vain luku"
+
+msgid "Refuse"
+msgstr "Kieltäydy"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Avustaja kysyy ennen jokaista muutosta (Vaihto+Sarkain: seuraava tila)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Avustaja tekee muutokset, jotka voit palauttaa, ja kysyy ennen muita (Vaihto+Sarkain: seuraava tila)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Avustaja lukee muistiinpanosi eikä muuta mitään (Vaihto+Sarkain: seuraava tila)"
+
+msgid "created {notes}"
+msgstr "loi {notes}"
+
+msgid "edited {notes}"
+msgstr "muokkasi {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, palautettu"
+
+msgid "Set the Chat's Mode"
+msgstr "Aseta keskustelun tila"
+
+msgid "The Assistant's Questions"
+msgstr "Avustajan kysymykset"
+
+msgid "Answer the Assistant"
+msgstr "Vastaa avustajalle"
+
+msgid "Put Back a Change"
+msgstr "Palauta muutos"
+
+msgid "Open a Conversation"
+msgstr "Avaa keskustelu"
+
+msgid "Find a conversation…"
+msgstr "Etsi keskustelu…"

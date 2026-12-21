@@ -6333,3 +6333,78 @@ msgstr "Săgețile mută toate cursoarele"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "O săgeată, Home sau End fără Shift mută fiecare cursor; dezactivat, celelalte dispar și cel păstrat se mută"
+
+msgid "Allow"
+msgstr "Permite"
+
+msgid "Allow? {change}"
+msgstr "Permiți? {change}"
+
+msgid "Always in this conversation"
+msgstr "Mereu în această conversație"
+
+msgid "Asks first"
+msgstr "Întreabă întâi"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} modificată"
+
+msgid "Created {note}"
+msgstr "{note} creată"
+
+msgid "Creates {note}"
+msgstr "Creează {note}"
+
+msgid "Edits {note}"
+msgstr "Editează {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nerestabilit: {why}"
+
+msgid "Put back"
+msgstr "Restabilește"
+
+msgid "Reads only"
+msgstr "Doar citire"
+
+msgid "Refuse"
+msgstr "Refuză"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Asistentul întreabă înaintea fiecărei modificări (Shift+Tab: modul următor)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Asistentul face modificările pe care le poți restabili și întreabă înaintea celorlalte (Shift+Tab: modul următor)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Asistentul îți citește notițele și nu schimbă nimic (Shift+Tab: modul următor)"
+
+msgid "created {notes}"
+msgstr "a creat {notes}"
+
+msgid "edited {notes}"
+msgstr "a editat {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, restabilit"
+
+msgid "Set the Chat's Mode"
+msgstr "Alege modul chatului"
+
+msgid "The Assistant's Questions"
+msgstr "Întrebările asistentului"
+
+msgid "Answer the Assistant"
+msgstr "Răspunde asistentului"
+
+msgid "Put Back a Change"
+msgstr "Restabilește o modificare"
+
+msgid "Open a Conversation"
+msgstr "Deschide o conversație"
+
+msgid "Find a conversation…"
+msgstr "Caută o conversație…"

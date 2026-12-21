@@ -6325,3 +6325,78 @@ msgstr "Geziek kurtsore guztiak mugitzen dituzte"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Gezi batek, Hasiera edo Amaiera Maius gabe, kurtsore guztiak mugitzen ditu; desaktibatuta, besteak joaten dira eta gordetakoa mugitzen da"
+
+msgid "Allow"
+msgstr "Baimendu"
+
+msgid "Allow? {change}"
+msgstr "Baimendu? {change}"
+
+msgid "Always in this conversation"
+msgstr "Beti elkarrizketa honetan"
+
+msgid "Asks first"
+msgstr "Lehenik galdetzen du"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} aldatuta"
+
+msgid "Created {note}"
+msgstr "{note} sortuta"
+
+msgid "Creates {note}"
+msgstr "{note} sortzen du"
+
+msgid "Edits {note}"
+msgstr "{note} editatzen du"
+
+msgid "Not put back: {why}"
+msgstr "Ez da leheneratu: {why}"
+
+msgid "Put back"
+msgstr "Leheneratu"
+
+msgid "Reads only"
+msgstr "Irakurtzeko soilik"
+
+msgid "Refuse"
+msgstr "Ukatu"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Laguntzaileak aldaketa bakoitzaren aurretik galdetzen du (Maius+Tab: hurrengo modua)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Laguntzaileak leheneratu ditzakezun aldaketak egiten ditu, eta besteen aurretik galdetzen du (Maius+Tab: hurrengo modua)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Laguntzaileak zure oharrak irakurtzen ditu eta ez du ezer aldatzen (Maius+Tab: hurrengo modua)"
+
+msgid "created {notes}"
+msgstr "{notes} sortu du"
+
+msgid "edited {notes}"
+msgstr "{notes} editatu du"
+
+msgid "{change}, put back"
+msgstr "{change}, leheneratuta"
+
+msgid "Set the Chat's Mode"
+msgstr "Txataren modua ezarri"
+
+msgid "The Assistant's Questions"
+msgstr "Laguntzailearen galderak"
+
+msgid "Answer the Assistant"
+msgstr "Laguntzaileari erantzun"
+
+msgid "Put Back a Change"
+msgstr "Aldaketa bat leheneratu"
+
+msgid "Open a Conversation"
+msgstr "Elkarrizketa bat ireki"
+
+msgid "Find a conversation…"
+msgstr "Elkarrizketa bat bilatu…"

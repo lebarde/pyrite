@@ -4,7 +4,9 @@ use pyrite_harness::testing::{Reply, Script, calls, says};
 use pyrite_harness::{Outcome, Record};
 use serde_json::json;
 
-use crate::reader;
+use pyrite_engine::chat::ChatMode;
+
+use crate::{assistant, kept_lines, put_back, reader, records_of};
 
 /// A vault of two notes, beside a file that isn't in it.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
@@ -137,5 +139,114 @@ fn a_search_that_finds_much_gives_what_fits() {
     assert_eq!(results[0]["lines"].as_array().map(Vec::len), Some(5));
     // The search gathers 50 lines of a note, at most.
     assert_eq!(results[0]["more"], 45);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The text of a note of the vault, as its file has it.
+fn file(dir: &std::path::Path, path: &str) -> Option<String> {
+    std::fs::read_to_string(dir.join("vault").join(path)).ok()
+}
+
+/// An assistant that writes, in `mode`, after these replies.
+fn writer(mode: ChatMode, replies: Vec<Reply>) -> pyrite_harness::Assistant<Session> {
+    let mut a = assistant(Box::new(Script::new(replies)), mode);
+    a.send("go");
+    a
+}
+
+fn edit(old: &str, new: &str) -> Reply {
+    calls("edit_note", json!({"path": "Choir/Spring.md", "old": old, "new": new}))
+}
+
+/// Asks first: the change waits for the person, a refusal leaves the note, an answer yes
+/// makes it; then it can be put back, once.
+#[test]
+fn a_change_waits_for_the_person_and_can_be_put_back() {
+    let (dir, mut s) = vault("ask");
+    let mut a = writer(ChatMode::Ask, vec![edit("May", "June"), says("Done.")]);
+    a.tick(&mut s);
+    let asked: Vec<String> = a.questions().map(|c| c.id.clone()).collect();
+    assert_eq!(asked.len(), 1, "{:?}", a.records());
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."), "not yet");
+    a.answer(&asked[0], pyrite_harness::Answer::Allow);
+    a.tick(&mut s);
+    assert!(!a.busy());
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in June."));
+    assert!(a.may_put_back(&asked[0]).is_some());
+    put_back(&mut a, &mut s, &asked[0]).unwrap();
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."), "put back");
+    assert!(put_back(&mut a, &mut s, &asked[0]).is_err(), "once");
+    assert!(a.records().contains(&Record::PutBack(asked[0].clone())));
+
+    let mut a = writer(ChatMode::Ask, vec![edit("May", "June"), says("No?")]);
+    a.tick(&mut s);
+    let id = a.questions().next().map(|c| c.id.clone()).unwrap();
+    a.answer(&id, pyrite_harness::Answer::Refuse);
+    a.tick(&mut s);
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."), "refused");
+    assert!(a.may_put_back(&id).is_none(), "nothing to put back");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// Auto makes the changes that can be put back without asking; reading only, none.
+#[test]
+fn auto_writes_and_reading_only_refuses() {
+    let (dir, mut s) = vault("auto");
+    let create = calls("create_note", json!({"path": "Choir/Ideas", "text": "# Ideas\n"}));
+    let mut a = writer(ChatMode::Auto, vec![edit("May", "June"), create.clone(), says("Done.")]);
+    a.tick(&mut s);
+    assert!(!a.busy() && a.questions().next().is_none());
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in June."));
+    assert_eq!(file(&dir, "Choir/Ideas.md").as_deref(), Some("# Ideas\n"));
+    // A note created is put back to where deleted files go, if it is as it was written.
+    let created = a.records().iter().find_map(|r| match r {
+        Record::Called(c) if c.tool == "create_note" => Some(c.id.clone()),
+        _ => None,
+    });
+    put_back(&mut a, &mut s, &created.unwrap()).unwrap();
+    assert_eq!(file(&dir, "Choir/Ideas.md"), None);
+
+    std::fs::write(dir.join("vault/Choir/Spring.md"), "The concert is in May.").unwrap();
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    let mut a = writer(ChatMode::Plan, vec![edit("May", "June"), says("I can't.")]);
+    a.tick(&mut s);
+    let outcomes: Vec<&Outcome> =
+        a.records().iter().filter_map(|r| if let Record::Returned(r) = r { Some(&r.outcome) } else { None }).collect();
+    assert_eq!(outcomes, vec![&Outcome::Refused]);
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A change is put back only when that is sure: a passage removed, or a note changed since,
+/// stays as it is.
+#[test]
+fn a_change_is_put_back_only_when_that_is_sure() {
+    let (dir, mut s) = vault("sure");
+    let create = calls("create_note", json!({"path": "New.md", "text": "first"}));
+    let mut a = writer(ChatMode::Auto, vec![edit(" in May", ""), create, says("Done.")]);
+    a.tick(&mut s);
+    let ids: Vec<String> =
+        a.records().iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.clone()) } else { None }).collect();
+    assert!(put_back(&mut a, &mut s, &ids[0]).is_err(), "a passage removed");
+    std::fs::write(dir.join("vault/New.md"), "first, then more").unwrap();
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    assert!(put_back(&mut a, &mut s, &ids[1]).is_err(), "changed since");
+    assert_eq!(file(&dir, "New.md").as_deref(), Some("first, then more"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A conversation kept as lines comes back the same.
+#[test]
+fn a_conversation_is_kept_and_comes_back() {
+    let (dir, mut s) = vault("kept");
+    let mut a = writer(ChatMode::Auto, vec![edit("May", "June"), says("Done.")]);
+    a.tick(&mut s);
+    let lines = kept_lines(a.records());
+    s.keep_conversation("2026-12-21_10-30-12", "go", &lines).unwrap();
+    let kept = s.conversations();
+    assert_eq!((kept.len(), kept[0].title.as_str()), (1, "go"));
+    let back = records_of(&s.read_conversation("2026-12-21_10-30-12").unwrap());
+    assert_eq!(back, a.records());
+    assert!(s.keep_conversation("../x", "go", &lines).is_err(), "an id names a file of the folder only");
     std::fs::remove_dir_all(dir).unwrap();
 }

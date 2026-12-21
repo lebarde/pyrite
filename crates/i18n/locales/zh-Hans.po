@@ -6297,3 +6297,78 @@ msgstr "方向键移动所有光标"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "不按 Shift 的方向键、Home 或 End 会移动每个光标；关闭时，其他光标消失，保留的光标移动"
+
+msgid "Allow"
+msgstr "允许"
+
+msgid "Allow? {change}"
+msgstr "允许？{change}"
+
+msgid "Always in this conversation"
+msgstr "在此对话中始终允许"
+
+msgid "Asks first"
+msgstr "先询问"
+
+msgid "Auto"
+msgstr "自动"
+
+msgid "Changed {note}"
+msgstr "已修改 {note}"
+
+msgid "Created {note}"
+msgstr "已创建 {note}"
+
+msgid "Creates {note}"
+msgstr "创建 {note}"
+
+msgid "Edits {note}"
+msgstr "编辑 {note}"
+
+msgid "Not put back: {why}"
+msgstr "未能恢复：{why}"
+
+msgid "Put back"
+msgstr "恢复"
+
+msgid "Reads only"
+msgstr "只读"
+
+msgid "Refuse"
+msgstr "拒绝"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "助手在每次修改前询问（Shift+Tab：下一个模式）"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "助手直接做可恢复的修改，其他修改前询问（Shift+Tab：下一个模式）"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "助手阅读你的笔记，不做任何修改（Shift+Tab：下一个模式）"
+
+msgid "created {notes}"
+msgstr "创建了 {notes}"
+
+msgid "edited {notes}"
+msgstr "编辑了 {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}，已恢复"
+
+msgid "Set the Chat's Mode"
+msgstr "设置聊天模式"
+
+msgid "The Assistant's Questions"
+msgstr "助手的问题"
+
+msgid "Answer the Assistant"
+msgstr "回答助手"
+
+msgid "Put Back a Change"
+msgstr "恢复一项修改"
+
+msgid "Open a Conversation"
+msgstr "打开对话"
+
+msgid "Find a conversation…"
+msgstr "查找对话…"

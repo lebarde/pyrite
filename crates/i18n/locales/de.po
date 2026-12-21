@@ -6428,3 +6428,78 @@ msgstr "Pfeiltasten bewegen alle Cursor"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Eine Pfeiltaste, Pos1 oder Ende ohne Umschalt bewegt jeden Cursor; aus, verschwinden die anderen und der behaltene bewegt sich"
+
+msgid "Allow"
+msgstr "Erlauben"
+
+msgid "Allow? {change}"
+msgstr "Erlauben? {change}"
+
+msgid "Always in this conversation"
+msgstr "Immer in diesem Gespräch"
+
+msgid "Asks first"
+msgstr "Fragt zuerst"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} geändert"
+
+msgid "Created {note}"
+msgstr "{note} erstellt"
+
+msgid "Creates {note}"
+msgstr "Erstellt {note}"
+
+msgid "Edits {note}"
+msgstr "Ändert {note}"
+
+msgid "Not put back: {why}"
+msgstr "Nicht zurückgesetzt: {why}"
+
+msgid "Put back"
+msgstr "Zurücksetzen"
+
+msgid "Reads only"
+msgstr "Nur lesen"
+
+msgid "Refuse"
+msgstr "Ablehnen"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Der Assistent fragt vor jeder Änderung (Umschalt+Tab: der nächste Modus)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Der Assistent macht die Änderungen, die Sie zurücksetzen können, und fragt vor den anderen (Umschalt+Tab: der nächste Modus)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Der Assistent liest Ihre Notizen und ändert nichts (Umschalt+Tab: der nächste Modus)"
+
+msgid "created {notes}"
+msgstr "{notes} erstellt"
+
+msgid "edited {notes}"
+msgstr "{notes} geändert"
+
+msgid "{change}, put back"
+msgstr "{change}, zurückgesetzt"
+
+msgid "Set the Chat's Mode"
+msgstr "Modus des Chats festlegen"
+
+msgid "The Assistant's Questions"
+msgstr "Die Fragen des Assistenten"
+
+msgid "Answer the Assistant"
+msgstr "Dem Assistenten antworten"
+
+msgid "Put Back a Change"
+msgstr "Eine Änderung zurücksetzen"
+
+msgid "Open a Conversation"
+msgstr "Ein Gespräch öffnen"
+
+msgid "Find a conversation…"
+msgstr "Ein Gespräch suchen…"

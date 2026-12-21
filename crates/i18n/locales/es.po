@@ -6422,3 +6422,78 @@ msgstr "Las flechas mueven todos los cursores"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Una flecha, Inicio o Fin sin Mayús mueve cada cursor; desactivado, los demás se van y el conservado se mueve"
+
+msgid "Allow"
+msgstr "Permitir"
+
+msgid "Allow? {change}"
+msgstr "¿Permitir? {change}"
+
+msgid "Always in this conversation"
+msgstr "Siempre en esta conversación"
+
+msgid "Asks first"
+msgstr "Pregunta antes"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Changed {note}"
+msgstr "{note} cambiada"
+
+msgid "Created {note}"
+msgstr "{note} creada"
+
+msgid "Creates {note}"
+msgstr "Crea {note}"
+
+msgid "Edits {note}"
+msgstr "Edita {note}"
+
+msgid "Not put back: {why}"
+msgstr "No restaurado: {why}"
+
+msgid "Put back"
+msgstr "Restaurar"
+
+msgid "Reads only"
+msgstr "Solo lectura"
+
+msgid "Refuse"
+msgstr "Rechazar"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "El asistente pregunta antes de cada cambio (Mayús+Tab: el modo siguiente)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "El asistente hace los cambios que puede restaurar y pregunta antes de los demás (Mayús+Tab: el modo siguiente)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "El asistente lee sus notas y no cambia nada (Mayús+Tab: el modo siguiente)"
+
+msgid "created {notes}"
+msgstr "creó {notes}"
+
+msgid "edited {notes}"
+msgstr "editó {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, restaurado"
+
+msgid "Set the Chat's Mode"
+msgstr "Elegir el modo del chat"
+
+msgid "The Assistant's Questions"
+msgstr "Las preguntas del asistente"
+
+msgid "Answer the Assistant"
+msgstr "Responder al asistente"
+
+msgid "Put Back a Change"
+msgstr "Restaurar un cambio"
+
+msgid "Open a Conversation"
+msgstr "Abrir una conversación"
+
+msgid "Find a conversation…"
+msgstr "Buscar una conversación…"

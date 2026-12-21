@@ -6365,3 +6365,78 @@ msgstr "Mae'r saethau'n symud pob cyrchwr"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Mae saeth, Home neu End heb Shift yn symud pob cyrchwr; i ffwrdd, mae'r lleill yn mynd a'r un a gedwir yn symud"
+
+msgid "Allow"
+msgstr "Caniatáu"
+
+msgid "Allow? {change}"
+msgstr "Caniatáu? {change}"
+
+msgid "Always in this conversation"
+msgstr "Bob amser yn y sgwrs hon"
+
+msgid "Asks first"
+msgstr "Yn gofyn yn gyntaf"
+
+msgid "Auto"
+msgstr "Awto"
+
+msgid "Changed {note}"
+msgstr "Newidiwyd {note}"
+
+msgid "Created {note}"
+msgstr "Crëwyd {note}"
+
+msgid "Creates {note}"
+msgstr "Yn creu {note}"
+
+msgid "Edits {note}"
+msgstr "Yn golygu {note}"
+
+msgid "Not put back: {why}"
+msgstr "Heb ei adfer: {why}"
+
+msgid "Put back"
+msgstr "Adfer"
+
+msgid "Reads only"
+msgstr "Darllen yn unig"
+
+msgid "Refuse"
+msgstr "Gwrthod"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Mae'r cynorthwyydd yn gofyn cyn pob newid (Shift+Tab: y modd nesaf)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Mae'r cynorthwyydd yn gwneud y newidiadau y gallwch eu hadfer, ac yn gofyn cyn y lleill (Shift+Tab: y modd nesaf)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Mae'r cynorthwyydd yn darllen eich nodiadau ac yn newid dim (Shift+Tab: y modd nesaf)"
+
+msgid "created {notes}"
+msgstr "wedi creu {notes}"
+
+msgid "edited {notes}"
+msgstr "wedi golygu {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, wedi'i adfer"
+
+msgid "Set the Chat's Mode"
+msgstr "Gosod modd y sgwrs"
+
+msgid "The Assistant's Questions"
+msgstr "Cwestiynau'r cynorthwyydd"
+
+msgid "Answer the Assistant"
+msgstr "Ateb y cynorthwyydd"
+
+msgid "Put Back a Change"
+msgstr "Adfer newid"
+
+msgid "Open a Conversation"
+msgstr "Agor sgwrs"
+
+msgid "Find a conversation…"
+msgstr "Dod o hyd i sgwrs…"

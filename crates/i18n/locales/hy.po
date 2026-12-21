@@ -6323,3 +6323,78 @@ msgstr "Սլաքները շարժում են բոլոր կուրսորները"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Սլաքը, Home-ը կամ End-ը առանց Shift-ի շարժում է յուրաքանչյուր կուրսոր. անջատված՝ մյուսները անհետանում են, և պահվածը շարժվում է"
+
+msgid "Allow"
+msgstr "Թույլատրել"
+
+msgid "Allow? {change}"
+msgstr "Թույլատրե՞լ {change}"
+
+msgid "Always in this conversation"
+msgstr "Միշտ այս զրույցում"
+
+msgid "Asks first"
+msgstr "Նախ հարցնում է"
+
+msgid "Auto"
+msgstr "Ավտո"
+
+msgid "Changed {note}"
+msgstr "{note}-ը փոխվեց"
+
+msgid "Created {note}"
+msgstr "{note}-ը ստեղծվեց"
+
+msgid "Creates {note}"
+msgstr "Ստեղծում է {note}"
+
+msgid "Edits {note}"
+msgstr "Խմբագրում է {note}"
+
+msgid "Not put back: {why}"
+msgstr "Չվերադարձվեց՝ {why}"
+
+msgid "Put back"
+msgstr "Վերադարձնել"
+
+msgid "Reads only"
+msgstr "Միայն կարդալ"
+
+msgid "Refuse"
+msgstr "Մերժել"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Օգնականը հարցնում է ամեն փոփոխությունից առաջ (Shift+Tab՝ հաջորդ ռեժիմը)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Օգնականը կատարում է այն փոփոխությունները, որոնք կարող եք վերադարձնել, և հարցնում է մյուսներից առաջ (Shift+Tab՝ հաջորդ ռեժիմը)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Օգնականը կարդում է ձեր նշումները և ոչինչ չի փոխում (Shift+Tab՝ հաջորդ ռեժիմը)"
+
+msgid "created {notes}"
+msgstr "ստեղծեց {notes}"
+
+msgid "edited {notes}"
+msgstr "խմբագրեց {notes}"
+
+msgid "{change}, put back"
+msgstr "{change}, վերադարձվեց"
+
+msgid "Set the Chat's Mode"
+msgstr "Սահմանել զրույցի ռեժիմը"
+
+msgid "The Assistant's Questions"
+msgstr "Օգնականի հարցերը"
+
+msgid "Answer the Assistant"
+msgstr "Պատասխանել օգնականին"
+
+msgid "Put Back a Change"
+msgstr "Վերադարձնել փոփոխությունը"
+
+msgid "Open a Conversation"
+msgstr "Բացել զրույց"
+
+msgid "Find a conversation…"
+msgstr "Գտնել զրույց…"

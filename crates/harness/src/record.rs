@@ -24,6 +24,9 @@ pub enum Record {
     Failed(Failure),
     /// What the turn cost, at its end. Never given to a model.
     Spent(Spent),
+    /// The person put back what this call (its id) changed, between two turns. The model is
+    /// told with the person's next message.
+    PutBack(String),
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

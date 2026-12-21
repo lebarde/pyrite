@@ -6357,3 +6357,78 @@ msgstr "Bogann na saigheada gach cúrsóir"
 
 msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
 msgstr "Bogann saighead, Home nó End gan Shift gach cúrsóir; as, imíonn na cinn eile agus bogann an ceann a coinníodh"
+
+msgid "Allow"
+msgstr "Ceadaigh"
+
+msgid "Allow? {change}"
+msgstr "Ceadaigh? {change}"
+
+msgid "Always in this conversation"
+msgstr "I gcónaí sa chomhrá seo"
+
+msgid "Asks first"
+msgstr "Fiafraíonn ar dtús"
+
+msgid "Auto"
+msgstr "Uath"
+
+msgid "Changed {note}"
+msgstr "Athraíodh {note}"
+
+msgid "Created {note}"
+msgstr "Cruthaíodh {note}"
+
+msgid "Creates {note}"
+msgstr "Cruthaíonn {note}"
+
+msgid "Edits {note}"
+msgstr "Cuireann {note} in eagar"
+
+msgid "Not put back: {why}"
+msgstr "Níor cuireadh ar ais: {why}"
+
+msgid "Put back"
+msgstr "Cuir ar ais"
+
+msgid "Reads only"
+msgstr "Léamh amháin"
+
+msgid "Refuse"
+msgstr "Diúltaigh"
+
+msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
+msgstr "Fiafraíonn an cúntóir roimh gach athrú (Shift+Tab: an chéad mhód eile)"
+
+msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
+msgstr "Déanann an cúntóir na hathruithe is féidir leat a chur ar ais, agus fiafraíonn sé roimh na cinn eile (Shift+Tab: an chéad mhód eile)"
+
+msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
+msgstr "Léann an cúntóir do nótaí agus ní athraíonn sé dada (Shift+Tab: an chéad mhód eile)"
+
+msgid "created {notes}"
+msgstr "chruthaigh {notes}"
+
+msgid "edited {notes}"
+msgstr "chuir {notes} in eagar"
+
+msgid "{change}, put back"
+msgstr "{change}, curtha ar ais"
+
+msgid "Set the Chat's Mode"
+msgstr "Socraigh mód an chomhrá"
+
+msgid "The Assistant's Questions"
+msgstr "Ceisteanna an chúntóra"
+
+msgid "Answer the Assistant"
+msgstr "Freagair an cúntóir"
+
+msgid "Put Back a Change"
+msgstr "Cuir athrú ar ais"
+
+msgid "Open a Conversation"
+msgstr "Oscail comhrá"
+
+msgid "Find a conversation…"
+msgstr "Aimsigh comhrá…"

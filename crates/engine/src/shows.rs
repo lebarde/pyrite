@@ -118,6 +118,8 @@ pub enum List {
     TextApps,
     /// The chat's models (`models`).
     Models,
+    /// The vault's kept conversations (`conversations`, with `labels`).
+    Conversations,
 }
 
 impl List {
@@ -139,6 +141,7 @@ impl List {
             List::Colors => "colors",
             List::TextApps => "apps",
             List::Models => "models",
+            List::Conversations => "conversations",
         }
     }
 }

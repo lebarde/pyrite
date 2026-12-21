@@ -590,6 +590,9 @@ fn back_and_forward_walk_the_notes_a_tab_showed() {
     let (_dir, mut s) = vault_with("road", &["A.md", "B.md", "C.md"]);
     assert_eq!(s.by_shortcut("Mod+Alt+Left").map(|c| c.id), Some("nav.back"));
     assert_eq!(s.by_shortcut("Mod+Alt+Right").map(|c| c.id), Some("nav.forward"));
+    // As in a web browser too (the owner's request, 2026-12-21).
+    assert_eq!(s.by_shortcut("Alt+Left").map(|c| c.id), Some("nav.back"));
+    assert_eq!(s.by_shortcut("Alt+Right").map(|c| c.id), Some("nav.forward"));
     assert!(s.run("nav.back", &json!({})).is_err(), "nowhere to go yet");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     let caret = json!({"block": 1, "off": 3});

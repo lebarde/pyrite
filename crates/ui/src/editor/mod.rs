@@ -1259,6 +1259,17 @@ impl Editor {
         if let Some(p) = resp.hover_pos() {
             under.hover(ui, s, p);
         }
+        // The middle button opens a link, or a note listed, in a new tab, as in a web browser
+        // (the owner's request, 2026-12-21), in any view and any pane.
+        if (view.active || view.links) && resp.middle_clicked() {
+            let at = ui.input(|i| i.pointer.interact_pos());
+            match at.and_then(|p| under.target(p, true)) {
+                Some(Target::Link(at, _)) => *asked = Some(Action::FollowLink(at, true)),
+                Some(Target::Note(path)) => *asked = Some(Action::OpenNote(path, true)),
+                _ => {}
+            }
+            return;
+        }
         // Another pane: a click makes it the active one.
         if !view.active {
             let link = resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {

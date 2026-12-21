@@ -8950,3 +8950,50 @@ fn a_moved_files_name_is_its_last_part_on_every_system() {
     assert_eq!(moved(&json!({"paths": [r"D:\Notes\B.md"]})), Some(Some("B.md".to_string())));
     assert_eq!(moved(&json!({"paths": ["a.md", "b.md"]})), Some(None));
 }
+
+/// The middle button on a link opens its note in a new tab, the tab clicked in keeping its own;
+/// Alt+Left and Alt+Right walk back and forth through the notes a tab showed, as in a web
+/// browser (the owner's requests, 2026-12-21).
+#[test]
+fn the_middle_button_opens_a_new_tab_and_alt_arrows_walk_the_tab() {
+    let dir = temp_root().join(format!("pyrite-ui-middle-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), "go to [[B]] now").unwrap();
+    std::fs::write(dir.join("B.md"), "# B").unwrap();
+    std::fs::write(dir.join("C.md"), "# C").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let name = |h: &Harness<'static, App>| {
+        h.state().session.tab.path.as_ref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned())
+    };
+    let doc = h.state().session.tab.doc.clone();
+    let p = h.state().editor.point_of(&doc, pyrite_engine::model::Pos::new(0, 8)).expect("the link is shown");
+    h.hover_at(p);
+    h.run();
+    for pressed in [true, false] {
+        let (button, modifiers) = (egui::PointerButton::Middle, Modifiers::NONE);
+        h.event(egui::Event::PointerButton { pos: p, button, pressed, modifiers });
+    }
+    h.run();
+    let tabs: Vec<String> = h.state().session.tabs().iter().map(|t| t.title.clone()).collect();
+    assert_eq!(tabs.len(), 2, "{tabs:?}");
+    assert_eq!(name(&h).as_deref(), Some("B"), "the new tab shows the link's note");
+    h.state_mut().run("workspace.prevTab", json!({}));
+    h.run();
+    assert_eq!(name(&h).as_deref(), Some("A"), "the tab clicked in keeps its note");
+
+    h.state_mut().run("file.open", json!({"path": "C.md"}));
+    h.run();
+    h.key_press_modifiers(Modifiers::ALT, Key::ArrowLeft);
+    h.run();
+    assert_eq!(name(&h).as_deref(), Some("A"), "Alt+Left: back");
+    h.key_press_modifiers(Modifiers::ALT, Key::ArrowRight);
+    h.run();
+    assert_eq!(name(&h).as_deref(), Some("C"), "Alt+Right: forward");
+    let _ = std::fs::remove_dir_all(&dir);
+}

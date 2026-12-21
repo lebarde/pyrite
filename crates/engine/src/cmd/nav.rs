@@ -53,11 +53,14 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("nav.back", "Navigate Back", "Links › Navigation", |s, _: NoParams| step(s, true))
             .shows(Shows::Reveal)
             .key("Mod+Alt+Left")
+            // Besides Obsidian's key, as in a web browser (the owner's request, 2026-12-21).
+            .also_keys(&["Alt+Left"])
             .note("the place this tab showed before, the caret where it was")
             .when(|s| if s.tab.visits.back.is_empty() { Some("no note to go back to") } else { None }),
         CommandSpec::new("nav.forward", "Navigate Forward", "Links › Navigation", |s, _: NoParams| step(s, false))
             .shows(Shows::Reveal)
             .key("Mod+Alt+Right")
+            .also_keys(&["Alt+Right"])
             .note("the place left by going back")
             .when(|s| if s.tab.visits.forward.is_empty() { Some("no note to go forward to") } else { None }),
     ]

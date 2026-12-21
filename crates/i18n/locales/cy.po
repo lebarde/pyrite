@@ -6341,3 +6341,27 @@ msgstr "Mae tabl sy'n lletach na'r llinell ddarllenadwy yn cymryd y lle sydd ei 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "nid yw'r system yn gadael i ap ddechrau rhaglenni: does dim terminal yma"
+
+msgid "Cursor Kept"
+msgstr "Y cyrchwr a gedwir"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Mae'r saethau'n symud pob cyrchwr"
+
+msgid "Cursor kept"
+msgstr "Y cyrchwr a gedwir"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "O sawl cyrchwr, yr un sy'n aros pan fydd y lleill yn mynd: ar ôl saeth, Esc neu orchymyn am un lle"
+
+msgid "The last placed"
+msgstr "Yr un a osodwyd olaf"
+
+msgid "The first placed"
+msgstr "Yr un a osodwyd gyntaf"
+
+msgid "Caret keys move all cursors"
+msgstr "Mae'r saethau'n symud pob cyrchwr"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Mae saeth, Home neu End heb Shift yn symud pob cyrchwr; i ffwrdd, mae'r lleill yn mynd a'r un a gedwir yn symud"

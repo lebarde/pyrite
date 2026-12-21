@@ -172,6 +172,10 @@ pub fn describe(s: &Session) -> Value {
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"value": v})))
         .collect();
+    let kept_cursors = [("last", "The last placed"), ("first", "The first placed")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"cursor": v})))
+        .collect();
     let tab_modes = [("editing", "Editing view"), ("reading", "Reading view")]
         .into_iter()
         .map(|(v, l)| (v.to_string(), l.to_string(), json!({"mode": v})))
@@ -220,6 +224,8 @@ pub fn describe(s: &Session) -> Value {
             {"id": "autoPairBrackets", "label": "Auto-pair brackets", "doc": "Typing an opening bracket or quote writes its closing one", "kind": "toggle", "value": o.auto_pair_brackets, "command": "editor.setAutoPairBrackets", "param": "value"},
             {"id": "autoPairMarkdown", "label": "Auto-pair Markdown syntax", "doc": "Typing * _ ` ~ or = over a selection wraps it; ** and ` close themselves", "kind": "toggle", "value": o.auto_pair_markdown, "command": "editor.setAutoPairMarkdown", "param": "value"},
             {"id": "indentTabs", "label": "Indent using tabs", "doc": "Tab writes a tab character; off, it writes spaces", "kind": "toggle", "value": o.indent_tabs, "command": "editor.setIndentTabs", "param": "value"},
+            choice("keptCursor", "Cursor kept", "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place", o.kept_cursor.as_str(), "editor.setKeptCursor", kept_cursors),
+            {"id": "moveAllCursors", "label": "Caret keys move all cursors", "doc": "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves", "kind": "toggle", "value": o.move_all_cursors, "command": "editor.setMoveAllCursors", "param": "value"},
             {"id": "indentWidth", "label": "Indent width", "doc": "The number of spaces in a level of indent", "kind": "number", "value": o.indent_width, "min": 1, "max": crate::options::MAX_INDENT_WIDTH, "command": "editor.setIndentWidth", "param": "width"},
             {"id": "readableLength", "label": "Readable line length", "doc": "Notes keep a comfortable width instead of filling the pane", "kind": "toggle", "value": o.readable_length, "command": "editor.setReadableLength", "param": "value"},
             {"id": "wideTables", "label": "Wide tables", "doc": "A table wider than the readable line takes the room it needs, up to the pane's width", "kind": "toggle", "value": o.wide_tables, "command": "editor.setWideTables", "param": "value"},

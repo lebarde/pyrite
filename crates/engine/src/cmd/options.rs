@@ -95,6 +95,12 @@ params! {
 }
 
 params! {
+    pub struct KeptCursor {
+        cursor: crate::options::KeptCursor,
+    }
+}
+
+params! {
     pub struct DefaultMode {
         mode: crate::options::NewTabMode,
     }
@@ -226,6 +232,14 @@ pub fn specs() -> Vec<CommandSpec> {
             toggled(s, v, "lineNumbers", |o| &mut o.line_numbers)
         }),
         editor_toggle("editor.setRtl", "Right-to-left Text", |s, v| toggled(s, v, "rtl", |o| &mut o.rtl)),
+        CommandSpec::new("editor.setKeptCursor", "Cursor Kept", "Settings › Editor", set_kept_cursor)
+            .note("which of several cursors stays when the others go: `last` (the last placed, the default) or `first`")
+            .example(r#"{"cursor": "first"}"#)
+            .keeps_document(),
+        editor_toggle("editor.setMoveAllCursors", "Caret Keys Move All Cursors", |s, v| {
+            toggled(s, v, "moveAllCursors", |o| &mut o.move_all_cursors)
+        })
+        .note("on, an arrow, Home or End without Shift moves every cursor; off (the default), only the one kept stays, and moves"),
         CommandSpec::new("editor.setIndentWidth", "Indent Width", "Settings › Editor", set_indent_width)
             .example(r#"{"width": 4}"#)
             .keeps_document(),
@@ -471,6 +485,11 @@ fn set_core_plugin(s: &mut Session, v: CorePluginSwitch) -> CmdResult {
         s.run("appearance.setRibbon", &json!({"button": button}))?;
     }
     done(s, json!({"plugin": plugin.id, "on": on}))
+}
+
+fn set_kept_cursor(s: &mut Session, v: KeptCursor) -> CmdResult {
+    s.options.kept_cursor = v.cursor;
+    done(s, json!({"cursor": v.cursor.as_str()}))
 }
 
 fn set_default_mode(s: &mut Session, v: DefaultMode) -> CmdResult {

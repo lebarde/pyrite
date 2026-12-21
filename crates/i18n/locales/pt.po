@@ -6396,3 +6396,27 @@ msgstr "Uma tabela mais larga que a linha legível ocupa o espaço de que precis
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "este sistema não deixa uma app iniciar programas: aqui não há terminal"
+
+msgid "Cursor Kept"
+msgstr "Cursor mantido"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "As setas movem todos os cursores"
+
+msgid "Cursor kept"
+msgstr "Cursor mantido"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "De vários cursores, o que fica quando os outros saem: após uma seta, Esc ou um comando para um só lugar"
+
+msgid "The last placed"
+msgstr "O último colocado"
+
+msgid "The first placed"
+msgstr "O primeiro colocado"
+
+msgid "Caret keys move all cursors"
+msgstr "As setas movem todos os cursores"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Uma seta, Home ou End sem Shift move cada cursor; desativado, os outros saem e o mantido move-se"

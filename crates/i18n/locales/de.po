@@ -6404,3 +6404,27 @@ msgstr "Eine Tabelle, die breiter als die lesbare Zeile ist, nimmt den nötigen 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "dieses System erlaubt einer App nicht, Programme zu starten: hier gibt es kein Terminal"
+
+msgid "Cursor Kept"
+msgstr "Behaltener Cursor"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Pfeiltasten bewegen alle Cursor"
+
+msgid "Cursor kept"
+msgstr "Behaltener Cursor"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Von mehreren Cursorn derjenige, der bleibt, wenn die anderen verschwinden: nach einer Pfeiltaste, Esc oder einem Befehl für eine Stelle"
+
+msgid "The last placed"
+msgstr "Der zuletzt gesetzte"
+
+msgid "The first placed"
+msgstr "Der zuerst gesetzte"
+
+msgid "Caret keys move all cursors"
+msgstr "Pfeiltasten bewegen alle Cursor"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Eine Pfeiltaste, Pos1 oder Ende ohne Umschalt bewegt jeden Cursor; aus, verschwinden die anderen und der behaltene bewegt sich"

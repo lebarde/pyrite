@@ -14,7 +14,7 @@ params! {
     }
 }
 
-/// Escape goes back to one cursor, the first placed, before anything else it does.
+/// Escape goes back to one cursor, the one the setting keeps, before anything else it does.
 const ONE_CURSOR_KEYS: &[Binding] = &[Binding::only("Escape", "{}", several_cursors)];
 
 fn several_cursors(s: &Session) -> Option<&'static str> {

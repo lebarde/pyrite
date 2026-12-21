@@ -6274,3 +6274,27 @@ msgstr "읽기 좋은 줄 너비보다 넓은 표는 창 너비까지 필요한 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "이 시스템은 앱이 프로그램을 실행하지 못하게 해서 여기에는 터미널이 없습니다"
+
+msgid "Cursor Kept"
+msgstr "남길 커서"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "화살표 키로 모든 커서 이동"
+
+msgid "Cursor kept"
+msgstr "남길 커서"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "여러 커서 중 다른 커서가 사라질 때 남는 커서: 화살표 키, Esc 또는 한 곳에만 쓰는 명령 다음"
+
+msgid "The last placed"
+msgstr "마지막에 놓은 커서"
+
+msgid "The first placed"
+msgstr "처음에 놓은 커서"
+
+msgid "Caret keys move all cursors"
+msgstr "화살표 키로 모든 커서 이동"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Shift 없이 화살표, Home 또는 End를 누르면 모든 커서가 움직입니다. 끄면 다른 커서는 사라지고 남긴 커서가 움직입니다"

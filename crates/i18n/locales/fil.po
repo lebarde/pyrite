@@ -6304,3 +6304,27 @@ msgstr "Ang talahanayang mas malapad sa nababasang linya ay kumukuha ng espasyon
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "hindi pinapayagan ng sistemang ito na magpatakbo ng programa ang app: walang terminal dito"
+
+msgid "Cursor Kept"
+msgstr "Ang cursor na naiiwan"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Ginagalaw ng mga arrow ang lahat ng cursor"
+
+msgid "Cursor kept"
+msgstr "Ang cursor na naiiwan"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Sa ilang cursor, ang naiiwan kapag nawala ang iba: pagkatapos ng arrow, Esc, o utos para sa isang lugar"
+
+msgid "The last placed"
+msgstr "Ang huling inilagay"
+
+msgid "The first placed"
+msgstr "Ang unang inilagay"
+
+msgid "Caret keys move all cursors"
+msgstr "Ginagalaw ng mga arrow ang lahat ng cursor"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Ginagalaw ng arrow, Home o End na walang Shift ang bawat cursor; kapag naka-off, nawawala ang iba at gumagalaw ang naiwan"

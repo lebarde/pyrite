@@ -6301,3 +6301,27 @@ msgstr "Una taula més ampla que la línia llegible ocupa l'espai que necessita,
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "el sistema no deixa que una aplicació iniciï programes: aquí no hi ha terminal"
+
+msgid "Cursor Kept"
+msgstr "Cursor conservat"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Les fletxes mouen tots els cursors"
+
+msgid "Cursor kept"
+msgstr "Cursor conservat"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "De diversos cursors, el que queda quan els altres se'n van: després d'una fletxa, Esc o una ordre per a un sol lloc"
+
+msgid "The last placed"
+msgstr "L'últim col·locat"
+
+msgid "The first placed"
+msgstr "El primer col·locat"
+
+msgid "Caret keys move all cursors"
+msgstr "Les fletxes mouen tots els cursors"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Una fletxa, Inici o Fi sense Maj mou cada cursor; desactivat, els altres se'n van i el conservat es mou"

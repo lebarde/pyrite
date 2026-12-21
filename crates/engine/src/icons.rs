@@ -927,7 +927,9 @@ pub fn for_command(id: &str) -> &'static str {
         | "select.addCursorAbove"
         | "select.addCursorBelow"
         | "select.addNextOccurrence"
-        | "select.clearCursors" => "text-cursor",
+        | "select.clearCursors"
+        | "editor.setKeptCursor"
+        | "editor.setMoveAllCursors" => "text-cursor",
         "editor.setIndentGuides"
         | "editor.setConvertHtml"
         | "editor.setFolding"

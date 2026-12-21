@@ -577,7 +577,7 @@ impl Session {
             && !self.tab.others.is_empty()
             && match spec.cursors {
                 Cursors::Each => true,
-                Cursors::EachWhenExtending => crate::cursors::extends(params),
+                Cursors::EachWhenExtending => crate::cursors::at_each_when_moving(self, params),
                 Cursors::One | Cursors::Keep => false,
             };
         let alone = match spec.cursors {

@@ -6317,3 +6317,27 @@ msgstr "Tabela, širša od berljive vrstice, zavzame prostor, ki ga potrebuje, d
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistem aplikaciji ne dovoli zagnati programov: terminala tukaj ni"
+
+msgid "Cursor Kept"
+msgstr "Ohranjeni kazalec"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Puščice premaknejo vse kazalce"
+
+msgid "Cursor kept"
+msgstr "Ohranjeni kazalec"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Od več kazalcev tisti, ki ostane, ko drugi izginejo: po puščici, Esc ali ukazu za eno mesto"
+
+msgid "The last placed"
+msgstr "Zadnji postavljeni"
+
+msgid "The first placed"
+msgstr "Prvi postavljeni"
+
+msgid "Caret keys move all cursors"
+msgstr "Puščice premaknejo vse kazalce"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Puščica, Home ali End brez Shift premakne vsak kazalec; izklopljeno: drugi izginejo, ohranjeni se premakne"

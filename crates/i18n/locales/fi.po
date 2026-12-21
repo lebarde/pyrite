@@ -6302,3 +6302,27 @@ msgstr "Luettavaa riviä leveämpi taulukko vie tarvitsemansa tilan, ruudun leve
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "järjestelmä ei anna sovelluksen käynnistää ohjelmia: täällä ei ole päätettä"
+
+msgid "Cursor Kept"
+msgstr "Säilytettävä kohdistin"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Nuolinäppäimet siirtävät kaikkia kohdistimia"
+
+msgid "Cursor kept"
+msgstr "Säilytettävä kohdistin"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Useista kohdistimista se, joka jää, kun muut poistuvat: nuolinäppäimen, Escin tai yhden kohdan komennon jälkeen"
+
+msgid "The last placed"
+msgstr "Viimeksi asetettu"
+
+msgid "The first placed"
+msgstr "Ensimmäisenä asetettu"
+
+msgid "Caret keys move all cursors"
+msgstr "Nuolinäppäimet siirtävät kaikkia kohdistimia"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Nuoli, Home tai End ilman Vaihtoa siirtää jokaista kohdistinta; pois päältä muut poistuvat ja säilytetty siirtyy"

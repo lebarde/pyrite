@@ -6309,3 +6309,27 @@ msgstr "Tablica šira od čitljivog retka zauzima prostor koji joj treba, do ši
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sustav ne dopušta aplikaciji pokretanje programa: ovdje nema terminala"
+
+msgid "Cursor Kept"
+msgstr "Zadržani pokazivač"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Strelice pomiču sve pokazivače"
+
+msgid "Cursor kept"
+msgstr "Zadržani pokazivač"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Od više pokazivača onaj koji ostaje kad ostali nestanu: nakon strelice, Esc ili naredbe za jedno mjesto"
+
+msgid "The last placed"
+msgstr "Posljednji postavljeni"
+
+msgid "The first placed"
+msgstr "Prvi postavljeni"
+
+msgid "Caret keys move all cursors"
+msgstr "Strelice pomiču sve pokazivače"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Strelica, Home ili End bez Shifta pomiče svaki pokazivač; isključeno: ostali nestaju, a zadržani se pomiče"

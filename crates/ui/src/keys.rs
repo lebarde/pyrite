@@ -343,9 +343,11 @@ impl App {
         if vertical {
             let down = matches!(key, Key::ArrowDown | Key::PageDown);
             let page = matches!(key, Key::PageUp | Key::PageDown);
-            // Several cursors extending their selections each go a source line: only one could
-            // follow the rows on screen. A move without Shift leaves one cursor anyway.
-            let alone = self.session.tab.others.is_empty() || !modifiers.shift;
+            // Several cursors extending their selections, or all moving (a setting), each go a
+            // source line: only one could follow the rows on screen. A move without Shift
+            // otherwise leaves one cursor; a page always does.
+            let each = !modifiers.shift && self.session.options.move_all_cursors && !page;
+            let alone = self.session.tab.others.is_empty() || !(modifiers.shift || each);
             let to =
                 self.editor.vertical(&self.session.tab.doc, self.session.tab.sel.focus, down, page).filter(|_| alone);
             if let Some(to) = to {

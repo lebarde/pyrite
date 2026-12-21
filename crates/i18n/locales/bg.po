@@ -6302,3 +6302,27 @@ msgstr "Таблица, по-широка от четимия ред, заема
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "системата не позволява на приложение да стартира програми: тук няма терминал"
+
+msgid "Cursor Kept"
+msgstr "Запазен курсор"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Стрелките местят всички курсори"
+
+msgid "Cursor kept"
+msgstr "Запазен курсор"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "От няколко курсора този, който остава, когато другите изчезнат: след стрелка, Esc или команда за едно място"
+
+msgid "The last placed"
+msgstr "Последно поставеният"
+
+msgid "The first placed"
+msgstr "Първо поставеният"
+
+msgid "Caret keys move all cursors"
+msgstr "Стрелките местят всички курсори"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Стрелка, Home или End без Shift мести всеки курсор; изключено: другите изчезват, а запазеният се мести"

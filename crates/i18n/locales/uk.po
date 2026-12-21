@@ -6307,3 +6307,27 @@ msgstr "Таблиця, ширша за зручний для читання р�
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "система не дозволяє застосунку запускати програми: тут немає термінала"
+
+msgid "Cursor Kept"
+msgstr "Залишений курсор"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Стрілки рухають усі курсори"
+
+msgid "Cursor kept"
+msgstr "Залишений курсор"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "З кількох курсорів той, що лишається, коли інші зникають: після стрілки, Esc або команди для одного місця"
+
+msgid "The last placed"
+msgstr "Поставлений останнім"
+
+msgid "The first placed"
+msgstr "Поставлений першим"
+
+msgid "Caret keys move all cursors"
+msgstr "Стрілки рухають усі курсори"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Стрілка, Home або End без Shift рухає кожен курсор; вимкнено — інші зникають, а залишений рухається"

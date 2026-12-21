@@ -6309,3 +6309,27 @@ msgstr "Un tabel mai lat decât rândul lizibil ocupă spațiul de care are nevo
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistemul nu lasă o aplicație să pornească programe: aici nu există terminal"
+
+msgid "Cursor Kept"
+msgstr "Cursorul păstrat"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Săgețile mută toate cursoarele"
+
+msgid "Cursor kept"
+msgstr "Cursorul păstrat"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Dintre mai multe cursoare, cel care rămâne când celelalte dispar: după o săgeată, Esc sau o comandă pentru un singur loc"
+
+msgid "The last placed"
+msgstr "Ultimul plasat"
+
+msgid "The first placed"
+msgstr "Primul plasat"
+
+msgid "Caret keys move all cursors"
+msgstr "Săgețile mută toate cursoarele"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "O săgeată, Home sau End fără Shift mută fiecare cursor; dezactivat, celelalte dispar și cel păstrat se mută"

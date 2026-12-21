@@ -6401,3 +6401,27 @@ msgstr "Un tableau plus large que la ligne lisible prend la place dont il a beso
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "ce système ne laisse pas une application lancer de programmes : pas de terminal ici"
+
+msgid "Cursor Kept"
+msgstr "Curseur gardé"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Les flèches déplacent tous les curseurs"
+
+msgid "Cursor kept"
+msgstr "Curseur gardé"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "De plusieurs curseurs, celui qui reste quand les autres partent : après une flèche, Échap ou une commande pour un seul endroit"
+
+msgid "The last placed"
+msgstr "Le dernier posé"
+
+msgid "The first placed"
+msgstr "Le premier posé"
+
+msgid "Caret keys move all cursors"
+msgstr "Les flèches déplacent tous les curseurs"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Une flèche, Début ou Fin sans Maj déplace chaque curseur ; désactivé, les autres partent et celui gardé se déplace"

@@ -4601,7 +4601,7 @@ fn a_slash_lists_nothing_in_code_or_after_a_letter() {
     }
 }
 
-/// Alt+click adds a cursor, typing goes to both, Escape keeps the main one.
+/// Alt+click adds a cursor, typing goes to both, Escape keeps the main one, the last placed.
 #[test]
 fn alt_click_adds_a_cursor_and_escape_clears_them() {
     let mut h = typing_in("first\nsecond");
@@ -4630,11 +4630,12 @@ fn alt_click_adds_a_cursor_and_escape_clears_them() {
     assert!(h.state().session.tab.others.is_empty());
     h.event(egui::Event::Text("?".into()));
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "first!\nsecond!?", "the first placed is the main one");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "first!?\nsecond!", "the last placed is the main one");
 }
 
 /// Shift+Up and Shift+Down extend every cursor's selection, a source line each; Up and Down
-/// leave one cursor, the first placed, and move it (owner's bug of 2026-11-13).
+/// leave one cursor, the last placed, and move it (owner's bug of 2026-11-13; the last placed
+/// since 2026-12-14); with the setting on, they move every cursor.
 #[test]
 fn up_and_down_leave_one_cursor_and_shift_extends_each() {
     let mut h = typing_in("ab\ncd\nef");
@@ -4651,7 +4652,16 @@ fn up_and_down_leave_one_cursor_and_shift_extends_each() {
     h.run();
     h.event(egui::Event::Text("!".into()));
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "ab\ncd!\nef");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "ab!\ncd\nef");
+    let mut h = typing_in("ab\ncd\nef");
+    h.state_mut().run("editor.setMoveAllCursors", json!({"value": true}));
+    h.state_mut().run("select.addCursorAbove", json!({}));
+    h.run();
+    h.key_press(Key::ArrowUp);
+    h.run();
+    h.event(egui::Event::Text("!".into()));
+    h.run();
+    assert_eq!(h.state().session.tab.doc.plain_text(), "ab!\ncd!\nef");
 }
 
 /// Dragging the selection with the mouse moves the text; a drag from outside it selects.

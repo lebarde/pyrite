@@ -6301,3 +6301,27 @@ msgstr "Lerro irakurgarria baino zabalagoa den taulak behar duen lekua hartzen d
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistemak ez die aplikazioari programak abiarazteko baimenik ematen: hemen ez dago terminalik"
+
+msgid "Cursor Kept"
+msgstr "Gordetako kurtsorea"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Geziek kurtsore guztiak mugitzen dituzte"
+
+msgid "Cursor kept"
+msgstr "Gordetako kurtsorea"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Hainbat kurtsoretatik, besteak joaten direnean geratzen dena: gezi baten, Esc-en edo leku bakarreko komando baten ondoren"
+
+msgid "The last placed"
+msgstr "Azkena jarritakoa"
+
+msgid "The first placed"
+msgstr "Lehena jarritakoa"
+
+msgid "Caret keys move all cursors"
+msgstr "Geziek kurtsore guztiak mugitzen dituzte"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Gezi batek, Hasiera edo Amaiera Maius gabe, kurtsore guztiak mugitzen ditu; desaktibatuta, besteak joaten dira eta gordetakoa mugitzen da"

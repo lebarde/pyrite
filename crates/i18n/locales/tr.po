@@ -6296,3 +6296,27 @@ msgstr "Okunabilir satırdan geniş bir tablo, bölme genişliğine kadar ihtiya
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistem bir uygulamanın program başlatmasına izin vermiyor: burada terminal yok"
+
+msgid "Cursor Kept"
+msgstr "Tutulan imleç"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Oklar tüm imleçleri taşır"
+
+msgid "Cursor kept"
+msgstr "Tutulan imleç"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Birden çok imleçten, diğerleri kaybolunca kalan: bir oktan, Esc'ten ya da tek yerlik bir komuttan sonra"
+
+msgid "The last placed"
+msgstr "Son yerleştirilen"
+
+msgid "The first placed"
+msgstr "İlk yerleştirilen"
+
+msgid "Caret keys move all cursors"
+msgstr "Oklar tüm imleçleri taşır"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Shift olmadan bir ok, Home ya da End her imleci taşır; kapalıyken diğerleri kaybolur ve tutulan hareket eder"

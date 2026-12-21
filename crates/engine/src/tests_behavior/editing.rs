@@ -869,9 +869,16 @@ fn a_moved_line_is_what_its_new_place_makes_it() {
     assert_eq!(s.tab.doc.block(2).map(|b| b.kind), Some(BlockKind::CodeBlock));
 }
 
-/// A session on `text` with cursors at these (line, offset).
+/// A session on `text` with cursors at these (line, offset), the last placed kept (the default).
 fn with_cursors(text: &str, at: &[(usize, usize)]) -> Session {
+    with_cursors_keeping("last", text, at)
+}
+
+/// A session on `text` with cursors at these (line, offset), `kept` (`last`, `first`) the one
+/// that stays.
+fn with_cursors_keeping(kept: &str, text: &str, at: &[(usize, usize)]) -> Session {
     let mut s = session(text);
+    s.run("editor.setKeptCursor", &json!({"cursor": kept})).unwrap();
     for (i, &(block, off)) in at.iter().enumerate() {
         let p = json!({"block": block, "off": off});
         let id = if i == 0 { "select.set" } else { "select.addCursor" };
@@ -911,8 +918,9 @@ fn several_cursors_edit_at_each() {
 }
 
 /// Shift and a caret key extend every cursor's selection; those that meet become one. Bold
-/// wraps each selection. A caret key without Shift leaves one cursor, the first placed, and
-/// moves it (owner's bug of 2026-11-13).
+/// wraps each selection. A caret key without Shift leaves one cursor, the last placed, and
+/// moves it (owner's bug of 2026-11-13, the last placed since 2026-12-14); the first placed
+/// when the setting says so.
 #[test]
 fn several_cursors_select_together_and_a_move_leaves_one() {
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
@@ -924,9 +932,14 @@ fn several_cursors_select_together_and_a_move_leaves_one() {
     assert!(s.tab.others.is_empty(), "both went to the same place");
     let p = pyrite_model::Pos::new;
     for (key, to) in [("caret.right", p(0, 2)), ("caret.down", p(1, 1)), ("caret.lineEnd", p(0, 3))] {
+        let mut s = with_cursors_keeping("first", "abc\nabc", &[(0, 1), (1, 1)]);
+        s.run(key, &json!({})).unwrap();
+        assert_eq!((s.tab.others.len(), s.tab.sel), (0, crate::Selection::caret(to)), "first, {key}");
+    }
+    for (key, to) in [("caret.right", p(1, 2)), ("caret.up", p(0, 1)), ("caret.lineStart", p(1, 0))] {
         let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
         s.run(key, &json!({})).unwrap();
-        assert_eq!((s.tab.others.len(), s.tab.sel), (0, crate::Selection::caret(to)), "{key}");
+        assert_eq!((s.tab.others.len(), s.tab.sel), (0, crate::Selection::caret(to)), "last, {key}");
     }
     // A command for one place leaves the main cursor only; Keep One Cursor too.
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
@@ -937,7 +950,35 @@ fn several_cursors_select_together_and_a_move_leaves_one() {
     assert!(s.tab.others.is_empty());
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("select.clearCursors", &json!({})).unwrap();
+    assert_eq!((s.tab.others.len(), s.tab.sel.focus), (0, pyrite_model::Pos::new(1, 1)), "the last placed");
+    let mut s = with_cursors_keeping("first", "abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("select.clearCursors", &json!({})).unwrap();
     assert_eq!((s.tab.others.len(), s.tab.sel.focus), (0, pyrite_model::Pos::new(0, 1)), "the first placed");
+}
+
+/// With the setting on, the caret keys without Shift move every cursor, as Obsidian's do;
+/// those that meet become one. Off (the default), they leave one.
+#[test]
+fn the_caret_keys_can_move_every_cursor() {
+    let p = pyrite_model::Pos::new;
+    let mut s = with_cursors("abc\nabc\nabc", &[(0, 1), (2, 1)]);
+    s.run("editor.setMoveAllCursors", &json!({"value": true})).unwrap();
+    s.run("caret.right", &json!({})).unwrap();
+    assert_eq!(crate::cursors::all(&s).len(), 2, "both moved");
+    s.run("text.insert", &json!({"text": "|"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "ab|c\nabc\nab|c");
+    s.run("caret.lineStart", &json!({})).unwrap();
+    s.run("text.insert", &json!({"text": "-"})).unwrap();
+    assert_eq!(s.tab.doc.plain_text(), "-ab|c\nabc\n-ab|c");
+    s.run("caret.down", &json!({})).unwrap();
+    assert_eq!(crate::cursors::all(&s).len(), 2, "the last line's stays at its line");
+    s.run("caret.docEnd", &json!({})).unwrap();
+    assert_eq!((s.tab.others.len(), s.tab.sel), (0, crate::Selection::caret(p(2, 5))), "met, made one");
+    // A command for one place still leaves one.
+    let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
+    s.run("editor.setMoveAllCursors", &json!({"value": true})).unwrap();
+    s.run("format.heading", &json!({"level": 1})).unwrap();
+    assert!(s.tab.others.is_empty());
 }
 
 /// Alt+click on a cursor removes it; above and below add one on the next line, in its column;
@@ -947,9 +988,11 @@ fn cursors_are_added_and_removed() {
     let mut s = with_cursors("abc\nabc", &[(0, 1), (1, 1)]);
     s.run("select.addCursor", &json!({"at": {"block": 0, "off": 1}})).unwrap();
     assert!(s.tab.others.is_empty(), "there was one there");
-    // The main cursor stays the first placed, wherever the others go; removed, the first in
-    // the note takes its place.
-    let mut s = with_cursors("abc\nabc\nabc", &[(1, 1), (2, 1), (0, 1)]);
+    // The main cursor is the last placed, wherever the others go (or the first, by the
+    // setting); removed, the first in the note takes its place.
+    let s = with_cursors("abc\nabc\nabc", &[(1, 1), (2, 1), (0, 1)]);
+    assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(0, 1));
+    let mut s = with_cursors_keeping("first", "abc\nabc\nabc", &[(1, 1), (2, 1), (0, 1)]);
     assert_eq!(s.tab.sel.focus, pyrite_model::Pos::new(1, 1));
     s.run("select.addCursor", &json!({"at": {"block": 1, "off": 1}})).unwrap();
     assert_eq!((s.tab.others.len(), s.tab.sel.focus), (1, pyrite_model::Pos::new(0, 1)));

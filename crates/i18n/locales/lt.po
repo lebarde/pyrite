@@ -6309,3 +6309,27 @@ msgstr "Lentelė, platesnė už skaitomą eilutę, užima reikiamą vietą, iki 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistema neleidžia programai paleisti kitų programų: čia terminalo nėra"
+
+msgid "Cursor Kept"
+msgstr "Paliekamas žymeklis"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Rodyklės perkelia visus žymeklius"
+
+msgid "Cursor kept"
+msgstr "Paliekamas žymeklis"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Iš kelių žymeklių tas, kuris lieka, kai kiti dingsta: po rodyklės, Esc ar komandos vienai vietai"
+
+msgid "The last placed"
+msgstr "Paskutinis padėtas"
+
+msgid "The first placed"
+msgstr "Pirmas padėtas"
+
+msgid "Caret keys move all cursors"
+msgstr "Rodyklės perkelia visus žymeklius"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Rodyklė, Home ar End be Shift perkelia kiekvieną žymeklį; išjungus kiti dingsta, o paliktasis pasislenka"

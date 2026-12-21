@@ -6299,3 +6299,27 @@ msgstr "Një tabelë më e gjerë se rreshti i lexueshëm zë hapësirën që i 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistemi nuk e lejon aplikacionin të nisë programe: këtu nuk ka terminal"
+
+msgid "Cursor Kept"
+msgstr "Kursori i mbajtur"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Shigjetat lëvizin të gjithë kursorët"
+
+msgid "Cursor kept"
+msgstr "Kursori i mbajtur"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Nga disa kursorë, ai që mbetet kur të tjerët ikin: pas një shigjete, Esc ose një komande për një vend"
+
+msgid "The last placed"
+msgstr "I fundit i vendosur"
+
+msgid "The first placed"
+msgstr "I pari i vendosur"
+
+msgid "Caret keys move all cursors"
+msgstr "Shigjetat lëvizin të gjithë kursorët"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Një shigjetë, Home ose End pa Shift lëviz çdo kursor; çaktivizuar, të tjerët ikin dhe i mbajturi lëviz"

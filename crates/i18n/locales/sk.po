@@ -6307,3 +6307,27 @@ msgstr "Tabuľka širšia ako čitateľný riadok zaberie potrebné miesto, až 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "tento systém nedovolí aplikácii spúšťať programy: terminál tu nie je"
+
+msgid "Cursor Kept"
+msgstr "Ponechaný kurzor"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Šípky posúvajú všetky kurzory"
+
+msgid "Cursor kept"
+msgstr "Ponechaný kurzor"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Z viacerých kurzorov ten, ktorý zostane, keď ostatné zmiznú: po šípke, Esc alebo príkaze pre jedno miesto"
+
+msgid "The last placed"
+msgstr "Naposledy umiestnený"
+
+msgid "The first placed"
+msgstr "Ako prvý umiestnený"
+
+msgid "Caret keys move all cursors"
+msgstr "Šípky posúvajú všetky kurzory"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Šípka, Home alebo End bez Shiftu posunie každý kurzor; vypnuté: ostatné zmiznú a ponechaný sa posunie"

@@ -6285,3 +6285,27 @@ msgstr "Jadual yang lebih lebar daripada baris boleh baca mengambil ruang yang d
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistem ini tidak membenarkan aplikasi memulakan program: tiada terminal di sini"
+
+msgid "Cursor Kept"
+msgstr "Kursor yang dikekalkan"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Kekunci anak panah menggerakkan semua kursor"
+
+msgid "Cursor kept"
+msgstr "Kursor yang dikekalkan"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Daripada beberapa kursor, yang kekal apabila yang lain hilang: selepas anak panah, Esc atau arahan untuk satu tempat"
+
+msgid "The last placed"
+msgstr "Yang terakhir diletakkan"
+
+msgid "The first placed"
+msgstr "Yang pertama diletakkan"
+
+msgid "Caret keys move all cursors"
+msgstr "Kekunci anak panah menggerakkan semua kursor"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Anak panah, Home atau End tanpa Shift menggerakkan setiap kursor; jika dimatikan, yang lain hilang dan yang dikekalkan bergerak"

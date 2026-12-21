@@ -6275,3 +6275,27 @@ msgstr "読みやすい行幅より広い表は、ペインの幅まで必要な
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "このシステムではアプリがプログラムを起動できないため、ここにはターミナルがありません"
+
+msgid "Cursor Kept"
+msgstr "残すカーソル"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "矢印キーですべてのカーソルを動かす"
+
+msgid "Cursor kept"
+msgstr "残すカーソル"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "複数のカーソルのうち、ほかが消えるときに残るもの：矢印キー、Esc、または一か所だけのコマンドの後"
+
+msgid "The last placed"
+msgstr "最後に置いたもの"
+
+msgid "The first placed"
+msgstr "最初に置いたもの"
+
+msgid "Caret keys move all cursors"
+msgstr "矢印キーですべてのカーソルを動かす"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Shift なしの矢印キー、Home、End がすべてのカーソルを動かします。オフでは、ほかは消えて残したカーソルが動きます"

@@ -6294,3 +6294,27 @@ msgstr "טבלה רחבה מהשורה הקריאה תופסת את המקום �
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "המערכת לא מאפשרת ליישום להפעיל תוכניות: אין כאן טרמינל"
+
+msgid "Cursor Kept"
+msgstr "הסמן שנשאר"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "החצים מזיזים את כל הסמנים"
+
+msgid "Cursor kept"
+msgstr "הסמן שנשאר"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "מבין כמה סמנים, זה שנשאר כשהאחרים נעלמים: אחרי חץ, Esc או פקודה למקום אחד"
+
+msgid "The last placed"
+msgstr "האחרון שהוצב"
+
+msgid "The first placed"
+msgstr "הראשון שהוצב"
+
+msgid "Caret keys move all cursors"
+msgstr "החצים מזיזים את כל הסמנים"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "חץ, Home או End בלי Shift מזיז כל סמן; כבוי, האחרים נעלמים והסמן שנשאר זז"

@@ -6273,3 +6273,27 @@ msgstr "比可讀行寬更寬的表格會佔用所需的空間，最寬到窗格
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "此系統不允許應用程式啟動程式：這裡沒有終端機"
+
+msgid "Cursor Kept"
+msgstr "保留的游標"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "方向鍵移動所有游標"
+
+msgid "Cursor kept"
+msgstr "保留的游標"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "多個游標中，其他游標消失時留下的那個：按方向鍵、Esc 或只作用於一處的命令之後"
+
+msgid "The last placed"
+msgstr "最後放置的"
+
+msgid "The first placed"
+msgstr "最先放置的"
+
+msgid "Caret keys move all cursors"
+msgstr "方向鍵移動所有游標"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "不按 Shift 的方向鍵、Home 或 End 會移動每個游標；關閉時，其他游標消失，保留的游標移動"

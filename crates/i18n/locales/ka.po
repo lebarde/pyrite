@@ -6296,3 +6296,27 @@ msgstr "წასაკითხ სტრიქონზე ფართო ც
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "სისტემა არ აძლევს აპლიკაციას პროგრამების გაშვების საშუალებას: აქ ტერმინალი არ არის"
+
+msgid "Cursor Kept"
+msgstr "შენარჩუნებული კურსორი"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "ისრები ყველა კურსორს ამოძრავებს"
+
+msgid "Cursor kept"
+msgstr "შენარჩუნებული კურსორი"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "რამდენიმე კურსორიდან ის, რომელიც რჩება, როცა სხვები ქრება: ისრის, Esc-ის ან ერთი ადგილის ბრძანების შემდეგ"
+
+msgid "The last placed"
+msgstr "ბოლოს დასმული"
+
+msgid "The first placed"
+msgstr "პირველად დასმული"
+
+msgid "Caret keys move all cursors"
+msgstr "ისრები ყველა კურსორს ამოძრავებს"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "ისარი, Home ან End Shift-ის გარეშე ყველა კურსორს ამოძრავებს; გამორთულზე სხვები ქრება და შენარჩუნებული მოძრაობს"

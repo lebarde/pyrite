@@ -6293,3 +6293,27 @@ msgstr "En tabel, der er bredere end den læsbare linje, får den plads, den beh
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "systemet tillader ikke en app at starte programmer: her er ingen terminal"
+
+msgid "Cursor Kept"
+msgstr "Bevaret markør"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Piletaster flytter alle markører"
+
+msgid "Cursor kept"
+msgstr "Bevaret markør"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Af flere markører den, der bliver, når de andre forsvinder: efter en piletast, Esc eller en kommando for ét sted"
+
+msgid "The last placed"
+msgstr "Den sidst placerede"
+
+msgid "The first placed"
+msgstr "Den først placerede"
+
+msgid "Caret keys move all cursors"
+msgstr "Piletaster flytter alle markører"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "En piletast, Home eller End uden Skift flytter hver markør; slået fra forsvinder de andre, og den bevarede flytter sig"

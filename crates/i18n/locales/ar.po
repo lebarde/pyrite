@@ -6327,3 +6327,27 @@ msgstr "يأخذ الجدول الأعرض من السطر المقروء الم
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "هذا النظام لا يسمح لتطبيق بتشغيل البرامج: لا توجد محطة طرفية هنا"
+
+msgid "Cursor Kept"
+msgstr "المؤشر المُبقى"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "الأسهم تحرّك كل المؤشرات"
+
+msgid "Cursor kept"
+msgstr "المؤشر المُبقى"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "من بين عدة مؤشرات، الذي يبقى حين تزول الأخرى: بعد سهم أو Esc أو أمر لموضع واحد"
+
+msgid "The last placed"
+msgstr "آخر ما وُضع"
+
+msgid "The first placed"
+msgstr "أول ما وُضع"
+
+msgid "Caret keys move all cursors"
+msgstr "الأسهم تحرّك كل المؤشرات"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "سهم أو Home أو End دون Shift يحرّك كل مؤشر؛ عند الإيقاف تزول الأخرى ويتحرك المُبقى"

@@ -6298,3 +6298,27 @@ msgstr "Unha táboa máis larga que a liña lexible ocupa o espazo que precisa, 
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "o sistema non deixa que unha aplicación inicie programas: aquí non hai terminal"
+
+msgid "Cursor Kept"
+msgstr "Cursor conservado"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "As frechas moven todos os cursores"
+
+msgid "Cursor kept"
+msgstr "Cursor conservado"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "De varios cursores, o que queda cando os demais se van: tras unha frecha, Esc ou unha orde para un só lugar"
+
+msgid "The last placed"
+msgstr "O último colocado"
+
+msgid "The first placed"
+msgstr "O primeiro colocado"
+
+msgid "Caret keys move all cursors"
+msgstr "As frechas moven todos os cursores"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Unha frecha, Inicio ou Fin sen Maiús move cada cursor; desactivado, os demais vanse e o conservado móvese"

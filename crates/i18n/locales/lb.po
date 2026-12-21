@@ -6304,3 +6304,27 @@ msgstr "Eng Tabell, déi méi breet ass wéi déi liesbar Zeil, hëlt déi Plaz,
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "d'System erlaabt enger App net, Programmer ze starten: hei gëtt et kee Terminal"
+
+msgid "Cursor Kept"
+msgstr "Behalene Cursor"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Pfeiltaste beweegen all Cursoren"
+
+msgid "Cursor kept"
+msgstr "Behalene Cursor"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Vu méi Cursoren deen, dee bleift, wann déi aner verschwannen: no enger Pfeiltast, Esc oder engem Befehl fir eng Plaz"
+
+msgid "The last placed"
+msgstr "De leschte gesaten"
+
+msgid "The first placed"
+msgstr "Den éischte gesaten"
+
+msgid "Caret keys move all cursors"
+msgstr "Pfeiltaste beweegen all Cursoren"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Eng Pfeiltast, Home oder End ouni Shift beweegt all Cursor; aus, verschwannen déi aner an de behalene beweegt sech"

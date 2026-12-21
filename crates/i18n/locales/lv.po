@@ -6308,3 +6308,27 @@ msgstr "Tabula, kas ir platāka par lasāmo rindu, aizņem vajadzīgo vietu līd
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistēma neļauj lietotnei palaist programmas: šeit termināļa nav"
+
+msgid "Cursor Kept"
+msgstr "Paturētais kursors"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Bultiņas pārvieto visus kursorus"
+
+msgid "Cursor kept"
+msgstr "Paturētais kursors"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "No vairākiem kursoriem tas, kas paliek, kad citi pazūd: pēc bultiņas, Esc vai komandas vienai vietai"
+
+msgid "The last placed"
+msgstr "Pēdējais novietotais"
+
+msgid "The first placed"
+msgstr "Pirmais novietotais"
+
+msgid "Caret keys move all cursors"
+msgstr "Bultiņas pārvieto visus kursorus"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Bultiņa, Home vai End bez Shift pārvieto katru kursoru; izslēgts, citi pazūd un paturētais pārvietojas"

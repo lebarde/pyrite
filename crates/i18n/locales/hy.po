@@ -6299,3 +6299,27 @@ msgstr "Ընթեռնելի տողից լայն աղյուսակը զբաղեցն
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "համակարգը չի թույլատրում հավելվածին ծրագրեր գործարկել. այստեղ տերմինալ չկա"
+
+msgid "Cursor Kept"
+msgstr "Պահվող կուրսոր"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Սլաքները շարժում են բոլոր կուրսորները"
+
+msgid "Cursor kept"
+msgstr "Պահվող կուրսոր"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Մի քանի կուրսորից այն, որը մնում է, երբ մյուսները անհետանում են՝ սլաքից, Esc-ից կամ մեկ տեղի հրամանից հետո"
+
+msgid "The last placed"
+msgstr "Վերջինը դրվածը"
+
+msgid "The first placed"
+msgstr "Առաջինը դրվածը"
+
+msgid "Caret keys move all cursors"
+msgstr "Սլաքները շարժում են բոլոր կուրսորները"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Սլաքը, Home-ը կամ End-ը առանց Shift-ի շարժում է յուրաքանչյուր կուրսոր. անջատված՝ մյուսները անհետանում են, և պահվածը շարժվում է"

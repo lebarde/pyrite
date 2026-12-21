@@ -45,6 +45,17 @@ crate::choice! {
 }
 
 crate::choice! {
+    /// Which of several cursors stays when the others go (a caret key, Escape, a command for
+    /// one place): the owner's request of 2026-12-14, back to the last placed by default.
+    pub enum KeptCursor default Last {
+        /// the last placed
+        Last = "last",
+        /// the first placed
+        First = "first",
+    }
+}
+
+crate::choice! {
     /// How a new tab shows its note (Obsidian's "Default view for new tabs").
     pub enum NewTabMode default Editing {
         /// in the editing view the window has (Live Preview or Source)
@@ -398,6 +409,11 @@ pub struct Options {
     pub rtl: bool,
     /// Tab writes a tab character (else [`Options::indent_width`] spaces).
     pub indent_tabs: bool,
+    /// Which cursor stays when several go back to one.
+    pub kept_cursor: KeptCursor,
+    /// The caret keys without Shift move every cursor, as Obsidian's do; off (the default,
+    /// the owner's rule of 2026-11-13), they leave one cursor and move it.
+    pub move_all_cursors: bool,
     /// How many spaces a level of indent is, written or removed (1 to [`MAX_INDENT_WIDTH`]).
     pub indent_width: usize,
     /// File recovery: minutes between two snapshots of a note (0: at every save).
@@ -500,6 +516,8 @@ impl Default for Options {
             line_numbers: false,
             rtl: false,
             indent_tabs: true,
+            kept_cursor: KeptCursor::Last,
+            move_all_cursors: false,
             indent_width: DEFAULT_INDENT_WIDTH,
             snapshot_minutes: 5,
             snapshot_days: 7,

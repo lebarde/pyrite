@@ -6333,3 +6333,27 @@ msgstr "Tógann tábla atá níos leithne ná an líne inléite an spás a theas
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "ní cheadaíonn an córas do aip cláir a thosú: níl teirminéal ann anseo"
+
+msgid "Cursor Kept"
+msgstr "An cúrsóir a choinnítear"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Bogann na saigheada gach cúrsóir"
+
+msgid "Cursor kept"
+msgstr "An cúrsóir a choinnítear"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "As roinnt cúrsóirí, an ceann a fhanann nuair a imíonn na cinn eile: tar éis saighde, Esc nó ordú d'áit amháin"
+
+msgid "The last placed"
+msgstr "An ceann deireanach a cuireadh"
+
+msgid "The first placed"
+msgstr "An chéad cheann a cuireadh"
+
+msgid "Caret keys move all cursors"
+msgstr "Bogann na saigheada gach cúrsóir"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Bogann saighead, Home nó End gan Shift gach cúrsóir; as, imíonn na cinn eile agus bogann an ceann a coinníodh"

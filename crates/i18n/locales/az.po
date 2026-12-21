@@ -6295,3 +6295,27 @@ msgstr "Oxunaqlı sətirdən geniş cədvəl lazım olan yeri, panelin eninə q�
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "sistem tətbiqin proqramları başlatmasına icazə vermir: burada terminal yoxdur"
+
+msgid "Cursor Kept"
+msgstr "Saxlanılan kursor"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Oxlar bütün kursorları hərəkət etdirir"
+
+msgid "Cursor kept"
+msgstr "Saxlanılan kursor"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Bir neçə kursordan digərləri gedəndə qalanı: oxdan, Esc-dən və ya bir yer üçün əmrdən sonra"
+
+msgid "The last placed"
+msgstr "Sonuncu qoyulan"
+
+msgid "The first placed"
+msgstr "Birinci qoyulan"
+
+msgid "Caret keys move all cursors"
+msgstr "Oxlar bütün kursorları hərəkət etdirir"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Shift olmadan ox, Home və ya End hər kursoru hərəkət etdirir; söndürüləndə digərləri gedir və saxlanılan hərəkət edir"

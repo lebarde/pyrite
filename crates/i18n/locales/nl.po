@@ -6301,3 +6301,27 @@ msgstr "Een tabel die breder is dan de leesbare regel neemt de ruimte die hij no
 #: crates/engine/src/terminal.rs
 msgid "this system doesn't let an app start programs: no terminal here"
 msgstr "dit systeem laat een app geen programma's starten: hier is geen terminal"
+
+msgid "Cursor Kept"
+msgstr "Behouden cursor"
+
+msgid "Caret Keys Move All Cursors"
+msgstr "Pijltoetsen verplaatsen alle cursors"
+
+msgid "Cursor kept"
+msgstr "Behouden cursor"
+
+msgid "Of several cursors, the one that stays when the others go: after an arrow, Escape or a command for one place"
+msgstr "Van meerdere cursors degene die blijft als de andere verdwijnen: na een pijltoets, Esc of een opdracht voor één plek"
+
+msgid "The last placed"
+msgstr "De laatst geplaatste"
+
+msgid "The first placed"
+msgstr "De eerst geplaatste"
+
+msgid "Caret keys move all cursors"
+msgstr "Pijltoetsen verplaatsen alle cursors"
+
+msgid "An arrow, Home or End without Shift moves every cursor; off, the others go and the one kept moves"
+msgstr "Een pijltoets, Home of End zonder Shift verplaatst elke cursor; uit, de andere verdwijnen en de behouden cursor beweegt"

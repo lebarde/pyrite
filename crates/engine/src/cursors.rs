@@ -11,6 +11,7 @@
 use pyrite_model::{Document, Pos};
 use serde_json::Value;
 
+use crate::options::KeptCursor;
 use crate::{CmdResult, CommandSpec, Selection, Session};
 
 /// Most cursors in a note: each costs a full run of the command at each keystroke.
@@ -26,8 +27,9 @@ pub enum Cursors {
     /// It acts at each cursor, as one undo step.
     Each,
     /// It moves the caret: at each cursor while it extends their selections (its `extend`
-    /// parameter, Shift), else the main cursor only, the others going (owner's request,
-    /// 2026-11-13: moving the caret goes back to one cursor).
+    /// parameter, Shift) or when the setting says so ([`crate::options::Options::move_all_cursors`]),
+    /// else the main cursor only, the others going (owner's request, 2026-11-13: moving the
+    /// caret goes back to one cursor).
     EachWhenExtending,
     /// It manages them itself (adding a cursor).
     Keep,
@@ -125,19 +127,24 @@ pub fn all(s: &Session) -> Vec<Selection> {
     std::iter::once(s.tab.sel).chain(s.tab.others.iter().copied()).collect()
 }
 
-/// Whether a run of a [`Cursors::EachWhenExtending`] command acts at each cursor.
-pub(crate) fn extends(params: &Value) -> bool {
-    params.get("extend").and_then(Value::as_bool) == Some(true)
+/// Whether a run of a [`Cursors::EachWhenExtending`] command acts at each cursor: it extends
+/// the selections, or the caret keys move every cursor.
+pub(crate) fn at_each_when_moving(s: &Session, params: &Value) -> bool {
+    s.options.move_all_cursors || params.get("extend").and_then(Value::as_bool) == Some(true)
 }
 
-/// Add a cursor at `sel`; the main one stays the first placed (owner's request, 2026-11-13):
-/// the one left when the others go.
+/// Add a cursor at `sel`. The main one, the one left when the others go, is the one the
+/// setting keeps ([`KeptCursor`]): the new one (the last placed, by default: the owner's
+/// request of 2026-12-14), or still the first placed.
 pub(crate) fn add(s: &mut Session, sel: Selection) -> Result<(), crate::CmdError> {
     if s.tab.others.len().saturating_add(1) >= MAX_CURSORS {
         return Err(crate::CmdError::Failed(format!("at most {MAX_CURSORS} cursors")));
     }
-    s.tab.others.push(sel);
-    let cursors = all(s).into_iter().enumerate().map(|(i, sel)| Cursor { sel, main: i == 0 }).collect();
+    let last = s.options.kept_cursor == KeptCursor::Last;
+    let cursors = std::iter::once(Cursor { sel: s.tab.sel, main: !last })
+        .chain(s.tab.others.iter().map(|&sel| Cursor { sel, main: false }))
+        .chain(std::iter::once(Cursor { sel, main: last }))
+        .collect();
     settle(s, cursors);
     Ok(())
 }

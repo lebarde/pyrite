@@ -6396,3 +6396,12 @@ msgstr "Pyrite 內建的命令；{file} 中的同名命令已隱藏"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "助手會讀取你的筆記，並且只按你允許的方式修改。它讀取的內容會傳送到你在此指定的伺服器。"
+
+msgid "{name} (optional)"
+msgstr "{name}（選填）"
+
+msgid "(default)"
+msgstr "（預設）"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "開啟一個儲存庫，每則筆記都會在這裡變成一顆星，每個連結都會成為兩顆星之間的連線：一張關於你所知之事的活地圖，循著絲線漫遊其中。"

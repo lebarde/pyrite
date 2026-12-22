@@ -6423,3 +6423,12 @@ msgstr "На Pyrite; онаа во {file} е скриена"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Помошникот ги чита вашите белешки и ги менува само како што дозволувате. Што ќе прочита оди на серверот што ќе го наведете тука."
+
+msgid "{name} (optional)"
+msgstr "{name} (незадолжително)"
+
+msgid "(default)"
+msgstr "(стандардно)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Отворете трезор и секоја белешка тука станува ѕвезда, секоја врска линија меѓу две: жива карта на она што го знаете, низ која се шета следејќи ги нејзините нишки."

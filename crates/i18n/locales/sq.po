@@ -6422,3 +6422,12 @@ msgstr "I Pyrite; ai në {file} është i fshehur"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asistenti lexon shënimet tuaja dhe i ndryshon vetëm siç ia lejoni. Ajo që lexon shkon te serveri që emërtoni këtu."
+
+msgid "{name} (optional)"
+msgstr "{name} (opsionale)"
+
+msgid "(default)"
+msgstr "(parazgjedhje)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Hapni një kasafortë dhe çdo shënim bëhet këtu një yll, çdo lidhje një vijë mes dy prej tyre: një hartë e gjallë e asaj që dini, për të shëtitur duke ndjekur fijet e saj."

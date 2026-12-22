@@ -6464,3 +6464,12 @@ msgstr "Un Pyrite; mae'r un yn {file} wedi'i guddio"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Mae'r cynorthwyydd yn darllen eich nodiadau ac yn eu newid dim ond fel y caniatewch. Mae'r hyn mae'n ei ddarllen yn mynd i'r gweinydd a enwch yma."
+
+msgid "{name} (optional)"
+msgstr "{name} (dewisol)"
+
+msgid "(default)"
+msgstr "(rhagosodedig)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Agorwch goffr a daw pob nodyn yn seren yma, pob dolen yn llinell rhwng dwy ohonynt: map byw o’r hyn a wyddoch, i grwydro drwyddo gan ddilyn ei edefynnau."

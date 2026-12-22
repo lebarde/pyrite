@@ -6423,3 +6423,12 @@ msgstr "A Pyrite sajátja; a(z) {file} fájlban lévő rejtve van"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Az asszisztens olvassa a jegyzeteidet, és csak úgy módosítja őket, ahogy engeded. Amit olvas, az itt megadott kiszolgálóra kerül."
+
+msgid "{name} (optional)"
+msgstr "{name} (nem kötelező)"
+
+msgid "(default)"
+msgstr "(alapértelmezett)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Nyiss meg egy széfet, és minden jegyzet csillag lesz itt, minden hivatkozás vonal kettő között: élő térkép arról, amit tudsz, amelyet a szálait követve járhatsz be."

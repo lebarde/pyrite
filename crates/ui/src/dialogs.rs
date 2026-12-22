@@ -50,6 +50,26 @@ impl Rename {
         }
     }
 }
+/// The Rename dialog's field: it takes the keyboard when it opens, the name selected whole. A
+/// character a name can't hold never enters it.
+fn new_name_field(ui: &mut egui::Ui, r: &mut Rename) {
+    use egui::text::{CCursor, CCursorRange};
+    let field = crate::mirror::field(egui::TextEdit::singleline(&mut r.new_name)).desired_width(300.0).show(ui);
+    if field.response.changed()
+        && let Some(c) = pyrite_engine::model::forbidden_name_char(&r.new_name)
+    {
+        r.new_name.retain(|c| !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control());
+        r.error = Some(fill(tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."), &[("c", &c)]));
+    }
+    if !std::mem::replace(&mut r.focused, true) {
+        field.response.request_focus();
+        let mut state = field.state;
+        let end = CCursor::new(r.new_name.chars().count());
+        state.cursor.set_char_range(Some(CCursorRange::two(CCursor::new(0), end)));
+        state.store(ui.ctx(), field.response.id);
+    }
+}
+
 /// The Local History window's state: the note, its snapshots (id, time, size), the one
 /// chosen and its text.
 pub(crate) struct History {
@@ -306,40 +326,19 @@ impl App {
             .anchor(Align2::CENTER_TOP, [0.0, 80.0])
             .show(ctx, |ui| {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
-                    egui::Grid::new("rename").num_columns(2).spacing([12.0, 8.0]).show(ui, |ui| {
-                        ui.label(tr("Current name"));
-                        let mut current = r.name.clone();
-                        ui.add_enabled(
-                            false,
-                            crate::mirror::field(egui::TextEdit::singleline(&mut current)).desired_width(300.0),
-                        );
-                        ui.end_row();
-                        ui.label(tr("New name"));
-                        let out = crate::mirror::field(egui::TextEdit::singleline(&mut r.new_name))
-                            .desired_width(300.0)
-                            .show(ui);
-                        // A character a name can't hold never enters the field.
-                        if out.response.changed()
-                            && let Some(c) = pyrite_engine::model::forbidden_name_char(&r.new_name)
-                        {
-                            r.new_name.retain(|c| {
-                                !pyrite_engine::model::FORBIDDEN_NAME_CHARS.contains(&c) && !c.is_control()
-                            });
-                            r.error =
-                                Some(fill(tr("A name can't contain {c} (nor / \\ : * ? \" < > |)."), &[("c", &c)]));
+                    let (now, new) = (tr("Current name"), tr("New name"));
+                    let rows = crate::pairs::Pairs::of(ui, [now, new], 200.0);
+                    let label = |text: &'static str| {
+                        move |ui: &mut egui::Ui| {
+                            ui.label(text);
                         }
-                        if !r.focused {
-                            r.focused = true;
-                            out.response.request_focus();
-                            let mut state = out.state;
-                            let end = egui::text::CCursor::new(r.new_name.chars().count());
-                            state
-                                .cursor
-                                .set_char_range(Some(egui::text::CCursorRange::two(egui::text::CCursor::new(0), end)));
-                            state.store(ui.ctx(), out.response.id);
-                        }
-                        ui.end_row();
+                    };
+                    let mut current = r.name.clone();
+                    rows.row(ui, label(now), |ui| {
+                        let field = crate::mirror::field(egui::TextEdit::singleline(&mut current));
+                        ui.add_enabled(false, field.desired_width(300.0));
                     });
+                    rows.row(ui, label(new), |ui| new_name_field(ui, &mut r));
                     if let Some(e) = &r.error {
                         ui.colored_label(ui.visuals().error_fg_color, e);
                     }

@@ -6425,3 +6425,12 @@ msgstr "Pyriten oma; tiedoston {file} komento on piilossa"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Avustaja lukee muistiinpanosi ja muuttaa niitä vain niin kuin sallit. Sen lukema menee tässä nimeämällesi palvelimelle."
+
+msgid "{name} (optional)"
+msgstr "{name} (valinnainen)"
+
+msgid "(default)"
+msgstr "(oletus)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Avaa holvi, niin jokaisesta muistiinpanosta tulee täällä tähti ja jokaisesta linkistä viiva kahden välille: elävä kartta siitä, mitä tiedät, kuljettavaksi sen lankoja seuraten."

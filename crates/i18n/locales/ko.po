@@ -6397,3 +6397,12 @@ msgstr "Pyrite의 명령입니다. {file}에 있는 명령은 숨겨집니다"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "어시스턴트는 노트를 읽고, 허용한 대로만 변경합니다. 읽은 내용은 여기에서 지정한 서버로 전송됩니다."
+
+msgid "{name} (optional)"
+msgstr "{name}(선택 사항)"
+
+msgid "(default)"
+msgstr "(기본)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "보관함을 열면 모든 노트가 여기서 별이 되고, 모든 링크가 두 별을 잇는 선이 됩니다. 실을 따라 거닐 수 있는, 당신이 아는 것의 살아 있는 지도입니다."

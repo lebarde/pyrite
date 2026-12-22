@@ -6419,3 +6419,12 @@ msgstr "Pyrite'ın komutu; {file} içindeki gizli"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asistan notlarınızı okur ve yalnızca izin verdiğiniz gibi değiştirir. Okudukları burada belirttiğiniz sunucuya gider."
+
+msgid "{name} (optional)"
+msgstr "{name} (isteğe bağlı)"
+
+msgid "(default)"
+msgstr "(varsayılan)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Bir kasa açın; her not burada bir yıldıza, her bağlantı ikisi arasında bir çizgiye dönüşür: bildiklerinizin, ipliklerini izleyerek dolaşacağınız canlı bir haritası."

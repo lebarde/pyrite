@@ -6406,3 +6406,12 @@ msgstr "Lệnh của Pyrite; lệnh trong {file} bị ẩn"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Trợ lý đọc ghi chú của bạn và chỉ thay đổi chúng theo mức bạn cho phép. Nội dung nó đọc được gửi tới máy chủ bạn nêu ở đây."
+
+msgid "{name} (optional)"
+msgstr "{name} (không bắt buộc)"
+
+msgid "(default)"
+msgstr "(mặc định)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Mở một kho và mỗi ghi chú sẽ thành một ngôi sao ở đây, mỗi liên kết là một đường nối hai ngôi sao: tấm bản đồ sống động về những gì bạn biết, để dạo bước theo từng sợi dây của nó."

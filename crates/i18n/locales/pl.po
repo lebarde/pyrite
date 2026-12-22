@@ -6430,3 +6430,12 @@ msgstr "Polecenie Pyrite; to z {file} jest ukryte"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asystent czyta twoje notatki i zmienia je tylko tak, jak pozwolisz. To, co czyta, trafia na serwer podany tutaj."
+
+msgid "{name} (optional)"
+msgstr "{name} (opcjonalne)"
+
+msgid "(default)"
+msgstr "(domyślne)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Otwórz sejf, a każda notatka stanie się tu gwiazdą, każdy link linią między dwiema z nich: żywa mapa tego, co wiesz, po której można wędrować, idąc za jej nićmi."

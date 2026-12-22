@@ -6522,3 +6522,12 @@ msgstr "Quello di Pyrite; quello in {file} è nascosto"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "L'assistente legge le tue note e le modifica solo come gli permetti. Ciò che legge va al server che indichi qui."
+
+msgid "{name} (optional)"
+msgstr "{name} (facoltativo)"
+
+msgid "(default)"
+msgstr "(predefinito)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Apri una cassaforte e ogni nota diventa qui una stella, ogni collegamento una linea tra due di esse: una mappa viva di ciò che sai, da percorrere seguendone i fili."

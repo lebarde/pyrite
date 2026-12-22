@@ -6419,3 +6419,12 @@ msgstr "Pyrite-ის ბრძანება; {file}-ში არსებუ
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "ასისტენტი კითხულობს თქვენს ჩანაწერებს და ცვლის მათ მხოლოდ თქვენი ნებართვით. წაკითხული იგზავნება აქ მითითებულ სერვერზე."
+
+msgid "{name} (optional)"
+msgstr "{name} (არასავალდებულო)"
+
+msgid "(default)"
+msgstr "(ნაგულისხმევი)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "გახსენით საცავი და აქ ყოველი ჩანაწერი ვარსკვლავად იქცევა, ყოველი ბმული კი ორს შორის ხაზად: თქვენი ცოდნის ცოცხალი რუკა, რომელზეც მისი ძაფების მიყოლებით იხეტიალებთ."

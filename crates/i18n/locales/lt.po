@@ -6432,3 +6432,12 @@ msgstr "„Pyrite“ komanda; esanti {file} paslėpta"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asistentas skaito jūsų užrašus ir keičia juos tik taip, kaip leidžiate. Tai, ką jis skaito, siunčiama čia nurodytam serveriui."
+
+msgid "{name} (optional)"
+msgstr "{name} (neprivaloma)"
+
+msgid "(default)"
+msgstr "(numatytoji)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Atverkite saugyklą, ir kiekvienas užrašas čia taps žvaigžde, kiekviena nuoroda – linija tarp dviejų: gyvas to, ką žinote, žemėlapis, po kurį galima klajoti sekant jo gijomis."

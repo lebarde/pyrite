@@ -6424,3 +6424,12 @@ msgstr "Pyriterena; {file} fitxategikoa ezkutatuta dago"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Laguntzaileak zure oharrak irakurtzen ditu, eta zuk baimendu bezala bakarrik aldatzen ditu. Irakurtzen duena hemen adierazitako zerbitzarira doa."
+
+msgid "{name} (optional)"
+msgstr "{name} (aukerakoa)"
+
+msgid "(default)"
+msgstr "(lehenetsia)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Ireki kutxa gotor bat, eta ohar bakoitza izar bihurtzen da hemen, esteka bakoitza biren arteko lerro: dakizunaren mapa bizia, bere hariei jarraituz ibiltzeko."

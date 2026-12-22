@@ -6424,3 +6424,12 @@ msgstr "La de Pyrite; la de {file} queda amagada"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "L'assistent llegeix les teves notes i només les canvia com li permetis. El que llegeix va al servidor que indiquis aquí."
+
+msgid "{name} (optional)"
+msgstr "{name} (opcional)"
+
+msgid "(default)"
+msgstr "(per defecte)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Obre una caixa forta i cada nota esdevé aquí una estrella, cada enllaç una línia entre dues: un mapa viu del que saps, per passejar-hi seguint-ne els fils."

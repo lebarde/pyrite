@@ -6422,3 +6422,12 @@ msgstr "Skipun Pyrite; sú í {file} er falin"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Aðstoðarmaðurinn les minnispunktana þína og breytir þeim aðeins eins og þú leyfir. Það sem hann les fer til þjónsins sem þú tilgreinir hér."
+
+msgid "{name} (optional)"
+msgstr "{name} (valfrjálst)"
+
+msgid "(default)"
+msgstr "(sjálfgefið)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Opnaðu hvelfingu og hver minnispunktur verður stjarna hér, hver tengill lína milli tveggja þeirra: lifandi kort af því sem þú veist, til að reika um með því að fylgja þráðum þess."

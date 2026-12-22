@@ -6430,3 +6430,12 @@ msgstr "Príkaz Pyrite; ten v {file} je skrytý"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asistent číta vaše poznámky a mení ich len tak, ako mu dovolíte. Čo prečíta, ide na server, ktorý tu uvediete."
+
+msgid "{name} (optional)"
+msgstr "{name} (nepovinné)"
+
+msgid "(default)"
+msgstr "(predvolené)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Otvorte trezor a každá poznámka sa tu stane hviezdou, každý odkaz čiarou medzi dvoma z nich: živá mapa toho, čo viete, po ktorej sa dá túlať po jej vláknach."

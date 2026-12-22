@@ -6456,3 +6456,12 @@ msgstr "Ordú Pyrite; tá an ceann in {file} i bhfolach"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Léann an cúntóir do nótaí agus ní athraíonn sé iad ach mar a cheadaíonn tú. Téann a léann sé chuig an bhfreastalaí a ainmníonn tú anseo."
+
+msgid "{name} (optional)"
+msgstr "{name} (roghnach)"
+
+msgid "(default)"
+msgstr "(réamhshocrú)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Oscail cruinneachán agus déantar réalta de gach nóta anseo, agus líne idir dhá cheann de gach nasc: léarscáil bheo dá bhfuil ar eolas agat, le siúl tríthi ag leanúint a snáitheanna."

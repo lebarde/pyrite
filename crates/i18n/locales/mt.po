@@ -6445,3 +6445,12 @@ msgstr "Ta' Pyrite; dak f'{file} huwa moħbi"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "L-assistent jaqra n-noti tiegħek u jibdilhom biss kif tħallih. Dak li jaqra jmur fis-server li ssemmi hawn."
+
+msgid "{name} (optional)"
+msgstr "{name} (mhux obbligatorju)"
+
+msgid "(default)"
+msgstr "(default)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Iftaħ kaxxaforti u kull nota ssir stilla hawn, kull ħolqa linja bejn tnejn minnhom: mappa ħajja ta’ dak li taf, biex timxi fiha billi ssegwi l-ħjut tagħha."

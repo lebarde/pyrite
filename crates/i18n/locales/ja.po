@@ -6398,3 +6398,12 @@ msgstr "Pyrite のコマンドです。{file} の同名のコマンドは隠れ�
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "アシスタントはノートを読み、許可した範囲でのみ変更します。読んだ内容は、ここで指定したサーバーに送られます。"
+
+msgid "{name} (optional)"
+msgstr "{name}（任意）"
+
+msgid "(default)"
+msgstr "（既定）"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "保管庫を開くと、ノートはここで星になり、リンクは星と星を結ぶ線になります。あなたが知っていることの生きた地図を、糸をたどりながら歩けます。"

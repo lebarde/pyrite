@@ -12,6 +12,7 @@ use serde_json::{Value, json};
 
 use crate::dock::{Mode, modes};
 use crate::look::{Look, color};
+use crate::pairs::Pairs;
 use crate::{App, icons, look, params};
 
 /// Rows Page Up / Page Down move in the command palette.
@@ -989,70 +990,39 @@ impl App {
         let faint = self.look.style(&[Node::new("palette"), Node::new("item"), Node::with("span", &["location"])]);
         let mut run = enter;
         self.palette_frame(ctx, pal.docked, "palette-params", |app, ui| {
-            // The fields take what their names leave them.
-            let field = (ui.available_width() - PARAM_NAMES).clamp(80.0, PARAM_FIELD);
             ui.label(egui::RichText::new(label).strong());
             let faint_text =
                 |t: &str| egui::RichText::new(t.to_string()).font(app.look.font(&faint)).color(color(faint.color));
             if form.is_empty() {
                 ui.label(faint_text(&doc));
             }
-            egui::Grid::new("params").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
-                for (i, f) in form.iter_mut().enumerate() {
-                    let name = params::label(&f.name);
-                    ui.label(if f.required { name } else { format!("{name} (optional)") });
-                    ui.with_layout(crate::mirror::column(), |ui| {
-                        ui.set_max_width(field);
-                        let resp = match &f.kind {
-                            params::Kind::Bool => {
-                                let mut on = f.value == "true";
-                                let r = ui.checkbox(&mut on, "");
-                                if r.changed() {
-                                    f.value = on.to_string();
-                                }
-                                r
+            let names: Vec<String> = form.iter().map(param_name).collect();
+            let rows = Pairs::of(ui, names.iter().map(String::as_str), PARAM_NAMES);
+            // The fields take what their names leave them.
+            let width = rows.left(ui).clamp(80.0, PARAM_FIELD);
+            for (i, (f, name)) in form.iter_mut().zip(&names).enumerate() {
+                let resp = rows.row(
+                    ui,
+                    |ui| {
+                        ui.label(name);
+                    },
+                    |ui| {
+                        let column = |ui: &mut egui::Ui| {
+                            let resp = param_field(ui, f, i, width);
+                            if !f.note.is_empty() {
+                                ui.label(faint_text(&f.note));
                             }
-                            params::Kind::Choice(options) => {
-                                let shown = if f.value.is_empty() { "(default)".to_string() } else { f.value.clone() };
-                                egui::ComboBox::from_id_salt(("param", i))
-                                    .selected_text(shown)
-                                    .show_ui(ui, |ui| {
-                                        if !f.required {
-                                            ui.selectable_value(&mut f.value, String::new(), "(default)");
-                                        }
-                                        for o in options {
-                                            ui.selectable_value(&mut f.value, o.clone(), o.as_str());
-                                        }
-                                    })
-                                    .response
-                            }
-                            params::Kind::Text
-                            | params::Kind::Path
-                            | params::Kind::Integer
-                            | params::Kind::Number
-                            | params::Kind::Json => {
-                                let mono = matches!(f.kind, params::Kind::Json | params::Kind::Path);
-                                let mut edit = crate::mirror::field(egui::TextEdit::singleline(&mut f.value))
-                                    .desired_width(field)
-                                    .hint_text(f.default.as_str());
-                                if mono {
-                                    edit = edit.font(FontId::monospace(13.0));
-                                }
-                                ui.add(edit)
-                            }
+                            resp
                         };
-                        // The first field takes the keyboard when the form opens.
-                        if i == 0 && !pal.form_focused {
-                            resp.request_focus();
-                            pal.form_focused = true;
-                        }
-                        if !f.note.is_empty() {
-                            ui.label(faint_text(&f.note));
-                        }
-                    });
-                    ui.end_row();
+                        ui.allocate_ui_with_layout(egui::vec2(width, 0.0), crate::mirror::column(), column).inner
+                    },
+                );
+                // The first field takes the keyboard when the form opens.
+                if i == 0 && !pal.form_focused {
+                    resp.request_focus();
+                    pal.form_focused = true;
                 }
-            });
+            }
             if let Some(err) = &pal.error {
                 ui.colored_label(ui.visuals().error_fg_color, err);
             }
@@ -1083,6 +1053,45 @@ impl App {
                 pal.error = Some(e.to_string());
                 true
             }
+        }
+    }
+}
+
+/// A parameter's name in a command's form, and that it may be left out.
+fn param_name(f: &params::Field) -> String {
+    let name = params::label(&f.name);
+    if f.required { name } else { fill(tr("{name} (optional)"), &[("name", &name)]) }
+}
+
+/// The `i`-th field of a command's form, by its kind, `width` wide.
+fn param_field(ui: &mut egui::Ui, f: &mut params::Field, i: usize, width: f32) -> egui::Response {
+    match &f.kind {
+        params::Kind::Bool => {
+            let mut on = f.value == "true";
+            let r = ui.checkbox(&mut on, "");
+            if r.changed() {
+                f.value = on.to_string();
+            }
+            r
+        }
+        params::Kind::Choice(options) => {
+            let shown = if f.value.is_empty() { tr("(default)") } else { f.value.as_str() }.to_string();
+            let list = egui::ComboBox::from_id_salt(("param", i)).selected_text(shown);
+            list.show_ui(ui, |ui| {
+                if !f.required {
+                    ui.selectable_value(&mut f.value, String::new(), tr("(default)"));
+                }
+                for o in options {
+                    ui.selectable_value(&mut f.value, o.clone(), o.as_str());
+                }
+            })
+            .response
+        }
+        kind => {
+            let mono = matches!(kind, params::Kind::Json | params::Kind::Path);
+            let edit = egui::TextEdit::singleline(&mut f.value).desired_width(width).hint_text(f.default.as_str());
+            let edit = crate::mirror::field(edit);
+            ui.add(if mono { edit.font(FontId::monospace(13.0)) } else { edit })
         }
     }
 }

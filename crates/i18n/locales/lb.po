@@ -6427,3 +6427,12 @@ msgstr "Dee vu Pyrite; deen an {file} ass verstoppt"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Den Assistent liest Är Notizen an ännert se nëmme sou, wéi Dir et erlaabt. Wat e liest, geet un de Server, deen Dir hei uginn."
+
+msgid "{name} (optional)"
+msgstr "{name} (fakultativ)"
+
+msgid "(default)"
+msgstr "(Standard)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Maacht en Tresor op, an all Notiz gëtt hei e Stär, all Link eng Linn tëscht zwee dovun: eng lieweg Kaart vun deem, wat Dir wësst, fir duerch ze wanderen an hire Fiedem nozegoen."

@@ -6417,3 +6417,12 @@ msgstr "Pyrites egen; den i {file} er skjult"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Assistenten leser notatene dine og endrer dem bare slik du tillater. Det den leser går til tjeneren du oppgir her."
+
+msgid "{name} (optional)"
+msgstr "{name} (valgfritt)"
+
+msgid "(default)"
+msgstr "(standard)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Åpne et hvelv, og hvert notat blir en stjerne her, hver lenke en linje mellom to av dem: et levende kart over det du vet, til å vandre i ved å følge trådene."

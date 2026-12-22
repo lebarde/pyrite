@@ -6417,3 +6417,12 @@ msgstr "הפקודה של Pyrite; זו שב-{file} מוסתרת"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "העוזר קורא את ההערות שלך, ומשנה אותן רק כפי שתרשה. מה שהוא קורא נשלח לשרת שתציין כאן."
+
+msgid "{name} (optional)"
+msgstr "{name} (לא חובה)"
+
+msgid "(default)"
+msgstr "(ברירת מחדל)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "פתחו כספת וכל פתק יהפוך כאן לכוכב, כל קישור לקו בין שניים מהם: מפה חיה של מה שאתם יודעים, לשוטט בה בעקבות חוטיה."

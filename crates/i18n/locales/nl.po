@@ -6424,3 +6424,12 @@ msgstr "Die van Pyrite; die in {file} is verborgen"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "De assistent leest je notities en wijzigt ze alleen zoals jij toestaat. Wat hij leest gaat naar de server die je hier opgeeft."
+
+msgid "{name} (optional)"
+msgstr "{name} (optioneel)"
+
+msgid "(default)"
+msgstr "(standaard)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Open een kluis en elke notitie wordt hier een ster, elke koppeling een lijn tussen twee ervan: een levende kaart van wat je weet, om doorheen te dwalen langs haar draden."

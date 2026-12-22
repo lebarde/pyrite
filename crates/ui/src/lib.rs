@@ -81,6 +81,7 @@ mod dock;
 mod frame;
 mod hotkeys;
 pub mod keys;
+mod pairs;
 mod palette;
 mod panes;
 mod preview;

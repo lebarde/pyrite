@@ -6427,3 +6427,12 @@ msgstr "Sa Pyrite ito; nakatago ang nasa {file}"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Binabasa ng assistant ang iyong mga tala at binabago lamang ang mga ito ayon sa pahintulot mo. Ang binabasa nito ay ipinapadala sa server na papangalanan mo rito."
+
+msgid "{name} (optional)"
+msgstr "{name} (opsyonal)"
+
+msgid "(default)"
+msgstr "(default)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Magbukas ng vault at bawat tala ay magiging bituin dito, bawat link ay linya sa pagitan ng dalawa: isang buhay na mapa ng iyong nalalaman, na malilibot sa pagsunod sa mga hibla nito."

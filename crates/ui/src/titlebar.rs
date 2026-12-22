@@ -527,22 +527,24 @@ impl App {
                 crate::mirror::from_right(ui, crate::mirror::window(), |ui| {
                     ui.strong(shown_version(&help));
                     ui.add_space(4.0);
-                    egui::Grid::new("help-commands").num_columns(2).spacing([16.0, 4.0]).show(ui, |ui| {
-                        for c in at(&help, "commands").as_array().into_iter().flatten() {
-                            let (Some(id), Some(label)) = (at(c, "id").as_str(), at(c, "label").as_str()) else {
-                                continue;
-                            };
-                            if ui.link(tr(label)).clicked() {
+                    let commands: Vec<(&str, &str, String)> = at(&help, "commands")
+                        .as_array()
+                        .into_iter()
+                        .flatten()
+                        .filter_map(|c| {
+                            let keys = crate::bars::key_label(at(c, "shortcut").as_str().unwrap_or(""));
+                            Some((at(c, "id").as_str()?, tr(at(c, "label").as_str()?), keys))
+                        })
+                        .collect();
+                    let rows = crate::pairs::Pairs::of(ui, commands.iter().map(|(_, label, _)| *label), 400.0);
+                    for (id, label, keys) in commands {
+                        let link = |ui: &mut egui::Ui| {
+                            if ui.link(label).clicked() {
                                 run = self.session.registry().get(id).map(|s| s.id);
                             }
-                            ui.label(
-                                egui::RichText::new(crate::bars::key_label(at(c, "shortcut").as_str().unwrap_or("")))
-                                    .weak()
-                                    .monospace(),
-                            );
-                            ui.end_row();
-                        }
-                    });
+                        };
+                        rows.row(ui, link, |ui| ui.label(egui::RichText::new(keys).weak().monospace()));
+                    }
                     ui.add_space(4.0);
                     ui.label(tr(at(&help, "more").as_str().unwrap_or("")));
                     if ui.button(tr("Close")).clicked() {

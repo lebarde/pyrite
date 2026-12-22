@@ -6524,3 +6524,12 @@ msgstr "Celle de Pyrite ; celle de {file} est masquée"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "L’assistant lit vos notes, et ne les modifie que comme vous l’y autorisez. Ce qu’il lit part vers le serveur que vous indiquez ici."
+
+msgid "{name} (optional)"
+msgstr "{name} (facultatif)"
+
+msgid "(default)"
+msgstr "(par défaut)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Ouvrez un coffre : chaque note devient ici une étoile, chaque lien un trait entre deux d’entre elles. Une carte vivante de ce que vous savez, où se promener en suivant ses fils."

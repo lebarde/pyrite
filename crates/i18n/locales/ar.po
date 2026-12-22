@@ -6450,3 +6450,12 @@ msgstr "أمر Pyrite؛ والذي في {file} مخفي"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "يقرأ المساعد ملاحظاتك، ولا يغيّرها إلا كما تسمح له. ما يقرؤه يُرسل إلى الخادم الذي تحدده هنا."
+
+msgid "{name} (optional)"
+msgstr "{name} (اختياري)"
+
+msgid "(default)"
+msgstr "(افتراضي)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "افتح خزنة لتصبح كل ملاحظة نجمة هنا، وكل رابط خطًا بين نجمتين: خريطة حية لما تعرفه، تتجول فيها باتباع خيوطها."

@@ -6428,3 +6428,12 @@ msgstr "Του Pyrite· αυτή στο {file} είναι κρυμμένη"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και τις αλλάζει μόνο όπως του επιτρέπετε. Ό,τι διαβάζει πηγαίνει στον διακομιστή που ορίζετε εδώ."
+
+msgid "{name} (optional)"
+msgstr "{name} (προαιρετικό)"
+
+msgid "(default)"
+msgstr "(προεπιλογή)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Ανοίξτε ένα θησαυροφυλάκιο και κάθε σημείωση γίνεται εδώ ένα αστέρι, κάθε σύνδεσμος μια γραμμή ανάμεσα σε δύο: ένας ζωντανός χάρτης όσων γνωρίζετε, για να περιπλανηθείτε ακολουθώντας τα νήματά του."

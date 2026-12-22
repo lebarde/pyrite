@@ -6420,3 +6420,12 @@ msgstr "Pyrite командасы; {file} ішіндегісі жасырылғ�
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Көмекші жазбаларыңызды оқиды және оларды тек сіз рұқсат еткендей өзгертеді. Оқығаны осында көрсеткен серверге барады."
+
+msgid "{name} (optional)"
+msgstr "{name} (міндетті емес)"
+
+msgid "(default)"
+msgstr "(әдепкі)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Қойманы ашыңыз: әр жазба мұнда жұлдызға, әр сілтеме екі жұлдыздың арасындағы сызыққа айналады. Білетініңіздің тірі картасы, жіптерін қуалап аралауға арналған."

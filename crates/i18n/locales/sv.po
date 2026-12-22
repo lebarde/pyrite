@@ -6422,3 +6422,12 @@ msgstr "Pyrites egen; den i {file} är dold"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Assistenten läser dina anteckningar och ändrar dem bara som du tillåter. Det den läser går till servern du anger här."
+
+msgid "{name} (optional)"
+msgstr "{name} (valfritt)"
+
+msgid "(default)"
+msgstr "(standard)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Öppna ett valv så blir varje anteckning en stjärna här, varje länk en linje mellan två av dem: en levande karta över det du vet, att vandra i genom att följa dess trådar."

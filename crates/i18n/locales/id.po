@@ -6410,3 +6410,12 @@ msgstr "Milik Pyrite; yang ada di {file} disembunyikan"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Asisten membaca catatan Anda dan hanya mengubahnya sesuai izin Anda. Yang dibacanya dikirim ke server yang Anda sebutkan di sini."
+
+msgid "{name} (optional)"
+msgstr "{name} (opsional)"
+
+msgid "(default)"
+msgstr "(bawaan)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Buka sebuah brankas dan setiap catatan menjadi bintang di sini, setiap tautan menjadi garis di antara dua bintang: peta hidup dari yang Anda ketahui, untuk dijelajahi dengan mengikuti benang-benangnya."

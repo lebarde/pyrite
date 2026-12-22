@@ -6418,3 +6418,12 @@ msgstr "Pyrite'i oma; failis {file} olev on peidetud"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Assistent loeb su märkmeid ja muudab neid ainult nii, nagu lubad. Loetu läheb siin nimetatud serverisse."
+
+msgid "{name} (optional)"
+msgstr "{name} (valikuline)"
+
+msgid "(default)"
+msgstr "(vaikimisi)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Ava hoidla ja igast märkmest saab siin täht, igast lingist joon kahe tähe vahel: elav kaart sellest, mida sa tead, kus rännata selle niite pidi."

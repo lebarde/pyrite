@@ -6431,3 +6431,12 @@ msgstr "Pyrite-ова; она у {file} је скривена"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Помоћник чита ваше белешке и мења их само како му дозволите. Шта прочита иде на сервер који овде наведете."
+
+msgid "{name} (optional)"
+msgstr "{name} (необавезно)"
+
+msgid "(default)"
+msgstr "(подразумевано)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Отворите трезор и свака белешка овде постаје звезда, а свака веза линија између две: жива мапа онога што знате, којом лутате пратећи њене нити."

@@ -6432,3 +6432,12 @@ msgstr "Команда Pyrite; та, что в {file}, скрыта"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Ассистент читает ваши заметки и меняет их только так, как вы разрешаете. Прочитанное отправляется на указанный здесь сервер."
+
+msgid "{name} (optional)"
+msgstr "{name} (необязательно)"
+
+msgid "(default)"
+msgstr "(по умолчанию)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Откройте хранилище, и каждая заметка станет здесь звездой, а каждая ссылка — линией между двумя из них: живая карта того, что вы знаете, по которой можно бродить, следуя её нитям."

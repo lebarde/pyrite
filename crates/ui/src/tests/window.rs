@@ -805,89 +805,94 @@ fn a_tab_goes_to_a_window_of_its_own() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// Walks a window on `s` through its settings, menus, panels, views and forms, in the language
+/// set: `see` looks at each frame it stops at.
+fn tour(s: Session, see: &mut dyn FnMut(&Harness<'static, App>)) {
+    use pyrite_i18n::tr;
+    fn run(h: &mut Harness<'static, App>, id: &str, params: serde_json::Value) {
+        h.state_mut().run(id, params);
+        // (Steps, not a run: a graph moves while it settles.)
+        h.run_steps(3);
+    }
+    let mut h = harness(s);
+    h.run_steps(3);
+    see(&h);
+    // The settings, each section.
+    run(&mut h, "workspace.openSettings", json!({}));
+    let sections =
+        pyrite_engine::cmd::settings::describe(&h.state().session)["sections"].as_array().map_or(0, Vec::len);
+    for i in 0..sections {
+        h.state_mut().settings.as_mut().unwrap().section = i;
+        h.run_steps(3);
+        see(&h);
+    }
+    h.state_mut().settings = None;
+    // The commands, nothing typed, then a word, then a command's form.
+    run(&mut h, "workspace.commandPalette", json!({}));
+    see(&h);
+    h.event(egui::Event::Text("lien".into()));
+    h.run_steps(3);
+    see(&h);
+    h.key_press(Key::Escape);
+    h.run_steps(3);
+    let form = h.state_mut().form("search.global", "{}");
+    h.state_mut().palette = Some(Palette { params: Some(("search.global", form)), ..Palette::default() });
+    h.run_steps(3);
+    see(&h);
+    h.state_mut().palette = None;
+    // The editor's menu and its submenus.
+    run(&mut h, "editor.contextMenu", json!({}));
+    for sub in ["Format", "Paragraph", "Insert"] {
+        h.get_by_label(tr(sub)).hover();
+        h.run_steps(3);
+        see(&h);
+    }
+    h.key_press(Key::Escape);
+    h.run_steps(3);
+    // The panels, each.
+    for panel in
+        ["Backlinks", "Outgoing", "Outline", "Properties", "Footnotes", "LocalGraph", "Tags", "Bookmarks", "Files"]
+    {
+        run(&mut h, &format!("workspace.show{panel}"), json!({}));
+        see(&h);
+    }
+    run(&mut h, "workspace.showSearch", json!({"query": "alpha"}));
+    see(&h);
+    // The help, the graph.
+    run(&mut h, "workspace.openHelp", json!({}));
+    see(&h);
+    h.key_press(Key::Escape);
+    run(&mut h, "graph.open", json!({}));
+    see(&h);
+    // A base and its menus.
+    if h.state().session.vault_root.is_none() {
+        return;
+    }
+    run(&mut h, "bases.new", json!({"name": "Livres"}));
+    see(&h);
+    for menu in ["Sort", "Properties", "Group By", "Filter"] {
+        h.get_by_label(tr(menu)).click();
+        h.run_steps(3);
+        see(&h);
+        h.key_press(Key::Escape);
+        h.run_steps(3);
+    }
+}
+
 /// The window in French asks `tr` for no text the catalog lacks: the settings (every section),
 /// the commands, the editor's menu and its submenus, every panel, the help, the graph, a base
-/// and its menus. The gate sees only
-/// the texts written as `tr("…")`; this sees those given as lists and descriptions.
+/// and its menus. The gate sees only the texts written as `tr("…")`; this sees those given as
+/// lists and descriptions.
 #[test]
 fn the_window_in_french_lacks_no_translation() {
-    use pyrite_i18n::{Lang, tr};
+    use pyrite_i18n::Lang;
     pyrite_i18n::set_language(Lang::Fr);
     pyrite_i18n::record_misses();
     let (dir, mut s) = vault("french");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     s.run("select.all", &json!({})).unwrap();
-    let mut h = harness(s);
-    h.run();
-    // The settings, each section.
-    h.state_mut().run("workspace.openSettings", json!({}));
-    h.run();
-    let sections =
-        pyrite_engine::cmd::settings::describe(&h.state().session)["sections"].as_array().map_or(0, Vec::len);
-    for i in 0..sections {
-        h.state_mut().settings.as_mut().unwrap().section = i;
-        h.run();
-    }
-    h.state_mut().settings = None;
-    h.run();
-    // The commands, nothing typed, then a word.
-    h.state_mut().run("workspace.commandPalette", json!({}));
-    h.run();
-    h.event(egui::Event::Text("lien".into()));
-    h.run();
-    h.key_press(Key::Escape);
-    h.run();
-    // The editor's menu and its submenus.
-    h.state_mut().run("editor.contextMenu", json!({}));
-    h.run();
-    h.run();
-    for sub in ["Format", "Paragraph", "Insert"] {
-        h.get_by_label(tr(sub)).hover();
-        h.run();
-    }
-    h.key_press(Key::Escape);
-    h.run();
-    // The panels, each.
-    for show in [
-        "workspace.showBacklinks",
-        "workspace.showOutgoing",
-        "workspace.showOutline",
-        "workspace.showProperties",
-        "workspace.showFootnotes",
-        "workspace.showLocalGraph",
-        "workspace.showTags",
-        "workspace.showBookmarks",
-        "workspace.showFiles",
-    ] {
-        h.state_mut().run(show, json!({}));
-        // (The local graph moves while it settles.)
-        h.step();
-    }
-    h.state_mut().run("workspace.showSearch", json!({"query": "alpha"}));
-    h.step();
-    h.step();
-    // The help, the graph.
-    h.state_mut().run("workspace.openHelp", json!({}));
-    h.step();
-    h.key_press(Key::Escape);
-    h.step();
-    h.state_mut().run("graph.open", json!({}));
-    h.step();
-    h.step();
-    // A base and its menus.
-    h.state_mut().run("bases.new", json!({"name": "Livres"}));
-    h.step();
-    h.step();
-    for menu in ["Sort", "Properties", "Group By"] {
-        h.get_by_label(tr(menu)).click();
-        h.step();
-        h.key_press(Key::Escape);
-        h.step();
-    }
-    h.get_by_label(tr("Filter")).click();
-    h.step();
-    h.key_press(Key::Escape);
-    h.step();
+    tour(s, &mut |_| ());
+    tour(Session::new(sample_document()), &mut |_| ());
     pyrite_i18n::set_language(Lang::En);
     // A key's name and a placeholder that is a default value (a folder, a date's format) are
     // looked up in their context and stay as they are where the language has nothing else.
@@ -895,4 +900,35 @@ fn the_window_in_french_lacks_no_translation() {
     let missed: Vec<String> = pyrite_i18n::misses().iter().filter(|k| !by_design(k)).cloned().collect();
     let _ = std::fs::remove_dir_all(&dir);
     assert!(missed.is_empty(), "{} texts without a French translation: {missed:#?}", missed.len());
+}
+
+/// In Arabic, several words in Latin letters are a text never given to `tr`: the French walk
+/// above sees only those that were.
+#[test]
+fn the_window_in_arabic_shows_no_english() {
+    use pyrite_i18n::Lang;
+    let mut english = std::collections::BTreeSet::new();
+    let mut see = |h: &Harness<'static, App>| {
+        // A command's form shows its parameters as agents read them, in English.
+        if h.state().palette.as_ref().is_some_and(|p| p.params.is_some()) {
+            return;
+        }
+        for shape in super::transition::shapes(h) {
+            let egui::Shape::Text(t) = shape else { continue };
+            let text = t.galley.text();
+            let arabic = text.chars().any(|c| ('\u{600}'..'\u{700}').contains(&c));
+            let words = text.split_whitespace().filter(|w| w.len() > 1 && w.chars().all(|c| c.is_ascii_alphabetic()));
+            if !arabic && words.count() > 1 {
+                english.insert(text.to_string());
+            }
+        }
+    };
+    let (dir, mut s) = vault("arabic");
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("app.setLanguage", &json!({"language": "ar"})).unwrap();
+    tour(s, &mut see);
+    tour(Session::new(pyrite_engine::model::Document::new()), &mut see);
+    pyrite_i18n::set_language(Lang::En);
+    let _ = std::fs::remove_dir_all(&dir);
+    assert!(english.is_empty(), "{english:#?}");
 }

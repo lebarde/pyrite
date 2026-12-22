@@ -6422,3 +6422,12 @@ msgstr "Pyrite-ի հրամանն է. {file}-ում եղածը թաքցված է"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Օգնականը կարդում է ձեր նշումները և փոխում դրանք միայն այնպես, ինչպես թույլ եք տալիս։ Կարդացածն ուղարկվում է այստեղ նշված սերվերին։"
+
+msgid "{name} (optional)"
+msgstr "{name} (ոչ պարտադիր)"
+
+msgid "(default)"
+msgstr "(լռելյայն)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Բացեք պահոց, և այստեղ ամեն նշում կդառնա աստղ, ամեն հղում՝ գիծ դրանցից երկուսի միջև․ ձեր իմացածի կենդանի քարտեզ, որով կարող եք թափառել՝ հետևելով նրա թելերին։"

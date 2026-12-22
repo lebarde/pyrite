@@ -1076,47 +1076,6 @@ fn icon_button(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str) -> egu
 /// The graph view without a vault: what it will show, drawn in code (a constellation, not
 /// clickable), and a button to open a vault.
 fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
-    // Dots on a unit square and the lines between them: an original, fixed picture.
-    const DOTS: [(f32, f32, u8); 16] = [
-        (0.50, 0.46, 0),
-        (0.33, 0.30, 1),
-        (0.22, 0.52, 1),
-        (0.36, 0.70, 2),
-        (0.62, 0.24, 3),
-        (0.78, 0.36, 3),
-        (0.70, 0.62, 4),
-        (0.86, 0.72, 4),
-        (0.55, 0.82, 2),
-        (0.12, 0.30, 1),
-        (0.92, 0.18, 3),
-        (0.44, 0.10, 5),
-        (0.18, 0.80, 2),
-        (0.96, 0.50, 6),
-        (0.66, 0.94, 4),
-        (0.06, 0.62, 6),
-    ];
-    const LINES: [(usize, usize); 20] = [
-        (0, 1),
-        (0, 2),
-        (0, 3),
-        (0, 4),
-        (0, 6),
-        (1, 2),
-        (1, 9),
-        (1, 11),
-        (2, 3),
-        (2, 15),
-        (3, 8),
-        (3, 12),
-        (4, 5),
-        (4, 11),
-        (5, 10),
-        (5, 13),
-        (6, 7),
-        (6, 8),
-        (7, 14),
-        (8, 14),
-    ];
     let r = ui.available_rect_before_wrap();
     ui.allocate_rect(r, Sense::hover());
     let graph = look.style(&[GRAPH]);
@@ -1124,17 +1083,82 @@ fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
     paint_box(&painter, r, &graph);
     let side = r.width().min(r.height() * 0.62).clamp(80.0, 520.0);
     let art = Rect::from_center_size(pos2(r.center().x, r.top() + r.height() * 0.38), vec2(side, side * 0.62));
+    constellation(&painter, look, art);
+    let column = Rect::from_min_size(pos2(r.center().x - 210.0, art.bottom() + 24.0), vec2(420.0, 200.0)).intersect(r);
+    let centred = egui::Layout::top_down(egui::Align::Center);
+    ui.scope_builder(egui::UiBuilder::new().max_rect(column).layout(centred), |ui| {
+        let app = look.style(&[]);
+        let mut big = look.font(&app);
+        big.size *= 1.45;
+        ui.label(egui::RichText::new(tr("Your knowledge, as a sky of stars")).font(big).color(look_text(look)));
+        ui.add_space(6.0);
+        let promise = tr(
+            "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads.",
+        );
+        ui.label(egui::RichText::new(promise).color(tint(graph.color, &graph)));
+        ui.add_space(12.0);
+        ui.button(tr("Open a vault…")).clicked().then_some(GraphAsk::OpenVault)
+    })
+    .inner
+}
+
+/// The dots of [`constellation`] on a unit square, each with its colour: an original, fixed
+/// picture.
+const DOTS: [(f32, f32, u8); 16] = [
+    (0.50, 0.46, 0),
+    (0.33, 0.30, 1),
+    (0.22, 0.52, 1),
+    (0.36, 0.70, 2),
+    (0.62, 0.24, 3),
+    (0.78, 0.36, 3),
+    (0.70, 0.62, 4),
+    (0.86, 0.72, 4),
+    (0.55, 0.82, 2),
+    (0.12, 0.30, 1),
+    (0.92, 0.18, 3),
+    (0.44, 0.10, 5),
+    (0.18, 0.80, 2),
+    (0.96, 0.50, 6),
+    (0.66, 0.94, 4),
+    (0.06, 0.62, 6),
+];
+
+/// The lines between them.
+const LINES: [(usize, usize); 20] = [
+    (0, 1),
+    (0, 2),
+    (0, 3),
+    (0, 4),
+    (0, 6),
+    (1, 2),
+    (1, 9),
+    (1, 11),
+    (2, 3),
+    (2, 15),
+    (3, 8),
+    (3, 12),
+    (4, 5),
+    (4, 11),
+    (5, 10),
+    (5, 13),
+    (6, 7),
+    (6, 8),
+    (7, 14),
+    (8, 14),
+];
+
+/// A graph of no vault in `art`: the lines, then each dot in its group's colour, larger the
+/// more lines reach it, over a soft halo.
+fn constellation(painter: &egui::Painter, look: &mut Look, art: Rect) {
     let at = |x: f32, y: f32| pos2(art.left() + x * art.width(), art.top() + y * art.height());
     let line = look.style(&[GRAPH, Node::new("link")]);
+    let stroke = Stroke::new(line.border_width.top.max(1.0), tint(line.border_color.top, &line));
     for (a, b) in LINES {
         let (Some(&(ax, ay, _)), Some(&(bx, by, _))) = (DOTS.get(a), DOTS.get(b)) else { continue };
-        painter.line_segment(
-            [at(ax, ay), at(bx, by)],
-            Stroke::new(line.border_width.top.max(1.0), tint(line.border_color.top, &line)),
-        );
+        painter.line_segment([at(ax, ay), at(bx, by)], stroke);
     }
-    for (i, &(x, y, g)) in DOTS.iter().enumerate() {
-        let classes: &[&str] = match g {
+    for (i, &(x, y, group)) in DOTS.iter().enumerate() {
+        let classes: &[&str] = match group {
             0 => &["is-active"],
             1 => &["group-1"],
             2 => &["group-2"],
@@ -1146,40 +1170,12 @@ fn no_vault(ui: &mut egui::Ui, look: &mut Look) -> Option<GraphAsk> {
         let st = look.style(&[GRAPH, Node::with("node", classes)]);
         let fill = tint(st.background, &st);
         let degree = LINES.iter().filter(|(a, b)| *a == i || *b == i).count() as f32;
-        let radius = (st.padding.top.max(2.0) + degree.sqrt() * 1.6) * (side / 420.0).clamp(0.6, 1.4);
-        // A soft halo, then the dot.
-        for k in 1..=3 {
-            let k = k as f32;
+        let radius = (st.padding.top.max(2.0) + degree.sqrt() * 1.6) * (art.width() / 420.0).clamp(0.6, 1.4);
+        for k in [1.0, 2.0, 3.0] {
             painter.circle_filled(at(x, y), radius * (1.0 + 0.7 * k), fill.gamma_multiply(0.09 / k));
         }
         painter.circle_filled(at(x, y), radius, fill);
     }
-    let mut ask = None;
-    let hint = look.style(&[GRAPH]);
-    let text = tint(hint.color, &hint);
-    let column = Rect::from_min_size(pos2(r.center().x - 210.0, art.bottom() + 24.0), vec2(420.0, 200.0)).intersect(r);
-    ui.scope_builder(
-        egui::UiBuilder::new().max_rect(column).layout(egui::Layout::top_down(egui::Align::Center)),
-        |ui| {
-            let app = look.style(&[]);
-            let mut big = look.font(&app);
-            big.size *= 1.45;
-            ui.label(egui::RichText::new(tr("Your knowledge, as a sky of stars")).font(big).color(look_text(look)));
-            ui.add_space(6.0);
-            ui.label(
-                egui::RichText::new(
-                    "Open a vault and every note becomes a star here, every link a line between two of them: \
-                 a living map of what you know, to wander through by following its threads.",
-                )
-                .color(text),
-            );
-            ui.add_space(12.0);
-            if ui.button(tr("Open a vault…")).clicked() {
-                ask = Some(GraphAsk::OpenVault);
-            }
-        },
-    );
-    ask
 }
 
 /// The app's text colour.

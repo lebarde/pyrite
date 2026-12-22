@@ -6527,3 +6527,12 @@ msgstr "Der von Pyrite; der aus {file} ist verdeckt"
 
 msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
 msgstr "Der Assistent liest Ihre Notizen und ändert sie nur, wie Sie es erlauben. Was er liest, geht an den Server, den Sie hier angeben."
+
+msgid "{name} (optional)"
+msgstr "{name} (optional)"
+
+msgid "(default)"
+msgstr "(Standard)"
+
+msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
+msgstr "Öffne einen Tresor, und jede Notiz wird hier ein Stern, jeder Link eine Linie zwischen zweien: eine lebendige Karte dessen, was du weißt, durch die du ihren Fäden folgend wandern kannst."

@@ -24,6 +24,16 @@ pub(crate) fn along(ui: &Ui) -> f32 {
     if ui.layout().prefer_right_to_left() { -ui.cursor().right() } else { ui.cursor().left() }
 }
 
+/// `r`, laid out left to right in `room`, at its place in the window: turned in a
+/// right-to-left one, its left as far from the room's right.
+pub(crate) fn turned(r: egui::Rect, room: egui::Rect) -> egui::Rect {
+    if !window() {
+        return r;
+    }
+    let across = room.left() + room.right();
+    egui::Rect::from_x_y_ranges((across - r.right())..=(across - r.left()), r.y_range())
+}
+
 /// A panel along the window's start (its left, its right in a right-to-left window), or along
 /// its end.
 pub(crate) fn side(id: &'static str, start: bool) -> egui::Panel {

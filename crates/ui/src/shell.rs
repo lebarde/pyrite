@@ -578,6 +578,27 @@ impl Explorer {
         }
     }
 
+    /// A folder's menu: what is made in it or done to it.
+    fn folder_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, name: &str, path: &str, ask: &mut Option<Ask>) {
+        crate::menu::title(ui, look, "folder", name);
+        ui.separator();
+        let path = || path.to_string();
+        let mut row = |ui: &mut egui::Ui, command: &str, label: &str, classes: &[&str], to_ask: &dyn Fn() -> Ask| {
+            if crate::menu::command_with(ui, look, s, command, Some(label), classes) {
+                *ask = Some(to_ask());
+                ui.close();
+            }
+        };
+        row(ui, "file.new", tr("New note"), &[], &|| Ask::NewNote(path()));
+        row(ui, "vault.newFolder", tr("New folder"), &[], &|| Ask::NewFolder(path()));
+        row(ui, "file.rename", tr("Rename…"), &[], &|| Ask::Rename(path()));
+        row(ui, "files.moveDragged", tr("Move folder to…"), &[], &|| Ask::MoveMany(vec![path()]));
+        let shown = "file.showInSystemExplorer";
+        row(ui, shown, tr("Show in system explorer"), &[], &|| Ask::Run(shown, json!({"path": path()})));
+        ui.separator();
+        row(ui, "file.delete", tr("Delete folder"), &["danger"], &|| Ask::DeleteMany(vec![path()]));
+    }
+
     /// One row: a folder (a click opens or closes it) or a note. Rows are dragged onto a folder
     /// (or a note, for its folder) to move them; Alt+click and Shift+click select.
     #[allow(clippy::too_many_arguments)]
@@ -600,124 +621,72 @@ impl Explorer {
             }
             return;
         }
+        let is_folder = matches!(item, VaultItem::Folder { .. });
+        let (VaultItem::Folder { name, .. } | VaultItem::Note { name, .. }) = item;
+        let open = is_folder && !s.explorer.collapsed.contains(&key);
         let selected = s.explorer.selected.contains(&key);
-        // Where a row dropped here goes: this folder, or this note's folder.
-        let into = match item {
-            VaultItem::Folder { .. } => key.clone(),
-            VaultItem::Note { .. } => pyrite_engine::model::split_folder(&key).0.to_string(),
-        };
-        let hovered_drop = ui.ctx().dragged_id().is_some()
-            && egui::DragAndDrop::has_payload_of_type::<Dragged>(ui.ctx())
-            && ui.rect_contains_pointer(egui::Rect::from_min_size(
-                ui.cursor().min,
-                vec2(ui.available_width(), self.pitch.get(row_kind(item, current)).copied().unwrap_or(ESTIMATED_PITCH)),
-            ));
-        let mut classes: Vec<&str> = Vec::with_capacity(3);
-        let (label, chevron) = match item {
-            VaultItem::Folder { name, .. } => {
-                classes.push("folder");
-                (name.as_str(), Some(!s.explorer.collapsed.contains(&key)))
-            }
-            VaultItem::Note { name, .. } => {
-                classes.push("note");
-                if current == Some(key.as_str()) {
-                    classes.push("is-active");
-                }
-                (name.strip_suffix(".md").unwrap_or(name), None)
-            }
-        };
-        if selected {
-            classes.push("is-selected");
-        }
-        if hovered_drop && matches!(item, VaultItem::Folder { .. }) {
-            classes.push("is-drop-target");
-        }
-        let indent = if chevron.is_some() { indent } else { indent + 14.0 };
+        let classes: Vec<&str> = [
+            ("folder", is_folder),
+            ("note", !is_folder),
+            ("is-active", !is_folder && current == Some(key.as_str())),
+            ("is-selected", selected),
+            ("is-drop-target", is_folder && self.dropping_on(ui, item, current)),
+        ]
+        .into_iter()
+        .filter_map(|(class, on)| on.then_some(class))
+        .collect();
+        let label = if is_folder { name.as_str() } else { name.strip_suffix(".md").unwrap_or(name) };
+        // (A note's name starts where a folder's does, after its chevron.)
+        let indent = if is_folder { indent } else { indent + 14.0 };
         // A finger dragged up or down scrolls the list, as on every phone (a row that sensed the
         // drag would take it from the list): a file moves from its menu, Move file to….
         let sense = if look.finger { Sense::click() } else { Sense::click_and_drag() };
         let id = ui.id().with(&key);
-        let resp = row_sensing(ui, look, id, EXPLORER, &classes, indent, label, "", chevron, sense);
+        let resp = row_sensing(ui, look, id, EXPLORER, &classes, indent, label, "", is_folder.then_some(open), sense);
         if resp.drag_started() {
             resp.dnd_set_drag_payload(Self::dragged(s, &key));
         }
         if let Some(dropped) = resp.dnd_release_payload::<Dragged>() {
+            // Into this folder, or this note's.
+            let into = if is_folder { key.as_str() } else { pyrite_engine::model::split_folder(&key).0 };
             *ask = Some(Ask::Run("files.moveDragged", json!({"paths": dropped.0, "folder": into})));
             return;
         }
-        // Several rows selected, and this one among them: its menu acts on them all.
-        let many = selected && s.explorer.selected.len() > 1;
-        match item {
-            VaultItem::Folder { name, .. } => {
-                crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
-                    if many {
-                        Self::selection_menu(ui, look, s, ask);
-                        return;
-                    }
-                    crate::menu::title(ui, look, "folder", name);
-                    ui.separator();
-                    if crate::menu::command(ui, look, s, "file.new", Some(tr("New note"))) {
-                        *ask = Some(Ask::NewNote(key.clone()));
-                        ui.close();
-                    }
-                    if crate::menu::command(ui, look, s, "vault.newFolder", Some(tr("New folder"))) {
-                        *ask = Some(Ask::NewFolder(key.clone()));
-                        ui.close();
-                    }
-                    if crate::menu::command(ui, look, s, "file.rename", Some(tr("Rename…"))) {
-                        *ask = Some(Ask::Rename(key.clone()));
-                        ui.close();
-                    }
-                    if crate::menu::command(ui, look, s, "files.moveDragged", Some(tr("Move folder to…"))) {
-                        *ask = Some(Ask::MoveMany(vec![key.clone()]));
-                        ui.close();
-                    }
-                    if crate::menu::command(
-                        ui,
-                        look,
-                        s,
-                        "file.showInSystemExplorer",
-                        Some(tr("Show in system explorer")),
-                    ) {
-                        *ask = Some(Ask::Run("file.showInSystemExplorer", json!({"path": key})));
-                        ui.close();
-                    }
-                    ui.separator();
-                    if crate::menu::command_with(ui, look, s, "file.delete", Some(tr("Delete folder")), &["danger"]) {
-                        *ask = Some(Ask::DeleteMany(vec![key.clone()]));
-                        ui.close();
-                    }
-                });
-                if resp.clicked() {
-                    *ask = self.selecting(ui, &key, rows).or_else(|| {
-                        Some(Ask::Run("files.toggleFolder", json!({"path": key, "open": chevron != Some(true)})))
-                    });
-                }
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
+            // Several rows selected, and this one among them: the menu acts on them all.
+            if selected && s.explorer.selected.len() > 1 {
+                Self::selection_menu(ui, look, s, ask);
+            } else if is_folder {
+                Self::folder_menu(ui, look, s, name, &key, ask);
+            } else if let Some(a) = crate::menu::note(ui, look, s, label, Some(&key)) {
+                *ask = Some(Ask::from_note(a, key.clone()));
             }
-            VaultItem::Note { .. } => {
-                crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
-                    if many {
-                        Self::selection_menu(ui, look, s, ask);
-                    } else if let Some(a) = crate::menu::note(ui, look, s, label, Some(&key)) {
-                        *ask = Some(Ask::from_note(a, key.clone()));
-                    }
-                });
-                if resp.clicked()
-                    && let Some(a) = self.selecting(ui, &key, rows)
-                {
-                    *ask = Some(a);
-                } else if let Some(a) = open_ask(ui, &resp, key.clone(), "files") {
-                    // A plain click opens the note and ends a selection.
-                    if !s.explorer.selected.is_empty() {
-                        *ask =
-                            Some(Ask::Then(Box::new(Ask::Run("files.select", json!({"mode": "clear"}))), Box::new(a)));
-                    } else {
-                        *ask = Some(a);
-                    }
-                    self.anchor = Some(key);
-                }
+        });
+        if resp.clicked()
+            && let Some(a) = self.selecting(ui, &key, rows)
+        {
+            *ask = Some(a);
+        } else if is_folder {
+            if resp.clicked() {
+                *ask = Some(Ask::Run("files.toggleFolder", json!({"path": key, "open": !open})));
             }
+        } else if let Some(a) = open_ask(ui, &resp, key.clone(), "files") {
+            // A plain click opens the note and ends a selection.
+            *ask = Some(if s.explorer.selected.is_empty() {
+                a
+            } else {
+                Ask::Then(Box::new(Ask::Run("files.select", json!({"mode": "clear"}))), Box::new(a))
+            });
+            self.anchor = Some(key);
         }
+    }
+
+    /// Whether rows are being dragged over the place of `item`'s row, the next one drawn.
+    fn dropping_on(&self, ui: &egui::Ui, item: &VaultItem, current: Option<&str>) -> bool {
+        let pitch = self.pitch.get(row_kind(item, current)).copied().unwrap_or(ESTIMATED_PITCH);
+        ui.ctx().dragged_id().is_some()
+            && egui::DragAndDrop::has_payload_of_type::<Dragged>(ui.ctx())
+            && ui.rect_contains_pointer(egui::Rect::from_min_size(ui.cursor().min, vec2(ui.available_width(), pitch)))
     }
 }
 

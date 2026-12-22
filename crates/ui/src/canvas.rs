@@ -63,6 +63,9 @@ struct Rules {
 /// Pixels on screen within which a dragged card snaps to another's edge.
 const SNAP_SLOP: f32 = 8.0;
 
+/// The least size a card is dragged to: its corner can still be caught.
+const MIN_CARD: Vec2 = vec2(40.0, 30.0);
+
 #[derive(Clone, Debug, PartialEq)]
 enum Drag {
     Pan,
@@ -111,6 +114,29 @@ struct Pointer {
     on_corner: bool,
     /// Over an end of the selected arrow: whether the end it reaches.
     on_end: Option<bool>,
+}
+
+/// The inside of a card: where it is written in, with what.
+struct Inside {
+    /// Nothing painted past the card.
+    clip: egui::Painter,
+    /// The card less its padding.
+    inner: Rect,
+    font: egui::FontId,
+    ink: Color32,
+}
+
+impl Inside {
+    /// Write `text` at `at`, wrapped in the card; how tall it is.
+    fn write(&self, at: Pos2, text: &str, font: egui::FontId, color: Color32) -> f32 {
+        let format = egui::TextFormat { font_id: font, color, ..Default::default() };
+        let mut job = LayoutJob::single_section(text.to_string(), format);
+        job.wrap = TextWrapping { max_width: self.inner.width().max(10.0), ..Default::default() };
+        let galley = self.clip.layout_job(job);
+        let height = galley.size().y;
+        self.clip.galley(at, galley, self.ink);
+        height
+    }
 }
 
 /// The board's state between frames.
@@ -727,124 +753,16 @@ impl CanvasPane {
         shift: bool,
         rules: Rules,
     ) -> Option<CanvasAsk> {
-        let mut ask = None;
-        // A read-only board pans and selects; nothing on it moves.
-        if resp.drag_started() && self.editing.is_none() && rules.read_only {
-            self.drag = Some(if shift { Drag::Band { from: at.at.unwrap_or_default() } } else { Drag::Pan });
-        } else if resp.drag_started() && self.editing.is_none() {
-            let arrow = match &self.selected {
-                Some(Selected::Arrow(id)) => Some(id.clone()),
-                _ => None,
-            };
-            self.drag = Some(match (&at.handle_card, at.on_side, at.on_corner, &at.hovered) {
-                _ if at.on_end.is_some() && arrow.is_some() => {
-                    Drag::Reattach { id: arrow.unwrap_or_default(), head: at.on_end == Some(true) }
-                }
-                (Some(id), Some(side), _, _) => Drag::Connect { from: id.clone(), side },
-                (Some(id), None, true, _) => Drag::Resize { id: id.clone() },
-                (_, _, _, Some(id)) => {
-                    let grab = match (cards.get(id.as_str()), at.at) {
-                        (Some(c), Some(p)) => p - card_rect(c).min,
-                        _ => Vec2::ZERO,
-                    };
-                    if !self.selected_cards().contains(id) {
-                        self.set_selection(vec![id.clone()]);
-                    }
-                    self.carried = pyrite_engine::canvas::inside(board, &self.selected_cards());
-                    self.offset = Vec2::ZERO;
-                    Drag::Move { id: id.clone(), grab }
-                }
-                _ if shift => Drag::Band { from: at.at.unwrap_or_default() },
-                _ => Drag::Pan,
-            });
+        if resp.drag_started() && self.editing.is_none() {
+            self.drag = Some(self.started(board, cards, at, shift, rules));
         }
+        let p = resp.interact_pointer_pos().map(|p| self.to_canvas(r, p));
         if resp.dragged() {
-            let p = resp.interact_pointer_pos().map(|p| self.to_canvas(r, p));
-            match (&self.drag, p) {
-                (Some(Drag::Pan), _) => {
-                    self.center -= resp.drag_delta() / self.zoom;
-                }
-                (Some(Drag::Move { id, grab }), Some(p)) => {
-                    if let Some(c) = cards.get(id.as_str()) {
-                        // Whole units, as the command moves them: what snaps is where it lands.
-                        let mut offset = ((p - *grab) - card_rect(c).min).round();
-                        // Snapped: the cards carried, as one, onto the grid or another card's edge.
-                        let moving = self.carried.iter().filter_map(|id| cards.get(id.as_str()));
-                        let bounds = pyrite_engine::canvas::layout::union(moving.map(|c| {
-                            let m = card_rect(c).translate(offset);
-                            (m.left() as i64, m.top() as i64, m.right() as i64, m.bottom() as i64)
-                        }));
-                        if let Some(b) = bounds.filter(|_| rules.snap.grid || rules.snap.objects) {
-                            let slop = (SNAP_SLOP / self.zoom).round().max(1.0) as i64;
-                            let (dx, dy) =
-                                pyrite_engine::canvas::layout::snap_move(board, &self.carried, b, rules.snap, slop);
-                            offset += vec2(dx as f32, dy as f32);
-                        }
-                        self.offset = offset;
-                        self.live = Some((id.clone(), card_rect(c).translate(offset)));
-                    }
-                }
-                (Some(Drag::Band { .. }), Some(p)) => self.band_to = Some(p),
-                (Some(Drag::Resize { id }), Some(p)) => {
-                    if let Some(c) = cards.get(id.as_str()) {
-                        let min = card_rect(c).min;
-                        let mut size = (p - min).max(vec2(40.0, 30.0)).round();
-                        if rules.snap.grid || rules.snap.objects {
-                            let sized = (min.x as i64, min.y as i64, (min.x + size.x) as i64, (min.y + size.y) as i64);
-                            let slop = (SNAP_SLOP / self.zoom).round().max(1.0) as i64;
-                            let (dw, dh) = pyrite_engine::canvas::layout::snap_size(board, id, sized, rules.snap, slop);
-                            size = (size + vec2(dw as f32, dh as f32)).max(vec2(40.0, 30.0));
-                        }
-                        self.live = Some((id.clone(), Rect::from_min_size(min, size)));
-                    }
-                }
-                _ => {}
-            }
+            self.dragged(resp.drag_delta(), p, board, cards, rules);
         }
+        let mut ask = None;
         if resp.drag_stopped() {
-            match self.drag.take() {
-                Some(Drag::Move { .. }) => {
-                    if self.live.is_some() {
-                        let (dx, dy) = (self.offset.x.round(), self.offset.y.round());
-                        let to = json!({"ids": self.selected_cards(), "dx": dx, "dy": dy});
-                        ask = Some(CanvasAsk::Run("canvas.moveCards", to));
-                    }
-                }
-                Some(Drag::Band { from }) => {
-                    if let Some(to) = self.band_to.take() {
-                        let area = Rect::from_two_pos(from, to);
-                        let held = board.nodes.iter().filter(|c| area.contains_rect(card_rect(c)));
-                        self.set_selection(held.map(|c| c.id.clone()).collect());
-                    }
-                }
-                Some(Drag::Reattach { id, head }) => {
-                    let to = resp
-                        .interact_pointer_pos()
-                        .map(|p| self.to_canvas(r, p))
-                        .and_then(|p| self.card_at(board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
-                    if let Some((card, side)) = to {
-                        let (node, sides) = if head { ("to", "toSide") } else { ("from", "fromSide") };
-                        ask = Some(CanvasAsk::Run("canvas.editArrow", json!({"id": id, node: card, sides: side})));
-                    }
-                }
-                Some(Drag::Resize { id }) => {
-                    if let Some((_, lr)) = self.live.clone() {
-                        let size = json!({"id": id, "width": lr.width().round(), "height": lr.height().round()});
-                        ask = Some(CanvasAsk::Run("canvas.resizeCard", size));
-                    }
-                }
-                Some(Drag::Connect { from, side }) => {
-                    let to = resp
-                        .interact_pointer_pos()
-                        .map(|p| self.to_canvas(r, p))
-                        .and_then(|p| self.card_at(board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
-                    if let Some((to, to_side)) = to.filter(|(t, _)| *t != from) {
-                        let arrow = json!({"from": from, "to": to, "fromSide": side, "toSide": to_side});
-                        ask = Some(CanvasAsk::Run("canvas.connect", arrow));
-                    }
-                }
-                _ => {}
-            }
+            ask = self.drag.take().and_then(|drag| self.dropped(drag, p, board));
             // The card stays where it was dropped until the command's answer redraws it.
             if ask.is_none() {
                 self.live = None;
@@ -857,6 +775,132 @@ impl CanvasPane {
             }
         }
         ask
+    }
+
+    /// What the drag starting at the pointer does; a card pressed is selected, with what it
+    /// carries.
+    fn started(
+        &mut self,
+        board: &Canvas,
+        cards: &HashMap<&str, &Card>,
+        at: &Pointer,
+        shift: bool,
+        rules: Rules,
+    ) -> Drag {
+        let empty = if shift { Drag::Band { from: at.at.unwrap_or_default() } } else { Drag::Pan };
+        // A read-only board pans and selects; nothing on it moves.
+        if rules.read_only {
+            return empty;
+        }
+        if let (Some(Selected::Arrow(id)), Some(head)) = (&self.selected, at.on_end) {
+            return Drag::Reattach { id: id.clone(), head };
+        }
+        match (&at.handle_card, at.on_side, at.on_corner, &at.hovered) {
+            (Some(id), Some(side), _, _) => Drag::Connect { from: id.clone(), side },
+            (Some(id), None, true, _) => Drag::Resize { id: id.clone() },
+            (_, _, _, Some(id)) => {
+                let grab = match (cards.get(id.as_str()), at.at) {
+                    (Some(c), Some(p)) => p - card_rect(c).min,
+                    _ => Vec2::ZERO,
+                };
+                if !self.selected_cards().contains(id) {
+                    self.set_selection(vec![id.clone()]);
+                }
+                self.carried = pyrite_engine::canvas::inside(board, &self.selected_cards());
+                self.offset = Vec2::ZERO;
+                Drag::Move { id: id.clone(), grab }
+            }
+            _ => empty,
+        }
+    }
+
+    /// The picture follows the drag going on: moved by `delta` on screen, now at `p`.
+    fn dragged(&mut self, delta: Vec2, p: Option<Pos2>, board: &Canvas, cards: &HashMap<&str, &Card>, rules: Rules) {
+        match (&self.drag, p) {
+            (Some(Drag::Pan), _) => self.center -= delta / self.zoom,
+            (Some(Drag::Band { .. }), Some(p)) => self.band_to = Some(p),
+            (Some(Drag::Move { id, grab }), Some(p)) => {
+                if let Some(c) = cards.get(id.as_str()) {
+                    let offset = self.snapped_move((p - *grab) - card_rect(c).min, board, cards, rules);
+                    self.live = Some((id.clone(), card_rect(c).translate(offset)));
+                    self.offset = offset;
+                }
+            }
+            (Some(Drag::Resize { id }), Some(p)) => {
+                if let Some(c) = cards.get(id.as_str()) {
+                    let min = card_rect(c).min;
+                    self.live =
+                        Some((id.clone(), Rect::from_min_size(min, self.snapped_size(id, min, p, board, rules))));
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// How far on the board what is within the snapping distance on screen may be.
+    fn slop(&self) -> i64 {
+        (SNAP_SLOP / self.zoom).round().max(1.0) as i64
+    }
+
+    /// The cards carried moved by `offset`, in whole units, as the command moves them: what
+    /// snaps is where it lands. Snapped, as one, onto the grid or another card's edge.
+    fn snapped_move(&self, offset: Vec2, board: &Canvas, cards: &HashMap<&str, &Card>, rules: Rules) -> Vec2 {
+        let offset = offset.round();
+        let moving = self.carried.iter().filter_map(|id| cards.get(id.as_str()));
+        let bounds = pyrite_engine::canvas::layout::union(moving.map(|c| {
+            let m = card_rect(c).translate(offset);
+            (m.left() as i64, m.top() as i64, m.right() as i64, m.bottom() as i64)
+        }));
+        let Some(bounds) = bounds.filter(|_| rules.snap.grid || rules.snap.objects) else { return offset };
+        let (dx, dy) = pyrite_engine::canvas::layout::snap_move(board, &self.carried, bounds, rules.snap, self.slop());
+        offset + vec2(dx as f32, dy as f32)
+    }
+
+    /// The size of card `id`, whose top left is `min`, its corner dragged to `p`: snapped as
+    /// [`Self::snapped_move`], never too small to be caught again.
+    fn snapped_size(&self, id: &str, min: Pos2, p: Pos2, board: &Canvas, rules: Rules) -> Vec2 {
+        let size = (p - min).max(MIN_CARD).round();
+        if !(rules.snap.grid || rules.snap.objects) {
+            return size;
+        }
+        let sized = (min.x as i64, min.y as i64, (min.x + size.x) as i64, (min.y + size.y) as i64);
+        let (dw, dh) = pyrite_engine::canvas::layout::snap_size(board, id, sized, rules.snap, self.slop());
+        (size + vec2(dw as f32, dh as f32)).max(MIN_CARD)
+    }
+
+    /// The drag ended at `p`: the command it asks for (a box only selects the cards in it).
+    fn dropped(&mut self, drag: Drag, p: Option<Pos2>, board: &Canvas) -> Option<CanvasAsk> {
+        // The card it was let go on, and its side facing the pointer.
+        let onto = || p.and_then(|p| self.card_at(board, p).map(|c| (c.id.clone(), facing(card_rect(c), p))));
+        let (id, params) = match drag {
+            Drag::Pan => return None,
+            Drag::Band { from } => {
+                let area = Rect::from_two_pos(from, self.band_to.take()?);
+                let held = board.nodes.iter().filter(|c| area.contains_rect(card_rect(c)));
+                self.set_selection(held.map(|c| c.id.clone()).collect());
+                return None;
+            }
+            Drag::Move { .. } => {
+                self.live.as_ref()?;
+                let (dx, dy) = (self.offset.x.round(), self.offset.y.round());
+                ("canvas.moveCards", json!({"ids": self.selected_cards(), "dx": dx, "dy": dy}))
+            }
+            Drag::Resize { id } => {
+                let (_, sized) = self.live.as_ref()?;
+                let (width, height) = (sized.width().round(), sized.height().round());
+                ("canvas.resizeCard", json!({"id": id, "width": width, "height": height}))
+            }
+            Drag::Reattach { id, head } => {
+                let (card, side) = onto()?;
+                let (node, sides) = if head { ("to", "toSide") } else { ("from", "fromSide") };
+                ("canvas.editArrow", json!({"id": id, node: card, sides: side}))
+            }
+            Drag::Connect { from, side } => {
+                let (to, to_side) = onto().filter(|(to, _)| *to != from)?;
+                ("canvas.connect", json!({"from": from, "to": to, "fromSide": side, "toSide": to_side}))
+            }
+        };
+        Some(CanvasAsk::Run(id, params))
     }
 
     /// The arrow under screen point `p` (within [`ARROW_SLOP`] of its curve).
@@ -1040,6 +1084,7 @@ impl CanvasPane {
             .then(|| CanvasAsk::Run("canvas.editCard", json!({"id": id, "text": text})))
     }
 
+    /// One card in view: its box, in its colour, and what it holds, scaled like the board.
     #[allow(clippy::too_many_arguments)]
     fn paint_card(
         &mut self,
@@ -1056,33 +1101,8 @@ impl CanvasPane {
         if !sr.intersects(r) {
             return;
         }
-        let selected = self.selected == Some(Selected::Card(c.id.clone())) || self.also.contains(&c.id);
-        let mut classes: Vec<&str> = vec![match c.kind.as_str() {
-            "file" => "file",
-            "link" => "link",
-            "group" => "group",
-            _ => "text",
-        }];
-        if let Some(p) = preset(c) {
-            classes.push(p);
-        }
-        if selected {
-            classes.push("is-selected");
-        }
-        let state = if hovered == Some(c.id.as_str()) { State::HOVER } else { 0 };
-        let mut st = (*look.style(&[CANVAS, Node::with("card", &classes).state(state)])).clone();
-        // A colour of its own (`#rrggbb`) rings it.
-        if let Some(hex) = c.color.as_deref().filter(|h| h.starts_with('#'))
-            && let Some(col) = pyrite_engine::style::value::parse_color(hex)
-        {
-            st.border_color.top = col;
-            st.border_color.right = col;
-            st.border_color.bottom = col;
-            st.border_color.left = col;
-        }
-        st.border_radius *= self.zoom.min(1.5);
+        let st = self.card_style(look, c, hovered == Some(c.id.as_str()));
         paint_box(painter, sr, &st);
-        let fg = tint(st.color, &st);
         let mut font = look.font(&st);
         font.size = (font.size * font_scale).max(1.0);
         if font.size < 4.0 {
@@ -1090,67 +1110,76 @@ impl CanvasPane {
         }
         let pad = vec2(st.padding.left, st.padding.top) * self.zoom;
         let inner = Rect::from_min_max(sr.min + pad, sr.max - vec2(st.padding.right, st.padding.bottom) * self.zoom);
-        let clip = painter.with_clip_rect(sr.intersect(r));
-        let text_job = |text: &str, font: egui::FontId, col: Color32| {
-            let mut job = LayoutJob::single_section(
-                text.to_string(),
-                egui::TextFormat { font_id: font, color: col, ..Default::default() },
-            );
-            job.wrap = TextWrapping { max_width: inner.width().max(10.0), ..Default::default() };
-            job
-        };
+        let inside = Inside { clip: painter.with_clip_rect(sr.intersect(r)), inner, font, ink: tint(st.color, &st) };
         match c.kind.as_str() {
             "group" => {
                 if let Some(bg) = c.background.as_deref() {
-                    self.paint_background(ui, look, s, &clip, sr, bg, c.background_style.as_deref());
+                    self.paint_background(ui, look, s, &inside.clip, sr, bg, c.background_style.as_deref());
                 }
                 if let Some(label) = &c.label {
-                    let g = painter.layout_no_wrap(label.clone(), font, fg);
-                    painter.galley(sr.min - vec2(0.0, g.size().y + 4.0), g, fg);
+                    // Over the group, not in it.
+                    let g = painter.layout_no_wrap(label.clone(), inside.font, inside.ink);
+                    painter.galley(sr.min - vec2(0.0, g.size().y + 4.0), g, inside.ink);
                 }
             }
-            "file" => {
-                let file = c.file.clone().unwrap_or_default();
-                let name = file.rsplit('/').next().unwrap_or(&file).trim_end_matches(".md").to_string();
-                let mut bold = font.clone();
-                bold.size *= 1.1;
-                let title = ui.fonts_mut(|f| f.layout_job(text_job(&name, bold, fg)));
-                let th = title.size().y;
-                clip.galley(inner.min, title, fg);
-                let is_image = pyrite_engine::attachments::IMAGES
-                    .iter()
-                    .any(|e| file.to_ascii_lowercase().ends_with(&format!(".{e}")));
-                let body = Rect::from_min_max(inner.min + vec2(0.0, th + 6.0), inner.max);
-                if is_image {
-                    if let Some(crate::embeds::Shown::Image(tex, size)) = self.embeds.show(ui, look, s, &file, f32::MAX)
-                    {
-                        let k = (body.width() / size.x).min(body.height() / size.y).min(1.0 * self.zoom.max(1.0));
-                        let ir = Rect::from_min_size(body.min, size * k);
-                        clip.image(tex, ir, Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)), Color32::WHITE);
-                    }
-                } else {
-                    let text = self.preview(s, &file, c.subpath.as_deref());
-                    let g = ui.fonts_mut(|f| f.layout_job(text_job(&text, font, fg.gamma_multiply(0.8))));
-                    clip.galley(body.min, g, fg);
-                }
-            }
+            "file" => self.paint_file(ui, look, s, c, &inside),
             "link" => {
-                let url = c.url.clone().unwrap_or_default();
                 let link = look.style(&[crate::editor::EDITOR, Node::with("a", &["external"])]);
-                let g = ui.fonts_mut(|f| f.layout_job(text_job(&format!("🔗 {url}"), font, tint(link.color, &link))));
-                clip.galley(inner.min, g, fg);
+                let text = format!("🔗 {}", c.url.as_deref().unwrap_or_default());
+                inside.write(inner.min, &text, inside.font.clone(), tint(link.color, &link));
             }
+            // (The card being written in shows its field.)
+            _ if self.editing.as_ref().is_some_and(|(id, _)| *id == c.id) => {}
             _ => {
-                let editing = self.editing.as_ref().is_some_and(|(id, _)| *id == c.id);
-                if !editing {
-                    let text = c.text.clone().unwrap_or_default();
-                    // Rendered as in Reading view, scaled like the board.
-                    let base = look.style(&[crate::editor::EDITOR, Node::new("p")]).font_size.max(1.0);
-                    let job = crate::editor::markdown_job(look, &text, inner.width(), font.size / base);
-                    let g = ui.fonts_mut(|f| f.layout_job(job));
-                    clip.galley(inner.min, g, fg);
-                }
+                // Rendered as in Reading view.
+                let base = look.style(&[crate::editor::EDITOR, Node::new("p")]).font_size.max(1.0);
+                let text = c.text.as_deref().unwrap_or_default();
+                let job = crate::editor::markdown_job(look, text, inner.width(), inside.font.size / base);
+                inside.clip.galley(inner.min, ui.fonts_mut(|f| f.layout_job(job)), inside.ink);
             }
+        }
+    }
+
+    /// A card's box as the theme draws it: by its kind, its colour and what is done to it.
+    fn card_style(&self, look: &mut Look, c: &Card, hovered: bool) -> ComputedStyle {
+        let kind = match c.kind.as_str() {
+            "file" => "file",
+            "link" => "link",
+            "group" => "group",
+            _ => "text",
+        };
+        let selected = self.selected == Some(Selected::Card(c.id.clone())) || self.also.contains(&c.id);
+        let classes: Vec<&str> =
+            [Some(kind), preset(c), selected.then_some("is-selected")].into_iter().flatten().collect();
+        let state = if hovered { State::HOVER } else { 0 };
+        let mut st = (*look.style(&[CANVAS, Node::with("card", &classes).state(state)])).clone();
+        // A colour of its own (`#rrggbb`) rings it.
+        if let Some(hex) = c.color.as_deref().filter(|h| h.starts_with('#'))
+            && let Some(color) = pyrite_engine::style::value::parse_color(hex)
+        {
+            let ring = &mut st.border_color;
+            (ring.top, ring.right, ring.bottom, ring.left) = (color, color, color, color);
+        }
+        st.border_radius *= self.zoom.min(1.5);
+        st
+    }
+
+    /// A card showing a file: its name, then the picture, or the note's text.
+    fn paint_file(&mut self, ui: &egui::Ui, look: &mut Look, s: &Session, c: &Card, inside: &Inside) {
+        let file = c.file.as_deref().unwrap_or_default();
+        let name = file.rsplit('/').next().unwrap_or(file).trim_end_matches(".md");
+        let title = egui::FontId { size: inside.font.size * 1.1, ..inside.font.clone() };
+        let title_h = inside.write(inside.inner.min, name, title, inside.ink);
+        let body = Rect::from_min_max(inside.inner.min + vec2(0.0, title_h + 6.0), inside.inner.max);
+        let lower = file.to_ascii_lowercase();
+        let is_image = pyrite_engine::attachments::IMAGES.iter().any(|e| lower.ends_with(&format!(".{e}")));
+        if !is_image {
+            let text = self.preview(s, file, c.subpath.as_deref());
+            inside.write(body.min, &text, inside.font.clone(), inside.ink.gamma_multiply(0.8));
+        } else if let Some(crate::embeds::Shown::Image(tex, size)) = self.embeds.show(ui, look, s, file, f32::MAX) {
+            let k = (body.width() / size.x).min(body.height() / size.y).min(1.0 * self.zoom.max(1.0));
+            let whole = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+            inside.clip.image(tex, Rect::from_min_size(body.min, size * k), whole, Color32::WHITE);
         }
     }
 

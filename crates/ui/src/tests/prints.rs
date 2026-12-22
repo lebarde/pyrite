@@ -110,8 +110,9 @@ fn run(h: &mut Harness<'static, App>, id: &str, params: serde_json::Value) {
     h.state_mut().run_with(id, params).unwrap_or_else(|e| panic!("{id}: {e}"));
 }
 
-/// The main button pressed at `from`, moved to `to`, released there, a frame each time.
-fn dragged(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
+/// The main button pressed at `from`, moved to `to`, released there, a frame each time; the
+/// scene `name`-held, then `name`.
+fn dragged(h: &mut Harness<'static, App>, name: &str, from: egui::Pos2, to: egui::Pos2) {
     let button = |pos, pressed| egui::Event::PointerButton {
         pos,
         button: egui::PointerButton::Primary,
@@ -119,10 +120,15 @@ fn dragged(h: &mut Harness<'static, App>, from: egui::Pos2, to: egui::Pos2) {
         modifiers: Modifiers::NONE,
     };
     let moved = egui::Event::PointerMoved;
-    for event in [moved(from), button(from, true), moved(from.lerp(to, 0.5)), moved(to), button(to, false)] {
+    for event in [moved(from), button(from, true), moved(from.lerp(to, 0.5)), moved(to)] {
         h.event(event);
         h.step();
     }
+    h.step();
+    keep(h, &format!("{name}-held"));
+    h.event(button(to, false));
+    h.run_steps(4);
+    keep(h, name);
 }
 
 /// Write the scene `name`, as the window shows it now.
@@ -270,9 +276,33 @@ fn prints_of_the_window() {
             ("box", (0.3, 0.8), (300.0, -400.0)),
         ] {
             let from = egui::pos2(size.0 * from.0, size.1 * from.1);
-            dragged(&mut h, from, from + egui::vec2(by.0, by.1));
-            h.run_steps(3);
-            keep(&h, &format!("window-{screen}-canvas-{name}"));
+            dragged(&mut h, &format!("window-{screen}-canvas-{name}"), from, from + egui::vec2(by.0, by.1));
+        }
+        // Two tabs and the explorer: a tab dragged over the note, a file onto a folder, the menu
+        // of a tab and of a folder.
+        let two = [
+            ("workspace.newTab", json!({})),
+            ("file.open", json!({"path": "Other.md"})),
+            ("workspace.showFiles", json!({})),
+        ];
+        let mut h = staged(&format!("{screen}-rows"), "en", (size, touched), &two);
+        for (name, label, to) in [("tab", "Note", None), ("folder", "sub", None), ("file", "Other", Some("sub"))] {
+            // The explorer's rows are on the left, the tabs at the top.
+            let place = |h: &Harness<'static, App>, label: &str| {
+                let all: Vec<_> = h.query_all_by_label(label).map(|n| n.rect().center()).collect();
+                all.iter().copied().find(|p| (p.y < 45.0) == (name == "tab"))
+            };
+            let Some(from) = place(&h, label) else { continue };
+            // (A file's menu says when it was changed: never the same print.)
+            if name != "file" {
+                press(&mut h, from, egui::PointerButton::Secondary, Modifiers::NONE);
+                h.run_steps(3);
+                keep(&h, &format!("window-{screen}-row-{name}-menu"));
+                h.key_press(Key::Escape);
+                h.run_steps(3);
+            }
+            let to = to.and_then(|to| place(&h, to)).unwrap_or(egui::pos2(size.0 * 0.6, size.1 * 0.5));
+            dragged(&mut h, &format!("window-{screen}-row-{name}"), from, to);
         }
         let mut h = staged(&format!("{screen}-menus"), "en", (size, touched), &[]);
         for (name, at) in [("menu-text", (0.5, 0.5)), ("menu-title", (0.5, 0.02)), ("menu-side", (0.1, 0.3))] {

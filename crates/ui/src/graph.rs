@@ -421,6 +421,84 @@ impl GraphPane {
         self.show_graph(ui, look, s)
     }
 
+    /// The dot under the pointer; a note's shows its page preview.
+    fn point(&mut self, ui: &egui::Ui, r: Rect, sizes: &[f32], pointer: Option<Pos2>) {
+        if self.drag.is_some() {
+            return;
+        }
+        self.hover = pointer.and_then(|p| self.hit(r, sizes, p));
+        if let Some((i, p)) = self.hover.zip(pointer)
+            && let Some(n) = self.data.nodes.get(i).filter(|n| n.kind == NodeKind::Note)
+        {
+            let around = egui::Rect::from_center_size(p, egui::vec2(24.0, 24.0));
+            crate::preview::hovering(ui.ctx(), n.id.clone(), around, "graph");
+        }
+    }
+
+    /// A drag: from a dot, it follows the pointer and the others settle around it; from the
+    /// ground, the view moves.
+    fn drag(&mut self, ui: &egui::Ui, resp: &egui::Response, r: Rect, sizes: &[f32], filming: bool) {
+        if resp.drag_started() && !filming {
+            // The dot where the button went down: egui calls it a drag only once the pointer
+            // has moved a few points, often off a small dot by then (owner's bug, 2026-12-14).
+            let origin = ui.input(|i| i.pointer.press_origin());
+            let under = origin.map_or(self.hover, |p| self.hit(r, sizes, p));
+            self.drag = Some(under.map_or(Drag::Pan, Drag::Node));
+        }
+        match self.drag {
+            Some(Drag::Node(i)) if resp.dragged() => {
+                if let Some(p) = resp.interact_pointer_pos() {
+                    let g = self.to_graph(r, p);
+                    self.layout.pinned = Some((i, g.x, g.y));
+                    self.layout.alpha_target = 0.3;
+                    self.layout.reheat(0.3);
+                }
+            }
+            Some(Drag::Pan) if resp.dragged() => {
+                self.center -= resp.drag_delta() / self.zoom;
+                self.follow = false;
+            }
+            _ => {}
+        }
+        if resp.drag_stopped() {
+            self.drag = None;
+            self.layout.pinned = None;
+            self.layout.alpha_target = 0.0;
+        }
+    }
+
+    /// The wheel or two fingers zoom, the point under the pointer staying in place.
+    fn wheel(&mut self, ui: &egui::Ui, r: Rect, pointer: Option<Pos2>) {
+        let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
+        let factor = (scroll * 0.0015).exp() * pinch;
+        if (factor - 1.0).abs() > 1e-4
+            && let Some(p) = pointer
+        {
+            self.zoom_goal = None;
+            let before = self.to_graph(r, p);
+            self.zoom = (self.zoom * factor).clamp(ZOOM.0, ZOOM.1);
+            let after = self.to_graph(r, p);
+            self.center += before - after;
+            self.follow = false;
+        }
+    }
+
+    /// A click on a dot opens its note, or follows it to one not written yet; a double click on
+    /// the ground shows the whole graph again.
+    fn clicked(&mut self, resp: &egui::Response) -> Option<GraphAsk> {
+        if resp.double_clicked() && self.hover.is_none() {
+            self.follow = true;
+            return None;
+        }
+        let new_tab = crate::shell::opens(resp)?;
+        let n = self.hover.and_then(|i| self.data.nodes.get(i))?;
+        match n.kind {
+            NodeKind::Note => Some(GraphAsk::Open(n.id.clone(), new_tab)),
+            NodeKind::Unresolved => Some(GraphAsk::Follow(n.id.clone(), new_tab)),
+            NodeKind::Tag => None,
+        }
+    }
+
     fn show_graph(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
         let dt = ui.input(|i| i.stable_dt).clamp(0.0, 0.1);
         self.sync(s);
@@ -448,80 +526,18 @@ impl GraphPane {
             .map(|size| size * s.options.graph.node_size)
             .collect();
 
-        // The mouse.
-        let mut ask = None;
         let pointer = if filming { None } else { resp.hover_pos() };
-        if self.drag.is_none() {
-            self.hover = pointer.and_then(|p| self.hit(r, &base, p));
-        }
-        if let (Some(i), Some(p)) = (self.hover, pointer)
-            && let Some(n) = self.data.nodes.get(i).filter(|n| n.kind == NodeKind::Note)
-            && self.drag.is_none()
-        {
-            let around = egui::Rect::from_center_size(p, egui::vec2(24.0, 24.0));
-            crate::preview::hovering(ui.ctx(), n.id.clone(), around, "graph");
-        }
-        if resp.drag_started() && !filming {
-            // The dot where the button went down: egui calls it a drag only once the pointer
-            // has moved a few points, often off a small dot by then (owner's bug, 2026-12-14).
-            let origin = ui.input(|i| i.pointer.press_origin());
-            let under = origin.map_or(self.hover, |p| self.hit(r, &base, p));
-            self.drag = Some(match under {
-                Some(i) => Drag::Node(i),
-                None => Drag::Pan,
-            });
-        }
-        match self.drag {
-            Some(Drag::Node(i)) if resp.dragged() => {
-                if let Some(p) = resp.interact_pointer_pos() {
-                    let g = self.to_graph(r, p);
-                    self.layout.pinned = Some((i, g.x, g.y));
-                    self.layout.alpha_target = 0.3;
-                    self.layout.reheat(0.3);
-                }
-            }
-            Some(Drag::Pan) if resp.dragged() => {
-                self.center -= resp.drag_delta() / self.zoom;
-                self.follow = false;
-            }
-            _ => {}
-        }
-        if resp.drag_stopped() {
-            self.drag = None;
-            self.layout.pinned = None;
-            self.layout.alpha_target = 0.0;
-        }
+        self.point(ui, r, &base, pointer);
+        self.drag(ui, &resp, r, &base, filming);
         if resp.hovered() {
-            let (scroll, pinch) = ui.input(|i| (i.smooth_scroll_delta.y, i.zoom_delta()));
-            let factor = (scroll * 0.0015).exp() * pinch;
-            if (factor - 1.0).abs() > 1e-4
-                && let Some(p) = pointer
-            {
-                self.zoom_goal = None;
-                // Keep the point under the pointer in place.
-                let before = self.to_graph(r, p);
-                self.zoom = (self.zoom * factor).clamp(ZOOM.0, ZOOM.1);
-                let after = self.to_graph(r, p);
-                self.center += before - after;
-                self.follow = false;
-            }
+            self.wheel(ui, r, pointer);
         }
         if resp.secondary_clicked() {
             self.menu = self.hover;
         }
         let mut menu_ask = None;
         crate::menu::show(egui::Popup::context_menu(&resp), |ui| menu_ask = self.context_menu(ui, look, s));
-        if resp.double_clicked() && self.hover.is_none() {
-            self.follow = true;
-        } else if let Some(new_tab) = crate::shell::opens(&resp)
-            && let Some(n) = self.hover.and_then(|i| self.data.nodes.get(i))
-        {
-            ask = match n.kind {
-                NodeKind::Note => Some(GraphAsk::Open(n.id.clone(), new_tab)),
-                NodeKind::Unresolved => Some(GraphAsk::Follow(n.id.clone(), new_tab)),
-                NodeKind::Tag => None,
-            };
-        }
+        let ask = self.clicked(&resp);
 
         self.advance(ui, r, filming, dt);
         let mut font = look.font(&st.graph);

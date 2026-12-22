@@ -7,7 +7,7 @@ use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Rect, Sense, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::panes::Pane;
-use pyrite_engine::style::{Node, State};
+use pyrite_engine::style::{ComputedStyle, Node, State};
 use pyrite_i18n::tr;
 
 use crate::look::{Look, button_state, paint_box, tint};
@@ -210,6 +210,30 @@ pub fn bar_height(look: &mut Look) -> f32 {
     tab_h + bar.padding.top + bar.padding.bottom + bar.border_width.top + bar.border_width.bottom
 }
 
+/// Where a tab bar's tabs go: laid out from the left, then turned in a right-to-left window.
+struct Row {
+    /// The whole bar, and its room for tabs: from `left` on, down from `top`.
+    full: Rect,
+    left: f32,
+    top: f32,
+    /// A tab's size: the bar's width shared, within the theme's bounds.
+    tab: egui::Vec2,
+    /// A tab's room above and below its text.
+    pad: f32,
+}
+
+impl Row {
+    /// The place of the `k`-th tab, before it is turned ([`crate::mirror::turned`]).
+    fn tab(&self, k: usize) -> Rect {
+        Rect::from_min_size(pos2(self.after(k), self.top), self.tab)
+    }
+
+    /// Where the tab after `k` of them starts.
+    fn after(&self, k: usize) -> f32 {
+        self.left + k as f32 * (self.tab.x + GAP)
+    }
+}
+
 /// Paint `pane`'s tab bar across `ui`'s width; what the user asked for, if anything (tabs by
 /// their place in [`Session::tabs`]), and where its tabs and New Tab button are (the rest of
 /// the bar is empty: in the title bar, it moves the window).
@@ -225,128 +249,132 @@ pub fn bar(
         return (None, None);
     }
     let base = look.style(&[TABBAR, Node::new("tab")]);
-    let (pad, bw) = (base.padding, base.border_width);
-    let tab_h = base.font_size * base.line_height + pad.top + pad.bottom + bw.top + bw.bottom;
-    let bar_h = tab_h + bar.padding.top + bar.padding.bottom + bar.border_width.top + bar.border_width.bottom;
+    let (pad, border) = (bar.padding, bar.border_width);
+    let bar_h = bar_height(look);
+    let tab_h = bar_h - pad.top - pad.bottom - border.top - border.bottom;
     let (full, _) = ui.allocate_exact_size(vec2(ui.available_width(), bar_h), Sense::hover());
     paint_box(ui.painter(), full, &bar);
-    let painter = ui.painter().with_clip_rect(full);
-    let left = full.left() + bar.padding.left + bar.border_width.left;
-    let right = full.right() - bar.padding.right - bar.border_width.right;
-    let top = full.top() + bar.padding.top + bar.border_width.top;
-    // Laid out from the left, then turned in a right-to-left window: its tabs from the right.
-    let rtl = crate::mirror::window();
-    let flip = |r: Rect| {
-        if rtl {
-            Rect::from_x_y_ranges(
-                (full.left() + full.right() - r.right())..=(full.left() + full.right() - r.left()),
-                r.y_range(),
-            )
-        } else {
-            r
-        }
-    };
-
+    let left = full.left() + pad.left + border.left;
+    let right = full.right() - pad.right - border.right;
     // A stack's tabs are its strips: its bar only keeps New Tab.
     let tabs: Vec<(usize, pyrite_engine::TabInfo)> =
         shown_tabs(s).into_iter().enumerate().filter(|(_, t)| !pane.stacked && pane.tabs.contains(&t.id)).collect();
     let n = tabs.len().max(1) as f32;
     let room = (right - left - tab_h - GAP * n).max(0.0);
     let w = (room / n).min(base.max_width.unwrap_or(200.0)).max(MIN_TAB);
+    let row = Row {
+        full,
+        left,
+        top: full.top() + pad.top + border.top,
+        tab: vec2(w, tab_h),
+        pad: base.padding.top + base.padding.bottom,
+    };
     let mut ask = None;
-    let mut x = left;
     let mut spots = Vec::with_capacity(tabs.len());
-    for (i, t) in &tabs {
-        let i = *i;
+    for (k, (i, t)) in tabs.iter().enumerate() {
         // The tab the pane shows is highlighted in every pane (the focused one has the caret).
-        let shown = t.id == pane.shown;
-        let ltr = Rect::from_min_size(pos2(x, top), vec2(w, tab_h));
-        let rect = flip(ltr);
-        x += w + GAP;
-        spots.push(rect);
-        let id = ui.id().with(("tab", t.id));
-        let resp = ui.interact(rect, id, Sense::click_and_drag());
+        let (rect, resp, asked) = one_tab(ui, look, &row, k, *i, t, t.id == pane.shown);
         drops.follow(&resp, t.id, &t.title);
-        let side = (tab_h - pad.top - pad.bottom).max(8.0);
-        let close_ltr =
-            Rect::from_center_size(pos2(ltr.right() - pad.right - side / 2.0, ltr.center().y), vec2(side, side));
-        let close_rect = flip(close_ltr);
-        let close = ui.interact(close_rect, id.with("close"), Sense::click());
-        let hovered = resp.hovered() || close.hovered();
-        let classes: &[&str] = if shown { &["is-active"] } else { &[] };
-        let state = if hovered { State::HOVER } else { 0 };
-        let tab = Node::with("tab", classes).state(state);
-        let style = look.style_of(id, &[TABBAR, tab]);
-        paint_box(&painter, rect, &style);
-
-        let show_close = shown || hovered || t.pinned;
-        let text_left = ltr.left() + style.padding.left + style.border_width.left;
-        let text_right = if show_close { close_ltr.left() - 4.0 } else { ltr.right() - style.padding.right };
-        let fg = tint(style.color, &style);
-        let mut job = LayoutJob::single_section(
-            t.title.clone(),
-            egui::TextFormat { font_id: look.font(&style), color: fg, ..Default::default() },
-        );
-        job.wrap = TextWrapping {
-            max_width: (text_right - text_left).max(1.0),
-            max_rows: 1,
-            break_anywhere: true,
-            overflow_character: Some('…'),
-        };
-        let galley = ui.ctx().fonts_mut(|f| f.layout_job(job));
-        let text = flip(Rect::from_x_y_ranges(text_left..=text_right.max(text_left), rect.y_range()));
-        let text_x = if rtl { text.right() - galley.size().x } else { text.left() };
-        painter.galley(pos2(text_x, rect.center().y - galley.size().y / 2.0), galley, fg);
-        if show_close {
-            let button = Node::new("button").state(button_state(&close, true));
-            let b = look.style_of(close.id, &[TABBAR, tab, button]);
-            paint_box(&painter, close_rect, &b);
-            let inset = (b.padding.top + 2.0).min(side / 3.0);
-            if t.pinned {
-                pin(&painter, close_rect, tint(b.color, &b));
-            } else {
-                cross(&painter, close_rect.shrink(inset), tint(b.color, &b));
-            }
-        }
-        resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
-        close.widget_info(|| {
-            egui::WidgetInfo::labeled(
-                egui::WidgetType::Button,
-                show_close,
-                if t.pinned {
-                    pyrite_i18n::fill(tr("Unpin {name}"), &[("name", &t.title)])
-                } else {
-                    pyrite_i18n::fill(tr("Close {name}"), &[("name", &t.title)])
-                },
-            )
-        });
-
-        if t.pinned && close.clicked() {
-            ask = Some(TabAsk::Then(i, "workspace.togglePin"));
-        } else if resp.middle_clicked() || close.middle_clicked() || (show_close && close.clicked()) {
-            ask = Some(TabAsk::Close(i));
-        } else if resp.clicked() || close.clicked() {
-            ask = Some(TabAsk::Activate(i));
-        }
+        spots.push(rect);
+        ask = asked.or(ask);
         let title = t.title.clone();
         let resp = resp.on_hover_text(t.path.as_ref().map_or(title, |p| p.display().to_string()));
-        crate::menu::show(egui::Popup::context_menu(&resp), |ui| tab_menu(ui, look, s, i, t, false, &mut ask));
+        crate::menu::show(egui::Popup::context_menu(&resp), |ui| tab_menu(ui, look, s, *i, t, false, &mut ask));
     }
     drops.bars.push((pane.id, full, spots));
 
-    let plus_ltr = Rect::from_min_size(pos2(x, top), vec2(tab_h, tab_h));
-    let rect = flip(plus_ltr);
-    let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());
-    let b = look.style_of(resp.id, &[TABBAR, Node::new("button").state(button_state(&resp, true))]);
-    paint_box(&painter, rect, &b);
-    plus(&painter, rect.shrink((b.padding.top + 4.0).min(tab_h / 3.0)), tint(b.color, &b));
-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("New tab")));
-    if resp.on_hover_text(tr("New Tab (Mod+T)")).clicked() {
+    let button = Rect::from_min_size(pos2(row.after(tabs.len()), row.top), vec2(tab_h, tab_h));
+    if new_tab_button(ui, look, full, crate::mirror::turned(button, full), pane) {
         // In this pane: it gets the focus first.
         let shown = s.tab_index(pane.shown).filter(|_| pane.shown != s.tab_id());
         ask = Some(shown.map_or(TabAsk::New, |i| TabAsk::Then(i, "workspace.newTab")));
     }
-    (ask, Some(flip(Rect::from_x_y_ranges(left..=plus_ltr.right(), full.y_range()))))
+    let used = Rect::from_x_y_ranges(left..=button.right(), full.y_range());
+    (ask, Some(crate::mirror::turned(used, full)))
+}
+
+/// The `k`-th tab of a bar, `t`, the window's `i`-th: its place, what the pointer does there,
+/// and what a click on it or on its cross asks for. `shown`: its pane shows it.
+fn one_tab(
+    ui: &egui::Ui,
+    look: &mut Look,
+    row: &Row,
+    k: usize,
+    i: usize,
+    t: &pyrite_engine::TabInfo,
+    shown: bool,
+) -> (Rect, egui::Response, Option<TabAsk>) {
+    let turned = |r: Rect| crate::mirror::turned(r, row.full);
+    let ltr = row.tab(k);
+    let rect = turned(ltr);
+    let id = ui.id().with(("tab", t.id));
+    let resp = ui.interact(rect, id, Sense::click_and_drag());
+    let base = look.style(&[TABBAR, Node::new("tab")]);
+    let side = (row.tab.y - row.pad).max(8.0);
+    let cross_x = ltr.right() - base.padding.right - side / 2.0;
+    let close_ltr = Rect::from_center_size(pos2(cross_x, ltr.center().y), vec2(side, side));
+    let close = ui.interact(turned(close_ltr), id.with("close"), Sense::click());
+    let hovered = resp.hovered() || close.hovered();
+    let classes: &[&str] = if shown { &["is-active"] } else { &[] };
+    let tab = Node::with("tab", classes).state(if hovered { State::HOVER } else { 0 });
+    let style = look.style_of(id, &[TABBAR, tab]);
+    let painter = ui.painter().with_clip_rect(row.full);
+    paint_box(&painter, rect, &style);
+
+    let show_close = shown || hovered || t.pinned;
+    let from = ltr.left() + style.padding.left + style.border_width.left;
+    let to = if show_close { close_ltr.left() - 4.0 } else { ltr.right() - style.padding.right };
+    let text = turned(Rect::from_x_y_ranges(from..=to.max(from), rect.y_range()));
+    paint_title(&painter, look, &t.title, text, (to - from).max(1.0), &style);
+    if show_close {
+        let button = Node::new("button").state(button_state(&close, true));
+        let b = look.style_of(close.id, &[TABBAR, tab, button]);
+        paint_box(&painter, close.rect, &b);
+        if t.pinned {
+            pin(&painter, close.rect, tint(b.color, &b));
+        } else {
+            cross(&painter, close.rect.shrink((b.padding.top + 2.0).min(side / 3.0)), tint(b.color, &b));
+        }
+    }
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, shown, &t.title));
+    close.widget_info(|| {
+        let label = if t.pinned { tr("Unpin {name}") } else { tr("Close {name}") };
+        let label = pyrite_i18n::fill(label, &[("name", &t.title)]);
+        egui::WidgetInfo::labeled(egui::WidgetType::Button, show_close, label)
+    });
+
+    let ask = if t.pinned && close.clicked() {
+        Some(TabAsk::Then(i, "workspace.togglePin"))
+    } else if resp.middle_clicked() || close.middle_clicked() || (show_close && close.clicked()) {
+        Some(TabAsk::Close(i))
+    } else if resp.clicked() || close.clicked() {
+        Some(TabAsk::Activate(i))
+    } else {
+        None
+    };
+    (rect, resp, ask)
+}
+
+/// A tab's title in `room`, on one row, cut with `…` past `width`.
+fn paint_title(painter: &egui::Painter, look: &Look, title: &str, room: Rect, width: f32, style: &ComputedStyle) {
+    let ink = tint(style.color, style);
+    let format = egui::TextFormat { font_id: look.font(style), color: ink, ..Default::default() };
+    let mut job = LayoutJob::single_section(title.to_string(), format);
+    job.wrap = TextWrapping { max_width: width, max_rows: 1, break_anywhere: true, overflow_character: Some('…') };
+    let galley = painter.layout_job(job);
+    let x = if crate::mirror::window() { room.right() - galley.size().x } else { room.left() };
+    painter.galley(pos2(x, room.center().y - galley.size().y / 2.0), galley, ink);
+}
+
+/// The button after a bar's tabs (`full`: the bar), at `rect`; whether it was clicked.
+fn new_tab_button(ui: &egui::Ui, look: &mut Look, full: Rect, rect: Rect, pane: &Pane) -> bool {
+    let resp = ui.interact(rect, ui.id().with(("new-tab", pane.id)), Sense::click());
+    let b = look.style_of(resp.id, &[TABBAR, Node::new("button").state(button_state(&resp, true))]);
+    let painter = ui.painter().with_clip_rect(full);
+    paint_box(&painter, rect, &b);
+    plus(&painter, rect.shrink((b.padding.top + 4.0).min(rect.height() / 3.0)), tint(b.color, &b));
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("New tab")));
+    resp.on_hover_text(tr("New Tab (Mod+T)")).clicked()
 }
 
 /// The open tabs as the window shows them: the engine's own titles (an empty tab's, the

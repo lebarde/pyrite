@@ -159,98 +159,8 @@ impl App {
         }
         // What is on the ground (buttons, tabs): a press there never moves the window.
         self.title_taken.clear();
-        let h = full.height();
-        let mid = full.center().y;
-        let ribbon = self.ribbon_width();
-        // Laid out left to right in `v`, then turned there in a right-to-left window.
-        let rtl = crate::mirror::window();
-        let v = self.title_ground(full);
-        let b = self.title_side();
-        let flip = |r: Rect| {
-            if rtl {
-                let (a, b) = (v.left() + v.right() - r.right(), v.left() + v.right() - r.left());
-                Rect::from_x_y_ranges(a..=b, r.y_range())
-            } else {
-                r
-            }
-        };
-
-        // Left: the left panel's toggle, above the ribbon; then the icon.
-        let left_open = self.session.workspace.left_sidebar;
-        let toggle = flip(Rect::from_center_size(pos2(v.left() + ribbon / 2.0, mid), Vec2::splat(b)));
-        let classes: &[&str] = if left_open { &["is-active"] } else { &[] };
-        if self.title_button(ui, toggle, "workspace.toggleLeftSidebar", None, classes) {
-            self.run("workspace.toggleLeftSidebar", json!({}));
-        }
-        let icon_side = Self::icon_side(h);
-        let icon =
-            flip(Rect::from_center_size(pos2(v.left() + ribbon + 6.0 + icon_side / 2.0, mid), Vec2::splat(icon_side)));
-        if let Some(tex) = self.icon_texture(ui.ctx()) {
-            ui.painter().image(
-                tex.id(),
-                icon,
-                Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0)),
-                egui::Color32::WHITE,
-            );
-        }
-
-        // Back and forward through what the tab has shown (from the right, pointing right, in a
-        // right-to-left window).
-        // On a narrow window they are in the navigation bar (`navbar`), as on a phone.
-        let mut road = v.left() + self.road_left(h);
-        let ways = if rtl { ["arrow-right", "arrow-left"] } else { ["arrow-left", "arrow-right"] };
-        let ways_here = if self.compact { &[][..] } else { &[("nav.back", ways[0]), ("nav.forward", ways[1])][..] };
-        for &(id, icon) in ways_here {
-            let r = flip(Rect::from_center_size(pos2(road + b / 2.0, mid), Vec2::splat(b)));
-            if self.title_button(ui, r, id, Some(icon), &[]) {
-                self.run(id, json!({}));
-                self.editor.reveal = true;
-            }
-            road += b + 2.0;
-        }
-
-        // Right, from the edge: the window's buttons, the right panel's toggle, the view.
-        let mut x = full.right();
-        if self.frameless {
-            let maximized = ui.ctx().input(|i| i.viewport().maximized == Some(true));
-            for (id, icon, classes) in [
-                ("window.close", None, &["close"][..]),
-                ("window.toggleMaximize", Some(if maximized { "window-restore" } else { "window-maximize" }), &[][..]),
-                ("window.minimize", None, &[][..]),
-            ] {
-                x -= WINDOW_BUTTON;
-                let r = Rect::from_min_size(pos2(x, full.top()), vec2(WINDOW_BUTTON, h));
-                if self.title_button(ui, r, id, icon, classes) {
-                    self.run(id, json!({}));
-                }
-            }
-            x -= 6.0;
-        }
-        // Turned, the rest goes from the left of the window's buttons.
-        if rtl {
-            x = v.right();
-        }
-        // On a phone, the note's menu is at the very end, as Obsidian's (⋮).
-        if self.compact {
-            x -= b + 4.0;
-            let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
-            self.note_menu_button(ui, r);
-        }
-        let right_open = self.session.workspace.right_sidebar;
-        x -= b + 4.0;
-        let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
-        let classes: &[&str] = if right_open { &["is-active"] } else { &[] };
-        if self.title_button(ui, r, "workspace.toggleRightSidebar", None, classes) {
-            self.run("workspace.toggleRightSidebar", json!({}));
-        }
-        // The note's view: the book reads it, the pencil edits it again.
-        x -= b + 2.0;
-        let r = flip(Rect::from_center_size(pos2(x + b / 2.0, mid), Vec2::splat(b)));
-        let reading = self.session.appearance.mode == Mode::Reading;
-        let view = "workspace.togglePreviewMode";
-        if self.title_button(ui, r, view, Some(if reading { "edit" } else { "read" }), &[]) {
-            self.run(view, json!({}));
-        }
+        self.title_start(ui, full);
+        self.title_end(ui, full);
 
         // The middle: the tabs of the panes along the top, each over its pane; on a narrow
         // window, the note's title and the list of tabs.
@@ -276,6 +186,110 @@ impl App {
         if let Some(a) = asked {
             self.tab_ask(a);
         }
+    }
+
+    /// A button of the title bar for a command: a click runs it.
+    fn title_command(
+        &mut self,
+        ui: &mut egui::Ui,
+        rect: Rect,
+        id: &'static str,
+        icon: Option<&'static str>,
+        classes: &'static [&'static str],
+    ) -> bool {
+        let clicked = self.title_button(ui, rect, id, icon, classes);
+        if clicked {
+            self.run(id, json!({}));
+        }
+        clicked
+    }
+
+    /// Where a button centred at `x` goes: laid out left to right in the bar's ground, then
+    /// turned there in a right-to-left window.
+    fn title_spot(&self, full: Rect, x: f32) -> Rect {
+        let button = Rect::from_center_size(pos2(x, full.center().y), Vec2::splat(self.title_side()));
+        crate::mirror::turned(button, self.title_ground(full))
+    }
+
+    /// The bar's start: the left panel's toggle, above the ribbon; the icon; back and forward
+    /// through what the tab has shown.
+    fn title_start(&mut self, ui: &mut egui::Ui, full: Rect) {
+        let ground = self.title_ground(full);
+        let ribbon = self.ribbon_width();
+        let active = |on: bool| if on { &["is-active"][..] } else { &[] };
+        let toggle = self.title_spot(full, ground.left() + ribbon / 2.0);
+        let open = self.session.workspace.left_sidebar;
+        self.title_command(ui, toggle, "workspace.toggleLeftSidebar", None, active(open));
+        if let Some(tex) = self.icon_texture(ui.ctx()) {
+            let side = Self::icon_side(full.height());
+            let at = pos2(ground.left() + ribbon + 6.0 + side / 2.0, full.center().y);
+            let icon = crate::mirror::turned(Rect::from_center_size(at, Vec2::splat(side)), ground);
+            let whole = Rect::from_min_max(pos2(0.0, 0.0), pos2(1.0, 1.0));
+            ui.painter().image(tex.id(), icon, whole, egui::Color32::WHITE);
+        }
+        // On a narrow window they are in the navigation bar (`navbar`), as on a phone.
+        if self.compact {
+            return;
+        }
+        // (From the right, pointing right, in a right-to-left window.)
+        let (back, forward) =
+            if crate::mirror::window() { ("arrow-right", "arrow-left") } else { ("arrow-left", "arrow-right") };
+        let side = self.title_side();
+        let mut x = ground.left() + self.road_left(full.height()) + side / 2.0;
+        for (id, icon) in [("nav.back", back), ("nav.forward", forward)] {
+            let r = self.title_spot(full, x);
+            if self.title_command(ui, r, id, Some(icon), &[]) {
+                self.editor.reveal = true;
+            }
+            x += side + 2.0;
+        }
+    }
+
+    /// The bar's end, from the edge: the window's buttons, the note's menu on a phone, the
+    /// right panel's toggle, the view.
+    fn title_end(&mut self, ui: &mut egui::Ui, full: Rect) {
+        let mut x = full.right();
+        if self.frameless {
+            x = self.draw_window_buttons(ui, full);
+        }
+        // Turned, the rest goes from the left of the window's buttons.
+        if crate::mirror::window() {
+            x = self.title_ground(full).right();
+        }
+        let side = self.title_side();
+        // On a phone, the note's menu is at the very end, as Obsidian's (⋮).
+        if self.compact {
+            x -= side + 4.0;
+            let r = self.title_spot(full, x + side / 2.0);
+            self.note_menu_button(ui, r);
+        }
+        x -= side + 4.0;
+        let r = self.title_spot(full, x + side / 2.0);
+        let classes: &[&str] = if self.session.workspace.right_sidebar { &["is-active"] } else { &[] };
+        self.title_command(ui, r, "workspace.toggleRightSidebar", None, classes);
+        // The note's view: the book reads it, the pencil edits it again.
+        x -= side + 2.0;
+        let r = self.title_spot(full, x + side / 2.0);
+        let icon = if self.session.appearance.mode == Mode::Reading { "edit" } else { "read" };
+        self.title_command(ui, r, "workspace.togglePreviewMode", Some(icon), &[]);
+    }
+
+    /// The buttons that close, maximize and minimize a window without the system's frame, from
+    /// the right edge; where what goes before them ends.
+    fn draw_window_buttons(&mut self, ui: &mut egui::Ui, full: Rect) -> f32 {
+        let maximized = ui.ctx().input(|i| i.viewport().maximized == Some(true));
+        let maximize = if maximized { "window-restore" } else { "window-maximize" };
+        let mut x = full.right();
+        for (id, icon, classes) in [
+            ("window.close", None, &["close"][..]),
+            ("window.toggleMaximize", Some(maximize), &[]),
+            ("window.minimize", None, &[]),
+        ] {
+            x -= WINDOW_BUTTON;
+            let r = Rect::from_min_size(pos2(x, full.top()), vec2(WINDOW_BUTTON, full.height()));
+            self.title_command(ui, r, id, icon, classes);
+        }
+        x - 6.0
     }
 
     /// A narrow window's title, in `room` of the title bar, as Obsidian's on a phone: the

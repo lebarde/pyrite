@@ -917,18 +917,21 @@ impl BasePane {
                 }
                 Some(cell) => {
                     let (text_rect, link) = paint_cell_text(ui, look, &st, c, &row.path, cell, cell_rect);
+                    let shown = || cell_text(c, &row.path, cell);
+                    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, true, shown()));
                     let on_text = link && resp.hover_pos().is_some_and(|p| text_rect.contains(p));
                     if on_text {
                         ui.ctx().set_cursor_icon(crate::look::portable_cursor(egui::CursorIcon::PointingHand));
                     }
-                    // A link's text followed: no selection.
-                    if resp.clicked() && on_text {
+                    // A link's text followed: no selection (Shift+click selects up to there).
+                    let follows = on_text && !ui.input(|i| i.modifiers.shift);
+                    if let Some(new_tab) = crate::shell::opens(&resp).filter(|_| follows) {
                         let target = match cell {
-                            Ok(v @ BValue::Link { .. }) => link_path(s, v, &row.path),
+                            Ok(v @ BValue::Link { .. }) => link_path(s, v),
                             _ => Some(row.path.to_string()),
                         };
                         if let Some(t) = target {
-                            asks.push(BaseAsk::Open(t, ui.input(|i| i.modifiers.command)));
+                            asks.push(BaseAsk::Open(t, new_tab));
                         }
                         continue;
                     }
@@ -1139,6 +1142,8 @@ impl BasePane {
             .collect();
         let h = pic_h + st.padding.top + st.padding.bottom + line_h * (1 + values.len()) as f32;
         let (rect, resp) = ui.allocate_exact_size(vec2(width, h), Sense::click_and_drag());
+        let name = file_basename(&row.path);
+        resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, name));
         let hovered = resp.hovered();
         let st = look.style_of(resp.id, &[BASE, Node::new("card").state(if hovered { State::HOVER } else { 0 })]);
         paint_box(ui.painter(), rect, &st);
@@ -1207,8 +1212,8 @@ impl BasePane {
                         ui.spacing_mut().item_spacing = vec2(GAP, GAP);
                         for row in &g.rows {
                             let resp = self.card(ui, look, s, b, r, row, width, picture);
-                            if resp.clicked() {
-                                asks.push(BaseAsk::Open(row.path.to_string(), ui.input(|i| i.modifiers.command)));
+                            if let Some(new_tab) = crate::shell::opens(&resp) {
+                                asks.push(BaseAsk::Open(row.path.to_string(), new_tab));
                             }
                         }
                     });
@@ -1238,8 +1243,8 @@ impl BasePane {
                             )
                             .sense(Sense::click()),
                         );
-                        if resp.clicked() {
-                            asks.push(BaseAsk::Open(row.path.to_string(), ui.input(|i| i.modifiers.command)));
+                        if let Some(new_tab) = crate::shell::opens(&resp) {
+                            asks.push(BaseAsk::Open(row.path.to_string(), new_tab));
                         }
                         let rest: Vec<String> = r
                             .columns
@@ -1302,11 +1307,8 @@ impl BasePane {
                             crate::kinetic::show(ui, egui::ScrollArea::vertical().id_salt(("col", &g.label)), |ui| {
                                 for row in &g.rows {
                                     let resp = self.card(ui, look, s, b, r, row, COLUMN_WIDTH - 4.0, false);
-                                    if resp.clicked() {
-                                        asks.push(BaseAsk::Open(
-                                            row.path.to_string(),
-                                            ui.input(|i| i.modifiers.command),
-                                        ));
+                                    if let Some(new_tab) = crate::shell::opens(&resp) {
+                                        asks.push(BaseAsk::Open(row.path.to_string(), new_tab));
                                     }
                                     if resp.drag_started() && editable {
                                         self.dragged = Some(row.path.to_string());
@@ -1486,10 +1488,9 @@ fn paint_cell_text(
     (text_rect, link)
 }
 
-/// The vault path a link value leads to, seen from `from`.
-fn link_path(s: &Session, v: &BValue, from: &str) -> Option<String> {
+/// The vault path a link value leads to.
+fn link_path(s: &Session, v: &BValue) -> Option<String> {
     let BValue::Link { target, .. } = v else { return None };
-    let _ = from;
     let note = s.graph.resolve(target).map(|p| p.as_str().to_string());
     note.or_else(|| Some(target.to_string()))
 }

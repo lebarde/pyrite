@@ -224,10 +224,12 @@ impl Editing {
                     if remove {
                         let left: Vec<String> = items.iter().filter(|x| *x != item).cloned().collect();
                         asked = Some(set_items(&p.key, &left));
-                    } else if open && p.kind == PropType::Tags {
+                    } else if open.is_some() && p.kind == PropType::Tags {
                         asked = Some(("workspace.showSearch", json!({"query": format!("tag:#{item}")})));
-                    } else if open && let Some(path) = linked_note(s, item) {
-                        asked = Some(("file.open", json!({"path": path})));
+                    } else if let Some(new_tab) = open
+                        && let Some(path) = linked_note(s, item)
+                    {
+                        asked = Some(("file.open", json!({"path": path, "newTab": new_tab})));
                     }
                 }
                 let mut text = match &self.item {
@@ -293,8 +295,8 @@ impl Editing {
                 button.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, label));
                 let tint = ui.visuals().widgets.inactive.fg_stroke.color;
                 crate::icons::paint("link", ui.painter(), rect.shrink(3.0), tint);
-                if button.on_hover_text(label).clicked() {
-                    return Some(("file.open", json!({"path": path})));
+                if let Some(new_tab) = crate::shell::opens(&button.on_hover_text(label)) {
+                    return Some(("file.open", json!({"path": path, "newTab": new_tab})));
                 }
                 typed.map(|t| set_value(&p.key, &t))
             }
@@ -514,8 +516,14 @@ fn linked_note(s: &Session, value: &str) -> Option<String> {
     pyrite_engine::properties::linked_note(s, from.as_ref(), value).map(|p| p.as_str().to_string())
 }
 
-/// One item of a list: the pill and its ×. Answers `(clicked, remove)`.
-fn pill(ui: &mut egui::Ui, look: &mut Look, style: &pyrite_engine::style::ComputedStyle, text: &str) -> (bool, bool) {
+/// One item of a list: the pill and its ×. Answers whether it is to open (in a new tab or not,
+/// see [`crate::shell::opens`]) and whether its × was clicked.
+fn pill(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    style: &pyrite_engine::style::ComputedStyle,
+    text: &str,
+) -> (Option<bool>, bool) {
     let font = look.font(style);
     let ink = color(style.color);
     let galley = ui.painter().layout_no_wrap(text.to_string(), font.clone(), ink);
@@ -534,7 +542,7 @@ fn pill(ui: &mut egui::Ui, look: &mut Look, style: &pyrite_engine::style::Comput
     let close = ui.interact(x, resp.id.with("remove"), Sense::click());
     close.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, format!("× {text}")));
     ui.painter().galley(egui::pos2(x.left(), at.y), cross, ink);
-    (resp.clicked(), close.clicked())
+    (crate::shell::opens(&resp), close.clicked())
 }
 
 /// The properties' heading, which folds them (a click: `props.toggleFold`).

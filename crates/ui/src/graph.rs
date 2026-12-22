@@ -34,8 +34,8 @@ pub const GRAPH: Node<'static> = Node::new("graph");
 pub enum GraphAsk {
     /// Open a note (its vault path), in a new tab if asked.
     Open(String, bool),
-    /// Follow a link to a missing note (it creates it).
-    Follow(String),
+    /// Follow a link to a missing note (it creates it), in a new tab if asked.
+    Follow(String, bool),
     /// Run a command (the filters).
     Run(&'static str, Value),
     /// A note's context menu asked for something (on this vault path).
@@ -513,13 +513,12 @@ impl GraphPane {
         crate::menu::show(egui::Popup::context_menu(&resp), |ui| menu_ask = self.context_menu(ui, look, s));
         if resp.double_clicked() && self.hover.is_none() {
             self.follow = true;
-        } else if resp.clicked()
+        } else if let Some(new_tab) = crate::shell::opens(&resp)
             && let Some(n) = self.hover.and_then(|i| self.data.nodes.get(i))
         {
-            let new_tab = ui.input(|i| i.modifiers.command);
             ask = match n.kind {
                 NodeKind::Note => Some(GraphAsk::Open(n.id.clone(), new_tab)),
-                NodeKind::Unresolved => Some(GraphAsk::Follow(n.id.clone())),
+                NodeKind::Unresolved => Some(GraphAsk::Follow(n.id.clone(), new_tab)),
                 NodeKind::Tag => None,
             };
         }
@@ -626,7 +625,7 @@ impl GraphPane {
                     ui.separator();
                     if crate::menu::item(ui, look, "new", tr("Create this note"), "", &[], true).clicked() {
                         ui.close();
-                        return Some(GraphAsk::Follow(n.id.clone()));
+                        return Some(GraphAsk::Follow(n.id.clone(), false));
                     }
                 }
                 None

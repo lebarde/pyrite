@@ -365,10 +365,9 @@ impl SearchPane {
                 let matches = at(r, "matches").as_array().map_or(&[][..], Vec::as_slice);
                 let count = if matches.is_empty() { String::new() } else { matches.len().to_string() };
                 let resp = row(ui, look, EXPLORER, &["note"], 0.0, name, &count, None);
-                if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
-                    ask = Some(Ask::OpenInNewTab(path.to_string()));
-                } else if resp.clicked() {
-                    ask = Some(Ask::Open(path.to_string()));
+                if let Some(new_tab) = crate::shell::opens(&resp) {
+                    let path = path.to_string();
+                    ask = Some(if new_tab { Ask::OpenInNewTab(path) } else { Ask::Open(path) });
                 }
                 let shown = if collapsed { 0 } else { 8 };
                 for (mi, m) in matches.iter().take(shown).enumerate() {
@@ -392,8 +391,8 @@ impl SearchPane {
                         snippet_row(ui, look, &item, &mark, text, &ranges)
                     };
                     heights.insert((ri, mi), resp.rect.height());
-                    if resp.clicked() {
-                        ask = Some(Ask::Find(path.to_string(), block));
+                    if let Some(new_tab) = crate::shell::opens(&resp) {
+                        ask = Some(Ask::Find(path.to_string(), block, new_tab));
                     }
                 }
                 ui.add_space(4.0);

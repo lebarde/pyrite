@@ -252,7 +252,7 @@ impl Preview {
             ctx.request_discard("the page preview changed height");
         }
         let over = ctx.pointer_latest_pos().is_some_and(|p| area.response.rect.contains(p));
-        let new_tab = ctx.input(|i| i.modifiers.command);
+        let new_tab = ctx.input(|i| i.modifiers.command || i.pointer.button_released(egui::PointerButton::Middle));
         let followed = (asked == Some(Action::Focus)).then(|| (open.target.clone(), new_tab));
         (over, followed)
     }

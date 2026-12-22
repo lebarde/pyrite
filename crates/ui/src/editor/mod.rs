@@ -1271,7 +1271,11 @@ impl Editor {
             }
             return;
         }
-        // Another pane: a click makes it the active one.
+        // Another pane: a click makes it the active one (a page preview opens its note).
+        if view.preview && resp.middle_clicked() {
+            *asked = Some(Action::Focus);
+            return;
+        }
         if !view.active {
             let link = resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
                 match under.target(p, under.mods.command) {
@@ -1864,8 +1868,8 @@ fn footer_rows(ui: &mut egui::Ui, sources: &[String]) -> Option<Action> {
         let name = path.strip_suffix(".md").unwrap_or(path);
         let name = name.rsplit('/').next().unwrap_or(name);
         let r = ui.link(name).on_hover_text(path.as_str());
-        if r.clicked() {
-            asked = Some(Action::OpenNote(path.clone(), ui.input(|i| i.modifiers.command)));
+        if let Some(new_tab) = crate::shell::opens(&r) {
+            asked = Some(Action::OpenNote(path.clone(), new_tab));
         }
     }
     asked

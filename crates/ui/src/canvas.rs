@@ -619,6 +619,15 @@ impl CanvasPane {
                 self.select_at(r, board, cards, at);
             }
         }
+        // The middle button opens a note's card or a link's, as it opens a link in a note.
+        if resp.middle_clicked() && self.editing.is_none() {
+            let card = at.hovered.as_deref().and_then(|id| cards.get(id));
+            ask = card.and_then(|c| match c.kind.as_str() {
+                "file" => c.file.clone().map(CanvasAsk::Open),
+                "link" => c.url.clone().map(CanvasAsk::Url),
+                _ => None,
+            });
+        }
         // A right click on something outside the selection selects it, for its menu.
         if resp.secondary_clicked() && self.editing.is_none() {
             let held = at.hovered.as_ref().is_some_and(|id| self.selected_cards().contains(id));

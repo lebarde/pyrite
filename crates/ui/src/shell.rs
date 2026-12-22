@@ -38,8 +38,9 @@ pub enum Ask {
     Run(&'static str, serde_json::Value),
     /// Ask for a command's parameters, filled from this JSON, in its form.
     Form(&'static str, String),
-    /// Open a note and select what the search found on this line (the search query's words).
-    Find(String, usize),
+    /// Open a note, in a new tab if asked, and select what the search found on this line (the
+    /// search query's words).
+    Find(String, usize, bool),
     /// Put the caret at the start of this line of the open note (the outline).
     Caret(usize),
     /// Replace what this query finds with this text (after the app shows how much).
@@ -234,19 +235,22 @@ fn row_sensing(
     resp
 }
 
-/// A click on a note opens it; Mod+click or a middle click opens it in a new tab. Hovered, its
+/// Whether `resp`, which stands for a note, was asked to open it, and then whether in a new tab:
+/// a click opens it, Mod+click and the middle button in a new tab. The one rule for every view.
+pub(crate) fn opens(resp: &egui::Response) -> Option<bool> {
+    if resp.middle_clicked() {
+        return Some(true);
+    }
+    resp.clicked().then(|| resp.ctx.input(|i| i.modifiers.command))
+}
+
+/// A click on a note opens it, as [`opens`] says. Hovered, its
 /// preview shows as Settings › Page preview says for `source`.
 fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String, source: &'static str) -> Option<Ask> {
     if resp.hovered() {
         crate::preview::hovering(ui.ctx(), path.clone(), resp.rect, source);
     }
-    if resp.middle_clicked() || resp.clicked() && ui.input(|i| i.modifiers.command) {
-        Some(Ask::OpenInNewTab(path))
-    } else if resp.clicked() {
-        Some(Ask::Open(path))
-    } else {
-        None
-    }
+    opens(resp).map(|new_tab| if new_tab { Ask::OpenInNewTab(path) } else { Ask::Open(path) })
 }
 
 pub(crate) fn heading(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, text: &str) {
@@ -817,8 +821,9 @@ impl Backlinks {
                         .flatten()
                         .filter_map(|r| Some((r.get(0)?.as_u64()? as usize, r.get(1)?.as_u64()? as usize)))
                         .collect();
-                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &links).clicked() {
-                        ask = Some(Ask::Find(path.clone(), block));
+                    let resp = crate::panels::snippet_row(ui, look, &item, &mark, text, &links);
+                    if let Some(new_tab) = opens(&resp) {
+                        ask = Some(Ask::Find(path.clone(), block, new_tab));
                     }
                 }
             }
@@ -849,8 +854,9 @@ impl Backlinks {
                     let (block, off, len) = (num("block"), num("off"), num("len"));
                     let text = line.get("text").and_then(|t| t.as_str()).unwrap_or("");
                     let hit = [(off, off.saturating_add(len))];
-                    if crate::panels::snippet_row(ui, look, &item, &mark, text, &hit).clicked() {
-                        ask = Some(Ask::Find(path.clone(), block));
+                    let resp = crate::panels::snippet_row(ui, look, &item, &mark, text, &hit);
+                    if let Some(new_tab) = opens(&resp) {
+                        ask = Some(Ask::Find(path.clone(), block, new_tab));
                     }
                     if row(ui, look, BACKLINKS, &["action"], 12.0, tr("Link"), "", None).clicked() {
                         let params = json!({"path": path, "block": block, "off": off, "len": len, "target": current});

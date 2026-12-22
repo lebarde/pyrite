@@ -154,13 +154,12 @@ impl BookmarksPane {
         if resp.drag_started() {
             self.dragging = Some(r.index);
         }
-        let new_tab = resp.middle_clicked() || resp.clicked() && ui.input(|x| x.modifiers.command);
         let mut ask = None;
         if group && resp.clicked() {
             if !self.folded.remove(&r.key) {
                 self.folded.insert(r.key.clone());
             }
-        } else if new_tab || resp.clicked() {
+        } else if let Some(new_tab) = crate::shell::opens(&resp) {
             ask = Some(Ask::Run("bookmark.open", json!({"index": r.index, "newTab": new_tab})));
         }
         if r.field("type") == "file" && resp.hovered() {

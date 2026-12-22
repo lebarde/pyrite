@@ -219,8 +219,8 @@ impl MapView {
         self.paint_places(look, &painter, &sea, rect, &mut taken);
         if let Some(pin) = hovered.and_then(|i| pins.get(i)) {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
-            if resp.clicked() {
-                asks.push(BaseAsk::Open(pin.path.to_string(), ui.input(|i| i.modifiers.command)));
+            if let Some(new_tab) = crate::shell::opens(&resp) {
+                asks.push(BaseAsk::Open(pin.path.to_string(), new_tab));
             }
             // Its name, even when there was no room to write it.
             resp.clone().on_hover_text(pin.name);

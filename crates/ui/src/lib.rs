@@ -1017,28 +1017,31 @@ impl App {
                     json!({"anchor": {"block": block, "off": 0}, "focus": {"block": block, "off": 0}}),
                 );
             }
-            Ask::Find(path, block) => self.find(&path, block),
+            Ask::Find(path, block, new_tab) => self.find(&path, block, new_tab),
         }
         self.editor.reveal = true;
     }
 
-    /// Open `path` (unless it is the open note) and select the search's first hit on line
-    /// `block`, or put the caret at the line's start.
-    fn find(&mut self, path: &str, block: usize) {
-        let active = self
-            .session
-            .tab
-            .path
-            .as_ref()
-            .and_then(|p| pyrite_engine::vault::note_path(&self.session, p))
-            .is_some_and(|n| n.as_str() == path);
-        if !active {
-            self.run("file.open", json!({"path": path}));
+    /// Open `path` (unless it is the open note, or a new tab is asked for) and select the
+    /// search's first hit on line `block`, or put the caret at the line's start.
+    fn find(&mut self, path: &str, block: usize, new_tab: bool) {
+        if new_tab || !self.shows_note(path) {
+            self.run("file.open", json!({"path": path, "newTab": new_tab}));
+        }
+        // It couldn't open, or new tabs open behind the active one: another note's caret stays.
+        if !self.shows_note(path) {
+            return;
         }
         let q = pyrite_engine::query::Query::parse_with(&self.session.search_query, self.session.search_compare(false));
         let line = self.session.tab.doc.block(block).map(|b| b.text.clone()).unwrap_or_default();
         let (a, b) = q.hits(&line).first().copied().unwrap_or((0, 0));
         self.run("select.set", json!({"anchor": {"block": block, "off": a}, "focus": {"block": block, "off": b}}));
+    }
+
+    /// Whether the active tab shows the vault's note at `path`.
+    fn shows_note(&self, path: &str) -> bool {
+        let open = self.session.tab.path.as_ref();
+        open.and_then(|p| pyrite_engine::vault::note_path(&self.session, p)).is_some_and(|n| n.as_str() == path)
     }
 
     /// Once per frame before `ui`: answer control requests on the UI thread.
@@ -1178,7 +1181,9 @@ impl App {
     fn graph_ask(&mut self, ask: graph::GraphAsk) {
         match ask {
             graph::GraphAsk::Open(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
-            graph::GraphAsk::Follow(target) => self.run("link.followLink", json!({"target": target})),
+            graph::GraphAsk::Follow(target, new_tab) => {
+                self.run("link.followLink", json!({"target": target, "newTab": new_tab}));
+            }
             graph::GraphAsk::Run(id, params) => self.run(id, params),
             graph::GraphAsk::Note(ask, path) => self.panel_ask(Ask::from_note(ask, path)),
             graph::GraphAsk::OpenVault => self.browse(None),
@@ -1356,6 +1361,8 @@ mod tests_chat;
 mod tests_dock;
 #[cfg(test)]
 mod tests_explorer;
+#[cfg(test)]
+mod tests_gestures;
 #[cfg(test)]
 mod tests_phone;
 #[cfg(test)]

@@ -80,7 +80,7 @@ pub(super) fn written(records: &[Record], open: &BTreeSet<Fold>, busy: bool) -> 
             continue;
         }
         match record {
-            Record::User(text) => {
+            Record::User(text) | Record::Command { typed: text, .. } => {
                 for line in text.lines() {
                     w.push(&format!("> {line}\n"));
                 }

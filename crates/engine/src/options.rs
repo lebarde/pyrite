@@ -241,6 +241,9 @@ pub const MAX_EXCLUDED: usize = 100;
 pub const DEFAULT_NOTE_NAME: &str = "Untitled";
 /// Spaces in a level of indent unless the user says otherwise (a common editor default).
 pub const DEFAULT_INDENT_WIDTH: usize = 4;
+/// Six commands are read at a glance (the owner's choice, 2026-12-21).
+const DEFAULT_COMMAND_ROWS: usize = 6;
+pub const MAX_COMMAND_ROWS: usize = 50;
 /// Wider than this, an indent is no longer a level of a list.
 pub const MAX_INDENT_WIDTH: usize = 8;
 
@@ -414,6 +417,9 @@ pub struct Options {
     /// The caret keys without Shift move every cursor, as Obsidian's do; off (the default,
     /// the owner's rule of 2026-11-13), they leave one cursor and move it.
     pub move_all_cursors: bool,
+    /// Rows a list of commands shows while typing, in the palette and in the chat (1 to
+    /// [`MAX_COMMAND_ROWS`]).
+    pub command_rows: usize,
     /// How many spaces a level of indent is, written or removed (1 to [`MAX_INDENT_WIDTH`]).
     pub indent_width: usize,
     /// File recovery: minutes between two snapshots of a note (0: at every save).
@@ -518,6 +524,7 @@ impl Default for Options {
             indent_tabs: true,
             kept_cursor: KeptCursor::Last,
             move_all_cursors: false,
+            command_rows: DEFAULT_COMMAND_ROWS,
             indent_width: DEFAULT_INDENT_WIDTH,
             snapshot_minutes: 5,
             snapshot_days: 7,
@@ -634,6 +641,7 @@ impl Options {
         let excluded = std::mem::take(&mut self.excluded).into_iter().take(MAX_EXCLUDED);
         self.excluded = excluded.filter(|e| crate::excluded::check(e).is_ok()).collect();
         self.indent_width = self.indent_width.clamp(1, MAX_INDENT_WIDTH);
+        self.command_rows = self.command_rows.clamp(1, MAX_COMMAND_ROWS);
         // Recent searches: the empty, the too long and the repeated go.
         let recent = std::mem::take(&mut self.search.recent);
         for q in recent.iter().rev() {

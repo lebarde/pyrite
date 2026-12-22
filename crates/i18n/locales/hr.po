@@ -5628,9 +5628,6 @@ msgid "Server address"
 msgstr "Adresa poslužitelja"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Pomoćnik čita vaše bilješke i ne može ih mijenjati. Ono što pročita šalje se na poslužitelj koji ovdje navedete."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Čita bilješku {note}"
@@ -5684,8 +5681,8 @@ msgid "Connectors"
 msgstr "Konektori"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Poslužitelji koji pokreću modele. Pomoćnik čita vaše bilješke i ne može ih mijenjati: ono što pročita šalje se na poslužitelj modela s kojim razgovara"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Poslužitelji koji pokreću modele. Pomoćnik čita vaše bilješke: ono što pročita šalje se na poslužitelj modela s kojim razgovara"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6411,3 +6408,27 @@ msgstr "Pronađi razgovor…"
 
 msgid "Line Break"
 msgstr "Prijelom retka"
+
+msgid "The Chat's Commands"
+msgstr "Naredbe razgovora"
+
+msgid "Commands Shown While Typing"
+msgstr "Naredbe prikazane pri tipkanju"
+
+msgid "Commands shown while typing"
+msgstr "Naredbe prikazane pri tipkanju"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Koliko naredbi paleta navodi za utipkano, a razgovor nakon znaka /"
+
+msgid "Follows {file}"
+msgstr "Slijedi {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Upute trezora za pomoćnika, ponovno čitane prije svake poruke. Klik ih otvara"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyriteova; ona u {file} je skrivena"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Pomoćnik čita vaše bilješke i mijenja ih samo kako mu dopustite. Što pročita ide na poslužitelj koji ovdje navedete."

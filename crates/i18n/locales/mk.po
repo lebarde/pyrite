@@ -5624,9 +5624,6 @@ msgid "Server address"
 msgstr "Адреса на серверот"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Асистентот ги чита вашите белешки, но не може да ги менува. Она што го чита се испраќа до серверот што ќе го наведете тука."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Ја чита белешката {note}"
@@ -5680,8 +5677,8 @@ msgid "Connectors"
 msgstr "Конектори"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Серверите на кои работат моделите. Асистентот ги чита вашите белешки, но не може да ги менува: она што го чита се испраќа до серверот на моделот со кој разговара"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Серверите на кои работат моделите. Асистентот ги чита вашите белешки: она што го чита се испраќа до серверот на моделот со кој разговара"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6402,3 +6399,27 @@ msgstr "Најди разговор…"
 
 msgid "Line Break"
 msgstr "Прекин на ред"
+
+msgid "The Chat's Commands"
+msgstr "Наредби на разговорот"
+
+msgid "Commands Shown While Typing"
+msgstr "Наредби прикажани при пишување"
+
+msgid "Commands shown while typing"
+msgstr "Наредби прикажани при пишување"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Колку наредби палетата наведува за напишаното, а разговорот по знакот /"
+
+msgid "Follows {file}"
+msgstr "Следи {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Упатствата на трезорот за помошникот, повторно читани пред секоја порака. Клик ги отвора"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "На Pyrite; онаа во {file} е скриена"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Помошникот ги чита вашите белешки и ги менува само како што дозволувате. Што ќе прочита оди на серверот што ќе го наведете тука."

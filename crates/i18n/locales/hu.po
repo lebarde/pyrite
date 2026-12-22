@@ -5624,9 +5624,6 @@ msgid "Server address"
 msgstr "Kiszolgáló címe"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Az asszisztens olvassa a jegyzeteidet, de nem módosíthatja őket. Amit elolvas, az itt megadott kiszolgálóra kerül."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Elolvassa: {note}"
@@ -5680,8 +5677,8 @@ msgid "Connectors"
 msgstr "Összekötők"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "A modelleket futtató kiszolgálók. Az asszisztens olvassa a jegyzeteidet, de nem módosíthatja őket: amit elolvas, annak a modellnek a kiszolgálójára kerül, amellyel beszél"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "A modelleket futtató kiszolgálók. Az asszisztens olvassa a jegyzeteidet: amit elolvas, annak a modellnek a kiszolgálójára kerül, amellyel beszél"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6402,3 +6399,27 @@ msgstr "Beszélgetés keresése…"
 
 msgid "Line Break"
 msgstr "Sortörés"
+
+msgid "The Chat's Commands"
+msgstr "A csevegés parancsai"
+
+msgid "Commands Shown While Typing"
+msgstr "Gépeléskor megjelenő parancsok"
+
+msgid "Commands shown while typing"
+msgstr "Gépeléskor megjelenő parancsok"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Hány parancsot sorol fel a paletta a beírtakhoz, és a csevegés egy / után"
+
+msgid "Follows {file}"
+msgstr "Követi: {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "A tároló saját utasításai az asszisztensnek, minden üzenet előtt újraolvasva. Kattintásra megnyílnak"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "A Pyrite sajátja; a(z) {file} fájlban lévő rejtve van"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Az asszisztens olvassa a jegyzeteidet, és csak úgy módosítja őket, ahogy engeded. Amit olvas, az itt megadott kiszolgálóra kerül."

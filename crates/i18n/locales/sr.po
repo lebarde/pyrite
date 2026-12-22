@@ -5627,9 +5627,6 @@ msgid "Server address"
 msgstr "Адреса сервера"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Помоћник чита ваше белешке, али не може да их мења. Оно што прочита шаље се на сервер који овде наведете."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Чита белешку {note}"
@@ -5683,8 +5680,8 @@ msgid "Connectors"
 msgstr "Конектори"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Сервери на којима раде модели. Помоћник чита ваше белешке, али не може да их мења: оно што прочита шаље се на сервер модела с којим разговара"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Сервери на којима раде модели. Помоћник чита ваше белешке: оно што прочита шаље се на сервер модела с којим разговара"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6410,3 +6407,27 @@ msgstr "Пронађи разговор…"
 
 msgid "Line Break"
 msgstr "Прелом реда"
+
+msgid "The Chat's Commands"
+msgstr "Наредбе ћаскања"
+
+msgid "Commands Shown While Typing"
+msgstr "Наредбе приказане при куцању"
+
+msgid "Commands shown while typing"
+msgstr "Наредбе приказане при куцању"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Колико наредби палета наводи за укуцано, а ћаскање после знака /"
+
+msgid "Follows {file}"
+msgstr "Прати {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Упутства трезора за помоћника, поново читана пре сваке поруке. Клик их отвара"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite-ова; она у {file} је скривена"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Помоћник чита ваше белешке и мења их само како му дозволите. Шта прочита иде на сервер који овде наведете."

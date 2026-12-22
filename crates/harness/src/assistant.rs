@@ -153,10 +153,25 @@ impl<S> Assistant<S> {
 
     /// The person speaks. Ignored while a turn is under way.
     pub fn send(&mut self, text: &str) {
+        self.begin(Record::User(text.to_string()));
+    }
+
+    /// The person calls a command of theirs: `typed` is shown, `prompt` said. Ignored as
+    /// [`Assistant::send`]'s.
+    pub fn send_command(&mut self, typed: &str, prompt: &str) {
+        self.begin(Record::Command { typed: typed.to_string(), prompt: prompt.to_string() });
+    }
+
+    fn begin(&mut self, said: Record) {
         if !self.busy() {
-            self.records.push(Record::User(text.to_string()));
+            self.records.push(said);
             self.phase = Phase::Starting;
         }
+    }
+
+    /// What the assistant is told, from the next call to the model on.
+    pub fn instruct(&mut self, instructions: String) {
+        self.instructions = instructions;
     }
 
     pub fn answer(&mut self, id: &str, answer: Answer) {
@@ -209,6 +224,7 @@ impl<S> Assistant<S> {
                     }
                 }
                 Record::User(_)
+                | Record::Command { .. }
                 | Record::Assistant(_)
                 | Record::Thought(_)
                 | Record::Failed(_)

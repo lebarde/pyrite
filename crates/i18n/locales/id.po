@@ -5616,9 +5616,6 @@ msgid "Server address"
 msgstr "Alamat server"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Asisten membaca catatan Anda dan tidak dapat mengubahnya. Apa yang dibacanya dikirim ke server yang Anda sebutkan di sini."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Membaca {note}"
@@ -5672,8 +5669,8 @@ msgid "Connectors"
 msgstr "Konektor"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Server yang menjalankan model. Asisten membaca catatan Anda dan tidak dapat mengubahnya: apa yang dibacanya dikirim ke server model yang diajaknya bicara"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Server yang menjalankan model. Asisten membaca catatan Anda: apa yang dibacanya dikirim ke server model yang diajaknya bicara"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6389,3 +6386,27 @@ msgstr "Cari percakapan…"
 
 msgid "Line Break"
 msgstr "Jeda baris"
+
+msgid "The Chat's Commands"
+msgstr "Perintah obrolan"
+
+msgid "Commands Shown While Typing"
+msgstr "Perintah yang ditampilkan saat mengetik"
+
+msgid "Commands shown while typing"
+msgstr "Perintah yang ditampilkan saat mengetik"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Berapa banyak perintah yang ditampilkan palet untuk yang diketik, dan obrolan setelah /"
+
+msgid "Follows {file}"
+msgstr "Mengikuti {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Petunjuk brankas untuk asisten, dibaca ulang sebelum setiap pesan. Klik untuk membukanya"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Milik Pyrite; yang ada di {file} disembunyikan"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Asisten membaca catatan Anda dan hanya mengubahnya sesuai izin Anda. Yang dibacanya dikirim ke server yang Anda sebutkan di sini."

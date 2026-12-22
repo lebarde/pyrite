@@ -5626,9 +5626,6 @@ msgid "Server address"
 msgstr "Adresa servera"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Asistent číta vaše poznámky, ale nemôže ich meniť. Čo prečíta, odosiela sa na server, ktorý tu uvediete."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Číta poznámku {note}"
@@ -5682,8 +5679,8 @@ msgid "Connectors"
 msgstr "Konektory"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Servery, na ktorých bežia modely. Asistent číta vaše poznámky, ale nemôže ich meniť: čo prečíta, odosiela sa na server modelu, s ktorým komunikuje"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Servery, na ktorých bežia modely. Asistent číta vaše poznámky: čo prečíta, odosiela sa na server modelu, s ktorým komunikuje"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6409,3 +6406,27 @@ msgstr "Nájsť konverzáciu…"
 
 msgid "Line Break"
 msgstr "Zalomenie riadka"
+
+msgid "The Chat's Commands"
+msgstr "Príkazy chatu"
+
+msgid "Commands Shown While Typing"
+msgstr "Príkazy zobrazené pri písaní"
+
+msgid "Commands shown while typing"
+msgstr "Príkazy zobrazené pri písaní"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Koľko príkazov paleta ponúka k napísanému textu a chat po znaku /"
+
+msgid "Follows {file}"
+msgstr "Riadi sa {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Vlastné pokyny trezoru pre asistenta, znova čítané pred každou správou. Kliknutie ich otvorí"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Príkaz Pyrite; ten v {file} je skrytý"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Asistent číta vaše poznámky a mení ich len tak, ako mu dovolíte. Čo prečíta, ide na server, ktorý tu uvediete."

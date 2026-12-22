@@ -5,6 +5,7 @@ use serde_json::json;
 use crate::chat::{Answer, ChatMode, Key, Request};
 use crate::params::NoParams;
 use crate::shows::{List, Shows};
+use crate::slash::Typed;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
 /// Characters of one message.
@@ -21,6 +22,13 @@ params! {
     pub struct Message {
         /// what to say to the assistant
         text: String,
+    }
+}
+
+params! {
+    pub struct TypedName {
+        /// the start of a command's name; absent: all of them
+        typed: Option<String>,
     }
 }
 
@@ -104,9 +112,15 @@ params! {
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("chat.send", "Send a Message", "Agents", send)
-            .note("to the window's assistant, which reads the vault's notes to answer, and sends what it reads to the model's server")
+            .note("to the window's assistant, which reads the vault's notes to answer, and sends what it reads to the model's server; a message that starts with /name runs that command (`chat.commands`)")
             .example(r#"{"text": "What did I write about the concert?"}"#)
             .when(can_send)
+            .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("chat.commands", "The Chat's Commands", "Agents", commands)
+            .note("those a message may start with: Pyrite's, and those the vault defines in AGENTS.md (a line that starts with /name, up to a blank line) or in its settings folder's commands/")
+            .example(r#"{"typed": "mo"}"#)
+            .when(available)
             .not_in_palette()
             .keeps_document(),
         CommandSpec::new("chat.stop", "Stop the Answer", "Agents", stop).when(answering).keeps_document(),
@@ -254,9 +268,19 @@ fn send(s: &mut Session, v: Message) -> CmdResult {
     if text.is_empty() || text.chars().count() > MAX_MESSAGE {
         return Err(CmdError::Params(format!("`text` has 1 to {MAX_MESSAGE} characters")));
     }
-    s.chat.requests.push(Request::Send(text.to_string()));
+    let request = match s.typed_in_chat(text) {
+        Typed::Run(id, params) => return s.run(id, &params),
+        Typed::Say(prompt) => Request::Send { text: prompt, typed: Some(text.to_string()) },
+        Typed::Text => Request::Send { text: text.to_string(), typed: None },
+    };
+    s.chat.requests.push(request);
     s.chat.busy = true;
     Ok(json!({"sent": true}))
+}
+
+fn commands(s: &mut Session, v: TypedName) -> CmdResult {
+    let typed = v.typed.unwrap_or_default();
+    Ok(json!({"commands": s.slash_commands(typed.trim_start_matches('/'))}))
 }
 
 fn stop(s: &mut Session, _: NoParams) -> CmdResult {
@@ -416,7 +440,7 @@ mod tests {
         s.run("chat.send", &hello).unwrap();
         assert!(s.run("chat.send", &hello).is_err(), "one at a time");
         s.run("chat.stop", &json!({})).unwrap();
-        assert_eq!(s.take_chat_requests(), [Request::Send("hello".into()), Request::Stop]);
+        assert_eq!(s.take_chat_requests(), [Request::Send { text: "hello".into(), typed: None }, Request::Stop]);
         let model = s.chat.model().unwrap();
         assert_eq!((model.server.address.as_str(), model.name.as_str()), ("http://127.0.0.1:11434/v1", "m"));
     }

@@ -5625,9 +5625,6 @@ msgid "Server address"
 msgstr "Serveradres"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "De assistent leest je notities en kan ze niet wijzigen. Wat hij leest, gaat naar de server die je hier opgeeft."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Leest {note}"
@@ -5681,8 +5678,8 @@ msgid "Connectors"
 msgstr "Connectors"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "De servers waarop de modellen draaien. De assistent leest je notities en kan ze niet wijzigen: wat hij leest, gaat naar de server van het model waarmee hij praat"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "De servers waarop de modellen draaien. De assistent leest je notities: wat hij leest, gaat naar de server van het model waarmee hij praat"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6403,3 +6400,27 @@ msgstr "Een gesprek zoeken…"
 
 msgid "Line Break"
 msgstr "Regeleinde"
+
+msgid "The Chat's Commands"
+msgstr "Opdrachten van de chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Opdrachten getoond tijdens het typen"
+
+msgid "Commands shown while typing"
+msgstr "Opdrachten getoond tijdens het typen"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Hoeveel opdrachten het palet toont voor wat getypt is, en de chat na een /"
+
+msgid "Follows {file}"
+msgstr "Volgt {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "De instructies van de kluis voor de assistent, vóór elk bericht opnieuw gelezen. Een klik opent ze"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Die van Pyrite; die in {file} is verborgen"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "De assistent leest je notities en wijzigt ze alleen zoals jij toestaat. Wat hij leest gaat naar de server die je hier opgeeft."

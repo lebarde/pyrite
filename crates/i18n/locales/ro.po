@@ -5628,9 +5628,6 @@ msgid "Server address"
 msgstr "Adresa serverului"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Asistentul îți citește notele și nu le poate modifica. Ce citește ajunge la serverul pe care îl indici aici."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Citește {note}"
@@ -5684,8 +5681,8 @@ msgid "Connectors"
 msgstr "Conectori"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Serverele care rulează modelele. Asistentul îți citește notele și nu le poate modifica: ce citește ajunge la serverul modelului cu care vorbește"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Serverele care rulează modelele. Asistentul îți citește notele: ce citește ajunge la serverul modelului cu care vorbește"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6411,3 +6408,27 @@ msgstr "Caută o conversație…"
 
 msgid "Line Break"
 msgstr "Sfârșit de rând"
+
+msgid "The Chat's Commands"
+msgstr "Comenzile chatului"
+
+msgid "Commands Shown While Typing"
+msgstr "Comenzi afișate în timpul tastării"
+
+msgid "Commands shown while typing"
+msgstr "Comenzi afișate în timpul tastării"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Câte comenzi listează paleta pentru ce se tastează, și chatul după un /"
+
+msgid "Follows {file}"
+msgstr "Urmează {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Instrucțiunile seifului pentru asistent, recitite înaintea fiecărui mesaj. Un clic le deschide"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "A lui Pyrite; cea din {file} este ascunsă"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Asistentul îți citește notele și le schimbă doar cum îi permiți. Ce citește merge la serverul pe care îl indici aici."

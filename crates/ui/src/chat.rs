@@ -1,9 +1,11 @@
 //! The chat with the assistant, in the right panel: the conversation, shown as a note in
-//! Reading view (its links lead to the notes), and the field where the person writes.
+//! Reading view (its links lead to the notes), and the field where the person writes, with the
+//! commands a `/` offers there (`chat/slash.rs`).
 //!
 //! The conversation itself is `pyrite_harness`'s, over Pyrite's tools (`pyrite_assistant`). The
 //! window is handed what reaches a model ([`Connect`]) by the app: here nobody knows what it is.
 
+mod slash;
 mod written;
 
 use std::collections::BTreeSet;
@@ -48,6 +50,8 @@ pub struct ChatPane {
     talk: Option<Talk>,
     /// What the person is writing.
     draft: String,
+    /// The commands offered for the `/name` being typed.
+    slash: slash::Slash,
     /// The models' menu opens at the next frame.
     choosing: bool,
     /// The field takes the keyboard at the next frame.
@@ -82,7 +86,7 @@ impl Talk {
         let records = self.assistant.records();
         let now = (records.len(), self.assistant.busy());
         let Some(id) = self.id.as_deref().filter(|_| now != self.kept && !records.is_empty()) else { return };
-        let title = records.iter().find_map(|r| if let Record::User(t) = r { Some(t.as_str()) } else { None });
+        let title = records.iter().find_map(said);
         if let Err(e) = s.keep_conversation(id, title.unwrap_or_default(), &pyrite_assistant::kept_lines(records)) {
             pyrite_engine::log::debug(&format!("the conversation isn't kept: {e}"));
         }
@@ -110,15 +114,22 @@ impl App {
                 old.stop();
                 assistant.restore(old.records().to_vec());
             }
+            s.chat.instructed = pyrite_assistant::instructions(s).1;
             pane.talk = Some(Talk { assistant, model, vault: s.vault_root.clone(), id, kept });
         }
         let Some(talk) = &mut pane.talk else { return };
         talk.assistant.mode = pyrite_assistant::mode_of(mode);
         for request in requests {
             match request {
-                Request::Send(text) => {
+                Request::Send { text, typed } => {
                     talk.id.get_or_insert_with(pyrite_engine::chat::new_conversation_id);
-                    talk.assistant.send(&text);
+                    let (told, theirs) = pyrite_assistant::instructions(s);
+                    s.chat.instructed = theirs;
+                    talk.assistant.instruct(told);
+                    match typed {
+                        Some(typed) => talk.assistant.send_command(&typed, &text),
+                        None => talk.assistant.send(&text),
+                    }
                 }
                 Request::Stop => talk.assistant.stop(),
                 Request::New => {
@@ -151,6 +162,14 @@ impl App {
         let records = talk.assistant.records();
         let calls = records.iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.as_str()) } else { None });
         s.chat.put_back = calls.filter(|id| talk.assistant.may_put_back(id).is_some()).map(String::from).collect();
+    }
+}
+
+/// What the person typed, if this is it.
+fn said(record: &Record) -> Option<&str> {
+    match record {
+        Record::User(text) | Record::Command { typed: text, .. } => Some(text),
+        _ => None,
     }
 }
 
@@ -265,6 +284,16 @@ impl ChatPane {
             ui.shrink_clip_rect(room);
             crate::mirror::from_right(ui, crate::mirror::window(), |ui| ask = self.foot(ui, look, s));
         });
+        if s.chat.instructed {
+            let path = pyrite_engine::slash::AGENTS;
+            let text = fill(tr("Follows {file}"), &[("file", &path)]);
+            let row = crate::shell::row(ui, look, BACKLINKS, &["folder"], 0.0, &text, "", None);
+            let hover =
+                tr("The vault's own instructions to the assistant, read again before each message. A click opens them");
+            if let Some(new_tab) = crate::shell::opens(&row.on_hover_text(hover)) {
+                ask = Some(if new_tab { Ask::OpenInNewTab(path.into()) } else { Ask::Open(path.into()) });
+            }
+        }
         let records = self.talk.as_ref().map_or(&[][..], |t| t.assistant.records());
         self.page.show(ui, look, s, records, s.chat.busy).or(ask)
     }
@@ -275,7 +304,9 @@ impl ChatPane {
             ui,
             look,
             BACKLINKS,
-            tr("The assistant reads your notes and can't change them. What it reads goes to the server you name here."),
+            tr(
+                "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here.",
+            ),
         );
         ui.add_space(8.0);
         let id = if s.chat.connectors().is_empty() { "chat.setConnector" } else { "chat.addModel" };
@@ -385,9 +416,7 @@ impl ChatPane {
 
     /// Write the person's last message in the field again, to change it or send it once more.
     fn recall(&mut self, ctx: &egui::Context) {
-        let said =
-            self.records().iter().rev().find_map(|r| if let Record::User(t) = r { Some(t.clone()) } else { None });
-        let Some(said) = said else { return };
+        let Some(said) = self.records().iter().rev().find_map(said).map(String::from) else { return };
         caret_to_end(ctx, &said);
         self.draft = said;
     }
@@ -397,6 +426,9 @@ impl ChatPane {
         let mut ask = None;
         ui.add_space(4.0);
         let id = egui::Id::new(FIELD);
+        // The commands for the `/name` being typed, over the field, and their keys before its.
+        self.slash.follow(s, &self.draft);
+        let mut taken = if ui.memory(|m| m.has_focus(id)) { self.slash.keys(ui) } else { None };
         // Shift+Tab: what the assistant may do, round the three modes. Before Tab, which
         // takes Shift+Tab too.
         if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::Tab)) {
@@ -407,6 +439,20 @@ impl ChatPane {
         }
         if let Some(answer) = self.question(ui, look) {
             ask = Some(answer);
+        }
+        taken = self.slash.show(ui, look).or(taken);
+        let took = matches!(taken, Some(slash::Taken::Send(_)));
+        let mut send_now = None;
+        match taken {
+            Some(slash::Taken::Write(text)) => {
+                self.draft = text;
+                self.focus = true;
+            }
+            Some(slash::Taken::Send(text)) => {
+                send_now = Some(text);
+                self.focus = true;
+            }
+            None => {}
         }
         // ↑ in an empty field: the last message again.
         if self.draft.is_empty()
@@ -422,10 +468,10 @@ impl ChatPane {
             .desired_rows(FIELD_ROWS)
             .lock_focus(true);
         let field = boxed(ui, look, id, edit);
-        // `/` to begin with: the commands, as in Slack or Claude Code.
-        if field.changed() && self.draft == "/" {
-            self.draft.clear();
-            self.asked = Some(ChatAsk::Commands);
+        if field.has_focus() && self.slash.is_open() {
+            // Escape is the list's: egui would take the keyboard from the field with it.
+            let all = egui::EventFilter { tab: true, horizontal_arrows: true, vertical_arrows: true, escape: true };
+            ui.memory_mut(|m| m.set_focus_lock_filter(id, all));
         }
         if field.lost_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
             self.asked = Some(ChatAsk::Leave);
@@ -433,6 +479,9 @@ impl ChatPane {
         if std::mem::take(&mut self.focus) {
             field.request_focus();
             caret_to_end(ui.ctx(), &self.draft);
+            // A click elsewhere takes the keyboard from the field for the whole frame, which may
+            // be drawn twice: ask again at the next one.
+            self.focus = ui.input(|i| i.pointer.any_click());
         }
         let enter = field.has_focus() && ui.input(|i| i.modifiers.is_none() && i.key_pressed(Key::Enter));
         ui.add_space(4.0);
@@ -442,7 +491,15 @@ impl ChatPane {
                 icon_button(ui, look, BACKLINKS, spec.icon, tr(spec.label), s.shortcut(spec), None).clicked()
             };
             let send = !s.chat.busy && button("chat.send");
-            if (send || enter) && !self.draft.trim().is_empty() {
+            if let Some(text) = send_now {
+                self.draft = text;
+            }
+            let send = send || enter || took;
+            // A command of Pyrite's runs even while the assistant answers, or without a model.
+            if send && let pyrite_engine::slash::Typed::Run(id, params) = s.typed_in_chat(&self.draft) {
+                self.draft.clear();
+                ask = Some(Ask::Run(id, params));
+            } else if send && !self.draft.trim().is_empty() {
                 if s.registry().get("chat.send").is_some_and(|c| s.why_off(c).is_none()) {
                     ask = Some(Ask::Run("chat.send", json!({"text": std::mem::take(&mut self.draft)})));
                 } else if s.chat.model().is_none() {

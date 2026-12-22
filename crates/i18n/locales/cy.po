@@ -5645,9 +5645,6 @@ msgid "Server address"
 msgstr "Cyfeiriad y gweinydd"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Mae’r cynorthwyydd yn darllen eich nodiadau ac ni all eu newid. Mae’r hyn y mae’n ei ddarllen yn mynd i’r gweinydd rydych chi’n ei enwi yma."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Yn darllen {note}"
@@ -5701,8 +5698,8 @@ msgid "Connectors"
 msgstr "Cysylltwyr"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Y gweinyddion sy’n rhedeg y modelau. Mae’r cynorthwyydd yn darllen eich nodiadau ac ni all eu newid: mae’r hyn y mae’n ei ddarllen yn mynd i weinydd y model y mae’n siarad ag ef"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Y gweinyddion sy’n rhedeg y modelau. Mae’r cynorthwyydd yn darllen eich nodiadau: mae’r hyn y mae’n ei ddarllen yn mynd i weinydd y model y mae’n siarad ag ef"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6443,3 +6440,27 @@ msgstr "Dod o hyd i sgwrs…"
 
 msgid "Line Break"
 msgstr "Toriad llinell"
+
+msgid "The Chat's Commands"
+msgstr "Gorchmynion y sgwrs"
+
+msgid "Commands Shown While Typing"
+msgstr "Gorchmynion a ddangosir wrth deipio"
+
+msgid "Commands shown while typing"
+msgstr "Gorchmynion a ddangosir wrth deipio"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Faint o orchmynion mae'r palet yn eu rhestru ar gyfer yr hyn a deipir, a'r sgwrs ar ôl /"
+
+msgid "Follows {file}"
+msgstr "Yn dilyn {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Cyfarwyddiadau'r gladdgell i'r cynorthwyydd, a ddarllenir eto cyn pob neges. Mae clic yn eu hagor"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Un Pyrite; mae'r un yn {file} wedi'i guddio"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Mae'r cynorthwyydd yn darllen eich nodiadau ac yn eu newid dim ond fel y caniatewch. Mae'r hyn mae'n ei ddarllen yn mynd i'r gweinydd a enwch yma."

@@ -5626,9 +5626,6 @@ msgid "Server address"
 msgstr "Адреса сервера"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Асистент читає ваші нотатки, але не може їх змінювати. Те, що він читає, надсилається на вказаний тут сервер."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Читає нотатку {note}"
@@ -5682,8 +5679,8 @@ msgid "Connectors"
 msgstr "Конектори"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Сервери, на яких працюють моделі. Асистент читає ваші нотатки, але не може їх змінювати: те, що він читає, надсилається на сервер моделі, з якою він спілкується"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Сервери, на яких працюють моделі. Асистент читає ваші нотатки: те, що він читає, надсилається на сервер моделі, з якою він спілкується"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6409,3 +6406,27 @@ msgstr "Знайти розмову…"
 
 msgid "Line Break"
 msgstr "Розрив рядка"
+
+msgid "The Chat's Commands"
+msgstr "Команди чату"
+
+msgid "Commands Shown While Typing"
+msgstr "Команди, показані під час введення"
+
+msgid "Commands shown while typing"
+msgstr "Команди, показані під час введення"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Скільки команд палітра показує для введеного, а чат — після /"
+
+msgid "Follows {file}"
+msgstr "Дотримується {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Вказівки сховища асистентові, перечитувані перед кожним повідомленням. Клацання відкриває їх"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Команда Pyrite; та, що в {file}, прихована"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Асистент читає ваші нотатки й змінює їх лише так, як ви дозволяєте. Прочитане надходить на вказаний тут сервер."

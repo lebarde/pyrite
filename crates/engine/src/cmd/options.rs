@@ -4,7 +4,7 @@
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
 
-use crate::options::{FileSort, LinkFormat, MAX_INDENT_WIDTH, MAX_SETTING, NewNoteLocation};
+use crate::options::{FileSort, LinkFormat, MAX_COMMAND_ROWS, MAX_INDENT_WIDTH, MAX_SETTING, NewNoteLocation};
 use crate::params::Toggle;
 use crate::{CmdError, CmdResult, CommandSpec, Session, params};
 
@@ -84,6 +84,13 @@ params! {
         headings: Option<bool>,
         /// A list item can hide what is nested under it.
         lists: Option<bool>,
+    }
+}
+
+params! {
+    pub struct CommandRows {
+        /// How many commands are shown while typing.
+        rows: usize,
     }
 }
 
@@ -240,6 +247,9 @@ pub fn specs() -> Vec<CommandSpec> {
             toggled(s, v, "moveAllCursors", |o| &mut o.move_all_cursors)
         })
         .note("on, an arrow, Home or End without Shift moves every cursor; off (the default), only the one kept stays, and moves"),
+        CommandSpec::new("app.setCommandRows", "Commands Shown While Typing", "Settings › General", set_command_rows)
+            .example(r#"{"rows": 6}"#)
+            .keeps_document(),
         CommandSpec::new("editor.setIndentWidth", "Indent Width", "Settings › Editor", set_indent_width)
             .example(r#"{"width": 4}"#)
             .keeps_document(),
@@ -317,6 +327,14 @@ fn set_folding(s: &mut Session, v: Folding) -> CmdResult {
         s.tab.doc.update_blocks(p, p, |b| b.folded = false)?;
     }
     done(s, json!({"headings": headings, "lists": lists}))
+}
+
+fn set_command_rows(s: &mut Session, v: CommandRows) -> CmdResult {
+    if !(1..=MAX_COMMAND_ROWS).contains(&v.rows) {
+        return Err(CmdError::Params(format!("`rows` is 1 to {MAX_COMMAND_ROWS}")));
+    }
+    s.options.command_rows = v.rows;
+    done(s, json!({"rows": v.rows}))
 }
 
 fn set_indent_width(s: &mut Session, v: IndentWidth) -> CmdResult {

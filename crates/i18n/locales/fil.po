@@ -5628,9 +5628,6 @@ msgid "Server address"
 msgstr "Address ng server"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Binabasa ng assistant ang mga tala mo pero hindi nito mababago ang mga iyon. Ang binabasa nito ay napupunta sa server na ilalagay mo rito."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Binabasa ang {note}"
@@ -5684,8 +5681,8 @@ msgid "Connectors"
 msgstr "Mga connector"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Ang mga server na nagpapatakbo ng mga modelo. Binabasa ng assistant ang mga tala mo pero hindi nito mababago ang mga iyon: ang binabasa nito ay napupunta sa server ng modelong kausap nito"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Ang mga server na nagpapatakbo ng mga modelo. Binabasa ng assistant ang mga tala mo: ang binabasa nito ay napupunta sa server ng modelong kausap nito"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6406,3 +6403,27 @@ msgstr "Maghanap ng usapan…"
 
 msgid "Line Break"
 msgstr "Putol ng linya"
+
+msgid "The Chat's Commands"
+msgstr "Mga utos ng chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Mga utos na ipinapakita habang nagta-type"
+
+msgid "Commands shown while typing"
+msgstr "Mga utos na ipinapakita habang nagta-type"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Ilang utos ang inililista ng palette para sa tina-type, at ng chat pagkatapos ng /"
+
+msgid "Follows {file}"
+msgstr "Sumusunod sa {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Ang mga tagubilin ng vault sa assistant, binabasa muli bago ang bawat mensahe. Bubuksan ang mga ito ng isang click"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Sa Pyrite ito; nakatago ang nasa {file}"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Binabasa ng assistant ang iyong mga tala at binabago lamang ang mga ito ayon sa pahintulot mo. Ang binabasa nito ay ipinapadala sa server na papangalanan mo rito."

@@ -4,7 +4,7 @@
 
 The assistant in Pyrite's chat, and the harness under it. The origin is the owner's note of 2026-12-10.
 
-**Built:** the chat in the right panel, which reads the vault's notes and can't change them, over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)). **Next:** editing notes after a yes ([pyrite.md](pyrite.md#steps), A4).
+**Built:** the chat in the right panel, which reads the vault's notes, changes them as its mode lets it, follows the vault's `AGENTS.md` and takes `/` commands ([pyrite.md](pyrite.md#the-vaults-instructions-and-its-commands)), over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)). **Next:** [pyrite.md](pyrite.md#steps), A5.
 
 The rest of this page and [interface.md](interface.md) are the **specification written before**, for a harness of our own named *Longe*. Its ideas are the ones built; its crates, its formats and its milestones L0 and L1 gave way to Rig. What isn't built yet (ACP, WASM, other hosts) still stands as a plan.
 

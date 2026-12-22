@@ -5628,9 +5628,6 @@ msgid "Server address"
 msgstr "Serveradress"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Den Assistent liest Är Notizen a kann se net änneren. Wat hie liest, geet un de Server, deen Dir hei ugitt."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Liest {note}"
@@ -5684,8 +5681,8 @@ msgid "Connectors"
 msgstr "Connecteuren"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "D’Serveren, op deenen d’Modeller lafen. Den Assistent liest Är Notizen a kann se net änneren: wat hie liest, geet un de Server vum Modell, mat deem hie schwätzt"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "D’Serveren, op deenen d’Modeller lafen. Den Assistent liest Är Notizen: wat hie liest, geet un de Server vum Modell, mat deem hie schwätzt"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6406,3 +6403,27 @@ msgstr "E Gespréich sichen…"
 
 msgid "Line Break"
 msgstr "Zeilenëmbroch"
+
+msgid "The Chat's Commands"
+msgstr "Befeeler vum Chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Beim Tippen ugewise Befeeler"
+
+msgid "Commands shown while typing"
+msgstr "Beim Tippen ugewise Befeeler"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Wéi vill Befeeler d'Palett fir dat Getipptent opzielt, an de Chat no engem /"
+
+msgid "Follows {file}"
+msgstr "Follegt {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "D'Uweisunge vum Vault un den Assistent, virun all Message nei gelies. E Klick mécht se op"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Dee vu Pyrite; deen an {file} ass verstoppt"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Den Assistent liest Är Notizen an ännert se nëmme sou, wéi Dir et erlaabt. Wat e liest, geet un de Server, deen Dir hei uginn."

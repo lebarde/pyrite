@@ -11,6 +11,9 @@ use serde_json::Value;
 pub enum Record {
     /// The person spoke.
     User(String),
+    /// The person called a command of theirs: what they typed, and the prompt it stands for,
+    /// which the model is given.
+    Command { typed: String, prompt: String },
     /// The model spoke (the last one grows while it speaks).
     Assistant(String),
     /// The model thought, before it spoke or called (it grows the same way). Never given back

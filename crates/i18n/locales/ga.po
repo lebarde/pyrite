@@ -5642,9 +5642,6 @@ msgid "Server address"
 msgstr "Seoladh an fhreastalaí"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Léann an cúntóir do chuid nótaí agus ní féidir leis iad a athrú. Téann an méid a léann sé chuig an bhfreastalaí a ainmníonn tú anseo."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Ag léamh {note}"
@@ -5698,8 +5695,8 @@ msgid "Connectors"
 msgstr "Nascóirí"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Na freastalaithe a ritheann na samhlacha. Léann an cúntóir do chuid nótaí agus ní féidir leis iad a athrú: téann an méid a léann sé chuig freastalaí na samhla a bhfuil sé ag caint léi"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Na freastalaithe a ritheann na samhlacha. Léann an cúntóir do chuid nótaí: téann an méid a léann sé chuig freastalaí na samhla a bhfuil sé ag caint léi"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6435,3 +6432,27 @@ msgstr "Aimsigh comhrá…"
 
 msgid "Line Break"
 msgstr "Briseadh líne"
+
+msgid "The Chat's Commands"
+msgstr "Orduithe an chomhrá"
+
+msgid "Commands Shown While Typing"
+msgstr "Orduithe a thaispeántar le linn clóscríofa"
+
+msgid "Commands shown while typing"
+msgstr "Orduithe a thaispeántar le linn clóscríofa"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Cé mhéad ordú a liostaíonn an pailéad don mhéid a chlóscríobhtar, agus an comhrá i ndiaidh /"
+
+msgid "Follows {file}"
+msgstr "Leanann {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Treoracha an stóir don chúntóir, léite arís roimh gach teachtaireacht. Osclaíonn cliceáil iad"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Ordú Pyrite; tá an ceann in {file} i bhfolach"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Léann an cúntóir do nótaí agus ní athraíonn sé iad ach mar a cheadaíonn tú. Téann a léann sé chuig an bhfreastalaí a ainmníonn tú anseo."

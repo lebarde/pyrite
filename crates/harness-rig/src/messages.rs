@@ -17,15 +17,17 @@ pub fn from_records(records: &[Record]) -> Vec<Message> {
         match record {
             Record::Assistant(_) | Record::Called(_) => flush_results(&mut results, &mut messages),
             Record::Returned(_) => flush_said(&mut said, &mut messages),
-            Record::User(_) => {
+            Record::User(_) | Record::Command { .. } => {
                 flush_said(&mut said, &mut messages);
                 flush_results(&mut results, &mut messages);
             }
             Record::Thought(_) | Record::Failed(_) | Record::Spent(_) | Record::PutBack(_) => {}
         }
         match record {
-            Record::User(text) if put_back.is_empty() => messages.push(Message::user(text)),
-            Record::User(text) => {
+            Record::User(text) | Record::Command { prompt: text, .. } if put_back.is_empty() => {
+                messages.push(Message::user(text));
+            }
+            Record::User(text) | Record::Command { prompt: text, .. } => {
                 let said = std::mem::take(&mut put_back).join("\n");
                 messages.push(Message::user(format!("{said}\n\n{text}")));
             }

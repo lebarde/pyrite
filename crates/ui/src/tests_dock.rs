@@ -263,9 +263,10 @@ fn the_chat_ends_focus_mode() {
 }
 
 /// The commands' field is at the bottom, as the chat's (owner's request, 2026-12-12): the rows
-/// go up from it, Up going on to the next; in the chat, `/` brings the commands back.
+/// go up from it, Up going on to the next. In the chat, `/` is text (owner's request,
+/// 2026-12-21).
 #[test]
-fn the_field_is_at_the_bottom_for_both_and_a_slash_goes_to_the_commands() {
+fn the_field_is_at_the_bottom_for_both_and_a_slash_stays_in_the_chat() {
     let (dir, mut h) = chat_beside_a_note("bottom");
     let chat = h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().rect();
     open_commands(&mut h);
@@ -280,8 +281,8 @@ fn the_field_is_at_the_bottom_for_both_and_a_slash_goes_to_the_commands() {
     assert!(h.state().palette.is_none());
     type_text(&mut h, "/");
     h.run();
-    let pal = h.state().palette.as_ref().expect("the commands");
-    assert!(pal.query.is_empty() && h.state().chat.draft().is_empty());
+    assert!(h.state().palette.is_none());
+    assert_eq!(h.state().chat.draft(), "/");
     std::fs::remove_dir_all(dir).unwrap();
 }
 

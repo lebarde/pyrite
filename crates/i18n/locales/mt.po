@@ -5636,9 +5636,6 @@ msgid "Server address"
 msgstr "Indirizz tas-server"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "L-assistent jaqra n-noti tiegħek u ma jistax jibdilhom. Dak li jaqra jintbagħat lis-server li tindika hawn."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Jaqra {note}"
@@ -5692,8 +5689,8 @@ msgid "Connectors"
 msgstr "Konnetturi"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Is-servers li jħaddmu l-mudelli. L-assistent jaqra n-noti tiegħek u ma jistax jibdilhom: dak li jaqra jintbagħat lis-server tal-mudell li jkun qed ikellem"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Is-servers li jħaddmu l-mudelli. L-assistent jaqra n-noti tiegħek: dak li jaqra jintbagħat lis-server tal-mudell li jkun qed ikellem"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6424,3 +6421,27 @@ msgstr "Sib konversazzjoni…"
 
 msgid "Line Break"
 msgstr "Waqfa tal-linja"
+
+msgid "The Chat's Commands"
+msgstr "Il-kmandi taċ-chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Kmandi murija waqt it-tajpjar"
+
+msgid "Commands shown while typing"
+msgstr "Kmandi murija waqt it-tajpjar"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Kemm-il kmand turi l-paletta għal dak li jiġi ttajpjat, u ċ-chat wara /"
+
+msgid "Follows {file}"
+msgstr "Isegwi {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "L-istruzzjonijiet tal-kaxxaforti għall-assistent, moqrija mill-ġdid qabel kull messaġġ. Klikk jiftaħhom"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Ta' Pyrite; dak f'{file} huwa moħbi"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "L-assistent jaqra n-noti tiegħek u jibdilhom biss kif tħallih. Dak li jaqra jmur fis-server li ssemmi hawn."

@@ -5629,9 +5629,6 @@ msgid "Server address"
 msgstr "Διεύθυνση διακομιστή"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν μπορεί να τις αλλάξει. Ό,τι διαβάζει στέλνεται στον διακομιστή που ορίζετε εδώ."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Διαβάζει τη σημείωση {note}"
@@ -5685,8 +5682,8 @@ msgid "Connectors"
 msgstr "Συνδέσεις"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Οι διακομιστές που εκτελούν τα μοντέλα. Ο βοηθός διαβάζει τις σημειώσεις σας και δεν μπορεί να τις αλλάξει: ό,τι διαβάζει στέλνεται στον διακομιστή του μοντέλου με το οποίο μιλά"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Οι διακομιστές που εκτελούν τα μοντέλα. Ο βοηθός διαβάζει τις σημειώσεις σας: ό,τι διαβάζει στέλνεται στον διακομιστή του μοντέλου με το οποίο μιλά"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6407,3 +6404,27 @@ msgstr "Εύρεση συζήτησης…"
 
 msgid "Line Break"
 msgstr "Αλλαγή γραμμής"
+
+msgid "The Chat's Commands"
+msgstr "Εντολές της συνομιλίας"
+
+msgid "Commands Shown While Typing"
+msgstr "Εντολές που εμφανίζονται κατά την πληκτρολόγηση"
+
+msgid "Commands shown while typing"
+msgstr "Εντολές που εμφανίζονται κατά την πληκτρολόγηση"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Πόσες εντολές εμφανίζει η παλέτα για ό,τι πληκτρολογείται, και η συνομιλία μετά από /"
+
+msgid "Follows {file}"
+msgstr "Ακολουθεί το {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Οι οδηγίες του θησαυροφυλακίου προς τον βοηθό, που διαβάζονται ξανά πριν από κάθε μήνυμα. Ένα κλικ τις ανοίγει"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Του Pyrite· αυτή στο {file} είναι κρυμμένη"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και τις αλλάζει μόνο όπως του επιτρέπετε. Ό,τι διαβάζει πηγαίνει στον διακομιστή που ορίζετε εδώ."

@@ -5619,9 +5619,6 @@ msgid "Server address"
 msgstr "Server ünvanı"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Köməkçi qeydlərinizi oxuyur, amma onları dəyişə bilmir. Oxuduqları burada göstərdiyiniz serverə gedir."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "{note} qeydini oxuyur"
@@ -5675,8 +5672,8 @@ msgid "Connectors"
 msgstr "Konnektorlar"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Modelləri işlədən serverlər. Köməkçi qeydlərinizi oxuyur, amma onları dəyişə bilmir: oxuduqları danışdığı modelin serverinə gedir"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Modelləri işlədən serverlər. Köməkçi qeydlərinizi oxuyur: oxuduqları danışdığı modelin serverinə gedir"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6397,3 +6394,27 @@ msgstr "Söhbət tap…"
 
 msgid "Line Break"
 msgstr "Sətir sonu"
+
+msgid "The Chat's Commands"
+msgstr "Söhbətin əmrləri"
+
+msgid "Commands Shown While Typing"
+msgstr "Yazarkən göstərilən əmrlər"
+
+msgid "Commands shown while typing"
+msgstr "Yazarkən göstərilən əmrlər"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Palitranın yazılana görə, söhbətin isə / işarəsindən sonra neçə əmr göstərdiyi"
+
+msgid "Follows {file}"
+msgstr "{file} faylına əməl edir"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Seyfin köməkçiyə təlimatları, hər mesajdan əvvəl yenidən oxunur. Klik onları açır"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite-ın əmri; {file} içindəki gizlidir"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Köməkçi qeydlərinizi oxuyur və onları yalnız icazə verdiyiniz kimi dəyişir. Oxuduqları burada göstərdiyiniz serverə gedir."

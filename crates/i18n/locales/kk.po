@@ -5621,9 +5621,6 @@ msgid "Server address"
 msgstr "Сервер мекенжайы"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Көмекші жазбаларыңызды оқиды, бірақ оларды өзгерте алмайды. Оның оқығаны осында көрсетілген серверге жіберіледі."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "{note} жазбасын оқиды"
@@ -5677,8 +5674,8 @@ msgid "Connectors"
 msgstr "Коннекторлар"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Модельдерді іске қосатын серверлер. Көмекші жазбаларыңызды оқиды, бірақ оларды өзгерте алмайды: оның оқығаны ол сөйлесіп отырған модельдің серверіне жіберіледі"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Модельдерді іске қосатын серверлер. Көмекші жазбаларыңызды оқиды: оның оқығаны ол сөйлесіп отырған модельдің серверіне жіберіледі"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6399,3 +6396,27 @@ msgstr "Әңгімені табу…"
 
 msgid "Line Break"
 msgstr "Жол үзілімі"
+
+msgid "The Chat's Commands"
+msgstr "Чат командалары"
+
+msgid "Commands Shown While Typing"
+msgstr "Теру кезінде көрсетілетін командалар"
+
+msgid "Commands shown while typing"
+msgstr "Теру кезінде көрсетілетін командалар"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Терілген мәтінге палитра, ал / белгісінен кейін чат қанша команда көрсетеді"
+
+msgid "Follows {file}"
+msgstr "{file} файлын ұстанады"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Қойманың көмекшіге нұсқаулары, әр хабардың алдында қайта оқылады. Басу оларды ашады"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite командасы; {file} ішіндегісі жасырылған"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Көмекші жазбаларыңызды оқиды және оларды тек сіз рұқсат еткендей өзгертеді. Оқығаны осында көрсеткен серверге барады."

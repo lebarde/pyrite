@@ -736,7 +736,7 @@ pub fn for_command(id: &str) -> &'static str {
         "chat.setDefaultModel" => "check",
         "chat.setConnector" | "chat.addModel" => "plus",
         "chat.removeConnector" | "chat.removeModel" => "x",
-        "chat.setMode" | "chat.questions" | "chat.answer" => "chat",
+        "chat.setMode" | "chat.questions" | "chat.answer" | "chat.commands" => "chat",
         "chat.putBack" => "undo",
         "chat.history" => "history",
         "editor.contextMenu" => "commands",
@@ -942,6 +942,7 @@ pub fn for_command(id: &str) -> &'static str {
         | "editor.setAutoPairMarkdown"
         | "editor.setIndentTabs"
         | "editor.setIndentWidth"
+        | "app.setCommandRows"
         | "editor.setReadableLength"
         | "editor.setWideTables"
         | "editor.setLineNumbers" => "enter",

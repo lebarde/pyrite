@@ -148,7 +148,11 @@ struct Connector {
 /// What the person asked of the assistant.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {
-    Send(String),
+    /// Say this; `typed`: the command typed for it, which is what the conversation shows.
+    Send {
+        text: String,
+        typed: Option<String>,
+    },
     Stop,
     New,
     /// The answer to the question of this call, or to the first one.
@@ -165,6 +169,8 @@ pub struct Chat {
     pub available: bool,
     /// It is answering.
     pub busy: bool,
+    /// The vault's instructions are given to the assistant (the window says so).
+    pub instructed: bool,
     /// Something was said in the conversation (the window says so).
     pub begun: bool,
     /// The changes the assistant waits to make (the window says so), oldest first.

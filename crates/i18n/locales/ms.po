@@ -5614,9 +5614,6 @@ msgid "Server address"
 msgstr "Alamat pelayan"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Pembantu membaca nota anda dan tidak boleh mengubahnya. Apa yang dibacanya dihantar ke pelayan yang anda nyatakan di sini."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Membaca {note}"
@@ -5670,8 +5667,8 @@ msgid "Connectors"
 msgstr "Penyambung"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Pelayan yang menjalankan model. Pembantu membaca nota anda dan tidak boleh mengubahnya: apa yang dibacanya dihantar ke pelayan bagi model yang berbual dengannya"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Pelayan yang menjalankan model. Pembantu membaca nota anda: apa yang dibacanya dihantar ke pelayan bagi model yang berbual dengannya"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6387,3 +6384,27 @@ msgstr "Cari perbualan…"
 
 msgid "Line Break"
 msgstr "Pemisah baris"
+
+msgid "The Chat's Commands"
+msgstr "Arahan sembang"
+
+msgid "Commands Shown While Typing"
+msgstr "Arahan yang ditunjukkan semasa menaip"
+
+msgid "Commands shown while typing"
+msgstr "Arahan yang ditunjukkan semasa menaip"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Berapa banyak arahan yang disenaraikan palet bagi apa yang ditaip, dan sembang selepas /"
+
+msgid "Follows {file}"
+msgstr "Mengikut {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Panduan peti kepada pembantu, dibaca semula sebelum setiap mesej. Klik untuk membukanya"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Milik Pyrite; yang ada dalam {file} disembunyikan"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Pembantu membaca nota anda dan mengubahnya hanya seperti yang anda benarkan. Apa yang dibacanya dihantar ke pelayan yang anda namakan di sini."

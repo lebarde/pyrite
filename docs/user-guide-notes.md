@@ -8,6 +8,10 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 
 - Home and End go to the ends of the row the caret is on, as it shows on screen, not of the whole paragraph (owner's request, 2026-12-10). On a heading, a list item, a to-do or a quote, Home first goes to where the text starts, past the `#`, the bullet or the box; pressed again, to the very start of the line.
 
+## The assistant's instructions and commands
+
+- `AGENTS.md` at the vault's root tells the assistant how to behave in this vault. A line there that starts with `/name` defines a command of the chat, up to the next blank line; suggest a section « Commands » for them (owner's requests, 2026-12-21). The example and the rules: [harness/pyrite.md](harness/pyrite.md#the-vaults-instructions-and-its-commands).
+
 ## Links
 
 - A click on a link opens it, Mod+click or the middle button in a new tab. To change a link's text, click beside it, then move the caret into it with the arrows: its source shows, and clicks place the caret in it (owner's rule, 2026-12-21). A right click on the link offers to edit it too.

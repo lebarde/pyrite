@@ -55,7 +55,7 @@ It isn't encrypted: whoever reads the user's files reads it, as with most progra
 Chosen by the owner on 2026-12-11, among four ways (four modes with `Tab`, a `>` prefix, no mode at all, this one): `Tab` goes between **Commands** and **Chat**, with the text typed; what the assistant may do is set apart from that, later, with `Shift+Tab`. Who acts and what it may do are two questions: turning through both with one key would pass by Auto on the way back to the commands.
 
 - **The commands pass over the note**, at its right, and the text doesn't move: one is there a second. **The chat pushes it**: one stays. Both have the same width, dragged by the chat's edge.
-- **The field is at the bottom for both** (owner's choice, 2026-12-12, as in the chat apps, fzf, Slack's or Claude Code's `/`): the commands go up from it, the best one nearest it, so Up goes on to the next; the eye and the caret stay where they were when `Tab` changes the mode. In the chat, `/` to begin with brings the commands back.
+- **The field is at the bottom for both** (owner's choice, 2026-12-12, as in the chat apps, fzf, Slack's or Claude Code's `/`): the commands go up from it, the best one nearest it, so Up goes on to the next; the eye and the caret stay where they were when `Tab` changes the mode. In the chat, `/` is text, and offers the chat's commands (the owner's request, 2026-12-21; [below](#the-vaults-instructions-and-its-commands)); `Tab` alone goes to Pyrite's.
 - The panel's buttons (backlinks, outline…) stay on top of both.
 - **The bridge**: *Ask the assistant* is the commands' last row, so Enter takes it only when no command matches. A command is never sent to a model by mistake, nor a question run.
 - A list or a form a command asks for shows where the command was run: at the right from there, else in the middle. The Quick Switcher (`Mod+O`) stays in the middle.
@@ -157,6 +157,34 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 - **Done:** `AGENTS.md` (the network, the layers), `xtask/src/layers.rs`, every text of the chat through `pyrite_i18n`.
 - **Done:** keys ([above](#connectors-models-and-keys)); `--verbose` hides them.
 
+## The vault's instructions and its commands
+
+Built on 2026-12-22, as the owner decided on 2026-12-21 (`pyrite_engine::slash`).
+
+**`AGENTS.md` at the vault's root** is what the person tells the assistant: the language to answer in, how the vault is kept, what to leave alone. Pyrite reads it again before each message and gives it to the model after its own rules, 32,000 characters at most. The chat says so in a line, « Follows AGENTS.md », which opens it: a vault someone shared brings its author's instructions. It is the one text of the vault the assistant follows; every other note is something to read. So the assistant can't write there, nor in a hidden folder, whatever its mode: a page clipped into the vault could otherwise have it write what it would then follow forever. Asked for a change, it gives the text to add.
+
+**A command** is a prompt with a name. In `AGENTS.md`, a line that starts with `/name` (letters, digits, `-`, `_`; then a space or the line's end) defines one, up to the next blank line. In the chat, the same thing at the very start of a message calls it. In a note, the definition; in the chat, the call.
+
+```markdown
+## Commands
+
+When the person types `/name`, follow the line `/name` below.
+
+/sum-up Sum up the open note in five points. $ARGUMENTS
+Write in French, without titles.
+
+/proofread Correct the spelling of the open note, without changing its style.
+```
+
+- The section and its sentence are only advice: Pyrite reads definitions anywhere in the note, and other tools that read `AGENTS.md` (Claude Code, Codex) understand by them that these lines wait to be called.
+- The first line describes the command in the list. The definitions are left out of what the model is told at each message: only the one called is sent, and the conversation shows what was typed.
+- What follows the name replaces `$ARGUMENTS`, its words `$1` to `$9`; without a place for it, it goes after the prompt.
+- A line in a code block defines nothing, nor does a path (`/etc/fstab`), nor `\/name`, which shows as `/name`.
+- **A long prompt**, with paragraphs, goes in a file of its own: `commands/NAME.md` in the vault's settings folder (`.pyrite/`), or `.claude/commands/NAME.md`, which Claude Code reads too. Its frontmatter's `description` describes it.
+- **Pyrite's own** drive the chat, and win over a definition of the same name, which the list says: `/model`, `/mode`, `/new`, `/history`, `/stop`. Of the others, `AGENTS.md` wins over `.pyrite/`, which wins over `.claude/`. A name nobody knows is a message like another.
+
+The list shows six at most (Settings › General › Commands shown while typing), each with the command it runs or the file that defines it. Up and Down choose, Enter takes, Tab completes the name, Escape puts the list away and leaves the chat as it is. Agents read them with `chat.commands`, and call them with `chat.send`.
+
 ## Steps
 
 | # | What | State |
@@ -165,7 +193,8 @@ This is what the harness of our own gives over OpenCode run beside Pyrite: **the
 | A2 | `pyrite-assistant` with a scripted model; the mailbox; `chat.*`; the layers' rule | **done** |
 | A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
 | A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | **done**, on 2026-12-21: `edit_note` and `create_note` (`Undoable`), the three modes, *Put back*, conversations kept in the vault |
-| A5 | Auto mode (built with A4; the owner's word awaited), `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | |
+| — | The vault's `AGENTS.md` and the chat's `/` commands | done (2026-12-22) |
+| A5 | Auto mode (built with A4), `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | |
 | A6 | the dream and the review list | |
 
 ## Left to the owner

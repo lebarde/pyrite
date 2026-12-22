@@ -5623,9 +5623,6 @@ msgid "Server address"
 msgstr "Serveradress"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Assistenten läser dina anteckningar men kan inte ändra dem. Det den läser skickas till servern du anger här."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Läser {note}"
@@ -5679,8 +5676,8 @@ msgid "Connectors"
 msgstr "Anslutningar"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Servrarna som kör modellerna. Assistenten läser dina anteckningar men kan inte ändra dem: det den läser skickas till servern för modellen den pratar med"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Servrarna som kör modellerna. Assistenten läser dina anteckningar: det den läser skickas till servern för modellen den pratar med"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6401,3 +6398,27 @@ msgstr "Hitta ett samtal…"
 
 msgid "Line Break"
 msgstr "Radbrytning"
+
+msgid "The Chat's Commands"
+msgstr "Chattens kommandon"
+
+msgid "Commands Shown While Typing"
+msgstr "Kommandon som visas vid skrivning"
+
+msgid "Commands shown while typing"
+msgstr "Kommandon som visas vid skrivning"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Hur många kommandon paletten visar för det som skrivs, och chatten efter ett /"
+
+msgid "Follows {file}"
+msgstr "Följer {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Valvets egna instruktioner till assistenten, lästa igen före varje meddelande. Ett klick öppnar dem"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrites egen; den i {file} är dold"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Assistenten läser dina anteckningar och ändrar dem bara som du tillåter. Det den läser går till servern du anger här."

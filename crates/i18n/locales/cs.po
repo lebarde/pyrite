@@ -5625,9 +5625,6 @@ msgid "Server address"
 msgstr "Adresa serveru"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Asistent čte vaše poznámky a nemůže je měnit. Co přečte, odesílá se na server, který zde uvedete."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Čte {note}"
@@ -5681,8 +5678,8 @@ msgid "Connectors"
 msgstr "Konektory"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Servery, na kterých běží modely. Asistent čte vaše poznámky a nemůže je měnit: co přečte, odesílá se na server modelu, se kterým mluví"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Servery, na kterých běží modely. Asistent čte vaše poznámky: co přečte, odesílá se na server modelu, se kterým mluví"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6408,3 +6405,27 @@ msgstr "Najít konverzaci…"
 
 msgid "Line Break"
 msgstr "Zalomení řádku"
+
+msgid "The Chat's Commands"
+msgstr "Příkazy chatu"
+
+msgid "Commands Shown While Typing"
+msgstr "Příkazy zobrazené při psaní"
+
+msgid "Commands shown while typing"
+msgstr "Příkazy zobrazené při psaní"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Kolik příkazů paleta nabízí k napsanému textu a chat po znaku /"
+
+msgid "Follows {file}"
+msgstr "Řídí se {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Vlastní pokyny trezoru pro asistenta, znovu čtené před každou zprávou. Kliknutí je otevře"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Příkaz Pyrite; ten v {file} je skrytý"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Asistent čte vaše poznámky a mění je jen tak, jak mu dovolíte. Co přečte, jde na server, který zde uvedete."

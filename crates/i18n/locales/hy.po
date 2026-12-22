@@ -5623,9 +5623,6 @@ msgid "Server address"
 msgstr "Սերվերի հասցե"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Օգնականը կարդում է ձեր նշումները և չի կարող փոխել դրանք։ Այն, ինչ կարդում է, ուղարկվում է այստեղ ձեր գրած սերվերին։"
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Կարդում է՝ {note}"
@@ -5679,8 +5676,8 @@ msgid "Connectors"
 msgstr "Միակցիչներ"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Սերվերները, որոնք աշխատեցնում են մոդելները։ Օգնականը կարդում է ձեր նշումները և չի կարող փոխել դրանք. այն, ինչ կարդում է, ուղարկվում է այն մոդելի սերվերին, որի հետ խոսում է"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Սերվերները, որոնք աշխատեցնում են մոդելները։ Օգնականը կարդում է ձեր նշումները. այն, ինչ կարդում է, ուղարկվում է այն մոդելի սերվերին, որի հետ խոսում է"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6401,3 +6398,27 @@ msgstr "Գտնել զրույց…"
 
 msgid "Line Break"
 msgstr "Տողադարձ"
+
+msgid "The Chat's Commands"
+msgstr "Զրույցի հրամանները"
+
+msgid "Commands Shown While Typing"
+msgstr "Մուտքագրելիս ցուցադրվող հրամաններ"
+
+msgid "Commands shown while typing"
+msgstr "Մուտքագրելիս ցուցադրվող հրամաններ"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Քանի հրաման է ցույց տալիս ներկապնակը մուտքագրվածի համար, իսկ զրույցը՝ /-ից հետո"
+
+msgid "Follows {file}"
+msgstr "Հետևում է {file}-ին"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Պահոցի հրահանգները օգնականին, որոնք վերընթերցվում են յուրաքանչյուր հաղորդագրությունից առաջ։ Սեղմումը բացում է դրանք"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite-ի հրամանն է. {file}-ում եղածը թաքցված է"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Օգնականը կարդում է ձեր նշումները և փոխում դրանք միայն այնպես, ինչպես թույլ եք տալիս։ Կարդացածն ուղարկվում է այստեղ նշված սերվերին։"

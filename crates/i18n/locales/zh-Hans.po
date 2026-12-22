@@ -5602,9 +5602,6 @@ msgid "Server address"
 msgstr "服务器地址"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "助手会读取你的笔记，但无法修改。它读取的内容会发送到你在此处填写的服务器。"
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "读取笔记 {note}"
@@ -5658,8 +5655,8 @@ msgid "Connectors"
 msgstr "连接器"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "运行模型的服务器。助手会读取你的笔记，但无法修改：它读取的内容会发送到与其对话的模型所在的服务器"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "运行模型的服务器。助手会读取你的笔记：它读取的内容会发送到与其对话的模型所在的服务器"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6375,3 +6372,27 @@ msgstr "查找对话…"
 
 msgid "Line Break"
 msgstr "换行"
+
+msgid "The Chat's Commands"
+msgstr "聊天的命令"
+
+msgid "Commands Shown While Typing"
+msgstr "输入时显示的命令数"
+
+msgid "Commands shown while typing"
+msgstr "输入时显示的命令数"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "命令面板为输入内容列出多少条命令，聊天在 / 之后列出多少条"
+
+msgid "Follows {file}"
+msgstr "遵循 {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "仓库给助手的指示，每条消息之前都会重新读取。点击可打开"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite 自带的命令；{file} 中的同名命令已隐藏"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "助手会读取你的笔记，并且只按你允许的方式修改。它读取的内容会发送到你在此处指定的服务器。"

@@ -85,7 +85,17 @@ pub fn writing() -> Vec<Tool<Session>> {
     ]
 }
 
+/// Refused, whatever the mode: a note read could tell the assistant to write there what it
+/// would then follow at every message.
+fn not_the_persons(path: &str) -> Result<(), String> {
+    if pyrite_engine::slash::is_the_persons(path) {
+        return Err("Only the person writes there: it holds what they tell you. Give them the text to add.".into());
+    }
+    Ok(())
+}
+
 fn edit_note(s: &mut Session, p: &Value) -> Result<String, String> {
+    not_the_persons(text(p, "path")?)?;
     let params = json!({"path": text(p, "path")?, "old": text(p, "old")?, "new": text(p, "new")?});
     let done = command(s, "note.edit", &params)?;
     let line = done.get("line").and_then(Value::as_u64).unwrap_or(0);
@@ -93,6 +103,7 @@ fn edit_note(s: &mut Session, p: &Value) -> Result<String, String> {
 }
 
 fn create_note(s: &mut Session, p: &Value) -> Result<String, String> {
+    not_the_persons(text(p, "path")?)?;
     let done = command(s, "note.create", &json!({"path": text(p, "path")?, "text": text(p, "text")?}))?;
     let created = done.get("created").and_then(Value::as_str).unwrap_or_default();
     Ok(format!("Done: {created} created."))

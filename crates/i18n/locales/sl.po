@@ -5631,9 +5631,6 @@ msgid "Server address"
 msgstr "Naslov strežnika"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Pomočnik bere vaše zapiske, ne more pa jih spreminjati. Kar prebere, se pošlje strežniku, ki ga navedete tukaj."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Bere zapisek {note}"
@@ -5687,8 +5684,8 @@ msgid "Connectors"
 msgstr "Povezovalniki"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Strežniki, ki poganjajo modele. Pomočnik bere vaše zapiske, ne more pa jih spreminjati: kar prebere, se pošlje strežniku modela, s katerim se pogovarja"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Strežniki, ki poganjajo modele. Pomočnik bere vaše zapiske: kar prebere, se pošlje strežniku modela, s katerim se pogovarja"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6419,3 +6416,27 @@ msgstr "Poišči pogovor…"
 
 msgid "Line Break"
 msgstr "Prelom vrstice"
+
+msgid "The Chat's Commands"
+msgstr "Ukazi klepeta"
+
+msgid "Commands Shown While Typing"
+msgstr "Ukazi, prikazani med tipkanjem"
+
+msgid "Commands shown while typing"
+msgstr "Ukazi, prikazani med tipkanjem"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Koliko ukazov paleta navede za vtipkano besedilo in klepet po znaku /"
+
+msgid "Follows {file}"
+msgstr "Upošteva {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Navodila trezorja za pomočnika, znova prebrana pred vsakim sporočilom. Klik jih odpre"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Ukaz Pyrite; tisti v {file} je skrit"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Pomočnik bere vaše zapiske in jih spreminja le, kakor dovolite. Kar prebere, gre na strežnik, ki ga navedete tukaj."

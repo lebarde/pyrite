@@ -203,6 +203,7 @@ pub fn describe(s: &Session) -> Value {
         {"id": "general", "label": "General", "settings": [
             choice("language", "Language", "The language of the menus, settings and messages. Automatic: the system's", &s.language_choice, "app.setLanguage", languages),
             {"id": "hints", "label": "Show shortcut hints", "doc": "The status bar shows the keys useful where you are: Pyrite teaches itself as you use it", "kind": "toggle", "value": a.hints, "command": "appearance.toggleHints", "param": "value"},
+            {"id": "commandRows", "label": "Commands shown while typing", "doc": "How many commands the palette lists for what is typed, and the chat after a /", "kind": "number", "value": o.command_rows, "min": 1, "max": crate::options::MAX_COMMAND_ROWS, "command": "app.setCommandRows", "param": "rows"},
             {"id": "restoreTabs", "label": "Reopen tabs at startup", "doc": "Opening the vault brings back the notes and graphs that were open in tabs", "kind": "toggle", "value": o.restore_tabs, "command": "workspace.setRestoreTabs", "param": "value"},
             choice("defaultFileType", "Default file to open", "What the vault opens on, after the tabs that come back", o.startup().as_str(), "files.setDefaultFile", startup_files),
             text("defaultFile", "File to open", "Used when the choice above is a specific file", &o.default_file, "files.setDefaultFile", "path", "Home.md"),
@@ -327,7 +328,7 @@ pub fn describe(s: &Session) -> Value {
         && let Some(sections) = description.pointer_mut("/sections").and_then(Value::as_array_mut)
     {
         sections.push(json!({"id": "assistant", "label": "Assistant", "settings": [
-            {"id": crate::cmd::chat::CONNECTORS, "label": "Connectors", "doc": "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with", "kind": "connectors", "connectors": s.chat.connectors(), "command": "chat.setConnector"},
+            {"id": crate::cmd::chat::CONNECTORS, "label": "Connectors", "doc": "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with", "kind": "connectors", "connectors": s.chat.connectors(), "command": "chat.setConnector"},
             {"id": crate::cmd::chat::MODELS, "label": "Models", "doc": "Those the chat's menu offers. A conversation begins with the default one", "kind": "models", "models": s.chat.models(), "connectors": s.chat.connectors(), "command": "chat.setModel"},
         ]}));
     }

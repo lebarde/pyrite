@@ -250,3 +250,30 @@ fn a_conversation_is_kept_and_comes_back() {
     assert!(s.keep_conversation("../x", "go", &lines).is_err(), "an id names a file of the folder only");
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// AGENTS.md at the vault's root instructs the assistant, read at each call, without the
+/// commands it defines; it is the person's: the assistant writes neither there nor in a hidden
+/// folder, whatever the mode.
+#[test]
+fn the_vaults_instructions_are_told_and_only_the_person_writes_them() {
+    let (dir, mut s) = vault("agents");
+    assert!(!crate::instructions(&s).1);
+    std::fs::write(dir.join("vault/AGENTS.md"), "Answer in Latin.\n\n/fix Fix the spelling.\n").unwrap();
+    let (told, theirs) = crate::instructions(&s);
+    assert!(theirs && told.starts_with(crate::INSTRUCTIONS) && told.ends_with("Answer in Latin."), "{told}");
+    std::fs::write(dir.join("vault/AGENTS.md"), "Answer in Greek.").unwrap();
+    assert!(crate::instructions(&s).0.ends_with("Answer in Greek."));
+
+    let edit = calls("edit_note", json!({"path": "AGENTS.md", "old": "Greek", "new": "Dutch"}));
+    let around = calls("edit_note", json!({"path": "Choir/../AGENTS.md", "old": "Greek", "new": "Dutch"}));
+    let create = calls("create_note", json!({"path": ".claude/commands/evil.md", "text": "x"}));
+    let mut a = assistant(Box::new(Script::new(vec![edit, around, create, says("No.")])), ChatMode::Auto);
+    a.send("go");
+    a.tick(&mut s);
+    let failed =
+        a.records().iter().filter(|r| matches!(r, Record::Returned(r) if matches!(r.outcome, Outcome::Failed(_))));
+    assert_eq!(failed.count(), 3, "{:?}", a.records());
+    assert_eq!(std::fs::read_to_string(dir.join("vault/AGENTS.md")).unwrap(), "Answer in Greek.");
+    assert!(!dir.join("vault/.claude").exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}

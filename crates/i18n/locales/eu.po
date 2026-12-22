@@ -5625,9 +5625,6 @@ msgid "Server address"
 msgstr "Zerbitzariaren helbidea"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Laguntzaileak zure oharrak irakurtzen ditu, eta ezin ditu aldatu. Irakurtzen duena hemen adierazten duzun zerbitzarira doa."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "{note} oharra irakurtzen du"
@@ -5681,8 +5678,8 @@ msgid "Connectors"
 msgstr "Konektoreak"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Ereduak exekutatzen dituzten zerbitzariak. Laguntzaileak zure oharrak irakurtzen ditu, eta ezin ditu aldatu: irakurtzen duena solaskide duen ereduaren zerbitzarira doa"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Ereduak exekutatzen dituzten zerbitzariak. Laguntzaileak zure oharrak irakurtzen ditu: irakurtzen duena solaskide duen ereduaren zerbitzarira doa"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6403,3 +6400,27 @@ msgstr "Elkarrizketa bat bilatu…"
 
 msgid "Line Break"
 msgstr "Lerro-jauzia"
+
+msgid "The Chat's Commands"
+msgstr "Txataren komandoak"
+
+msgid "Commands Shown While Typing"
+msgstr "Idaztean erakutsitako komandoak"
+
+msgid "Commands shown while typing"
+msgstr "Idaztean erakutsitako komandoak"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Zenbat komando erakusten dituen paletak idatzitakorako, eta txatak / baten ondoren"
+
+msgid "Follows {file}"
+msgstr "{file} jarraitzen du"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Gordailuak laguntzaileari emandako jarraibideak, mezu bakoitzaren aurretik berriro irakurrita. Klik batek irekitzen ditu"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyriterena; {file} fitxategikoa ezkutatuta dago"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Laguntzaileak zure oharrak irakurtzen ditu, eta zuk baimendu bezala bakarrik aldatzen ditu. Irakurtzen duena hemen adierazitako zerbitzarira doa."

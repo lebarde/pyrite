@@ -5620,9 +5620,6 @@ msgid "Server address"
 msgstr "Sunucu adresi"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Asistan notlarınızı okur ama değiştiremez. Okudukları, burada belirttiğiniz sunucuya gönderilir."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "{note} notunu okuyor"
@@ -5676,8 +5673,8 @@ msgid "Connectors"
 msgstr "Bağlayıcılar"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Modelleri çalıştıran sunucular. Asistan notlarınızı okur ama değiştiremez: okudukları, konuştuğu modelin sunucusuna gönderilir"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Modelleri çalıştıran sunucular. Asistan notlarınızı okur: okudukları, konuştuğu modelin sunucusuna gönderilir"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6398,3 +6395,27 @@ msgstr "Bir konuşma bul…"
 
 msgid "Line Break"
 msgstr "Satır sonu"
+
+msgid "The Chat's Commands"
+msgstr "Sohbetin komutları"
+
+msgid "Commands Shown While Typing"
+msgstr "Yazarken gösterilen komutlar"
+
+msgid "Commands shown while typing"
+msgstr "Yazarken gösterilen komutlar"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Paletin yazılana göre, sohbetin de / işaretinden sonra kaç komut listelediği"
+
+msgid "Follows {file}"
+msgstr "{file} dosyasına uyar"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Kasanın asistana talimatları, her iletiden önce yeniden okunur. Tıklayınca açılır"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite'ın komutu; {file} içindeki gizli"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Asistan notlarınızı okur ve yalnızca izin verdiğiniz gibi değiştirir. Okudukları burada belirttiğiniz sunucuya gider."

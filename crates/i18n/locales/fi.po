@@ -5626,9 +5626,6 @@ msgid "Server address"
 msgstr "Palvelimen osoite"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Avustaja lukee muistiinpanojasi eikä voi muuttaa niitä. Kaikki sen lukema lähetetään palvelimelle, jonka annat tässä."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Lukee muistiinpanoa {note}"
@@ -5682,8 +5679,8 @@ msgid "Connectors"
 msgstr "Yhdistimet"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Palvelimet, joilla kielimallit toimivat. Avustaja lukee muistiinpanojasi eikä voi muuttaa niitä: sen lukema lähetetään sen kielimallin palvelimelle, jonka kanssa se keskustelee"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Palvelimet, joilla kielimallit toimivat. Avustaja lukee muistiinpanojasi: sen lukema lähetetään sen kielimallin palvelimelle, jonka kanssa se keskustelee"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6404,3 +6401,27 @@ msgstr "Etsi keskustelu…"
 
 msgid "Line Break"
 msgstr "Rivinvaihto"
+
+msgid "The Chat's Commands"
+msgstr "Keskustelun komennot"
+
+msgid "Commands Shown While Typing"
+msgstr "Kirjoitettaessa näytettävät komennot"
+
+msgid "Commands shown while typing"
+msgstr "Kirjoitettaessa näytettävät komennot"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Montako komentoa paletti luettelee kirjoitetulle, ja keskustelu merkin / jälkeen"
+
+msgid "Follows {file}"
+msgstr "Noudattaa: {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Holvin omat ohjeet avustajalle, luetaan uudelleen ennen jokaista viestiä. Napsautus avaa ne"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyriten oma; tiedoston {file} komento on piilossa"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Avustaja lukee muistiinpanosi ja muuttaa niitä vain niin kuin sallit. Sen lukema menee tässä nimeämällesi palvelimelle."

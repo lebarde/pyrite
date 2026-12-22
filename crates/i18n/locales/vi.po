@@ -5612,9 +5612,6 @@ msgid "Server address"
 msgstr "Địa chỉ máy chủ"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "Trợ lý đọc các ghi chú của bạn nhưng không thể thay đổi chúng. Những gì trợ lý đọc sẽ được gửi đến máy chủ bạn nhập ở đây."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Đọc {note}"
@@ -5668,8 +5665,8 @@ msgid "Connectors"
 msgstr "Trình kết nối"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Các máy chủ chạy mô hình. Trợ lý đọc các ghi chú của bạn nhưng không thể thay đổi chúng: những gì trợ lý đọc sẽ được gửi đến máy chủ của mô hình mà trợ lý đang dùng"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Các máy chủ chạy mô hình. Trợ lý đọc các ghi chú của bạn: những gì trợ lý đọc sẽ được gửi đến máy chủ của mô hình mà trợ lý đang dùng"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6385,3 +6382,27 @@ msgstr "Tìm một cuộc trò chuyện…"
 
 msgid "Line Break"
 msgstr "Ngắt dòng"
+
+msgid "The Chat's Commands"
+msgstr "Lệnh của cuộc trò chuyện"
+
+msgid "Commands Shown While Typing"
+msgstr "Số lệnh hiện khi gõ"
+
+msgid "Commands shown while typing"
+msgstr "Số lệnh hiện khi gõ"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Số lệnh bảng lệnh liệt kê cho nội dung đang gõ, và cuộc trò chuyện sau dấu /"
+
+msgid "Follows {file}"
+msgstr "Tuân theo {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Chỉ dẫn của kho dành cho trợ lý, được đọc lại trước mỗi tin nhắn. Nhấp để mở"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Lệnh của Pyrite; lệnh trong {file} bị ẩn"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "Trợ lý đọc ghi chú của bạn và chỉ thay đổi chúng theo mức bạn cho phép. Nội dung nó đọc được gửi tới máy chủ bạn nêu ở đây."

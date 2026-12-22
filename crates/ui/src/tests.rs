@@ -5718,6 +5718,7 @@ const PALETTE_PROMPTS: &[&str] = &[
     "search.replaceAll",
     "appearance.addSnippet",
     "editor.setIndentWidth",
+    "app.setCommandRows",
     "recovery.setKeepDays",
     "recovery.setInterval",
     "files.setNewNoteName",

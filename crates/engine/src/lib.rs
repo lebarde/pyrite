@@ -103,6 +103,7 @@ mod rewrite;
 pub mod sample;
 mod session;
 pub mod shows;
+pub mod slash;
 pub mod sound;
 pub mod spell;
 pub mod synthetic;

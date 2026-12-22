@@ -503,3 +503,60 @@ fn shift_tab_goes_round_the_modes() {
     assert!(h.query_by_label("Auto").is_some());
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// `/` in the chat lists the chat's commands over the field, the vault's own among them: typing
+/// narrows them, Tab completes, Escape puts the list away and nothing else, Enter runs. A
+/// command of the vault's shows as it was typed; the model is given its prompt.
+#[test]
+fn a_slash_offers_the_chats_commands_and_the_vaults() {
+    let (dir, mut h) = window("slash", vec![says("Five points.")]);
+    let agents =
+        "Be brief.\n\n/sum-up Sum up the open note in $ARGUMENTS points.\n\n/new Mine.\n\n/fix Fix the spelling.\n";
+    std::fs::write(dir.join("AGENTS.md"), agents).unwrap();
+    let typed = |h: &mut Harness<'static, App>, text: &str| {
+        h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text(text);
+        settle(h);
+    };
+    let shows = |h: &Harness<'static, App>, label: &str| h.query_by_label(label).is_some();
+    typed(&mut h, "/");
+    assert!(shows(&h, "/model  Set the Chat's Model") && shows(&h, "/new  New Conversation"));
+    assert_eq!(h.query_all_by_label_contains("/").count(), 6, "as many as the setting says");
+    typed(&mut h, "s");
+    assert!(shows(&h, "/sum-up  Sum up the open note in … points.") && shows(&h, "/stop  Stop the Answer"));
+    assert!(!shows(&h, "/fix  Fix the spelling."));
+
+    // Escape: the list goes, the chat and what is typed stay.
+    h.key_press(Key::Escape);
+    settle(&mut h);
+    assert!(!shows(&h, "/stop  Stop the Answer"));
+    assert_eq!(h.state().chat.draft(), "/s");
+    assert!(h.state().session.workspace.right_sidebar && h.state().chat.has_keyboard(&h.ctx));
+
+    // Up goes to the next one, Tab writes its name; what follows it fills the prompt.
+    h.state_mut().chat.take_line();
+    typed(&mut h, "/s");
+    h.key_press(Key::ArrowUp);
+    settle(&mut h);
+    h.key_press(Key::Tab);
+    settle(&mut h);
+    assert_eq!(h.state().chat.draft(), "/sum-up ");
+    typed(&mut h, "5");
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    let said = Record::Command { typed: "/sum-up 5".into(), prompt: "Sum up the open note in 5 points.".into() };
+    assert_eq!(h.state().chat.records().first(), Some(&said));
+    assert_eq!(h.state().chat.records().get(1), Some(&Record::Assistant("Five points.".into())));
+    assert!(shows(&h, "Follows AGENTS.md"), "the person sees that the vault instructs the assistant");
+
+    // Pyrite's own names win over the vault's; a click takes a row.
+    typed(&mut h, "/new");
+    h.get_by_label("/new  New Conversation").click();
+    settle(&mut h);
+    assert!(h.state().chat.records().is_empty() && h.state().chat.draft().is_empty());
+    // A name nobody knows is a message.
+    typed(&mut h, "/etc is a folder");
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(h.state().chat.records().first(), Some(&Record::User("/etc is a folder".into())));
+    std::fs::remove_dir_all(dir).unwrap();
+}

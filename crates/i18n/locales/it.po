@@ -5723,9 +5723,6 @@ msgid "Server address"
 msgstr "Indirizzo del server"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "L'assistente legge le tue note e non può modificarle. Ciò che legge viene inviato al server che indichi qui."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Legge {note}"
@@ -5779,8 +5776,8 @@ msgid "Connectors"
 msgstr "Connettori"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "I server che fanno funzionare i modelli. L'assistente legge le tue note e non può modificarle: ciò che legge viene inviato al server del modello con cui parla"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "I server che fanno funzionare i modelli. L'assistente legge le tue note: ciò che legge viene inviato al server del modello con cui parla"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6501,3 +6498,27 @@ msgstr "Cerca una conversazione…"
 
 msgid "Line Break"
 msgstr "Interruzione di riga"
+
+msgid "The Chat's Commands"
+msgstr "Comandi della chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Comandi mostrati durante la digitazione"
+
+msgid "Commands shown while typing"
+msgstr "Comandi mostrati durante la digitazione"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Quanti comandi elenca la palette per ciò che si digita, e la chat dopo una /"
+
+msgid "Follows {file}"
+msgstr "Segue {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "Le istruzioni del vault per l'assistente, rilette prima di ogni messaggio. Un clic le apre"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Quello di Pyrite; quello in {file} è nascosto"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "L'assistente legge le tue note e le modifica solo come gli permetti. Ciò che legge va al server che indichi qui."

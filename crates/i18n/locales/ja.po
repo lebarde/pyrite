@@ -5604,9 +5604,6 @@ msgid "Server address"
 msgstr "サーバーのアドレス"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "アシスタントはノートを読みますが、変更はできません。読んだ内容は、ここで指定したサーバーに送信されます。"
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "{note} を閲覧"
@@ -5660,8 +5657,8 @@ msgid "Connectors"
 msgstr "コネクター"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "モデルを動かすサーバーです。アシスタントはノートを読みますが、変更はできません。読んだ内容は、会話に使うモデルのサーバーに送信されます"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "モデルを動かすサーバーです。アシスタントはノートを読みます。読んだ内容は、会話に使うモデルのサーバーに送信されます"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6377,3 +6374,27 @@ msgstr "会話を探す…"
 
 msgid "Line Break"
 msgstr "改行"
+
+msgid "The Chat's Commands"
+msgstr "チャットのコマンド"
+
+msgid "Commands Shown While Typing"
+msgstr "入力中に表示するコマンドの数"
+
+msgid "Commands shown while typing"
+msgstr "入力中に表示するコマンドの数"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "入力に対してパレットが、また / の後にチャットが表示するコマンドの数"
+
+msgid "Follows {file}"
+msgstr "{file} に従っています"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "保管庫からアシスタントへの指示。メッセージのたびに読み直されます。クリックで開きます"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "Pyrite のコマンドです。{file} の同名のコマンドは隠れています"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "アシスタントはノートを読み、許可した範囲でのみ変更します。読んだ内容は、ここで指定したサーバーに送られます。"

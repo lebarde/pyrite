@@ -5720,9 +5720,6 @@ msgid "Server address"
 msgstr "Endereço do servidor"
 
 #: crates/ui/src/chat.rs
-msgid "The assistant reads your notes and can't change them. What it reads goes to the server you name here."
-msgstr "O assistente lê suas notas e não pode alterá-las. O que ele lê vai para o servidor que você indicar aqui."
-
 #: crates/ui/src/chat.rs
 msgid "Reads {note}"
 msgstr "Lê {note}"
@@ -5776,8 +5773,8 @@ msgid "Connectors"
 msgstr "Conectores"
 
 #: crates/engine/src
-msgid "The servers that run the models. The assistant reads your notes and can't change them: what it reads goes to the server of the model it talks with"
-msgstr "Os servidores que executam os modelos. O assistente lê suas notas e não pode alterá-las: o que ele lê vai para o servidor do modelo com o qual conversa"
+msgid "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with"
+msgstr "Os servidores que executam os modelos. O assistente lê suas notas: o que ele lê vai para o servidor do modelo com o qual conversa"
 
 #: crates/ui/src/models.rs
 msgid "Models"
@@ -6498,3 +6495,27 @@ msgstr "Procurar uma conversa…"
 
 msgid "Line Break"
 msgstr "Quebra de linha"
+
+msgid "The Chat's Commands"
+msgstr "Comandos do chat"
+
+msgid "Commands Shown While Typing"
+msgstr "Comandos mostrados ao digitar"
+
+msgid "Commands shown while typing"
+msgstr "Comandos mostrados ao digitar"
+
+msgid "How many commands the palette lists for what is typed, and the chat after a /"
+msgstr "Quantos comandos a paleta lista para o que é digitado, e o chat depois de uma /"
+
+msgid "Follows {file}"
+msgstr "Segue {file}"
+
+msgid "The vault's own instructions to the assistant, read again before each message. A click opens them"
+msgstr "As instruções do cofre para o assistente, relidas antes de cada mensagem. Um clique abre-as"
+
+msgid "Pyrite's own; the one in {file} is hidden"
+msgstr "O do Pyrite; o de {file} fica oculto"
+
+msgid "The assistant reads your notes, and changes them only as you let it. What it reads goes to the server you name here."
+msgstr "O assistente lê suas notas e só as altera como você permitir. O que ele lê vai para o servidor que você indicar aqui."

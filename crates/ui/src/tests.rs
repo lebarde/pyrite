@@ -880,6 +880,14 @@ fn callouts_show_their_title_and_fold() {
     h.run();
     assert!(!shown(&h).iter().any(|(b, _)| *b == 5), "{:?}", shown(&h));
     h.state_mut().run("workspace.setViewMode", json!({"mode": "livePreview"}));
+    h.run();
+    // In Live Preview too (as Obsidian, observed): it unfolds, and folds again.
+    let title = h.state().editor.lines.iter().find(|l| l.block == 4).map(|l| l.screen_rect().center()).unwrap();
+    for open in [true, false] {
+        click(&mut h, title);
+        h.run();
+        assert_eq!(shown(&h).iter().any(|(b, _)| *b == 5), open, "{:?}", shown(&h));
+    }
     // The caret in the folded callout opens it.
     h.state_mut().run("select.set", json!({"anchor": {"block": 4, "off": 0}, "focus": {"block": 4, "off": 0}}));
     h.run();
@@ -5277,18 +5285,22 @@ fn explorer_rows_are_selected_dragged_and_deleted() {
     s.run("vault.rebuildCache", &json!({})).unwrap();
     let mut h = harness(s);
     h.run();
-    for name in ["A", "C"] {
-        h.get_by_label(name).click_modifiers(Modifiers::ALT);
-        h.run();
-    }
-    let selected: Vec<String> = h.state().session.explorer.selected.iter().cloned().collect();
-    assert_eq!(selected, ["A.md", "C.md"]);
+    let selected =
+        |h: &Harness<'static, App>| -> Vec<String> { h.state().session.explorer.selected.iter().cloned().collect() };
+    h.state_mut().run("file.open", json!({"path": "A.md"}));
+    h.run();
+    h.get_by_label("C").click_modifiers(Modifiers::ALT);
+    h.run();
+    assert_eq!(selected(&h), ["C.md"], "the open note isn't taken along");
+    h.state_mut().run("files.select", json!({"paths": ["A.md"], "mode": "add"}));
+    h.run();
+    assert_eq!(selected(&h), ["A.md", "C.md"]);
     // Dragged onto `sub`: both go.
-    let (from, to) = (h.get_by_label("A").rect().center(), h.get_by_label("sub").rect().center());
+    let (from, to) = (h.get_by_label("C").rect().center(), h.get_by_label("sub").rect().center());
     drag(&mut h, from, to);
     h.run();
     assert!(dir.join("sub/A.md").exists() && dir.join("sub/C.md").exists(), "moved into sub/");
-    assert!(h.state().session.explorer.selected.is_empty());
+    assert!(selected(&h).is_empty());
 
     // Without confirmation, at once.
     h.state_mut().session.run("files.setConfirmDelete", &json!({"value": false})).unwrap();

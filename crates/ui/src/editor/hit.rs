@@ -12,7 +12,7 @@ use super::layout::{Icon, IconRole, Line};
 /// A clickable thing under the pointer.
 pub(super) enum Target {
     Box(usize),
-    /// A foldable callout's title (its icon or chevron; in Reading view, the whole line).
+    /// A foldable callout's title.
     Fold(usize),
     /// A footnote's reference or its way back: the line to go to.
     Jump(usize),
@@ -81,7 +81,7 @@ pub(super) fn target_at(
             return Some(Target::Picture(line.block, nth));
         }
     }
-    // A foldable callout's title: its icons, or (Reading view) the whole line.
+    // A foldable callout's title: its icons, or the whole line but its links (below).
     let foldable = line.layout.icons.iter().any(|ic| ic.role == IconRole::Fold);
     for ic in &line.layout.icons {
         if !icon_rect(line, ic).expand(3.0).contains(p) {
@@ -95,9 +95,6 @@ pub(super) fn target_at(
             _ if foldable => return Some(Target::Fold(line.block)),
             _ => {}
         }
-    }
-    if foldable && mode == Mode::Reading {
-        return Some(Target::Fold(line.block));
     }
     let c = line.char_at(p);
     // Reading view: a footnote's number leads to its definition at the end.
@@ -113,7 +110,9 @@ pub(super) fn target_at(
     }
     // A link being edited is text: only Mod+click follows it (the owner's rule, 2026-12-21).
     let text = doc.block(line.block).map_or("", |b| b.text.as_str());
-    let (link, off) = line.link_under(text, p)?;
+    let Some((link, off)) = line.link_under(text, p) else {
+        return foldable.then_some(Target::Fold(line.block));
+    };
     (command || !line.edits(link)).then(|| Target::Link(Pos::new(line.block, off)))
 }
 

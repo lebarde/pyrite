@@ -534,27 +534,20 @@ impl Explorer {
     }
 
     /// What a click on the row `path` selects (Alt+click: in or out of the selection;
-    /// Shift+click: the rows from the last one clicked), as `files.select`'s parameters; `None`
+    /// Shift+click: the rows from the last one clicked, added to it), as `files.select`'s parameters; `None`
     /// for a plain click, which opens.
-    fn selecting(&mut self, ui: &egui::Ui, s: &Session, path: &str, rows: &[&str]) -> Option<Ask> {
+    fn selecting(&mut self, ui: &egui::Ui, path: &str, rows: &[&str]) -> Option<Ask> {
         let m = ui.input(|i| i.modifiers);
         if m.shift {
             let from = self.anchor.as_deref().and_then(|a| rows.iter().position(|r| *r == a));
             let to = rows.iter().position(|r| *r == path)?;
             let (a, b) = from.map_or((to, to), |f| (f.min(to), f.max(to)));
             let range: Vec<&str> = rows.get(a..=b).map(<[&str]>::to_vec).unwrap_or_default();
-            return Some(Ask::Run("files.select", json!({"paths": range, "mode": "set"})));
+            return Some(Ask::Run("files.select", json!({"paths": range, "mode": "add"})));
         }
         self.anchor = Some(path.to_string());
         if m.alt {
-            // The open note joins the selection with the first Alt+click, as a starting point.
-            let mut paths = vec![path.to_string()];
-            if s.explorer.selected.is_empty()
-                && let Some(current) = self.current().filter(|c| *c != path)
-            {
-                paths.push(current.to_string());
-            }
-            return Some(Ask::Run("files.select", json!({"paths": paths, "mode": "toggle"})));
+            return Some(Ask::Run("files.select", json!({"paths": [path], "mode": "toggle"})));
         }
         None
     }
@@ -696,7 +689,7 @@ impl Explorer {
                     }
                 });
                 if resp.clicked() {
-                    *ask = self.selecting(ui, s, &key, rows).or_else(|| {
+                    *ask = self.selecting(ui, &key, rows).or_else(|| {
                         Some(Ask::Run("files.toggleFolder", json!({"path": key, "open": chevron != Some(true)})))
                     });
                 }
@@ -710,7 +703,7 @@ impl Explorer {
                     }
                 });
                 if resp.clicked()
-                    && let Some(a) = self.selecting(ui, s, &key, rows)
+                    && let Some(a) = self.selecting(ui, &key, rows)
                 {
                     *ask = Some(a);
                 } else if let Some(a) = open_ask(ui, &resp, key.clone(), "files") {

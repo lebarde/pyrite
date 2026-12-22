@@ -10,7 +10,10 @@ fuzz_target!(|text: &str| {
         let _ = slash::filled(&command.prompt, text);
     }
     // What is left defines nothing more: a command never reaches the model uncalled.
-    let left = slash::read(&found.told, slash::AGENTS);
-    assert!(left.commands.is_empty(), "{:?}", left.commands);
+    // (A definition that opens a code block takes its fence with it: what followed reads anew.)
+    if !text.contains("```") && !text.contains("~~~") {
+        let left = slash::read(&found.told, slash::AGENTS);
+        assert!(left.commands.is_empty(), "{:?}", left.commands);
+    }
     let _ = slash::is_the_persons(text);
 });

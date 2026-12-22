@@ -127,7 +127,8 @@ pub fn read(text: &str, from: &str) -> Instructions {
         let prompt = prompt.join("\n").trim().to_string();
         define(&mut out.commands, name, "", prompt, from);
     }
-    out.told = told.join("\n").trim().to_string();
+    // Only the blank lines around it: an indent is the text's own.
+    out.told = told.join("\n").trim_end().trim_start_matches('\n').to_string();
     out
 }
 

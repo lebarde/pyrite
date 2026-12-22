@@ -183,24 +183,7 @@ fn lin_node(n: &Node, out: &mut String) {
         }
         Node::Accent { kind, body } => {
             out.push_str(lin_of(body).trim());
-            let mark = match kind {
-                Accent::Glyph('ˆ') | Accent::Wide('^') => Some('\u{302}'),
-                Accent::Glyph('˜') | Accent::Wide(_) => Some('\u{303}'),
-                Accent::Glyph('ˇ') => Some('\u{30c}'),
-                Accent::Glyph('´') => Some('\u{301}'),
-                Accent::Glyph('`') => Some('\u{300}'),
-                Accent::Glyph('˙') => Some('\u{307}'),
-                Accent::Glyph('¨') => Some('\u{308}'),
-                Accent::Glyph('˘') => Some('\u{306}'),
-                Accent::Glyph('˚') => Some('\u{30a}'),
-                Accent::Bar | Accent::Over => Some('\u{305}'),
-                Accent::Under => Some('\u{332}'),
-                Accent::Arrow => Some('\u{20d7}'),
-                _ => None,
-            };
-            if let Some(m) = mark {
-                out.push(m);
-            }
+            out.extend(accent_mark(*kind));
         }
         Node::Stack { base, over, under, .. } => {
             out.push_str(lin_of(base).trim());
@@ -220,34 +203,47 @@ fn lin_node(n: &Node, out: &mut String) {
         Node::Error(t) => out.push_str(t),
         Node::SetStyle(_) => {}
         Node::Array { env, rows, .. } => {
-            let (l, r) = match env {
-                Env::Matrix(l, r) => (*l, *r),
-                Env::Cases => (Some('{'), None),
-                _ => (None, None),
-            };
-            if let Some(l) = l {
-                out.push(l);
-            }
-            let sep = if *env == Env::Aligned { "" } else { " " };
-            let rows: Vec<String> = rows
-                .iter()
-                .map(|row| {
-                    row.iter()
-                        .map(|cell| {
-                            let mut s = String::new();
-                            lin_list(cell, &mut s);
-                            s.trim().to_string()
-                        })
-                        .collect::<Vec<_>>()
-                        .join(sep)
-                })
-                .collect();
-            out.push_str(&rows.join("; "));
-            if let Some(r) = r {
-                out.push(r);
-            }
+            lin_array(*env, rows, out);
         }
     }
+}
+
+/// The combining mark that writes an accent after its letter, if there is one.
+fn accent_mark(kind: Accent) -> Option<char> {
+    match kind {
+        Accent::Glyph('ˆ') | Accent::Wide('^') => Some('\u{302}'),
+        Accent::Glyph('˜') | Accent::Wide(_) => Some('\u{303}'),
+        Accent::Glyph('ˇ') => Some('\u{30c}'),
+        Accent::Glyph('´') => Some('\u{301}'),
+        Accent::Glyph('`') => Some('\u{300}'),
+        Accent::Glyph('˙') => Some('\u{307}'),
+        Accent::Glyph('¨') => Some('\u{308}'),
+        Accent::Glyph('˘') => Some('\u{306}'),
+        Accent::Glyph('˚') => Some('\u{30a}'),
+        Accent::Bar | Accent::Over => Some('\u{305}'),
+        Accent::Under => Some('\u{332}'),
+        Accent::Arrow => Some('\u{20d7}'),
+        _ => None,
+    }
+}
+
+/// A matrix, a `cases`…: its rows apart by `;`, between its delimiters.
+fn lin_array(env: Env, rows: &[Vec<Vec<Node>>], out: &mut String) {
+    let (l, r) = match env {
+        Env::Matrix(l, r) => (l, r),
+        Env::Cases => (Some('{'), None),
+        _ => (None, None),
+    };
+    let between = if env == Env::Aligned { "" } else { " " };
+    let cell = |cell: &Vec<Node>| {
+        let mut s = String::new();
+        lin_list(cell, &mut s);
+        s.trim().to_string()
+    };
+    let rows: Vec<String> = rows.iter().map(|row| row.iter().map(cell).collect::<Vec<_>>().join(between)).collect();
+    out.extend(l);
+    out.push_str(&rows.join("; "));
+    out.extend(r);
 }
 
 /// The formula on one line in Unicode (`x² + y²`, `(a+b)/2`, `√x`, `∑_(i=1)ⁿ i`): what an

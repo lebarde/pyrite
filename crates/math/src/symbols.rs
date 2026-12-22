@@ -362,6 +362,7 @@ pub(super) const ACCENTS: &[(&str, Accent)] = &[
 ];
 
 /// A letter or digit in a font, as its Unicode math alphanumeric.
+#[allow(clippy::too_many_lines, reason = "a table: one row per case")]
 pub(super) fn styled(c: char, font: Font) -> char {
     let upper = c.is_ascii_uppercase();
     let lower = c.is_ascii_lowercase();

@@ -1,6 +1,8 @@
 //! The graph drawn as SVG (`graph.exportSvg`) with the theme's colours, still or animated (the
 //! time-lapse as an SVG any browser plays).
 
+use std::fmt::Write;
+
 use super::forces::Layout;
 use super::timelapse::Timeline;
 use super::{GraphData, GraphNode, NodeKind};
@@ -134,110 +136,131 @@ pub fn svg_animated(
     width: f32,
     film: Option<(&Timeline, f32)>,
 ) -> String {
-    use std::fmt::Write;
-    let at = |i: usize| film.map(|(t, secs)| t.appear.get(i).copied().unwrap_or(0.0) * secs);
-    let fade = |out: &mut String, begin: Option<f32>, dur: f32| {
-        if let Some(b) = begin {
-            let _ = write!(
-                out,
-                r#"<animate attributeName="opacity" from="0" to="1" begin="{b:.2}s" dur="{dur:.2}s" fill="freeze"/>"#
-            );
-        }
-    };
-    let hidden = if film.is_some() { r#" opacity="0""# } else { "" };
     let width = width.clamp(64.0, 16_384.0);
     let (x0, y0, x1, y1) = layout.bounds().unwrap_or((-100.0, -100.0, 100.0, 100.0));
-    let margin = 40.0;
-    let gw = (x1 - x0).max(1.0) + 2.0 * margin;
-    let gh = (y1 - y0).max(1.0) + 2.0 * margin;
+    let gw = (x1 - x0).max(1.0) + 2.0 * MARGIN;
+    let gh = (y1 - y0).max(1.0) + 2.0 * MARGIN;
     let scale = width / gw;
     let height = (gh * scale).clamp(64.0, 16_384.0);
-    let px = |x: f32| (x - x0 + margin) * scale;
-    let py = |y: f32| (y - y0 + margin) * scale;
-    let opacity = |c: pyrite_style::Rgba| f32::from(c.a) / 255.0;
-    let mut out = String::new();
+    let mut out = Drawing { data, layout, look, film, origin: (x0, y0), scale, out: String::new() };
     let _ = writeln!(
-        out,
+        out.out,
         r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width:.0}" height="{height:.0}" viewBox="0 0 {width:.0} {height:.0}">"#
     );
     let _ = writeln!(
-        out,
+        out.out,
         r#"<rect width="100%" height="100%" fill="{}" fill-opacity="{:.3}"/>"#,
         svg_color(look.background),
         opacity(look.background)
     );
-    let (lc, lw) = (look.link.0, look.link.1 * look.link_width);
-    let _ = writeln!(
-        out,
-        r#"<g stroke="{}" stroke-opacity="{:.3}" stroke-width="{:.2}">"#,
-        svg_color(lc),
-        opacity(lc),
-        lw.max(0.1)
-    );
-    for &(a, b) in &data.links {
-        let (a, b) = (a as usize, b as usize);
-        let (Some(xa), Some(ya), Some(xb), Some(yb)) =
-            (layout.x.get(a), layout.y.get(a), layout.x.get(b), layout.y.get(b))
-        else {
-            continue;
-        };
-        let _ = write!(
-            out,
-            r#"<line x1="{:.1}" y1="{:.1}" x2="{:.1}" y2="{:.1}"{hidden}>"#,
-            px(*xa),
-            py(*ya),
-            px(*xb),
-            py(*yb)
-        );
-        let begin = at(a).zip(at(b)).map(|(p, q)| p.max(q));
-        fade(&mut out, begin, 0.6);
-        let _ = writeln!(out, "</line>");
+    out.links();
+    out.nodes(current);
+    let _ = writeln!(out.out, "</svg>");
+    out.out
+}
+
+/// Room around the graph, in its own units.
+const MARGIN: f32 = 40.0;
+
+fn opacity(c: pyrite_style::Rgba) -> f32 {
+    f32::from(c.a) / 255.0
+}
+
+/// A graph being drawn as SVG.
+struct Drawing<'a> {
+    data: &'a GraphData,
+    layout: &'a Layout,
+    look: &'a GraphLook,
+    film: Option<(&'a Timeline, f32)>,
+    /// The graph's top left corner, and a unit of it in pixels.
+    origin: (f32, f32),
+    scale: f32,
+    out: String,
+}
+
+impl Drawing<'_> {
+    /// Where dot `i` is, in pixels.
+    fn place(&self, i: usize) -> Option<(f32, f32)> {
+        let (x, y) = (self.layout.x.get(i)?, self.layout.y.get(i)?);
+        Some(((x - self.origin.0 + MARGIN) * self.scale, (y - self.origin.1 + MARGIN) * self.scale))
     }
-    let _ = writeln!(out, "</g>");
-    let font = (look.font_size * 0.85 * scale.clamp(0.6, 2.0)).max(6.0);
-    let labels = data.nodes.len() <= 60;
-    let _ = writeln!(
-        out,
-        r#"<g font-family="{}" font-size="{font:.1}" text-anchor="middle" fill="{}" fill-opacity="{:.3}">"#,
-        xml_escape(&look.font_family),
-        svg_color(look.label),
-        opacity(look.label)
-    );
-    for (i, n) in data.nodes.iter().enumerate() {
-        let (Some(x), Some(y)) = (layout.x.get(i), layout.y.get(i)) else { continue };
-        let is_current = current == Some(n.id.as_str());
-        let (fill, ring, ring_w, base) = look.node(n, is_current);
-        let r = GraphLook::radius(base, n.degree) * scale.clamp(0.5, 2.0);
-        let _ = write!(out, "<g{hidden}>");
-        fade(&mut out, at(i), 0.4);
-        let _ = write!(
-            out,
-            r#"<circle cx="{:.1}" cy="{:.1}" r="{r:.1}" fill="{}" fill-opacity="{:.3}""#,
-            px(*x),
-            py(*y),
-            svg_color(fill),
-            opacity(fill)
-        );
-        if ring_w > 0.0 {
+
+    /// When dot `i` appears in the time-lapse, in seconds.
+    fn appears(&self, i: usize) -> Option<f32> {
+        self.film.map(|(t, seconds)| t.appear.get(i).copied().unwrap_or(0.0) * seconds)
+    }
+
+    /// What waits for its time in the time-lapse starts hidden.
+    fn hidden(&self) -> &'static str {
+        if self.film.is_some() { r#" opacity="0""# } else { "" }
+    }
+
+    /// Then fades in from `begin`, over `seconds`.
+    fn fade(&mut self, begin: Option<f32>, seconds: f32) {
+        if let Some(b) = begin {
             let _ = write!(
-                out,
-                r#" stroke="{}" stroke-opacity="{:.3}" stroke-width="{ring_w:.1}""#,
-                svg_color(ring),
-                opacity(ring)
+                self.out,
+                r#"<animate attributeName="opacity" from="0" to="1" begin="{b:.2}s" dur="{seconds:.2}s" fill="freeze"/>"#
             );
         }
-        let _ = writeln!(out, "><title>{}</title></circle>", xml_escape(&n.id));
-        if labels || n.degree > 0 || is_current {
-            let _ = writeln!(
-                out,
-                r#"<text x="{:.1}" y="{:.1}">{}</text>"#,
-                px(*x),
-                py(*y) + r + font,
-                xml_escape(&n.label)
-            );
-        }
-        let _ = writeln!(out, "</g>");
     }
-    let _ = writeln!(out, "</g>\n</svg>");
-    out
+
+    fn links(&mut self) {
+        let (color, width) = (self.look.link.0, self.look.link.1 * self.look.link_width);
+        let _ = writeln!(
+            self.out,
+            r#"<g stroke="{}" stroke-opacity="{:.3}" stroke-width="{:.2}">"#,
+            svg_color(color),
+            opacity(color),
+            width.max(0.1)
+        );
+        let hidden = self.hidden();
+        for &(a, b) in &self.data.links {
+            let (a, b) = (a as usize, b as usize);
+            let Some(((xa, ya), (xb, yb))) = self.place(a).zip(self.place(b)) else { continue };
+            let _ = write!(self.out, r#"<line x1="{xa:.1}" y1="{ya:.1}" x2="{xb:.1}" y2="{yb:.1}"{hidden}>"#);
+            self.fade(self.appears(a).zip(self.appears(b)).map(|(p, q)| p.max(q)), 0.6);
+            let _ = writeln!(self.out, "</line>");
+        }
+        let _ = writeln!(self.out, "</g>");
+    }
+
+    /// The dots, each with its label under it (every one in a small graph, else those with a
+    /// link, and the current note's).
+    fn nodes(&mut self, current: Option<&str>) {
+        let look = self.look;
+        let font = (look.font_size * 0.85 * self.scale.clamp(0.6, 2.0)).max(6.0);
+        let all_labels = self.data.nodes.len() <= 60;
+        let _ = writeln!(
+            self.out,
+            r#"<g font-family="{}" font-size="{font:.1}" text-anchor="middle" fill="{}" fill-opacity="{:.3}">"#,
+            xml_escape(&look.font_family),
+            svg_color(look.label),
+            opacity(look.label)
+        );
+        for (i, n) in self.data.nodes.iter().enumerate() {
+            let Some((x, y)) = self.place(i) else { continue };
+            let is_current = current == Some(n.id.as_str());
+            let (fill, ring, ring_w, base) = look.node(n, is_current);
+            let r = GraphLook::radius(base, n.degree) * self.scale.clamp(0.5, 2.0);
+            let _ = write!(self.out, "<g{}>", self.hidden());
+            self.fade(self.appears(i), 0.4);
+            let (color, alpha) = (svg_color(fill), opacity(fill));
+            let _ = write!(
+                self.out,
+                r#"<circle cx="{x:.1}" cy="{y:.1}" r="{r:.1}" fill="{color}" fill-opacity="{alpha:.3}""#
+            );
+            if ring_w > 0.0 {
+                let (color, alpha) = (svg_color(ring), opacity(ring));
+                let _ = write!(self.out, r#" stroke="{color}" stroke-opacity="{alpha:.3}" stroke-width="{ring_w:.1}""#);
+            }
+            let _ = writeln!(self.out, "><title>{}</title></circle>", xml_escape(&n.id));
+            if all_labels || n.degree > 0 || is_current {
+                let label = xml_escape(&n.label);
+                let _ = writeln!(self.out, r#"<text x="{x:.1}" y="{:.1}">{label}</text>"#, y + r + font);
+            }
+            let _ = writeln!(self.out, "</g>");
+        }
+        let _ = writeln!(self.out, "</g>");
+    }
 }

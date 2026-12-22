@@ -233,7 +233,6 @@ const NAME_RELEVANCE: usize = 20;
 
 /// [`search`], in the order and with the context `shape` asks for.
 pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize, shape: Shape) -> CmdResult {
-    use crate::options::{FileSort, SearchSort};
     let q = crate::query::Query::parse_with(raw, s.search_compare(case_sensitive));
     if let Some(e) = &q.error {
         return Err(CmdError::Params(e.clone()));
@@ -242,86 +241,22 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
         return Err(CmdError::Params("`query` has nothing to look for".into()));
     }
     let limit = limit.clamp(1, MAX_SEARCH_RESULTS);
-    let active = s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p));
-    let mut notes = vault_notes(s);
-    if let Some(only) = &shape.file {
-        notes.retain(|n| n == only);
-    }
-    // Excluded files stay out of search.
-    let excluded = crate::excluded::Filter::of(s);
-    notes.retain(|n| !excluded.hides(n.as_str()));
-    if notes.is_empty() && s.vault_root.is_none() {
-        // No vault: the open document alone.
-        notes.push(
-            VaultPath::new(&format!("{}.md", if s.tab.doc.title.is_empty() { "Untitled" } else { &s.tab.doc.title }))
-                .unwrap_or_default(),
-        );
-    }
-    let mut results: Vec<(Rank, Value)> = Vec::new();
-    let mut truncated = false;
-    // One note: read it (the open one as it is in the editor), match it, gather its lines.
-    let root = s.vault_root.clone();
-    let (access, tab_doc, no_vault, graph) = (&s.access, &s.tab.doc, s.vault_root.is_none(), &s.graph);
-    let max_snippet = if shape.context { MAX_SNIPPET * 3 } else { MAX_SNIPPET };
-    // A line next to one found, as context: cut, without hits.
-    let around = |b: Option<&std::sync::Arc<pyrite_model::Block>>| -> Option<String> {
-        let text = b?.text.as_str();
-        (!text.trim().is_empty()).then(|| snippet(text, &[], MAX_SNIPPET).0)
-    };
-    let examine = |note: &VaultPath| -> Option<(Rank, Value)> {
-        let is_active = active.as_ref() == Some(note) || no_vault;
-        let loaded;
-        let doc = if is_active {
-            tab_doc
-        } else {
-            let (d, _) = io::open_path(access, &root.as_ref()?.join(note.as_str())).ok()?;
-            loaded = d;
-            &loaded
-        };
-        if !note_matches(&q, graph, note, doc) {
-            return None;
-        }
-        let name = note.note_name();
-        let mut lines = Vec::new();
-        let mut relevance = 0usize;
-        if q.has_content_terms() {
-            relevance = NAME_RELEVANCE.saturating_mul(usize::from(!q.hits(name).is_empty()));
-            for (i, b) in doc.blocks.iter().enumerate() {
-                let hits = q.hits(&b.text);
-                if hits.is_empty() {
-                    continue;
-                }
-                relevance = relevance.saturating_add(hits.len());
-                if lines.len() >= MAX_LINES_PER_NOTE {
-                    break;
-                }
-                let (text, ranges) = snippet(&b.text, &hits, max_snippet);
-                let mut line = json!({"block": i, "text": text, "ranges": ranges});
-                if shape.context
-                    && let Some(o) = line.as_object_mut()
-                {
-                    // The nearest written line on each side (blank lines between paragraphs
-                    // are lines too), a few lines away at most.
-                    let before = (i.saturating_sub(CONTEXT_REACH)..i).rev().find_map(|p| around(doc.blocks.get(p)));
-                    let after = (i + 1..=i + CONTEXT_REACH).find_map(|p| around(doc.blocks.get(p)));
-                    o.insert("before".into(), json!(before));
-                    o.insert("after".into(), json!(after));
-                }
-                lines.push(line);
-            }
-        }
-        let when = match shape.sort.by_file() {
-            None | Some(FileSort::NameAsc | FileSort::NameDesc) => None,
-            Some(order) => root.as_ref().and_then(|r| io::sort_time(access, &r.join(note.as_str()), order)),
-        };
-        let rank = (when, relevance, note.file_name().to_string());
-        Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
+    let reader = Reader {
+        access: &s.access,
+        graph: &s.graph,
+        root: s.vault_root.as_deref(),
+        open: &s.tab.doc,
+        active: s.tab.path.as_ref().and_then(|p| crate::vault::note_path(s, p)),
+        q: &q,
+        shape: &shape,
     };
     // The notes are read in batches, each shared out between the cores, in the vault's order;
     // the search stops reading at [`MAX_SEARCH_RESULTS`] notes found, then sorts them and
     // keeps the first `limit`.
-    'batches: for batch in notes.chunks(SEARCH_BATCH) {
-        for found in crate::parallel::map(batch, &examine).into_iter().flatten() {
+    let mut results: Vec<(Rank, Value)> = Vec::new();
+    let mut truncated = false;
+    'batches: for batch in searched(s, &shape).chunks(SEARCH_BATCH) {
+        for found in crate::parallel::map(batch, &|note| reader.examine(note)).into_iter().flatten() {
             if results.len() >= MAX_SEARCH_RESULTS {
                 truncated = true;
                 break 'batches;
@@ -329,20 +264,7 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
             results.push(found);
         }
     }
-    let by_name = |a: &Rank, b: &Rank| io::name_order(&a.2, &b.2, true);
-    match shape.sort {
-        SearchSort::Relevance => results.sort_by(|a, b| b.0.1.cmp(&a.0.1).then_with(|| by_name(&a.0, &b.0))),
-        SearchSort::NameAsc => results.sort_by(|a, b| by_name(&a.0, &b.0)),
-        SearchSort::NameDesc => results.sort_by(|a, b| by_name(&b.0, &a.0)),
-        // New to old: the newest first; a note without a date last.
-        SearchSort::ModifiedNew | SearchSort::CreatedNew => {
-            results.sort_by(|a, b| b.0.0.cmp(&a.0.0).then_with(|| by_name(&a.0, &b.0)))
-        }
-        SearchSort::ModifiedOld | SearchSort::CreatedOld => results.sort_by(|a, b| {
-            let key = |r: &Rank| (r.0.is_none(), r.0);
-            key(&a.0).cmp(&key(&b.0)).then_with(|| by_name(&a.0, &b.0))
-        }),
-    }
+    results.sort_by(|a, b| by_rank(shape.sort, &a.0, &b.0));
     if results.len() > limit {
         results.truncate(limit);
         truncated = true;
@@ -362,6 +284,107 @@ pub fn search_shaped(s: &Session, raw: &str, case_sensitive: bool, limit: usize,
         o.insert("explain".into(), q.explain());
     }
     Ok(answer)
+}
+
+/// The notes a search goes through: one only, or the vault's less the excluded files; without
+/// a vault, the open document alone.
+fn searched(s: &Session, shape: &Shape) -> Vec<VaultPath> {
+    let excluded = crate::excluded::Filter::of(s);
+    let mut notes = vault_notes(s);
+    notes.retain(|n| shape.file.as_ref().is_none_or(|only| n == only) && !excluded.hides(n.as_str()));
+    if notes.is_empty() && s.vault_root.is_none() {
+        let title = if s.tab.doc.title.is_empty() { "Untitled" } else { &s.tab.doc.title };
+        notes.push(VaultPath::new(&format!("{title}.md")).unwrap_or_default());
+    }
+    notes
+}
+
+/// Two notes found, in the order asked for.
+fn by_rank(sort: crate::options::SearchSort, a: &Rank, b: &Rank) -> std::cmp::Ordering {
+    use crate::options::SearchSort;
+    let by_name = |a: &Rank, b: &Rank| io::name_order(&a.2, &b.2, true);
+    match sort {
+        SearchSort::Relevance => b.1.cmp(&a.1).then_with(|| by_name(a, b)),
+        SearchSort::NameAsc => by_name(a, b),
+        SearchSort::NameDesc => by_name(b, a),
+        // New to old: the newest first; a note without a date last.
+        SearchSort::ModifiedNew | SearchSort::CreatedNew => b.0.cmp(&a.0).then_with(|| by_name(a, b)),
+        SearchSort::ModifiedOld | SearchSort::CreatedOld => {
+            (a.0.is_none(), a.0).cmp(&(b.0.is_none(), b.0)).then_with(|| by_name(a, b))
+        }
+    }
+}
+
+/// What reads each note of a search, on several cores at once.
+struct Reader<'a> {
+    access: &'a crate::FileAccess,
+    graph: &'a crate::graph::LinkGraph,
+    root: Option<&'a std::path::Path>,
+    /// The open document, searched as it is in the editor, and its note.
+    open: &'a pyrite_model::Document,
+    active: Option<VaultPath>,
+    q: &'a crate::query::Query,
+    shape: &'a Shape,
+}
+
+impl Reader<'_> {
+    /// One note: read, matched, its lines gathered. `None`: it doesn't match.
+    fn examine(&self, note: &VaultPath) -> Option<(Rank, Value)> {
+        use crate::options::FileSort;
+        let is_active = self.active.as_ref() == Some(note) || self.root.is_none();
+        let loaded;
+        let doc = if is_active {
+            self.open
+        } else {
+            (loaded, _) = io::open_path(self.access, &self.root?.join(note.as_str())).ok()?;
+            &loaded
+        };
+        if !note_matches(self.q, self.graph, note, doc) {
+            return None;
+        }
+        let name = note.note_name();
+        let (lines, relevance) = if self.q.has_content_terms() { self.lines(name, doc) } else { (Vec::new(), 0) };
+        let when = match self.shape.sort.by_file() {
+            None | Some(FileSort::NameAsc | FileSort::NameDesc) => None,
+            Some(order) => self.root.and_then(|r| io::sort_time(self.access, &r.join(note.as_str()), order)),
+        };
+        let rank = (when, relevance, note.file_name().to_string());
+        Some((rank, json!({"path": note.as_str(), "name": name, "active": is_active, "matches": lines})))
+    }
+
+    /// The lines of note `name` the query finds, and how relevant they make it.
+    fn lines(&self, name: &str, doc: &pyrite_model::Document) -> (Vec<Value>, usize) {
+        let room = if self.shape.context { MAX_SNIPPET * 3 } else { MAX_SNIPPET };
+        let mut relevance = NAME_RELEVANCE.saturating_mul(usize::from(!self.q.hits(name).is_empty()));
+        let mut lines = Vec::new();
+        for (i, b) in doc.blocks.iter().enumerate() {
+            let hits = self.q.hits(&b.text);
+            if hits.is_empty() {
+                continue;
+            }
+            relevance = relevance.saturating_add(hits.len());
+            if lines.len() >= MAX_LINES_PER_NOTE {
+                break;
+            }
+            let (text, ranges) = snippet(&b.text, &hits, room);
+            let mut line = json!({"block": i, "text": text, "ranges": ranges});
+            if self.shape.context
+                && let Some(o) = line.as_object_mut()
+            {
+                // The nearest written line on each side (blank lines between paragraphs are
+                // lines too), a few lines away at most: cut, without hits.
+                let written = |p: usize| {
+                    let text = doc.blocks.get(p)?.text.as_str();
+                    (!text.trim().is_empty()).then(|| snippet(text, &[], MAX_SNIPPET).0)
+                };
+                let before = (i.saturating_sub(CONTEXT_REACH)..i).rev().find_map(written);
+                o.insert("before".into(), json!(before));
+                o.insert("after".into(), json!((i + 1..=i + CONTEXT_REACH).find_map(written)));
+            }
+            lines.push(line);
+        }
+        (lines, relevance)
+    }
 }
 
 /// Mod+F: the search pane, on the open note only (Obsidian finds in a bar over the note; here

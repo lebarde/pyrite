@@ -391,6 +391,7 @@ fn shape(points: Vec<[f32; 2]>, hollow: bool, width: f32) -> Mark {
 
 /// The arms of the box-drawing characters that are junctions of straight lines (U+2500 to
 /// U+257F, but for the dashes, the arcs and the diagonals): up, right, down, left.
+#[allow(clippy::too_many_lines, reason = "a table: one row per case")]
 fn arms(code: u32) -> Option<Arms> {
     use Arm::{Double as D, Heavy as H, Light as L, None as N};
     let a = match code {

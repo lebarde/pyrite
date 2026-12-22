@@ -115,12 +115,33 @@ pub fn context(s: &Session) -> Context {
     Context::Editing
 }
 
+/// A key and what it does here: a command, whose shortcut is the key, or a key the window
+/// handles itself (`Err`).
+type Wanted = (Result<&'static str, &'static str>, &'static str);
+
 /// The hints for where the user is, most useful first, at most [`MAX_HINTS`].
 pub fn hints(s: &Session) -> Vec<Hint> {
+    let reg = s.registry();
+    let mut shown: Vec<Hint> = wanted(s)
+        .into_iter()
+        .filter_map(|(key, label)| match key {
+            Ok(id) => {
+                let spec = reg.get(id).filter(|c| !s.shortcut(c).is_empty())?;
+                Some(Hint { keys: s.shortcut(spec).to_string(), label, command: Some(spec.id) })
+            }
+            Err(keys) => Some(Hint { keys: keys.to_string(), label, command: None }),
+        })
+        .take(MAX_HINTS)
+        .collect();
+    // Without a note, both directions of the graph cycle lead to the same view.
+    shown.dedup_by_key(|hint| hint.label);
+    shown
+}
+
+/// Every hint of a context, whether its command has a shortcut or not.
+fn wanted(s: &Session) -> Vec<Wanted> {
     let (next_view, previous_view) = (cycle_label(s, true), cycle_label(s, false));
-    // (command, label): the command's shortcut is the key; `None` names a key the window
-    // handles itself in that view.
-    let wanted: &[(Result<&'static str, &'static str>, &'static str)] = match context(s) {
+    let wanted: &[Wanted] = match context(s) {
         Context::Commands { chat: true } => &[(Err("Enter"), "Run"), (Err("Tab"), "Chat"), (Err("Escape"), "Close")],
         Context::Commands { chat: false } => &[(Err("Enter"), "Run"), (Err("Escape"), "Close")],
         Context::List => &[(Err("Enter"), "Choose"), (Err("Escape"), "Close")],
@@ -201,21 +222,7 @@ pub fn hints(s: &Session) -> Vec<Hint> {
             (Ok("file.new"), "New note"),
         ],
     };
-    let reg = s.registry();
-    let mut shown: Vec<Hint> = wanted
-        .iter()
-        .filter_map(|(key, label)| match key {
-            Ok(id) => {
-                let spec = reg.get(id).filter(|c| !s.shortcut(c).is_empty())?;
-                Some(Hint { keys: s.shortcut(spec).to_string(), label, command: Some(spec.id) })
-            }
-            Err(keys) => Some(Hint { keys: (*keys).to_string(), label, command: None }),
-        })
-        .take(MAX_HINTS)
-        .collect();
-    // Without a note, both directions of the graph cycle lead to the same view.
-    shown.dedup_by_key(|hint| hint.label);
-    shown
+    wanted.to_vec()
 }
 
 /// What `Mod+G` (`forward`) or `Mod+Shift+G` shows next, for the status bar.

@@ -122,6 +122,7 @@ params! {
     }
 }
 
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("editor.setDefaultMode", "Default View for New Tabs", "Settings › Editor", set_default_mode)

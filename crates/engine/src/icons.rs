@@ -571,6 +571,7 @@ pub fn path(name: &str) -> Option<&'static str> {
 }
 
 /// The icon of a built-in command (`""` when it has none: a test keeps that from happening).
+#[allow(clippy::too_many_lines, reason = "a table: one row per case")]
 pub fn for_command(id: &str) -> &'static str {
     match id {
         "edit.undo" => "undo",

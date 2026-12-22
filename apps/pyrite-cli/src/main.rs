@@ -160,40 +160,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
             print!("{}", completions::bash());
             Ok(())
         }
-        "commands" => {
-            let rest: Vec<&str> = args.iter().skip(1).map(utf8).collect::<Result<_, _>>()?;
-            let summary = rest.contains(&"--summary");
-            let as_json = rest.contains(&"--json");
-            if let Some(bad) = rest.iter().find(|a| a.starts_with("--") && !matches!(**a, "--summary" | "--json")) {
-                return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &bad)])));
-            }
-            let only = rest.iter().find(|a| !a.starts_with("--")).copied();
-            let s = Session::new(Document::new());
-            let specs: Vec<_> = s
-                .registry()
-                .all()
-                .iter()
-                .filter(|c| only.is_none_or(|o| c.id == o || c.id.split('.').next() == Some(o)))
-                .collect();
-            if specs.is_empty() {
-                return Err(Failure::Usage(fill(tr("no command or area `{name}`"), &[("name", &only.unwrap_or(""))])));
-            }
-            if summary {
-                for c in specs {
-                    println!("{}  {}", c.id, c.params);
-                }
-            } else if !as_json {
-                print!("{}", table(&specs));
-            } else {
-                let ids: Vec<&str> = specs.iter().map(|c| c.id).collect();
-                let all = s.registry().describe();
-                let listed: Vec<Value> = all.as_array().map_or(Vec::new(), |a| {
-                    a.iter().filter(|c| c["id"].as_str().is_some_and(|id| ids.contains(&id))).cloned().collect()
-                });
-                print(&Value::Array(listed));
-            }
-            Ok(())
-        }
+        "commands" => cmd_commands(args),
         "parity" => {
             let s = Session::new(Document::new());
             if args.iter().skip(1).any(|a| a == "--markdown") {
@@ -224,38 +191,77 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
         }
         "run" => cmd_run(args),
         "mcp" => cmd_mcp(args),
-        "serve" => {
-            let mut port = None;
-            let mut vault = Vault::Last;
-            let mut i = 1;
-            while i < args.len() {
-                if vault.parse(args, &mut i)? {
-                    i += 1;
-                    continue;
-                }
-                match args.get(i).map(utf8).transpose()? {
-                    Some("--control") => {
-                        let v = utf8(value_of(args, &mut i, "--control")?)?;
-                        port = Some(v.parse::<u16>().ok().filter(|p| *p > 0).ok_or_else(|| {
-                            Failure::Usage(fill(tr("--control: `{value}` is not a port (1-65535)"), &[("value", &v)]))
-                        })?);
-                    }
-                    Some(other) => {
-                        return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &other)])));
-                    }
-                    None => {}
-                }
-                i += 1;
-            }
-            let port = port.ok_or_else(|| Failure::Usage("serve --control PORT".into()))?;
-            let mut session = Session::new(sample::sample_document());
-            vault.open(&mut session)?;
-            session.agents.channel = Some(pyrite_agent::control::channel(port));
-            let session = Arc::new(Mutex::new(session));
-            pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
-        }
+        "serve" => cmd_serve(args),
         other => Err(Failure::Usage(fill(tr("unknown command `{name}`"), &[("name", &other)]))),
     }
+}
+
+/// `commands [AREA|ID] [--summary|--json]`: the registry's commands.
+fn cmd_commands(args: &[OsString]) -> Result<(), Failure> {
+    let rest: Vec<&str> = args.iter().skip(1).map(utf8).collect::<Result<_, _>>()?;
+    let summary = rest.contains(&"--summary");
+    let as_json = rest.contains(&"--json");
+    if let Some(bad) = rest.iter().find(|a| a.starts_with("--") && !matches!(**a, "--summary" | "--json")) {
+        return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &bad)])));
+    }
+    let only = rest.iter().find(|a| !a.starts_with("--")).copied();
+    let s = Session::new(Document::new());
+    let specs: Vec<_> = s
+        .registry()
+        .all()
+        .iter()
+        .filter(|c| only.is_none_or(|o| c.id == o || c.id.split('.').next() == Some(o)))
+        .collect();
+    if specs.is_empty() {
+        return Err(Failure::Usage(fill(tr("no command or area `{name}`"), &[("name", &only.unwrap_or(""))])));
+    }
+    if summary {
+        for c in specs {
+            println!("{}  {}", c.id, c.params);
+        }
+    } else if !as_json {
+        print!("{}", table(&specs));
+    } else {
+        let ids: Vec<&str> = specs.iter().map(|c| c.id).collect();
+        let all = s.registry().describe();
+        let listed: Vec<Value> = all.as_array().map_or(Vec::new(), |a| {
+            a.iter().filter(|c| c["id"].as_str().is_some_and(|id| ids.contains(&id))).cloned().collect()
+        });
+        print(&Value::Array(listed));
+    }
+    Ok(())
+}
+
+/// `serve --control PORT`: a session without a window, answering on the control channel.
+fn cmd_serve(args: &[OsString]) -> Result<(), Failure> {
+    let mut port = None;
+    let mut vault = Vault::Last;
+    let mut i = 1;
+    while i < args.len() {
+        if vault.parse(args, &mut i)? {
+            i += 1;
+            continue;
+        }
+        match args.get(i).map(utf8).transpose()? {
+            Some("--control") => {
+                let v = utf8(value_of(args, &mut i, "--control")?)?;
+                port = Some(v.parse::<u16>().ok().filter(|p| *p > 0).ok_or_else(|| {
+                    Failure::Usage(fill(tr("--control: `{value}` is not a port (1-65535)"), &[("value", &v)]))
+                })?);
+            }
+            Some(other) => {
+                return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &other)])));
+            }
+            None => {}
+        }
+        i += 1;
+    }
+    let port = port.ok_or_else(|| Failure::Usage("serve --control PORT".into()))?;
+    let mut session = Session::new(sample::sample_document());
+    vault.open(&mut session)?;
+    session.agents.channel = Some(pyrite_agent::control::channel(port));
+    let session = Arc::new(Mutex::new(session));
+    pyrite_agent::control::serve(pyrite_agent::control::session_handler(session), port).map_err(Failure::Run)
 }
 
 fn cmd_run(args: &[OsString]) -> Result<(), Failure> {

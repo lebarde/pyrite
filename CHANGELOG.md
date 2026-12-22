@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-22 | A base with several broken formulas lists their errors in the order of the base: they changed places from one display to the next |
 | 2026-12-22 | In Arabic or Hebrew, the form of a command run from the palette shows (its place was computed as no number at all), and the help and the rename window have their columns the right way round. The graph without a vault, `(optional)` and `(default)` speak the 52 languages |
 | 2026-12-22 | A presentation, a page preview and the chat show their text in Reading view whatever the view of the note: in Source mode their Markdown showed raw, and in Live Preview without what only Reading view does (footnotes numbered) |
 | 2026-12-22 | In Arabic or Hebrew, the window rests again when a text is shown faded (a pane without the focus, a disabled button): it drew itself without end, which costs a battery. A test now checks that every view, on every size of window, ends up waiting |

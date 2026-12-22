@@ -57,6 +57,7 @@ fn choice(
 ///
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
 /// user's, not a text to translate.
+#[allow(clippy::too_many_lines, reason = "a table: one row per case")]
 pub fn describe(s: &Session) -> Value {
     let a = &s.appearance;
     let mode = match a.mode {

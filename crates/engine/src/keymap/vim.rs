@@ -420,102 +420,91 @@ fn parse(keys: &[Key], mode: Mode) -> Parsed {
         }
         i = 2;
     }
-    let first_count = count(keys, &mut i);
+    let count = count(keys, &mut i);
     let rest = keys.get(i..).unwrap_or(&[]);
     let Some(&key) = rest.first() else { return Parsed::More };
     let done = |count, act| Parsed::Done(Cmd { register, count, act });
     if key.escapes() {
         return done(None, Act::Escape);
     }
-    if mode == Mode::VisualBlock {
-        let block = match key {
-            Key::Char('I') => Some(Act::BlockInsert { append: false }),
-            Key::Char('A') => Some(Act::BlockInsert { append: true }),
-            Key::Char('O') => Some(Act::OtherColumn),
-            _ => None,
-        };
-        if let Some(act) = block {
-            return done(first_count, act);
-        }
-    }
-    if let Some(act) = if mode.is_visual() { visual_key(key) } else { normal_key(key) } {
-        return done(first_count, act);
-    }
-    let named = |pick: fn(char) -> Option<Act>| match rest.get(1) {
-        None => Parsed::More,
-        Some(Key::Char(c)) => pick(*c).map_or(Parsed::Bad, |act| done(first_count, act)),
-        Some(_) => Parsed::Bad,
+    let one_key = match mode {
+        Mode::VisualBlock => block_key(key).or_else(|| visual_key(key)),
+        _ if mode.is_visual() => visual_key(key),
+        _ => normal_key(key),
     };
-    match key {
-        Key::Char('m') if !mode.is_visual() => return named(|c| c.is_ascii_lowercase().then_some(Act::SetMark(c))),
-        Key::Char('q') if !mode.is_visual() => {
-            return named(|c| c.is_ascii_alphabetic().then_some(Act::Record(c)));
-        }
-        Key::Char('@') if !mode.is_visual() => {
-            return named(|c| (c.is_ascii_alphabetic() || matches!(c, '@' | ':' | '"')).then_some(Act::Play(c)));
-        }
-        Key::Char('g') if rest.get(1) == Some(&Key::Char('v')) && !mode.is_visual() => {
-            return done(first_count, Act::Reselect);
-        }
-        Key::Char('r') => {
-            return match rest.get(1) {
-                None => Parsed::More,
-                Some(Key::Char(c)) => done(first_count, Act::Replace(*c)),
-                Some(Key::Enter) => done(first_count, Act::Replace('\n')),
-                Some(_) => Parsed::Bad,
-            };
-        }
-        Key::Char(c @ ('i' | 'a')) if mode.is_visual() => {
-            return match rest.get(1) {
-                None => Parsed::More,
-                Some(Key::Char(o)) => {
-                    Object::named(*o).map_or(Parsed::Bad, |obj| done(first_count, Act::Select(obj, c == 'i')))
-                }
-                Some(_) => Parsed::Bad,
-            };
-        }
-        _ => {}
+    if let Some(act) = one_key {
+        return done(count, act);
+    }
+    if let Some(read) = named(rest, mode) {
+        return read.map_or_else(|stop| stop, |act| done(count, act));
     }
     if !mode.is_visual()
         && let Some(found) = operator_of(rest)
     {
-        let (op, used) = match found {
-            Ok(found) => found,
-            Err(p) => return p,
-        };
-        let mut j = used;
-        let second_count = count(rest, &mut j);
-        let after = rest.get(j..).unwrap_or(&[]);
-        let n = times(first_count, second_count);
-        // The operator doubled: `dd`, `g~~` or `g~g~`.
-        let doubled = rest.get(used - 1).is_some_and(|last| after.first() == Some(last))
-            || (used == 2 && after.len() >= 2 && after.get(..2) == rest.get(..2));
-        if doubled {
-            return done(n, Act::Operate(op, Target::Lines));
-        }
-        if let Some(Key::Char(c @ ('i' | 'a'))) = after.first() {
-            return match after.get(1) {
-                None => Parsed::More,
-                Some(Key::Char(o)) => Object::named(*o)
-                    .map_or(Parsed::Bad, |obj| done(n, Act::Operate(op, Target::Object(obj, *c == 'i')))),
-                Some(_) => Parsed::Bad,
-            };
-        }
-        if after.first().is_some_and(|k| k.escapes()) {
-            return Parsed::Bad;
-        }
-        if let Some(Key::Char(c @ ('/' | '?'))) = after.first() {
-            return done(n, Act::Operate(op, Target::Search { forward: *c == '/' }));
-        }
-        return match motion_of(after) {
-            Ok((m, _)) => done(n, Act::Operate(op, Target::Motion(m))),
-            Err(p) => p,
-        };
+        let operated = found.and_then(|(op, used)| operated(rest, op, used));
+        return operated.map_or_else(|stop| stop, |(second, act)| done(times(count, second), act));
     }
     match motion_of(rest) {
-        Ok((m, _)) => done(first_count, Act::Move(m)),
-        Err(p) => p,
+        Ok((m, _)) => done(count, Act::Move(m)),
+        Err(stop) => stop,
     }
+}
+
+/// The keys only a block selection has.
+fn block_key(key: Key) -> Option<Act> {
+    match key {
+        Key::Char('I') => Some(Act::BlockInsert { append: false }),
+        Key::Char('A') => Some(Act::BlockInsert { append: true }),
+        Key::Char('O') => Some(Act::OtherColumn),
+        _ => None,
+    }
+}
+
+/// The commands of a key and the name after it: `ma`, `qa`, `@a`, `rx`, `iw` in visual mode,
+/// `gv`. `None`: `keys` start none of them; `Err`: what the reading stops on.
+fn named(keys: &[Key], mode: Mode) -> Option<Result<Act, Parsed>> {
+    let normal = !mode.is_visual();
+    let act: fn(char) -> Option<Act> = match keys.first()? {
+        Key::Char('g') if normal && keys.get(1) == Some(&Key::Char('v')) => return Some(Ok(Act::Reselect)),
+        Key::Char('m') if normal => |c| c.is_ascii_lowercase().then_some(Act::SetMark(c)),
+        Key::Char('q') if normal => |c| c.is_ascii_alphabetic().then_some(Act::Record(c)),
+        Key::Char('@') if normal => {
+            |c| (c.is_ascii_alphabetic() || matches!(c, '@' | ':' | '"')).then_some(Act::Play(c))
+        }
+        Key::Char('r') => |c| Some(Act::Replace(c)),
+        Key::Char('i') if !normal => |c| Object::named(c).map(|obj| Act::Select(obj, true)),
+        Key::Char('a') if !normal => |c| Object::named(c).map(|obj| Act::Select(obj, false)),
+        _ => return None,
+    };
+    Some(match keys.get(1) {
+        None => Err(Parsed::More),
+        Some(Key::Char(c)) => act(*c).ok_or(Parsed::Bad),
+        Some(Key::Enter) if keys.first() == Some(&Key::Char('r')) => Ok(Act::Replace('\n')),
+        Some(_) => Err(Parsed::Bad),
+    })
+}
+
+/// What operator `op`, the `used` first of `keys`, acts on: the lines when it is doubled, an
+/// object, what a search finds, or where a motion goes; and the count typed after it.
+fn operated(keys: &[Key], op: Op, used: usize) -> Result<(Option<usize>, Act), Parsed> {
+    let mut i = used;
+    let count = count(keys, &mut i);
+    let after = keys.get(i..).unwrap_or(&[]);
+    // The operator doubled: `dd`, `g~~` or `g~g~`.
+    let doubled = keys.get(used - 1).is_some_and(|last| after.first() == Some(last))
+        || (used == 2 && after.len() >= 2 && after.get(..2) == keys.get(..2));
+    let target = match after.first() {
+        _ if doubled => Target::Lines,
+        Some(Key::Char(c @ ('i' | 'a'))) => match after.get(1) {
+            None => return Err(Parsed::More),
+            Some(Key::Char(o)) => Target::Object(Object::named(*o).ok_or(Parsed::Bad)?, *c == 'i'),
+            Some(_) => return Err(Parsed::Bad),
+        },
+        Some(key) if key.escapes() => return Err(Parsed::Bad),
+        Some(Key::Char(c @ ('/' | '?'))) => Target::Search { forward: *c == '/' },
+        _ => Target::Motion(motion_of(after)?.0),
+    };
+    Ok((count, Act::Operate(op, target)))
 }
 
 /// The one-key commands of normal mode.
@@ -937,6 +926,7 @@ fn leave_insert(s: &mut Session, st: &mut State) -> Result<(), CmdError> {
 }
 
 /// Run one command. Answers text put on the clipboard.
+#[allow(clippy::too_many_lines, reason = "one arm per command")]
 fn run(s: &mut Session, st: &mut State, cmd: Cmd, typed: &[Key]) -> Result<Option<String>, CmdError> {
     let n = cmd.count.unwrap_or(1);
     let changes = matches!(

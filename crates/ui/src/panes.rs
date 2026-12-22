@@ -141,7 +141,6 @@ impl App {
 
     /// A part of the pane tree in `ui`'s room: a pane, or panes side by side (or one over the
     /// other) with a line between them. `top`: it touches the top of the panes' room.
-    #[allow(clippy::too_many_arguments)]
     pub(crate) fn pane_node(
         &mut self,
         ui: &mut egui::Ui,

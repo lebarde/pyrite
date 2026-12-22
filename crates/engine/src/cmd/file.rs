@@ -240,6 +240,7 @@ params! {
     }
 }
 
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("file.new", "New Note", "File", new)

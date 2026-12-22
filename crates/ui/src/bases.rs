@@ -701,8 +701,6 @@ impl BasePane {
             );
         });
     }
-
-    #[allow(clippy::too_many_arguments)]
     fn header(
         &mut self,
         ui: &mut egui::Ui,
@@ -763,8 +761,6 @@ impl BasePane {
             x += w;
         }
     }
-
-    #[allow(clippy::too_many_arguments)]
     fn column_menu(
         &mut self,
         ui: &mut egui::Ui,
@@ -842,8 +838,6 @@ impl BasePane {
         }
         let _ = s;
     }
-
-    #[allow(clippy::too_many_arguments)]
     fn group_line(
         &mut self,
         ui: &mut egui::Ui,
@@ -871,8 +865,6 @@ impl BasePane {
             asks.push(BaseAsk::Run("bases.toggleGroup", json!({"group": g.label})));
         }
     }
-
-    #[allow(clippy::too_many_arguments)]
     fn row_line(
         &mut self,
         ui: &mut egui::Ui,
@@ -1110,7 +1102,6 @@ impl BasePane {
     }
 
     /// One card: its picture, its name, its other values. Where it was drawn.
-    #[allow(clippy::too_many_arguments)]
     fn card(
         &mut self,
         ui: &mut egui::Ui,

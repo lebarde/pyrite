@@ -349,7 +349,6 @@ impl Editor {
     /// One line laid out and placed at `y` (moved past it). `None`: the line doesn't show
     /// (hidden by the structure, a rendered table's delimiter row, or the theme's
     /// `display: none` away from the selection).
-    #[allow(clippy::too_many_arguments)]
     fn place_line(
         &mut self,
         ui: &egui::Ui,
@@ -490,7 +489,6 @@ impl Editor {
     /// What `line`, laid out as `l` with its text at `origin`, shows besides its text: the
     /// drawing of its fence, and its embeds. They go under the text (Source mode shows only the
     /// text); a line of nothing but embeds shows them in its place while the caret is elsewhere.
-    #[allow(clippy::too_many_arguments)]
     fn beneath(
         &mut self,
         ui: &egui::Ui,

@@ -277,6 +277,7 @@ const NO_VAULT: &str = "no vault is open";
 /// Largest theme or snippet accepted.
 const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
 
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("appearance.setScheme", "Use Light or Dark Mode", "Settings › Appearance", set_scheme)
@@ -1095,13 +1096,70 @@ fn vocabulary(_: &mut Session, v: Vocabulary) -> CmdResult {
     }
 }
 
+/// What a note is made of, read once to render its lines.
+struct Parts {
+    mode: Mode,
+    tables: Vec<table::Table>,
+    callouts: Vec<callout::Callout>,
+    code: Vec<Option<code::CodeLine>>,
+    maths: Vec<math::MathBlock>,
+    /// Reading view numbers the footnotes (and gathers their definitions at the end).
+    notes: Option<footnote::Footnotes>,
+}
+
+impl Parts {
+    fn of(s: &Session, mode: Mode) -> Parts {
+        let doc = &s.tab.doc;
+        Parts {
+            mode,
+            tables: table::tables(doc),
+            callouts: callout::callouts(doc),
+            code: code::lines(doc),
+            maths: math::blocks(doc),
+            notes: (mode == Mode::Reading).then(|| footnote::footnotes(doc)),
+        }
+    }
+
+    /// Line `i`, `b`, as the editor shows it. A table and a `$$` block show as source while the
+    /// selection touches them.
+    fn line(&self, s: &Session, i: usize, b: &pyrite_model::Block) -> pyrite_render::RenderLine {
+        let (from, to) = s.tab.sel.ordered();
+        let mode = self.mode;
+        let touched = |blocks: &std::ops::Range<usize>| {
+            mode != Mode::Reading && blocks.start <= to.block && from.block < blocks.end
+        };
+        let table = self.tables.iter().find(|t| t.blocks.contains(&i));
+        if let Some((t, role)) = table.and_then(|t| Some((t, t.role(i)?))) {
+            return render_table_row(b, role, mode, touched(&t.blocks));
+        }
+        let callout = self.callouts.iter().find(|c| c.blocks.contains(&i));
+        if let Some(m) = self.maths.iter().find(|m| m.blocks.contains(&i)) {
+            let mut line = render_math_line(b, i == m.blocks.start, &m.tex, mode, touched(&m.blocks));
+            // In a callout, the formula is in the callout's box.
+            if let Some(c) = callout {
+                line.elem = pyrite_render::callout_elem(c.kind, false);
+            }
+            return line;
+        }
+        if let Some(c) = callout {
+            return render_callout_line(b, c.kind, i == c.blocks.start, mode, i == s.tab.sel.focus.block);
+        }
+        if let Some(c) = self.code.get(i).copied().flatten() {
+            return render_code_line(b, c);
+        }
+        // The syntax of what the selection touches in the line shows.
+        let start = if from.block == i { from.off } else { 0 };
+        let end = if to.block == i { to.off } else { b.text.len() };
+        pyrite_render::render_line_at(b, mode, (from.block <= i && i <= to.block).then_some(start..end))
+    }
+}
+
 /// How lines render: their element and runs (source range, style nodes, display).
 fn render(s: &mut Session, v: Render) -> CmdResult {
     let mode = match v.mode {
         Some(m) => parse_mode(m),
         None => s.appearance.mode,
     };
-    let caret = s.tab.sel.focus.block;
     let range = match v.block {
         Some(b) if b >= s.tab.doc.blocks.len() => {
             return Err(CmdError::Params(format!("no block {b} (the document has {})", s.tab.doc.blocks.len())));
@@ -1109,69 +1167,28 @@ fn render(s: &mut Session, v: Render) -> CmdResult {
         Some(b) => b..b.saturating_add(1),
         None => 0..s.tab.doc.blocks.len().min(200),
     };
-    let tables = table::tables(&s.tab.doc);
-    let callouts = callout::callouts(&s.tab.doc);
-    let code_lines = code::lines(&s.tab.doc);
-    // Reading view numbers the footnotes (and gathers their definitions at the end).
-    let notes = (mode == Mode::Reading).then(|| footnote::footnotes(&s.tab.doc));
-    let maths = math::blocks(&s.tab.doc);
-    let sel = s.tab.sel.ordered();
+    let parts = Parts::of(s, mode);
     let lines: Vec<Value> = range
-        .filter_map(|i| s.tab.doc.block(i).map(|b| (i, b)))
-        .map(|(i, b)| {
-            let in_table = tables.iter().find(|t| t.blocks.contains(&i));
-            let mut r = match in_table.and_then(|t| t.role(i).map(|role| (t, role))) {
-                Some((t, role)) => {
-                    // A table shows as source while the selection touches it.
-                    let active = mode != Mode::Reading && t.blocks.start <= sel.1.block && sel.0.block < t.blocks.end;
-                    render_table_row(b, role, mode, active)
-                }
-                None => match (
-                    callouts.iter().find(|c| c.blocks.contains(&i)),
-                    maths.iter().find(|m| m.blocks.contains(&i)),
-                ) {
-                    // A `$$` block shows as source while the selection touches it; in a callout,
-                    // the formula is in the callout's box.
-                    (c, Some(m)) => {
-                        let active =
-                            mode != Mode::Reading && m.blocks.start <= sel.1.block && sel.0.block < m.blocks.end;
-                        let mut r = render_math_line(b, i == m.blocks.start, &m.tex, mode, active);
-                        if let Some(c) = c {
-                            r.elem = pyrite_render::callout_elem(c.kind, false);
-                        }
-                        r
-                    }
-                    (Some(c), None) => render_callout_line(b, c.kind, i == c.blocks.start, mode, i == caret),
-                    (None, None) => {
-                        match code_lines.get(i).copied().flatten() {
-                            Some(c) => render_code_line(b, c),
-                            // The syntax of what the selection touches in the line shows.
-                            None => {
-                                let touched = sel.0.block <= i && i <= sel.1.block;
-                                let a = if sel.0.block == i { sel.0.off } else { 0 };
-                                let z = if sel.1.block == i { sel.1.off } else { b.text.len() };
-                                pyrite_render::render_line_at(b, mode, touched.then_some(a..z))
-                            }
-                        }
-                    }
-                },
-            };
-            if let Some(n) = &notes {
-                footnote::renumber(&mut r, &b.text, n);
+        .filter_map(|i| {
+            let b = s.tab.doc.block(i)?;
+            let mut line = parts.line(s, i, b);
+            if let Some(n) = &parts.notes {
+                footnote::renumber(&mut line, &b.text, n);
             }
-            let (shown, _) = r.shown(&b.text);
-            let mut line = json!({"block": i, "elem": r.elem, "shown": shown, "runs": r.runs});
+            let (shown, _) = line.shown(&b.text);
+            let mut out = json!({"block": i, "elem": line.elem, "shown": shown, "runs": line.runs});
             // Strict line breaks: Reading view shows this line and the next as one paragraph.
             let joins = mode == Mode::Reading
                 && s.options.strict_line_breaks
-                && in_table.is_none()
+                && !parts.tables.iter().any(|t| t.blocks.contains(&i))
                 && s.tab.doc.block(i.saturating_add(1)).is_some_and(|n| pyrite_render::joins_next(b, n));
-            if joins && let Some(o) = line.as_object_mut() {
+            if joins && let Some(o) = out.as_object_mut() {
                 o.insert("joinsNext".into(), json!(true));
             }
-            line
+            Some(out)
         })
         .collect();
+    let Parts { tables, callouts, notes, maths, .. } = parts;
     let tables: Vec<Value> =
         tables.iter().map(|t| json!({"blocks": [t.blocks.start, t.blocks.end], "aligns": t.aligns})).collect();
     let callouts: Vec<Value> = callouts

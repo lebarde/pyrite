@@ -697,21 +697,16 @@ fn accent(kind: Accent, body: &Node, style: Style, ctx: &mut Ctx) -> Bx {
     out
 }
 
+/// A matrix, an aligned set of equations, a `cases`: its cells laid out, in columns as wide as
+/// their widest, between its delimiters.
 fn array(env: Env, aligns: &[Align], rows: &[Vec<Vec<Node>>], style: Style, ctx: &mut Ctx) -> Bx {
     let s = style.size();
     let cell_style = match env {
         Env::Aligned | Env::Gathered => Style::D,
         Env::Small => style.script(),
-        _ => {
-            if style.tight() {
-                style
-            } else {
-                Style::T
-            }
-        }
+        _ if style.tight() => style,
+        _ => Style::T,
     };
-    let cs = cell_style.size();
-    let ncols = rows.iter().map(Vec::len).max().unwrap_or(0);
     let mut grid: Vec<Vec<Bx>> = Vec::with_capacity(rows.len());
     for row in rows {
         let mut out = Vec::with_capacity(row.len());
@@ -721,71 +716,12 @@ fn array(env: Env, aligns: &[Align], rows: &[Vec<Vec<Node>>], style: Style, ctx:
         }
         grid.push(out);
     }
-    let mut widths = vec![0.0f32; ncols];
-    for row in &grid {
-        for (j, b) in row.iter().enumerate() {
-            if let Some(w) = widths.get_mut(j) {
-                *w = w.max(b.w);
-            }
-        }
-    }
-    let align = |j: usize| match env {
-        Env::Cases => Align::Left,
-        Env::Aligned => {
-            if j.is_multiple_of(2) {
-                Align::Right
-            } else {
-                Align::Left
-            }
-        }
-        Env::Array => aligns.get(j).copied().unwrap_or(Align::Center),
-        _ => Align::Center,
-    };
-    let colgap = |j: usize| match env {
-        Env::Aligned if j.is_multiple_of(2) => 0.0,
-        Env::Small => 0.5 * s,
-        _ => 1.0 * s,
-    };
-    let rowgap = match env {
-        Env::Aligned | Env::Gathered => 0.3 * cs,
-        _ => 0.15 * cs,
-    };
-    // Each row's height and depth (with a strut), then the rows from the top.
-    let extent: Vec<(f32, f32)> =
-        grid.iter().map(|row| row.iter().fold((0.75 * cs, 0.3 * cs), |(h, d), b| (h.max(b.h), d.max(b.d)))).collect();
-    let total: f32 = extent.iter().map(|(h, d)| h + d).sum::<f32>() + rowgap * (extent.len().saturating_sub(1)) as f32;
-    let a = AXIS * s;
-    let top = -(a + total / 2.0);
-    let mut out = Bx::default();
-    let mut y = top;
-    let mut xs = Vec::with_capacity(ncols);
-    let mut x = 0.0f32;
-    for (j, w) in widths.iter().enumerate() {
-        xs.push(x);
-        x += w + if j.saturating_add(1) < ncols { colgap(j) } else { 0.0 };
-    }
-    out.w = x;
-    for (row, (h, d)) in grid.into_iter().zip(&extent) {
-        let baseline = y + h;
-        for (j, b) in row.into_iter().enumerate() {
-            let cw = widths.get(j).copied().unwrap_or(0.0);
-            let x0 = xs.get(j).copied().unwrap_or(0.0);
-            let dx = match align(j) {
-                Align::Left => 0.0,
-                Align::Center => (cw - b.w) / 2.0,
-                Align::Right => cw - b.w,
-            };
-            out.place(b, x0 + dx, baseline);
-        }
-        y = baseline + d + rowgap;
-    }
-    out.h = out.h.max(-top);
-    out.d = out.d.max(top + total);
+    let (body, total) = set_grid(env, aligns, grid, s, cell_style.size());
     let pad = 0.1 * s;
-    let mut padded = Bx::empty(out.w + 2.0 * pad);
-    let ow = out.w;
-    padded.place(out, pad, 0.0);
-    padded.w = ow + 2.0 * pad;
+    let width = body.w;
+    let mut padded = Bx::empty(width + 2.0 * pad);
+    padded.place(body, pad, 0.0);
+    padded.w = width + 2.0 * pad;
     let (l, r) = match env {
         Env::Matrix(l, r) => (l, r),
         Env::Cases => (Some('{'), None),
@@ -800,6 +736,59 @@ fn array(env: Env, aligns: &[Align], rows: &[Vec<Vec<Node>>], style: Style, ctx:
     fenced.push(padded, 0.0);
     fenced.push(delimiter(r, h, style, ctx), 0.0);
     fenced
+}
+
+/// The cells of an array in their columns and rows, the whole centred on the axis; and how tall
+/// it is. `s`: the size around it, `cs`: its cells'.
+fn set_grid(env: Env, aligns: &[Align], grid: Vec<Vec<Bx>>, s: f32, cs: f32) -> (Bx, f32) {
+    let ncols = grid.iter().map(Vec::len).max().unwrap_or(0);
+    let align = |j: usize| match env {
+        Env::Cases => Align::Left,
+        Env::Aligned if j.is_multiple_of(2) => Align::Right,
+        Env::Aligned => Align::Left,
+        Env::Array => aligns.get(j).copied().unwrap_or(Align::Center),
+        _ => Align::Center,
+    };
+    let colgap = |j: usize| match env {
+        Env::Aligned if j.is_multiple_of(2) => 0.0,
+        Env::Small => 0.5 * s,
+        _ => 1.0 * s,
+    };
+    let rowgap = match env {
+        Env::Aligned | Env::Gathered => 0.3 * cs,
+        _ => 0.15 * cs,
+    };
+    // Each column's place and width.
+    let mut columns: Vec<(f32, f32)> = Vec::with_capacity(ncols);
+    let mut x = 0.0f32;
+    for j in 0..ncols {
+        let w = grid.iter().filter_map(|row| row.get(j)).fold(0.0f32, |w, b| w.max(b.w));
+        columns.push((x, w));
+        x += w + if j.saturating_add(1) < ncols { colgap(j) } else { 0.0 };
+    }
+    // Each row's height and depth (with a strut), then the rows from the top.
+    let extent: Vec<(f32, f32)> =
+        grid.iter().map(|row| row.iter().fold((0.75 * cs, 0.3 * cs), |(h, d), b| (h.max(b.h), d.max(b.d)))).collect();
+    let total: f32 = extent.iter().map(|(h, d)| h + d).sum::<f32>() + rowgap * (extent.len().saturating_sub(1)) as f32;
+    let top = -(AXIS * s + total / 2.0);
+    let mut out = Bx { w: x, ..Bx::default() };
+    let mut y = top;
+    for (row, (h, d)) in grid.into_iter().zip(&extent) {
+        let baseline = y + h;
+        for (j, b) in row.into_iter().enumerate() {
+            let (x, w) = columns.get(j).copied().unwrap_or_default();
+            let dx = match align(j) {
+                Align::Left => 0.0,
+                Align::Center => (w - b.w) / 2.0,
+                Align::Right => w - b.w,
+            };
+            out.place(b, x + dx, baseline);
+        }
+        y = baseline + d + rowgap;
+    }
+    out.h = out.h.max(-top);
+    out.d = out.d.max(top + total);
+    (out, total)
 }
 
 /// The source shown in place of a formula Pyrite can't lay out.

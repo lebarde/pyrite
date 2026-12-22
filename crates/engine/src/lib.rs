@@ -483,6 +483,8 @@ impl Registry {
 }
 
 #[cfg(test)]
+mod answers;
+#[cfg(test)]
 mod bench;
 #[cfg(test)]
 mod tests;

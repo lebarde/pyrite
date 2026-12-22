@@ -64,6 +64,7 @@ enum Rule {
 }
 
 impl Rule {
+    #[allow(clippy::too_many_lines, reason = "one arm per family of languages")]
     fn form(self, n: u64) -> usize {
         let (n10, n100) = (n % 10, n % 100);
         let teen = (11..=19).contains(&n100);

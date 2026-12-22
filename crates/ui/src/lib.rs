@@ -365,6 +365,7 @@ impl App {
         }
     }
 
+    #[allow(clippy::too_many_lines, reason = "the first value of each field")]
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
         let mut app = App {

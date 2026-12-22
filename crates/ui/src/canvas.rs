@@ -1012,7 +1012,6 @@ impl CanvasPane {
 
     /// The side dots and the corner of the card under the pointer (not while dragging), and
     /// the arrow being drawn from a side dot.
-    #[allow(clippy::too_many_arguments)]
     fn paint_handles(
         &self,
         painter: &egui::Painter,
@@ -1085,7 +1084,6 @@ impl CanvasPane {
     }
 
     /// One card in view: its box, in its colour, and what it holds, scaled like the board.
-    #[allow(clippy::too_many_arguments)]
     fn paint_card(
         &mut self,
         ui: &egui::Ui,
@@ -1185,7 +1183,6 @@ impl CanvasPane {
 
     /// A group's picture: covering it (`cover`, the default), whole within it (`ratio`), or
     /// tiled at its own size (`repeat`).
-    #[allow(clippy::too_many_arguments)]
     fn paint_background(
         &mut self,
         ui: &egui::Ui,

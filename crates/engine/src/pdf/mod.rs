@@ -153,129 +153,176 @@ const FOOT_ROOM: f32 = 28.0;
 /// gathered at the end under a rule), each `$$` block a formula, each Mermaid fence that can
 /// be drawn a figure, each picture embedded alone on its line a picture.
 fn paragraphs(doc: &Document, opts: &Options, base: f32) -> Vec<Para> {
-    let mut paras: Vec<Para> = Vec::new();
-    if let Some(t) = opts.title.as_ref().filter(|t| !t.trim().is_empty()) {
-        // The title, unless the note starts with a title of its own.
-        let first = doc.blocks.iter().find(|b| !b.text.trim().is_empty());
-        let same = first.is_some_and(|b| b.kind.heading_level() == Some(1));
-        if !same {
-            let title = Span::plain(t.clone(), FontKey::heading(opts.serif), TEXT);
-            paras.push(Para { spans: vec![title], ..Para::empty(base * 2.2, 0.0, base * 1.2) });
-        }
-    }
-    let mut role_of: Vec<Role> = code::lines(doc).into_iter().map(|c| c.map_or(Role::Line, Role::Code)).collect();
-    for c in pyrite_render::callout::callouts(doc) {
-        for b in c.blocks.clone() {
-            if let Some(slot) = role_of.get_mut(b) {
-                *slot = Role::Callout(c.kind, b == c.blocks.start);
-            }
-        }
-    }
-    // A table's rows, and each one's table (its columns' alignments, the rows it gathers).
-    let tables = pyrite_render::table::tables(doc);
-    let mut table_of: Vec<Option<usize>> = vec![None; doc.blocks.len()];
-    for (k, t) in tables.iter().enumerate() {
-        for b in t.blocks.clone() {
-            if let (Some(slot), Some(r)) = (role_of.get_mut(b), t.role(b)) {
-                *slot = Role::Row(r);
-            }
-            if let Some(slot) = table_of.get_mut(b) {
-                *slot = Some(k);
-            }
-        }
-    }
-    let notes = footnote::footnotes(doc);
-    let pal = &opts.palette;
-    let role = |i: usize| role_of.get(i).copied().unwrap_or(Role::Line);
-    let figures = figures(doc, base);
-    // `$$` blocks: the first line is the formula, the others are part of it.
-    let mut math_of: Vec<Option<Option<(String, usize)>>> = vec![None; doc.blocks.len()];
-    for mb in math::blocks(doc) {
-        for b in mb.blocks.clone() {
-            if let Some(slot) = math_of.get_mut(b) {
-                *slot = Some((b == mb.blocks.start).then(|| (mb.tex.clone(), mb.indent)));
-            }
-        }
-    }
-    // Pictures, formulas and figures stand apart: room above and below.
-    let apart = || Para::empty(base, base * 0.4, base * 0.8);
+    let read = Read::new(doc, opts, base);
+    let mut paras: Vec<Para> = read.title().into_iter().collect();
     // The block whose paragraph is the last one pushed, while it is a plain line.
-    let mut joined_last: Option<usize> = None;
-    for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !notes.is_def(*i)) {
-        let after_line = joined_last.take();
-        if let Some(found) = picture_embed(&b.text).filter(|(t, _)| opts.pictures.contains_key(t)) {
-            paras.push(Para { picture: Some(found), ..apart() });
-            continue;
-        }
-        match math_of.get(i).cloned().flatten() {
-            Some(Some((tex, indent))) => {
-                let mut p = Para { math: Some(math::layout(&tex, true)), ..apart() };
-                // In a quote or a callout, in its frame; under a list item, in the item.
-                match para_of(b, base, role(i), &notes, pal, opts.serif).filter(|f| f.bar.is_some()) {
-                    Some(frame) => {
-                        p.bar = frame.bar;
-                        p.background = frame.background;
-                        p.indent = frame.indent;
-                    }
-                    None if indent > 0 => p.indent = LIST_INDENT * ((indent / 2).clamp(1, 9) as f32),
-                    None => {}
-                }
-                paras.push(p);
-                continue;
-            }
-            Some(None) => continue,
-            None => {}
-        }
-        match figures.iter().find(|(blocks, _)| blocks.contains(&i)) {
-            Some((blocks, g)) if blocks.start == i => paras.push(Para { figure: Some(g.clone()), ..apart() }),
-            Some(_) => {}
-            None => {
-                let Some(mut p) = para_of(b, base, role(i), &notes, pal, opts.serif) else { continue };
-                // A table's row joins its table's paragraph (the first row starts it).
-                if let (Some(rows), Some(k)) = (p.table.as_mut(), table_of.get(i).copied().flatten()) {
-                    let start = tables.get(k).map_or(i, |t| t.blocks.start);
-                    match paras.last_mut().and_then(|l| l.table.as_mut()).filter(|_| i > start) {
-                        Some(last) => last.rows.append(&mut rows.rows),
-                        None => {
-                            rows.aligns = tables.get(k).map(|t| t.aligns.clone()).unwrap_or_default();
-                            p.space_before = base * 0.3;
-                            p.space_after = base * 0.8;
-                            paras.push(p);
-                        }
-                    }
+    let mut plain_last: Option<usize> = None;
+    for (i, b) in doc.blocks.iter().enumerate().filter(|(i, _)| !read.notes.is_def(*i)) {
+        let after = plain_last.take();
+        match read.apart(i, b) {
+            Apart::Whole(p) => paras.push(*p),
+            Apart::Within => {}
+            Apart::No => {
+                let Some(p) = read.para(i, b) else { continue };
+                if p.table.is_some() {
+                    read.add_row(&mut paras, i, p);
                     continue;
                 }
-                // Strict line breaks: the line goes on with the paragraph above, after a space.
-                let prev = i.checked_sub(1).and_then(|k| doc.block(k));
-                let joins = opts.strict_line_breaks
-                    && matches!(role(i), Role::Line)
-                    && after_line == i.checked_sub(1)
-                    && prev.is_some_and(|a| pyrite_render::joins_next(a, b));
-                match paras.last_mut().filter(|_| joins) {
+                match paras.last_mut().filter(|_| read.goes_on(i, b, after)) {
+                    // Strict line breaks: the line goes on with the paragraph above, after a space.
                     Some(last) => {
                         if let Some(first) = p.spans.first() {
-                            last.spans.push(layout::Span {
-                                text: " ".into(),
-                                math: None,
-                                glyph: None,
-                                rise: false,
-                                ..first.clone()
-                            });
+                            let space = Span::plain(" ".into(), first.font, first.color);
+                            last.spans.push(Span { strike: first.strike, mark: first.mark, ..space });
                         }
                         last.spans.extend(p.spans);
                     }
                     None => paras.push(p),
                 }
-                joined_last = Some(i);
+                plain_last = Some(i);
             }
         }
     }
-    if !notes.notes.is_empty() {
-        paras.push(Para { rule: true, ..Para::empty(base, base * 1.2, base * 0.6) });
-        let gathered = notes.notes.iter().filter_map(|n| doc.block(n.def));
-        paras.extend(gathered.filter_map(|b| para_of(b, base * 0.9, Role::Footnote, &notes, pal, opts.serif)));
-    }
+    paras.extend(read.footnotes());
     paras
+}
+
+/// What stands apart from the text at a block: a picture, a formula, a diagram; a further line
+/// of one; or nothing.
+enum Apart {
+    Whole(Box<Para>),
+    Within,
+    No,
+}
+
+/// The one of `items`, in the note's order and apart from each other, whose blocks hold `i`.
+fn holding<T>(items: &[T], i: usize, blocks: impl Fn(&T) -> &std::ops::Range<usize>) -> Option<&T> {
+    items.get(items.partition_point(|t| blocks(t).end <= i)).filter(|t| blocks(t).contains(&i))
+}
+
+/// A note read for printing: what each of its blocks is.
+struct Read<'a> {
+    doc: &'a Document,
+    opts: &'a Options,
+    base: f32,
+    roles: Vec<Role>,
+    tables: Vec<pyrite_render::table::Table>,
+    figures: Vec<(std::ops::Range<usize>, pyrite_render::mermaid::Geometry)>,
+    formulas: Vec<math::MathBlock>,
+    notes: footnote::Footnotes,
+}
+
+impl<'a> Read<'a> {
+    fn new(doc: &'a Document, opts: &'a Options, base: f32) -> Read<'a> {
+        let mut roles: Vec<Role> = code::lines(doc).into_iter().map(|c| c.map_or(Role::Line, Role::Code)).collect();
+        for c in pyrite_render::callout::callouts(doc) {
+            for b in c.blocks.clone() {
+                if let Some(slot) = roles.get_mut(b) {
+                    *slot = Role::Callout(c.kind, b == c.blocks.start);
+                }
+            }
+        }
+        let tables = pyrite_render::table::tables(doc);
+        for t in &tables {
+            for b in t.blocks.clone() {
+                if let (Some(slot), Some(r)) = (roles.get_mut(b), t.role(b)) {
+                    *slot = Role::Row(r);
+                }
+            }
+        }
+        let notes = footnote::footnotes(doc);
+        Read { doc, opts, base, roles, tables, figures: figures(doc, base), formulas: math::blocks(doc), notes }
+    }
+
+    fn role(&self, i: usize) -> Role {
+        self.roles.get(i).copied().unwrap_or(Role::Line)
+    }
+
+    /// Block `i`, `b`, as text.
+    fn para(&self, i: usize, b: &pyrite_model::Block) -> Option<Para> {
+        para_of(b, self.base, self.role(i), &self.notes, &self.opts.palette, self.opts.serif)
+    }
+
+    /// The title, unless the note starts with a title of its own.
+    fn title(&self) -> Option<Para> {
+        let title = self.opts.title.as_ref().filter(|t| !t.trim().is_empty())?;
+        let first = self.doc.blocks.iter().find(|b| !b.text.trim().is_empty());
+        if first.is_some_and(|b| b.kind.heading_level() == Some(1)) {
+            return None;
+        }
+        let text = Span::plain(title.clone(), FontKey::heading(self.opts.serif), TEXT);
+        Some(Para { spans: vec![text], ..Para::empty(self.base * 2.2, 0.0, self.base * 1.2) })
+    }
+
+    /// The footnotes, under a rule.
+    fn footnotes(&self) -> Vec<Para> {
+        if self.notes.notes.is_empty() {
+            return Vec::new();
+        }
+        let (opts, base) = (self.opts, self.base);
+        let rule = Para { rule: true, ..Para::empty(base, base * 1.2, base * 0.6) };
+        let gathered = self.notes.notes.iter().filter_map(|n| self.doc.block(n.def));
+        let set = |b| para_of(b, base * 0.9, Role::Footnote, &self.notes, &opts.palette, opts.serif);
+        [rule].into_iter().chain(gathered.filter_map(set)).collect()
+    }
+
+    /// Pictures, formulas and figures stand apart: room above and below.
+    fn apart(&self, i: usize, b: &pyrite_model::Block) -> Apart {
+        let whole = |p: Para| Apart::Whole(Box::new(p));
+        let empty = Para::empty(self.base, self.base * 0.4, self.base * 0.8);
+        if let Some(found) = picture_embed(&b.text).filter(|(t, _)| self.opts.pictures.contains_key(t)) {
+            return whole(Para { picture: Some(found), ..empty });
+        }
+        // A block's first line is the formula or the figure, the others are part of it.
+        if let Some(m) = holding(&self.formulas, i, |m| &m.blocks) {
+            if i != m.blocks.start {
+                return Apart::Within;
+            }
+            let mut p = Para { math: Some(math::layout(&m.tex, true)), ..empty };
+            // In a quote or a callout, in its frame; under a list item, in the item.
+            match self.para(i, b).filter(|f| f.bar.is_some()) {
+                Some(frame) => {
+                    p.bar = frame.bar;
+                    p.background = frame.background;
+                    p.indent = frame.indent;
+                }
+                None if m.indent > 0 => p.indent = LIST_INDENT * ((m.indent / 2).clamp(1, 9) as f32),
+                None => {}
+            }
+            return whole(p);
+        }
+        match holding(&self.figures, i, |(blocks, _)| blocks) {
+            Some((blocks, g)) if blocks.start == i => whole(Para { figure: Some(g.clone()), ..empty }),
+            Some(_) => Apart::Within,
+            None => Apart::No,
+        }
+    }
+
+    /// A table's row, `p`, joins its table's paragraph (the first row starts it).
+    fn add_row(&self, paras: &mut Vec<Para>, i: usize, mut p: Para) {
+        let table = holding(&self.tables, i, |t| &t.blocks);
+        let start = table.map_or(i, |t| t.blocks.start);
+        let Some(rows) = p.table.as_mut() else { return };
+        match paras.last_mut().and_then(|l| l.table.as_mut()).filter(|_| i > start) {
+            Some(last) => last.rows.append(&mut rows.rows),
+            None => {
+                rows.aligns = table.map(|t| t.aligns.clone()).unwrap_or_default();
+                p.space_before = self.base * 0.3;
+                p.space_after = self.base * 0.8;
+                paras.push(p);
+            }
+        }
+    }
+
+    /// Strict line breaks: whether line `i` goes on with the paragraph above, that of the plain
+    /// line `after`.
+    fn goes_on(&self, i: usize, b: &pyrite_model::Block, after: Option<usize>) -> bool {
+        let above = i.checked_sub(1);
+        self.opts.strict_line_breaks
+            && matches!(self.role(i), Role::Line)
+            && after == above
+            && above.and_then(|k| self.doc.block(k)).is_some_and(|a| pyrite_render::joins_next(a, b))
+    }
 }
 
 /// Paragraphs set on pages, top to bottom: each page's content stream, and where the next
@@ -625,7 +672,6 @@ fn fit_columns(wanted: &[f32], room: f32) -> Vec<f32> {
 
 /// A placed line's spans from `x0`, on `baseline`, in a line `line_h` high whose bottom is
 /// `bottom`: highlight under, text, strikethrough over; formulas and glyphs drawn.
-#[allow(clippy::too_many_arguments)]
 fn draw_pieces(
     page: &mut String,
     fonts: &mut Fonts,

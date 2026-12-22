@@ -556,6 +556,7 @@ impl<'a> Parser<'a> {
     }
 
     /// The constructs: what takes arguments or builds a shape.
+    #[allow(clippy::too_many_lines, reason = "a table: one row per case")]
     fn construct(&mut self, name: &'a str) -> Node {
         let sym = |s: &str, class: Class| Node::Sym(s.to_string(), class);
         match name {

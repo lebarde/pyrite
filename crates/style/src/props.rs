@@ -524,6 +524,7 @@ fn font_shorthand(v: &str, parent_weight: u16) -> Option<Font> {
 
 /// Apply one declaration's longhands of `pass` (`v` has `var()` already resolved). Returns
 /// whether the value is valid; an invalid value changes nothing.
+#[allow(clippy::too_many_lines, reason = "a table: one row per case")]
 pub fn apply(s: &mut ComputedStyle, parent: &ComputedStyle, name: &str, v: &str, root: f32, pass: u8) -> bool {
     let v = v.trim();
     if !in_pass(name, pass) {
@@ -764,6 +765,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::too_many_lines, reason = "a table: one row per case")]
     fn values_are_validated() {
         for (name, ok) in [
             ("padding", "1px 2em calc(1rem + 1px)"),

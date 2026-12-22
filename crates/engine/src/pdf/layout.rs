@@ -129,23 +129,8 @@ pub(super) fn para_of(
     serif: bool,
 ) -> Option<Para> {
     let text = block.text.as_str();
-    let trimmed = text.trim();
-    let mut p = Para {
-        spans: Vec::new(),
-        size: base,
-        indent: 0.0,
-        space_before: 0.0,
-        space_after: base * 0.45,
-        bar: None,
-        background: None,
-        rule: false,
-        figure: None,
-        math: None,
-        picture: None,
-        justify: false,
-        table: None,
-    };
-    if block.kind == BlockKind::Normal && matches!(trimmed, "---" | "***" | "___") {
+    let mut p = Para::empty(base, 0.0, base * 0.45);
+    if block.kind == BlockKind::Normal && matches!(text.trim(), "---" | "***" | "___") {
         p.rule = true;
         p.space_before = base * 0.4;
         p.space_after = base * 0.8;
@@ -160,70 +145,11 @@ pub(super) fn para_of(
         Role::Row(r) => pyrite_render::render_table_row(block, r, Mode::Reading, false),
     };
     footnote::renumber(&mut rl, text, notes);
-    let heading = block.kind.heading_level();
-    let (mut bold_line, mut mono_line, mut color_line) = (false, false, TEXT);
-    if let Some(level) = heading {
-        p.size =
-            base * [2.0, 1.6, 1.35, 1.18, 1.05, 1.0].get(usize::from(level).saturating_sub(1)).copied().unwrap_or(1.0);
-        p.space_before = p.size * 0.7;
-        p.space_after = p.size * 0.35;
-        bold_line = true;
+    let has = |class| rl.elem.classes.contains(&class);
+    if rl.elem.tag == "pre" && has("fence") {
+        return None;
     }
-    match rl.elem.tag {
-        "blockquote" => {
-            p.bar = Some(RULE);
-            p.indent = 14.0;
-            color_line = MUTED;
-            // A callout: its colour's bar and tint, its title bold in its colour.
-            let title = rl.elem.classes.contains(&"callout-title");
-            bold_line = title;
-            if let Some((c, tint)) = rl.elem.classes.iter().find_map(|c| palette.callout(c)) {
-                p.bar = Some(c);
-                p.background = Some(tint);
-                p.space_after = 0.0;
-                color_line = if title { c } else { TEXT };
-            }
-        }
-        "pre" => {
-            if rl.elem.classes.contains(&"fence") {
-                return None;
-            }
-            mono_line = true;
-            p.size = base * 0.88;
-            p.background = Some(CODE_BG);
-            p.indent = 6.0;
-            p.space_after = 0.0;
-        }
-        // A header row is bold; the rows of a table follow each other.
-        "tr" => {
-            bold_line = rl.elem.classes.contains(&"head");
-            p.space_after = 0.0;
-        }
-        "li" => {
-            let info = line::classify(text);
-            let depth = text
-                .get(..info.indent)
-                .map_or(0, |s| s.chars().map(|c| if c == '\t' { 2 } else { 1 }).sum::<usize>() / 2);
-            p.indent = LIST_INDENT * (depth.min(8) as f32 + 1.0);
-            p.space_after = base * 0.2;
-            if rl.elem.classes.contains(&"done") {
-                color_line = MUTED;
-            }
-        }
-        _ => {}
-    }
-    // Prose fills the measure, as in a book: paragraphs, list items, quotes; not headings or
-    // code.
-    p.justify = heading.is_none() && matches!(rl.elem.tag, "p" | "li" | "blockquote");
-    let look = RunLook {
-        bold: bold_line,
-        mono: mono_line,
-        color: color_line,
-        heading: heading.is_some(),
-        serif,
-        done: rl.elem.classes.contains(&"done"),
-        footnote_def: rl.elem.classes == ["footnote-def"],
-    };
+    let look = dress(&mut p, block, &rl.elem, base, palette, serif);
     // A table's row: its cells' spans, set in the table's columns (see `Pager::table`).
     if let Role::Row(_) = role {
         let n = rl.runs.iter().filter_map(|r| r.cell).max().map_or(0, |m| m.saturating_add(1)).min(MAX_COLUMNS);
@@ -236,17 +162,88 @@ pub(super) fn para_of(
     p.spans = spans_of(rl.runs.iter(), text, role, &look, palette);
     // A list item's indentation is its indent, not text (a tab has no glyph: it would print as
     // `?`, at the end of a right-to-left item).
+    let blank = |s: &Span| s.glyph.is_none() && s.text.trim().is_empty();
     if rl.elem.tag == "li" {
-        let lead =
-            p.spans.iter().take_while(|s| s.glyph.is_none() && s.math.is_none() && s.text.trim().is_empty()).count();
+        let lead = p.spans.iter().take_while(|s| blank(s) && s.math.is_none()).count();
         p.spans.drain(..lead);
     }
-    if p.spans.iter().all(|s| s.text.trim().is_empty() && s.glyph.is_none()) && p.background.is_none() {
+    if p.spans.iter().all(blank) && p.background.is_none() {
         // An empty line: a little space.
         p.spans.clear();
         p.space_after = base * 0.5;
     }
     Some(p)
+}
+
+/// A paragraph's size, room and frame, by what the block is and the element it renders as;
+/// and how its text looks.
+fn dress(
+    p: &mut Para,
+    block: &Block,
+    elem: &pyrite_render::Elem,
+    base: f32,
+    palette: &Palette,
+    serif: bool,
+) -> RunLook {
+    let has = |class| elem.classes.contains(&class);
+    let heading = block.kind.heading_level();
+    let mut look = RunLook {
+        bold: heading.is_some(),
+        mono: false,
+        color: TEXT,
+        heading: heading.is_some(),
+        serif,
+        done: has("done"),
+        footnote_def: elem.classes == ["footnote-def"],
+    };
+    if let Some(level) = heading {
+        let scale = [2.0, 1.6, 1.35, 1.18, 1.05, 1.0].get(usize::from(level).saturating_sub(1)).copied();
+        p.size = base * scale.unwrap_or(1.0);
+        p.space_before = p.size * 0.7;
+        p.space_after = p.size * 0.35;
+    }
+    // Prose fills the measure, as in a book: paragraphs, list items, quotes; not headings or
+    // code.
+    p.justify = heading.is_none() && matches!(elem.tag, "p" | "li" | "blockquote");
+    match elem.tag {
+        "blockquote" => {
+            p.bar = Some(RULE);
+            p.indent = 14.0;
+            look.color = MUTED;
+            // A callout: its colour's bar and tint, its title bold in its colour.
+            look.bold = has("callout-title");
+            if let Some((c, tint)) = elem.classes.iter().find_map(|c| palette.callout(c)) {
+                p.bar = Some(c);
+                p.background = Some(tint);
+                p.space_after = 0.0;
+                look.color = if look.bold { c } else { TEXT };
+            }
+        }
+        "pre" => {
+            look.mono = true;
+            p.size = base * 0.88;
+            p.background = Some(CODE_BG);
+            p.indent = 6.0;
+            p.space_after = 0.0;
+        }
+        // A header row is bold; the rows of a table follow each other.
+        "tr" => {
+            look.bold = has("head");
+            p.space_after = 0.0;
+        }
+        "li" => {
+            let info = line::classify(&block.text);
+            let columns =
+                block.text.get(..info.indent).map_or(0, |s| s.chars().map(|c| 1 + usize::from(c == '\t')).sum());
+            p.indent = LIST_INDENT * ((columns / 2).min(8) as f32 + 1.0);
+            p.space_after = base * 0.2;
+            if look.done {
+                look.color = MUTED;
+            }
+        }
+        _ => {}
+    }
+    look
 }
 
 /// A span's text size (a raised footnote number is smaller).

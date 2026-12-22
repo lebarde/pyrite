@@ -75,6 +75,13 @@ pub struct Group {
     pub summaries: Vec<Option<Cell>>,
 }
 
+impl Group {
+    /// A group with no row yet.
+    fn empty(key: Value, label: String) -> Group {
+        Group { key, label, rows: Vec::new(), summaries: Vec::new() }
+    }
+}
+
 /// A view's results.
 #[derive(Clone, Debug)]
 pub struct Results {
@@ -161,6 +168,13 @@ pub fn columns(base: &Base, view: &View) -> Vec<Column> {
         .collect()
 }
 
+/// A row kept, with what it is ordered and gathered by.
+struct Kept {
+    row: Row,
+    sort: Vec<Value>,
+    group: Value,
+}
+
 /// Run view `view` of `base` (the default when out of range) on `files`. `this`: the file it is
 /// shown for; `search`: only the rows with a cell holding this text (case aside).
 pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now: i64, search: &str) -> Results {
@@ -169,121 +183,25 @@ pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now:
     let v = base.views.get(view).unwrap_or(&fallback);
     let formulas = formulas(base);
     let mut errors = Vec::new();
-    for (k, f) in &formulas {
-        if let Err(m) = f {
+    // (In the base's order: the map's own changes from one run to the next.)
+    for (k, _) in &base.formulas {
+        if let Some(Err(m)) = formulas.get(k) {
             note(&mut errors, format!("formula `{k}`: {m}"));
         }
     }
-    let filters: Vec<Compiled> = base.filters.iter().chain(v.filters.iter()).map(compile).collect();
     let columns = columns(base, v);
-    let col_exprs: Vec<Expr> = columns.iter().map(|c| c.prop.expr()).collect();
-    let sort_exprs: Vec<(Expr, bool)> = v.sort.iter().map(|s| (Prop::of(&s.property).expr(), s.desc)).collect();
-    let group_expr = v.group_by.as_ref().map(|g| Prop::of(&g.property).expr());
-    let image_expr = v.image.as_deref().map(|i| Prop::of(i).expr());
-    // A map without its property set looks for `coordinates`.
-    let place_key =
-        v.coordinates.clone().or_else(|| (v.layout() == super::base::Layout::Map).then(|| "coordinates".into()));
-    let place_expr = place_key.as_deref().map(|p| Prop::of(p).expr());
-    let needle = search.trim().to_lowercase();
-
-    struct Kept {
-        row: Row,
-        sort: Vec<Value>,
-        group: Value,
-    }
-    let mut kept: Vec<Kept> = Vec::new();
-    // The whole view's work and the values it keeps are bounded, not only each cell's: a
-    // formula making a long list on each of thousands of rows took minutes and gigabytes.
-    let view_steps = std::cell::Cell::new(0u64);
-    let mut values_kept = 0usize;
-    for file in &files.rows {
-        let ctx = Ctx::new(files, &formulas, Some(Arc::clone(&file.path)), this.clone(), now).in_view(&view_steps);
-        if !filters.iter().all(|f| holds(f, &ctx, &mut errors)) {
-            continue;
-        }
-        let cells: Vec<Cell> = col_exprs.iter().map(|e| keep(ctx.eval(e), &mut values_kept)).collect();
-        if !needle.is_empty()
-            && !file.name.to_lowercase().contains(&needle)
-            && !cells.iter().any(|c| c.as_ref().is_ok_and(|v| v.display().to_lowercase().contains(&needle)))
-        {
-            continue;
-        }
-        let sort = sort_exprs.iter().map(|(e, _)| ctx.eval(e).unwrap_or(Value::Null)).collect();
-        let group = group_expr.as_ref().map_or(Value::Null, |e| ctx.eval(e).unwrap_or(Value::Null));
-        let image = image_expr.as_ref().map(|e| ctx.eval(e).unwrap_or(Value::Null));
-        let place = place_expr.as_ref().and_then(|e| ctx.eval(e).ok()?.place());
-        kept.push(Kept { row: Row { path: Arc::clone(&file.path), cells, image, place }, sort, group });
-    }
-    // Sorted by each sort in turn; ties keep the vault's order.
-    kept.sort_by(|a, b| {
-        for (i, (_, desc)) in sort_exprs.iter().enumerate() {
-            let (x, y) = (a.sort.get(i).unwrap_or(&Value::Null), b.sort.get(i).unwrap_or(&Value::Null));
-            let o = match (x.is_empty(), y.is_empty()) {
-                // Empty values stay last, whichever the direction.
-                (false, false) if *desc => compare(y, x),
-                _ => compare(x, y),
-            };
-            if o != std::cmp::Ordering::Equal {
-                return o;
-            }
-        }
-        std::cmp::Ordering::Equal
-    });
+    let mut kept = kept(base, v, &columns, files, &formulas, this.as_ref(), now, search, &mut errors);
+    kept.sort_by(|a, b| by_sorts(v, a, b));
     let total = kept.len();
     if let Some(limit) = v.limit {
         kept.truncate(limit);
     }
-    let mut groups: Vec<Group> = Vec::new();
     let grouped = v.group_by.is_some();
-    if grouped {
-        let mut index: HashMap<String, usize> = HashMap::new();
-        for k in kept {
-            let label = k.group.display();
-            let i = match index.get(&label) {
-                Some(&i) => i,
-                None => {
-                    groups.push(Group {
-                        key: k.group.clone(),
-                        label: label.clone(),
-                        rows: Vec::new(),
-                        summaries: Vec::new(),
-                    });
-                    index.insert(label, groups.len() - 1);
-                    groups.len() - 1
-                }
-            };
-            if let Some(g) = groups.get_mut(i) {
-                g.rows.push(k.row);
-            }
-        }
-        let desc = v.group_by.as_ref().is_some_and(|g| g.desc);
-        groups.sort_by(|a, b| match (a.key.is_empty(), b.key.is_empty()) {
-            (false, false) if desc => compare(&b.key, &a.key),
-            _ => compare(&a.key, &b.key),
-        });
-        if let Some(order) = &v.group_order {
-            let mut ordered = Vec::new();
-            for name in order {
-                match groups.iter().position(|g| g.label == *name) {
-                    Some(i) => ordered.push(groups.remove(i)),
-                    None => ordered.push(Group {
-                        key: super::value::text(name.as_str()),
-                        label: name.clone(),
-                        rows: Vec::new(),
-                        summaries: Vec::new(),
-                    }),
-                }
-            }
-            groups = ordered;
-        }
+    let mut groups = if grouped {
+        grouped_by(v, kept)
     } else {
-        groups.push(Group {
-            key: Value::Null,
-            label: String::new(),
-            rows: kept.into_iter().map(|k| k.row).collect(),
-            summaries: Vec::new(),
-        });
-    }
+        vec![Group { rows: kept.into_iter().map(|k| k.row).collect(), ..Group::empty(Value::Null, String::new()) }]
+    };
     let summarize = |rows: &[&Row]| -> Vec<Option<Cell>> {
         columns
             .iter()
@@ -302,6 +220,98 @@ pub fn run(base: &Base, view: usize, files: &Files, this: Option<Arc<str>>, now:
     let all: Vec<&Row> = groups.iter().flat_map(|g| g.rows.iter()).collect();
     let summaries = summarize(&all);
     Results { view, columns, groups, grouped, total, summaries, errors }
+}
+
+/// The files the view's filters and the search keep, in the vault's order, with their cells.
+fn kept(
+    base: &Base,
+    v: &View,
+    columns: &[Column],
+    files: &Files,
+    formulas: &Formulas,
+    this: Option<&Arc<str>>,
+    now: i64,
+    search: &str,
+    errors: &mut Vec<String>,
+) -> Vec<Kept> {
+    let expr = |property: &str| Prop::of(property).expr();
+    let filters: Vec<Compiled> = base.filters.iter().chain(v.filters.iter()).map(compile).collect();
+    let cells: Vec<Expr> = columns.iter().map(|c| c.prop.expr()).collect();
+    let sorts: Vec<Expr> = v.sort.iter().map(|s| expr(&s.property)).collect();
+    let group = v.group_by.as_ref().map(|g| expr(&g.property));
+    let image = v.image.as_deref().map(expr);
+    // A map without its property set looks for `coordinates`.
+    let default = (v.layout() == super::base::Layout::Map).then_some("coordinates");
+    let place = v.coordinates.as_deref().or(default).map(expr);
+    let needle = search.trim().to_lowercase();
+    let holds_it = |text: &str| text.to_lowercase().contains(&needle);
+    // The whole view's work and the values it keeps are bounded, not only each cell's: a
+    // formula making a long list on each of thousands of rows took minutes and gigabytes.
+    let view_steps = std::cell::Cell::new(0u64);
+    let mut values_kept = 0usize;
+    let mut kept = Vec::new();
+    for file in &files.rows {
+        let ctx = Ctx::new(files, formulas, Some(Arc::clone(&file.path)), this.cloned(), now).in_view(&view_steps);
+        if !filters.iter().all(|f| holds(f, &ctx, errors)) {
+            continue;
+        }
+        let cells: Vec<Cell> = cells.iter().map(|e| keep(ctx.eval(e), &mut values_kept)).collect();
+        let found = needle.is_empty()
+            || holds_it(&file.name)
+            || cells.iter().any(|c| c.as_ref().is_ok_and(|v| holds_it(&v.display())));
+        if !found {
+            continue;
+        }
+        let value = |e: &Expr| ctx.eval(e).unwrap_or(Value::Null);
+        let sort = sorts.iter().map(value).collect();
+        let group = group.as_ref().map_or(Value::Null, value);
+        let image = image.as_ref().map(value);
+        let place = place.as_ref().and_then(|e| ctx.eval(e).ok()?.place());
+        kept.push(Kept { row: Row { path: Arc::clone(&file.path), cells, image, place }, sort, group });
+    }
+    kept
+}
+
+/// Two rows by each of the view's sorts in turn; ties keep the vault's order.
+fn by_sorts(v: &View, a: &Kept, b: &Kept) -> std::cmp::Ordering {
+    let sides = a.sort.iter().zip(&b.sort).zip(&v.sort);
+    sides.map(|((x, y), sort)| directed(x, y, sort.desc)).find(|o| o.is_ne()).unwrap_or(std::cmp::Ordering::Equal)
+}
+
+/// Two values in order, or the other way (`desc`). Empty values stay last, whichever the
+/// direction.
+fn directed(x: &Value, y: &Value, desc: bool) -> std::cmp::Ordering {
+    match (x.is_empty(), y.is_empty()) {
+        (false, false) if desc => compare(y, x),
+        _ => compare(x, y),
+    }
+}
+
+/// The rows gathered by the value of the view's group, the groups in its order: their value's,
+/// then the names it lists (a name without rows has its empty group).
+fn grouped_by(v: &View, kept: Vec<Kept>) -> Vec<Group> {
+    let mut groups: Vec<Group> = Vec::new();
+    let mut index: HashMap<String, usize> = HashMap::new();
+    for k in kept {
+        let label = k.group.display();
+        let i = *index.entry(label.clone()).or_insert_with(|| {
+            groups.push(Group::empty(k.group, label));
+            groups.len() - 1
+        });
+        if let Some(g) = groups.get_mut(i) {
+            g.rows.push(k.row);
+        }
+    }
+    let desc = v.group_by.as_ref().is_some_and(|g| g.desc);
+    groups.sort_by(|a, b| directed(&a.key, &b.key, desc));
+    let Some(order) = &v.group_order else { return groups };
+    order
+        .iter()
+        .map(|name| match groups.iter().position(|g| g.label == *name) {
+            Some(i) => groups.remove(i),
+            None => Group::empty(super::value::text(name.as_str()), name.clone()),
+        })
+        .collect()
 }
 
 /// A summary of a column's values: a built-in one, or the base's formula over `values`.
@@ -483,6 +493,17 @@ mod tests {
     use super::super::files::FileRow;
     use super::*;
     use pyrite_model::PropValue;
+
+    /// The errors of a base's formulas come in the base's order, each time: in a map's, they
+    /// changed places from one display to the next.
+    #[test]
+    fn a_bases_errors_keep_their_order() {
+        let broken: String = (0..12).map(|i| format!("  f{i}: 1 +\n")).collect();
+        let base = Base::parse(&format!("formulas:\n{broken}views:\n  - type: table\n    name: All\n")).unwrap();
+        let errors = run(&base, 0, &files(), None, 0, "").errors;
+        let named: Vec<&str> = errors.iter().map(|e| e.split('`').nth(1).unwrap()).collect();
+        assert_eq!(named, (0..12).map(|i| format!("f{i}")).collect::<Vec<_>>());
+    }
 
     fn files() -> Files {
         let mut rows = Vec::new();

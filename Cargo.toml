@@ -56,6 +56,9 @@ todo = "deny"
 unreachable = "deny"
 indexing_slicing = "deny"
 dbg_macro = "warn"
+# A function reads at one go: at most a hundred lines of code (`cargo xtask stats --functions`). A
+# longer one is a table, and says so where it is allowed.
+too_many_lines = "warn"
 too_many_arguments = "allow"
 type_complexity = "allow"
 

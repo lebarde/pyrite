@@ -227,7 +227,6 @@ impl Drop for Film {
 }
 
 /// Read the pictures as they come, each shown at its time (a late one is skipped).
-#[allow(clippy::too_many_arguments)]
 fn show_frames(
     mut frames: impl Read,
     (w, h): (u32, u32),

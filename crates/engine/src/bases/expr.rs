@@ -104,133 +104,136 @@ enum Tok {
     Op(&'static str),
 }
 
-const OPS: [&str; 22] = [
+const OPS: [&str; 23] = [
     "&&", "||", "==", "!=", "<=", ">=", "<", ">", "+", "-", "*", "/", "%", "!", "(", ")", "[", "]", "{", "}", ",", ".",
+    COLON,
 ];
 /// `:` in an object, alone.
 const COLON: &str = ":";
+
+/// The characters of an expression, read one after the other.
+struct Chars {
+    chars: Vec<char>,
+    i: usize,
+}
+
+impl Chars {
+    /// The character `ahead` of the next one.
+    fn peek(&self, ahead: usize) -> Option<char> {
+        self.chars.get(self.i + ahead).copied()
+    }
+
+    fn next(&mut self) -> Option<char> {
+        let c = self.peek(0)?;
+        self.i += 1;
+        Some(c)
+    }
+
+    /// The characters that follow while `fits`.
+    fn take(&mut self, fits: impl Fn(char) -> bool) -> String {
+        let start = self.i;
+        while self.peek(0).is_some_and(&fits) {
+            self.i += 1;
+        }
+        self.chars.get(start..self.i).unwrap_or_default().iter().collect()
+    }
+
+    /// `12`, `1.5`, `2e-3`.
+    fn number(&mut self) -> Result<Tok, String> {
+        let digit = |c: Option<char>| c.is_some_and(|d| d.is_ascii_digit());
+        let mut text = self.take(|c| c.is_ascii_digit() || c == '.');
+        let signed = matches!(self.peek(1), Some('-' | '+'));
+        if matches!(self.peek(0), Some('e' | 'E')) && (digit(self.peek(1)) || signed && digit(self.peek(2))) {
+            text.extend(self.next());
+            text.extend(self.next());
+            text += &self.take(|c| c.is_ascii_digit());
+        }
+        text.parse().map(Tok::Num).map_err(|_| format!("`{text}` isn't a number"))
+    }
+
+    /// A text, after its opening `quote`.
+    fn text(&mut self, quote: char) -> Result<Tok, String> {
+        let mut s = String::new();
+        loop {
+            match self.next().ok_or("a text's quote never closes")? {
+                c if c == quote => return Ok(Tok::Str(s)),
+                '\\' => s.push(match self.next().ok_or("a text ends with `\\`")? {
+                    'n' => '\n',
+                    't' => '\t',
+                    'r' => '\r',
+                    other => other,
+                }),
+                c => s.push(c),
+            }
+        }
+    }
+
+    /// A regular expression, after its opening `/`: a `/` in a class (`[/]`) doesn't close it.
+    fn regex(&mut self) -> Result<Tok, String> {
+        let (mut pattern, mut class) = (String::new(), false);
+        loop {
+            let c = self.next().ok_or("a regular expression's `/` never closes")?;
+            match c {
+                '/' if !class => break,
+                '[' => class = true,
+                ']' => class = false,
+                _ => {}
+            }
+            pattern.push(c);
+            if c == '\\' {
+                pattern.extend(self.next());
+            }
+        }
+        Ok(Tok::Regex(pattern, self.take(|c| c.is_ascii_alphabetic())))
+    }
+
+    /// An operator or a bracket, the longest that fits.
+    fn operator(&mut self) -> Result<Tok, String> {
+        let next = [self.peek(0), self.peek(1)];
+        let starts = |op: &&&str| op.chars().zip(next).all(|(o, c)| Some(o) == c);
+        let Some(op) = OPS.iter().filter(starts).max_by_key(|op| op.len()) else {
+            return Err(match self.peek(0) {
+                Some('=') => "`=` compares as `==`".into(),
+                c => format!("`{}` means nothing here", c.unwrap_or(' ')),
+            });
+        };
+        self.i += op.len();
+        Ok(Tok::Op(op))
+    }
+}
 
 fn tokens(src: &str) -> Result<Vec<Tok>, String> {
     if src.len() > MAX_LEN {
         return Err(format!("an expression is at most {MAX_LEN} bytes"));
     }
-    let chars: Vec<char> = src.chars().collect();
+    let mut from = Chars { chars: src.chars().collect(), i: 0 };
     let mut out: Vec<Tok> = Vec::new();
-    let mut i = 0usize;
-    let at = |i: usize| chars.get(i).copied();
-    while let Some(c) = at(i) {
-        if c.is_whitespace() {
-            i += 1;
-            continue;
-        }
+    while let Some(c) = from.peek(0) {
         // A `/` opens a regular expression where a value is expected, else it divides.
-        let value_before = matches!(
+        let after_value = matches!(
             out.last(),
             Some(Tok::Num(_) | Tok::Str(_) | Tok::Name(_) | Tok::Regex(..) | Tok::Op(")" | "]" | "}"))
         );
-        if c.is_ascii_digit() || (c == '.' && at(i + 1).is_some_and(|d| d.is_ascii_digit())) {
-            let start = i;
-            while at(i).is_some_and(|d| d.is_ascii_digit() || d == '.') {
-                i += 1;
+        out.push(match c {
+            _ if c.is_whitespace() => {
+                from.next();
+                continue;
             }
-            if at(i).is_some_and(|e| e == 'e' || e == 'E')
-                && at(i + 1).is_some_and(|d| {
-                    d.is_ascii_digit() || ((d == '-' || d == '+') && at(i + 2).is_some_and(|x| x.is_ascii_digit()))
-                })
-            {
-                i += 2;
-                while at(i).is_some_and(|d| d.is_ascii_digit()) {
-                    i += 1;
-                }
+            _ if c.is_ascii_digit() => from.number()?,
+            '.' if from.peek(1).is_some_and(|d| d.is_ascii_digit()) => from.number()?,
+            '"' | '\'' => {
+                from.next();
+                from.text(c)?
             }
-            let t: String = chars.get(start..i).unwrap_or_default().iter().collect();
-            out.push(Tok::Num(t.parse().map_err(|_| format!("`{t}` isn't a number"))?));
-        } else if c == '"' || c == '\'' {
-            i += 1;
-            let mut s = String::new();
-            loop {
-                match at(i) {
-                    None => return Err("a text's quote never closes".into()),
-                    Some(q) if q == c => {
-                        i += 1;
-                        break;
-                    }
-                    Some('\\') => {
-                        let e = at(i + 1).ok_or("a text ends with `\\`")?;
-                        s.push(match e {
-                            'n' => '\n',
-                            't' => '\t',
-                            'r' => '\r',
-                            other => other,
-                        });
-                        i += 2;
-                    }
-                    Some(ch) => {
-                        s.push(ch);
-                        i += 1;
-                    }
-                }
+            '/' if !after_value => {
+                from.next();
+                from.regex()?
             }
-            out.push(Tok::Str(s));
-        } else if c == '/' && !value_before {
-            i += 1;
-            let mut pat = String::new();
-            let mut class = false;
-            loop {
-                match at(i) {
-                    None => return Err("a regular expression's `/` never closes".into()),
-                    Some('\\') => {
-                        pat.push('\\');
-                        if let Some(n) = at(i + 1) {
-                            pat.push(n);
-                        }
-                        i += 2;
-                    }
-                    Some('/') if !class => {
-                        i += 1;
-                        break;
-                    }
-                    Some(ch) => {
-                        if ch == '[' {
-                            class = true;
-                        } else if ch == ']' {
-                            class = false;
-                        }
-                        pat.push(ch);
-                        i += 1;
-                    }
-                }
+            _ if c.is_alphabetic() || c == '_' || c == '$' => {
+                Tok::Name(from.take(|c| c.is_alphanumeric() || c == '_' || c == '$'))
             }
-            let mut flags = String::new();
-            while let Some(f) = at(i).filter(char::is_ascii_alphabetic) {
-                flags.push(f);
-                i += 1;
-            }
-            out.push(Tok::Regex(pat, flags));
-        } else if c.is_alphabetic() || c == '_' || c == '$' {
-            let start = i;
-            while at(i).is_some_and(|d| d.is_alphanumeric() || d == '_' || d == '$') {
-                i += 1;
-            }
-            out.push(Tok::Name(chars.get(start..i).unwrap_or_default().iter().collect()));
-        } else if c == ':' {
-            out.push(Tok::Op(COLON));
-            i += 1;
-        } else {
-            let two: String = chars.get(i..i + 2).map(|s| s.iter().collect()).unwrap_or_default();
-            let op = OPS
-                .iter()
-                .find(|o| o.len() == 2 && **o == two)
-                .or_else(|| OPS.iter().find(|o| o.len() == 1 && o.starts_with(c)));
-            match op {
-                Some(o) => {
-                    out.push(Tok::Op(o));
-                    i += o.len();
-                }
-                None if c == '=' => return Err("`=` compares as `==`".into()),
-                None => return Err(format!("`{c}` means nothing here")),
-            }
-        }
+            _ => from.operator()?,
+        });
     }
     Ok(out)
 }

@@ -190,7 +190,6 @@ pub struct Pin<'a> {
 impl MapView {
     /// The map of base `key` in `ui`'s room; `pins`: its notes with a place; `start`: the
     /// view's own center and zoom.
-    #[allow(clippy::too_many_arguments)]
     pub fn show(
         &mut self,
         ui: &mut egui::Ui,

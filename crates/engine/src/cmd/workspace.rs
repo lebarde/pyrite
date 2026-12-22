@@ -92,6 +92,7 @@ fn in_focus_mode(s: &Session) -> Option<&'static str> {
     if s.focus_mode() { None } else { Some("Focus Mode is off") }
 }
 
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)

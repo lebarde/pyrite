@@ -93,6 +93,8 @@ struct Parser {
     seq: Sequence,
     ids: HashMap<String, usize>,
     line: usize,
+    /// Open boxes: `true` for a drawn box, `false` for `box … end` (a group of participants).
+    open: Vec<bool>,
 }
 
 impl Parser {
@@ -142,142 +144,140 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Sequence, Error> {
         seq: Sequence { participants: Vec::new(), events: Vec::new(), autonumber: false, title: None },
         ids: HashMap::new(),
         line: 1,
+        open: Vec::new(),
     };
-    // Open boxes: `true` for a drawn box, `false` for `box … end` (a group of participants).
-    let mut open: Vec<bool> = Vec::new();
-    let mut header = true;
-    for (n, text) in lines {
+    // (The first line written is the diagram's `sequenceDiagram`.)
+    for (n, text) in lines.iter().filter(|(_, t)| !t.trim().is_empty()).skip(1) {
         p.line = *n;
-        let t = text.trim();
-        if t.is_empty() {
-            continue;
-        }
-        if header {
-            header = false;
-            continue;
-        }
-        let t = t.trim_end_matches(';');
-        if let Some(rest) = keyword(t, "participant").or_else(|| keyword(t, "actor")) {
-            let actor = t.get(..5).is_some_and(|w| w.eq_ignore_ascii_case("actor"));
-            let (id, label) = match rest.split_once(" as ") {
-                Some((id, label)) => (id.trim(), Some(label.trim())),
-                None => (rest, None),
-            };
-            let k = p.participant(id)?;
-            if let Some(part) = p.seq.participants.get_mut(k) {
-                part.actor = actor;
-                if let Some(l) = label {
-                    part.label = label_lines(l);
-                }
-            }
-            continue;
-        }
-        if let Some(rest) = keyword(t, "create") {
-            // `create participant A`: the participant is listed like any other.
-            if let Some(r) = keyword(rest, "participant").or_else(|| keyword(rest, "actor")) {
-                let id = r.split_once(" as ").map_or(r, |(a, _)| a);
-                p.participant(id)?;
-            }
-            continue;
-        }
-        if t.eq_ignore_ascii_case("autonumber") || keyword(t, "autonumber").is_some() {
-            p.seq.autonumber = true;
-            continue;
-        }
-        if let Some(rest) = keyword(t, "title") {
-            p.seq.title = Some(clip(rest, 200));
-            continue;
-        }
-        if ["activate", "deactivate", "destroy", "link", "links", "properties", "details"]
-            .iter()
-            .any(|w| keyword(t, w).is_some())
-        {
-            continue;
-        }
-        if let Some(rest) = keyword(t, "box") {
-            let _ = rest;
-            if open.len() >= MAX_NESTING {
-                return Err(Error::new(p.line, format!("boxes nest deeper than {MAX_NESTING}")));
-            }
-            open.push(false);
-            continue;
-        }
-        if let Some(rest) = keyword(t, "note") {
-            let (head, body) = rest.split_once(':').unwrap_or((rest, ""));
-            let place = if let Some(r) = keyword(head, "left of") {
-                Place::Left(p.participant(r)?)
-            } else if let Some(r) = keyword(head, "right of") {
-                Place::Right(p.participant(r)?)
-            } else if let Some(r) = keyword(head, "over") {
-                match r.split_once(',') {
-                    Some((a, b)) => {
-                        let (a, b) = (p.participant(a)?, p.participant(b)?);
-                        Place::Over(a.min(b), a.max(b))
-                    }
-                    None => {
-                        let a = p.participant(r)?;
-                        Place::Over(a, a)
-                    }
-                }
-            } else {
-                return Err(Error::new(p.line, "a note is `Note left of A`, `Note right of A` or `Note over A[,B]`"));
-            };
-            p.push(Event::Note { place, label: label_lines(body) })?;
-            continue;
-        }
-        let opens = ["loop", "alt", "opt", "par", "critical", "break", "rect"];
-        if let Some((kind, rest)) = opens.iter().find_map(|w| keyword(t, w).map(|r| (*w, r))) {
-            if open.len() >= MAX_NESTING {
-                return Err(Error::new(p.line, format!("boxes nest deeper than {MAX_NESTING}")));
-            }
-            open.push(true);
-            // `rect rgb(…)` is a colour, not a label.
-            let label = if kind == "rect" { String::new() } else { clip(rest, 200) };
-            p.push(Event::Open { kind: kind.to_string(), label })?;
-            continue;
-        }
-        if let Some(rest) = ["else", "and", "option"].iter().find_map(|w| keyword(t, w)) {
-            if open.last() != Some(&true) {
-                return Err(Error::new(
-                    p.line,
-                    "`else`, `and` and `option` belong in a box (`alt`, `par`, `critical`)",
-                ));
-            }
-            p.push(Event::Section { label: clip(rest, 200) })?;
-            continue;
-        }
-        if t.eq_ignore_ascii_case("end") {
-            match open.pop() {
-                Some(true) => p.push(Event::Close)?,
-                Some(false) => {}
-                None => return Err(Error::new(p.line, "`end` without a box to close")),
-            }
-            continue;
-        }
-        // A message: `A->>B: text`.
-        let (head, body) = t.split_once(':').unwrap_or((t, ""));
-        let found = head.char_indices().find_map(|(i, _)| {
-            let rest = head.get(i..)?;
-            ARROWS.iter().find(|a| rest.starts_with(a.0)).map(|a| (i, *a))
-        });
-        let Some((i, (arrow, dotted, tip, both))) = found.filter(|(i, _)| *i > 0) else {
-            return Err(Error::new(
-                p.line,
-                format!("expected a message such as `A->>B: text`, found `{}`", clip(t, 40)),
-            ));
-        };
-        let from = head.get(..i).unwrap_or("");
-        let to = head.get(i.saturating_add(arrow.len())..).unwrap_or("").trim().trim_start_matches(['+', '-']);
-        let (from, to) = (p.participant(from)?, p.participant(to)?);
-        p.push(Event::Message { from, to, label: label_lines(body), dotted, tip, both })?;
+        p.read(text.trim().trim_end_matches(';'))?;
     }
-    if open.iter().any(|b| *b) {
+    p.line = lines.last().map_or(p.line, |(n, _)| *n);
+    if p.open.iter().any(|b| *b) {
         return Err(Error::new(p.line, "a box (`loop`, `alt`…) has no `end`"));
     }
     if p.seq.participants.is_empty() {
         return Err(Error::new(p.line, "the diagram has no participants"));
     }
     Ok(p.seq)
+}
+
+impl Parser {
+    /// One line of the diagram.
+    fn read(&mut self, t: &str) -> Result<(), Error> {
+        /// What Pyrite leaves out of the drawing.
+        const IGNORED: [&str; 7] = ["activate", "deactivate", "destroy", "link", "links", "properties", "details"];
+        if let Some(rest) = keyword(t, "participant") {
+            return self.declare(rest, false);
+        }
+        if let Some(rest) = keyword(t, "actor") {
+            return self.declare(rest, true);
+        }
+        if let Some(rest) = keyword(t, "create") {
+            // `create participant A`: the participant is listed like any other.
+            if let Some(r) = keyword(rest, "participant").or_else(|| keyword(rest, "actor")) {
+                self.participant(r.split_once(" as ").map_or(r, |(id, _)| id))?;
+            }
+            return Ok(());
+        }
+        if keyword(t, "autonumber").is_some() {
+            self.seq.autonumber = true;
+            return Ok(());
+        }
+        if let Some(rest) = keyword(t, "title") {
+            self.seq.title = Some(clip(rest, 200));
+            return Ok(());
+        }
+        if IGNORED.iter().any(|w| keyword(t, w).is_some()) {
+            return Ok(());
+        }
+        if let Some(rest) = keyword(t, "note") {
+            return self.note(rest);
+        }
+        if self.boxes(t)? { Ok(()) } else { self.message(t) }
+    }
+
+    /// `participant A as Alice`, an `actor` drawn as a person.
+    fn declare(&mut self, rest: &str, actor: bool) -> Result<(), Error> {
+        let (id, label) = match rest.split_once(" as ") {
+            Some((id, label)) => (id.trim(), Some(label.trim())),
+            None => (rest, None),
+        };
+        let k = self.participant(id)?;
+        if let Some(part) = self.seq.participants.get_mut(k) {
+            part.actor = actor;
+            if let Some(l) = label {
+                part.label = label_lines(l);
+            }
+        }
+        Ok(())
+    }
+
+    /// `Note left of A: text`, `right of`, `over A,B`.
+    fn note(&mut self, rest: &str) -> Result<(), Error> {
+        let (head, body) = rest.split_once(':').unwrap_or((rest, ""));
+        let place = if let Some(r) = keyword(head, "left of") {
+            Place::Left(self.participant(r)?)
+        } else if let Some(r) = keyword(head, "right of") {
+            Place::Right(self.participant(r)?)
+        } else if let Some(r) = keyword(head, "over") {
+            let (a, b) = r.split_once(',').unwrap_or((r, r));
+            let (a, b) = (self.participant(a)?, self.participant(b)?);
+            Place::Over(a.min(b), a.max(b))
+        } else {
+            return Err(Error::new(self.line, "a note is `Note left of A`, `Note right of A` or `Note over A[,B]`"));
+        };
+        self.push(Event::Note { place, label: label_lines(body) })
+    }
+
+    /// A line that opens a box, cuts it or closes it; `false`: it is none of these.
+    fn boxes(&mut self, t: &str) -> Result<bool, Error> {
+        const OPENS: [&str; 7] = ["loop", "alt", "opt", "par", "critical", "break", "rect"];
+        let opened = OPENS.iter().find_map(|w| Some((*w, keyword(t, w)?)));
+        let group = keyword(t, "box").is_some();
+        if opened.is_some() || group {
+            if self.open.len() >= MAX_NESTING {
+                return Err(Error::new(self.line, format!("boxes nest deeper than {MAX_NESTING}")));
+            }
+            self.open.push(!group);
+            if let Some((kind, rest)) = opened.filter(|_| !group) {
+                // `rect rgb(…)` is a colour, not a label.
+                let label = if kind == "rect" { String::new() } else { clip(rest, 200) };
+                self.push(Event::Open { kind: kind.to_string(), label })?;
+            }
+        } else if let Some(rest) = ["else", "and", "option"].iter().find_map(|w| keyword(t, w)) {
+            if self.open.last() != Some(&true) {
+                let why = "`else`, `and` and `option` belong in a box (`alt`, `par`, `critical`)";
+                return Err(Error::new(self.line, why));
+            }
+            self.push(Event::Section { label: clip(rest, 200) })?;
+        } else if t.eq_ignore_ascii_case("end") {
+            match self.open.pop() {
+                Some(true) => self.push(Event::Close)?,
+                Some(false) => {}
+                None => return Err(Error::new(self.line, "`end` without a box to close")),
+            }
+        } else {
+            return Ok(false);
+        }
+        Ok(true)
+    }
+
+    /// A message: `A->>B: text`.
+    fn message(&mut self, t: &str) -> Result<(), Error> {
+        let (head, body) = t.split_once(':').unwrap_or((t, ""));
+        let found = head.char_indices().find_map(|(i, _)| {
+            let rest = head.get(i..)?;
+            ARROWS.iter().find(|a| rest.starts_with(a.0)).map(|a| (i, *a))
+        });
+        let Some((i, (arrow, dotted, tip, both))) = found.filter(|(i, _)| *i > 0) else {
+            let why = format!("expected a message such as `A->>B: text`, found `{}`", clip(t, 40));
+            return Err(Error::new(self.line, why));
+        };
+        let from = head.get(..i).unwrap_or("");
+        let to = head.get(i.saturating_add(arrow.len())..).unwrap_or("").trim().trim_start_matches(['+', '-']);
+        let (from, to) = (self.participant(from)?, self.participant(to)?);
+        self.push(Event::Message { from, to, label: label_lines(body), dotted, tip, both })
+    }
 }
 
 // ---------------------------------------------------------------------------------------------

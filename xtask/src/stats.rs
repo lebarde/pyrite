@@ -86,12 +86,14 @@ fn lines_of(text: &str) -> (usize, usize) {
 }
 
 /// The braces of a line that are code: not in a `// comment`, a `"string"` (a string may span
-/// lines: `in_str` carries it over) or a `'{'` char. Raw strings are read as plain ones, which
-/// is right for the braces they hold unless they hold a `"` (none in Pyrite does).
+/// lines: `in_str` carries it over) or a `'{'` char. A raw string on one line has no escapes;
+/// one over several is read as a plain one.
 fn braces(line: &str, in_str: &mut bool) -> i64 {
     let mut depth = 0;
     let mut chars = line.chars().peekable();
+    let mut before = ' ';
     while let Some(c) = chars.next() {
+        let raw = std::mem::replace(&mut before, c) == 'r';
         if *in_str {
             match c {
                 '\\' => {
@@ -103,6 +105,9 @@ fn braces(line: &str, in_str: &mut bool) -> i64 {
             continue;
         }
         match c {
+            '"' if raw && chars.clone().any(|c| c == '"') => {
+                chars.find(|c| *c == '"');
+            }
             '"' => *in_str = true,
             '/' if chars.peek() == Some(&'/') => break,
             // A char literal (`'{'`, `'\''`), not a lifetime (`'a`).

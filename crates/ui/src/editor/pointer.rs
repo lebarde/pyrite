@@ -118,7 +118,6 @@ impl Editor {
     /// focus it; in the active one, a click on a box toggles it, on a link follows it, on a
     /// footnote jumps; otherwise a press places the caret (Shift extends), a drag selects,
     /// and a right click outside the selection moves the caret before the menu opens.
-    #[allow(clippy::too_many_arguments)]
     pub(super) fn mouse(
         &mut self,
         ui: &egui::Ui,

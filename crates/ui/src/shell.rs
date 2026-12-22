@@ -161,7 +161,6 @@ pub fn row(
 
 /// [`row`], known as `id` from one frame to the next, sensing `sense` (the explorer's rows are
 /// dragged too).
-#[allow(clippy::too_many_arguments)]
 fn row_sensing(
     ui: &mut egui::Ui,
     look: &mut Look,
@@ -601,7 +600,6 @@ impl Explorer {
 
     /// One row: a folder (a click opens or closes it) or a note. Rows are dragged onto a folder
     /// (or a note, for its folder) to move them; Alt+click and Shift+click select.
-    #[allow(clippy::too_many_arguments)]
     fn item(
         &mut self,
         ui: &mut egui::Ui,

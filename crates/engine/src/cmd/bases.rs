@@ -391,6 +391,7 @@ fn note(s: &Session) -> Option<&'static str> {
     }
 }
 
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub fn specs() -> Vec<CommandSpec> {
     let loc = "Bases";
     let mut v = vec![

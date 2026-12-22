@@ -143,13 +143,26 @@ impl Plugin {
             s.used = true;
             return s.shown.clone();
         }
-        let shown = (!g.elided && has_rtl(g.text())).then(|| lay_out(ctx, &request_for(g))).flatten().map(|s| {
-            *laid_out = true;
-            let bidi = Arc::new(Bidi::from(&s));
-            (s.galley, bidi)
-        });
+        let shown = (!g.elided && has_rtl(g.text()))
+            .then(|| {
+                self.same_text(g).or_else(|| {
+                    let s = lay_out(ctx, &request_for(g))?;
+                    *laid_out = true;
+                    let bidi = Arc::new(Bidi::from(&s));
+                    Some((s.galley, bidi))
+                })
+            })
+            .flatten();
         self.seen.insert(key, Seen { source: Arc::clone(g), shown: shown.clone(), used: true });
         shown
+    }
+
+    /// What shows for a copy of `g` painted already. egui copies a galley at every frame to
+    /// paint it faded (a pane without the focus, a disabled button), sharing its job: laid out
+    /// again each time, it would ask for a frame more each time, and the window never rest.
+    fn same_text(&self, g: &Galley) -> Option<(Arc<Galley>, Arc<Bidi>)> {
+        let copy = |s: &&Seen| Arc::ptr_eq(&s.source.job, &g.job) && s.source.rect == g.rect;
+        self.seen.values().find(copy)?.shown.clone()
     }
 }
 

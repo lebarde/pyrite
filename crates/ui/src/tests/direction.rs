@@ -119,3 +119,28 @@ fn a_right_to_left_field_moves_its_caret_and_takes_clicks_the_way_it_shows() {
     h.run();
     assert_eq!(caret(&h), 3, "the end of the text is at its left");
 }
+
+/// A faded text (a pane without the focus, a disabled button) is a copy egui makes anew at each
+/// frame: a right-to-left one is not laid out again for it, and the window rests.
+#[test]
+fn a_faded_right_to_left_text_lets_the_window_rest() {
+    let (dir, mut s) = note_in_two_panes();
+    s.run("app.setLanguage", &json!({"language": "ar"})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(620.0, 800.0)).build_ui_state(frame, App::new(s));
+    h.run_steps(30);
+    let rests = super::transition::at_rest(&h);
+    h.state_mut().run("app.setLanguage", json!({"language": "en"}));
+    assert!(rests, "{:?}", h.ctx.repaint_causes());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A note with a property, in two panes.
+fn note_in_two_panes() -> (std::path::PathBuf, Session) {
+    let dir = fresh_dir("rtl-panes");
+    std::fs::write(dir.join("A.md"), "---\ntags: [a]\n---\ntext\n").unwrap();
+    let mut s = Session::new(sample_document());
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.splitVertical", &json!({})).unwrap();
+    (dir, s)
+}

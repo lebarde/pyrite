@@ -605,6 +605,9 @@ fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
         return Ok(json!({"kind": BlockKind::Normal, "value": false}));
     }
 
+    // A caret stays where it was in the text, which loses its line's marks.
+    let marks = s.tab.doc.block(lo).map_or(0, |b| b.text.len().saturating_sub(b.content().len()));
+    let caret_in_content = a.off.saturating_sub(marks);
     let mut new: Vec<Arc<Block>> = Vec::new();
     if !starts_open {
         new.push(Arc::new(Block::with_kind("```", BlockKind::CodeBlock)));
@@ -626,7 +629,11 @@ fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
     s.tab.doc.ensure_nonempty();
     let last = s.tab.doc.blocks.len().saturating_sub(1).min(content_last);
     let last_len = s.tab.doc.block(last).map_or(0, |blk| blk.text.len());
-    s.tab.sel = Selection { anchor: Pos::new(content_first, 0), focus: Pos::new(last, last_len) };
+    s.tab.sel = if a == b {
+        Selection::caret(Pos::new(content_first, caret_in_content))
+    } else {
+        Selection { anchor: Pos::new(content_first, 0), focus: Pos::new(last, last_len) }
+    };
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
 }
 

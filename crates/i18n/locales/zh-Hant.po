@@ -6372,3 +6372,6 @@ msgstr "開啟對話"
 
 msgid "Find a conversation…"
 msgstr "尋找對話…"
+
+msgid "Line Break"
+msgstr "換行"

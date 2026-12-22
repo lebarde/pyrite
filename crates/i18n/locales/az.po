@@ -6394,3 +6394,6 @@ msgstr "Söhbət aç"
 
 msgid "Find a conversation…"
 msgstr "Söhbət tap…"
+
+msgid "Line Break"
+msgstr "Sətir sonu"

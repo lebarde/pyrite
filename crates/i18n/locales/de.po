@@ -6503,3 +6503,6 @@ msgstr "Ein Gespräch öffnen"
 
 msgid "Find a conversation…"
 msgstr "Ein Gespräch suchen…"
+
+msgid "Line Break"
+msgstr "Zeilenumbruch"

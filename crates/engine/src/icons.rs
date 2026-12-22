@@ -757,7 +757,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.toggleInlineTitle" => "heading",
         "appearance.vocabulary" => "read",
         "appearance.checkTheme" => "check-circle",
-        "text.enter" => "enter",
+        "text.enter" | "text.lineBreak" => "enter",
         "text.backspace" | "text.deleteWordBackward" => "delete-left",
         "text.delete" | "text.deleteWordForward" => "delete-right",
         "tools.wordCount" => "tally",

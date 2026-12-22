@@ -6416,3 +6416,6 @@ msgstr "Odpri pogovor"
 
 msgid "Find a conversation…"
 msgstr "Poišči pogovor…"
+
+msgid "Line Break"
+msgstr "Prelom vrstice"

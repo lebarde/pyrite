@@ -6406,3 +6406,6 @@ msgstr "Otwórz rozmowę"
 
 msgid "Find a conversation…"
 msgstr "Znajdź rozmowę…"
+
+msgid "Line Break"
+msgstr "Podział wiersza"

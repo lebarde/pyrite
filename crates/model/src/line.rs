@@ -318,27 +318,69 @@ pub fn heading_titles(text: &str) -> Vec<String> {
     titles
 }
 
-/// The prefix Enter starts the next line with, to continue a list or a quote: same indent and
-/// marker, the next number, an unchecked box. `None` for other kinds.
-pub fn continuation(line: &str) -> Option<String> {
-    let info = classify(line);
-    let prefix = line.get(..info.prefix_len)?;
-    let indent = line.get(..info.indent)?;
-    match info.kind {
-        BlockKind::ListBullet | BlockKind::Quote => Some(prefix.to_string()),
-        BlockKind::ListTask { .. } => {
-            let marker = line.get(info.indent..info.indent.saturating_add(1))?;
-            Some(format!("{indent}{marker} [ ] "))
+/// A line cut after its quote marks: `> > - a` is `> > ` and `- a`. Four spaces before a `>`
+/// make it code, not a quote.
+pub fn split_quotes(line: &str) -> (&str, &str) {
+    let mut at = 0usize;
+    // Each turn takes a mark, at least a byte.
+    while let Some(rest) = line.get(at..) {
+        let info = classify(rest);
+        if info.kind != BlockKind::Quote || info.indent > 3 {
+            break;
         }
-        BlockKind::ListNumbered => {
-            let rest = line.get(info.indent..)?;
-            let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
-            let delim = rest.get(digits.len()..digits.len().saturating_add(1))?;
-            let n: u64 = digits.parse().ok()?;
-            Some(format!("{indent}{}{delim} ", n.saturating_add(1)))
-        }
-        _ => None,
+        at = at.saturating_add(info.prefix_len);
     }
+    line.split_at_checked(at).unwrap_or(("", line))
+}
+
+/// Quote marks ([`split_quotes`]'s) without the innermost: `> > ` gives `> `, `> ` nothing;
+/// `None` when there is none.
+pub fn outer_quotes(quotes: &str) -> Option<&str> {
+    quotes.rfind('>').and_then(|last| quotes.get(..last))
+}
+
+/// Bytes of an item's marks: its prefix, and the box of a task whose mark isn't Markdown's own
+/// (`- [/] half done`), which [`classify`] reads as a plain item.
+pub fn marks_len(line: &str) -> usize {
+    let info = classify(line);
+    let own_box = |rest: &str| {
+        let mut c = rest.chars();
+        (c.next() == Some('[') && c.next().is_some_and(|m| m != ']') && c.next() == Some(']'))
+            .then_some(c.as_str())
+            .filter(|after| after.is_empty() || after.starts_with(' '))
+            .map(|after| rest.len().saturating_sub(after.len()).saturating_add(usize::from(!after.is_empty())))
+    };
+    let boxed = info.kind == BlockKind::ListBullet;
+    let len = line.get(info.prefix_len..).filter(|_| boxed).and_then(own_box).unwrap_or(0);
+    info.prefix_len.saturating_add(len)
+}
+
+/// The prefix that starts the line after `line` in its list or quote: the same quote marks,
+/// indent and marker, the next number, an unchecked box. `None` for other kinds.
+pub fn continuation(line: &str) -> Option<String> {
+    next_marker(line, 1)
+}
+
+/// The same with the number kept: the prefix of a new item put before `line`.
+pub fn same_marker(line: &str) -> Option<String> {
+    next_marker(line, 0)
+}
+
+fn next_marker(line: &str, step: u64) -> Option<String> {
+    let (quotes, item) = split_quotes(line);
+    let info = classify(item);
+    if !info.kind.is_list_item() {
+        return (!quotes.is_empty()).then(|| quotes.to_string());
+    }
+    let indent = item.get(..info.indent)?;
+    let rest = item.get(info.indent..)?;
+    let digits: String = rest.chars().take_while(char::is_ascii_digit).collect();
+    let marker = match digits.parse::<u64>() {
+        Ok(n) => format!("{}{}", n.saturating_add(step), rest.get(digits.len()..digits.len().saturating_add(1))?),
+        Err(_) => rest.get(..1)?.to_string(),
+    };
+    let task = matches!(info.kind, BlockKind::ListTask { .. }) || marks_len(item) > info.prefix_len;
+    Some(format!("{quotes}{indent}{marker} {}", if task { "[ ] " } else { "" }))
 }
 
 #[cfg(test)]
@@ -442,7 +484,10 @@ mod tests {
         assert_eq!(continuation("9. a").as_deref(), Some("10. "));
         assert_eq!(continuation("3) a").as_deref(), Some("4) "));
         assert_eq!(continuation("- [x] done").as_deref(), Some("- [ ] "));
+        assert_eq!(continuation("- [/] half").as_deref(), Some("- [ ] "), "a theme's own mark too");
         assert_eq!(continuation("> q").as_deref(), Some("> "));
+        assert_eq!(continuation("> > 1. q").as_deref(), Some("> > 2. "));
+        assert_eq!(same_marker("\t3) a").as_deref(), Some("\t3) "));
         assert_eq!(continuation("# h"), None);
         assert_eq!(continuation("text"), None);
     }

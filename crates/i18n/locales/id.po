@@ -6386,3 +6386,6 @@ msgstr "Buka percakapan"
 
 msgid "Find a conversation…"
 msgstr "Cari percakapan…"
+
+msgid "Line Break"
+msgstr "Jeda baris"

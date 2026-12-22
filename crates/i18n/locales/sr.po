@@ -6407,3 +6407,6 @@ msgstr "Отвори разговор"
 
 msgid "Find a conversation…"
 msgstr "Пронађи разговор…"
+
+msgid "Line Break"
+msgstr "Прелом реда"

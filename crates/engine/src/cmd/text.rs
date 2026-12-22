@@ -1,10 +1,10 @@
 //! Typing: insert, Enter, Backspace, Delete. Behaviour follows docs/behavior-parity.md.
 
-use pyrite_model::{BlockKind, Pos, line};
+use pyrite_model::{BlockKind, Pos};
 use serde_json::json;
 
 use crate::params::NoParams;
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, params};
+use crate::{CmdResult, CommandSpec, Selection, Session, params};
 
 params! {
     pub struct Text {
@@ -29,12 +29,11 @@ pub fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("edit.moveLineDown", "Move Line Down", "Edit › Lines", |s, _: NoParams| move_lines(s, true))
             .key("Alt+Down")
             .note("the caret's line, or the lines of the selection"),
-        CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).at_each_cursor().key("Enter"),
         CommandSpec::new("text.backspace", "Delete Backward", "Keyboard", backspace)
             .at_each_cursor()
             .key("Backspace")
             .when(deletes),
-        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete)
+        CommandSpec::new("text.delete", "Delete Forward", "Keyboard", delete_forward)
             .at_each_cursor()
             .key("Delete")
             .when(deletes),
@@ -63,9 +62,22 @@ pub(crate) fn delete_selection(s: &mut Session) -> CmdResult {
         return Ok(json!({}));
     }
     let (a, b) = s.tab.sel.ordered();
+    delete(s, a, b)?;
+    Ok(json!({}))
+}
+
+/// Delete from `a` to `b`, the caret left there. Lines joined or gone from a numbered list: it
+/// counts again.
+fn delete(s: &mut Session, a: Pos, b: Pos) -> CmdResult {
     let at = s.tab.doc.delete_range(a, b)?;
     s.tab.sel = Selection::caret(at);
-    Ok(json!({}))
+    if a.block != b.block {
+        let next = at.block.saturating_add(1);
+        s.tab.doc.reclassify_range(at.block..next.saturating_add(1));
+        let item = crate::cmd::smart_lists::number_of(&s.tab.doc, at.block).is_some();
+        crate::cmd::smart_lists::renumber(s, if item { at.block } else { next }, None)?;
+    }
+    Ok(json!({"caret": s.tab.sel.focus}))
 }
 
 fn insert(s: &mut Session, a: Text) -> CmdResult {
@@ -81,72 +93,6 @@ fn insert(s: &mut Session, a: Text) -> CmdResult {
     Ok(json!({"caret": end}))
 }
 
-/// Enter splits the line. The new line continues the old one's Markdown: a list item starts
-/// the next item (`- `, `2. `, `- [ ] `), a quote stays a quote, a heading split in the middle
-/// stays a heading. Enter on an empty list item or quote ends it (the marker goes).
-fn enter(s: &mut Session, _: NoParams) -> CmdResult {
-    delete_selection(s)?;
-    let at = s.tab.sel.focus;
-    let block = s.tab.doc.block(at.block).cloned().unwrap_or_default();
-    let info = line::classify(&block.text);
-    let markup = block.kind != BlockKind::CodeBlock && at.off >= info.prefix_len && info.prefix_len > 0;
-    let listy = matches!(
-        info.kind,
-        BlockKind::ListBullet | BlockKind::ListNumbered | BlockKind::ListTask { .. } | BlockKind::Quote
-    );
-    let smart = listy && s.options.smart_lists;
-    if markup && smart && block.content().trim().is_empty() {
-        s.tab.doc.delete_range(Pos::new(at.block, 0), Pos::new(at.block, block.text.len()))?;
-        s.tab.sel = Selection::caret(Pos::new(at.block, 0));
-        return Ok(json!({"caret": s.tab.sel.focus, "ended": info.kind}));
-    }
-    if let Some(caret) = starts_table(s, at, &block.text)? {
-        s.tab.sel = Selection::caret(caret);
-        return Ok(json!({"caret": caret, "table": true}));
-    }
-    let mut end = s.tab.doc.insert_text(at, "\n")?;
-    let carry = match info.kind {
-        _ if !markup => None,
-        k if k.heading_level().is_some() && at.off < block.text.len() => {
-            block.text.get(..info.prefix_len).map(str::to_string)
-        }
-        _ if smart => line::continuation(&block.text),
-        _ => None,
-    };
-    if let Some(prefix) = carry {
-        end = s.tab.doc.insert_text(end, &prefix)?;
-    }
-    s.tab.sel = Selection::caret(end);
-    // The selection is gone into `at`'s line, which Enter split down to `end`'s.
-    s.tab.doc.reclassify_range(at.block..end.block.saturating_add(1));
-    crate::cmd::smart_lists::renumber(s, end.block, false)?;
-    Ok(json!({"caret": s.tab.sel.focus}))
-}
-
-/// A header row typed alone (`| a | b |`, the caret at its end, no table there yet): Enter
-/// makes it a table, as Obsidian does, its delimiter row and an empty row after it, the caret
-/// in that row's first cell. Where the caret lands, if it did.
-fn starts_table(s: &mut Session, at: Pos, text: &str) -> Result<Option<Pos>, CmdError> {
-    let row = text.trim();
-    let alone =
-        |b: Option<usize>| b.and_then(|b| s.tab.doc.block(b)).is_none_or(|b| !b.text.trim_start().starts_with('|'));
-    let is_row = row.len() >= 2 && row.starts_with('|') && row.ends_with('|') && !row.ends_with("\\|");
-    let header = is_row
-        && at.off == text.len()
-        && s.tab.doc.block(at.block).is_some_and(|b| b.kind == BlockKind::Normal)
-        && alone(at.block.checked_sub(1))
-        && alone(at.block.checked_add(1));
-    if !header {
-        return Ok(None);
-    }
-    let columns = pyrite_render::table::cells(text).len().clamp(1, pyrite_render::table::MAX_COLUMNS);
-    let delimiter = format!("|{}", " --- |".repeat(columns));
-    let empty = format!("|{}", "  |".repeat(columns));
-    let end = s.tab.doc.insert_text(at, &format!("\n{delimiter}\n{empty}"))?;
-    s.tab.doc.reclassify_range(at.block..end.block.saturating_add(1));
-    Ok(Some(Pos::new(end.block, 2)))
-}
-
 fn backspace(s: &mut Session, _: NoParams) -> CmdResult {
     if crate::cmd::pairing::delete_empty_pair(s)? {
         return Ok(json!({"caret": s.tab.sel.focus}));
@@ -155,19 +101,17 @@ fn backspace(s: &mut Session, _: NoParams) -> CmdResult {
         return delete_selection(s);
     }
     let Some(prev) = s.tab.doc.prev(s.tab.sel.focus) else { return Ok(json!({"changed": false})) };
-    let at = s.tab.doc.delete_range(prev, s.tab.sel.focus)?;
-    s.tab.sel = Selection::caret(at);
-    Ok(json!({"caret": at}))
+    let caret = s.tab.sel.focus;
+    delete(s, prev, caret)
 }
 
-fn delete(s: &mut Session, _: NoParams) -> CmdResult {
+fn delete_forward(s: &mut Session, _: NoParams) -> CmdResult {
     if !s.tab.sel.is_collapsed() {
         return delete_selection(s);
     }
     let Some(next) = s.tab.doc.next(s.tab.sel.focus) else { return Ok(json!({"changed": false})) };
-    let at = s.tab.doc.delete_range(s.tab.sel.focus, next)?;
-    s.tab.sel = Selection::caret(at);
-    Ok(json!({"caret": at}))
+    let caret = s.tab.sel.focus;
+    delete(s, caret, next)
 }
 
 /// Delete back to the start of the word (a selection is deleted instead).

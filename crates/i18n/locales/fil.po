@@ -6403,3 +6403,6 @@ msgstr "Magbukas ng usapan"
 
 msgid "Find a conversation…"
 msgstr "Maghanap ng usapan…"
+
+msgid "Line Break"
+msgstr "Putol ng linya"

@@ -6408,3 +6408,6 @@ msgstr "Atverti pokalbį"
 
 msgid "Find a conversation…"
 msgstr "Rasti pokalbį…"
+
+msgid "Line Break"
+msgstr "Eilutės lūžis"

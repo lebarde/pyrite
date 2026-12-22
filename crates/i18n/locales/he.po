@@ -6393,3 +6393,6 @@ msgstr "לפתוח שיחה"
 
 msgid "Find a conversation…"
 msgstr "למצוא שיחה…"
+
+msgid "Line Break"
+msgstr "מעבר שורה"

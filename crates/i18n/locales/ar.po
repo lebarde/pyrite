@@ -6426,3 +6426,6 @@ msgstr "فتح محادثة"
 
 msgid "Find a conversation…"
 msgstr "البحث عن محادثة…"
+
+msgid "Line Break"
+msgstr "فاصل أسطر"

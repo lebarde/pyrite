@@ -6440,3 +6440,6 @@ msgstr "Agor sgwrs"
 
 msgid "Find a conversation…"
 msgstr "Dod o hyd i sgwrs…"
+
+msgid "Line Break"
+msgstr "Toriad llinell"

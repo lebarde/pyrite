@@ -6432,3 +6432,6 @@ msgstr "Oscail comhrá"
 
 msgid "Find a conversation…"
 msgstr "Aimsigh comhrá…"
+
+msgid "Line Break"
+msgstr "Briseadh líne"

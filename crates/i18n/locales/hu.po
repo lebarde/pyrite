@@ -6399,3 +6399,6 @@ msgstr "Beszélgetés megnyitása"
 
 msgid "Find a conversation…"
 msgstr "Beszélgetés keresése…"
+
+msgid "Line Break"
+msgstr "Sortörés"

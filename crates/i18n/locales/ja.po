@@ -6374,3 +6374,6 @@ msgstr "会話を開く"
 
 msgid "Find a conversation…"
 msgstr "会話を探す…"
+
+msgid "Line Break"
+msgstr "改行"

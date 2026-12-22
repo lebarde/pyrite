@@ -6395,3 +6395,6 @@ msgstr "საუბრის გახსნა"
 
 msgid "Find a conversation…"
 msgstr "საუბრის პოვნა…"
+
+msgid "Line Break"
+msgstr "ხაზის გადატანა"

@@ -6394,3 +6394,6 @@ msgstr "Ava vestlus"
 
 msgid "Find a conversation…"
 msgstr "Leia vestlus…"
+
+msgid "Line Break"
+msgstr "Reavahetus"

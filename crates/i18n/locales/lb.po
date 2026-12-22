@@ -6403,3 +6403,6 @@ msgstr "E Gespréich opmaachen"
 
 msgid "Find a conversation…"
 msgstr "E Gespréich sichen…"
+
+msgid "Line Break"
+msgstr "Zeilenëmbroch"

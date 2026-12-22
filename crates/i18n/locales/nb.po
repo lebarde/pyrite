@@ -6393,3 +6393,6 @@ msgstr "Åpne en samtale"
 
 msgid "Find a conversation…"
 msgstr "Finn en samtale…"
+
+msgid "Line Break"
+msgstr "Linjeskift"

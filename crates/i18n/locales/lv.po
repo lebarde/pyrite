@@ -6407,3 +6407,6 @@ msgstr "Atvērt sarunu"
 
 msgid "Find a conversation…"
 msgstr "Atrast sarunu…"
+
+msgid "Line Break"
+msgstr "Rindas pārtraukums"

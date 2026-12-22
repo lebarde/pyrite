@@ -5049,21 +5049,21 @@ fn a_window_over_the_note_keeps_the_keys_from_it() {
 
 #[test]
 fn tab_indents_the_list_item_and_keeps_the_keyboard_in_the_note() {
-    let doc = pyrite_engine::model::Document::from_text("- item").unwrap();
+    let doc = pyrite_engine::model::Document::from_text("- one\n- item").unwrap();
     let mut s = Session::new(doc);
-    s.run("select.set", &json!({"anchor": {"block": 0, "off": 6}, "focus": {"block": 0, "off": 6}})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 1, "off": 6}, "focus": {"block": 1, "off": 6}})).unwrap();
     let mut h = harness(s);
     h.run();
     h.key_press(Key::Tab);
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "\t- item");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "- one\n\t- item");
     // A focus moved to a widget by Tab would take the text instead of the note.
     h.input_mut().events.push(egui::Event::Text("s".into()));
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "\t- items");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "- one\n\t- items");
     h.key_press_modifiers(Modifiers::SHIFT, Key::Tab);
     h.run();
-    assert_eq!(h.state().session.tab.doc.plain_text(), "- items");
+    assert_eq!(h.state().session.tab.doc.plain_text(), "- one\n- items");
 }
 
 #[test]
@@ -9018,7 +9018,10 @@ fn click_holding(h: &mut Harness<'static, App>, at: egui::Pos2, held: Modifiers)
 /// What a click `dx` points from offset `at` of A.md's line `line` leads to, the caret at
 /// `caret` of the same line: the note shown, how many tabs, the caret.
 fn after_a_click(mode: &str, text: &str, caret: usize, at: usize, dx: f32, held: Modifiers) -> (String, usize, usize) {
-    let dir = temp_root().join(format!("pyrite-ui-linkclick-{}", std::process::id()));
+    // The tests that click run side by side: a vault each time.
+    static CLICKS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+    let n = CLICKS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let dir = temp_root().join(format!("pyrite-ui-linkclick-{}-{n}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), text).unwrap();

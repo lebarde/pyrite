@@ -6421,3 +6421,6 @@ msgstr "Iftaħ konversazzjoni"
 
 msgid "Find a conversation…"
 msgstr "Sib konversazzjoni…"
+
+msgid "Line Break"
+msgstr "Waqfa tal-linja"

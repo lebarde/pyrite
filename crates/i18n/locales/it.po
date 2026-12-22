@@ -6498,3 +6498,6 @@ msgstr "Apri una conversazione"
 
 msgid "Find a conversation…"
 msgstr "Cerca una conversazione…"
+
+msgid "Line Break"
+msgstr "Interruzione di riga"

@@ -109,16 +109,16 @@ fn open_line(s: &mut Session, blank_above: bool) -> Result<Pos, CmdError> {
     Ok(s.tab.doc.insert_text(at, &breaks)?)
 }
 
-/// A `$$` block on lines of its own holding the selection, the caret at the end of its body.
+/// The selection's lines go in a `$$` block; the selection follows them.
 fn insert_math(s: &mut Session, _: NoParams) -> CmdResult {
-    let body = if s.keeps_text() { String::new() } else { s.selected_text() };
-    let open = open_line(s, false)?;
-    let rest = s.tab.doc.block(open.block).is_some_and(|b| b.text.len() > open.off);
-    let after = if rest { "\n" } else { "" };
-    s.tab.doc.insert_text(open, &format!("$$\n{body}\n$${after}"))?;
-    let last = open.block.saturating_add(body.matches('\n').count()).saturating_add(1);
-    let off = s.tab.doc.block(last).map_or(0, |b| b.text.len());
-    s.tab.sel = Selection::caret(Pos::new(last, off));
+    let lines = selected_lines(s);
+    let last = lines.end.saturating_sub(1).max(lines.start);
+    let end = s.tab.doc.block(last).map_or(0, |b| b.text.len());
+    s.tab.doc.insert_text(Pos::new(last, end), "\n$$")?;
+    s.tab.doc.insert_text(Pos::new(lines.start, 0), "$$\n")?;
+    for p in [&mut s.tab.sel.anchor, &mut s.tab.sel.focus] {
+        p.block = p.block.saturating_add(1);
+    }
     Ok(json!({"caret": s.tab.sel.focus}))
 }
 

@@ -6398,3 +6398,6 @@ msgstr "Բացել զրույց"
 
 msgid "Find a conversation…"
 msgstr "Գտնել զրույց…"
+
+msgid "Line Break"
+msgstr "Տողադարձ"

@@ -6396,3 +6396,6 @@ msgstr "Әңгімені ашу"
 
 msgid "Find a conversation…"
 msgstr "Әңгімені табу…"
+
+msgid "Line Break"
+msgstr "Жол үзілімі"

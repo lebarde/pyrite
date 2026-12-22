@@ -6405,3 +6405,6 @@ msgstr "Otevřít konverzaci"
 
 msgid "Find a conversation…"
 msgstr "Najít konverzaci…"
+
+msgid "Line Break"
+msgstr "Zalomení řádku"

@@ -6401,3 +6401,6 @@ msgstr "Avaa keskustelu"
 
 msgid "Find a conversation…"
 msgstr "Etsi keskustelu…"
+
+msgid "Line Break"
+msgstr "Rivinvaihto"

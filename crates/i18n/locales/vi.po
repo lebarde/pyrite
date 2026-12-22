@@ -6382,3 +6382,6 @@ msgstr "Mở một cuộc trò chuyện"
 
 msgid "Find a conversation…"
 msgstr "Tìm một cuộc trò chuyện…"
+
+msgid "Line Break"
+msgstr "Ngắt dòng"

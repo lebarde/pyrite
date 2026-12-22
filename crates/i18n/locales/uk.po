@@ -6406,3 +6406,6 @@ msgstr "Відкрити розмову"
 
 msgid "Find a conversation…"
 msgstr "Знайти розмову…"
+
+msgid "Line Break"
+msgstr "Розрив рядка"

@@ -6400,3 +6400,6 @@ msgstr "Obre una conversa"
 
 msgid "Find a conversation…"
 msgstr "Cerca una conversa…"
+
+msgid "Line Break"
+msgstr "Salt de línia"

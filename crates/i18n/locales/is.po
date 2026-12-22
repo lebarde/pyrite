@@ -6398,3 +6398,6 @@ msgstr "Opna samtal"
 
 msgid "Find a conversation…"
 msgstr "Finna samtal…"
+
+msgid "Line Break"
+msgstr "Línuskil"

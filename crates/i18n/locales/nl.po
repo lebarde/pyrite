@@ -6400,3 +6400,6 @@ msgstr "Een gesprek openen"
 
 msgid "Find a conversation…"
 msgstr "Een gesprek zoeken…"
+
+msgid "Line Break"
+msgstr "Regeleinde"

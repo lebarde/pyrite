@@ -6406,3 +6406,6 @@ msgstr "Otvoriť konverzáciu"
 
 msgid "Find a conversation…"
 msgstr "Nájsť konverzáciu…"
+
+msgid "Line Break"
+msgstr "Zalomenie riadka"

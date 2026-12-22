@@ -6404,3 +6404,6 @@ msgstr "Άνοιγμα συζήτησης"
 
 msgid "Find a conversation…"
 msgstr "Εύρεση συζήτησης…"
+
+msgid "Line Break"
+msgstr "Αλλαγή γραμμής"

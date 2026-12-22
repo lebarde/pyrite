@@ -6400,3 +6400,6 @@ msgstr "Elkarrizketa bat ireki"
 
 msgid "Find a conversation…"
 msgstr "Elkarrizketa bat bilatu…"
+
+msgid "Line Break"
+msgstr "Lerro-jauzia"

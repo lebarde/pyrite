@@ -6408,3 +6408,6 @@ msgstr "Deschide o conversație"
 
 msgid "Find a conversation…"
 msgstr "Caută o conversație…"
+
+msgid "Line Break"
+msgstr "Sfârșit de rând"

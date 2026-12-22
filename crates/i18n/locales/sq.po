@@ -6398,3 +6398,6 @@ msgstr "Hap një bisedë"
 
 msgid "Find a conversation…"
 msgstr "Gjej një bisedë…"
+
+msgid "Line Break"
+msgstr "Ndarje rreshti"

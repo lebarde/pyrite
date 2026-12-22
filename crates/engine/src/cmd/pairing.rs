@@ -3,13 +3,14 @@
 //! Only typing in the window asks for it (`text.insert`'s `autoPair`): an agent's text is
 //! written as given.
 
-use pyrite_model::{BlockKind, Pos};
+use pyrite_model::{BlockKind, Pos, line};
 use serde_json::{Value, json};
 
 use crate::{CmdError, Selection, Session};
 
 const BRACKETS: [(&str, &str); 4] = [("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\"")];
-const MARKDOWN_WRAPS: [&str; 5] = ["*", "_", "`", "~", "="];
+/// The marks that go around a selection when typed over it (`$` a formula, `%` a comment).
+const MARKDOWN_WRAPS: [&str; 7] = ["*", "_", "`", "~", "=", "$", "%"];
 /// The pairs Backspace takes away together when nothing was written between them.
 const EMPTY_PAIRS: [(&str, &str); 6] = [("(", ")"), ("[", "]"), ("{", "}"), ("\"", "\""), ("`", "`"), ("*", "*")];
 
@@ -19,6 +20,8 @@ enum Plan {
     Literal,
     /// What was typed and this after the caret.
     Close(&'static str),
+    /// The last `` ` `` of a code block's opening fence: its closing one goes on the line after.
+    Fence,
     /// The selection between the two.
     Wrap(&'static str, &'static str),
     /// The caret goes over what was typed, already there.
@@ -43,6 +46,10 @@ fn balanced(line: (&str, &str), open: &str, close: &str) -> bool {
 
 fn plan_bracket(typed: &str, before: &str, after: &str, selected: bool) -> Option<Plan> {
     let (prev, next) = (before.chars().next_back(), after.chars().next());
+    // Alone, `'` is an apostrophe in most languages.
+    if typed == "'" && selected {
+        return Some(Plan::Wrap("'", "'"));
+    }
     for (open, close) in BRACKETS {
         if typed == open {
             let quote = open == close;
@@ -63,6 +70,11 @@ fn plan_bracket(typed: &str, before: &str, after: &str, selected: bool) -> Optio
     None
 }
 
+/// Two backticks and nothing before them but the marks of a quote or an item.
+fn opens_fence(before: &str) -> bool {
+    before.get(line::text_start(before)..) == Some("``")
+}
+
 fn plan_markdown(typed: &str, before: &str, after: &str, selected: bool) -> Option<Plan> {
     let mark = MARKDOWN_WRAPS.into_iter().find(|m| *m == typed)?;
     let (prev, next) = (before.chars().next_back(), after.chars().next());
@@ -71,6 +83,13 @@ fn plan_markdown(typed: &str, before: &str, after: &str, selected: bool) -> Opti
     }
     Some(match mark {
         "`" | "*" if after.starts_with(mark) && before.contains(mark) => Plan::StepOver,
+        "`" if before.ends_with("``") => {
+            if opens_fence(before) && after.is_empty() {
+                Plan::Fence
+            } else {
+                Plan::Literal
+            }
+        }
         "`" if !word_char(prev) && !word_char(next) => Plan::Close("`"),
         "*" if before.ends_with('*') && !before.ends_with("**") && next != Some('*') => Plan::Close("**"),
         _ => Plan::Literal,
@@ -101,6 +120,11 @@ pub(crate) fn typed(s: &mut Session, text: &str) -> Result<Option<Value>, CmdErr
             s.tab.doc.insert_text(a, &format!("{text}{close}"))?;
             s.tab.sel = Selection::caret(at(inner));
             s.tab.paired = Some(at(inner));
+        }
+        Plan::Fence => {
+            let indent = crate::cmd::newline::under_the_text(before, before.len());
+            s.tab.doc.insert_text(a, &format!("{text}\n{indent}```"))?;
+            s.tab.sel = Selection::caret(at(inner));
         }
         Plan::Wrap(open, close) => {
             s.tab.doc.insert_text(b, close)?;
@@ -172,6 +196,9 @@ mod tests {
         assert_eq!(plan("`", "a ", "", false, ON), Plan::Close("`"));
         assert_eq!(plan("`", "a`b", "`", false, ON), Plan::StepOver);
         assert_eq!(plan("=", "a =", "", false, ON), Plan::Literal, "`a == b` is prose");
+        assert_eq!(plan("`", "- ``", "", false, ON), Plan::Fence);
+        assert_eq!(plan("`", "a ``", "", false, ON), Plan::Literal, "no fence starts in a line");
+        assert_eq!(plan("`", "```", "", false, ON), Plan::Literal, "a longer fence");
     }
 
     #[test]

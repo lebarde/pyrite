@@ -2,7 +2,8 @@
 //! docs/behavior-parity.md, pinned here. One test per row of that document; change behaviour,
 //! doc and test together. Keys go through the same commands as the keyboard.
 //!
-//! The tests are grouped by what they exercise: `canvas`, `editing`, `files`, `keymaps`, `links`, `replace`, `vault`, `views`,
+//! The tests are grouped by what they exercise: `canvas`, `editing`, `files`, `keymaps`, `links`, `observed` (the
+//! keyboard's edits, case by case), `replace`, `vault`, `views`,
 //! `workspace`.
 
 mod bases;
@@ -14,6 +15,7 @@ mod keymaps;
 mod links;
 mod media;
 mod notes;
+mod observed;
 mod replace;
 mod search;
 mod vault;

@@ -6395,3 +6395,6 @@ msgstr "Bir konuşma aç"
 
 msgid "Find a conversation…"
 msgstr "Bir konuşma bul…"
+
+msgid "Line Break"
+msgstr "Satır sonu"

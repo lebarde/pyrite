@@ -38,6 +38,7 @@ pub mod media;
 pub mod mentions;
 pub mod mermaid;
 pub mod nav;
+pub(crate) mod newline;
 pub mod notes;
 pub mod options;
 pub(crate) mod pairing;
@@ -69,6 +70,7 @@ use crate::{Registry, Session};
 pub fn registry() -> Registry {
     let mut v = Vec::new();
     v.extend(text::specs());
+    v.extend(newline::specs());
     v.extend(caret::specs());
     v.extend(keymap::specs());
     v.extend(edit::specs());

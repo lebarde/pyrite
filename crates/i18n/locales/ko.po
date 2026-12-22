@@ -6373,3 +6373,6 @@ msgstr "대화 열기"
 
 msgid "Find a conversation…"
 msgstr "대화 찾기…"
+
+msgid "Line Break"
+msgstr "줄 바꿈"

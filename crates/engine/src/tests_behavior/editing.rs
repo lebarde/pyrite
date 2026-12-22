@@ -1112,11 +1112,12 @@ fn tab_indents_a_list_item_and_shift_tab_brings_it_back() {
 }
 
 #[test]
-fn tab_on_a_caret_outside_a_list_types_the_indent() {
+fn tab_on_a_caret_outside_a_list_indents_its_line() {
     let mut s = session("ab");
     s.run("caret.left", &json!({})).unwrap();
     s.run("edit.indent", &json!({})).unwrap();
-    assert_eq!(s.tab.doc.plain_text(), "a\tb");
+    assert_eq!(s.tab.doc.plain_text(), "\tab");
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 2), "the caret stays on its letter");
 }
 
 #[test]
@@ -1154,7 +1155,7 @@ fn delete_line_at_the_end_goes_up_and_the_only_line_empties() {
     let mut s = session("first\nlast");
     s.run("edit.deleteLine", &json!({})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "first");
-    assert_eq!(s.tab.sel.focus, Pos::new(0, 4));
+    assert_eq!(s.tab.sel.focus, Pos::new(0, 5));
     s.run("edit.deleteLine", &json!({})).unwrap();
     assert_eq!(s.tab.doc.plain_text(), "");
     assert_eq!(s.tab.sel.focus, Pos::new(0, 0));
@@ -1215,12 +1216,12 @@ fn an_empty_callout_leaves_the_caret_ready_to_write() {
 }
 
 #[test]
-fn a_math_block_sits_on_its_own_lines_and_holds_the_selection() {
-    let mut s = session("before after");
-    s.run("select.text", &json!({"text": " "})).unwrap();
+fn a_math_block_sits_on_its_own_lines_and_holds_the_selections_lines() {
+    let mut s = session("above\nx = 1\nbelow");
+    s.run("select.text", &json!({"text": "= 1"})).unwrap();
     s.run("format.insertMath", &json!({})).unwrap();
-    assert_eq!(s.tab.doc.plain_text(), "before\n$$\n \n$$\nafter");
-    assert_eq!(s.tab.sel.focus, Pos::new(2, 1));
+    assert_eq!(s.tab.doc.plain_text(), "above\n$$\nx = 1\n$$\nbelow");
+    assert_eq!(s.selected_text(), "= 1");
     let mut s = session("");
     s.run("format.insertMath", &json!({})).unwrap();
     s.run("text.insert", &json!({"text": "x^2"})).unwrap();
@@ -1394,13 +1395,13 @@ fn no_markdown_pairing_in_a_code_block_but_brackets_still() {
 
 #[test]
 fn indent_follows_its_settings() {
-    let mut s = session("- a");
+    let mut s = session("- a\n- b");
     s.run("editor.setIndentTabs", &json!({"value": false})).unwrap();
     s.run("editor.setIndentWidth", &json!({"width": 2})).unwrap();
     s.run("edit.indent", &json!({})).unwrap();
-    assert_eq!(s.tab.doc.plain_text(), "  - a");
+    assert_eq!(s.tab.doc.plain_text(), "- a\n  - b");
     s.run("edit.unindent", &json!({})).unwrap();
-    assert_eq!(s.tab.doc.plain_text(), "- a");
+    assert_eq!(s.tab.doc.plain_text(), "- a\n- b");
     assert!(s.run("editor.setIndentWidth", &json!({"width": 0})).is_err());
     assert!(s.run("editor.setIndentWidth", &json!({"width": 99})).is_err());
 }

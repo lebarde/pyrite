@@ -7,7 +7,8 @@ use pyrite_engine::model::{Document, Pos};
 use pyrite_engine::render::Mode;
 use pyrite_engine::render::footnote::Footnotes;
 
-use super::layout::{Icon, IconRole, Line};
+use super::layout::{Icon, Line};
+use super::pieces::IconRole;
 
 /// A clickable thing under the pointer.
 pub(super) enum Target {

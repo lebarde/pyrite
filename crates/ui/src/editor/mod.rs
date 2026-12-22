@@ -11,7 +11,11 @@ mod heights;
 mod hit;
 mod layout;
 mod paint;
+mod pieces;
+#[cfg(test)]
+mod probe;
 mod resize;
+mod run;
 mod spelling;
 mod structure;
 mod touch;
@@ -37,6 +41,8 @@ use heights::Heights;
 use hit::{Target, hit_lines, icon_rect, target_at};
 use layout::{Cached, Columns, Kind, Line, Measured};
 use paint::{paint_checkbox, paint_embed, paint_math, paint_selection};
+use pieces::Showing;
+use run::Room;
 use structure::Structure;
 
 /// Where the view goes on a click: a footnote's reference and its gathered definition lead
@@ -174,6 +180,13 @@ pub struct View<'a> {
     /// A click on a link follows it, and one on a callout's title folds it, though the tab isn't
     /// the active one.
     pub links: bool,
+}
+
+impl View<'_> {
+    /// How it is shown: a preview in Reading view, whatever the note's own.
+    fn mode(&self, s: &Session) -> Mode {
+        if self.preview { Mode::Reading } else { s.appearance.mode }
+    }
 }
 
 /// What a drawn fence shows.
@@ -503,7 +516,7 @@ impl Editor {
     /// (`Editor::paint`, `Editor::caret`), and the mouse (`Editor::mouse`).
     pub fn show_view(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, view: View<'_>) -> Option<Action> {
         let editor_style = look.style(&[EDITOR]);
-        let mode = if view.preview { Mode::Reading } else { s.appearance.mode };
+        let mode = view.mode(s);
         self.laid_out = 0;
         for c in self.cache.values_mut() {
             c.used = false;
@@ -879,7 +892,7 @@ impl Editor {
         run: usize,
         entry: structure::Entry,
     ) -> Option<(f32, f32)> {
-        if !s.options.strict_line_breaks || s.appearance.mode != Mode::Reading || entry.at_end {
+        if !s.options.strict_line_breaks || view.mode(s) != Mode::Reading || entry.at_end {
             return None;
         }
         let prev = lines.last().filter(|l| l.run == run && l.block.checked_add(1) == Some(entry.block))?;
@@ -930,7 +943,7 @@ impl Editor {
         y: &mut f32,
     ) -> Option<Placed> {
         let (doc, sel, live) = (view.doc, view.sel, view.active);
-        let mode = s.appearance.mode;
+        let mode = view.mode(s);
         let (sel_a, sel_b) = sel.ordered();
         let i = entry.block;
         let block = doc.blocks.get(i)?;
@@ -995,7 +1008,8 @@ impl Editor {
             _ if mode == Mode::Reading => pyrite_engine::model::line::direction(&block.text).unwrap_or(Direction::Ltr),
             _ => self.ways.of(doc, i),
         };
-        let l = self.layout(ui, look, block, kind, tex, mode, active, reveal, lead, wrap, cols, st.notes.as_ref(), dir);
+        let line = Showing { block, kind, tex, mode, active, reveal, notes: st.notes.as_ref() };
+        let l = self.layout(ui, look, block, &line, &Room { lead, wrap, cols, dir });
         let ls = &l.style;
         // A line the theme hides (`display: none`) still shows while it holds the caret or the
         // selection: what is being edited never disappears.

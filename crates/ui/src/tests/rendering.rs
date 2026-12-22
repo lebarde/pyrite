@@ -563,3 +563,23 @@ fn a_presentation_turns_its_pages_and_ends() {
     h.run();
     assert_eq!(slide(&h), None);
 }
+
+/// What shows a note without being its editor (a presentation, a page preview, the chat) is in
+/// Reading view, whatever the note's own view: in Source mode, their Markdown showed raw.
+#[test]
+fn a_presentation_shows_no_syntax_in_source_mode() {
+    let doc = pyrite_engine::model::Document::from_text("some **bold** text").unwrap();
+    for mode in ["source", "livePreview", "reading"] {
+        let mut h = harness(Session::new(doc.clone()));
+        h.state_mut().run("workspace.setViewMode", json!({"mode": mode}));
+        h.state_mut().run("slides.start", json!({}));
+        h.run_steps(3);
+        let texts: Vec<String> = super::transition::shapes(&h)
+            .iter()
+            .filter_map(|s| if let egui::Shape::Text(t) = s { Some(t.galley.text().to_string()) } else { None })
+            .filter(|t| t.contains("bold"))
+            .collect();
+        // (The note itself may show under the slide.)
+        assert_eq!(texts.last().map(String::as_str), Some("some bold text"), "{mode}");
+    }
+}

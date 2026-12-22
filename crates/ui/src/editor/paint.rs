@@ -11,7 +11,8 @@ use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::{Display, Mode, code};
 use pyrite_engine::style::Node;
 
-use super::layout::{Bullet, Checkbox, Kind, Line, Painted, Piece, pieces};
+use super::layout::{Bullet, Checkbox, Kind, Line, Painted};
+use super::pieces::{Piece, Showing};
 use crate::look::{Look, color, paint_box};
 
 /// A formula's look: its layout, its font size in points, its colour and its errors' colour.
@@ -262,12 +263,12 @@ pub fn markdown_job(look: &mut Look, text: &str, wrap: f32, scale: f32) -> Layou
             first: false,
             last: false,
         });
-        let (pieces, line_style, _, rl) = pieces(look, block, kind, "", Mode::Reading, false, None, None);
-        let done = rl.elem.classes.contains(&"done");
+        let line = Showing::away(block, kind, Mode::Reading).dressed(look);
+        let done = line.rendered.elem.classes.contains(&"done");
         if i > 0 {
-            job.append("\n", 0.0, scaled(look.text_format(&line_style), scale));
+            job.append("\n", 0.0, scaled(look.text_format(&line.style), scale));
         }
-        for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
+        for p in line.pieces.iter().filter(|p| p.display != Display::Hidden) {
             job.append(glyph_text(p, done), 0.0, scaled(p.format.clone(), scale));
         }
     }
@@ -306,9 +307,9 @@ pub fn snippet_job(look: &mut Look, text: &str, size: f32, hits: &[(usize, usize
         job.append(text, 0.0, f);
         return job;
     };
-    let (pieces, _, _, rl) = pieces(look, &block, Kind::Line, "", Mode::Reading, false, None, None);
-    let done = rl.elem.classes.contains(&"done");
-    for p in pieces.iter().filter(|p| p.display != Display::Hidden) {
+    let line = Showing::away(&block, Kind::Line, Mode::Reading).dressed(look);
+    let done = line.rendered.elem.classes.contains(&"done");
+    for p in line.pieces.iter().filter(|p| p.display != Display::Hidden) {
         let mut f = p.format.clone();
         f.font_id.size = size;
         f.line_height = None;

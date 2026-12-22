@@ -11,7 +11,7 @@ use egui_kittest::kittest::Queryable;
 use serde_json::json;
 
 use crate::App;
-use crate::tests_sheet::{PHONE, phone, rect_of, tap, vault};
+use crate::tests::sheet::{PHONE, phone, rect_of, tap, vault};
 
 /// The soft keyboard's height in points, in a test (a phone's keyboard in portrait is about this).
 const KEYBOARD: f32 = 300.0;

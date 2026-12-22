@@ -13,7 +13,7 @@ This page is a work order. It is written for a coding agent that did not take pa
 3. The code, in this order (about 2,700 lines):
    - `crates/terminal/src/lib.rs` (the `Terminal` type: `spawn`, `offline`, `feed`, `set_wake`, the `Shared` state and its `wake()`), then `input.rs`, `screen.rs`, `shell.rs`, `tests.rs`;
    - `crates/engine/src/terminal.rs` (the tab: `TerminalTab`, `start`, `attach`, `terminal`) and `crates/engine/src/cmd/terminal.rs` (the commands, the settings section);
-   - `crates/ui/src/terminal.rs` (the widget, keys, mouse, `terminal_keybar`) and `crates/ui/src/tests_terminal.rs` (the kittest tests and the `offline` helper);
+   - `crates/ui/src/terminal.rs` (the widget, keys, mouse, `terminal_keybar`) and `crates/ui/src/tests/terminal.rs` (the kittest tests and the `offline` helper);
    - `crates/ui/src/bench.rs` (the frame benchmarks, for task T1).
 
 ### The branch
@@ -111,7 +111,7 @@ Take them in this order: each one is smaller and safer than the next. Stop at th
 **What to write.** An ignored test `bench_frames_terminal` in `crates/ui/src/bench.rs`, modelled on `bench_frames_chat` (same file):
 
 1. A vault in a temporary folder of one note (as `bench_frames_chat` does), `Window::new(s)`, then `w.run("terminal.open", json!({}))`.
-2. Attach a terminal without a program, as `offline()` in `crates/ui/src/tests_terminal.rs` does: take `w.app.session.tab.terminal.clone()`, then `tab.attach(pyrite_terminal::Terminal::offline(&pyrite_terminal::Options::default(), pyrite_terminal::Size::default()))`, and assert that it returned `true`. Run three frames: the window resizes the terminal to its pane.
+2. Attach a terminal without a program, as `offline()` in `crates/ui/src/tests/terminal.rs` does: take `w.app.session.tab.terminal.clone()`, then `tab.attach(pyrite_terminal::Terminal::offline(&pyrite_terminal::Options::default(), pyrite_terminal::Size::default()))`, and assert that it returned `true`. Run three frames: the window resizes the terminal to its pane.
 3. Build one screen of coloured text, once, before timing: 60 lines, each of some 160 characters, cycling through `\x1b[3Xm` (X from 1 to 7), bold `\x1b[1m` every third word, a truecolor run `\x1b[38;2;R;G;Bm` every line, `\x1b[0m` at the end of each line, `\r\n` between lines. A comment says what it imitates (`ls --color`, a compiler's output).
 4. Measure and report three rows with `Samples::report(label, FRAME)`:
    - `terminal: idle frame (a full screen)`: 60 frames with nothing new;
@@ -145,7 +145,7 @@ It prints the three rows. Each must be under the 16 ms budget; if one is over, d
 **Tests** (write them first; each fails before the change):
 
 - In `crates/terminal/src/tests.rs` (Unix, real `/bin/sh`, like the tests there): spawn a terminal with a wake that counts its calls in an `Arc<AtomicUsize>`; `set_shown(false)`; make the shell print something (`t.text("echo hidden\r", false)` or as the other tests send input); wait as the other tests wait; assert the count did not move; `set_shown(true)`; assert it moved by exactly one.
-- In `crates/ui/src/tests_terminal.rs`: two tabs, the terminal one in the background (open a terminal, then `workspace.newTab` or open the note); after a frame, the terminal's `shown` state is false (add a `pub fn shown(&self) -> bool` getter to `Terminal` if needed, with a doc comment); switch back to it; after a frame it is true.
+- In `crates/ui/src/tests/terminal.rs`: two tabs, the terminal one in the background (open a terminal, then `workspace.newTab` or open the note); after a frame, the terminal's `shown` state is false (add a `pub fn shown(&self) -> bool` getter to `Terminal` if needed, with a doc comment); switch back to it; after a frame it is true.
 
 **Check.** `cargo test -p pyrite-terminal` and `cargo test -p pyrite-ui terminal`, then by eye with the Xvfb setup: open a terminal, run `while true; do date; sleep 0.1; done`, switch to the note tab, and check with `top -b -n 2 -d 2 -p $(cat $W/app.pid)` that the app's CPU falls to near zero (write both numbers, terminal shown and hidden, in the commit body).
 
@@ -168,7 +168,7 @@ The weekend's agent took the screenshots without reading them. Looked at on 2026
 5. Resize the window while `htop` runs (`xdotool search --name Pyrite windowsize 900 600`): htop must redraw at the new size; `shot htop-resized`.
 6. Move the terminal tab to a window of its own (`workspace.moveToWindow {}` through the channel, or its menu): the terminal must keep running and stay usable there; `shot separate-window`.
 
-**What to fix.** Only what the screenshots show to be broken in the terminal's own code (`crates/ui/src/terminal.rs`, the settings rows in `crates/engine/src/cmd/terminal.rs`, the `--terminal-*` variables in `crates/style/src/default.css` and the built-in themes). Each fix gets a kittest test in `tests_terminal.rs` when one can show it (a row drawn, a colour, a size), and a screenshot after. Anything outside those files, or any fix that would take more than an hour: don't do it, describe it in the report (what you did, what you saw, what you expected, the screenshot's name).
+**What to fix.** Only what the screenshots show to be broken in the terminal's own code (`crates/ui/src/terminal.rs`, the settings rows in `crates/engine/src/cmd/terminal.rs`, the `--terminal-*` variables in `crates/style/src/default.css` and the built-in themes). Each fix gets a kittest test in `tests/terminal.rs` when one can show it (a row drawn, a colour, a size), and a screenshot after. Anything outside those files, or any fix that would take more than an hour: don't do it, describe it in the report (what you did, what you saw, what you expected, the screenshot's name).
 
 **Docs.** terminal.md: items 1 and 2 of « Not done » become what was seen (one line each, with the date), what is still open stays. If nothing needed fixing, the commit holds only the docs. CHANGELOG row only if something was fixed.
 

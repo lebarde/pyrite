@@ -40,7 +40,7 @@ Settings › Assistant holds both; the chat only has shortcuts to them (owner's 
 - A **model** belongs to a connector: `Ollama/gemma4:12b`. The server is asked which it has (`GET address/models`) when the person adds one; a name can be typed too.
 - The **default model** is the one a conversation begins with, if one is ticked. The chat talks with the one chosen in its menu, else the default one, else the only one there is. Of several, it never takes the first: the notes go to its server.
 
-**One code for both.** `Chat::connectors` and `Chat::models` (`engine/src/chat.rs`) are the only lists; `ui/src/models.rs::rows` draws a model's row in the settings and in the chat's menu; both run the same `chat.*` commands. `the_settings_and_the_chats_menu_offer_the_same` (`ui/src/tests_chat.rs`) changes the setup step by step and compares the two at each.
+**One code for both.** `Chat::connectors` and `Chat::models` (`engine/src/chat.rs`) are the only lists; `ui/src/models.rs::rows` draws a model's row in the settings and in the chat's menu; both run the same `chat.*` commands. `the_settings_and_the_chats_menu_offer_the_same` (`ui/src/tests/chat.rs`) changes the setup step by step and compares the two at each.
 
 **A key:**
 

@@ -79,7 +79,7 @@ Done and committed (Terminal 1/4 to 3/4):
   selection, visual bell, the « The program ended » line, the start error), keys, mouse,
   clipboard, OSC 52 copies, focus reporting, resize with the pane, the empty tab's button, the
   close and quit confirmations, terminals in other panes drawn and clickable.
-- Translations in the 52 catalogs; kittest tests (`crates/ui/src/tests_terminal.rs`, real
+- Translations in the 52 catalogs; kittest tests (`crates/ui/src/tests/terminal.rs`, real
   `/bin/sh` on Unix).
 - Seen on Xvfb in the light, dark, Nocturne and Ember themes (demo script printing the 16
   colours, truecolor, bold, underline, `ls --color`): readable in all four after the light

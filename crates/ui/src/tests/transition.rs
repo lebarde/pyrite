@@ -48,7 +48,7 @@ const BUTTONS: &str = "toolbar button { background: #000000; transition: backgro
                        toolbar button:hover { background: #ffffff; }";
 
 /// Every shape painted at the last frame.
-pub(crate) fn shapes(h: &Harness<'_, App>) -> Vec<Shape> {
+pub(super) fn shapes(h: &Harness<'_, App>) -> Vec<Shape> {
     fn flat(s: &Shape, out: &mut Vec<Shape>) {
         match s {
             Shape::Vec(v) => v.iter().for_each(|s| flat(s, out)),
@@ -74,7 +74,7 @@ fn white(h: &Harness<'_, App>) -> u8 {
 }
 
 /// Whether the window waits for something to happen before its next frame.
-pub(crate) fn at_rest(h: &Harness<'_, App>) -> bool {
+pub(super) fn at_rest(h: &Harness<'_, App>) -> bool {
     h.output().viewport_output.values().all(|v| v.repaint_delay > Duration::ZERO)
 }
 
@@ -327,7 +327,7 @@ fn animated(css: &str) -> Harness<'static, App> {
 }
 
 /// The frame at egui's `time`.
-pub(crate) fn frame_at(h: &mut Harness<'_, App>, time: f64) {
+pub(super) fn frame_at(h: &mut Harness<'_, App>, time: f64) {
     h.input_mut().time = Some(time);
     h.step();
 }
@@ -366,7 +366,7 @@ fn an_animation_that_ended_lets_the_window_rest() {
 }
 
 /// The points of the lines drawn in `r`.
-pub(crate) fn lines_in(h: &Harness<'_, App>, r: egui::Rect) -> Vec<egui::Pos2> {
+pub(super) fn lines_in(h: &Harness<'_, App>, r: egui::Rect) -> Vec<egui::Pos2> {
     let inside = |p: &egui::epaint::PathShape| p.points.iter().all(|q| r.expand(1.0).contains(*q));
     let paths = shapes(h).into_iter().filter_map(|s| match s {
         Shape::Path(p) if inside(&p) => Some(p.points),

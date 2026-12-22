@@ -13,7 +13,7 @@ use crate::App;
 use crate::tests::{click, harness};
 
 /// A window on a vault of one note, whose assistant gives these answers.
-pub(crate) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
+pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
     let dir = crate::tests::temp_root().join(format!("pyrite-ui-chat-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
@@ -157,7 +157,7 @@ impl pyrite_harness::Agent for Works {
 /// built-in one turns a star), and says it thinks; the window keeps drawing until it is done.
 #[test]
 fn the_model_at_work_shows_where_it_will_speak() {
-    use crate::tests_transition::{at_rest, frame_at, lines_in};
+    use crate::tests::transition::{at_rest, frame_at, lines_in};
     let (dir, mut h) = window("works", Vec::new());
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(Works)));
     // Another model: a conversation with the engine that works.

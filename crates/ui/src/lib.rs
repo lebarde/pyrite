@@ -1355,24 +1355,6 @@ pub fn stroke(c: Color32) -> Stroke {
 mod bench;
 #[cfg(test)]
 mod tests;
-#[cfg(test)]
-mod tests_chat;
-#[cfg(test)]
-mod tests_dock;
-#[cfg(test)]
-mod tests_explorer;
-#[cfg(test)]
-mod tests_gestures;
-#[cfg(test)]
-mod tests_phone;
-#[cfg(test)]
-mod tests_sheet;
-#[cfg(test)]
-mod tests_tables;
-#[cfg(test)]
-mod tests_terminal;
-#[cfg(test)]
-mod tests_transition;
 
 /// The name of the note's view (`mode`), as the status bar shows it.
 pub(crate) fn mode_label(mode: Mode) -> &'static str {

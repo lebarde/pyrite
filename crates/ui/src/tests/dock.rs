@@ -10,8 +10,8 @@ use pyrite_harness::testing::says;
 use serde_json::json;
 
 use crate::App;
+use crate::tests::chat::window;
 use crate::tests::{click, harness};
-use crate::tests_chat::window;
 
 fn open_commands(h: &mut Harness<'static, App>) {
     h.key_press_modifiers(Modifiers::COMMAND, Key::P);

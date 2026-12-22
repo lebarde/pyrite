@@ -192,17 +192,7 @@ fn row_sensing(
     // closed folder's chevron pointing the other way).
     let rtl = crate::mirror::window();
     let way = if rtl { -1.0 } else { 1.0 };
-    let (start, end) = if rtl {
-        (
-            rect.right() - style.padding.right - style.border_width.right,
-            rect.left() + style.padding.left + style.border_width.left,
-        )
-    } else {
-        (
-            rect.left() + style.padding.left + style.border_width.left,
-            rect.right() - style.padding.right - style.border_width.right,
-        )
-    };
+    let (start, end) = crate::mirror::ends(rect, &style);
     let mut x = start + way * indent;
     if let Some(open) = chevron {
         let c = egui::pos2(x + way * 4.0, rect.center().y);

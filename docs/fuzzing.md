@@ -43,3 +43,7 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
 - 2026-12-15, `yaml` (the two-hour campaign): a value of line breaks only (`"\n"`) was written as an empty `|` block and read back empty; a `-` item or a `key:` with nothing after it, one level past the nesting limit, was read, though its written form (`- null`) was refused. Fixed.
 - 2026-12-15, `markdown` (the two-hour campaign): a note that ends on its frontmatter's closing `---`, without a line break, got one when saved untouched. Fixed.
 - 2026-12-15, `pdf`: `vello_common` 0.3 (hayro's rasterizer) panics in `snap_to_tile_coordinates` on some PDFs (an `unwrap` on an overflow). Pyrite catches it and shows the PDF as unreadable; to report upstream.
+
+## The corpora, to prove a refactoring
+
+The corpora fuzzing leaves in `fuzz/corpus/` go through nearly all the code of each reader. `crates/engine/src/answers.rs` (an ignored test) writes what the engine answers to each of them: run before and after a refactoring, the two folders must be the same ([refactoring.md](refactoring.md), R9).

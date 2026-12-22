@@ -14,19 +14,6 @@ pub struct Palette {
     pub mermaid: pyrite_render::mermaid::Look,
 }
 
-/// The token classes of a highlighted code line.
-const CODE_CLASSES: &[&str] = &[
-    "code-keyword",
-    "code-string",
-    "code-comment",
-    "code-number",
-    "code-literal",
-    "code-type",
-    "code-function",
-    "code-variable",
-    "code-property",
-];
-
 /// A colour over white paper.
 fn on_paper(c: pyrite_style::Rgba) -> Rgb {
     let a = f32::from(c.a) / 255.0;
@@ -41,7 +28,7 @@ impl Palette {
         light.scheme_mode = crate::appearance::SchemeMode::Light;
         light.rebuild();
         let color = |path: &str| light.inspect(path).ok().map(|st| on_paper(st.color));
-        let code = CODE_CLASSES
+        let code = pyrite_render::code::CLASSES
             .iter()
             .filter_map(|c| color(&format!("editor > pre > span.{c}")).map(|rgb| (*c, rgb)))
             .collect();

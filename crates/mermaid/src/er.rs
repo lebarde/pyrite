@@ -55,17 +55,11 @@ fn attribute(st: &str) -> Vec<String> {
 
 pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
     let mut p = Parser { graph: Graph::new(ROOMY_RANK_GAP), ids: HashMap::new(), body: None, line: 1 };
-    let mut header = true;
-    for (n, text) in lines {
-        p.line = *n;
-        if text.is_empty() {
-            continue;
-        }
-        if std::mem::take(&mut header) {
-            continue;
-        }
-        p.statement(text.trim_end_matches(';').trim())?;
+    for (n, text) in super::written::statements(lines) {
+        p.line = n;
+        p.statement(text)?;
     }
+    p.line = super::written::last(lines);
     if let Some(e) = p.body.and_then(|e| p.graph.nodes.get(e)) {
         return err(p.line, format!("the entity `{}` has no `}}`", e.id));
     }

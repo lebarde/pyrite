@@ -53,9 +53,10 @@ pub struct RigAgent {
 impl RigAgent {
     /// A model at an address that speaks OpenAI's format (SoloLM, Ollama, llama.cpp…), such as
     /// `http://127.0.0.1:11434/v1`. `wake` is called each time something comes, from another
-    /// thread: a window asks for a frame.
-    pub fn open_ai(address: &str, key: &str, model: &str, wake: impl Fn() + Send + Sync + 'static) -> Self {
-        let client = OpenAIConfig::new(key).with_base_url(address).connect(http::Ureq::new());
+    /// thread: a window asks for a frame. Without a key, a word is sent: some servers want one,
+    /// whatever it is.
+    pub fn open_ai(address: &str, key: Option<&str>, model: &str, wake: impl Fn() + Send + Sync + 'static) -> Self {
+        let client = OpenAIConfig::new(key.unwrap_or("none")).with_base_url(address).connect(http::Ureq::new());
         let (name, wake) = (model.to_string(), Arc::new(wake));
         RigAgent { model: client.chat(model).erase(), name, wake, turn: None, events: VecDeque::new() }
     }

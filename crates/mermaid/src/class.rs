@@ -130,17 +130,11 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
         notes: 0,
         line: 1,
     };
-    let mut header = true;
-    for (n, text) in lines {
-        p.line = *n;
-        if text.is_empty() {
-            continue;
-        }
-        if std::mem::take(&mut header) {
-            continue;
-        }
-        p.statement(text.trim_end_matches(';').trim())?;
+    for (n, text) in super::written::statements(lines) {
+        p.line = n;
+        p.statement(text)?;
     }
+    p.line = super::written::last(lines);
     if let Some(c) = p.body.and_then(|c| p.graph.nodes.get(c)) {
         return err(p.line, format!("the class `{}` has no `}}`", c.id));
     }

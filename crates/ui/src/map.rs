@@ -359,7 +359,7 @@ impl MapView {
         for &(i, p) in &seen {
             let st = if hovered == Some(i) { &marker_hover } else { &marker };
             let name = pins.get(i).map_or("", |pin| pin.name);
-            if let Some(r) = place_name(painter, look, st, name, pos2(p.x + PIN + 3.0, p.y), &taken, rect) {
+            if let Some(r) = place_name(painter, look, st, name, pos2(p.x + PIN + 3.0, p.y), false, &taken, rect) {
                 taken.push(r);
             }
         }
@@ -383,7 +383,7 @@ impl MapView {
             }
             let p = self.to_screen(rect, c.label);
             if rect.contains(p)
-                && let Some(r) = place_name_centered(painter, look, sea, name_of(c), p, taken, rect)
+                && let Some(r) = place_name(painter, look, sea, name_of(c), p, true, taken, rect)
             {
                 taken.push(r);
             }
@@ -398,7 +398,7 @@ impl MapView {
             if taken.iter().any(|r| r.intersects(dot)) {
                 continue;
             }
-            if let Some(r) = place_name(painter, look, sea, &t.name, pos2(p.x + 4.0, p.y), taken, rect) {
+            if let Some(r) = place_name(painter, look, sea, &t.name, pos2(p.x + 4.0, p.y), false, taken, rect) {
                 painter.circle_filled(p, 2.0, tint(sea.color, sea));
                 taken.push(r);
                 taken.push(dot);
@@ -522,39 +522,21 @@ fn paint_land(
     Some(Picture { texture, center, zoom, size, colors })
 }
 
-/// Write `name` from `at` (its left middle) unless it would cover a name already written or
-/// leave the map; where it went.
+/// Write `name` at `at` (its left middle, or its middle when `centred`) unless it would cover a
+/// name already written or leave the map; where it went.
 fn place_name(
     painter: &egui::Painter,
     look: &mut Look,
     st: &ComputedStyle,
     name: &str,
     at: Pos2,
+    centred: bool,
     taken: &[Rect],
     room: Rect,
 ) -> Option<Rect> {
     let galley = painter.layout_no_wrap(name.to_string(), look.font(st), tint(st.color, st));
-    let r = Rect::from_min_size(pos2(at.x, at.y - galley.size().y / 2.0), galley.size());
-    if name.is_empty() || !room.contains_rect(r) || taken.iter().any(|t| t.intersects(r)) {
-        return None;
-    }
-    halo(painter, r.min, &galley, look);
-    painter.galley(r.min, galley, tint(st.color, st));
-    Some(r)
-}
-
-/// As [`place_name`], centred on `at`.
-fn place_name_centered(
-    painter: &egui::Painter,
-    look: &mut Look,
-    st: &ComputedStyle,
-    name: &str,
-    at: Pos2,
-    taken: &[Rect],
-    room: Rect,
-) -> Option<Rect> {
-    let galley = painter.layout_no_wrap(name.to_string(), look.font(st), tint(st.color, st));
-    let r = Rect::from_center_size(at, galley.size());
+    let middle = if centred { at } else { pos2(at.x + galley.size().x / 2.0, at.y) };
+    let r = Rect::from_center_size(middle, galley.size());
     if name.is_empty() || !room.contains_rect(r) || taken.iter().any(|t| t.intersects(r)) {
         return None;
     }

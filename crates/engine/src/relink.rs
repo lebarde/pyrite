@@ -157,23 +157,7 @@ fn markdown_path(s: &Session, source: &VaultPath, target: &VaultPath, l: &MdLink
 
 /// `text` with its Markdown links' paths rewritten; `None` if nothing changed.
 fn rewrite_markdown(text: &str, new_path: impl Fn(&str) -> Option<String>) -> (Option<String>, usize) {
-    let mut out = String::with_capacity(text.len());
-    let mut at = 0usize;
-    let mut count = 0usize;
-    for l in pyrite_formats::markdown_link_spans(text) {
-        let Some(old) = text.get(l.range.clone()) else { continue };
-        let Some(new) = new_path(old).filter(|n| n != old) else { continue };
-        let Some(before) = text.get(at..l.range.start) else { continue };
-        out.push_str(before);
-        out.push_str(&new);
-        at = l.range.end;
-        count = count.saturating_add(1);
-    }
-    if count == 0 {
-        return (None, 0);
-    }
-    out.push_str(text.get(at..).unwrap_or(""));
-    (Some(out), count)
+    replaced(text, pyrite_formats::markdown_link_spans(text).into_iter().map(|l| l.range), new_path)
 }
 
 /// Where a note is after `from` moved to `to` (vault paths).
@@ -195,16 +179,26 @@ fn target_for(s: &Session, note: &VaultPath, as_path: bool) -> String {
 
 /// `text` with the targets of `links` rewritten; `None` if nothing changed.
 pub fn rewrite(text: &str, new_target: impl Fn(&str) -> Option<String>) -> (Option<String>, usize) {
+    replaced(text, pyrite_formats::wikilink_spans(text).into_iter().map(|(range, _)| range), new_target)
+}
+
+/// `text` with what is at `spans` replaced where `new` gives something else, and how many were;
+/// `None` if none was.
+fn replaced(
+    text: &str,
+    spans: impl Iterator<Item = std::ops::Range<usize>>,
+    new: impl Fn(&str) -> Option<String>,
+) -> (Option<String>, usize) {
     let mut out = String::with_capacity(text.len());
     let mut at = 0usize;
     let mut count = 0usize;
-    for (range, _) in pyrite_formats::wikilink_spans(text) {
-        let Some(old) = text.get(range.clone()) else { continue };
-        let Some(new) = new_target(old).filter(|n| n != old) else { continue };
-        let Some(before) = text.get(at..range.start) else { continue };
+    for span in spans {
+        let Some(old) = text.get(span.clone()) else { continue };
+        let Some(new) = new(old).filter(|n| n != old) else { continue };
+        let Some(before) = text.get(at..span.start) else { continue };
         out.push_str(before);
         out.push_str(&new);
-        at = range.end;
+        at = span.end;
         count = count.saturating_add(1);
     }
     if count == 0 {

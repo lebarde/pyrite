@@ -3,6 +3,8 @@
 
 use std::fmt::Write;
 
+use pyrite_render::mermaid::escape;
+
 use super::forces::Layout;
 use super::timelapse::Timeline;
 use super::{GraphData, GraphNode, NodeKind};
@@ -22,19 +24,28 @@ pub struct GraphLook {
     pub link_width: f32,
 }
 
-/// The classes of a dot in the style tree.
-pub fn node_classes(n: &GraphNode, current: bool) -> &'static [&'static str] {
-    const GROUP: [&str; 6] = ["group-1", "group-2", "group-3", "group-4", "group-5", "group-6"];
-    if current {
-        return &["is-active"];
-    }
+/// The classes of a dot in the style tree, by [`node_look`].
+pub const NODE_CLASSES: [&[&str]; 10] = [
+    &[],
+    &["unresolved"],
+    &["tag"],
+    &["is-active"],
+    &["group-1"],
+    &["group-2"],
+    &["group-3"],
+    &["group-4"],
+    &["group-5"],
+    &["group-6"],
+];
+
+/// Which of [`NODE_CLASSES`] a dot has (`current`: the open note's).
+pub fn node_look(n: &GraphNode, current: bool) -> usize {
     match n.kind {
-        NodeKind::Unresolved => &["unresolved"],
-        NodeKind::Tag => &["tag"],
-        NodeKind::Note => match GROUP.get(usize::from(n.group).wrapping_sub(1)) {
-            Some(g) => std::slice::from_ref(g),
-            None => &[],
-        },
+        _ if current => 3,
+        NodeKind::Unresolved => 1,
+        NodeKind::Tag => 2,
+        NodeKind::Note if n.group > 0 => 3usize.saturating_add(usize::from(n.group)),
+        NodeKind::Note => 0,
     }
 }
 
@@ -45,19 +56,7 @@ pub fn graph_look(theme: &pyrite_style::Theme) -> GraphLook {
     let root = Node::with("app", &scheme);
     let graph = theme.compute(&[root, Node::new("graph")]);
     let link = theme.compute(&[root, Node::new("graph"), Node::new("link")]);
-    let classes: [&[&str]; 10] = [
-        &[],
-        &["unresolved"],
-        &["tag"],
-        &["is-active"],
-        &["group-1"],
-        &["group-2"],
-        &["group-3"],
-        &["group-4"],
-        &["group-5"],
-        &["group-6"],
-    ];
-    let nodes = classes
+    let nodes = NODE_CLASSES
         .iter()
         .map(|c| {
             let s = theme.compute(&[root, Node::new("graph"), Node::with("node", c)]);
@@ -79,17 +78,8 @@ pub fn graph_look(theme: &pyrite_style::Theme) -> GraphLook {
 impl GraphLook {
     /// Fill, ring, ring width and radius of a dot.
     pub fn node(&self, n: &GraphNode, current: bool) -> (pyrite_style::Rgba, pyrite_style::Rgba, f32, f32) {
-        let i = if current {
-            3
-        } else {
-            match n.kind {
-                NodeKind::Unresolved => 1,
-                NodeKind::Tag => 2,
-                NodeKind::Note if n.group > 0 => 3usize.saturating_add(usize::from(n.group)),
-                NodeKind::Note => 0,
-            }
-        };
-        let (fill, ring, width, base) = self.nodes.get(i).or(self.nodes.first()).copied().unwrap_or_default();
+        let (fill, ring, width, base) =
+            self.nodes.get(node_look(n, current)).or(self.nodes.first()).copied().unwrap_or_default();
         let fill = match n.color.filter(|_| !current) {
             Some([r, g, b]) => pyrite_style::Rgba { r, g, b, a: 255 },
             None => fill,
@@ -101,19 +91,6 @@ impl GraphLook {
     pub fn radius(base: f32, degree: u32) -> f32 {
         base * (1.0 + (degree as f32).sqrt() * 0.35).min(4.0)
     }
-}
-
-fn xml_escape(s: &str) -> String {
-    s.chars()
-        .filter(|c| !c.is_control())
-        .map(|c| match c {
-            '&' => "&amp;".to_string(),
-            '<' => "&lt;".to_string(),
-            '>' => "&gt;".to_string(),
-            '"' => "&quot;".to_string(),
-            c => c.to_string(),
-        })
-        .collect()
 }
 
 fn svg_color(c: pyrite_style::Rgba) -> String {
@@ -234,7 +211,7 @@ impl Drawing<'_> {
         let _ = writeln!(
             self.out,
             r#"<g font-family="{}" font-size="{font:.1}" text-anchor="middle" fill="{}" fill-opacity="{:.3}">"#,
-            xml_escape(&look.font_family),
+            escape(&look.font_family),
             svg_color(look.label),
             opacity(look.label)
         );
@@ -254,9 +231,9 @@ impl Drawing<'_> {
                 let (color, alpha) = (svg_color(ring), opacity(ring));
                 let _ = write!(self.out, r#" stroke="{color}" stroke-opacity="{alpha:.3}" stroke-width="{ring_w:.1}""#);
             }
-            let _ = writeln!(self.out, "><title>{}</title></circle>", xml_escape(&n.id));
+            let _ = writeln!(self.out, "><title>{}</title></circle>", escape(&n.id));
             if all_labels || n.degree > 0 || is_current {
-                let label = xml_escape(&n.label);
+                let label = escape(&n.label);
                 let _ = writeln!(self.out, r#"<text x="{x:.1}" y="{:.1}">{label}</text>"#, y + r + font);
             }
             let _ = writeln!(self.out, "</g>");

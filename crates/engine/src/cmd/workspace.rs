@@ -387,6 +387,39 @@ pub(crate) fn leave(s: &mut Session) -> Result<bool, CmdError> {
     Ok(false)
 }
 
+/// The tab for a view of the file at `path` (a canvas, a base, a medium): `Some(i)`, the one
+/// showing it already, shown now; else `None`, the active tab made ready for it: a new one when
+/// asked (or when what this one holds has no file yet), else this one, its note left.
+pub(crate) fn tab_for_view(s: &mut Session, path: &std::path::Path, new_tab: bool) -> Result<Option<usize>, CmdError> {
+    if let Some(i) = s.tab_with(path) {
+        leave(s)?;
+        s.switch_tab(i);
+        return Ok(Some(i));
+    }
+    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
+        if s.tab_count() >= crate::tabs::MAX_TABS {
+            return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
+        }
+        leave(s)?;
+        s.push_tab();
+    } else {
+        leave(s)?;
+        s.tab.doc = pyrite_model::Document::new();
+        s.tab.sel = crate::Selection::default();
+        s.tab.path = None;
+        s.tab.dirty = false;
+        s.tab.history.clear();
+        s.tab.redo.clear();
+        // A new view in this tab, not an edit of its note.
+        s.loaded = true;
+    }
+    s.tab.graph_view = None;
+    s.tab.canvas = None;
+    s.tab.base = None;
+    s.tab.media = None;
+    Ok(None)
+}
+
 fn tabs_json(s: &Session) -> Value {
     json!({"tabs": s.tabs(), "active": s.active_tab(), "panes": s.panes()})
 }

@@ -60,6 +60,7 @@ mod state;
 mod svg;
 mod timeline;
 mod tips;
+mod written;
 mod xychart;
 
 use std::ops::Range;
@@ -76,7 +77,7 @@ pub use pie::Pie;
 pub use quadrant::Quadrant;
 pub use sankey::Sankey;
 pub use sequence::Sequence;
-pub use svg::{Look, Paint, svg};
+pub use svg::{Look, Paint, escape, svg};
 pub use timeline::Timeline;
 pub use xychart::XyChart;
 

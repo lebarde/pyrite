@@ -58,10 +58,10 @@ pub(crate) fn drawer_size(ctx: &egui::Context) -> egui::Vec2 {
 
 /// What the panes asked for while they were drawn.
 #[derive(Default)]
-struct Asks {
-    tab: Option<TabAsk>,
-    empty: Option<&'static str>,
-    graph: Option<graph::GraphAsk>,
+pub(crate) struct Asks {
+    pub(crate) tab: Option<TabAsk>,
+    pub(crate) empty: Option<&'static str>,
+    pub(crate) graph: Option<graph::GraphAsk>,
 }
 
 /// A panel's borders, painted over it once it is placed (egui frames have one stroke for all
@@ -1037,7 +1037,7 @@ impl App {
     }
 
     /// Do what the panes asked for.
-    fn answer(&mut self, asks: Asks) {
+    pub(crate) fn answer(&mut self, asks: Asks) {
         if let Some(ask) = asks.tab {
             self.tab_ask(ask);
         }

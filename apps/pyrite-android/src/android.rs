@@ -3,18 +3,13 @@
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
-use pyrite_engine::chat::{Key, Server};
+use pyrite_engine::Session;
+use pyrite_engine::chat::Key;
 use pyrite_engine::model::Document;
-use pyrite_engine::{FileAccess, Session};
 use pyrite_harness_rig::RigAgent;
 use pyrite_ui::App;
 use serde_json::json;
 use winit::platform::android::activity::{AndroidApp, Rect};
-
-/// The vault's folder, in the app's folder of the shared storage.
-const VAULT: &str = "Pyrite";
-/// Its first note, the first time.
-const FIRST_NOTE: &str = "Welcome.md";
 
 /// Start Pyrite in the activity Android hands over.
 pub fn run(android: AndroidApp) {
@@ -57,11 +52,9 @@ pub fn run(android: AndroidApp) {
             app.files_access_granted(crate::java::all_files_access(&activity));
             app.keyboard_for_terminals(crate::java::terminal_keyboard(&activity));
             app.connect = Some(Box::new(|model, ctx| {
-                let ctx = ctx.clone();
-                let Server { address, key } = &model.server;
-                // Without a key, a word: some servers want one, whatever it is.
-                let key = key.as_ref().map_or("none", Key::reveal);
-                Box::new(RigAgent::open_ai(address, key, &model.name, move || ctx.request_repaint()))
+                let (ctx, server) = (ctx.clone(), &model.server);
+                let key = server.key.as_ref().map(Key::reveal);
+                Box::new(RigAgent::open_ai(&server.address, key, &model.name, move || ctx.request_repaint()))
             }));
             app.offered = Some(Box::new(|server, ctx| {
                 let ctx = ctx.clone();
@@ -149,36 +142,12 @@ fn session(android: &AndroidApp, shared: Option<&Path>) -> Session {
     // Translate, and the other apps that act on a selected text: in the text bar.
     session.text_apps = crate::java::text_apps(android);
     if session.run("vault.openLast", &json!({})).is_err() {
-        match shared.map(first_vault) {
-            Some(Ok(vault)) => {
-                // No vault opened before (the first launch): nothing went wrong, the status bar
-                // doesn't say otherwise.
-                session.status.clear();
-                if let Err(e) = session.run("vault.open", &json!({"path": vault})) {
-                    session.status = e.to_string();
-                }
-                if session.tab_is_empty() {
-                    let _ = session.run("file.open", &json!({"path": FIRST_NOTE}));
-                }
-            }
-            Some(Err(e)) => session.status = e,
+        match shared {
+            Some(folder) => session.open_first_vault(folder),
             None => session.status = "Android gave the app no folder to keep notes in".into(),
         }
     }
     session
-}
-
-/// The app's vault (`<shared>/Pyrite`), with a first note when it is new.
-fn first_vault(shared: &Path) -> Result<PathBuf, String> {
-    let vault = shared.join(VAULT);
-    let access = FileAccess::Unrestricted;
-    pyrite_engine::io::ensure_folder(&access, &vault).map_err(|e| e.to_string())?;
-    let note = vault.join(FIRST_NOTE);
-    if !pyrite_engine::io::exists(&access, &note) {
-        let text = pyrite_engine::sample::sample_document().plain_text();
-        pyrite_engine::io::atomic_write(&note, text.as_bytes()).map_err(|e| e.to_string())?;
-    }
-    Ok(vault)
 }
 
 /// The system's language as a tag (`fr-FR`), for the interface's.

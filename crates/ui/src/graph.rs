@@ -150,39 +150,17 @@ struct Styles {
 
 impl Styles {
     fn read(look: &mut Look) -> Self {
-        let classes: [&[&str]; 10] = [
-            &[],
-            &["unresolved"],
-            &["tag"],
-            &["is-active"],
-            &["group-1"],
-            &["group-2"],
-            &["group-3"],
-            &["group-4"],
-            &["group-5"],
-            &["group-6"],
-        ];
         Styles {
             graph: look.style(&[GRAPH]),
             link: look.style(&[GRAPH, Node::new("link")]),
             link_active: look.style(&[GRAPH, Node::with("link", &["is-active"])]),
-            nodes: classes.iter().map(|c| look.style(&[GRAPH, Node::with("node", c)])).collect(),
+            nodes: graph_view::NODE_CLASSES.iter().map(|c| look.style(&[GRAPH, Node::with("node", c)])).collect(),
             hover: look.style(&[GRAPH, Node::new("node").state(State::HOVER)]),
         }
     }
 
     fn node(&self, n: &graph_view::GraphNode, current: bool) -> Option<&Arc<ComputedStyle>> {
-        let i = if current {
-            3
-        } else {
-            match n.kind {
-                NodeKind::Unresolved => 1,
-                NodeKind::Tag => 2,
-                NodeKind::Note if n.group > 0 => 3usize.saturating_add(usize::from(n.group)),
-                NodeKind::Note => 0,
-            }
-        };
-        self.nodes.get(i).or(self.nodes.first())
+        self.nodes.get(graph_view::node_look(n, current)).or(self.nodes.first())
     }
 }
 

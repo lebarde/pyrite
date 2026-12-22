@@ -690,7 +690,12 @@ pub fn number_or_length(v: &str, ctx: Ctx) -> Option<Result<f32, f32>> {
 
 /// 1 to 4 lengths, as CSS: top, right, bottom, left.
 pub fn sides(v: &str, ctx: Ctx) -> Option<[f32; 4]> {
-    let parts: Vec<f32> = split_top(v, ' ').into_iter().map(|p| length(p, ctx)).collect::<Option<Vec<_>>>()?;
+    four(v, |p| length(p, ctx))
+}
+
+/// 1 to 4 values, as CSS: top, right, bottom, left.
+pub(crate) fn four<T: Copy>(v: &str, one: impl Fn(&str) -> Option<T>) -> Option<[T; 4]> {
+    let parts: Vec<T> = split_top(v, ' ').into_iter().map(one).collect::<Option<Vec<_>>>()?;
     match parts.as_slice() {
         [a] => Some([*a, *a, *a, *a]),
         [a, b] => Some([*a, *b, *a, *b]),

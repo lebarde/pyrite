@@ -81,17 +81,7 @@ pub fn item(
     let fg = tint(style.color, &style);
     // The icon at the row's start, the hint at its end: turned in a right-to-left window.
     let rtl = crate::mirror::window();
-    let (start, end) = if rtl {
-        (
-            rect.right() - style.padding.right - style.border_width.right,
-            rect.left() + style.padding.left + style.border_width.left,
-        )
-    } else {
-        (
-            rect.left() + style.padding.left + style.border_width.left,
-            rect.right() - style.padding.right - style.border_width.right,
-        )
-    };
+    let (start, end) = crate::mirror::ends(rect, &style);
     let way = if rtl { -1.0 } else { 1.0 };
     let icon_rect =
         egui::Rect::from_center_size(egui::pos2(start + way * side / 2.0, rect.center().y), vec2(side, side));

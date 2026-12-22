@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-14 · **Change:** minor (R7: show_view back under 150 lines; vim::run and pages_view cut) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-22 · **Change:** R9 (tests by theme, the editor by job, no function over 100 lines but the tables) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -316,6 +316,22 @@ for the choices (blocks shared by `Arc` rather than a rope, an immediate-mode UI
 `execute` tool, the caps on tabs and panes) written where they can be found. `missing_docs`
 turned on crate by crate, the algorithmic code first (`render::math`, `render::mermaid`,
 `style`), from the bottom layer up.
+
+## R9 — The owner's review of 2026-12-22: reliable first, then easy to visit
+
+**Done (2026-12-22)**, one commit each, behaviour unchanged and proved so (below). The owner asked for a more reliable product and for code people can visit; the bugs came first (see `CHANGELOG.md`), then this, then the documentation (R8 goes on from here).
+
+- **The window's tests by theme.** `ui/src/tests.rs` (9,118 lines, in the order they were written) is `ui/src/tests/`, one file per theme (`editor`, `links`, `files`, `narrow`…); `mod.rs` holds what several share.
+- **The editor by job.** `ui/src/editor/mod.rs` (1,890 lines) and `layout.rs` (1,418) are fifteen files: `structure` (what each line is), `place` (where the lines go), `pieces` then `run` (a line styled, then laid out), `paint`, `caret`, `pointer`, `handles`, `around` (the title, the properties, the backlinks at the foot)… The parameters that always went together are values: `Note`, `Showing`, `Room`.
+- **No function over 100 lines but the tables.** The 40 that were, 100 to 145 lines, are cut by step. `clippy::too_many_lines` keeps it so (in `Cargo.toml`): the 15 left are tables, and say so where the lint is allowed.
+- **What was written twice, once**: the tab a view opens in (`workspace::tab_for_view`, three copies), the links rewritten in a note, a diagram's lines, the graph's classes, a phone's first vault, what is turned in a right-to-left window (`mirror::turned`, `mirror::ends`)…
+
+**How a refactoring is proved to change nothing.** Two tools, ignored tests that write files to compare before and after; how to run each is at the top of its file:
+
+- `ui/src/tests/prints.rs`: every shape painted in 469 scenes (a note with everything in the three views, the caret on each of its lines, panels, menus, drags, settings, a PDF, the chat; a desktop's window, a narrow one, a phone's; English and Arabic).
+- `engine/src/answers.rs`: what the readers, the session and the exports answer to 50,000 inputs, the fuzzing corpora ([`fuzzing.md`](fuzzing.md)): formulas, diagrams, PDFs to the byte, bases, searches, Vim's keys.
+
+They found bugs too, by showing what was never the same twice or what should not have been: a window that never rested in Arabic, a base's errors changing order, previews showing raw Markdown in Source mode, a command's form out of place in a right-to-left window. Each was fixed in a commit of its own, with its test.
 
 ## Not debts
 

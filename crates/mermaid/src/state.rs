@@ -91,17 +91,11 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Graph, Error> {
         note: None,
         line: 1,
     };
-    let mut header = true;
-    for (n, text) in lines {
-        p.line = *n;
-        if text.is_empty() {
-            continue;
-        }
-        if std::mem::take(&mut header) {
-            continue;
-        }
-        p.statement(text.trim_end_matches(';').trim())?;
+    for (n, text) in super::written::statements(lines) {
+        p.line = n;
+        p.statement(text)?;
     }
+    p.line = super::written::last(lines);
     if p.note.is_some() {
         return err(p.line, "the note has no `end note`");
     }

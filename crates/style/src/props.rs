@@ -17,7 +17,7 @@ use serde::Serialize;
 
 use crate::animation::{self, Animation};
 use crate::transition::{self, Transition};
-use crate::value::{Ctx, Rgba, angle, length, number, number_or_length, parse_color, sides, split_top};
+use crate::value::{Ctx, Rgba, angle, four, length, number, number_or_length, parse_color, sides, split_top};
 use crate::{ComputedStyle, LineStyle, Sides, VerticalAlign};
 
 /// A property of the subset.
@@ -418,18 +418,6 @@ fn border_line(v: &str, current: Rgba, ctx: Ctx) -> Option<(f32, LineStyle, Rgba
 
 /// `border-width`'s initial value (`medium`); a side without a style draws nothing anyway.
 pub const MEDIUM: f32 = 3.0;
-
-/// 1 to 4 values, as CSS: top, right, bottom, left.
-fn four<T: Copy>(v: &str, one: impl Fn(&str) -> Option<T>) -> Option<[T; 4]> {
-    let parts: Vec<T> = split_top(v, ' ').into_iter().map(one).collect::<Option<Vec<_>>>()?;
-    match parts.as_slice() {
-        [a] => Some([*a, *a, *a, *a]),
-        [a, b] => Some([*a, *b, *a, *b]),
-        [a, b, c] => Some([*a, *b, *c, *b]),
-        [a, b, c, d] => Some([*a, *b, *c, *d]),
-        _ => None,
-    }
-}
 
 /// `text-decoration`'s parts: the lines (`None`: not given), the colour.
 fn decoration(v: &str, lines_only: bool) -> Option<(Option<(bool, bool)>, Option<Rgba>)> {

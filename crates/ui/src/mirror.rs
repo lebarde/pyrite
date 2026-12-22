@@ -34,6 +34,14 @@ pub(crate) fn turned(r: egui::Rect, room: egui::Rect) -> egui::Rect {
     egui::Rect::from_x_y_ranges((across - r.right())..=(across - r.left()), r.y_range())
 }
 
+/// Where a row's text may start and end, inside its box: from its left, or from its right in a
+/// right-to-left window.
+pub(crate) fn ends(row: egui::Rect, style: &pyrite_engine::style::ComputedStyle) -> (f32, f32) {
+    let left = row.left() + style.padding.left + style.border_width.left;
+    let right = row.right() - style.padding.right - style.border_width.right;
+    if window() { (right, left) } else { (left, right) }
+}
+
 /// A panel along the window's start (its left, its right in a right-to-left window), or along
 /// its end.
 pub(crate) fn side(id: &'static str, start: bool) -> egui::Panel {

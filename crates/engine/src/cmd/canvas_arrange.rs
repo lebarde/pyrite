@@ -332,19 +332,7 @@ fn set_options(s: &mut Session, v: CanvasOptions) -> CmdResult {
 
 /// The folder a new canvas goes in, by Settings › Canvas (`""`: the vault's root).
 pub fn new_canvas_folder(s: &Session) -> String {
-    use crate::options::NewNoteLocation;
-    match s.options.canvas_location {
-        NewNoteLocation::Root => String::new(),
-        NewNoteLocation::Folder => s.options.canvas_folder.clone(),
-        NewNoteLocation::Current => s
-            .tab
-            .path
-            .as_deref()
-            .and_then(|p| crate::vault::note_path(s, p))
-            .and_then(|n| n.parent())
-            .map(|f| f.as_str().to_string())
-            .unwrap_or_default(),
-    }
+    crate::cmd::links::folder_at(s, s.options.canvas_location, &s.options.canvas_folder)
 }
 
 /// Which snapping is on (the window's drags use it).

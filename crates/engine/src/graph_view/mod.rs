@@ -15,7 +15,7 @@ mod tests;
 mod timelapse;
 
 pub use forces::{ALPHA_MIN, Forces, Layout};
-pub use svg::{GraphLook, graph_look, node_classes, svg, svg_animated};
+pub use svg::{GraphLook, NODE_CLASSES, graph_look, node_look, svg, svg_animated};
 pub use timelapse::{Timeline, date_from_frontmatter, timeline};
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};

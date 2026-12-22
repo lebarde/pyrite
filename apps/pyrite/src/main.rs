@@ -7,7 +7,7 @@ use std::sync::mpsc::{self, Sender};
 use std::time::Duration;
 
 use pyrite_engine::Session;
-use pyrite_engine::chat::{Key, Server};
+use pyrite_engine::chat::Key;
 use pyrite_engine::model::Document;
 use pyrite_engine::window::{self, WindowState};
 use pyrite_harness_rig::RigAgent;
@@ -210,11 +210,9 @@ fn main() -> ExitCode {
                 app.recorder = Some(Box::new(record::MicIn::default()));
             }
             app.connect = Some(Box::new(|model, ctx| {
-                let ctx = ctx.clone();
-                let Server { address, key } = &model.server;
-                // Without a key, a word: some servers want one, whatever it is.
-                let key = key.as_ref().map_or("none", Key::reveal);
-                Box::new(RigAgent::open_ai(address, key, &model.name, move || ctx.request_repaint()))
+                let (ctx, server) = (ctx.clone(), &model.server);
+                let key = server.key.as_ref().map(Key::reveal);
+                Box::new(RigAgent::open_ai(&server.address, key, &model.name, move || ctx.request_repaint()))
             }));
             app.offered = Some(Box::new(|server, ctx| {
                 let ctx = ctx.clone();

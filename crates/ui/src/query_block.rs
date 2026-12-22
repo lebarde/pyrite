@@ -89,19 +89,14 @@ pub struct Queries {
 }
 
 impl Queries {
-    /// The results of a fence's `source`.
-    pub fn get(&mut self, ui: &egui::Ui, look: &mut Look, s: &Session, source: &str, width: f32) -> Arc<Results> {
-        let mut h = std::collections::hash_map::DefaultHasher::new();
-        source.hash(&mut h);
-        (width.round() as i64).hash(&mut h);
-        (look.theme.version(), look.fonts_key(), s.files_version, s.graph.version()).hash(&mut h);
-        let key = h.finish();
+    /// What was laid out for `key`, else `found` now, in the place of the one unused the longest.
+    fn kept(&mut self, key: u64, found: impl FnOnce() -> Results) -> Arc<Results> {
         self.clock = self.clock.wrapping_add(1);
         if let Some((found, used)) = self.cache.get_mut(&key) {
             *used = self.clock;
             return Arc::clone(found);
         }
-        let found = Arc::new(search(ui, look, s, &query_of(source), width));
+        let found = Arc::new(found());
         if self.cache.len() >= MAX_CACHED
             && let Some(old) = self.cache.iter().min_by_key(|(_, (_, u))| *u).map(|(k, _)| *k)
         {
@@ -109,6 +104,16 @@ impl Queries {
         }
         self.cache.insert(key, (Arc::clone(&found), self.clock));
         found
+    }
+
+    /// The results of a fence's `source`.
+    pub fn get(&mut self, ui: &egui::Ui, look: &mut Look, s: &Session, source: &str, width: f32) -> Arc<Results> {
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        source.hash(&mut h);
+        (width.round() as i64).hash(&mut h);
+        (look.theme.version(), look.fonts_key(), s.files_version, s.graph.version()).hash(&mut h);
+        let key = h.finish();
+        self.kept(key, || search(ui, look, s, &query_of(source), width))
     }
 }
 
@@ -140,19 +145,7 @@ impl Queries {
         (width.round() as i64).hash(&mut h);
         (look.theme.version(), look.fonts_key(), s.files_version, s.graph.version()).hash(&mut h);
         let key = h.finish();
-        self.clock = self.clock.wrapping_add(1);
-        if let Some((found, used)) = self.cache.get_mut(&key) {
-            *used = self.clock;
-            return Arc::clone(found);
-        }
-        let found = Arc::new(base_rows(ui, look, s, source, view, width));
-        if self.cache.len() >= MAX_CACHED
-            && let Some(old) = self.cache.iter().min_by_key(|(_, (_, u))| *u).map(|(k, _)| *k)
-        {
-            self.cache.remove(&old);
-        }
-        self.cache.insert(key, (Arc::clone(&found), self.clock));
-        found
+        self.kept(key, || base_rows(ui, look, s, source, view, width))
     }
 }
 

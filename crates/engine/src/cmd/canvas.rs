@@ -9,7 +9,7 @@ use serde_json::json;
 
 use crate::canvas::{CanvasView, Card, Edge, FAR, SIDES};
 use crate::params::{FilePath, NoParams};
-use crate::{CmdError, CmdResult, CommandSpec, Selection, Session, io, params};
+use crate::{CmdError, CmdResult, CommandSpec, Session, io, params};
 
 params! {
     pub struct NewCanvas {
@@ -285,31 +285,9 @@ pub fn is_canvas(p: &Path) -> bool {
 /// Open a `.canvas` file in the active tab (or a new one): what `file.open` does for one.
 pub fn open_path(s: &mut Session, path: &Path, new_tab: bool) -> CmdResult {
     let view = CanvasView::open(&s.access, path)?;
-    if let Some(i) = s.tab_with(&view.path) {
-        crate::cmd::workspace::leave(s)?;
-        s.switch_tab(i);
+    if let Some(i) = crate::cmd::workspace::tab_for_view(s, &view.path, new_tab)? {
         return Ok(json!({"path": view.path, "tab": i}));
     }
-    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
-        if s.tab_count() >= crate::tabs::MAX_TABS {
-            return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
-        }
-        crate::cmd::workspace::leave(s)?;
-        s.push_tab();
-    } else {
-        crate::cmd::workspace::leave(s)?;
-        s.tab.doc = pyrite_model::Document::new();
-        s.tab.sel = Selection::default();
-        s.tab.path = None;
-        s.tab.dirty = false;
-        s.tab.history.clear();
-        s.tab.redo.clear();
-        // A new view in this tab, not an edit of its note.
-        s.loaded = true;
-    }
-    s.tab.graph_view = None;
-    s.tab.base = None;
-    s.tab.media = None;
     let cards = view.canvas.nodes.len();
     let path = view.path.clone();
     s.tab.canvas = Some(view);

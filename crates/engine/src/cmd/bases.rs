@@ -598,35 +598,13 @@ fn change_base(s: &mut Session, f: impl FnOnce(&mut Base) -> Result<(), CmdError
 pub fn open_path(s: &mut Session, path: &Path, new_tab: bool, view: Option<&str>) -> CmdResult {
     let mut opened = BaseView::open(&s.access, path)?;
     opened.view = opened.base.view_index(view);
-    if let Some(i) = s.tab_with(&opened.path) {
-        crate::cmd::workspace::leave(s)?;
-        s.switch_tab(i);
+    if let Some(i) = crate::cmd::workspace::tab_for_view(s, &opened.path, new_tab)? {
         if let (Some(b), Some(_)) = (s.tab.base.as_mut(), view) {
             b.view = opened.view;
             b.bump();
         }
         return Ok(json!({"path": opened.path, "tab": i}));
     }
-    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
-        if s.tab_count() >= crate::tabs::MAX_TABS {
-            return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
-        }
-        crate::cmd::workspace::leave(s)?;
-        s.push_tab();
-    } else {
-        crate::cmd::workspace::leave(s)?;
-        s.tab.doc = pyrite_model::Document::new();
-        s.tab.sel = Selection::default();
-        s.tab.path = None;
-        s.tab.dirty = false;
-        s.tab.history.clear();
-        s.tab.redo.clear();
-        // A new view in this tab, not an edit of its note.
-        s.loaded = true;
-    }
-    s.tab.graph_view = None;
-    s.tab.canvas = None;
-    s.tab.media = None;
     let path = opened.path.clone();
     let error = opened.error.clone();
     let views: Vec<String> = opened.base.views.iter().map(|v| v.name.clone()).collect();

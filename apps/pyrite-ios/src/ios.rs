@@ -6,20 +6,16 @@ use std::collections::VecDeque;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
-use pyrite_engine::chat::{Key, Server};
+use pyrite_engine::Session;
+use pyrite_engine::chat::Key;
 use pyrite_engine::model::Document;
-use pyrite_engine::{FileAccess, Session};
+use pyrite_engine::sample::{FIRST_NOTE, FIRST_VAULT};
 use pyrite_harness_rig::RigAgent;
 use pyrite_ui::App;
 use serde_json::json;
 
 use crate::keyboard::{self, View};
 use crate::{selftest, share};
-
-/// The vault's folder, in the app's Documents folder.
-const VAULT: &str = "Pyrite";
-/// Its first note, the first time.
-const FIRST_NOTE: &str = "Welcome.md";
 
 /// Start the window (it runs until the app ends: iOS ends a process it no longer needs).
 pub fn run() {
@@ -28,7 +24,7 @@ pub fn run() {
     let session = session(documents.as_deref());
     // The keyboard's height follows UIKit's notifications (the window's content stays above it).
     keyboard::watch();
-    let note = documents.as_ref().map(|d| d.join(VAULT).join(FIRST_NOTE)).unwrap_or_default();
+    let note = documents.as_ref().map(|d| d.join(FIRST_VAULT).join(FIRST_NOTE)).unwrap_or_default();
     let selftest = std::env::var_os("PYRITE_IOS_SELFTEST").map(|_| {
         log::info!("selftest: typing starts {SELFTEST_START} s after the launch");
         SelfTest { steps: script(), wait: 0, note, begun: false, left: false, saved_on_leaving: false }
@@ -48,11 +44,9 @@ pub fn run() {
             // The text typed before leaving is saved only when the app leaves, not by the autosave.
             app.autosave = selftest.is_none();
             app.connect = Some(Box::new(|model, ctx| {
-                let ctx = ctx.clone();
-                let Server { address, key } = &model.server;
-                // Without a key, a word: some servers want one, whatever it is.
-                let key = key.as_ref().map_or("none", Key::reveal);
-                Box::new(RigAgent::open_ai(address, key, &model.name, move || ctx.request_repaint()))
+                let (ctx, server) = (ctx.clone(), &model.server);
+                let key = server.key.as_ref().map(Key::reveal);
+                Box::new(RigAgent::open_ai(&server.address, key, &model.name, move || ctx.request_repaint()))
             }));
             app.offered = Some(Box::new(|server, ctx| {
                 let ctx = ctx.clone();
@@ -91,35 +85,12 @@ fn session(documents: Option<&Path>) -> Session {
     session.remember_spell();
     session.remember_chat();
     if session.run("vault.openLast", &json!({})).is_err() {
-        match documents.map(first_vault) {
-            Some(Ok(vault)) => {
-                // No vault opened before (the first launch): nothing went wrong.
-                session.status.clear();
-                if let Err(e) = session.run("vault.open", &json!({"path": vault})) {
-                    session.status = e.to_string();
-                }
-                if session.tab_is_empty() {
-                    let _ = session.run("file.open", &json!({"path": FIRST_NOTE}));
-                }
-            }
-            Some(Err(e)) => session.status = e,
+        match documents {
+            Some(folder) => session.open_first_vault(folder),
             None => session.status = "iOS gave the app no folder to keep notes in".into(),
         }
     }
     session
-}
-
-/// The app's vault (`<Documents>/Pyrite`), with a first note when it is new.
-fn first_vault(documents: &Path) -> Result<PathBuf, String> {
-    let vault = documents.join(VAULT);
-    let access = FileAccess::Unrestricted;
-    pyrite_engine::io::ensure_folder(&access, &vault).map_err(|e| e.to_string())?;
-    let note = vault.join(FIRST_NOTE);
-    if !pyrite_engine::io::exists(&access, &note) {
-        let text = pyrite_engine::sample::sample_document().plain_text();
-        pyrite_engine::io::atomic_write(&note, text.as_bytes()).map_err(|e| e.to_string())?;
-    }
-    Ok(vault)
 }
 
 /// The GPU the device asks for: wgpu's defaults ask for more inter-stage shader variables (16)

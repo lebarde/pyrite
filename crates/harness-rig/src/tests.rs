@@ -75,7 +75,7 @@ fn a_model_that_cannot_be_reached_is_an_error() {
     // A port nobody listens on: it was free a moment ago.
     let port = TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port();
     for address in [format!("http://127.0.0.1:{port}/v1"), "not an address".into(), String::new()] {
-        let agent = RigAgent::open_ai(&address, "", "test", || {});
+        let agent = RigAgent::open_ai(&address, None, "test", || {});
         let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(agent));
         a.send("go");
         settle(&mut a);
@@ -86,7 +86,7 @@ fn a_model_that_cannot_be_reached_is_an_error() {
 /// The key is in the request, and nowhere else.
 #[test]
 fn the_key_is_never_in_an_error() {
-    let agent = RigAgent::open_ai("http://127.0.0.1:1/v1", "sk-secret", "test", || {});
+    let agent = RigAgent::open_ai("http://127.0.0.1:1/v1", Some("sk-secret"), "test", || {});
     let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(agent));
     a.send("go");
     settle(&mut a);
@@ -119,7 +119,7 @@ fn agent(replies: Vec<Reply>) -> (Box<dyn Agent>, Asked) {
             stream.write_all(answer(n, reply).as_bytes()).unwrap();
         }
     });
-    (Box::new(RigAgent::open_ai(&address, "none", "test", || {})), asked)
+    (Box::new(RigAgent::open_ai(&address, None, "test", || {})), asked)
 }
 
 fn request(stream: &TcpStream) -> Value {

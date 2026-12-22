@@ -608,18 +608,20 @@ fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
 /// The folder new notes go to, relative to the vault (`""`: its root), as the "Default
 /// location for new notes" setting says (`files.setNewNoteLocation`).
 pub fn new_note_folder(s: &Session) -> String {
+    folder_at(s, s.options.new_note_location, &s.options.new_note_folder)
+}
+
+/// The folder a location setting means (`""`: the vault's root): the one it names, or the open
+/// note's.
+pub fn folder_at(s: &Session, location: crate::options::NewNoteLocation, named: &str) -> String {
     use crate::options::NewNoteLocation;
-    match s.options.new_note_location {
+    match location {
         NewNoteLocation::Root => String::new(),
-        NewNoteLocation::Folder => s.options.new_note_folder.clone(),
-        NewNoteLocation::Current => s
-            .tab
-            .path
-            .as_deref()
-            .and_then(|p| crate::vault::note_path(s, p))
-            .and_then(|n| n.parent())
-            .map(|f| f.as_str().to_string())
-            .unwrap_or_default(),
+        NewNoteLocation::Folder => named.to_string(),
+        NewNoteLocation::Current => {
+            let note = s.tab.path.as_deref().and_then(|p| crate::vault::note_path(s, p));
+            note.and_then(|n| n.parent()).map(|f| f.as_str().to_string()).unwrap_or_default()
+        }
     }
 }
 

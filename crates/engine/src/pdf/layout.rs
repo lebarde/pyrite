@@ -318,20 +318,13 @@ pub(super) fn break_lines(fonts: &mut Fonts, p: &Para, width: f32) -> Vec<Placed
     let spans = by_face(fonts, &p.spans);
     for span in &spans {
         let size = span_size(p, span);
-        if span.glyph.is_some() {
-            // A glyph is one word.
-            let w = size * GLYPH_EM;
-            if x + w > width && x > 0.0 {
-                lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
-                x = 0.0;
-            }
-            cur.push((x, span.clone(), w));
-            x += w;
-            continue;
-        }
-        if let Some(m) = &span.math {
-            // A formula is one word.
-            let w = m.width * size * MATH_INLINE;
+        // A glyph or a formula is one word.
+        let whole = if span.glyph.is_some() {
+            Some(size * GLYPH_EM)
+        } else {
+            span.math.as_ref().map(|m| m.width * size * MATH_INLINE)
+        };
+        if let Some(w) = whole {
             if x + w > width && x > 0.0 {
                 lines.push(PlacedLine { pieces: std::mem::take(&mut cur) });
                 x = 0.0;

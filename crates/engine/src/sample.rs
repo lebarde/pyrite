@@ -44,3 +44,68 @@ pub const SANDBOX: &[(&str, &str)] = &[
         "---\nstatus: growing\n---\nNotes grow better linked than filed. This one lives in the folder Ideas, and still links back to [[Start here]].\n",
     ),
 ];
+
+/// The folder of a phone app's own vault, and its first note.
+pub const FIRST_VAULT: &str = "Pyrite";
+pub const FIRST_NOTE: &str = "Welcome.md";
+
+impl crate::Session {
+    /// Open the app's own vault in `folder` (a phone's, where no vault was opened yet), made with
+    /// a first note when it isn't there. What went wrong is in the status bar.
+    pub fn open_first_vault(&mut self, folder: &std::path::Path) {
+        let vault = match first_vault(folder) {
+            Ok(vault) => vault,
+            Err(e) => {
+                self.status = e;
+                return;
+            }
+        };
+        // No vault opened before (the first launch): nothing went wrong, whatever opening the
+        // last one said.
+        self.status.clear();
+        if let Err(e) = self.run("vault.open", &serde_json::json!({"path": vault})) {
+            self.status = e.to_string();
+        }
+        if self.tab_is_empty() {
+            let _ = self.run("file.open", &serde_json::json!({"path": FIRST_NOTE}));
+        }
+    }
+}
+
+fn first_vault(folder: &std::path::Path) -> Result<std::path::PathBuf, String> {
+    let vault = folder.join(FIRST_VAULT);
+    let access = crate::FileAccess::Unrestricted;
+    crate::io::ensure_folder(&access, &vault).map_err(|e| e.to_string())?;
+    let note = vault.join(FIRST_NOTE);
+    if !crate::io::exists(&access, &note) {
+        crate::io::atomic_write(&note, sample_document().plain_text().as_bytes()).map_err(|e| e.to_string())?;
+    }
+    Ok(vault)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A phone's first launch: the vault is made with its note, open; the next one changes
+    /// nothing in it.
+    #[test]
+    fn a_first_vault_is_made_once() {
+        let folder = std::env::temp_dir().join(format!("pyrite-first-vault-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        std::fs::create_dir_all(&folder).unwrap();
+        let note = folder.join(FIRST_VAULT).join(FIRST_NOTE);
+        for text in ["", "mine"] {
+            if !text.is_empty() {
+                std::fs::write(&note, text).unwrap();
+            }
+            let mut s = crate::Session::new(Document::new());
+            s.status = "no vault to open".into();
+            s.open_first_vault(&folder);
+            assert_eq!(s.status, "");
+            assert_eq!(s.tab.path.as_deref(), Some(note.canonicalize().unwrap().as_path()));
+            assert!(text.is_empty() || s.tab.doc.plain_text() == text);
+        }
+        let _ = std::fs::remove_dir_all(&folder);
+    }
+}

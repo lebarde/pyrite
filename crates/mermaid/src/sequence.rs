@@ -146,12 +146,11 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Sequence, Error> {
         line: 1,
         open: Vec::new(),
     };
-    // (The first line written is the diagram's `sequenceDiagram`.)
-    for (n, text) in lines.iter().filter(|(_, t)| !t.trim().is_empty()).skip(1) {
-        p.line = *n;
-        p.read(text.trim().trim_end_matches(';'))?;
+    for (n, text) in super::written::statements(lines) {
+        p.line = n;
+        p.read(text)?;
     }
-    p.line = lines.last().map_or(p.line, |(n, _)| *n);
+    p.line = super::written::last(lines);
     if p.open.iter().any(|b| *b) {
         return Err(Error::new(p.line, "a box (`loop`, `alt`…) has no `end`"));
     }

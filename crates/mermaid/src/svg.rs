@@ -42,7 +42,8 @@ impl Look {
     }
 }
 
-fn escape(s: &str) -> String {
+/// A text as SVG holds it, its control characters left out.
+pub fn escape(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     for c in s.chars().filter(|c| !c.is_control()) {
         match c {

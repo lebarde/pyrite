@@ -319,13 +319,7 @@ impl Transition {
             let (mut property, mut duration, mut easing, mut delay) = (None, None, None, None);
             for part in split_top(item, ' ') {
                 if let Some(seconds) = time(part) {
-                    if duration.is_none() {
-                        duration = Some(as_duration(seconds)?);
-                    } else if delay.is_none() {
-                        delay = Some(as_delay(seconds)?);
-                    } else {
-                        return None;
-                    }
+                    next_time(seconds, &mut duration, &mut delay)?;
                 } else if easing.is_none()
                     && let Some(e) = Easing::parse(part)
                 {
@@ -376,6 +370,19 @@ pub(crate) fn as_duration(seconds: f32) -> Option<f32> {
 /// `seconds` as a delay: [`MAX_SECONDS`] at most, either way.
 pub(crate) fn as_delay(seconds: f32) -> Option<f32> {
     (seconds.abs() <= MAX_SECONDS).then_some(seconds)
+}
+
+/// A time of a transition or an animation: the first is its duration, the second its delay, a
+/// third a mistake.
+pub(crate) fn next_time(seconds: f32, duration: &mut Option<f32>, delay: &mut Option<f32>) -> Option<()> {
+    if duration.is_none() {
+        *duration = Some(as_duration(seconds)?);
+    } else if delay.is_none() {
+        *delay = Some(as_delay(seconds)?);
+    } else {
+        return None;
+    }
+    Some(())
 }
 
 /// What is between the commas of `v`: one item at least, [`MAX_ITEMS`] at most.

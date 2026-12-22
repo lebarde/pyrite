@@ -7,7 +7,7 @@ use serde_json::{Value, json};
 
 use crate::media::{self, MediaKind, MediaView, Zoom};
 use crate::params::NoParams;
-use crate::{Binding, CmdError, CmdResult, CommandSpec, Selection, Session};
+use crate::{Binding, CmdError, CmdResult, CommandSpec, Session};
 
 /// Most pages a search or `media.pdfText` reads.
 pub const MAX_PAGES_READ: usize = 2_000;
@@ -214,34 +214,12 @@ pub fn open_path(s: &mut Session, path: &Path, new_tab: bool, page: Option<usize
     if let Some(p) = page {
         opened.go_to(p.saturating_sub(1));
     }
-    if let Some(i) = s.tab_with(&opened.path) {
-        crate::cmd::workspace::leave(s)?;
-        s.switch_tab(i);
+    if let Some(i) = crate::cmd::workspace::tab_for_view(s, &opened.path, new_tab)? {
         if let (Some(m), Some(_)) = (s.tab.media.as_mut(), page) {
             m.go_to(opened.page);
         }
         return Ok(json!({"path": opened.path, "tab": i}));
     }
-    if new_tab || s.opens_beside() || (s.tab.dirty && s.tab.path.is_none()) {
-        if s.tab_count() >= crate::tabs::MAX_TABS {
-            return Err(CmdError::Failed(format!("at most {} tabs are open at once", crate::tabs::MAX_TABS)));
-        }
-        crate::cmd::workspace::leave(s)?;
-        s.push_tab();
-    } else {
-        crate::cmd::workspace::leave(s)?;
-        s.tab.doc = pyrite_model::Document::new();
-        s.tab.sel = Selection::default();
-        s.tab.path = None;
-        s.tab.dirty = false;
-        s.tab.history.clear();
-        s.tab.redo.clear();
-        // A new view in this tab, not an edit of its note.
-        s.loaded = true;
-    }
-    s.tab.graph_view = None;
-    s.tab.canvas = None;
-    s.tab.base = None;
     let answer = describe(&opened);
     s.tab.media = Some(opened);
     let mut answer = answer;

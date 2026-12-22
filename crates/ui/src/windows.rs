@@ -66,15 +66,7 @@ impl App {
             self.pane_node(ui, &ctx, &layout, &layout.root, &[], false, &mut asks);
         });
         (self.compact, self.title_room, self.drops) = main;
-        if let Some(ask) = asks.tab {
-            self.tab_ask(ask);
-        }
-        if let Some(id) = asks.empty {
-            self.run(id, json!({}));
-        }
-        if let Some(ask) = asks.graph {
-            self.graph_ask(ask);
-        }
+        self.answer(crate::frame::Asks { tab: asks.tab.take(), empty: asks.empty, graph: asks.graph.take() });
         if let Some(i) = asks.focus.and_then(|tab| self.session.tab_index(tab)) {
             self.run("workspace.goToTab", json!({"index": i}));
         }

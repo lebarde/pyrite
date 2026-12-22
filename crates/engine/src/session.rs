@@ -221,8 +221,8 @@ pub struct Session {
     /// The sandbox vault's folder (`sandbox/` in the user's cache folder,
     /// `vault.openSandbox`), when this session keeps one. `None` (the default): none.
     pub sandbox: Option<PathBuf>,
-    /// The commands run lately from the palette, most recent first.
-    pub recent_commands: Vec<String>,
+    /// The commands run from the palette, which it learns from.
+    pub habits: crate::habits::Habits,
     /// Their file (`commands.json` in the user's cache folder), when this session keeps them.
     commands_file: Option<PathBuf>,
     /// The user's language choice's file (`cmd::language`), when the binary keeps it.
@@ -351,7 +351,7 @@ impl Session {
             terminal: crate::desktop::TERMINAL,
             recent_vaults: None,
             sandbox: None,
-            recent_commands: Vec::new(),
+            habits: Default::default(),
             commands_file: None,
             language_file: None,
             language_choice: "auto".into(),
@@ -414,26 +414,24 @@ impl Session {
         self.remote_cache = crate::io::cache_dir().map(|d| d.join(crate::remote::CACHE));
     }
 
-    /// Keep the commands run lately from the palette between sessions (the desktop app does).
+    /// Keep the commands run from the palette between sessions (the desktop app does).
     /// `file`: where (`None`: the user's cache folder).
     pub fn remember_commands(&mut self, file: Option<PathBuf>) {
         self.commands_file = file.or_else(|| crate::io::cache_dir().map(|d| d.join(crate::recent::COMMANDS_FILE)));
         if let Some(f) = &self.commands_file {
-            let known = crate::recent::read_commands(f).into_iter().filter(|id| self.registry.get(id).is_some());
-            self.recent_commands = known.collect();
+            self.habits = crate::recent::read_commands(f);
+            self.habits.keep(|id| self.registry.get(id).is_some());
         }
     }
 
-    /// `id` was run from the palette: it comes first in the list (saved, if this session
-    /// keeps it; the list is only a convenience, so a failed save is just logged).
+    /// `id` was run from the palette, which learns from it (saved, if this session keeps it;
+    /// only a convenience, so a failed save is just logged).
     pub fn command_ran(&mut self, id: &str) {
-        self.recent_commands.retain(|c| c != id);
-        self.recent_commands.insert(0, id.to_string());
-        self.recent_commands.truncate(crate::recent::MAX_COMMANDS);
+        self.habits.ran(id, crate::clock::seconds());
         if let Some(f) = &self.commands_file
-            && let Err(e) = crate::recent::write_commands(f, &self.recent_commands)
+            && let Err(e) = crate::recent::write_commands(f, &self.habits)
         {
-            crate::log::debug(&format!("recent commands not saved: {e}"));
+            crate::log::debug(&format!("the palette's commands not saved: {e}"));
         }
     }
 

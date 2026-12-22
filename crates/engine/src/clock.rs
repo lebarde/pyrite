@@ -93,10 +93,14 @@ pub fn system_now() -> std::time::SystemTime {
     std::time::SystemTime::now()
 }
 
+/// Seconds since 1970 (universal time).
+pub fn seconds() -> u64 {
+    system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
+}
+
 /// Now, on the local wall clock (UTC where the zone is unknown, as on the web).
 pub fn now() -> DateTime {
-    let secs =
-        system_now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(0));
+    let secs = i64::try_from(seconds()).unwrap_or(0);
     DateTime::from_unix(secs.saturating_add(local_offset()))
 }
 

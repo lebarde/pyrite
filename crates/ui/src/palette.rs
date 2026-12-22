@@ -76,6 +76,18 @@ pub(crate) fn moved(base: &Value) -> Option<Option<String>> {
     }
 }
 
+/// The last commands run listed when nothing is typed (the owner's choice, 2026-12-21).
+const RECENT: usize = 5;
+
+/// A command found for what is typed.
+struct Found<'a> {
+    /// A name of it holds what is typed as it is.
+    whole: bool,
+    weight: f64,
+    score: i32,
+    spec: &'a pyrite_engine::CommandSpec,
+}
+
 /// The files of `canvas.addMedia`'s answer.
 pub(crate) fn media_list(r: &Value) -> Vec<String> {
     r.get("media")
@@ -401,40 +413,43 @@ impl App {
         }
     }
 
-    /// The palette's commands for query `q` (lowercase): the best fuzzy match of the label in
-    /// the user's language, the English one or the id first. Nothing typed: the pinned
-    /// commands first, then those last run from the palette, then the others but those made for keys and agents (Move
-    /// Left, Delete Backward, Set Selection…), which a search still finds.
+    /// The palette's commands for `q`. Nothing typed: the pinned ones, the last ones run, then
+    /// the others. Something typed: those that hold it as it is before those that hold its
+    /// letters here and there; in each, those the person runs from here, by how often and how
+    /// lately ([`pyrite_engine::habits`]), then the others by how well they match.
     pub(crate) fn palette_commands(&self, q: &str) -> Vec<&pyrite_engine::CommandSpec> {
-        let mut ranked: Vec<(i32, &pyrite_engine::CommandSpec)> = self
-            .session
-            .registry()
-            .all()
-            .iter()
+        let listed =
             // One way to do one thing: a command reached through another isn't listed.
-            .filter(|spec| spec.palette && crate::menu::offered(&self.session, spec))
+            self.session.registry().all().iter().filter(|spec| spec.palette && crate::menu::offered(&self.session, spec));
+        if q.is_empty() {
+            let (pinned, recent) = (&self.session.appearance.pinned_commands, self.session.habits.recent());
+            let recent = recent.get(..RECENT).unwrap_or(recent);
+            let place = |id: &str| {
+                let first = pinned.iter().chain(recent).position(|p| p == id);
+                first.unwrap_or(usize::MAX)
+            };
+            let mut all: Vec<_> = listed.map(|spec| (place(spec.id), spec)).collect();
+            all.retain(|(place, spec)| *place < usize::MAX || !SEARCHED_ONLY.contains(&spec.location));
+            all.sort_by_key(|(place, _)| *place);
+            return all.into_iter().map(|(_, spec)| spec).collect();
+        }
+        let typed = pyrite_engine::fuzzy::sort_key(q.trim());
+        let now = pyrite_engine::clock::seconds();
+        let mut found: Vec<Found> = listed
             .filter_map(|spec| {
                 // The label in the user's language first, then the English one and the id.
-                let label = pyrite_engine::fuzzy::score(q, tr(spec.label)).map(|m| m.score.saturating_add(10));
-                let english = pyrite_engine::fuzzy::score(q, spec.label).map(|m| m.score.saturating_add(5));
-                label.max(english).max(pyrite_engine::fuzzy::score(q, spec.id).map(|m| m.score)).map(|sc| (sc, spec))
+                let names = [(tr(spec.label), 10), (spec.label, 5), (spec.id, 0)];
+                let score = names
+                    .iter()
+                    .filter_map(|(name, more)| Some(pyrite_engine::fuzzy::score(q, name)?.score.saturating_add(*more)))
+                    .max()?;
+                let whole = names.iter().any(|(name, _)| pyrite_engine::fuzzy::sort_key(name).contains(&typed));
+                let weight = self.session.habits.weight(spec.id, now).unwrap_or(0.0);
+                Some(Found { whole, weight, score, spec })
             })
             .collect();
-        if q.is_empty() {
-            // The pinned commands first (Settings › Command palette), in their order, then the
-            // recent ones.
-            let (pinned, recent) = (&self.session.appearance.pinned_commands, &self.session.recent_commands);
-            let listed = |id: &str| pinned.iter().chain(recent).any(|r| r == id);
-            ranked.retain(|(_, spec)| !SEARCHED_ONLY.contains(&spec.location) || listed(spec.id));
-            let place = |id: &str| match pinned.iter().position(|p| p == id) {
-                Some(p) => (0, p),
-                None => (1, recent.iter().position(|r| r == id).unwrap_or(usize::MAX)),
-            };
-            ranked.sort_by_key(|(_, spec)| place(spec.id));
-        } else {
-            ranked.sort_by_key(|a| std::cmp::Reverse(a.0));
-        }
-        ranked.into_iter().map(|(_, spec)| spec).collect()
+        found.sort_by(|a, b| b.whole.cmp(&a.whole).then(b.weight.total_cmp(&a.weight)).then(b.score.cmp(&a.score)));
+        found.into_iter().map(|f| f.spec).collect()
     }
 
     /// The list: its rows, the keys that move in it, the window, what was chosen. `false` when
@@ -569,9 +584,15 @@ impl App {
                 ..Item::new(spec.icon, Pick::Command(spec.id))
             })
             .collect();
-        if !q.is_empty() {
+        // As many as are read at a glance: typing says which (Settings › General).
+        let mut shown = self.session.options.command_rows;
+        if q.is_empty() {
+            let pinned = self.session.appearance.pinned_commands.len();
+            shown = shown.max(pinned.saturating_add(self.session.habits.recent().len().min(RECENT)));
+        } else {
             items.sort_by_key(|item| !item.enabled);
         }
+        items.truncate(shown);
         items
     }
 
@@ -1075,13 +1096,50 @@ mod tests {
     /// note without a table nor anything to redo.
     #[test]
     fn the_commands_that_can_run_come_first() {
-        let app = crate::App::new(Session::new(Document::new()));
+        let mut app = crate::App::new(Session::new(Document::new()));
+        app.session.options.command_rows = pyrite_engine::options::MAX_COMMAND_ROWS;
         let items = app.palette_rows_of_commands("tab");
         let enabled: Vec<bool> = items.iter().map(|i| i.enabled).collect();
         assert!(enabled.contains(&true) && enabled.contains(&false), "both kinds: {enabled:?}");
         let first_off = enabled.iter().position(|e| !e).unwrap_or(enabled.len());
         assert!(enabled[first_off..].iter().all(|e| !e), "none that can run after a greyed one: {enabled:?}");
         assert!(items.first().is_some_and(|i| i.enabled), "the row chosen at once runs");
+    }
+
+    /// Owner's request (2026-12-21): the palette learns. « term » offers the terminal's settings
+    /// until Open Terminal was run from it; what holds « term » as it is stays before what has
+    /// its letters here and there, however often that ran. As many rows as the setting says, the
+    /// last five commands run when nothing is typed.
+    #[test]
+    fn the_commands_run_come_first_for_what_they_hold() {
+        let mut s = Session::new(Document::new());
+        s.terminal = true;
+        let mut app = crate::App::new(s);
+        let ids = |app: &crate::App, q: &str| -> Vec<&'static str> {
+            let id = |i: &super::Item| if let super::Pick::Command(id) = i.pick { id } else { "" };
+            app.palette_rows_of_commands(q).iter().map(id).collect()
+        };
+        let before = ids(&app, "term");
+        assert_eq!(before.len(), 6);
+        assert_ne!(before.first(), Some(&"terminal.open"));
+        for _ in 0..3 {
+            app.session.command_ran("terminal.open");
+            app.session.command_ran("format.strikethrough");
+        }
+        assert_eq!(ids(&app, "term").first(), Some(&"terminal.open"));
+        // « bold » is in its own command; its letters are in others, one of them just run.
+        let scattered = app.palette_commands("bold").iter().map(|c| c.id).find(|id| !id.contains("old")).unwrap();
+        app.session.command_ran(scattered);
+        assert_eq!(ids(&app, "bold").first(), Some(&"format.bold"));
+
+        for id in ["file.new", "graph.open", "format.bold", "format.italic", "format.code"] {
+            app.session.command_ran(id);
+        }
+        let last = ["format.code", "format.italic", "format.bold", "graph.open", "file.new"];
+        let nothing = ids(&app, "");
+        assert_eq!((nothing.get(..5), nothing.len()), (Some(&last[..]), 6));
+        app.session.options.command_rows = 3;
+        assert_eq!((ids(&app, "").len(), ids(&app, "term").len()), (5, 3));
     }
 
     /// The keys of the commands (Ctrl+Z, Alt+↓…) show at a computer's rows; on a touch screen

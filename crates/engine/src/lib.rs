@@ -73,6 +73,7 @@ mod fsys;
 pub mod fuzzy;
 pub mod graph;
 pub mod graph_view;
+pub mod habits;
 pub mod hints;
 pub mod hotkeys;
 pub mod html_copy;

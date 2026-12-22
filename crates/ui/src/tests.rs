@@ -1944,12 +1944,12 @@ fn the_palette_remembers_recent_commands_between_sessions() {
     let h = harness(s);
     let first: Vec<_> = h.state().palette_commands("").iter().take(1).map(|c| c.id).collect();
     assert_eq!(first, ["format.italic"]);
-    assert_eq!(h.state().session.recent_commands, ["format.italic"]);
+    assert_eq!(h.state().session.habits.recent(), ["format.italic"]);
     // An unreadable file is an empty list, not an error.
     std::fs::write(&file, "not json").unwrap();
     let mut s = Session::new(sample_document());
     s.remember_commands(Some(file));
-    assert!(s.recent_commands.is_empty());
+    assert!(s.habits.recent().is_empty());
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -3,7 +3,7 @@
 //! ([`crate::io::cache_dir`]), in `vaults.json`. A session keeps it only when its binary asks
 //! ([`crate::Session::remember_vaults`]): tests and embedders leave the user's list alone.
 //!
-//! The commands run lately from the palette live beside it, in `commands.json`
+//! The commands run from the palette ([`crate::habits`]) live beside it, in `commands.json`
 //! ([`crate::Session::remember_commands`]), and this device's settings folder for each vault
 //! that has another than `.pyrite`, in `config-folders.json` (Override config folder: the
 //! choice belongs to the device, not to the vault, whose other devices keep theirs).
@@ -12,6 +12,7 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+use crate::habits::Habits;
 use crate::{CmdError, FileAccess, io};
 
 /// The file in the cache folder.
@@ -19,10 +20,8 @@ pub const FILE: &str = "vaults.json";
 /// At most this many vaults are remembered.
 pub const MAX_RECENT: usize = 20;
 const MAX_BYTES: usize = 64 * 1024;
-/// The file of the commands run lately, in the cache folder.
+/// The file of the commands run from the palette, in the cache folder.
 pub const COMMANDS_FILE: &str = "commands.json";
-/// At most this many commands are remembered: those the palette lists first.
-pub const MAX_COMMANDS: usize = 5;
 /// The file of the vaults' settings folders on this device, in the cache folder.
 pub const CONFIG_FOLDERS_FILE: &str = "config-folders.json";
 /// At most this many vaults keep a settings folder of their own.
@@ -74,26 +73,15 @@ pub fn forget(file: &Path, vault: &Path) -> Result<bool, CmdError> {
     Ok(true)
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
-struct Commands {
-    /// Most recent first.
-    commands: Vec<String>,
+/// The commands run from the palette. Only a convenience: a missing or unreadable file is none
+/// (an unreadable one is set aside before it is written again).
+pub fn read_commands(file: &Path) -> Habits {
+    io::read_json::<Habits>(&FileAccess::Unrestricted, file, MAX_BYTES).ok().flatten().unwrap_or_default()
 }
 
-/// The commands remembered, most recent first. Only a convenience: a missing or unreadable
-/// file is an empty list (an unreadable one is set aside before it is written again).
-pub fn read_commands(file: &Path) -> Vec<String> {
-    let read = io::read_json::<Commands>(&FileAccess::Unrestricted, file, MAX_BYTES);
-    let mut list = read.ok().flatten().unwrap_or_default().commands;
-    list.truncate(MAX_COMMANDS);
-    list
-}
-
-/// Save the commands remembered, most recent first.
-pub fn write_commands(file: &Path, commands: &[String]) -> Result<(), CmdError> {
-    let list = Commands { commands: commands.to_vec() };
-    io::write_json::<Commands>(&FileAccess::Unrestricted, file, MAX_BYTES, &list).map(|_| ())
+/// Save the commands run from the palette.
+pub fn write_commands(file: &Path, commands: &Habits) -> Result<(), CmdError> {
+    io::write_json::<Habits>(&FileAccess::Unrestricted, file, MAX_BYTES, commands).map(|_| ())
 }
 
 type ConfigFolders = std::collections::BTreeMap<PathBuf, String>;

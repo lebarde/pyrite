@@ -6,9 +6,7 @@ use super::*;
 /// copied from the menu of a right click on one.
 #[test]
 fn a_notes_pictures_show_full_screen_and_are_copied() {
-    let dir = temp_root().join(format!("pyrite-ui-lightbox-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("lightbox");
     for (name, shade) in [("a.png", 40u8), ("b.png", 200)] {
         image::RgbaImage::from_pixel(8, 6, image::Rgba([shade, shade, shade, 255])).save(dir.join(name)).unwrap();
     }
@@ -298,9 +296,7 @@ impl crate::sound::Player for FakeFilm {
 /// its pictures show there; another click pauses it. Its tab shows the same.
 #[test]
 fn a_video_in_a_note_plays_on_its_screen() {
-    let dir = temp_root().join(format!("pyrite-ui-video-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("video");
     std::fs::write(dir.join("trip.mp4"), b"....ftyp").unwrap();
     std::fs::write(dir.join("Trip.md"), "# Trip\n\n![[trip.mp4]]\n\nafter\n").unwrap();
     let mut s = Session::new(sample_document());
@@ -355,9 +351,7 @@ impl crate::record::Recorder for FakeRecorder {
 /// and the recording is embedded in the note. Without a recorder, the window says so.
 #[test]
 fn a_recording_shows_in_the_status_bar_and_lands_in_the_note() {
-    let dir = temp_root().join(format!("pyrite-ui-record-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("record");
     std::fs::write(dir.join("Memo.md"), "Memo").unwrap();
     let mut s = Session::new(sample_document());
     s.access = pyrite_engine::FileAccess::Unrestricted;
@@ -392,9 +386,7 @@ fn a_recording_shows_in_the_status_bar_and_lands_in_the_note() {
 /// track moves through it; its tab has the same bar. Without a player, the bar says so.
 #[test]
 fn a_sound_in_a_note_plays_from_its_bar() {
-    let dir = temp_root().join(format!("pyrite-ui-sound-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("sound");
     std::fs::write(dir.join("memo.mp3"), b"ID3").unwrap();
     std::fs::write(dir.join("Talk.md"), "# Talk\n\n![[memo.mp3]]\n\nafter\n").unwrap();
     let mut s = Session::new(sample_document());
@@ -463,9 +455,7 @@ fn picture_server(body: Vec<u8>) -> String {
 /// first; Show them loads it (from a server on this machine); the setting's Never keeps it out.
 #[test]
 fn a_picture_from_the_internet_loads_after_the_banner() {
-    let dir = temp_root().join(format!("pyrite-ui-remote-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("remote");
     let mut png = Vec::new();
     image::RgbaImage::from_pixel(40, 20, image::Rgba([10, 120, 200, 255]))
         .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)

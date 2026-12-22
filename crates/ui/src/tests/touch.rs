@@ -10,14 +10,8 @@ fn a_finger_scrolls_the_note_and_a_long_touch_selects_a_word() {
     let long: String = (1..80).map(|i| format!("Paragraph {i} with some words.\n\n")).collect();
     std::fs::write(dir.join("Long.md"), long).unwrap();
     s.run("file.open", &json!({"path": "Long.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     // The last line laid out: further on once the note scrolled (the caret's line, out of
     // view, is laid out too).
@@ -94,14 +88,7 @@ fn on_a_phone(name: &str, text: &str) -> (std::path::PathBuf, Harness<'static, A
     let (dir, mut s) = vault(name);
     std::fs::write(dir.join("Note.md"), text).unwrap();
     s.run("file.open", &json!({"path": "Note.md"})).unwrap();
-    let h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     (dir, h)
 }
 
@@ -263,11 +250,7 @@ fn a_touch_screen_shows_no_shortcuts() {
     h.run();
     assert!(h.query_by_label_contains("Commands").is_some(), "with a keyboard");
     let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
+        frame,
         App::new({
             let mut s = vault("no-keys-touch").1;
             s.run("file.open", &json!({"path": "A.md"})).unwrap();
@@ -296,14 +279,8 @@ fn a_touch_screen_shows_no_shortcuts() {
 fn a_touch_screen_has_targets_for_a_finger() {
     let (dir, mut s) = vault("finger");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let big = |h: &Harness<'_, App>, label: &str, least: f32| {
         let r = h.get_by_label(label).rect();

@@ -11,6 +11,7 @@ use pyrite_engine::Session;
 use serde_json::json;
 
 use crate::App;
+use crate::tests::{frame, fresh_dir};
 
 /// The window of a phone, 412 × 900 points, touched.
 pub(super) const PHONE: (f32, f32) = (412.0, 900.0);
@@ -19,21 +20,12 @@ const FINGER: f32 = 48.0;
 
 /// A phone showing the session's vault and note.
 pub(super) fn phone(s: Session) -> Harness<'static, App> {
-    Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    )
+    Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).build_ui_state(frame, App::new(s).touch_screen())
 }
 
 /// A vault on disk: `A.md`, and `Other.md` (for a second vault, in the list of vaults).
 pub(super) fn vault(name: &str) -> (std::path::PathBuf, Session) {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-sheet-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("sheet-{name}"));
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
     let mut s = Session::new(pyrite_engine::model::Document::new());
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
@@ -202,9 +194,7 @@ fn a_finger_on_the_sheet_does_not_pull_the_note_down() {
 #[test]
 fn the_vault_switcher_is_a_sheet_and_picking_a_vault_opens_it() {
     let (dir, mut s) = vault("switch");
-    let other = crate::tests::temp_root().join(format!("pyrite-ui-sheet-other-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&other);
-    std::fs::create_dir_all(&other).unwrap();
+    let other = fresh_dir("sheet-other");
     std::fs::write(other.join("B.md"), "# B\n").unwrap();
     s.recent_vaults = Some(other.with_extension("json"));
     s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
@@ -299,14 +289,10 @@ fn a_long_note_flung_glides_and_slows_down() {
     let mut s = s;
     s.run("file.open", &json!({"path": "Long.md"})).unwrap();
     // A phone's frames: sixty a second.
-    let mut h = Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).with_step_dt(1.0 / 60.0).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(PHONE.0, PHONE.1))
+        .with_step_dt(1.0 / 60.0)
+        .build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let offset = |h: &Harness<'static, App>| h.state().editor.last_offset.map_or(0.0, |(_, y, _)| y);
     let from = Pos2::new(PHONE.0 / 2.0, PHONE.1 * 0.7);
@@ -366,14 +352,10 @@ fn the_text_stays_under_the_finger_while_the_bars_hide_and_come_back() {
     std::fs::write(dir.join("Long.md"), long).unwrap();
     let mut s = s;
     s.run("file.open", &json!({"path": "Long.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(PHONE.0, PHONE.1)).with_step_dt(1.0 / 60.0).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(PHONE.0, PHONE.1))
+        .with_step_dt(1.0 / 60.0)
+        .build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     assert!(!h.state().bars_hidden);
     let finger = |h: &mut Harness<'static, App>, phase, pos| {

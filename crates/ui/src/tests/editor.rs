@@ -517,9 +517,7 @@ fn the_selection_is_dragged_to_another_line() {
 
 /// A session using a small dictionary of our own, on `text`, the caret at its end.
 fn spelling(name: &str, text: &str) -> (std::path::PathBuf, Harness<'static, App>) {
-    let dir = temp_root().join(format!("pyrite-ui-spell-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("spell-{name}"));
     std::fs::write(dir.join("xx.aff"), "SET UTF-8\nTRY abcdefghijklmnopqrstuvwxyz\n").unwrap();
     std::fs::write(dir.join("xx.dic"), "3\nbonjour\nmonde\nmaison\n").unwrap();
     let mut s = Session::new(pyrite_engine::model::Document::from_text(text).unwrap());

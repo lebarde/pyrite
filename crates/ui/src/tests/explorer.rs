@@ -4,8 +4,7 @@ use super::*;
 
 /// A vault of 80 notes in folders `F0`…`F7`, and `Z/deep/End.md` last.
 fn big_vault(name: &str) -> (std::path::PathBuf, Session) {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-x-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir(&format!("x-{name}"));
     for f in 0..8 {
         std::fs::create_dir_all(dir.join(format!("F{f}"))).unwrap();
         for i in 0..10 {

@@ -220,8 +220,7 @@ fn the_bookmarks_are_searched_from_the_palette() {
 /// text; a click opens one.
 #[test]
 fn the_backlinks_show_at_the_notes_foot() {
-    let dir = temp_root().join(format!("pyrite-ui-foot-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir("foot");
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     std::fs::write(dir.join("Target.md"), "the target").unwrap();
     std::fs::write(dir.join("sub/Source.md"), "see [[Target]]").unwrap();
@@ -321,9 +320,7 @@ fn find_in_file_searches_the_note_in_the_pane_and_enter_goes_to_the_match() {
 /// A canvas showing the note is among its backlinks, by its name; a click opens the board.
 #[test]
 fn a_canvas_is_among_the_backlinks() {
-    let dir = temp_root().join(format!("pyrite-ui-canvas-backlinks-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("canvas-backlinks");
     std::fs::write(dir.join("Target.md"), "the target").unwrap();
     let card = r#"{"id": "f1", "type": "file", "file": "Target.md", "x": 0, "y": 0, "width": 100, "height": 60}"#;
     std::fs::write(dir.join("Board.canvas"), format!(r#"{{"nodes": [{card}], "edges": []}}"#)).unwrap();

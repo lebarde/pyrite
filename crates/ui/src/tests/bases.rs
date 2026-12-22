@@ -57,9 +57,7 @@ fn a_base_is_edited_from_the_keyboard_and_drawn_in_each_layout() {
 /// pin opens its note; the zoom buttons zoom.
 #[test]
 fn a_base_shows_its_notes_on_a_map_and_a_pin_opens_its_note() {
-    let dir = temp_root().join(format!("pyrite-ui-map-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("map");
     for (n, c) in [("Paris", "48.85, 2.35"), ("Tokyo", "35.68, 139.69"), ("Nowhere", "")] {
         let front = if c.is_empty() { String::new() } else { format!("---\ncoordinates: [{c}]\n---\n") };
         std::fs::write(dir.join(format!("{n}.md")), format!("{front}# {n}\n")).unwrap();

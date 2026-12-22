@@ -524,14 +524,8 @@ fn an_edited_formula_is_previewed_under_its_source() {
 fn the_line_numbers_take_a_margin_and_the_readable_width_lets_go() {
     let doc = pyrite_engine::model::Document::from_text("first\nsecond").unwrap();
     // Wide enough that the readable width is narrower than the pane.
-    let mut h = Harness::builder().with_size(egui::vec2(1800.0, 600.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(Session::new(doc)),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(1800.0, 600.0)).build_ui_state(frame, App::new(Session::new(doc)));
     h.run();
     let bare = h.state().editor.lines.first().map(|l| l.origin.x).unwrap();
     h.state_mut().run("editor.setLineNumbers", json!({"value": true}));

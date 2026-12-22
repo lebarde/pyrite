@@ -9,18 +9,16 @@ use pyrite_engine::Session;
 use serde_json::json;
 
 use crate::App;
+use crate::tests::{frame, fresh_dir};
 
 /// A window of 900 by 600 points whose frames are 1/60 s apart (a double click's two clicks
 /// are close in time).
 fn harness(s: Session) -> Harness<'static, App> {
-    Harness::builder().with_size(egui::vec2(900.0, 600.0)).with_step_dt(1.0 / 60.0).with_max_steps(240).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    )
+    Harness::builder()
+        .with_size(egui::vec2(900.0, 600.0))
+        .with_step_dt(1.0 / 60.0)
+        .with_max_steps(240)
+        .build_ui_state(frame, App::new(s))
 }
 
 /// Press and release the main button at `pos`, `times` in a row, a frame apart.
@@ -42,9 +40,7 @@ const CTRL_SHIFT: Modifiers = Modifiers { shift: true, ..CTRL };
 
 /// A vault of one note.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-terminal-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("terminal-{name}"));
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
     let mut s = Session::new(pyrite_engine::model::Document::new());
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
@@ -55,14 +51,11 @@ fn vault(name: &str) -> (std::path::PathBuf, Session) {
 /// system lists its keyboards for the user to pick one (Android's).
 fn phone(mut s: Session) -> Harness<'static, App> {
     s.keyboard_chooser = true;
-    Harness::builder().with_size(egui::vec2(412.0, 915.0)).with_step_dt(1.0 / 60.0).with_max_steps(240).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    )
+    Harness::builder()
+        .with_size(egui::vec2(412.0, 915.0))
+        .with_step_dt(1.0 / 60.0)
+        .with_max_steps(240)
+        .build_ui_state(frame, App::new(s).touch_screen())
 }
 
 /// A window whose active tab is a terminal without a program: the test writes its screen.
@@ -432,14 +425,7 @@ mod shell {
             .with_size(egui::vec2(900.0, 600.0))
             .with_step_dt(1.0 / 60.0)
             .with_max_steps(240)
-            .build_ui_state(
-                |ui, app: &mut App| {
-                    let ctx = ui.ctx().clone();
-                    app.logic(&ctx);
-                    app.ui(ui);
-                },
-                App::new(s).touch_screen(),
-            );
+            .build_ui_state(frame, App::new(s).touch_screen());
         h.run();
         let note = |h: &Harness<'static, App>| h.state().editor.lines.first().map(|l| l.screen_rect().center());
         let at = note(&h).expect("laid out");

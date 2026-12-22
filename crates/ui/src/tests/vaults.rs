@@ -110,8 +110,7 @@ fn the_vault_picker_offers_the_recent_vaults() {
 /// the screen.
 #[test]
 fn on_a_phone_the_vault_picker_fits_a_long_path() {
-    let base = temp_root().join(format!("pyrite-ui-long-path-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&base);
+    let base = fresh_dir("long-path");
     let dir = base.join("d".repeat(60)).join("e".repeat(60)).join("f".repeat(60)).join("Coffre");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), "# A\n").unwrap();
@@ -121,14 +120,8 @@ fn on_a_phone_the_vault_picker_fits_a_long_path() {
     s.recent_vaults = Some(list);
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.vault_root = None;
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.state_mut().browse(None);
     h.run();
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(412.0, 900.0));
@@ -145,8 +138,7 @@ fn on_a_phone_the_vault_picker_fits_a_long_path() {
 /// and « Remove from list » lie side by side, not stacked as on a phone.
 #[test]
 fn on_a_wide_window_a_recent_vault_is_one_row() {
-    let base = temp_root().join(format!("pyrite-ui-wide-row-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&base);
+    let base = fresh_dir("wide-row");
     let dir = base.join("Coffre");
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("A.md"), "# A\n").unwrap();
@@ -154,14 +146,7 @@ fn on_a_wide_window_a_recent_vault_is_one_row() {
     s.recent_vaults = Some(base.join("recent.json"));
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
     s.vault_root = None;
-    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    );
+    let mut h = Harness::builder().with_size(egui::vec2(1200.0, 800.0)).build_ui_state(frame, App::new(s));
     h.state_mut().browse(None);
     h.run();
     let name = h.get_by_label("Coffre").rect();
@@ -180,8 +165,7 @@ fn on_a_wide_window_a_recent_vault_is_one_row() {
 #[test]
 fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
     use std::os::unix::fs::PermissionsExt;
-    let dir = temp_root().join(format!("pyrite-ui-access-tabs-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir("access-tabs");
     std::fs::create_dir_all(dir.join(".pyrite")).unwrap();
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
     let file = dir.join(".pyrite/workspace.json");
@@ -197,14 +181,9 @@ fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
     let mut s = Session::new(pyrite_engine::model::Document::new());
     s.remember_workspace();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(400.0, 800.0))
+        .build_ui_state(frame, App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]));
     h.state_mut().files_access_granted(false);
     h.run();
     assert!(h.state().session.tab_is_empty());
@@ -222,14 +201,9 @@ fn the_access_to_all_files_given_brings_the_vaults_tabs_back() {
 #[test]
 fn a_vault_outside_the_apps_folders_asks_for_access_to_all_files() {
     let (dir, s) = vault("files-access");
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(400.0, 800.0))
+        .build_ui_state(frame, App::new(s).touch_screen().own_folders(vec![temp_root().join("pyrite-app-own")]));
     h.run();
     assert!(h.query_by_label("Access to your files").is_none(), "not told yet");
     h.state_mut().files_access_granted(false);
@@ -245,14 +219,9 @@ fn a_vault_outside_the_apps_folders_asks_for_access_to_all_files() {
 
     // The app's own vault.
     let (dir2, s) = vault("files-access-own");
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen().own_folders(vec![dir2.clone()]),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(400.0, 800.0))
+        .build_ui_state(frame, App::new(s).touch_screen().own_folders(vec![dir2.clone()]));
     h.state_mut().files_access_granted(false);
     h.run();
     assert!(h.query_by_label("Access to your files").is_none());
@@ -298,11 +267,7 @@ fn a_phones_new_vault_goes_in_its_device_or_app_storage() {
     let (device, own) = (dir.join("Documents"), dir.join("own"));
     std::fs::create_dir_all(&own).unwrap();
     let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
+        frame,
         App::new(s)
             .touch_screen()
             .own_folders(vec![own.clone(), dir.clone()])

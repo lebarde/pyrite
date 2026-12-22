@@ -8,14 +8,8 @@ use super::*;
 #[test]
 fn on_a_phone_new_note_from_the_drawer_closes_it() {
     let (dir, s) = vault("new-note-phone");
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
     h.run();
@@ -35,14 +29,8 @@ fn on_a_phone_new_note_from_the_drawer_closes_it() {
 fn on_a_phone_the_graph_settings_fit_the_window() {
     let (dir, mut s) = vault("graph-phone");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(frame, App::new(s).touch_screen());
     pyrite_i18n::set_language(pyrite_i18n::Lang::Fr);
     h.run();
     h.state_mut().run("graph.openLocal", json!({}));
@@ -100,14 +88,7 @@ fn a_drawer_closes_from_outside_and_one_shows_at_a_time() {
     assert_eq!(drawer.width(), 400.0);
     let (dir2, s) = vault("drawers-sideways");
     // Turned sideways, at most 400 points, the note beside it.
-    let mut h = Harness::builder().with_size(egui::vec2(580.0, 400.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    );
+    let mut h = Harness::builder().with_size(egui::vec2(580.0, 400.0)).build_ui_state(frame, App::new(s));
     h.run();
     h.get_by_label("Toggle Left Sidebar").click();
     h.run();
@@ -205,14 +186,8 @@ fn a_swipe_opens_and_closes_the_side_panels() {
 fn a_swipe_on_the_toolbar_opens_no_drawer() {
     let (dir, mut s) = vault("swipe-toolbar");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let sides = |h: &Harness<'_, App>| {
         let w = h.state().session.workspace;
@@ -259,14 +234,8 @@ fn the_back_button_closes_then_goes_back_then_leaves() {
     let (dir, mut s) = vault("back");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     s.run("file.open", &json!({"path": "sub/B.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let shows =
         |h: &Harness<'_, App>, name: &str| h.state().session.tab.path.as_ref().is_some_and(|p| p.ends_with(name));
@@ -324,14 +293,8 @@ fn the_back_button_closes_then_goes_back_then_leaves() {
 fn back_takes_one_layer_per_press_whatever_the_query() {
     let (dir, mut s) = vault("back-layers");
     s.run("vault.refresh", &json!({})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     for query in ["tabl", "terminal"] {
         h.key_press_modifiers(Modifiers::COMMAND | Modifiers::SHIFT, Key::P);
@@ -624,14 +587,7 @@ fn a_phone_turned_sideways_keeps_its_window() {
     for touch in [true, false] {
         let (dir, s) = vault(if touch { "sideways-touch" } else { "sideways" });
         let app = if touch { App::new(s).touch_screen() } else { App::new(s) };
-        let mut h = Harness::builder().with_size(egui::vec2(860.0, 400.0)).build_ui_state(
-            |ui, app: &mut App| {
-                let ctx = ui.ctx().clone();
-                app.logic(&ctx);
-                app.ui(ui);
-            },
-            app,
-        );
+        let mut h = Harness::builder().with_size(egui::vec2(860.0, 400.0)).build_ui_state(frame, app);
         h.run();
         assert_eq!(h.state().compact, touch);
         let _ = std::fs::remove_dir_all(&dir);
@@ -700,14 +656,8 @@ fn a_finger_scrolls_the_explorers_drawer() {
     }
     s.run("vault.refresh", &json!({})).unwrap();
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));
     h.run();

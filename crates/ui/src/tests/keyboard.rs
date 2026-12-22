@@ -23,14 +23,8 @@ fn the_keyboard_is_told_the_words_before_the_caret() {
     std::fs::write(dir.join("Lien.md"), "Note de test Alpha, lien vers Alpha.\n").unwrap();
     s.run("vault.refresh", &json!({})).unwrap();
     s.run("file.open", &json!({"path": "Lien.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 25}, "focus": {"block": 0, "off": 25}}));
     h.run();
     assert_eq!(take_caret_context(&h.ctx).as_deref(), Some("Note de test Alpha, lien "));
@@ -52,14 +46,8 @@ fn the_keyboard_keeps_its_copy_while_it_writes_and_restarts_when_the_caret_moves
     std::fs::write(dir.join("Mots.md"), "Une ligne\n").unwrap();
     s.run("vault.refresh", &json!({})).unwrap();
     s.run("file.open", &json!({"path": "Mots.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 915.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.state_mut().run("select.set", json!({"anchor": {"block": 0, "off": 9}, "focus": {"block": 0, "off": 9}}));
     h.run();
     let mut was = take_caret_context(&h.ctx);
@@ -104,14 +92,8 @@ fn the_keyboard_keeps_its_copy_while_it_writes_and_restarts_when_the_caret_moves
 fn a_touch_asks_for_the_keyboard_again_only_when_it_is_hidden() {
     let (dir, mut s) = vault("touch-again");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
     // Whether a frame of the touch asked for the keyboard off and on.
@@ -142,14 +124,8 @@ fn a_touch_asks_for_the_keyboard_again_only_when_it_is_hidden() {
 fn on_a_touch_screen_the_keyboard_waits_for_a_touch_on_the_note() {
     let (dir, mut s) = vault("touch");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     assert!(h.output().platform_output.ime.is_none());
     let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).unwrap();
@@ -176,14 +152,8 @@ fn the_keyboard_is_toggled_and_the_editor_focused() {
     let (dir, mut s) = vault("toggle-keyboard");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
     s.soft_keyboard = true;
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     assert!(h.output().platform_output.ime.is_none());
     h.state_mut().run("workspace.toggleKeyboard", json!({}));
@@ -246,14 +216,8 @@ fn the_suggestions_wait_for_typing() {
 fn the_palette_over_a_touched_note_alone_asks_for_the_keyboard() {
     let (dir, mut s) = vault("pull-keyboard");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     // The note touched: it asks for the keyboard.
     let line = h.state().editor.lines.first().map(|l| l.screen_rect()).expect("laid out");
@@ -295,14 +259,8 @@ fn the_palette_over_a_touched_note_alone_asks_for_the_keyboard() {
 fn closing_an_overlay_does_not_bring_the_keyboard_back() {
     let (dir, mut s) = vault("keyboard-overlays");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).expect("laid out");
     tap(&mut h, note);
@@ -346,14 +304,8 @@ fn closing_an_overlay_does_not_bring_the_keyboard_back() {
 fn back_in_the_window_the_keyboard_waits_for_a_touch() {
     let (dir, mut s) = vault("keyboard-back");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     let note = h.state().editor.lines.first().map(|l| l.screen_rect().center()).expect("laid out");
     tap(&mut h, note);

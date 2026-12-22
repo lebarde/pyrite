@@ -40,15 +40,16 @@ use serde_json::json;
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
 
+/// One frame of the window, as eframe runs it.
+fn frame(ui: &mut egui::Ui, app: &mut App) {
+    let ctx = ui.ctx().clone();
+    app.logic(&ctx);
+    app.ui(ui);
+}
+
+/// A window of 900 by 600 points on `s`.
 fn harness(s: Session) -> Harness<'static, App> {
-    Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    )
+    Harness::builder().with_size(egui::vec2(900.0, 600.0)).build_ui_state(frame, App::new(s))
 }
 
 fn click(h: &mut Harness<'static, App>, p: egui::Pos2) {
@@ -78,10 +79,17 @@ fn temp_root() -> std::path::PathBuf {
     }
 }
 
-/// A vault on disk for the shell tests: `A.md`, and `sub/B.md` linking to it.
-fn vault(name: &str) -> (std::path::PathBuf, Session) {
+/// An empty folder of the test's own: `name` says which test, the process which run.
+fn fresh_dir(name: &str) -> std::path::PathBuf {
     let dir = temp_root().join(format!("pyrite-ui-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+/// A vault on disk for the shell tests: `A.md`, and `sub/B.md` linking to it.
+fn vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = fresh_dir(name);
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     std::fs::write(dir.join("A.md"), "# A\nalpha\n").unwrap();
     std::fs::write(dir.join("sub/B.md"), "see [[A]]\n").unwrap();
@@ -155,9 +163,7 @@ fn no_properties() -> Session {
 
 /// A vault with these notes open in tabs of one pane.
 fn open_tabs(name: &str, notes: &[&str]) -> (std::path::PathBuf, Session) {
-    let dir = temp_root().join(format!("pyrite-ui-tabs-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("tabs-{name}"));
     for n in notes {
         std::fs::write(dir.join(format!("{n}.md")), format!("text of {n}\n")).unwrap();
     }
@@ -198,14 +204,7 @@ fn press(h: &mut Harness<'static, App>, p: egui::Pos2, button: egui::PointerButt
 }
 
 fn narrow_harness(s: Session) -> Harness<'static, App> {
-    Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    )
+    Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s))
 }
 
 /// A finger dragged from `from` by `dy` down, in steps.

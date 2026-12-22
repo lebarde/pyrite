@@ -6,6 +6,7 @@
 use std::time::Duration;
 
 use crate::App;
+use crate::tests::{frame, fresh_dir};
 use egui::{Color32, Shape};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -19,15 +20,11 @@ const FRAME: f32 = 1.0 / 60.0;
 /// A window on `s` with the real time between its frames (kittest's own is longer than any
 /// transition), at rest.
 fn harness(s: Session) -> Harness<'static, App> {
-    let mut h =
-        Harness::builder().with_size(egui::vec2(900.0, 600.0)).with_step_dt(FRAME).with_max_steps(60).build_ui_state(
-            |ui, app: &mut App| {
-                let ctx = ui.ctx().clone();
-                app.logic(&ctx);
-                app.ui(ui);
-            },
-            App::new(s),
-        );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(900.0, 600.0))
+        .with_step_dt(FRAME)
+        .with_max_steps(60)
+        .build_ui_state(frame, App::new(s));
     h.run();
     h
 }
@@ -254,8 +251,7 @@ fn the_right_panel_slides() {
 /// doesn't make it look chosen anew, nor another row look left.
 #[test]
 fn a_row_moved_by_the_list_does_not_change_its_look() {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-row-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir("row");
     std::fs::create_dir_all(dir.join("F")).unwrap();
     for path in ["F/In.md", "F/Out.md", "Z.md"] {
         std::fs::write(dir.join(path), "x\n").unwrap();

@@ -297,14 +297,10 @@ fn a_serif_text_font_is_painted_in_serif() {
 fn the_fonts_are_ordered_lists() {
     use pyrite_engine::appearance::FontRole;
     // The system's fonts' names are drawn by a thread, each a repaint: steps, not runs.
-    let mut h = Harness::builder().with_size(egui::vec2(900.0, 600.0)).with_max_steps(64).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(Session::new(sample_document())),
-    );
+    let mut h = Harness::builder()
+        .with_size(egui::vec2(900.0, 600.0))
+        .with_max_steps(64)
+        .build_ui_state(frame, App::new(Session::new(sample_document())));
     let at = crate::settings::Dialog::at(&h.state().session, "textFont");
     h.state_mut().settings = Some(at);
     h.run();
@@ -389,14 +385,8 @@ fn the_settings_are_searched_in_their_window() {
 fn on_a_phone_the_settings_search_filters_in_place() {
     let (dir, mut s) = vault("settings-search-phone");
     s.run("file.open", &json!({"path": "A.md"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(412.0, 900.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();

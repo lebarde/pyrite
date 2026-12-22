@@ -263,9 +263,7 @@ fn a_dragged_tab_lands_by_where_it_is() {
 
 #[test]
 fn back_and_forward_are_keys_and_buttons() {
-    let dir = temp_root().join(format!("pyrite-ui-road-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("road");
     std::fs::write(dir.join("A.md"), "a").unwrap();
     std::fs::write(dir.join("B.md"), "b").unwrap();
     let mut s = Session::new(pyrite_engine::model::Document::new());
@@ -297,9 +295,7 @@ fn back_and_forward_are_keys_and_buttons() {
 /// browser (the owner's requests, 2026-12-21).
 #[test]
 fn the_middle_button_opens_a_new_tab_and_alt_arrows_walk_the_tab() {
-    let dir = temp_root().join(format!("pyrite-ui-middle-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("middle");
     std::fs::write(dir.join("A.md"), "go to [[B]] now").unwrap();
     std::fs::write(dir.join("B.md"), "# B").unwrap();
     std::fs::write(dir.join("C.md"), "# C").unwrap();

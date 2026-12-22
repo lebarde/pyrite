@@ -11,6 +11,7 @@ use egui_kittest::kittest::Queryable;
 use serde_json::json;
 
 use crate::App;
+use crate::tests::frame;
 use crate::tests::sheet::{PHONE, phone, rect_of, tap, vault};
 
 /// The soft keyboard's height in points, in a test (a phone's keyboard in portrait is about this).
@@ -82,14 +83,8 @@ fn a_drawer_fills_a_phone_and_is_capped_on_a_wider_window() {
 
     // Landscape: a 900 × 412 window keeps the phone's layout, and its drawer is capped.
     let (dir, s) = vault("drawer-landscape");
-    let mut h = Harness::builder().with_size(egui::vec2(900.0, 412.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(900.0, 412.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     assert!(h.state().compact, "a phone's layout on a wide window: the shorter side decides");
     h.state_mut().run("workspace.toggleLeftSidebar", json!({"value": true}));

@@ -7,8 +7,7 @@ use super::*;
 /// each view, the panels, the palette.
 #[test]
 fn the_ui_only_paints_nodes_of_the_vocabulary() {
-    let dir = temp_root().join(format!("pyrite-ui-vocab-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir("vocab");
     std::fs::create_dir_all(dir.join("folder")).unwrap();
     let note =
         "---\ntags: [a]\ndue: 2026-11-05\n---\n# Title\n[[Other]] #tag\n- [x] done\n| a | b |\n|---|---|\n| 1 | 2 |";
@@ -152,14 +151,7 @@ fn the_hints_leave_the_status_bars_left_end_clear() {
     for width in (640..=1000).step_by(30) {
         let (dir, mut s) = vault(&format!("hints-{width}"));
         s.run("file.open", &json!({"path": dir.join("A.md").to_str().unwrap()})).unwrap();
-        let mut h = Harness::builder().with_size(egui::vec2(width as f32, 500.0)).build_ui_state(
-            |ui, app: &mut App| {
-                let ctx = ui.ctx().clone();
-                app.logic(&ctx);
-                app.ui(ui);
-            },
-            App::new(s),
-        );
+        let mut h = Harness::builder().with_size(egui::vec2(width as f32, 500.0)).build_ui_state(frame, App::new(s));
         h.run();
         let left_end = h.get_by_label("Live Preview").rect().right();
         let first_hint = h.query_all_by_label_contains("Ctrl+").map(|n| n.rect().left()).fold(f32::MAX, f32::min);
@@ -326,9 +318,7 @@ fn the_vault_switcher_says_a_vault_is_temporary() {
 #[test]
 fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     let (dir, mut s) = vault("footer");
-    let other = temp_root().join(format!("pyrite-ui-footer-other-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&other);
-    std::fs::create_dir_all(&other).unwrap();
+    let other = fresh_dir("footer-other");
     s.recent_vaults = Some(other.join("vaults.json"));
     s.run("vault.open", &json!({"path": other.to_str().unwrap()})).unwrap();
     s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
@@ -400,9 +390,7 @@ fn the_window_buttons_minimize_maximize_and_close() {
 /// every frame, forever (40 ms a frame on 20,000 notes). Idle frames change nothing now.
 #[test]
 fn idle_frames_read_nothing_again() {
-    let dir = temp_root().join(format!("pyrite-ui-idle-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("idle");
     std::fs::write(dir.join("A.md"), "[[B]]").unwrap();
     std::fs::write(dir.join("B.md"), "back").unwrap();
     let mut s = Session::new(sample_document());

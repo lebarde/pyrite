@@ -202,9 +202,7 @@ fn after_a_click(mode: &str, text: &str, caret: usize, at: usize, dx: f32, held:
     // The tests that click run side by side: a vault each time.
     static CLICKS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let n = CLICKS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-    let dir = temp_root().join(format!("pyrite-ui-linkclick-{}-{n}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("linkclick-{n}"));
     std::fs::write(dir.join("A.md"), text).unwrap();
     std::fs::write(dir.join("B.md"), "# B").unwrap();
     let mut s = Session::new(sample_document());
@@ -261,9 +259,7 @@ fn mod_click_on_a_link_opens_a_new_tab_everywhere() {
 fn a_preview_in_a_low_window_leaves_the_link_to_the_click() {
     let text = "go to [[B]] now";
     let lines = format!("x\n\n{text}");
-    let dir = temp_root().join(format!("pyrite-ui-lowpreview-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("lowpreview");
     std::fs::write(dir.join("A.md"), lines).unwrap();
     std::fs::write(dir.join("B.md"), "long\n\n".repeat(60)).unwrap();
     let mut s = Session::new(sample_document());

@@ -3,7 +3,7 @@
 //! a note is tried with each gesture.
 
 use crate::App;
-use crate::tests::temp_root;
+use crate::tests::{frame, fresh_dir};
 use egui::{Modifiers, PointerButton, Pos2, vec2};
 use egui_kittest::Harness;
 use egui_kittest::kittest::Queryable;
@@ -29,9 +29,7 @@ enum Column {
 /// A window over a vault of two notes that link to each other, Home open and Goal to be
 /// opened, once `commands` ran.
 fn window(name: &str, commands: &[(&str, Value)]) -> (std::path::PathBuf, Harness<'static, App>) {
-    let dir = temp_root().join(format!("pyrite-ui-gestures-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("gestures-{name}"));
     let home = "---\nsee: \"[[Goal]]\"\nalso:\n  - \"[[Goal]]\"\n---\nhome\n\n```query\nzebra\n```\n";
     std::fs::write(dir.join("Home.md"), home).unwrap();
     let goal = "---\ncoordinates: [48.85, 2.35]\nstatus: todo\n---\na zebra by [[Home]]\n";
@@ -43,14 +41,7 @@ fn window(name: &str, commands: &[(&str, Value)]) -> (std::path::PathBuf, Harnes
     for (id, params) in commands {
         s.run(id, params).unwrap_or_else(|e| panic!("{name}: {id}: {e}"));
     }
-    let mut h = Harness::builder().with_size(vec2(1200.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    );
+    let mut h = Harness::builder().with_size(vec2(1200.0, 800.0)).build_ui_state(frame, App::new(s));
     h.run_steps(8);
     (dir, h)
 }

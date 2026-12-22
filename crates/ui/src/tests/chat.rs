@@ -10,12 +10,11 @@ use pyrite_harness::testing::{Reply, Script, calls, says};
 use serde_json::json;
 
 use crate::App;
-use crate::tests::{click, harness};
+use crate::tests::{click, frame, fresh_dir, harness};
 
 /// A window on a vault of one note, whose assistant gives these answers.
 pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-chat-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
+    let dir = fresh_dir(&format!("chat-{name}"));
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
     std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
     let mut s = Session::new(Document::new());
@@ -424,23 +423,14 @@ fn a_picture_from_the_internet_never_loads_in_the_chat() {
 /// smaller rather than leave the chat's alone on a second row.
 #[test]
 fn the_right_panels_buttons_stay_on_one_row() {
-    let dir = crate::tests::temp_root().join(format!("pyrite-ui-chat-one-row-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("chat-one-row");
     std::fs::write(dir.join("Note.md"), "A note.").unwrap();
     let mut s = Session::new(Document::new());
     s.access = pyrite_engine::FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir})).unwrap();
     s.run("file.open", &json!({"path": dir.join("Note.md")})).unwrap();
     // A laptop's window: the panels docked, not drawers.
-    let mut h = Harness::builder().with_size(egui::vec2(1300.0, 820.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    );
+    let mut h = Harness::builder().with_size(egui::vec2(1300.0, 820.0)).build_ui_state(frame, App::new(s));
     h.state_mut().connect = Some(Box::new(|_, _| Box::new(Script::new(Vec::new()))));
     h.run_steps(2);
     h.state_mut().run("workspace.showBacklinks", json!({}));

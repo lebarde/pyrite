@@ -3,9 +3,7 @@
 use super::*;
 
 fn note_with_properties(name: &str, body: &str) -> (std::path::PathBuf, Session) {
-    let dir = temp_root().join(format!("pyrite-ui-props-{name}-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir(&format!("props-{name}"));
     std::fs::write(dir.join("A.md"), format!("---\n{body}\n---\n# Title\nbody\n")).unwrap();
     let mut s = Session::new(sample_document());
     s.access = pyrite_engine::FileAccess::Unrestricted;
@@ -168,9 +166,7 @@ fn a_property_name_being_renamed_lets_the_focus_go() {
 /// wikilink does.
 #[test]
 fn a_markdown_link_in_a_property_opens_its_note() {
-    let dir = temp_root().join(format!("pyrite-ui-props-mdlink-{}", std::process::id()));
-    let _ = std::fs::remove_dir_all(&dir);
-    std::fs::create_dir_all(&dir).unwrap();
+    let dir = fresh_dir("props-mdlink");
     std::fs::write(dir.join("B.md"), "b").unwrap();
     std::fs::write(dir.join("A.md"), "---\nsee: \"[the other](B.md)\"\n---\nbody\n").unwrap();
     let mut s = Session::new(sample_document());

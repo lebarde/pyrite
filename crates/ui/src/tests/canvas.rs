@@ -284,14 +284,8 @@ fn the_board_menu_colours_cards_and_edits_arrows() {
 fn a_canvas_by_touch() {
     let (dir, mut s) = vault("canvas-touch");
     s.run("canvas.new", &json!({"name": "Board"})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s).touch_screen(),
-    );
+    let mut h =
+        Harness::builder().with_size(egui::vec2(400.0, 800.0)).build_ui_state(frame, App::new(s).touch_screen());
     h.run();
     h.run();
     let fit = h.get_by_label("Zoom to fit").rect();

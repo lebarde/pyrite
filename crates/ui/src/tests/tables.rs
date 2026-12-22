@@ -512,14 +512,7 @@ fn a_wide_table_takes_the_panes_room() {
     );
     let mut s = Session::new(pyrite_engine::model::Document::from_text(&text).unwrap());
     s.run("select.set", &json!({"anchor": {"block": 0, "off": 0}, "focus": {"block": 0, "off": 0}})).unwrap();
-    let mut h = Harness::builder().with_size(egui::vec2(1600.0, 700.0)).build_ui_state(
-        |ui, app: &mut App| {
-            let ctx = ui.ctx().clone();
-            app.logic(&ctx);
-            app.ui(ui);
-        },
-        App::new(s),
-    );
+    let mut h = Harness::builder().with_size(egui::vec2(1600.0, 700.0)).build_ui_state(frame, App::new(s));
     h.run();
     let spans = |h: &Harness<'static, App>| {
         let st = h.state();

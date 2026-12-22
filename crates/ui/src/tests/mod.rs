@@ -18,6 +18,8 @@ mod narrow;
 mod palette;
 mod panels;
 mod phone;
+
+mod prints;
 mod properties;
 mod rendering;
 mod settings;

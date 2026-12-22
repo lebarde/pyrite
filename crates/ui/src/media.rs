@@ -144,6 +144,23 @@ fn turned(size: (f32, f32), turns: u8) -> (f32, f32) {
     if turns % 2 == 1 { (size.1, size.0) } else { size }
 }
 
+/// The side of a button of the bar over a medium.
+const BAR_BUTTON: f32 = 26.0;
+
+/// A button of that bar: a click asks for `command`.
+fn bar_button(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    icon: &str,
+    label: &str,
+    command: &'static str,
+    asks: &mut Vec<MediaAsk>,
+) {
+    if crate::button::IconButton::new(MEDIA, icon, label, BAR_BUTTON).show(ui, look).clicked() {
+        asks.push(MediaAsk::Run(command, json!({})));
+    }
+}
+
 impl MediaPane {
     /// Thumbnails drawn (for tests).
     #[cfg(test)]
@@ -215,111 +232,104 @@ impl MediaPane {
         }
     }
 
-    /// `outline`: the right sidebar shows the outline (the button's state).
+    /// The bar over a medium: a PDF's pages, the zoom, a PDF's search. `outline`: the right
+    /// sidebar shows the outline (the button's state).
     fn toolbar(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, outline: bool, asks: &mut Vec<MediaAsk>) {
         let bar = look.style(&[MEDIA, Node::new("bar")]);
-        let button = |ui: &mut egui::Ui, look: &mut Look, icon: &str, label: &str| {
-            crate::button::IconButton::new(MEDIA, icon, label, 26.0).show(ui, look).clicked()
-        };
+        let paged = m.kind == MediaKind::Pdf && m.pages > 0;
         crate::look::frame(&bar).show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal_wrapped(|ui| {
                 ui.style_mut().visuals.override_text_color = Some(tint(bar.color, &bar));
-                if m.kind == MediaKind::Pdf && m.pages > 0 {
-                    if crate::button::IconButton::new(MEDIA, "sidebar-right", tr("Show Outline and Thumbnails"), 26.0)
-                        .on(Some(outline))
-                        .show(ui, look)
-                        .clicked()
-                    {
-                        asks.push(MediaAsk::Run("media.showOutline", json!({})));
-                    }
-                    if button(ui, look, "arrow-left", tr("Previous Page")) {
-                        asks.push(MediaAsk::Run("media.previousPage", json!({})));
-                    }
-                    if self.page_field_for != Some(m.page) {
-                        self.page_field = (m.page + 1).to_string();
-                        self.page_field_for = Some(m.page);
-                    }
-                    let field = ui.add(
-                        crate::mirror::field(egui::TextEdit::singleline(&mut self.page_field)).desired_width(36.0),
-                    );
-                    if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                        match self.page_field.trim().parse::<usize>() {
-                            Ok(p) if p >= 1 && p <= m.pages => {
-                                asks.push(MediaAsk::Run("media.goToPage", json!({"page": p})))
-                            }
-                            _ => self.page_field_for = None,
-                        }
-                    }
-                    ui.label(fill(tr("of {n}"), &[("n", &m.pages)]));
-                    if button(ui, look, "arrow-right", tr("Next Page")) {
-                        asks.push(MediaAsk::Run("media.nextPage", json!({})));
-                    }
+                if paged {
+                    self.page_tools(ui, look, m, outline, asks);
                     ui.separator();
                 }
-                let from = f64::from(self.shown_scale.max(0.01));
-                if button(ui, look, "zoom-out", tr("Zoom Out")) {
-                    asks.push(MediaAsk::Run("media.zoomOut", json!({"from": from})));
-                }
-                let percent = format!("{:.0} %", self.shown_scale * 100.0);
-                if ui.button(percent).on_hover_text(tr("Actual Size")).clicked() {
-                    asks.push(MediaAsk::Run("media.setZoom", json!({"scale": 1})));
-                }
-                if button(ui, look, "zoom-in", tr("Zoom In")) {
-                    asks.push(MediaAsk::Run("media.zoomIn", json!({"from": from})));
-                }
-                let fitting = m.zoom == Zoom::Fit;
-                if crate::button::IconButton::new(MEDIA, "fit", tr("Zoom to Fit"), 26.0)
-                    .on(Some(fitting))
-                    .show(ui, look)
-                    .clicked()
-                {
-                    asks.push(MediaAsk::Run("media.setZoom", json!({})));
-                }
-                if button(ui, look, "rotate", tr("Rotate")) {
-                    asks.push(MediaAsk::Run("media.rotate", json!({})));
-                }
-                if m.kind == MediaKind::Pdf && m.pages > 0 && button(ui, look, "copy", tr("Copy Page Text")) {
-                    asks.push(MediaAsk::Run("media.copyText", json!({})));
-                }
-                if m.kind == MediaKind::Pdf && m.pages > 0 {
+                self.zoom_tools(ui, look, m, asks);
+                if paged {
+                    bar_button(ui, look, "copy", tr("Copy Page Text"), "media.copyText", asks);
                     ui.separator();
-                    let field = ui.add(
-                        crate::mirror::field(egui::TextEdit::singleline(&mut self.find_field))
-                            .hint_text(tr("Find in PDF"))
-                            .desired_width(160.0),
-                    );
-                    if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                        let back = ui.input(|i| i.modifiers.shift);
-                        let same = self.find_field.trim() == m.find && !m.find.is_empty();
-                        let ask = match (same, back) {
-                            (true, false) => MediaAsk::Run("media.findNext", json!({})),
-                            (true, true) => MediaAsk::Run("media.findPrevious", json!({})),
-                            (false, _) => MediaAsk::Run("media.find", json!({"text": self.find_field.trim()})),
-                        };
-                        asks.push(ask);
-                        field.request_focus();
-                    }
-                    if !m.find.is_empty() {
-                        let n = m.matches.len();
-                        let text = if n == 0 {
-                            tr("No results").to_string()
-                        } else {
-                            fill(tr("{i} of {n}"), &[("i", &(m.found + 1)), ("n", &n)])
-                        };
-                        ui.label(text);
-                        if n > 0 {
-                            if button(ui, look, "arrow-up", tr("Find Previous")) {
-                                asks.push(MediaAsk::Run("media.findPrevious", json!({})));
-                            }
-                            if button(ui, look, "arrow-down", tr("Find Next")) {
-                                asks.push(MediaAsk::Run("media.findNext", json!({})));
-                            }
-                        }
-                    }
+                    self.find_tools(ui, look, m, asks);
                 }
             });
         });
+    }
+
+    /// A PDF's outline, the page shown, typed to go to another, those before and after.
+    fn page_tools(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        m: &MediaView,
+        outline: bool,
+        asks: &mut Vec<MediaAsk>,
+    ) {
+        let label = tr("Show Outline and Thumbnails");
+        let sidebar = crate::button::IconButton::new(MEDIA, "sidebar-right", label, BAR_BUTTON);
+        if sidebar.on(Some(outline)).show(ui, look).clicked() {
+            asks.push(MediaAsk::Run("media.showOutline", json!({})));
+        }
+        bar_button(ui, look, "arrow-left", tr("Previous Page"), "media.previousPage", asks);
+        if self.page_field_for != Some(m.page) {
+            self.page_field = (m.page + 1).to_string();
+            self.page_field_for = Some(m.page);
+        }
+        let edit = egui::TextEdit::singleline(&mut self.page_field).desired_width(36.0);
+        let field = ui.add(crate::mirror::field(edit));
+        if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+            match self.page_field.trim().parse::<usize>() {
+                Ok(p) if p >= 1 && p <= m.pages => asks.push(MediaAsk::Run("media.goToPage", json!({"page": p}))),
+                _ => self.page_field_for = None,
+            }
+        }
+        ui.label(fill(tr("of {n}"), &[("n", &m.pages)]));
+        bar_button(ui, look, "arrow-right", tr("Next Page"), "media.nextPage", asks);
+    }
+
+    fn zoom_tools(&self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let from = json!({"from": f64::from(self.shown_scale.max(0.01))});
+        let button = |icon, label| crate::button::IconButton::new(MEDIA, icon, label, BAR_BUTTON);
+        if button("zoom-out", tr("Zoom Out")).show(ui, look).clicked() {
+            asks.push(MediaAsk::Run("media.zoomOut", from.clone()));
+        }
+        let percent = format!("{:.0} %", self.shown_scale * 100.0);
+        if ui.button(percent).on_hover_text(tr("Actual Size")).clicked() {
+            asks.push(MediaAsk::Run("media.setZoom", json!({"scale": 1})));
+        }
+        if button("zoom-in", tr("Zoom In")).show(ui, look).clicked() {
+            asks.push(MediaAsk::Run("media.zoomIn", from));
+        }
+        if button("fit", tr("Zoom to Fit")).on(Some(m.zoom == Zoom::Fit)).show(ui, look).clicked() {
+            asks.push(MediaAsk::Run("media.setZoom", json!({})));
+        }
+        bar_button(ui, look, "rotate", tr("Rotate"), "media.rotate", asks);
+    }
+
+    /// A search in a PDF: Enter finds, then goes to the next match (Shift: the one before).
+    fn find_tools(&mut self, ui: &mut egui::Ui, look: &mut Look, m: &MediaView, asks: &mut Vec<MediaAsk>) {
+        let edit = egui::TextEdit::singleline(&mut self.find_field).hint_text(tr("Find in PDF")).desired_width(160.0);
+        let field = ui.add(crate::mirror::field(edit));
+        if field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+            let wanted = self.find_field.trim();
+            let same = wanted == m.find && !m.find.is_empty();
+            asks.push(match (same, ui.input(|i| i.modifiers.shift)) {
+                (true, false) => MediaAsk::Run("media.findNext", json!({})),
+                (true, true) => MediaAsk::Run("media.findPrevious", json!({})),
+                (false, _) => MediaAsk::Run("media.find", json!({"text": wanted})),
+            });
+            field.request_focus();
+        }
+        if m.find.is_empty() {
+            return;
+        }
+        let n = m.matches.len();
+        if n == 0 {
+            ui.label(tr("No results"));
+            return;
+        }
+        ui.label(fill(tr("{i} of {n}"), &[("i", &(m.found + 1)), ("n", &n)]));
+        bar_button(ui, look, "arrow-up", tr("Find Previous"), "media.findPrevious", asks);
+        bar_button(ui, look, "arrow-down", tr("Find Next"), "media.findNext", asks);
     }
 
     /// Mod and the wheel, or a pinch: a zoom around the scale shown.

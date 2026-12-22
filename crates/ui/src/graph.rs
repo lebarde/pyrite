@@ -873,6 +873,8 @@ impl GraphPane {
         ui.scope_builder(egui::UiBuilder::new().max_rect(area), |ui| {
             let shown = crate::look::frame(&frame_style).show(ui, |ui| {
                 ui.set_width(w - frame_style.padding.left - frame_style.padding.right);
+                let hint_text =
+                    |look: &Look, t: String| egui::RichText::new(t).font(look.font(&hint)).color(color(hint.color));
                 ui.horizontal(|ui| {
                     if ui.selectable_label(!local, tr("Vault")).clicked() && local {
                         ask = Some(GraphAsk::Run("graph.openGlobal", json!({})));
@@ -889,19 +891,13 @@ impl GraphPane {
                     ask = Some(GraphAsk::Run(id, json!({"search": self.search})));
                 }
                 for (label, key, on) in [
-                    ("Tags", "tags", q.tags),
-                    ("Missing notes", "unresolved", q.unresolved),
-                    ("Orphans", "orphans", q.orphans),
+                    (tr("Tags"), "tags", q.tags),
+                    (tr("Missing notes"), "unresolved", q.unresolved),
+                    (tr("Orphans"), "orphans", q.orphans),
                 ] {
-                    let mut v = on;
-                    ui.horizontal(|ui| {
-                        let name = ui.add(egui::Label::new(tr(label)).sense(Sense::click()));
-                        ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| {
-                            if crate::switch::switch(ui, look, &mut v, tr(label)).changed() || name.clicked() {
-                                ask = Some(GraphAsk::Run(id, json!({ key: v != name.clicked() })));
-                            }
-                        });
-                    });
+                    if let Some(on) = switched(ui, look, label, on) {
+                        ask = Some(GraphAsk::Run(id, json!({ key: on })));
+                    }
                 }
                 if local {
                     let mut depth = q.depth;
@@ -932,36 +928,41 @@ impl GraphPane {
                 );
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
                 let more = if self.data.truncated { tr(" (truncated)") } else { "" };
-                ui.label(
-                    egui::RichText::new(pyrite_i18n::fill(
-                        tr("Dots: {n} · links: {l}{more}"),
-                        &[("n", &n), ("l", &l), ("more", &more)],
-                    ))
-                    .font(look.font(&hint))
-                    .color(color(hint.color)),
-                );
+                let counts = [("n", &n as &dyn std::fmt::Display), ("l", &l), ("more", &more)];
+                ui.label(hint_text(look, pyrite_i18n::fill(tr("Dots: {n} · links: {l}{more}"), &counts)));
                 // The colours' legend: a dot and what it stands for.
                 let legend = self.legend();
                 if !legend.is_empty() {
                     ui.separator();
-                    let st = Styles::read(look);
-                    for (style, name) in legend {
-                        ui.horizontal(|ui| {
-                            let side = hint.font_size;
-                            let (dot, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
-                            if let Some(ns) = st.nodes.get(style) {
-                                ui.painter().circle_filled(dot.center(), side * 0.35, tint(ns.background, ns));
-                            }
-                            let text = egui::RichText::new(name).font(look.font(&hint)).color(color(hint.color));
-                            ui.add(egui::Label::new(text).truncate());
-                        });
-                    }
+                }
+                let st = Styles::read(look);
+                for (style, name) in legend {
+                    ui.horizontal(|ui| {
+                        let side = hint.font_size;
+                        let (dot, _) = ui.allocate_exact_size(vec2(side, side), Sense::hover());
+                        if let Some(ns) = st.nodes.get(style) {
+                            ui.painter().circle_filled(dot.center(), side * 0.35, tint(ns.background, ns));
+                        }
+                        ui.add(egui::Label::new(hint_text(look, name)).truncate());
+                    });
                 }
             });
             crate::look::paint_borders(ui.painter(), shown.response.rect, &frame_style);
         });
         ask
     }
+}
+
+/// A row with a switch at its end, showing `on`: what a click on it or on its name makes it.
+fn switched(ui: &mut egui::Ui, look: &mut Look, label: &str, on: bool) -> Option<bool> {
+    ui.horizontal(|ui| {
+        let mut shown = on;
+        let name = ui.add(egui::Label::new(label).sense(Sense::click()));
+        let end = crate::mirror::toward_end(egui::Align::Center);
+        let switch = ui.with_layout(end, |ui| crate::switch::switch(ui, look, &mut shown, label)).inner;
+        (switch.changed() || name.clicked()).then_some(!on)
+    })
+    .inner
 }
 
 /// A setting's slider, its name above it: it applies as it moves, and is saved when let go.

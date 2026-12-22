@@ -423,37 +423,67 @@ impl ChatPane {
 
     /// The field, and the buttons under it.
     fn foot(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
-        let mut ask = None;
         ui.add_space(4.0);
-        let id = egui::Id::new(FIELD);
         // The commands for the `/name` being typed, over the field, and their keys before its.
         self.slash.follow(s, &self.draft);
-        let mut taken = if ui.memory(|m| m.has_focus(id)) { self.slash.keys(ui) } else { None };
-        // Shift+Tab: what the assistant may do, round the three modes. Before Tab, which
-        // takes Shift+Tab too.
-        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::SHIFT, Key::Tab)) {
-            ask = Some(Ask::Run("chat.setMode", json!({})));
-        }
-        if ui.memory(|m| m.has_focus(id)) && ui.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Tab)) {
-            self.asked = Some(ChatAsk::Commands);
-        }
-        if let Some(answer) = self.question(ui, look) {
-            ask = Some(answer);
-        }
-        taken = self.slash.show(ui, look).or(taken);
-        let took = matches!(taken, Some(slash::Taken::Send(_)));
-        let mut send_now = None;
+        let on_field = ui.memory(|m| m.has_focus(egui::Id::new(FIELD)));
+        let by_key = if on_field { self.slash.keys(ui) } else { None };
+        let mut ask = if on_field { self.field_keys(ui) } else { None };
+        ask = self.question(ui, look).or(ask);
+        let taken = self.slash.show(ui, look).or(by_key);
+        self.focus |= taken.is_some();
+        let mut sent = None;
         match taken {
-            Some(slash::Taken::Write(text)) => {
-                self.draft = text;
-                self.focus = true;
-            }
-            Some(slash::Taken::Send(text)) => {
-                send_now = Some(text);
-                self.focus = true;
-            }
+            Some(slash::Taken::Write(text)) => self.draft = text,
+            Some(slash::Taken::Send(text)) => sent = Some(text),
             None => {}
         }
+        let enter = self.field(ui, look);
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            let mut button = |id: &str| {
+                let Some(spec) = s.registry().get(id) else { return false };
+                icon_button(ui, look, BACKLINKS, spec.icon, tr(spec.label), s.shortcut(spec), None).clicked()
+            };
+            let mut send = !s.chat.busy && button("chat.send");
+            if let Some(text) = sent {
+                self.draft = text;
+                send = true;
+            }
+            if send || enter {
+                ask = self.send(s).or(ask.take());
+            }
+            let shown = [("chat.stop", s.chat.busy), ("chat.new", true), ("chat.history", true)];
+            for (id, _) in shown.into_iter().filter(|(_, shows)| *shows) {
+                if button(id) {
+                    ask = Some(Ask::Run(id, json!({})));
+                }
+            }
+            let mode = s.chat.mode();
+            if chooser(ui, look, mode_name(mode), mode_doc(mode)).clicked() {
+                ask = Some(Ask::Run("chat.setMode", json!({})));
+            }
+            ask = self.model_menu(ui, look, s).or(ask.take());
+        });
+        ask
+    }
+
+    /// The keys that are the chat's before they are its field's.
+    fn field_keys(&mut self, ui: &egui::Ui) -> Option<Ask> {
+        let pressed = |modifiers, key| ui.input_mut(|i| i.consume_key(modifiers, key));
+        // Shift+Tab: what the assistant may do, round the three modes. Before Tab, which takes
+        // Shift+Tab too.
+        let mode = pressed(Modifiers::SHIFT, Key::Tab).then(|| Ask::Run("chat.setMode", json!({})));
+        if pressed(Modifiers::NONE, Key::Tab) {
+            self.asked = Some(ChatAsk::Commands);
+        }
+        mode
+    }
+
+    /// The field; whether Enter was pressed in it. Enter sends; with Shift, a new line. Tab isn't
+    /// egui's, to go to the next widget.
+    fn field(&mut self, ui: &mut egui::Ui, look: &mut Look) -> bool {
+        let id = egui::Id::new(FIELD);
         // ↑ in an empty field: the last message again.
         if self.draft.is_empty()
             && ui.memory(|m| m.has_focus(id))
@@ -461,7 +491,6 @@ impl ChatPane {
         {
             self.recall(ui.ctx());
         }
-        // Enter sends; with Shift, a new line. Tab isn't egui's, to go to the next widget.
         let edit = egui::TextEdit::multiline(&mut self.draft)
             .return_key(KeyboardShortcut::new(Modifiers::SHIFT, Key::Enter))
             .hint_text(tr("Ask about your notes"))
@@ -483,46 +512,25 @@ impl ChatPane {
             // be drawn twice: ask again at the next one.
             self.focus = ui.input(|i| i.pointer.any_click());
         }
-        let enter = field.has_focus() && ui.input(|i| i.modifiers.is_none() && i.key_pressed(Key::Enter));
-        ui.add_space(4.0);
-        ui.horizontal(|ui| {
-            let mut button = |id: &str| {
-                let Some(spec) = s.registry().get(id) else { return false };
-                icon_button(ui, look, BACKLINKS, spec.icon, tr(spec.label), s.shortcut(spec), None).clicked()
-            };
-            let send = !s.chat.busy && button("chat.send");
-            if let Some(text) = send_now {
-                self.draft = text;
-            }
-            let send = send || enter || took;
-            // A command of Pyrite's runs even while the assistant answers, or without a model.
-            if send && let pyrite_engine::slash::Typed::Run(id, params) = s.typed_in_chat(&self.draft) {
-                self.draft.clear();
-                ask = Some(Ask::Run(id, params));
-            } else if send && !self.draft.trim().is_empty() {
-                if s.registry().get("chat.send").is_some_and(|c| s.why_off(c).is_none()) {
-                    ask = Some(Ask::Run("chat.send", json!({"text": std::mem::take(&mut self.draft)})));
-                } else if s.chat.model().is_none() {
-                    // Which model, first; what was typed waits.
-                    self.choosing = true;
-                }
-            }
-            if s.chat.busy && button("chat.stop") {
-                ask = Some(Ask::Run("chat.stop", json!({})));
-            }
-            if button("chat.new") {
-                ask = Some(Ask::Run("chat.new", json!({})));
-            }
-            if button("chat.history") {
-                ask = Some(Ask::Run("chat.history", json!({})));
-            }
-            let mode = s.chat.mode();
-            if chooser(ui, look, mode_name(mode), mode_doc(mode)).clicked() {
-                ask = Some(Ask::Run("chat.setMode", json!({})));
-            }
-            ask = self.model_menu(ui, look, s).or(ask.take());
-        });
-        ask
+        field.has_focus() && ui.input(|i| i.modifiers.is_none() && i.key_pressed(Key::Enter))
+    }
+
+    /// What is typed goes: a command of Pyrite's runs, even while the assistant answers or
+    /// without a model; else it is a message, which waits where none can be sent.
+    fn send(&mut self, s: &Session) -> Option<Ask> {
+        if let pyrite_engine::slash::Typed::Run(id, params) = s.typed_in_chat(&self.draft) {
+            self.draft.clear();
+            return Some(Ask::Run(id, params));
+        }
+        if self.draft.trim().is_empty() {
+            return None;
+        }
+        if s.registry().get("chat.send").is_some_and(|c| s.why_off(c).is_none()) {
+            return Some(Ask::Run("chat.send", json!({"text": std::mem::take(&mut self.draft)})));
+        }
+        // Which model, first; what was typed waits.
+        self.choosing |= s.chat.model().is_none();
+        None
     }
 }
 

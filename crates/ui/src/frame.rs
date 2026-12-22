@@ -102,71 +102,9 @@ impl App {
         // windows besides this one have drawn theirs.
         self.terminals_begin_frame();
         self.ready(&ctx);
-        self.back_button(&ctx);
-        self.ask_before_quitting(&ctx);
-        self.settle_row();
-        if self.keyboard_is_free(&ctx) && self.session.tab.terminal.is_some() {
-            self.terminal_keyboard(&ctx);
-        } else if self.keyboard_is_free(&ctx) {
-            self.keyboard(&ctx);
-        } else if !self.dialog_open() {
-            self.field_shortcuts(&ctx);
-        }
-        self.window_request(&ctx);
-        self.resize_edges(&ctx);
-        self.swipe(&ctx);
-        self.quick_font_size(&ctx);
-        // The first frame: starting took this long (Settings › General › Slow startup alert).
-        if !std::mem::replace(&mut self.started, true) {
-            self.startup_alert(pyrite_engine::log::since_start());
-        }
-        // Focus on Editor: a field that has the keyboard lets it go, and the note takes it.
-        if std::mem::take(&mut self.focus_editor) {
-            ctx.memory_mut(|m| {
-                if let Some(id) = m.focused() {
-                    m.surrender_focus(id);
-                }
-            });
-            self.editor.take_keyboard();
-        }
-        // After the swipe, which may have opened the palette (the quick action).
-        self.editor.keyboard_taken = !self.keyboard_is_free(&ctx);
-        // A field or a dialog that takes the keys releases the phone's keyboard: it comes back
-        // only on a touch of the note, not when they close.
-        if self.editor.keyboard_taken {
-            self.editor.touched = false;
-        }
-        // Another tab's note (opened, switched to, a terminal's closed) waits for a touch too.
-        if self.shown_tab != Some(self.session.tab.id) {
-            self.shown_tab = Some(self.session.tab.id);
-            self.editor.touched = false;
-        }
-
-        let focus = self.session.focus_mode();
-        self.top_strips.clear();
-        self.drops = tabs::Drops::default();
-        self.title_room = None;
-        self.title_rect = None;
-        if !focus && !(self.compact && self.bars_hidden) {
-            self.title_bar_place(ui, &ctx);
-            self.status_bar(ui, &ctx);
-            self.docked_navbar(ui);
-        }
-        self.side_room = ui.available_rect_before_wrap();
-        if !focus && !self.compact {
-            self.ribbon(ui, &ctx);
-            self.side_panels(ui, &ctx);
-        }
-        let asks = self.panes(ui, &ctx, focus);
-        self.follow_the_scroll(&ctx);
-        if !focus && self.compact {
-            self.drawers(&ctx);
-            let room = self.note_room.take();
-            self.floating_navbar(&ctx, room);
-        }
-        if let Some(rect) = self.title_rect {
-            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
-        }
+        self.input(&ctx);
+        self.keyboard_owner(&ctx);
+        let asks = self.places(ui, &ctx);
         self.refresh_suggestions();
         self.suggestions(&ctx);
         self.answer(asks);
@@ -181,6 +119,96 @@ impl App {
         // Every pane and separate window has painted its terminals: the ones it painted keep
         // asking for frames, the other started terminals stop until their tab shows again.
         self.terminals_end_frame();
+        self.hand_over(&ctx);
+        self.look.atlas_used(&ctx);
+        self.follow_typing(&ctx);
+        self.look.end_frame(&ctx);
+        // Last, once every widget (egui's own included) chose the pointer's shape.
+        ctx.output_mut(|o| o.cursor_icon = look::portable_cursor(o.cursor_icon));
+    }
+
+    /// The keys, the fingers and the window's own events, before anything is drawn.
+    fn input(&mut self, ctx: &egui::Context) {
+        self.back_button(ctx);
+        self.ask_before_quitting(ctx);
+        self.settle_row();
+        if self.keyboard_is_free(ctx) && self.session.tab.terminal.is_some() {
+            self.terminal_keyboard(ctx);
+        } else if self.keyboard_is_free(ctx) {
+            self.keyboard(ctx);
+        } else if !self.dialog_open() {
+            self.field_shortcuts(ctx);
+        }
+        self.window_request(ctx);
+        self.resize_edges(ctx);
+        self.swipe(ctx);
+        self.quick_font_size(ctx);
+        // The first frame: starting took this long (Settings › General › Slow startup alert).
+        if !std::mem::replace(&mut self.started, true) {
+            self.startup_alert(pyrite_engine::log::since_start());
+        }
+    }
+
+    /// Whose the keyboard is: the note's, or a field's or a dialog's; and when a phone's soft
+    /// keyboard waits for a touch.
+    fn keyboard_owner(&mut self, ctx: &egui::Context) {
+        // Focus on Editor: a field that has the keyboard lets it go, and the note takes it.
+        if std::mem::take(&mut self.focus_editor) {
+            ctx.memory_mut(|m| {
+                if let Some(id) = m.focused() {
+                    m.surrender_focus(id);
+                }
+            });
+            self.editor.take_keyboard();
+        }
+        // After the swipe, which may have opened the palette (the quick action).
+        self.editor.keyboard_taken = !self.keyboard_is_free(ctx);
+        // A field or a dialog that takes the keys releases the phone's keyboard: it comes back
+        // only on a touch of the note, not when they close.
+        if self.editor.keyboard_taken {
+            self.editor.touched = false;
+        }
+        // Another tab's note (opened, switched to, a terminal's closed) waits for a touch too.
+        if self.shown_tab != Some(self.session.tab.id) {
+            self.shown_tab = Some(self.session.tab.id);
+            self.editor.touched = false;
+        }
+    }
+
+    /// Each thing at its place: the bars, the side panels, the panes in the room left; what
+    /// they ask for.
+    fn places(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) -> Asks {
+        let focus = self.session.focus_mode();
+        self.top_strips.clear();
+        self.drops = tabs::Drops::default();
+        self.title_room = None;
+        self.title_rect = None;
+        if !focus && !(self.compact && self.bars_hidden) {
+            self.title_bar_place(ui, ctx);
+            self.status_bar(ui, ctx);
+            self.docked_navbar(ui);
+        }
+        self.side_room = ui.available_rect_before_wrap();
+        if !focus && !self.compact {
+            self.ribbon(ui, ctx);
+            self.side_panels(ui, ctx);
+        }
+        let asks = self.panes(ui, ctx, focus);
+        self.follow_the_scroll(ctx);
+        if !focus && self.compact {
+            self.drawers(ctx);
+            let room = self.note_room.take();
+            self.floating_navbar(ctx, room);
+        }
+        if let Some(rect) = self.title_rect {
+            ui.scope_builder(egui::UiBuilder::new().max_rect(rect).id_salt("titlebar"), |ui| self.titlebar(ui));
+        }
+        asks
+    }
+
+    /// What the commands run in this frame leave to the system: a folder to choose, an address
+    /// to open, a text or a picture to copy.
+    fn hand_over(&mut self, ctx: &egui::Context) {
         if std::mem::take(&mut self.session.choose_vault) {
             self.browse(None);
         }
@@ -200,11 +228,6 @@ impl App {
                 Err(e) => self.session.status = e,
             }
         }
-        self.look.atlas_used(&ctx);
-        self.follow_typing(&ctx);
-        self.look.end_frame(&ctx);
-        // Last, once every widget (egui's own included) chose the pointer's shape.
-        ctx.output_mut(|o| o.cursor_icon = look::portable_cursor(o.cursor_icon));
     }
 
     /// Before anything is drawn: the fonts, the outside world (files changed, the autosave's

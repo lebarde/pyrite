@@ -188,8 +188,9 @@ pub struct Line {
     pub(crate) origin: Pos2,
     /// The line's box (background, border), on screen.
     pub(super) frame: Rect,
-    /// Its Markdown syntax is hidden: links and boxes react to a plain click.
-    pub(super) rendered: bool,
+    /// The part of its source whose syntax shows: all of it in Source mode, what the caret or
+    /// the selection is in while it is edited; `None` when it is rendered whole.
+    pub(super) open: Option<std::ops::Range<usize>>,
     /// Its embeds (pictures, notes), placed on screen.
     pub(super) embeds: Vec<(Rect, crate::embeds::Shown)>,
     /// Only embeds, caret elsewhere: the embeds show in place of the text.
@@ -286,13 +287,46 @@ impl Line {
         crate::bidi::hit(&self.layout.galley, self.layout.bidi.as_deref(), (p - self.origin).to_pos2())
     }
 
+    /// The link whose text is under a screen point, and the place in its source there.
+    pub(super) fn link_under(&self, text: &str, p: Pos2) -> Option<(&LinkSpan, usize)> {
+        let c = if self.hide_text {
+            self.char_at(p)
+        } else {
+            crate::bidi::char_under(&self.layout.galley, (p - self.origin).to_pos2())?
+        };
+        let seg = self.layout.segs.iter().find(|s| s.shown.contains(&c))?;
+        let off = if seg.verbatim { offset_of(std::slice::from_ref(seg), text, c) } else { seg.source.start };
+        self.layout.links.iter().find(|l| l.range.contains(&off)).map(|l| (l, off))
+    }
+
+    /// Whether a link is being edited: the caret or the selection is inside it, not only beside
+    /// it, or the whole line shows as its source. A plain click then places the caret.
+    pub(super) fn edits(&self, link: &LinkSpan) -> bool {
+        self.open.as_ref().is_some_and(|o| o.start < link.range.end && link.range.start < o.end)
+    }
+
     pub(crate) fn rect(&self) -> Rect {
         Rect::from_min_size(self.origin, self.layout.galley.size())
     }
 
-    /// The source offset nearest to a screen point.
+    /// The source offset nearest to a screen point. Where syntax is hidden between two
+    /// characters, the side clicked counts: on the space after `[[link]]`, the caret goes past
+    /// the `]]`, not before them, where what is typed would go into the link; so does it past
+    /// the line's end. Not in a table's row, where what is hidden is the pipe between cells.
     pub(super) fn hit(&self, text: &str, p: Pos2) -> usize {
-        self.offset_of(text, self.char_at(p))
+        let c = self.char_at(p);
+        let Layout { galley, segs, cells, .. } = &*self.layout;
+        if !cells.is_empty() {
+            return self.offset_of(text, c);
+        }
+        match crate::bidi::char_under(galley, (p - self.origin).to_pos2()) {
+            Some(under) if under == c => match segs.iter().find(|s| s.shown.contains(&c)) {
+                Some(seg) => offset_of(std::slice::from_ref(seg), text, c),
+                None => self.offset_of(text, c),
+            },
+            None if c > 0 && segs.last().is_some_and(|s| s.shown.end <= c) => text.len(),
+            _ => self.offset_of(text, c),
+        }
     }
 }
 

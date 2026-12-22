@@ -110,6 +110,12 @@ fn place(anchor: Rect, size: Vec2, screen: Rect) -> Pos2 {
     pos2(anchor.left().clamp(screen.left(), max.x), top.clamp(screen.top(), max.y))
 }
 
+/// The height free under `anchor` or above it, the larger: a popover no taller never covers
+/// the link, which a Mod+click would then miss.
+fn room_beside(anchor: Rect, screen: Rect) -> f32 {
+    (screen.bottom() - anchor.bottom()).max(anchor.top() - screen.top()) - GAP
+}
+
 impl Preview {
     /// What it shows and where it was painted.
     #[cfg(test)]
@@ -213,7 +219,8 @@ impl Preview {
         let screen = ctx.content_rect();
         let margin = frame.total_margin().sum();
         let room = (screen.size() - margin).max(vec2(MIN_HEIGHT, MIN_HEIGHT));
-        let size = vec2(MAX_SIZE.x, open.height.clamp(MIN_HEIGHT, MAX_SIZE.y)).min(room);
+        let height = open.height.clamp(MIN_HEIGHT, MAX_SIZE.y).min(room_beside(open.anchor, screen) - margin.y);
+        let size = vec2(MAX_SIZE.x, height.max(MIN_HEIGHT)).min(room);
         let at = place(open.anchor, size + margin, screen);
         let mut asked = None;
         let area = egui::Area::new(egui::Id::new("page-preview")).order(egui::Order::Foreground).fixed_pos(at).show(

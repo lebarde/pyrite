@@ -16,9 +16,8 @@ pub(super) enum Target {
     Fold(usize),
     /// A footnote's reference or its way back: the line to go to.
     Jump(usize),
-    /// A link, and whether its line is rendered (a plain click follows it there; Mod+click
-    /// opens it in a new tab).
-    Link(Pos, bool),
+    /// A link: a click follows it, Mod+click in a new tab.
+    Link(Pos),
     /// A note listed by an embedded search.
     Note(String),
     /// Reading view: a line's picture (its `nth`), shown full screen on a click.
@@ -50,6 +49,7 @@ pub(super) fn line_at(lines: &[Line], p: Pos2) -> Option<&Line> {
     })
 }
 
+/// What a click at `p` acts on, if not the text itself (`command`: Mod is held).
 pub(super) fn target_at(
     lines: &[Line],
     doc: &Document,
@@ -111,16 +111,10 @@ pub(super) fn target_at(
     if line.layout.boxes.iter().any(|b| c >= b.shown.start && c <= b.shown.end) {
         return Some(Target::Box(line.block));
     }
-    if !(line.rendered || command) {
-        return None;
-    }
+    // A link being edited is text: only Mod+click follows it (the owner's rule, 2026-12-21).
     let text = doc.block(line.block).map_or("", |b| b.text.as_str());
-    let off = line.offset_of(text, c);
-    line.layout
-        .links
-        .iter()
-        .find(|l| l.range.start < off && off < l.range.end || (l.range.start == off && c > 0))
-        .map(|l| Target::Link(Pos::new(line.block, l.range.start.max(off).min(l.range.end)), line.rendered))
+    let (link, off) = line.link_under(text, p)?;
+    (command || !line.edits(link)).then(|| Target::Link(Pos::new(line.block, off)))
 }
 
 /// The source position under a screen point: the line whose box is nearest vertically; below

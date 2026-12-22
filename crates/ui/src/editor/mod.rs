@@ -75,7 +75,7 @@ struct Placed {
     kind: Kind,
     origin: Pos2,
     frame: Rect,
-    rendered: bool,
+    open: Option<std::ops::Range<usize>>,
     embeds: Vec<(Rect, crate::embeds::Shown)>,
     hide_text: bool,
     code_label: Option<Arc<egui::Galley>>,
@@ -111,7 +111,7 @@ impl Under<'_> {
     /// a hand over what a click acts on.
     fn hover(&self, ui: &egui::Ui, s: &Session, p: Pos2) {
         let target = self.target(p, self.mods.command);
-        if let Some(Target::Link(at, _)) = &target
+        if let Some(Target::Link(at)) = &target
             && !self.view.preview
             && let Some(block) = self.view.doc.block(at.block)
             && let Some((link, false)) = pyrite_engine::cmd::links::link_in(s, block, at.off, self.view.path)
@@ -206,7 +206,7 @@ pub enum Action {
     Focus,
     Select(Selection),
     ToggleTask(usize),
-    /// Follow the link at a position; `true`: in a new tab (Mod+click on a rendered link).
+    /// Follow the link at a position; `true`: in a new tab (Mod+click).
     FollowLink(Pos, bool),
     /// Open a note of the vault (an embedded search's result); `true`: in a new tab.
     OpenNote(String, bool),
@@ -852,7 +852,7 @@ impl Editor {
                             layout: p.layout,
                             origin: p.origin,
                             frame: p.frame,
-                            rendered: p.rendered,
+                            open: p.open,
                             embeds: p.embeds,
                             hide_text: p.hide_text,
                             code_label: p.code_label,
@@ -1055,9 +1055,10 @@ impl Editor {
         *y = frame.bottom() + ls.margin.bottom;
         let hide_text = hide_text && !placed.is_empty();
         let code_label = info.code_label.as_deref().and_then(|name| paint::code_label(ui, look, name));
+        let open = if mode == Mode::Source { Some(pyrite_engine::render::ALL) } else { reveal.map(|(a, b)| a..b) };
         let checked = mode != Mode::Reading && !view.preview;
         let misspelled = self.spelling.of(s, block, checked);
-        Some(Placed { layout: l, kind, origin, frame, rendered, embeds: placed, hide_text, code_label, misspelled })
+        Some(Placed { layout: l, kind, origin, frame, open, embeds: placed, hide_text, code_label, misspelled })
     }
 
     /// Paint the placed lines in view: each one's box, the selection under its text, the text,
@@ -1264,7 +1265,7 @@ impl Editor {
         if (view.active || view.links) && resp.middle_clicked() {
             let at = ui.input(|i| i.pointer.interact_pos());
             match at.and_then(|p| under.target(p, true)) {
-                Some(Target::Link(at, _)) => *asked = Some(Action::FollowLink(at, true)),
+                Some(Target::Link(at)) => *asked = Some(Action::FollowLink(at, true)),
                 Some(Target::Note(path)) => *asked = Some(Action::OpenNote(path, true)),
                 _ => {}
             }
@@ -1274,7 +1275,7 @@ impl Editor {
         if !view.active {
             let link = resp.interact_pointer_pos().filter(|_| view.links && resp.clicked()).and_then(|p| {
                 match under.target(p, under.mods.command) {
-                    Some(Target::Link(at, _)) => Some(Action::FollowLink(at, under.mods.command)),
+                    Some(Target::Link(at)) => Some(Action::FollowLink(at, under.mods.command)),
                     Some(Target::Fold(block)) => {
                         Some(Action::Run("format.toggleCalloutFold", serde_json::json!({"block": block})))
                     }
@@ -1293,7 +1294,11 @@ impl Editor {
         // keyboard doesn't come for it (owner's request, 2026-12-17), nor the caret's handle;
         // up already, it stays.
         let tapped = resp.interact_pointer_pos().filter(|_| resp.clicked());
-        let target = tapped.and_then(|p| under.target(p, under.mods.command));
+        // Shift and Alt are for the text: a selection made longer, another cursor, over a link too.
+        let writes = under.mods.shift || under.mods.alt;
+        let target = tapped
+            .and_then(|p| under.target(p, under.mods.command))
+            .filter(|t| !(writes && matches!(t, Target::Link(_))));
         if tapped.is_some() && target.is_none() {
             self.touched = true;
             self.touched_now = true;
@@ -1343,7 +1348,7 @@ impl Editor {
                 self.jumped = Some(Jump { to });
                 None
             }
-            Target::Link(pos, rendered) => Some(Action::FollowLink(pos, rendered && command)),
+            Target::Link(pos) => Some(Action::FollowLink(pos, command)),
             Target::Note(path) => Some(Action::OpenNote(path, command)),
             Target::Sound(bar, r, p) => {
                 let name = crate::sound::relative(s, &bar.file);

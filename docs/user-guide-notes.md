@@ -8,6 +8,10 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 
 - Home and End go to the ends of the row the caret is on, as it shows on screen, not of the whole paragraph (owner's request, 2026-12-10). On a heading, a list item, a to-do or a quote, Home first goes to where the text starts, past the `#`, the bullet or the box; pressed again, to the very start of the line.
 
+## Links
+
+- A click on a link opens it, Mod+click or the middle button in a new tab. To change a link's text, click beside it, then move the caret into it with the arrows: its source shows, and clicks place the caret in it (owner's rule, 2026-12-21). A right click on the link offers to edit it too.
+
 ## Multiple cursors
 
 - **A desktop may take Alt+click before Pyrite sees it** (owner's request, 2026-11-20). XFCE's window manager (xfwm4) uses Alt+click and Alt+drag to move windows by default, so Alt+click never adds a cursor there. Say so, and how to free it: Settings › Window Manager Tweaks › Accessibility › "Key used to grab and move windows", or `xfconf-query -c xfwm4 -p /general/easy_click -s none`. Other desktops do the same out of the box or by a setting (KDE Plasma's Alt+drag to move windows with Meta or Alt, some GNOME and Cinnamon setups, Openbox and other window managers): name those found by then. Give the ways that need no Alt+click: Mod+Alt+Up and Mod+Alt+Down (a cursor above or below), Mod+D (the next occurrence).

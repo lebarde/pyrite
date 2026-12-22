@@ -218,6 +218,14 @@ pub(crate) fn hit(galley: &Galley, bidi: Option<&Bidi>, p: Pos2) -> usize {
     nearest.1
 }
 
+/// The character of `galley` whose glyph is under `p` (from the galley's top-left), between its
+/// left and right edges; `None` beside the text. Rows have gaps between them: the nearest counts.
+pub(crate) fn char_under(galley: &Galley, p: Pos2) -> Option<usize> {
+    let (start, row) = nearest_row(galley, p)?;
+    let x = p.x - row.pos.x;
+    row.row.glyphs.iter().position(|g| g.pos.x <= x && x < g.max_x()).map(|k| start.saturating_add(k))
+}
+
 /// The row under `p`, or the nearest one: the rows of a table row's cells are side by side,
 /// not in order from top to bottom.
 fn nearest_row(galley: &Galley, p: Pos2) -> Option<(usize, &PlacedRow)> {

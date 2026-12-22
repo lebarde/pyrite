@@ -3396,7 +3396,7 @@ fn strict_line_breaks_join_lines_in_reading_view() {
     let (end, next) = (at(&h, 0, 3), at(&h, 1, 0));
     assert!((next.y - end.y).abs() < 1.0 && next.x > end.x, "{end:?} {next:?}");
     assert!(at(&h, 3, 0).y > next.y + 4.0, "a blank line starts a paragraph");
-    let link = at(&h, 1, 7);
+    let link = at(&h, 1, 7) - egui::vec2(3.0, 0.0);
     for pressed in [true, false] {
         h.input_mut().events.push(egui::Event::PointerButton {
             pos: link,
@@ -8995,5 +8995,108 @@ fn the_middle_button_opens_a_new_tab_and_alt_arrows_walk_the_tab() {
     h.key_press_modifiers(Modifiers::ALT, Key::ArrowRight);
     h.run();
     assert_eq!(name(&h).as_deref(), Some("C"), "Alt+Right: forward");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Click for real at `at` of the open note, `held` held: the press and the release in frames
+/// of their own, once the pointer rests there.
+fn click_holding(h: &mut Harness<'static, App>, at: egui::Pos2, held: Modifiers) {
+    h.event(egui::Event::ModifiersChanged(held));
+    for pressed in [None, Some(true), Some(false)] {
+        h.event(egui::Event::PointerMoved(at));
+        if let Some(pressed) = pressed {
+            let button = egui::PointerButton::Primary;
+            h.event(egui::Event::PointerButton { pos: at, button, pressed, modifiers: held });
+        }
+        // Not until idle: with Mod held, the link's preview is on its way; and a button held
+        // more than 0.8 s is a drag.
+        h.run_steps(2);
+    }
+    h.event(egui::Event::ModifiersChanged(Modifiers::NONE));
+}
+
+/// What a click `dx` points from offset `at` of A.md's line `line` leads to, the caret at
+/// `caret` of the same line: the note shown, how many tabs, the caret.
+fn after_a_click(mode: &str, text: &str, caret: usize, at: usize, dx: f32, held: Modifiers) -> (String, usize, usize) {
+    let dir = temp_root().join(format!("pyrite-ui-linkclick-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), text).unwrap();
+    std::fs::write(dir.join("B.md"), "# B").unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    s.run("workspace.setViewMode", &json!({"mode": mode})).unwrap();
+    s.run("select.set", &json!({"anchor": {"block": 0, "off": caret}})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let doc = h.state().session.tab.doc.clone();
+    let p = h.state().editor.point_of(&doc, pyrite_engine::model::Pos::new(0, at)).expect("the line is shown");
+    click_holding(&mut h, p + egui::vec2(dx, 0.0), held);
+    let s = &h.state().session;
+    let note = s.tab.path.as_ref().and_then(|p| p.file_stem()).map(|n| n.to_string_lossy().into_owned());
+    let found = (note.unwrap_or_default(), s.tabs().len(), s.tab.sel.focus.off);
+    let _ = std::fs::remove_dir_all(&dir);
+    found
+}
+
+/// Owner's bug (2026-12-21): a click on a link follows it on the caret's line too, where it
+/// only placed the caret; it is edited by going into it from beside, and a click then places
+/// the caret.
+#[test]
+fn a_click_follows_a_link_on_the_carets_line() {
+    let click = |text, caret, at, dx| after_a_click("livePreview", text, caret, at, dx, Modifiers::NONE);
+    let followed = ("B".to_string(), 1, 0);
+    assert_eq!(click("go to [[B]] now", 0, 9, -2.0), followed);
+    assert_eq!(click("go to [bee](B.md) now", 0, 9, 0.0), followed);
+    assert_eq!(click("[[B]] now", 0, 3, -2.0), followed, "beside it, its source shows: still a link");
+    assert_eq!(click("go to [[B]]", 0, 11, 30.0), ("A".to_string(), 1, 11), "past the text: the caret, beside it");
+    assert_eq!(click("go to [[B]] now", 0, 11, 1.0), ("A".to_string(), 1, 11), "on the space after it: past the `]]`");
+    assert_eq!(click("go to **B** now", 0, 11, 1.0), ("A".to_string(), 1, 11), "bold text too");
+    assert_eq!(click("go to [[B]] now", 9, 9, 0.0), ("A".to_string(), 1, 9), "the caret in it: it is edited");
+    let source = after_a_click("source", "go to [[B]] now", 0, 9, 0.0, Modifiers::NONE);
+    assert_eq!(source, ("A".to_string(), 1, 9), "Source mode: text");
+}
+
+/// Mod+click on a link opens it in a new tab in every view, wherever the caret is; Shift+click
+/// over one selects to there.
+#[test]
+fn mod_click_on_a_link_opens_a_new_tab_everywhere() {
+    for (mode, caret) in [("livePreview", 0), ("livePreview", 9), ("source", 0), ("reading", 0)] {
+        let (note, tabs, _) = after_a_click(mode, "go to [[B]] now", caret, 9, -2.0, Modifiers::COMMAND);
+        assert_eq!((note.as_str(), tabs), ("B", 2), "{mode}, the caret at {caret}");
+    }
+    let (note, tabs, _) = after_a_click("livePreview", "go to [[B]] now", 0, 9, -2.0, Modifiers::SHIFT);
+    assert_eq!((note.as_str(), tabs), ("A", 1), "Shift+click is for the text");
+}
+
+/// The preview Mod shows over a link in the middle of a low window stands beside the link,
+/// never over it, where it took the click.
+#[test]
+fn a_preview_in_a_low_window_leaves_the_link_to_the_click() {
+    let text = "go to [[B]] now";
+    let lines = format!("x\n\n{text}");
+    let dir = temp_root().join(format!("pyrite-ui-lowpreview-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    std::fs::write(dir.join("A.md"), lines).unwrap();
+    std::fs::write(dir.join("B.md"), "long\n\n".repeat(60)).unwrap();
+    let mut s = Session::new(sample_document());
+    s.access = pyrite_engine::FileAccess::Unrestricted;
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "A.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    let doc = h.state().session.tab.doc.clone();
+    let p = h.state().editor.point_of(&doc, pyrite_engine::model::Pos::new(2, 9)).expect("the line is shown")
+        - egui::vec2(2.0, 0.0);
+    h.input_mut().events.push(egui::Event::ModifiersChanged(Modifiers::COMMAND));
+    h.input_mut().events.push(egui::Event::PointerMoved(p));
+    h.run_steps(8);
+    let (_, shown) = h.state().preview.shown().expect("Mod held: the preview shows");
+    assert!(!shown.contains(p), "{shown:?} covers the link at {p:?}");
+    click_holding(&mut h, p, Modifiers::COMMAND);
+    assert_eq!(h.state().session.tabs().len(), 2, "the click reached the link");
     let _ = std::fs::remove_dir_all(&dir);
 }

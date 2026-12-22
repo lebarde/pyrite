@@ -32,7 +32,7 @@ pub(super) struct Room<'a> {
 }
 
 /// The least width a line's text gets, however deep its box is.
-const MIN_TEXT_WIDTH: f32 = 40.0;
+pub(super) const MIN_TEXT_WIDTH: f32 = 40.0;
 
 /// Lay out one line: its text, the map to its source, what is drawn over it, its style.
 pub(super) fn layout_block(ui: &egui::Ui, look: &mut Look, line: &Showing<'_>, at: &Room<'_>) -> Layout {

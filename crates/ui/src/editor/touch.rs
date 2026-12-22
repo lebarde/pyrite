@@ -12,6 +12,7 @@ use pyrite_i18n::tr;
 
 use super::hit::hit_lines;
 use super::layout::Line;
+use super::place::Note;
 use super::{Action, Editor, View};
 use crate::look::FINGER;
 
@@ -126,17 +127,15 @@ impl Editor {
 
     /// The handles and the text bar, on a touch screen; what they ask for. `tapped`: the note
     /// was tapped in this frame; `menu`: the note's context menu, which ⋮ opens.
-    #[allow(clippy::too_many_arguments)]
     pub(super) fn touch(
         &mut self,
         ui: &egui::Ui,
-        s: &Session,
+        note: &Note<'_>,
         lines: &[Line],
-        view: View<'_>,
-        mode: Mode,
         tapped: bool,
         menu: egui::Id,
     ) -> Option<Action> {
+        let Note { s, view, mode, .. } = *note;
         if !self.keyboard_on_touch || !view.active {
             self.touch = Touch::default();
             return None;
@@ -271,7 +270,7 @@ impl Editor {
         editable: bool,
         menu: egui::Id,
     ) -> Option<Action> {
-        let (doc, sel) = (view.doc, view.sel);
+        let sel = view.sel;
         let selected = !sel.is_collapsed();
         let at_caret = self.touch.caret_bar.is_some_and(|at| Selection::caret(at) == sel) && editable;
         // Put away while a handle is held, the note scrolls, or the bar was used.
@@ -279,54 +278,12 @@ impl Editor {
         if !(selected || at_caret) || !quiet || self.touch.dismissed == Some(sel) {
             return None;
         }
-        if self.touch.dismissed.is_some_and(|d| d != sel) {
-            self.touch.dismissed = None;
-        }
-        let (a, b) = sel.ordered();
-        let (start, end) = (caret_at(lines, doc, a), caret_at(lines, doc, b));
-        let (top, bottom) = match (start, end) {
-            (Some(s), Some(e)) => (s.top().min(e.top()), s.bottom().max(e.bottom())),
-            (Some(r), None) | (None, Some(r)) => (r.top(), r.bottom()),
-            (None, None) => return None,
-        };
-        let x = match (start, end) {
-            (Some(s), Some(e)) if (s.center().y - e.center().y).abs() < 1.0 => (s.center().x + e.center().x) / 2.0,
-            (Some(r), None) | (None, Some(r)) if !selected => r.center().x,
-            _ => self.view_rect.map_or(ui.max_rect().center().x, |v| v.center().x),
-        };
-        let room_above = self.view_rect.is_none_or(|v| top - v.top() > FINGER + 2.0 * BAR_GAP);
-        let (place, pivot) = if room_above {
-            (pos2(x, top - BAR_GAP), Align2::CENTER_BOTTOM)
-        } else {
-            // Under the selection's handles.
-            (pos2(x, bottom + 2.0 * RADIUS * std::f32::consts::SQRT_2 + BAR_GAP), Align2::CENTER_TOP)
-        };
-        let share = s.share_sheet && selected;
-        let mut rows: Vec<(&str, Option<Action>)> = Vec::new();
-        let run = |id: &'static str| Some(Action::Run(id, serde_json::json!({})));
-        if selected && editable {
-            rows.push((tr("Cut"), run("edit.cut")));
-        }
-        if selected {
-            rows.push((tr("Copy"), run("edit.copy")));
-        }
-        if editable {
-            rows.push((tr("Paste"), run("edit.paste")));
-        }
-        if share {
-            rows.push((tr("Share"), run("edit.shareSelection")));
-        }
-        rows.push((tr("Select All"), run("select.all")));
+        // (Used for another selection: that one is gone.)
+        self.touch.dismissed = None;
+        let (place, pivot) = self.bar_place(ui, lines, view)?;
         // The apps that act on a text (a phone's: Translate…), by their own names, under ⋮ as
         // in Android's bar (too many for its row), then the note's menu.
-        let apps: Vec<(&str, Action)> = if selected {
-            s.text_apps
-                .iter()
-                .map(|app| (app.as_str(), Action::Run("edit.selectionToApp", serde_json::json!({"app": app}))))
-                .collect()
-        } else {
-            Vec::new()
-        };
+        let apps: &[String] = if selected { &s.text_apps } else { &[] };
         let overflow = self.touch.overflow == Some(sel) && !apps.is_empty();
         let ctx = ui.ctx().clone();
         let area = egui::Area::new(ui.id().with("text-bar"))
@@ -335,47 +292,12 @@ impl Editor {
             .fixed_pos(place)
             .constrain(true)
             .show(&ctx, |ui| {
-                egui::Frame::menu(ui.style())
-                    .show(ui, |ui| {
-                        let mut chosen = None;
-                        ui.horizontal(|ui| {
-                            for (label, action) in rows {
-                                let button = egui::Button::new(label).frame(false).min_size(vec2(FINGER, FINGER));
-                                if ui.add(button).clicked() {
-                                    chosen = Some(action.map_or(Pick::Menu, Pick::Run));
-                                }
-                            }
-                            // ⋮ (drawn: the bundled fonts have no such character).
-                            let (r, resp) = ui.allocate_exact_size(Vec2::splat(FINGER), Sense::click());
-                            let ink = ui.visuals().text_color();
-                            for dy in [-6.0, 0.0, 6.0] {
-                                ui.painter().circle_filled(r.center() + vec2(0.0, dy), 2.0, ink);
-                            }
-                            // Read aloud, and found by the tests, by its name.
-                            resp.widget_info(|| {
-                                egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("More options"))
-                            });
-                            if resp.on_hover_text(tr("More options")).clicked() {
-                                chosen = Some(if apps.is_empty() { Pick::Menu } else { Pick::More });
-                            }
-                        });
-                        if overflow {
-                            ui.separator();
-                            for (label, action) in &apps {
-                                let button = egui::Button::new(*label).frame(false).min_size(vec2(FINGER, FINGER));
-                                if ui.add(button).clicked() {
-                                    chosen = Some(Pick::Run(action.clone()));
-                                }
-                            }
-                            let button =
-                                egui::Button::new(tr("More options")).frame(false).min_size(vec2(FINGER, FINGER));
-                            if ui.add(button).clicked() {
-                                chosen = Some(Pick::Menu);
-                            }
-                        }
-                        chosen
-                    })
-                    .inner
+                let menu = egui::Frame::menu(ui.style());
+                menu.show(ui, |ui| {
+                    let row = ui.horizontal(|ui| bar_row(ui, s, selected, editable, !apps.is_empty())).inner;
+                    if overflow { app_rows(ui, apps).or(row) } else { row }
+                })
+                .inner
             });
         let chosen = area.inner?;
         if let Pick::More = chosen {
@@ -393,6 +315,75 @@ impl Editor {
             }
         }
     }
+
+    /// Where the text bar goes, and the point of it that goes there: over the selection,
+    /// between its ends on one row, else in the middle of the view; under it, past the handles,
+    /// without room above. `None` when no end of it is laid out.
+    fn bar_place(&self, ui: &egui::Ui, lines: &[Line], view: View<'_>) -> Option<(Pos2, Align2)> {
+        let (a, b) = view.sel.ordered();
+        let (start, end) = (caret_at(lines, view.doc, a), caret_at(lines, view.doc, b));
+        let ends = start.or(end)?.union(end.or(start)?);
+        let x = match (start, end) {
+            (Some(s), Some(e)) if (s.center().y - e.center().y).abs() < 1.0 => (s.center().x + e.center().x) / 2.0,
+            (Some(r), None) | (None, Some(r)) if view.sel.is_collapsed() => r.center().x,
+            _ => self.view_rect.map_or(ui.max_rect().center().x, |v| v.center().x),
+        };
+        let room_above = self.view_rect.is_none_or(|v| ends.top() - v.top() > FINGER + 2.0 * BAR_GAP);
+        Some(if room_above {
+            (pos2(x, ends.top() - BAR_GAP), Align2::CENTER_BOTTOM)
+        } else {
+            (pos2(x, ends.bottom() + 2.0 * RADIUS * std::f32::consts::SQRT_2 + BAR_GAP), Align2::CENTER_TOP)
+        })
+    }
+}
+
+/// A row or a cell of the text bar, as tall as a finger; whether it was touched.
+fn bar_button(ui: &mut egui::Ui, label: &str) -> bool {
+    ui.add(egui::Button::new(label).frame(false).min_size(vec2(FINGER, FINGER))).clicked()
+}
+
+/// The text bar's row: what can be done here, then ⋮ (`apps`: it lists them first).
+fn bar_row(ui: &mut egui::Ui, s: &Session, selected: bool, editable: bool, apps: bool) -> Option<Pick> {
+    let rows = [
+        (selected && editable, tr("Cut"), "edit.cut"),
+        (selected, tr("Copy"), "edit.copy"),
+        (editable, tr("Paste"), "edit.paste"),
+        (selected && s.share_sheet, tr("Share"), "edit.shareSelection"),
+        (true, tr("Select All"), "select.all"),
+    ];
+    let mut chosen = None;
+    for (_, label, id) in rows.into_iter().filter(|(shows, ..)| *shows) {
+        if bar_button(ui, label) {
+            chosen = Some(Pick::Run(Action::Run(id, serde_json::json!({}))));
+        }
+    }
+    // ⋮ (drawn: the bundled fonts have no such character).
+    let (r, resp) = ui.allocate_exact_size(Vec2::splat(FINGER), Sense::click());
+    let ink = ui.visuals().text_color();
+    for dy in [-6.0, 0.0, 6.0] {
+        ui.painter().circle_filled(r.center() + vec2(0.0, dy), 2.0, ink);
+    }
+    // Read aloud, and found by the tests, by its name.
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tr("More options")));
+    if resp.on_hover_text(tr("More options")).clicked() {
+        chosen = Some(if apps { Pick::More } else { Pick::Menu });
+    }
+    chosen
+}
+
+/// Under the text bar's row, ⋮ touched: the apps that act on a text, then the note's menu.
+fn app_rows(ui: &mut egui::Ui, apps: &[String]) -> Option<Pick> {
+    ui.separator();
+    let mut chosen = None;
+    for app in apps {
+        if bar_button(ui, app) {
+            chosen = Some(Pick::Run(Action::Run("edit.selectionToApp", serde_json::json!({"app": app}))));
+        }
+    }
+    if bar_button(ui, tr("More options")) {
+        chosen = Some(Pick::Menu);
+    }
+    chosen
 }
 
 /// What the text bar's touch chose.

@@ -1,19 +1,23 @@
 //! Painting over the laid-out lines: formulas, the selection, task checkboxes, embeds; and
 //! Markdown laid out as in Reading view for small views (a canvas's text cards).
 
+use std::ops::Range;
 use std::sync::Arc;
 
 use egui::epaint::text::cursor::CCursor;
 use egui::epaint::text::{LayoutJob, TextWrapping};
 use egui::{Galley, Pos2, Rect, Stroke, Vec2, pos2, vec2};
+use pyrite_engine::Session;
 use pyrite_engine::model::Document;
 use pyrite_engine::render::math::{self, MathLayout};
 use pyrite_engine::render::{Display, Mode, code};
-use pyrite_engine::style::Node;
+use pyrite_engine::style::{ComputedStyle, Node};
 
+use super::hit::icon_rect;
 use super::layout::{Bullet, Checkbox, Kind, Line, Painted};
 use super::pieces::{Piece, Showing};
-use crate::look::{Look, color, paint_box};
+use super::{EDITOR, Editor, View};
+use crate::look::{Look, color, paint_box, tint};
 
 /// A formula's look: its layout, its font size in points, its colour and its errors' colour.
 #[derive(Clone)]
@@ -22,6 +26,132 @@ pub(super) struct MathLook {
     pub(super) em: f32,
     pub(super) color: egui::Color32,
     pub(super) error: egui::Color32,
+}
+
+/// What is marked over a note's text, besides the selection: the wavy line's colour under a
+/// misspelled word; a search's matches, their background and where they are in a block's text.
+struct Marks<'a> {
+    misspelled: egui::Color32,
+    found: egui::Color32,
+    highlighted: &'a dyn Fn(&str) -> Vec<(usize, usize)>,
+}
+
+impl Editor {
+    /// Paint the placed lines in view, with what is marked over their text: the misspelled
+    /// words' wavy line, a search's matches (Vim's). In Focus Mode the paragraphs other than
+    /// the caret's are dimmed (the theme's `--focus-dim`).
+    pub(super) fn paint_marked(
+        &self,
+        ui: &egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        lines: &[Line],
+        view: View<'_>,
+        editor_style: &ComputedStyle,
+    ) {
+        let misspelled = look.style(&[EDITOR, Node::with("span", &["misspelled"])]);
+        let found = look.style(&[EDITOR, Node::with("span", &["search-match"])]);
+        let marks = Marks {
+            misspelled: tint(misspelled.color, &misspelled),
+            found: tint(found.background, &found),
+            highlighted: &|text| pyrite_engine::keymap::highlighted(s, text),
+        };
+        let (first, last) = view.sel.ordered();
+        let (painter, clip) = (ui.painter(), ui.clip_rect());
+        let mut faded = painter.clone();
+        faded.multiply_opacity(focus_dim(editor_style));
+        for line in lines.iter().filter(|l| l.frame.intersects(clip)) {
+            let dimmed = self.dim && (line.block < first.block || line.block > last.block);
+            paint_line(if dimmed { &faded } else { painter }, line, view, &marks, &s.sound);
+        }
+    }
+}
+
+/// The opacity of the paragraphs Focus Mode dims, as the theme says.
+fn focus_dim(editor_style: &ComputedStyle) -> f32 {
+    let asked = editor_style.var("--focus-dim").and_then(|v| v.trim().parse::<f32>().ok());
+    asked.filter(|f| f.is_finite()).unwrap_or(0.35).clamp(0.05, 1.0)
+}
+
+/// One line, from the back to the front: its box, its cells' and its inline boxes, the matches
+/// and the selections under its text, the text and what is drawn over it, its embeds.
+fn paint_line(
+    painter: &egui::Painter,
+    line: &Line,
+    view: View<'_>,
+    marks: &Marks<'_>,
+    sound: &pyrite_engine::sound::Sound,
+) {
+    paint_box(painter, line.frame, &line.layout.style);
+    paint_cells(painter, line);
+    let text = view.doc.block(line.block).map_or("", |b| b.text.as_str());
+    if !line.hide_text {
+        for (r, style) in &line.layout.backs {
+            paint_box(painter, r.translate(line.origin.to_vec2()), style);
+        }
+        for (from, to) in (marks.highlighted)(text) {
+            paint_selection(painter, line, text, from, to, false, marks.found);
+        }
+    }
+    for c in std::iter::once(&view.sel).chain(view.others).filter(|c| !c.is_collapsed()) {
+        let (a, b) = c.ordered();
+        if line.block >= a.block && line.block <= b.block {
+            let from = if line.block == a.block { a.off } else { 0 };
+            let to = if line.block == b.block { b.off } else { text.len() };
+            let fill = tint(line.layout.selection.background, &line.layout.selection);
+            paint_selection(painter, line, text, from, to, line.block < b.block, fill);
+        }
+    }
+    if !line.hide_text {
+        paint_text(painter, line, text, view, marks);
+    }
+    for (r, shown) in &line.embeds {
+        paint_embed(painter, *r, shown, sound);
+    }
+}
+
+/// A table row's cells: their background, and the border between each and the next (the last
+/// one's is the row's own).
+fn paint_cells(painter: &egui::Painter, line: &Line) {
+    let n = line.layout.cells.len();
+    for (k, (x, w, style)) in line.layout.cells.iter().enumerate() {
+        let left = line.origin.x + x;
+        let r = Rect::from_min_max(pos2(left, line.frame.top()), pos2(left + w, line.frame.bottom()));
+        if k + 1 < n {
+            paint_box(painter, r, style);
+        } else if style.background.a > 0 {
+            painter.rect_filled(r, 0.0, tint(style.background, style));
+        }
+    }
+}
+
+/// A line's text, and what is drawn in code over it: the misspelled words' waves, the boxes,
+/// bullets and icons in their rooms, a code block's language, the formulas.
+fn paint_text(painter: &egui::Painter, line: &Line, text: &str, view: View<'_>, marks: &Marks<'_>) {
+    let layout = &line.layout;
+    painter.galley(line.origin, Arc::clone(line.galley()), color(layout.style.color));
+    // Every misspelled word but the one being written.
+    let focus = view.sel.focus;
+    let on_line = view.active && focus.block == line.block;
+    let writing = |r: &Range<usize>| on_line && r.start <= focus.off && focus.off <= r.end;
+    for r in line.misspelled.iter().filter(|r| !writing(r)) {
+        super::spelling::paint_wave(painter, line, text, r, marks.misspelled);
+    }
+    for b in &layout.boxes {
+        paint_checkbox(painter, line, b);
+    }
+    for b in &layout.bullets {
+        paint_bullet(painter, line, b);
+    }
+    if let Some(label) = &line.code_label {
+        paint_code_label(painter, line, label);
+    }
+    for ic in &layout.icons {
+        crate::icons::paint(ic.name, painter, icon_rect(line, ic), color(ic.style.color));
+    }
+    for m in layout.maths.iter().chain(layout.preview.as_ref().map(|p| &p.formula)) {
+        paint_math(painter, line.origin + m.origin, m);
+    }
 }
 
 /// Turn a formula's layout into galleys and shapes (origin at its baseline's left end).

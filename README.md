@@ -223,7 +223,7 @@ On NixOS, `nix develop` gives a shell where cargo finds the windowing libraries,
 - **Clean room.** Pyrite follows the workflow of Obsidian 1.15.1, observed from the outside and pinned by tests ([behaviour](docs/behavior-parity.md), [what is still missing](docs/gaps.md)). Not a line, icon or asset comes from it; every asset is listed in [ATTRIBUTION.md](ATTRIBUTION.md).
 - **Checked by one command.** `cargo xtask ci` runs formatting, clippy, the tests, the assets' licences, the crates' layers, the docs' links, the 52 catalogs, the parity count and the web build.
 
-New to the code? [A tour](docs/tour.md) follows a key press from the window to the disk. Contributors and coding agents start with [AGENTS.md](AGENTS.md).
+New to the code? [Come and visit it](docs/code/Start%20here.md): guided tours, in English and in French, to read here or in Pyrite (`cargo run -p pyrite -- --vault docs/code`). Contributors and coding agents start with [AGENTS.md](AGENTS.md).
 
 ## Status
 

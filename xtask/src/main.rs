@@ -14,6 +14,7 @@ mod package;
 mod parity;
 mod release_notes;
 mod stats;
+mod visits;
 
 use std::path::PathBuf;
 use std::process::{Command, ExitCode};

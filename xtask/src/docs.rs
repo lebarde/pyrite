@@ -2,7 +2,8 @@
 //!
 //! - every progress doc (ROADMAP.md and docs/*.md, except generated ones) starts with a status
 //!   line `> **Last reviewed:** … · **Last updated:** … · **Change:** …`;
-//! - every relative Markdown link in the root's documents and docs/ points to a file that exists.
+//! - every relative Markdown link in the root's documents and docs/ points to a file that exists;
+//! - the visits of the code (docs/code) name and quote code that exists ([`crate::visits`]).
 
 use std::path::{Path, PathBuf};
 
@@ -63,13 +64,24 @@ fn md_files(root: &Path) -> Vec<PathBuf> {
         .map(|f| root.join(f))
         .filter(|p| p.exists())
         .collect();
-    if let Ok(dir) = std::fs::read_dir(root.join("docs")) {
-        let mut docs: Vec<PathBuf> =
-            dir.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|e| e == "md")).collect();
-        docs.sort();
-        files.extend(docs);
-    }
+    markdown_in(&root.join("docs"), &mut files);
     files
+}
+
+/// The Markdown files of a folder and its subfolders, in order (a vault's hidden ones aside).
+fn markdown_in(dir: &Path, out: &mut Vec<PathBuf>) {
+    let Ok(entries) = std::fs::read_dir(dir) else { return };
+    let mut entries: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    entries.sort();
+    for path in entries {
+        if path.is_dir() {
+            if !path.file_name().is_some_and(|n| n.to_string_lossy().starts_with('.')) {
+                markdown_in(&path, out);
+            }
+        } else if path.extension().is_some_and(|e| e == "md") {
+            out.push(path);
+        }
+    }
 }
 
 pub fn run(root: &Path) -> Result<(), String> {
@@ -78,16 +90,24 @@ pub fn run(root: &Path) -> Result<(), String> {
     for path in &files {
         let rel = path.strip_prefix(root).unwrap_or(path).to_string_lossy().replace('\\', "/");
         let text = std::fs::read_to_string(path).map_err(|e| format!("{rel}: {e}"))?;
-        if rel == "ROADMAP.md" || rel.starts_with("docs/") {
+        // (A folder of docs/ is a book of its own, whose first page says where it stands.)
+        if rel == "ROADMAP.md" || rel.strip_prefix("docs/").is_some_and(|name| !name.contains('/')) {
             problems.extend(status_problems(&rel, &text));
         }
         let base = path.parent().unwrap_or(root);
         for link in relative_links(&text) {
-            if !base.join(&link).exists() {
+            if !base.join(crate::visits::percent_decoded(&link)).exists() {
                 problems.push(format!("{rel}: broken link `{link}`"));
             }
         }
     }
+    let visits: Vec<String> = files
+        .iter()
+        .filter_map(|p| p.strip_prefix(root).ok())
+        .map(|p| p.to_string_lossy().replace('\\', "/"))
+        .filter(|rel| rel.starts_with(crate::visits::VAULT))
+        .collect();
+    problems.extend(crate::visits::problems(root, &visits));
     if problems.is_empty() {
         println!("docs: {} file(s) checked, status lines and links OK", files.len());
         Ok(())

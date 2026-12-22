@@ -2,7 +2,7 @@
 
 > **Last reviewed:** 2026-11-06 · **Last updated:** 2026-11-06 · **Change:** major (first version) · **Target:** Obsidian 1.8.10
 
-For whoever opens Pyrite's code for the first time. [`architecture.md`](architecture.md) says what each part is; this page follows one thing through all of them: a letter typed in a note, from the key to the file on the disk. Read it with the code open. The names are real, and `cargo doc --no-deps --open` gives the same parts as a book, each crate opening on what it is for.
+For whoever opens Pyrite's code for the first time. (The visits now have a vault of their own, [`docs/code`](code/Start%20here.md), begun on 2026-12-22; this one will move there.) [`architecture.md`](architecture.md) says what each part is; this page follows one thing through all of them: a letter typed in a note, from the key to the file on the disk. Read it with the code open. The names are real, and `cargo doc --no-deps --open` gives the same parts as a book, each crate opening on what it is for.
 
 ## Before the key: what is on screen
 

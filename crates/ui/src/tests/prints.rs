@@ -140,10 +140,16 @@ fn keep(h: &Harness<'static, App>, name: &str) {
     std::fs::write(to.join(format!("{name}.txt")), print(h)).unwrap();
 }
 
-/// A session on a vault of the same name at each run (the vault's name shows).
-fn session(name: &str) -> Session {
+/// The empty folder of a vault of the same name at each run (the vault's name shows).
+fn vault_named(name: &str) -> std::path::PathBuf {
     let dir = temp_root().join("pyrite-prints").join(name).join("Vault");
     let _ = std::fs::remove_dir_all(&dir);
+    dir
+}
+
+/// A session on such a vault, its note open.
+fn session(name: &str) -> Session {
+    let dir = vault_named(name);
     std::fs::create_dir_all(dir.join("sub")).unwrap();
     std::fs::write(dir.join("Note.md"), NOTE).unwrap();
     std::fs::write(dir.join("Other.md"), "---\nstatus: done\n---\n# Other\nback to [[Note]]\n- [ ] do").unwrap();
@@ -323,6 +329,43 @@ fn prints_of_the_window() {
             keep(&h, &format!("window-{screen}-click-{row}"));
         }
     }
+}
+
+/// The settings, each page; a PDF searched; the chat, what is typed in it, its answer.
+#[test]
+#[ignore = "a tool: see the top of the file"]
+fn prints_of_the_tools() {
+    for (screen, size, touched) in SCREENS {
+        let mut h = staged(&format!("{screen}-pages"), "en", (size, touched), &[("workspace.openSettings", json!({}))]);
+        let sections = pyrite_engine::cmd::settings::describe(&h.state().session)["sections"].as_array().unwrap().len();
+        for i in 0..sections {
+            h.state_mut().settings.as_mut().unwrap().section = i;
+            h.run_steps(3);
+            keep(&h, &format!("tools-{screen}-settings-{i:02}"));
+        }
+        let mut s = session(&format!("{screen}-pdf"));
+        let doc = pyrite_engine::model::Document::from_text(&NOTE.repeat(4)).unwrap();
+        let (pdf, _) = pyrite_engine::pdf::export(&doc, &pyrite_engine::pdf::Options::default()).unwrap();
+        std::fs::write(s.vault_root.as_ref().unwrap().join("Paper.pdf"), pdf).unwrap();
+        s.run("file.open", &json!({"path": "Paper.pdf"})).unwrap();
+        let mut h = window(s, size, touched);
+        h.run_steps(5);
+        keep(&h, &format!("tools-{screen}-pdf"));
+        run(&mut h, "media.find", json!({"text": "Fruit"}));
+        h.run_steps(5);
+        keep(&h, &format!("tools-{screen}-pdf-found"));
+    }
+    let answer = vec![pyrite_harness::testing::says("In **May**, see [[Choir/Spring]].")];
+    for (name, typed) in [("typed", "When is it?"), ("commands", "/m"), ("command", "/model ")] {
+        let mut h = super::chat::window_on(&vault_named(&format!("chat-{name}")), answer.clone());
+        h.event(egui::Event::Text(typed.into()));
+        h.run_steps(5);
+        keep(&h, &format!("tools-chat-{name}"));
+    }
+    let mut h = super::chat::window_on(&vault_named("chat"), answer);
+    run(&mut h, "chat.send", json!({"text": "When is the concert?"}));
+    h.run_steps(8);
+    keep(&h, "tools-chat-answer");
 }
 
 /// Nothing asked for, nothing painted: whatever shows, in a language of either way, the window

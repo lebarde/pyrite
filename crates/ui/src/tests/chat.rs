@@ -15,6 +15,12 @@ use crate::tests::{click, frame, fresh_dir, harness};
 /// A window on a vault of one note, whose assistant gives these answers.
 pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Harness<'static, App>) {
     let dir = fresh_dir(&format!("chat-{name}"));
+    let h = window_on(&dir, replies);
+    (dir, h)
+}
+
+/// The same, the vault in the folder `dir`.
+pub(super) fn window_on(dir: &std::path::Path, replies: Vec<Reply>) -> Harness<'static, App> {
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
     std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
     let mut s = Session::new(Document::new());
@@ -26,7 +32,7 @@ pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Ha
     connect(&mut h, "Home", &["test"]);
     h.state_mut().run("workspace.showChat", json!({}));
     h.run();
-    (dir, h)
+    h
 }
 
 /// Add a connector with these models.

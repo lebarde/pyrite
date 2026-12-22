@@ -166,7 +166,7 @@ fn entries(inner: &[String]) -> Vec<Result<Entry<'_>, &String>> {
     let mut i = 0usize;
     while let Some(line) = inner.get(i) {
         let top = !line.starts_with([' ', '\t', '-', '#']) && line.contains(':');
-        let key = line.split_once(':').map(|(k, _)| k.trim()).filter(|k| top && !k.is_empty());
+        let key = line.split_once(':').map(|(k, _)| key_of(k)).filter(|k| top && !k.is_empty());
         let Some(key) = key else {
             out.push(Err(line));
             i = i.saturating_add(1);
@@ -182,6 +182,13 @@ fn entries(inner: &[String]) -> Vec<Result<Entry<'_>, &String>> {
         i = end;
     }
     out
+}
+
+/// A property's name, as written before its `:`. YAML's white space is the space and the tab: a
+/// no-break space (`status\u{a0}: done`, as French types it) is a letter of the name, and makes
+/// another property of it.
+fn key_of(written: &str) -> &str {
+    written.trim_matches([' ', '\t'])
 }
 
 /// A quoted scalar's text: `Some` with what follows the closing quote, or `None` when `v` isn't
@@ -405,7 +412,7 @@ pub fn rename_property(doc: &mut Document, old: &str, new: &str) -> bool {
     let Some(value) = doc.frontmatter.remove(old) else { return false };
     doc.frontmatter.insert(new.to_string(), value);
     if let Some(fm) = &mut doc.source.frontmatter {
-        let at = fm.iter().skip(1).position(|l| l.split_once(':').is_some_and(|(k, _)| k.trim() == old));
+        let at = fm.iter().skip(1).position(|l| l.split_once(':').is_some_and(|(k, _)| key_of(k) == old));
         if let Some(line) = at.and_then(|i| fm.get_mut(i.saturating_add(1)))
             && let Some((_, rest)) = line.split_once(':')
         {

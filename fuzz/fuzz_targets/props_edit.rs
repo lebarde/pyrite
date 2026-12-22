@@ -32,9 +32,9 @@ fuzz_target!(|front: &str| {
     ];
     for (id, params, key) in edits {
         let old = yaml::parse(&pyrite_formats::frontmatter_source(&s.tab.doc)).unwrap_or(Yaml::Null);
-        if s.run(id, &params).is_err() {
-            continue;
-        }
+        // The property it says it changed: a name with white space around it may mean another.
+        let Ok(done) = s.run(id, &params) else { continue };
+        let key = done.get("key").and_then(|k| k.as_str()).map_or(key, String::from);
         let source = pyrite_formats::frontmatter_source(&s.tab.doc);
         let new = yaml::parse(&source).unwrap_or_else(|e| panic!("{e:?} reading:\n{source}"));
         assert_eq!(without(new, &key), without(old, &key), "after {id}, the frontmatter:\n{source}");

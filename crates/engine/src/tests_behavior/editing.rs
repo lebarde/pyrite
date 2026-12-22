@@ -792,6 +792,23 @@ fn properties_are_renamed_and_edited_as_yaml() {
 }
 
 /// The vault knows every property name, and a note's `tags` count as tags.
+/// Found by the fuzzer (2026-12-22): a name that ends in a space YAML keeps, the no-break one a
+/// French keyboard puts before a colon, was read as the property without it.
+#[test]
+fn a_property_is_the_one_of_exactly_that_name() {
+    let mut s = Session::new(
+        pyrite_formats::read(pyrite_formats::Format::Markdown, "---\nstatus: a\nstatus\u{a0}: b\n---\nx\n".as_bytes())
+            .unwrap(),
+    );
+    let source = |s: &Session| pyrite_formats::frontmatter_source(&s.tab.doc);
+    s.run("props.editProperty", &json!({"key": "status\u{a0}", "value": "c"})).unwrap();
+    assert_eq!(source(&s), "status: a\nstatus\u{a0}: c");
+    s.run("props.renameProperty", &json!({"key": "status\u{a0}", "name": "state"})).unwrap();
+    assert_eq!(source(&s), "status: a\nstate: c");
+    s.run("props.editProperty", &json!({"key": " status ", "value": "d"})).unwrap();
+    assert_eq!(source(&s), "status: d\nstate: c", "white space typed around a name is nothing");
+}
+
 #[test]
 fn the_index_knows_properties_and_their_tags() {
     let (mut s, root) = typed_vault("index-props", "status: draft\ntags: [alpha, \"#beta\"]");

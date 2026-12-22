@@ -308,8 +308,20 @@ fn add_property(s: &mut Session, a: Property) -> CmdResult {
     Ok(json!({"key": key, "value": value}))
 }
 
+/// The property a name typed means: the one of exactly that name if there is one, else the
+/// name without the white space around it. French writes a no-break space before a colon:
+/// `status\u{a0}: done` names `status\u{a0}`, which isn't `status`.
+fn meant(key: &str, exists: impl Fn(&str) -> bool) -> &str {
+    if exists(key) { key } else { key.trim() }
+}
+
+/// [`meant`] in the open note.
+fn of_the_note<'a>(s: &Session, key: &'a str) -> &'a str {
+    meant(key, |k| s.tab.doc.frontmatter.contains_key(k))
+}
+
 fn edit_property(s: &mut Session, a: Property) -> CmdResult {
-    let key = a.key.trim().to_string();
+    let key = of_the_note(s, &a.key).to_string();
     if key.is_empty() {
         return Err(CmdError::Params("property `key` cannot be empty".into()));
     }
@@ -334,7 +346,7 @@ fn edit_property(s: &mut Session, a: Property) -> CmdResult {
 }
 
 fn remove_property(s: &mut Session, a: Key) -> CmdResult {
-    let key = a.key.trim();
+    let key = of_the_note(s, &a.key);
     let removed = s.tab.doc.frontmatter.remove(key);
     match removed {
         Some(val) => {
@@ -349,7 +361,7 @@ fn delete_everywhere(s: &mut Session, a: Key) -> CmdResult {
     if s.vault_root.is_none() {
         return Err(CmdError::Disabled("no vault is open".into()));
     }
-    let key = a.key.trim();
+    let key = meant(&a.key, |k| s.tab.doc.frontmatter.contains_key(k) || !s.graph.notes_with_property(k).is_empty());
     let mut notes = s.graph.notes_with_property(key);
     notes.sort();
     // The open note as the editor has it (a property added and not saved yet counts).
@@ -369,7 +381,8 @@ fn delete_everywhere(s: &mut Session, a: Key) -> CmdResult {
 }
 
 fn rename_property(s: &mut Session, a: Rename) -> CmdResult {
-    let (key, name) = (a.key.trim(), a.name.trim());
+    let (key, name) = (of_the_note(s, &a.key).to_string(), a.name.trim());
+    let key = key.as_str();
     check_key(name)?;
     if name != key && s.tab.doc.frontmatter.contains_key(name) {
         return Err(CmdError::Failed(format!("property `{name}` already exists")));
@@ -382,7 +395,8 @@ fn rename_property(s: &mut Session, a: Rename) -> CmdResult {
 }
 
 fn set_type(s: &mut Session, a: SetType) -> CmdResult {
-    let key = a.key.trim();
+    let key = of_the_note(s, &a.key).to_string();
+    let key = key.as_str();
     check_key(key)?;
     fixed(key)?;
     let kind = chosen(a.kind);

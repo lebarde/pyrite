@@ -11,6 +11,7 @@ use serde_json::{Value, json};
 const COMMANDS: &[&str] = &[
     "text.insert",
     "text.enter",
+    "text.lineBreak",
     "text.backspace",
     "text.delete",
     "text.deleteWordBackward",

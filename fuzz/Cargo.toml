@@ -124,3 +124,9 @@ test = false
 doc = false
 bench = false
 
+[[bin]]
+name = "agents"
+path = "fuzz_targets/agents.rs"
+test = false
+doc = false
+bench = false

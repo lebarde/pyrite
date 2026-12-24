@@ -6707,3 +6707,422 @@ msgstr "ei muuttanut: {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Odotetaan vastaustasi…"
+
+msgid "Add a card"
+msgstr "Lisää kortti"
+
+msgid "Add a column"
+msgstr "Lisää sarake"
+
+msgid "Added to {name}"
+msgstr "Lisätty: {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Kansion kuvake koskee myös sen muistiinpanoja"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Kuukausi oikeassa paneelissa, piste niiden päivien kohdalla, joilla on muistiinpano"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Toiminto on oma komentosi: se saa näppäimen kohdassa Asetukset › Pikanäppäimet"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tyhjä kysely: kirjoita LIST, TABLE, TASK tai CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Valitsemasi kuvake tai emoji tiedoston tai kansion edessä"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Muistiinpano, johon palataan näppäimellä ja johon holvi avautuu"
+
+msgid "Archive the card"
+msgstr "Arkistoi kortti"
+
+msgid "Ask before making a day's note"
+msgstr "Kysy ennen päivän muistiinpanon luomista"
+
+msgid "Asking the vault…"
+msgstr "Holvista kysytään…"
+
+msgid "At top"
+msgstr "Ylimpänä"
+
+msgid "A value"
+msgstr "Arvo"
+
+msgid "Calendar"
+msgstr "Kalenteri"
+
+msgid "Change a style setting"
+msgstr "Muuta tyyliasetusta"
+
+msgid "Change the calendar's month"
+msgstr "Vaihda kalenterin kuukautta"
+
+msgid "Choose an icon"
+msgstr "Valitse kuvake"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Omia komentojasi: lisää rivi muistiinpanoon, luo muistiinpano mallista, suorita makro"
+
+msgid "Date and time format"
+msgstr "Päivämäärän ja ajan muoto"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Päivätyt ja toistuvat tehtävät sekä tasks-lohkot, jotka luettelevat ne koko holvista"
+
+msgid "Delete the card"
+msgstr "Poista kortti"
+
+msgid "Delete the column"
+msgstr "Poista sarake"
+
+msgid "Doing"
+msgstr "Työn alla"
+
+msgid "Done"
+msgstr "Valmis"
+
+msgid "Draw with an Extension"
+msgstr "Piirrä laajennuksella"
+
+msgid "Edit the card"
+msgstr "Muokkaa korttia"
+
+msgid "Extensions"
+msgstr "Laajennukset"
+
+msgid "File icons"
+msgstr "Tiedostokuvakkeet"
+
+msgid "Forget the recent files"
+msgstr "Unohda viimeisimmät tiedostot"
+
+msgid "Group"
+msgstr "Ryhmä"
+
+msgid "Highest priority"
+msgstr "Korkein prioriteetti"
+
+msgid "High priority"
+msgstr "Korkea prioriteetti"
+
+msgid "Medium priority"
+msgstr "Keskitason prioriteetti"
+
+msgid "Normal priority"
+msgstr "Tavallinen prioriteetti"
+
+msgid "Low priority"
+msgstr "Matala prioriteetti"
+
+msgid "Lowest priority"
+msgstr "Matalin prioriteetti"
+
+msgid "Homepage"
+msgstr "Aloitussivu"
+
+msgid "How many files"
+msgstr "Kuinka monta tiedostoa"
+
+msgid "Insert a Templater template"
+msgstr "Lisää Templater-malli"
+
+msgid "Invalid date"
+msgstr "Virheellinen päivämäärä"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Sen polku holvissa, kuten Koti tai Muistiinpanot/Alku; tyhjä: tämän päivän muistiinpano"
+
+msgid "Kanban boards"
+msgstr "Kanban-taulut"
+
+msgid "Lane"
+msgstr "Sarake"
+
+msgid "List Extensions"
+msgstr "Luettele laajennukset"
+
+msgid "List tasks"
+msgstr "Luettele tehtävät"
+
+msgid "Make the note of {date}"
+msgstr "Luo muistiinpano päivälle {date}"
+
+msgid "Move a card"
+msgstr "Siirrä kortti"
+
+msgid "Move the column"
+msgstr "Siirrä saraketta"
+
+msgid "Move the column left"
+msgstr "Siirrä saraketta vasemmalle"
+
+msgid "Move the column right"
+msgstr "Siirrä saraketta oikealle"
+
+msgid "Move to {name}"
+msgstr "Siirrä kohteeseen {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Uusi toiminto: lisää rivi muistiinpanoon"
+
+msgid "New action: make a note from a template"
+msgstr "Uusi toiminto: luo muistiinpano mallista"
+
+msgid "New action: the macro just recorded"
+msgstr "Uusi toiminto: juuri nauhoitettu makro"
+
+msgid "New cards go first"
+msgstr "Uudet kortit menevät ensimmäisiksi"
+
+msgid "New Kanban board"
+msgstr "Uusi Kanban-taulu"
+
+msgid "Previous month"
+msgstr "Edellinen kuukausi"
+
+msgid "Next month"
+msgstr "Seuraava kuukausi"
+
+msgid "No date"
+msgstr "Ei päivämäärää"
+
+msgid "No tags"
+msgstr "Ei tunnisteita"
+
+msgid "Note"
+msgstr "Muistiinpano"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban-liitännäisen muistiinpanot tauluina, joiden kortteja siirretään hiirellä"
+
+msgid "Nothing found"
+msgstr "Mitään ei löytynyt"
+
+msgid "Not recurring"
+msgstr "Ei toistu"
+
+msgid "Recurring"
+msgstr "Toistuu"
+
+msgid "Open a day's note"
+msgstr "Avaa päivän muistiinpano"
+
+msgid "Open a Note at a Line"
+msgstr "Avaa muistiinpano tietyltä riviltä"
+
+msgid "Open it with the vault"
+msgstr "Avaa se holvin mukana"
+
+msgid "Open the homepage"
+msgstr "Avaa aloitussivu"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Pane toistuvan tehtävän seuraava kerta sen alle"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite ei suorita skriptejä: nämä rivit jätetään pois: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Holvin kyselyt dataview-lohkoissa ja muodossa avain:: arvo kirjoitetut kentät"
+
+msgid "Query the vault"
+msgstr "Kysy holvista"
+
+msgid "Quick actions"
+msgstr "Pikatoiminnot"
+
+msgid "Reading the vault…"
+msgstr "Holvia luetaan…"
+
+msgid "Read the icon property"
+msgstr "Lue ominaisuus icon"
+
+msgid "Recent files"
+msgstr "Viimeisimmät tiedostot"
+
+msgid "Remove an action"
+msgstr "Poista toiminto"
+
+msgid "Remove its icon"
+msgstr "Poista sen kuvake"
+
+msgid "Rename the column"
+msgstr "Nimeä sarake uudelleen"
+
+msgid "Rename the tag"
+msgstr "Nimeä tunniste uudelleen"
+
+msgid "Replace the templates in the open note"
+msgstr "Korvaa avoimen muistiinpanon mallit"
+
+msgid "Reset the style settings"
+msgstr "Palauta tyyliasetukset"
+
+msgid "Set an Extension's Setting"
+msgstr "Muuta laajennuksen asetusta"
+
+msgid "Show the calendar"
+msgstr "Näytä kalenteri"
+
+msgid "Show the recent files"
+msgstr "Näytä viimeisimmät tiedostot"
+
+msgid "Show the style settings"
+msgstr "Näytä tyyliasetukset"
+
+msgid "Show the weeks' numbers"
+msgstr "Näytä viikkonumerot"
+
+msgid "Show your actions"
+msgstr "Näytä omat toimintosi"
+
+msgid "Style settings"
+msgstr "Tyyliasetukset"
+
+msgid "Tag"
+msgstr "Tunniste"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tunnisteet nimetään uudelleen ja yhdistetään kaikissa muistiinpanoissa kerralla"
+
+msgid "Tag tools"
+msgstr "Tunnistetyökalut"
+
+msgid "Tasks"
+msgstr "Tehtävät"
+
+msgid "Template"
+msgstr "Malli"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater-liitännäiselle kirjoitetut mallit ilman niiden JavaScriptiä: päivämäärät, otsikot, kysymykset"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition-liitännäisen ad-note-lohkot huomautuksina"
+
+msgid "The note has no heading “{name}”"
+msgstr "Muistiinpanossa ei ole otsikkoa ”{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Viimeksi avatut muistiinpanot vasemmassa paneelissa"
+
+msgid "The notes you open will be listed here"
+msgstr "Avaamasi muistiinpanot luetellaan tässä"
+
+msgid "There is a note “{name}” already"
+msgstr "Muistiinpano ”{name}” on jo olemassa"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Tunniste #{tag} on jo olemassa: valitse Yhdistä, niin niistä tulee yksi. Sen jälkeen niitä ei voi erottaa."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Teemojen ja katkelmien CSS:ssään ilmoittamat asetukset oikeassa paneelissa"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Käytössä oleva teema ja katkelmat eivät ilmoita asetuksia"
+
+msgid "Tick a listed task"
+msgstr "Merkitse luettelon tehtävä tehdyksi"
+
+msgid "Tick the card"
+msgstr "Merkitse kortti tehdyksi"
+
+msgid "Title"
+msgstr "Otsikko"
+
+msgid "To do"
+msgstr "Tehtävänä"
+
+msgid "Toggle the task done"
+msgstr "Vaihda tehtävä tehdyksi tai tekemättömäksi"
+
+msgid "Weeks start on Monday"
+msgstr "Viikko alkaa maanantaista"
+
+msgid "Write a Note"
+msgstr "Kirjoita muistiinpano"
+
+msgid "Write the day a task is done"
+msgstr "Kirjoita päivä, jona tehtävä on tehty"
+
+msgid "Today"
+msgstr "Tänään"
+
+msgid "January"
+msgstr "tammikuu"
+
+msgid "February"
+msgstr "helmikuu"
+
+msgid "March"
+msgstr "maaliskuu"
+
+msgid "April"
+msgstr "huhtikuu"
+
+msgid "May"
+msgstr "toukokuu"
+
+msgid "June"
+msgstr "kesäkuu"
+
+msgid "July"
+msgstr "heinäkuu"
+
+msgid "August"
+msgstr "elokuu"
+
+msgid "September"
+msgstr "syyskuu"
+
+msgid "October"
+msgstr "lokakuu"
+
+msgid "November"
+msgstr "marraskuu"
+
+msgid "December"
+msgstr "joulukuu"
+
+msgid "Monday"
+msgstr "maanantai"
+
+msgid "Tuesday"
+msgstr "tiistai"
+
+msgid "Wednesday"
+msgstr "keskiviikko"
+
+msgid "Thursday"
+msgstr "torstai"
+
+msgid "Friday"
+msgstr "perjantai"
+
+msgid "Saturday"
+msgstr "lauantai"
+
+msgid "Sunday"
+msgstr "sunnuntai"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Asetukset › Laajennukset"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tehtävä"
+msgstr[1] "{n} tehtävää"

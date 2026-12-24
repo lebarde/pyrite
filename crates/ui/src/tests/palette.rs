@@ -180,6 +180,10 @@ const PALETTE_PROMPTS: &[&str] = &[
     // A file of the computer: the system's file dialog would fit better (to do; dropping the
     // file on the note works).
     "file.addAttachment",
+    // A board's: its name, a card's text, a column's name.
+    "ext.kanban.newBoard",
+    "ext.kanban.addCard",
+    "ext.kanban.addLane",
 ];
 
 /// Owner's request (2026-11-12): every command of the palette runs with a fitting interface.

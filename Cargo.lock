@@ -3427,13 +3427,16 @@ dependencies = [
  "js-sys",
  "miniz_oxide 0.8.9",
  "pyrite-atlas",
+ "pyrite-extend",
  "pyrite-formats",
  "pyrite-geom",
  "pyrite-i18n",
  "pyrite-model",
+ "pyrite-modules",
  "pyrite-render",
  "pyrite-style",
  "pyrite-terminal",
+ "pyrite-value",
  "regex",
  "serde",
  "serde_json",
@@ -3442,6 +3445,19 @@ dependencies = [
  "ttf-parser",
  "unicode-normalization",
  "ureq",
+]
+
+[[package]]
+name = "pyrite-extend"
+version = "0.8.3"
+dependencies = [
+ "proptest",
+ "pyrite-formats",
+ "pyrite-model",
+ "pyrite-value",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.21",
 ]
 
 [[package]]
@@ -3542,6 +3558,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "pyrite-modules"
+version = "0.8.3"
+dependencies = [
+ "proptest",
+ "pyrite-extend",
+ "pyrite-formats",
+ "pyrite-i18n",
+ "pyrite-model",
+ "pyrite-value",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "pyrite-render"
 version = "0.8.3"
 dependencies = [
@@ -3588,6 +3619,14 @@ dependencies = [
  "unicode-bidi",
  "unicode-bidi-mirroring",
  "vello_cpu 0.1.0",
+]
+
+[[package]]
+name = "pyrite-value"
+version = "0.8.3"
+dependencies = [
+ "regex",
+ "serde_json",
 ]
 
 [[package]]

@@ -6,6 +6,7 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use egui::epaint::text::{LayoutJob, TextWrapping};
+use pyrite_engine::Session;
 use pyrite_engine::model::Block;
 use pyrite_engine::model::line::Direction;
 use pyrite_engine::render::footnote::{self, Footnotes};
@@ -34,6 +35,8 @@ pub(super) struct Showing<'a> {
     pub(super) reveal: Option<(usize, usize)>,
     /// The note's footnotes, for their numbers (Reading view).
     pub(super) notes: Option<&'a Footnotes>,
+    /// Where the modules that dress lines are, when some do.
+    pub(super) dressers: Option<&'a Session>,
 }
 
 /// A line's pieces and what dresses the line itself.
@@ -48,7 +51,7 @@ pub(super) struct Dressed {
 impl<'a> Showing<'a> {
     /// The line away from the selection, outside a formula, its footnotes not numbered.
     pub(super) fn away(block: &'a Block, kind: Kind, mode: Mode) -> Self {
-        Showing { block, kind, tex: "", mode, active: false, reveal: None, notes: None }
+        Showing { block, kind, tex: "", mode, active: false, reveal: None, notes: None, dressers: None }
     }
 
     /// The line's Markdown as runs: which characters show, and with which elements.
@@ -81,6 +84,9 @@ impl<'a> Showing<'a> {
         // Reading view numbers the footnotes.
         if let Some(n) = self.notes.filter(|_| mode == Mode::Reading && self.kind != Kind::Footnote) {
             footnote::renumber(&mut line, &block.text, n);
+        }
+        if let Some(s) = self.dressers.filter(|_| matches!(self.kind, Kind::Line | Kind::Callout { .. })) {
+            dress(&mut line, s, &block.text, mode, reveal.filter(|_| active).map(|(a, b)| a..b));
         }
         line
     }
@@ -139,18 +145,19 @@ impl<'a> Showing<'a> {
         let mut path = vec![EDITOR, node];
         path.extend(run.nodes.iter().zip(&class_lists).map(|(e, c)| Node::with(e.tag, c)));
         let style = look.style(&path);
-        let display = if style.hidden { Display::Hidden } else { run.display };
+        let display = if style.hidden { Display::Hidden } else { run.display.clone() };
         let replaced = matches!(display, Display::Replace(_));
         let drawn_as = |class| replaced && run.nodes.iter().any(|e| e.classes.contains(&class));
         let (is_box, is_bullet) = (drawn_as("checkbox"), drawn_as("bullet"));
         let source = self.block.text.get(run.range.clone()).unwrap_or("");
-        let text = match display {
+        let text = match &display {
             Display::Hidden => "",
             Display::Text => source,
             // A placeholder the width of a box; the box (or the bullet, in the same column,
             // so that an item's text starts where a task's does) is drawn in code.
             Display::Replace(_) if is_box || is_bullet => "\u{2003} ",
             Display::Replace(r) => r,
+            Display::Said(said) => said,
             // A zero-width placeholder after the formula's width (see `run::Run::add`).
             Display::Math => "\u{200b}",
         };
@@ -178,6 +185,30 @@ impl<'a> Showing<'a> {
             math,
         }
     }
+}
+
+/// `line` with what the modules say of its `text`: fields, dates.
+fn dress(line: &mut RenderLine, s: &Session, text: &str, mode: Mode, reveal: Option<Range<usize>>) {
+    use pyrite_engine::extend::MarkKind;
+    use pyrite_engine::render::{DATE, DETAIL, Dress, FIELD_KEY, FIELD_VALUE, OVERDUE};
+    let marks: Vec<_> = s
+        .marks(text, s.open_note().as_ref())
+        .into_iter()
+        .map(|m| {
+            let how = match m.kind {
+                MarkKind::Syntax => Dress::Syntax,
+                MarkKind::Said => Dress::Said(m.text.unwrap_or_default().into()),
+                MarkKind::Key => Dress::Node(FIELD_KEY),
+                MarkKind::Value => Dress::Node(FIELD_VALUE),
+                MarkKind::Date => Dress::Node(DATE),
+                MarkKind::Overdue => Dress::Node(OVERDUE),
+                MarkKind::Detail => Dress::Node(DETAIL),
+            };
+            let around = m.of.unwrap_or_else(|| m.range.clone());
+            (m.range, around, how)
+        })
+        .collect();
+    pyrite_engine::render::dress(line, &marks, mode, reveal.as_ref());
 }
 
 /// The first line of a fence shown as its diagram: the diagram is painted in place of the

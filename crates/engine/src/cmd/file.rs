@@ -1095,6 +1095,7 @@ pub(crate) fn load_settings(s: &mut Session) -> Value {
         s.property_types = crate::properties::load(&s.access, &root, s.settings_dir().as_deref());
     }
     s.appearance.scan_snippets(&s.access, s.settings_dir().as_deref());
+    s.load_plugins();
     s.files_version = s.files_version.wrapping_add(1);
     json!({"appearance": appearance, "options": options_report})
 }

@@ -382,6 +382,9 @@ pub struct Look {
     atlas_epoch: u64,
     /// The atlas' fill ratio at the end of the last frame, and the scale it was drawn at.
     atlas_seen: (f32, f32),
+    /// A text laid out at every frame: egui answers the very same one until it makes its fonts, and
+    /// their atlas, again.
+    atlas_probe: Option<Arc<egui::Galley>>,
     /// The window's styles turned for a right-to-left language ([`Look::style`]), by the
     /// address of the style turned (kept alive with it).
     mirrored: std::collections::HashMap<usize, (Arc<ComputedStyle>, Arc<ComputedStyle>)>,
@@ -420,6 +423,7 @@ impl Look {
             next_system: None,
             atlas_epoch: 0,
             atlas_seen: (0.0, 0.0),
+            atlas_probe: None,
             mirrored: std::collections::HashMap::new(),
             finger: false,
             transitions: Transitions::default(),
@@ -499,6 +503,13 @@ impl Look {
     pub fn watch_atlas(&mut self, ctx: &egui::Context) {
         let seen = (ctx.fonts(|f| f.font_atlas_fill_ratio()), ctx.pixels_per_point());
         self.note_atlas(seen);
+        // The fill says nothing of an atlas made again while it held little: the first frames of a
+        // window with few words, a board's (`an_atlas_made_again_while_nearly_empty_is_noticed`).
+        let probe = ctx.fonts_mut(|f| f.layout_no_wrap("P".into(), FontId::default(), egui::Color32::PLACEHOLDER));
+        if self.atlas_probe.as_ref().is_some_and(|last| !Arc::ptr_eq(last, &probe)) {
+            self.atlas_epoch = self.atlas_epoch.wrapping_add(1);
+        }
+        self.atlas_probe = Some(probe);
     }
 
     /// Note how full the atlas is at the end of a frame. Measured only as a frame starts, an

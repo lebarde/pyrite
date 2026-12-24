@@ -386,6 +386,8 @@ pub struct Appearance {
     /// The desktop window was made able to show it (a window is made see-through when it is
     /// created: the desktop app sets this from the choice it kept, [`crate::window`]).
     pub translucent_window: bool,
+    /// What the modules add to the theme: their rules, and the classes they give its root.
+    modules: (pyrite_extend::Style, Option<Arc<Stylesheet>>),
     built: Arc<Theme>,
 }
 
@@ -418,6 +420,7 @@ impl Default for Appearance {
             app_icon: None,
             translucent: false,
             translucent_window: false,
+            modules: Default::default(),
             built: Arc::new(Theme::default()),
         };
         a.rebuild();
@@ -451,6 +454,9 @@ impl Appearance {
         for s in &self.snippets {
             sheets.push((format!("snippet:{}", s.name), Arc::clone(&s.parsed)));
         }
+        if let Some(sheet) = &self.modules.1 {
+            sheets.push(("extensions".to_string(), Arc::clone(sheet)));
+        }
         let css = self.settings.css();
         if !css.is_empty() {
             sheets.push(("settings".to_string(), Arc::new(parse(&css))));
@@ -458,7 +464,26 @@ impl Appearance {
         if self.translucent && self.translucent_window {
             sheets.push(("translucent".to_string(), Arc::new(parse(TRANSLUCENT_CSS))));
         }
-        self.built = Arc::new(Theme::new(sheets, self.scheme));
+        self.built = Arc::new(Theme::new(sheets, self.scheme).with_root_classes(&self.modules.0.classes));
+    }
+
+    /// The texts of the theme in use and of the snippets.
+    pub(crate) fn sheet_texts(&self) -> Vec<&str> {
+        self.current_theme().into_iter().chain(&self.snippets).map(|s| s.css.as_str()).collect()
+    }
+
+    /// The same, to be kept.
+    pub(crate) fn sheets_shared(&self) -> Arc<Vec<Arc<str>>> {
+        Arc::new(self.sheet_texts().into_iter().map(Arc::from).collect())
+    }
+
+    /// What the modules add to the theme is this now.
+    pub(crate) fn set_modules_style(&mut self, style: pyrite_extend::Style) {
+        if self.modules.0 != style {
+            let sheet = (!style.css.is_empty()).then(|| Arc::new(parse(&style.css)));
+            self.modules = (style, sheet);
+            self.rebuild();
+        }
     }
 
     /// Diagnostics of the user's stylesheets, labelled with their name.

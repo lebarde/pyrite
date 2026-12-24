@@ -66,6 +66,11 @@ impl Editor {
         Some((room, y + top, y + bottom))
     }
 
+    /// What line `block` shows besides its text, and where (tests).
+    pub(crate) fn embeds_at(&self, block: usize) -> Vec<(egui::Rect, crate::embeds::Shown)> {
+        self.lines.iter().find(|l| l.block == block).map_or(Vec::new(), |l| l.embeds.clone())
+    }
+
     /// What line `block` embeds, as last placed: `image`, `note` or `missing`, with its size;
     /// and whether its text is hidden.
     pub fn embeds_of(&self, block: usize) -> (Vec<(&'static str, Vec2)>, bool) {
@@ -82,6 +87,7 @@ impl Editor {
                     crate::embeds::Shown::Diagram(..) => "diagram",
                     crate::embeds::Shown::Query(q, _) if q.is_error() => "query-error",
                     crate::embeds::Shown::Query(..) => "query",
+                    crate::embeds::Shown::Widget(_) => "widget",
                     crate::embeds::Shown::Sound(..) => "audio",
                     crate::embeds::Shown::Video(..) => "video",
                     crate::embeds::Shown::Remote(..) => "remote",

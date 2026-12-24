@@ -6489,6 +6489,234 @@ msgstr "Pagal jų nuorodas arba pagal tai, ką jos sako: saugyklos temų žemėl
 msgid "the vault has too many notes for a map on this device"
 msgstr "saugykloje per daug pastabų žemėlapiui šiame įrenginyje"
 
+msgid "Add a card"
+msgstr "Pridėti kortelę"
+
+msgid "Add a column"
+msgstr "Pridėti stulpelį"
+
+msgid "Added to {name}"
+msgstr "Pridėta į {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Aplanko piktograma galioja ir jo pastaboms"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mėnuo dešiniajame skydelyje, su tašku prie dienų, kurios turi dienos pastabą"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Veiksmas yra jūsų pačių komanda: klavišą ji gauna Nustatymai › Spartieji klavišai"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tuščia užklausa: rašykite LIST, TABLE, TASK arba CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Jūsų pasirinkta piktograma arba jaustukas prieš failą ar aplanką"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Pastaba, prie kurios grįžtama klavišu ir su kuria atveriama saugykla"
+
+msgid "Archive the card"
+msgstr "Archyvuoti kortelę"
+
+msgid "Ask before making a day's note"
+msgstr "Klausti prieš kuriant dienos pastabą"
+
+msgid "Asking the vault…"
+msgstr "Klausiama saugyklos…"
+
+msgid "At top"
+msgstr "Viršuje"
+
+msgid "A value"
+msgstr "Reikšmė"
+
+msgid "Calendar"
+msgstr "Kalendorius"
+
+msgid "Change a style setting"
+msgstr "Pakeisti stiliaus nustatymą"
+
+msgid "Change the calendar's month"
+msgstr "Pakeisti kalendoriaus mėnesį"
+
+msgid "Choose an icon"
+msgstr "Pasirinkti piktogramą"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Jūsų pačių komandos: pridėti eilutę prie pastabos, sukurti pastabą iš šablono, paleisti makrokomandą"
+
+msgid "Date and time format"
+msgstr "Datos ir laiko formatas"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Užduotys su data ir pasikartojančios bei tasks blokai, kurie jas išvardija iš visos saugyklos"
+
+msgid "Delete the card"
+msgstr "Ištrinti kortelę"
+
+msgid "Delete the column"
+msgstr "Ištrinti stulpelį"
+
+msgid "Doing"
+msgstr "Vykdoma"
+
+msgid "Done"
+msgstr "Atlikta"
+
+msgid "Draw with an Extension"
+msgstr "Piešti plėtiniu"
+
+msgid "Edit the card"
+msgstr "Taisyti kortelę"
+
+msgid "Extensions"
+msgstr "Plėtiniai"
+
+msgid "File icons"
+msgstr "Failų piktogramos"
+
+msgid "Forget the recent files"
+msgstr "Pamiršti paskutinius failus"
+
+msgid "Group"
+msgstr "Grupė"
+
+msgid "Highest priority"
+msgstr "Aukščiausias prioritetas"
+
+msgid "High priority"
+msgstr "Aukštas prioritetas"
+
+msgid "Medium priority"
+msgstr "Vidutinis prioritetas"
+
+msgid "Normal priority"
+msgstr "Įprastas prioritetas"
+
+msgid "Low priority"
+msgstr "Žemas prioritetas"
+
+msgid "Lowest priority"
+msgstr "Žemiausias prioritetas"
+
+msgid "Homepage"
+msgstr "Pradžios puslapis"
+
+msgid "How many files"
+msgstr "Kiek failų"
+
+msgid "Insert a Templater template"
+msgstr "Įterpti Templater šabloną"
+
+msgid "Invalid date"
+msgstr "Netinkama data"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Jos kelias saugykloje, pavyzdžiui, Namai arba Pastabos/Pradžia; tuščia: šiandienos pastaba"
+
+msgid "Kanban boards"
+msgstr "Kanban lentos"
+
+msgid "Lane"
+msgstr "Stulpelis"
+
+msgid "List Extensions"
+msgstr "Išvardyti plėtinius"
+
+msgid "List tasks"
+msgstr "Išvardyti užduotis"
+
+msgid "Make the note of {date}"
+msgstr "Sukurti {date} pastabą"
+
+msgid "Move a card"
+msgstr "Perkelti kortelę"
+
+msgid "Move the column"
+msgstr "Perkelti stulpelį"
+
+msgid "Move the column left"
+msgstr "Perkelti stulpelį į kairę"
+
+msgid "Move the column right"
+msgstr "Perkelti stulpelį į dešinę"
+
+msgid "Move to {name}"
+msgstr "Perkelti į {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Naujas veiksmas: pridėti eilutę prie pastabos"
+
+msgid "New action: make a note from a template"
+msgstr "Naujas veiksmas: sukurti pastabą iš šablono"
+
+msgid "New action: the macro just recorded"
+msgstr "Naujas veiksmas: ką tik įrašyta makrokomanda"
+
+msgid "New cards go first"
+msgstr "Naujos kortelės dedamos pirmos"
+
+msgid "New Kanban board"
+msgstr "Nauja Kanban lenta"
+
+msgid "Previous month"
+msgstr "Ankstesnis mėnuo"
+
+msgid "Next month"
+msgstr "Kitas mėnuo"
+
+msgid "No date"
+msgstr "Be datos"
+
+msgid "No tags"
+msgstr "Be žymų"
+
+msgid "Note"
+msgstr "Pastaba"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban papildinio pastabos, rodomos kaip lentos, kurių kortelės perkeliamos pele"
+
+msgid "Nothing found"
+msgstr "Nieko nerasta"
+
+msgid "Not recurring"
+msgstr "Nesikartoja"
+
+msgid "Recurring"
+msgstr "Kartojasi"
+
+msgid "Open a day's note"
+msgstr "Atverti dienos pastabą"
+
+msgid "Open a Note at a Line"
+msgstr "Atverti pastabą ties eilute"
+
+msgid "Open it with the vault"
+msgstr "Atverti ją kartu su saugykla"
+
+msgid "Open the homepage"
+msgstr "Atverti pradžios puslapį"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Kitą pasikartojančią užduotį dėti po ja"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite nevykdo scenarijų: šios eilutės praleistos: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Užklausos saugyklai dataview blokuose ir laukai, rašomi raktas:: reikšmė"
+
+msgid "Query the vault"
+msgstr "Klausti saugyklos"
+
+msgid "Quick actions"
+msgstr "Greitieji veiksmai"
+
 msgid "Reading the vault…"
 msgstr "Skaitoma saugykla…"
 
@@ -6714,3 +6942,192 @@ msgstr "nepakeitė {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Laukiama jūsų atsakymo…"
+
+msgid "Read the icon property"
+msgstr "Skaityti savybę icon"
+
+msgid "Recent files"
+msgstr "Paskutiniai failai"
+
+msgid "Remove an action"
+msgstr "Pašalinti veiksmą"
+
+msgid "Remove its icon"
+msgstr "Pašalinti jo piktogramą"
+
+msgid "Rename the column"
+msgstr "Pervadinti stulpelį"
+
+msgid "Rename the tag"
+msgstr "Pervadinti žymą"
+
+msgid "Replace the templates in the open note"
+msgstr "Pakeisti šablonus atvertoje pastaboje"
+
+msgid "Reset the style settings"
+msgstr "Atkurti stiliaus nustatymus"
+
+msgid "Set an Extension's Setting"
+msgstr "Pakeisti plėtinio nustatymą"
+
+msgid "Show the calendar"
+msgstr "Rodyti kalendorių"
+
+msgid "Show the recent files"
+msgstr "Rodyti paskutinius failus"
+
+msgid "Show the style settings"
+msgstr "Rodyti stiliaus nustatymus"
+
+msgid "Show the weeks' numbers"
+msgstr "Rodyti savaičių numerius"
+
+msgid "Show your actions"
+msgstr "Rodyti jūsų veiksmus"
+
+msgid "Style settings"
+msgstr "Stiliaus nustatymai"
+
+msgid "Tag"
+msgstr "Žyma"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Žymos, pervadinamos ir sujungiamos visose pastabose iš karto"
+
+msgid "Tag tools"
+msgstr "Žymų įrankiai"
+
+msgid "Tasks"
+msgstr "Užduotys"
+
+msgid "Template"
+msgstr "Šablonas"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater papildiniui parašyti šablonai be jų JavaScript: datos, pavadinimai, klausimai"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition papildinio ad-note blokai, rodomi kaip pastabų blokai"
+
+msgid "The note has no heading “{name}”"
+msgstr "Pastaboje nėra antraštės „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Neseniai atvertos pastabos, išvardytos kairiajame skydelyje"
+
+msgid "The notes you open will be listed here"
+msgstr "Čia bus išvardytos jūsų atveriamos pastabos"
+
+msgid "There is a note “{name}” already"
+msgstr "Pastaba „{name}“ jau yra"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Žyma #{tag} jau yra: pažymėkite Sujungti, kad iš jų liktų viena. Paskui jų nebus galima atskirti."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Nustatymai, kuriuos temos ir fragmentai skelbia savo CSS, dešiniajame skydelyje"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema ir naudojami fragmentai neskelbia jokių nustatymų"
+
+msgid "Tick a listed task"
+msgstr "Pažymėti sąrašo užduotį"
+
+msgid "Tick the card"
+msgstr "Pažymėti kortelę"
+
+msgid "Title"
+msgstr "Pavadinimas"
+
+msgid "To do"
+msgstr "Atlikti"
+
+msgid "Toggle the task done"
+msgstr "Perjungti užduotį: atlikta ar ne"
+
+msgid "Weeks start on Monday"
+msgstr "Savaitė prasideda pirmadienį"
+
+msgid "Write a Note"
+msgstr "Parašyti pastabą"
+
+msgid "Write the day a task is done"
+msgstr "Įrašyti dieną, kai užduotis atlikta"
+
+msgid "Today"
+msgstr "Šiandien"
+
+msgid "January"
+msgstr "sausis"
+
+msgid "February"
+msgstr "vasaris"
+
+msgid "March"
+msgstr "kovas"
+
+msgid "April"
+msgstr "balandis"
+
+msgid "May"
+msgstr "gegužė"
+
+msgid "June"
+msgstr "birželis"
+
+msgid "July"
+msgstr "liepa"
+
+msgid "August"
+msgstr "rugpjūtis"
+
+msgid "September"
+msgstr "rugsėjis"
+
+msgid "October"
+msgstr "spalis"
+
+msgid "November"
+msgstr "lapkritis"
+
+msgid "December"
+msgstr "gruodis"
+
+msgid "Monday"
+msgstr "pirmadienis"
+
+msgid "Tuesday"
+msgstr "antradienis"
+
+msgid "Wednesday"
+msgstr "trečiadienis"
+
+msgid "Thursday"
+msgstr "ketvirtadienis"
+
+msgid "Friday"
+msgstr "penktadienis"
+
+msgid "Saturday"
+msgstr "šeštadienis"
+
+msgid "Sunday"
+msgstr "sekmadienis"
+
+msgid "{month} {year}"
+msgstr "{year} m. {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Nustatymai › Plėtiniai"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} užduotis"
+msgstr[1] "{n} užduotys"
+msgstr[2] "{n} užduočių"

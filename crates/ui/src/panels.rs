@@ -5,6 +5,8 @@
 
 use egui::epaint::text::TextWrapping;
 use egui::{Sense, vec2};
+use pyrite_engine::extend::Side;
+use pyrite_engine::names::Name;
 use pyrite_engine::style::{Node, State};
 use pyrite_engine::{LeftView, RightView, Session};
 use pyrite_i18n::{fill, tr, trn};
@@ -98,24 +100,41 @@ pub fn search_field(ui: &mut egui::Ui, look: &mut Look, text: &mut String, hint:
 /// The left panel's buttons.
 pub fn left_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let v = s.workspace.left_view;
-    switcher(
-        ui,
-        look,
-        s,
-        EXPLORER,
-        &[
-            ("workspace.showFiles", v == LeftView::Files),
-            ("workspace.showSearch", v == LeftView::Search),
-            ("workspace.showTags", v == LeftView::Tags),
-            ("workspace.showBookmarks", v == LeftView::Bookmarks),
-        ],
-    )
+    let mut views = vec![
+        ("workspace.showFiles", v == LeftView::Files),
+        ("workspace.showSearch", v == LeftView::Search),
+        ("workspace.showTags", v == LeftView::Tags),
+        ("workspace.showBookmarks", v == LeftView::Bookmarks),
+    ];
+    views.extend(extensions(s, Side::Left, |id| v == LeftView::Extension(id)));
+    switcher(ui, look, s, EXPLORER, &views)
+}
+
+/// The modules' views of a panel, after its own: each one's command, and whether it shows.
+fn extensions(s: &Session, side: Side, shown: impl Fn(Name) -> bool) -> impl Iterator<Item = (&'static str, bool)> {
+    pyrite_engine::cmd::plugins::views(s, side).into_iter().map(move |id| (id, shown(Name(id))))
+}
+
+/// A module's view, by the command that shows it.
+pub fn extension(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    drawings: &mut crate::widgets::Drawings,
+    panel: Node<'static>,
+    id: &str,
+) -> Option<Ask> {
+    let subject = pyrite_engine::plugins::Subject::View { id: id.to_string() };
+    let widget = drawings.tree(ui.ctx(), s, subject, s.open_note())?;
+    let area = egui::ScrollArea::vertical().id_salt(id).auto_shrink([false, false]);
+    let asked = crate::kinetic::show(ui, area, |ui| drawings.show(ui, look, s, panel, &widget)).inner;
+    asked.map(|(act, new_tab)| Ask::Widget(act, new_tab))
 }
 
 /// The right panel's buttons.
 pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
     let v = s.workspace.right_view;
-    let views = [
+    let mut views = vec![
         ("workspace.showBacklinks", v == RightView::Backlinks),
         ("workspace.showOutline", v == RightView::Outline),
         ("workspace.showProperties", v == RightView::Properties),
@@ -126,8 +145,9 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
         ("workspace.showChat", v == RightView::Chat),
     ];
     // A window without an assistant doesn't offer the chat, last of them.
-    let shown = views.len() - usize::from(!s.chat.available);
-    switcher(ui, look, s, BACKLINKS, views.get(..shown).unwrap_or(&views))
+    views.truncate(views.len() - usize::from(!s.chat.available));
+    views.extend(extensions(s, Side::Right, |id| v == RightView::Extension(id)));
+    switcher(ui, look, s, BACKLINKS, &views)
 }
 
 /// A faint line in a panel: `text`, already in the user's language (the caller's `tr`, which
@@ -665,6 +685,13 @@ impl TagsPane {
                 let label = format!("#{}", tag.rsplit('/').next().unwrap_or(tag));
                 let resp =
                     row(ui, look, EXPLORER, &["note"], 14.0 * depth.min(8) as f32, &label, &count.to_string(), None);
+                if !pyrite_engine::cmd::plugins::in_menu(s, pyrite_engine::extend::Menu::Tag).is_empty() {
+                    crate::menu::show(egui::Popup::context_menu(&resp), |ui| {
+                        crate::menu::title(ui, look, "hash", tag);
+                        ask =
+                            crate::menu::extensions(ui, look, s, pyrite_engine::extend::Menu::Tag, tag).or(ask.take());
+                    });
+                }
                 if resp.on_hover_text(format!("#{tag}")).clicked() {
                     ask = Some(Ask::Run("workspace.showSearch", json!({"query": format!("tag:#{tag}")})));
                 }

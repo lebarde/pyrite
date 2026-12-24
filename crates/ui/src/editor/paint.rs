@@ -67,6 +67,23 @@ impl Editor {
     }
 }
 
+/// A line of a page ([`super::page::Written`]): no selection, nothing marked.
+pub(super) fn paint_plain(painter: &egui::Painter, line: &Line, doc: &Document, sound: &pyrite_engine::sound::Sound) {
+    let view = View {
+        doc,
+        sel: Default::default(),
+        others: &[],
+        tab: 0,
+        active: false,
+        title: None,
+        path: None,
+        preview: true,
+        links: true,
+    };
+    let none = egui::Color32::TRANSPARENT;
+    paint_line(painter, line, view, &Marks { misspelled: none, found: none, highlighted: &|_| Vec::new() }, sound);
+}
+
 /// The opacity of the paragraphs Focus Mode dims, as the theme says.
 fn focus_dim(editor_style: &ComputedStyle) -> f32 {
     let asked = editor_style.var("--focus-dim").and_then(|v| v.trim().parse::<f32>().ok());
@@ -375,6 +392,7 @@ pub(super) fn paint_embed(
         }
         Shown::Diagram(d, _) => d.paint(painter, r, egui::Color32::GRAY),
         Shown::Query(q, _) => q.paint(painter, r),
+        Shown::Widget(shot) => shot.paint(painter, r.min, sound, painter.ctx().pointer_hover_pos()),
         Shown::Sound(bar, _) => bar.paint(painter, r, sound),
         Shown::Video(bar, _) => crate::sound::paint_video(bar, painter, r, sound),
     }

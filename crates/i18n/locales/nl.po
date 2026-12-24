@@ -6706,3 +6706,422 @@ msgstr "wijzigde {notes} niet"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Wachten op je antwoord…"
+
+msgid "Add a card"
+msgstr "Een kaart toevoegen"
+
+msgid "Add a column"
+msgstr "Een kolom toevoegen"
+
+msgid "Added to {name}"
+msgstr "Toegevoegd aan {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Het pictogram van een map geldt voor de notities erin"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Een maand in het rechterpaneel, met een stip op de dagen die een dagnotitie hebben"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Een actie is een eigen opdracht: ze krijgt een toets in Instellingen › Sneltoetsen"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Een lege zoekvraag: schrijf LIST, TABLE, TASK of CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Een pictogram of emoji naar keuze voor een bestand of een map"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Een notitie om met een toets naar terug te keren, en waarmee de kluis opent"
+
+msgid "Archive the card"
+msgstr "De kaart archiveren"
+
+msgid "Ask before making a day's note"
+msgstr "Vragen voordat de notitie van een dag wordt gemaakt"
+
+msgid "Asking the vault…"
+msgstr "De kluis wordt bevraagd…"
+
+msgid "At top"
+msgstr "Bovenaan"
+
+msgid "A value"
+msgstr "Een waarde"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Change a style setting"
+msgstr "Een stijlinstelling wijzigen"
+
+msgid "Change the calendar's month"
+msgstr "De maand van de kalender wijzigen"
+
+msgid "Choose an icon"
+msgstr "Een pictogram kiezen"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Eigen opdrachten: een regel aan een notitie toevoegen, een notitie van een sjabloon maken, een macro uitvoeren"
+
+msgid "Date and time format"
+msgstr "Notatie van datum en tijd"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Taken met een datum en herhaling, en de tasks-blokken die ze uit de hele kluis tonen"
+
+msgid "Delete the card"
+msgstr "De kaart verwijderen"
+
+msgid "Delete the column"
+msgstr "De kolom verwijderen"
+
+msgid "Doing"
+msgstr "Bezig"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Draw with an Extension"
+msgstr "Tekenen met een extensie"
+
+msgid "Edit the card"
+msgstr "De kaart bewerken"
+
+msgid "Extensions"
+msgstr "Extensies"
+
+msgid "File icons"
+msgstr "Bestandspictogrammen"
+
+msgid "Forget the recent files"
+msgstr "De recente bestanden vergeten"
+
+msgid "Group"
+msgstr "Groep"
+
+msgid "Highest priority"
+msgstr "Hoogste prioriteit"
+
+msgid "High priority"
+msgstr "Hoge prioriteit"
+
+msgid "Medium priority"
+msgstr "Gemiddelde prioriteit"
+
+msgid "Normal priority"
+msgstr "Normale prioriteit"
+
+msgid "Low priority"
+msgstr "Lage prioriteit"
+
+msgid "Lowest priority"
+msgstr "Laagste prioriteit"
+
+msgid "Homepage"
+msgstr "Startpagina"
+
+msgid "How many files"
+msgstr "Hoeveel bestanden"
+
+msgid "Insert a Templater template"
+msgstr "Een Templater-sjabloon invoegen"
+
+msgid "Invalid date"
+msgstr "Ongeldige datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Het pad ervan in de kluis, zoals Start of Notities/Begin; leeg: de dagnotitie van vandaag"
+
+msgid "Kanban boards"
+msgstr "Kanbanborden"
+
+msgid "Lane"
+msgstr "Kolom"
+
+msgid "List Extensions"
+msgstr "De extensies tonen"
+
+msgid "List tasks"
+msgstr "De taken tonen"
+
+msgid "Make the note of {date}"
+msgstr "De notitie van {date} maken"
+
+msgid "Move a card"
+msgstr "Een kaart verplaatsen"
+
+msgid "Move the column"
+msgstr "De kolom verplaatsen"
+
+msgid "Move the column left"
+msgstr "De kolom naar links verplaatsen"
+
+msgid "Move the column right"
+msgstr "De kolom naar rechts verplaatsen"
+
+msgid "Move to {name}"
+msgstr "Verplaatsen naar {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Nieuwe actie: een regel aan een notitie toevoegen"
+
+msgid "New action: make a note from a template"
+msgstr "Nieuwe actie: een notitie van een sjabloon maken"
+
+msgid "New action: the macro just recorded"
+msgstr "Nieuwe actie: de zojuist opgenomen macro"
+
+msgid "New cards go first"
+msgstr "Nieuwe kaarten komen vooraan"
+
+msgid "New Kanban board"
+msgstr "Nieuw kanbanbord"
+
+msgid "Previous month"
+msgstr "Vorige maand"
+
+msgid "Next month"
+msgstr "Volgende maand"
+
+msgid "No date"
+msgstr "Geen datum"
+
+msgid "No tags"
+msgstr "Geen tags"
+
+msgid "Note"
+msgstr "Notitie"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Notities van de Kanban-plug-in, getoond als borden waarvan de kaarten met de muis worden verplaatst"
+
+msgid "Nothing found"
+msgstr "Niets gevonden"
+
+msgid "Not recurring"
+msgstr "Niet terugkerend"
+
+msgid "Recurring"
+msgstr "Terugkerend"
+
+msgid "Open a day's note"
+msgstr "De notitie van een dag openen"
+
+msgid "Open a Note at a Line"
+msgstr "Een notitie op een regel openen"
+
+msgid "Open it with the vault"
+msgstr "Met de kluis openen"
+
+msgid "Open the homepage"
+msgstr "De startpagina openen"
+
+msgid "Put a recurring task's next one below it"
+msgstr "De volgende van een terugkerende taak eronder zetten"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite voert geen scripts uit: deze regels worden weggelaten: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Zoekvragen over de kluis, in dataview-blokken, en velden geschreven als sleutel:: waarde"
+
+msgid "Query the vault"
+msgstr "De kluis bevragen"
+
+msgid "Quick actions"
+msgstr "Snelle acties"
+
+msgid "Reading the vault…"
+msgstr "De kluis wordt gelezen…"
+
+msgid "Read the icon property"
+msgstr "De eigenschap icon lezen"
+
+msgid "Recent files"
+msgstr "Recente bestanden"
+
+msgid "Remove an action"
+msgstr "Een actie verwijderen"
+
+msgid "Remove its icon"
+msgstr "Het pictogram verwijderen"
+
+msgid "Rename the column"
+msgstr "De kolom hernoemen"
+
+msgid "Rename the tag"
+msgstr "De tag hernoemen"
+
+msgid "Replace the templates in the open note"
+msgstr "De sjablonen in de open notitie vervangen"
+
+msgid "Reset the style settings"
+msgstr "De stijlinstellingen herstellen"
+
+msgid "Set an Extension's Setting"
+msgstr "Een instelling van een extensie wijzigen"
+
+msgid "Show the calendar"
+msgstr "De kalender tonen"
+
+msgid "Show the recent files"
+msgstr "De recente bestanden tonen"
+
+msgid "Show the style settings"
+msgstr "De stijlinstellingen tonen"
+
+msgid "Show the weeks' numbers"
+msgstr "De weeknummers tonen"
+
+msgid "Show your actions"
+msgstr "Uw acties tonen"
+
+msgid "Style settings"
+msgstr "Stijlinstellingen"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tags in alle notities tegelijk hernoemen en samenvoegen"
+
+msgid "Tag tools"
+msgstr "Taggereedschap"
+
+msgid "Tasks"
+msgstr "Taken"
+
+msgid "Template"
+msgstr "Sjabloon"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Sjablonen geschreven voor de Templater-plug-in, zonder hun JavaScript: datums, titels, vragen"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "De ad-note-blokken van de Admonition-plug-in, getoond als callouts"
+
+msgid "The note has no heading “{name}”"
+msgstr "De notitie heeft geen kop “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "De laatst geopende notities, in het linkerpaneel"
+
+msgid "The notes you open will be listed here"
+msgstr "De notities die u opent, komen hier te staan"
+
+msgid "There is a note “{name}” already"
+msgstr "Er is al een notitie “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Er is al een tag #{tag}: vink Samenvoegen aan om er één van te maken. Daarna zijn ze niet meer te onderscheiden."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "De instellingen die thema’s en fragmenten in hun CSS opgeven, in het rechterpaneel"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Het thema en de gebruikte fragmenten geven geen instelling op"
+
+msgid "Tick a listed task"
+msgstr "Een taak in een lijst afvinken"
+
+msgid "Tick the card"
+msgstr "De kaart afvinken"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To do"
+msgstr "Te doen"
+
+msgid "Toggle the task done"
+msgstr "De taak als gedaan omschakelen"
+
+msgid "Weeks start on Monday"
+msgstr "De week begint op maandag"
+
+msgid "Write a Note"
+msgstr "Een notitie schrijven"
+
+msgid "Write the day a task is done"
+msgstr "De dag schrijven waarop een taak klaar is"
+
+msgid "Today"
+msgstr "Vandaag"
+
+msgid "January"
+msgstr "januari"
+
+msgid "February"
+msgstr "februari"
+
+msgid "March"
+msgstr "maart"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "mei"
+
+msgid "June"
+msgstr "juni"
+
+msgid "July"
+msgstr "juli"
+
+msgid "August"
+msgstr "augustus"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"
+
+msgid "Monday"
+msgstr "maandag"
+
+msgid "Tuesday"
+msgstr "dinsdag"
+
+msgid "Wednesday"
+msgstr "woensdag"
+
+msgid "Thursday"
+msgstr "donderdag"
+
+msgid "Friday"
+msgstr "vrijdag"
+
+msgid "Saturday"
+msgstr "zaterdag"
+
+msgid "Sunday"
+msgstr "zondag"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Instellingen › Extensies"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} taak"
+msgstr[1] "{n} taken"

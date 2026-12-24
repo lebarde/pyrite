@@ -71,6 +71,8 @@ pub enum LeftView {
     Tags,
     /// The bookmarks.
     Bookmarks,
+    /// A module's view, by the command that shows it.
+    Extension(crate::names::Name),
 }
 
 /// What the right side panel shows.
@@ -94,6 +96,8 @@ pub enum RightView {
     Related,
     /// The chat with the assistant.
     Chat,
+    /// A module's view, by the command that shows it.
+    Extension(crate::names::Name),
 }
 
 /// The window's layout, as commands see it.
@@ -346,10 +350,14 @@ pub struct Session {
     pub(crate) last_command: Option<(String, Value)>,
     pub(crate) recording: Option<Vec<(String, Value)>>,
     depth: u8,
+    /// What the modules on have here ([`crate::plugins`]).
+    pub plugins: crate::plugins::Plugins,
+    /// The commands without the modules', and with them: the same one when none is on.
+    pub(crate) base_registry: Arc<Registry>,
     registry: Arc<Registry>,
 }
 
-fn default_registry() -> Arc<Registry> {
+pub(crate) fn default_registry() -> Arc<Registry> {
     static REG: OnceLock<Arc<Registry>> = OnceLock::new();
     Arc::clone(REG.get_or_init(|| Arc::new(crate::cmd::registry())))
 }
@@ -358,10 +366,13 @@ impl Session {
     /// A session on `doc`, with every command. It keeps nothing for the next one (settings, habits,
     /// snapshots, open tabs) until told where; `access` narrows what its commands may read and write.
     pub fn new(doc: Document) -> Self {
-        Self::with_registry(doc, default_registry())
+        let mut s = Self::with_registry(doc, default_registry());
+        // The modules that are on before anyone chose.
+        (s.plugins.on, s.registry) = crate::plugins::at_first();
+        s
     }
 
-    /// A session with its own registry (tests, plugins).
+    /// A session with its own registry and no module on (tests).
     pub fn with_registry(doc: Document, registry: Arc<Registry>) -> Self {
         Session {
             tab: crate::tabs::Tab { doc, ..crate::tabs::Tab::default() },
@@ -433,6 +444,8 @@ impl Session {
             last_command: None,
             recording: None,
             depth: 0,
+            plugins: Default::default(),
+            base_registry: Arc::clone(&registry),
             registry,
         }
     }
@@ -461,7 +474,8 @@ impl Session {
         self.commands_file = file.or_else(|| crate::io::cache_dir().map(|d| d.join(crate::recent::COMMANDS_FILE)));
         if let Some(f) = &self.commands_file {
             self.habits = crate::recent::read_commands(f);
-            self.habits.keep(|id| self.registry.get(id).is_some());
+            // A module's commands may come back with the vault that turns it on.
+            self.habits.keep(|id| self.registry.get(id).is_some() || id.starts_with(pyrite_extend::PREFIX));
         }
     }
 
@@ -506,6 +520,16 @@ impl Session {
     /// Its commands.
     pub fn registry(&self) -> &Registry {
         &self.registry
+    }
+
+    /// The same, to be kept while the session changes.
+    pub(crate) fn registry_shared(&self) -> Arc<Registry> {
+        Arc::clone(&self.registry)
+    }
+
+    /// Its commands are these from now on.
+    pub(crate) fn set_registry(&mut self, registry: Arc<Registry>) {
+        self.registry = registry;
     }
 
     /// Whether the caret is where an edit of the note left it (typing, a paste, Insert
@@ -555,6 +579,7 @@ impl Session {
         if self.depth >= MAX_DEPTH {
             return Err(CmdError::Failed(format!("{id}: commands nested too deep")));
         }
+        let watched = if self.depth == 0 { self.before_events() } else { None };
         let before = self.before(spec);
         let each = self.cursors_for(spec, params);
         let timer = crate::log::Timer::start();
@@ -568,7 +593,11 @@ impl Session {
                 if self.depth == 0 {
                     self.clear_error_status();
                 }
-                self.succeeded(spec, params, &before);
+                let changed = self.succeeded(spec, params, &before);
+                if self.depth == 0 && (watched.is_some() || self.plugins.has_news()) {
+                    self.tell_events(watched.as_ref(), changed);
+                }
+                self.follow_styles();
             }
             Err(e) => self.failed(e, before),
         }
@@ -656,9 +685,10 @@ impl Session {
 
     /// After a command that worked: the note's kinds follow its text, the tab is dirty if it
     /// changed (else its empty undo step goes), typing goes on or stops, the step is recorded,
-    /// the selection kept within the note, the tabs saved.
-    fn succeeded(&mut self, spec: &crate::CommandSpec, params: &Value, before: &Before) {
+    /// the selection kept within the note, the tabs saved. Answers whether the note changed.
+    fn succeeded(&mut self, spec: &crate::CommandSpec, params: &Value, before: &Before) -> bool {
         let id = spec.id;
+        let mut changed = false;
         if spec.mutates {
             self.tab.doc.ensure_nonempty();
             // Kinds follow the text: a command that typed `# ` made a heading. Only the lines it
@@ -667,7 +697,7 @@ impl Session {
                 Some(r) => self.tab.doc.reclassify_changed(&r.doc.blocks),
                 None => self.tab.doc.reclassify(),
             }
-            self.mark_changed(before);
+            changed = self.mark_changed(before);
             if self.depth == 0 && !matches!(id, "edit.undo" | "edit.redo" | "edit.repeat") {
                 self.last_command = Some((id.to_string(), params.clone()));
             }
@@ -693,12 +723,14 @@ impl Session {
         if self.depth == 0 && self.keep_tabs {
             crate::tabs::saved::persist(self);
         }
+        changed
     }
 
     /// What a command that may change the note did to the tab: another tab's note is left as
     /// it is; a note loaded starts a fresh history; a change makes it dirty and clears redo; no
-    /// change takes back the empty undo step. The history keeps [`UNDO_MAX`] steps.
-    fn mark_changed(&mut self, before: &Before) {
+    /// change takes back the empty undo step. The history keeps [`UNDO_MAX`] steps. Answers whether
+    /// the tab's note changed.
+    fn mark_changed(&mut self, before: &Before) -> bool {
         // A note with a file takes its title from the file's name: renaming it is no edit of
         // its text.
         let titled = self.tab.path.is_none();
@@ -726,6 +758,7 @@ impl Session {
             let extra = self.tab.history.len() - UNDO_MAX;
             self.tab.history.drain(..extra);
         }
+        changed && self.tab.id == before.tab
     }
 
     /// After a command that failed: what it changed is put back (never into another tab: a

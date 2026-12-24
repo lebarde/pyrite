@@ -12,7 +12,7 @@ use egui::{Event, Modifiers, MouseWheelUnit, Pos2, RawInput, Rect, TouchPhase, p
 use pyrite_engine::Session;
 use pyrite_engine::model::Document;
 use pyrite_engine::synthetic::bench::{
-    Samples, big_vault, canvas_vault, huge_note_file, notes, sized, spoil, told_vault,
+    Samples, big_vault, big_vault_named, canvas_vault, huge_note_file, notes, sized, spoil, told_vault,
 };
 use pyrite_engine::synthetic::note_path;
 use serde_json::{Value, json};
@@ -245,6 +245,78 @@ fn bench_frames_map() {
     w.app.run("graph.toggleLayout", json!({}));
     w.app.run("graph.toggleLayout", json!({}));
     w.frames(20, |_| Vec::new()).report(&format!("map: dots gliding to it ({count} notes)"), FRAME);
+}
+
+/// A note full of what the modules draw, over the big vault: what is asked goes through every note.
+const DASHBOARD: &str = "\
+```dataview\nTABLE status, length(file.outlinks) AS Links FROM #area3 SORT file.name DESC LIMIT 500\n```\n\n\
+```dataview\nLIST FROM #area1 WHERE contains(file.name, \"99\")\n```\n\n\
+```tasks\nnot done\nlimit 200\ngroup by filename\n```\n\n\
+There are `= length(this.file.outlinks)` links here.\n\nend\n";
+
+#[test]
+#[ignore]
+fn bench_frames_modules() {
+    let dir = big_vault_named("-modules").unwrap();
+    spoil(&dir).unwrap();
+    std::fs::write(dir.join("Dashboard.md"), DASHBOARD).unwrap();
+    let mut s = session();
+    s.run("vault.open", &json!({"path": dir})).unwrap();
+    for id in ["calendar", "icons", "recent-files", "homepage", "actions", "style-settings", "tag-tools", "templater"] {
+        s.run("plugins.setCorePlugin", &json!({"plugin": id, "on": true})).unwrap();
+    }
+    let n = notes();
+    // What is made on other threads, timed on its own.
+    let mut read = Samples::new();
+    s.run("file.open", &json!({"path": "Dashboard.md"})).unwrap();
+    let ask = |s: &Session, i: usize| {
+        let source = DASHBOARD.split("```").nth(1 + 2 * i).unwrap();
+        let (language, source) = source.split_once('\n').unwrap();
+        s.drawing(
+            pyrite_engine::plugins::Subject::Block { info: language.into(), source: source.into() },
+            s.open_note(),
+        )
+    };
+    let _ = ask(&s, 0);
+    let job = s.vault_job().expect("the vault to read");
+    read.time(|| s.vault_read(job.run()));
+    read.report(&format!("modules, on a thread: read the vault ({n} notes)"), 4000.0);
+    for (i, what) in ["a table of 500 rows", "a list, by its names", "200 tasks by note"].iter().enumerate() {
+        let mut t = Samples::new();
+        for _ in 0..5 {
+            let drawing = ask(&s, i).unwrap();
+            t.time(|| drawing.draw());
+        }
+        t.report(&format!("modules, on a thread: {what} ({n} notes)"), 500.0);
+    }
+    let mut w = Window::new(s);
+    let settle = |w: &mut Window| {
+        let mut t = Samples::new();
+        for i in 0..600 {
+            t.time(|| w.frame(Vec::new()));
+            if i > 5 && !w.app.editor.drawings.at_work() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        t
+    };
+    settle(&mut w).report("modules: frames while the drawings are made", FRAME);
+    w.frames(30, |_| Vec::new()).report("modules: idle frame, a note full of queries", FRAME);
+    w.frames(60, |_| wheel(-80.0)).report("modules: scrolling a note full of queries", FRAME);
+    w.run("caret.docEnd", json!({}));
+    w.frames(30, |_| typed("x")).report("modules: typing in a note full of queries", FRAME);
+    // A note saved: it is read again, alone, and what asks the vault is asked again.
+    let mut after = Samples::new();
+    for _ in 0..5 {
+        w.run("file.save", json!({}));
+        after.time(|| w.frame(Vec::new()));
+        settle(&mut w);
+    }
+    after.report("modules: the frame after a save", FRAME);
+    w.run("workspace.showFiles", json!({}));
+    w.run("ext.calendar.show", json!({}));
+    w.frames(30, |_| Vec::new()).report("modules: idle, icons in the explorer, a calendar", FRAME);
 }
 
 #[test]

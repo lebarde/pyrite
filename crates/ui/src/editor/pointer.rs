@@ -55,6 +55,7 @@ impl Under<'_> {
                 | Target::Fold(_)
                 | Target::Jump(_)
                 | Target::Note(_)
+                | Target::Widget(_)
                 | Target::Sound(..)
                 | Target::Picture(..),
             ) => egui::CursorIcon::PointingHand,
@@ -140,6 +141,7 @@ impl Editor {
             match at.and_then(|p| under.target(p, true)) {
                 Some(Target::Link(at)) => *asked = Some(Action::FollowLink(at, true)),
                 Some(Target::Note(path)) => *asked = Some(Action::OpenNote(path, true)),
+                Some(Target::Widget(act)) => *asked = Some(Action::Widget(act, true)),
                 _ => {}
             }
             return;
@@ -227,6 +229,7 @@ impl Editor {
             }
             Target::Link(pos) => Some(Action::FollowLink(pos, command)),
             Target::Note(path) => Some(Action::OpenNote(path, command)),
+            Target::Widget(act) => Some(Action::Widget(act, command)),
             Target::Sound(bar, r, p) => {
                 let name = crate::sound::relative(s, &bar.file);
                 let command = crate::sound::command(&bar.file);

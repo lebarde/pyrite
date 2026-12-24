@@ -872,7 +872,11 @@ impl Reading<'_> {
 
     /// A tag: only the start of a part may have one.
     fn tag(&mut self) -> Result<(), String> {
-        let name = self.name().to_ascii_lowercase();
+        let mut name = self.name().to_ascii_lowercase();
+        // A web page's root: what themes written for a browser hang their classes on.
+        if name == "body" {
+            name = "app".into();
+        }
         let part = self.part();
         if part.has_anything() {
             return Err(format!("the tag `{name}` must come first in its part"));

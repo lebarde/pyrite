@@ -50,10 +50,12 @@ pub mod mermaid;
 pub mod nav;
 pub(crate) mod newline;
 pub mod note_files;
+pub mod note_text;
 pub mod notes;
 pub mod options;
 pub(crate) mod pairing;
 pub mod pictures;
+pub mod plugins;
 pub mod preview;
 pub mod props;
 pub mod recorder;
@@ -97,6 +99,7 @@ pub fn registry() -> Registry {
     v.extend(nav::specs());
     v.extend(notes::specs());
     v.extend(note_files::specs());
+    v.extend(note_text::specs());
     v.extend(anchors::specs());
     v.extend(heading_rename::specs());
     v.extend(uri::specs());
@@ -143,6 +146,7 @@ pub fn registry() -> Registry {
     v.extend(canvas::specs());
     v.extend(recovery::specs());
     v.extend(mermaid::specs());
+    v.extend(plugins::specs());
     Registry::new(v)
 }
 

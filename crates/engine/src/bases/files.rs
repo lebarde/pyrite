@@ -264,18 +264,7 @@ pub fn gather(s: &crate::Session) -> Files {
             row.mtime = st.modified.map(value::system_ms);
         }
         let file = root.join(p.as_str());
-        row.ctime = crate::io::file_birth(&s.access, &file).map(|secs| {
-            let local = crate::clock::local(secs);
-            value::from_civil(
-                local.year,
-                local.month,
-                local.day,
-                i64::from(local.hour),
-                i64::from(local.minute),
-                i64::from(local.second),
-                0,
-            )
-        });
+        row.ctime = crate::io::file_birth(&s.access, &file).map(value::unix_ms);
         if row.ctime.is_none() {
             row.ctime = row.mtime;
         }

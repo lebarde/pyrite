@@ -21,6 +21,8 @@ pub(super) enum Target {
     Link(Pos),
     /// A note listed by an embedded search.
     Note(String),
+    /// A place of something a module drew.
+    Widget(crate::widgets::Act),
     /// Reading view: a line's picture (its `nth`), shown full screen on a click.
     Picture(usize, usize),
     /// A sound's bar, where it is, and the point on it.
@@ -66,6 +68,13 @@ pub(super) fn target_at(
     });
     if let Some(note) = note {
         return Some(Target::Note(note.to_string()));
+    }
+    let widget = line.embeds.iter().find_map(|(r, shown)| match shown {
+        crate::embeds::Shown::Widget(shot) => shot.hit(p - r.min.to_vec2()),
+        _ => None,
+    });
+    if let Some(act) = widget {
+        return Some(Target::Widget(act));
     }
     let sound = line.embeds.iter().find_map(|(r, shown)| match shown {
         crate::embeds::Shown::Sound(bar, _) | crate::embeds::Shown::Video(bar, _) if r.contains(p) => {

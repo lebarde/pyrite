@@ -38,6 +38,8 @@ pub enum Ask {
     DeleteMany(Vec<String>),
     /// Run a command (copy a path, change a property, switch a panel's view).
     Run(&'static str, serde_json::Value),
+    /// What a module drew was clicked: what that does; `true`: in a new tab.
+    Widget(crate::widgets::Act, bool),
     /// Ask for a command's parameters, filled from this JSON, in its form.
     Form(&'static str, String),
     /// Open a note, in a new tab if asked, and select what the search found on this line (the
@@ -100,6 +102,8 @@ pub struct Explorer {
     /// The height a row of each kind ([`row_kind`]) took when last drawn, margins and spacing
     /// included: what a row out of view is skipped by.
     pitch: std::collections::HashMap<&'static str, f32>,
+    /// The icons the modules give the files, and what they were asked from.
+    icons: ((u64, u64), std::collections::HashMap<String, Option<String>>),
     /// The open note's vault path, for the file it was computed from.
     current: Option<(Option<std::path::PathBuf>, Option<String>)>,
     /// The part of the list last shown: its top in the list, its height.
@@ -159,7 +163,7 @@ pub fn row(
     // What it shows names it from one frame to the next, not its place, which a list scrolled
     // or changed gives to another.
     let id = ui.id().with((label, indent.to_bits()));
-    row_sensing(ui, look, id, panel, classes, indent, label, hint, chevron, Sense::click())
+    row_sensing(ui, look, id, panel, classes, indent, (None, label), hint, chevron, Sense::click())
 }
 
 /// [`row`], known as `id` from one frame to the next, sensing `sense` (the explorer's rows are
@@ -171,7 +175,7 @@ fn row_sensing(
     panel: Node<'static>,
     classes: &[&str],
     indent: f32,
-    label: &str,
+    (icon, label): (Option<&str>, &str),
     hint: &str,
     chevron: Option<bool>,
     sense: Sense,
@@ -207,6 +211,18 @@ fn row_sensing(
         };
         ui.painter().add(egui::Shape::convex_polygon(pts, color(style.color), egui::Stroke::NONE));
         x += way * 14.0;
+    }
+    // Its icon, one of Pyrite's or a text (an emoji), in the same room.
+    if let Some(icon) = icon {
+        let side = style.font_size * 1.15;
+        let at = egui::Rect::from_center_size(egui::pos2(x + way * side / 2.0, rect.center().y), vec2(side, side));
+        if pyrite_engine::icons::path(icon).is_some() {
+            crate::icons::paint(icon, ui.painter(), at, color(style.color));
+        } else {
+            let font = egui::FontId::new(style.font_size, look.font(&style).family);
+            ui.painter().text(at.center(), Align2::CENTER_CENTER, icon, font, color(style.color));
+        }
+        x += way * (side + 5.0);
     }
     let far = if rtl { Align2::LEFT_CENTER } else { Align2::RIGHT_CENTER };
     // The hint at the end; the label up to it, cut with "…" when longer (a long file name in a
@@ -273,7 +289,7 @@ impl Explorer {
             EXPLORER,
             &["folder", "is-selected"],
             indent,
-            "",
+            (None, ""),
             "",
             Some(false),
             Sense::hover(),
@@ -634,7 +650,9 @@ impl Explorer {
         // drag would take it from the list): a file moves from its menu, Move file to….
         let sense = if look.finger { Sense::click() } else { Sense::click_and_drag() };
         let id = ui.id().with(&key);
-        let resp = row_sensing(ui, look, id, EXPLORER, &classes, indent, label, "", is_folder.then_some(open), sense);
+        let icon = self.icon_of(s, &key);
+        let named = (icon.as_deref(), label);
+        let resp = row_sensing(ui, look, id, EXPLORER, &classes, indent, named, "", is_folder.then_some(open), sense);
         if resp.drag_started() {
             resp.dnd_set_drag_payload(Self::dragged(s, &key));
         }
@@ -652,6 +670,9 @@ impl Explorer {
                 Self::folder_menu(ui, look, s, name, &key, ask);
             } else if let Some(a) = crate::menu::note(ui, look, s, label, Some(&key)) {
                 *ask = Some(Ask::from_note(a, key.clone()));
+            }
+            if !(selected && s.explorer.selected.len() > 1) {
+                *ask = crate::menu::extensions(ui, look, s, pyrite_engine::extend::Menu::File, &key).or(ask.take());
             }
         });
         if resp.clicked()
@@ -671,6 +692,19 @@ impl Explorer {
             });
             self.anchor = Some(key);
         }
+    }
+
+    /// The icon a module gives the file at `path`, asked once until the modules, their settings or
+    /// the vault they read change.
+    fn icon_of(&mut self, s: &Session, path: &str) -> Option<String> {
+        if !s.gives_icons() {
+            return None;
+        }
+        let (vault, modules, _) = s.drawn_from();
+        if self.icons.0 != (vault, modules) {
+            self.icons = ((vault, modules), Default::default());
+        }
+        self.icons.1.entry(path.to_string()).or_insert_with(|| s.file_icon(path)).clone()
     }
 
     /// Whether rows are being dragged over the place of `item`'s row, the next one drawn.

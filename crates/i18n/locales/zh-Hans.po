@@ -6453,6 +6453,234 @@ msgstr "按链接排列，或按内容排列：在此设备上生成的仓库主
 msgid "the vault has too many notes for a map on this device"
 msgstr "仓库中的笔记太多，无法在此设备上绘制地图"
 
+msgid "Add a card"
+msgstr "添加卡片"
+
+msgid "Add a column"
+msgstr "添加列"
+
+msgid "Added to {name}"
+msgstr "已添加到 {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "文件夹的图标也用于其中的笔记"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "右侧面板中的月历，有日记的日子带一个点"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "动作是您自己的命令：在“设置 › 快捷键”中为它指定按键"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "空查询：请写 LIST、TABLE、TASK 或 CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "在文件或文件夹前显示您选择的图标或表情符号"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "一键返回的笔记，也可在打开仓库时显示"
+
+msgid "Archive the card"
+msgstr "归档卡片"
+
+msgid "Ask before making a day's note"
+msgstr "创建某天的笔记前先询问"
+
+msgid "Asking the vault…"
+msgstr "正在查询仓库…"
+
+msgid "At top"
+msgstr "在顶部"
+
+msgid "A value"
+msgstr "一个值"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Change a style setting"
+msgstr "更改样式设置"
+
+msgid "Change the calendar's month"
+msgstr "更改日历的月份"
+
+msgid "Choose an icon"
+msgstr "选择图标"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "您自己的命令：向笔记添加一行、用模板新建笔记、运行宏"
+
+msgid "Date and time format"
+msgstr "日期和时间格式"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "带日期和重复的任务，以及从整个仓库列出它们的 tasks 代码块"
+
+msgid "Delete the card"
+msgstr "删除卡片"
+
+msgid "Delete the column"
+msgstr "删除列"
+
+msgid "Doing"
+msgstr "进行中"
+
+msgid "Done"
+msgstr "已完成"
+
+msgid "Draw with an Extension"
+msgstr "用扩展绘制"
+
+msgid "Edit the card"
+msgstr "编辑卡片"
+
+msgid "Extensions"
+msgstr "扩展"
+
+msgid "File icons"
+msgstr "文件图标"
+
+msgid "Forget the recent files"
+msgstr "清除最近的文件"
+
+msgid "Group"
+msgstr "分组"
+
+msgid "Highest priority"
+msgstr "最高优先级"
+
+msgid "High priority"
+msgstr "高优先级"
+
+msgid "Medium priority"
+msgstr "中优先级"
+
+msgid "Normal priority"
+msgstr "普通优先级"
+
+msgid "Low priority"
+msgstr "低优先级"
+
+msgid "Lowest priority"
+msgstr "最低优先级"
+
+msgid "Homepage"
+msgstr "主页"
+
+msgid "How many files"
+msgstr "文件数量"
+
+msgid "Insert a Templater template"
+msgstr "插入 Templater 模板"
+
+msgid "Invalid date"
+msgstr "无效日期"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "它在仓库中的路径，例如 主页 或 笔记/开始；留空则为今天的日记"
+
+msgid "Kanban boards"
+msgstr "看板"
+
+msgid "Lane"
+msgstr "列"
+
+msgid "List Extensions"
+msgstr "列出扩展"
+
+msgid "List tasks"
+msgstr "列出任务"
+
+msgid "Make the note of {date}"
+msgstr "创建 {date} 的笔记"
+
+msgid "Move a card"
+msgstr "移动卡片"
+
+msgid "Move the column"
+msgstr "移动列"
+
+msgid "Move the column left"
+msgstr "将列左移"
+
+msgid "Move the column right"
+msgstr "将列右移"
+
+msgid "Move to {name}"
+msgstr "移动到 {name}"
+
+msgid "New action: add a line to a note"
+msgstr "新动作：向笔记添加一行"
+
+msgid "New action: make a note from a template"
+msgstr "新动作：用模板新建笔记"
+
+msgid "New action: the macro just recorded"
+msgstr "新动作：刚录制的宏"
+
+msgid "New cards go first"
+msgstr "新卡片放在最前"
+
+msgid "New Kanban board"
+msgstr "新建看板"
+
+msgid "Previous month"
+msgstr "上个月"
+
+msgid "Next month"
+msgstr "下个月"
+
+msgid "No date"
+msgstr "无日期"
+
+msgid "No tags"
+msgstr "无标签"
+
+msgid "Note"
+msgstr "笔记"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban 插件创建的笔记，显示为可用鼠标移动卡片的看板"
+
+msgid "Nothing found"
+msgstr "未找到任何内容"
+
+msgid "Not recurring"
+msgstr "不重复"
+
+msgid "Recurring"
+msgstr "重复"
+
+msgid "Open a day's note"
+msgstr "打开某天的笔记"
+
+msgid "Open a Note at a Line"
+msgstr "在某一行打开笔记"
+
+msgid "Open it with the vault"
+msgstr "随仓库一起打开"
+
+msgid "Open the homepage"
+msgstr "打开主页"
+
+msgid "Put a recurring task's next one below it"
+msgstr "将重复任务的下一次放在下方"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite 不运行脚本：以下行已略过：{lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "dataview 代码块中的仓库查询，以及写作 键:: 值 的字段"
+
+msgid "Query the vault"
+msgstr "查询仓库"
+
+msgid "Quick actions"
+msgstr "快捷动作"
+
 msgid "Reading the vault…"
 msgstr "正在读取仓库…"
 
@@ -6678,3 +6906,190 @@ msgstr "未更改 {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "正在等待你的回答…"
+
+msgid "Read the icon property"
+msgstr "读取 icon 属性"
+
+msgid "Recent files"
+msgstr "最近的文件"
+
+msgid "Remove an action"
+msgstr "移除动作"
+
+msgid "Remove its icon"
+msgstr "移除其图标"
+
+msgid "Rename the column"
+msgstr "重命名列"
+
+msgid "Rename the tag"
+msgstr "重命名标签"
+
+msgid "Replace the templates in the open note"
+msgstr "替换当前笔记中的模板"
+
+msgid "Reset the style settings"
+msgstr "重置样式设置"
+
+msgid "Set an Extension's Setting"
+msgstr "更改扩展的设置"
+
+msgid "Show the calendar"
+msgstr "显示日历"
+
+msgid "Show the recent files"
+msgstr "显示最近的文件"
+
+msgid "Show the style settings"
+msgstr "显示样式设置"
+
+msgid "Show the weeks' numbers"
+msgstr "显示周数"
+
+msgid "Show your actions"
+msgstr "显示您的动作"
+
+msgid "Style settings"
+msgstr "样式设置"
+
+msgid "Tag"
+msgstr "标签"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "在所有笔记中一次性重命名和合并标签"
+
+msgid "Tag tools"
+msgstr "标签工具"
+
+msgid "Tasks"
+msgstr "任务"
+
+msgid "Template"
+msgstr "模板"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "为 Templater 插件编写的模板，不含其 JavaScript：日期、标题、提问"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition 插件的 ad-note 代码块，显示为标注"
+
+msgid "The note has no heading “{name}”"
+msgstr "笔记中没有标题“{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "最近打开的笔记，列在左侧面板中"
+
+msgid "The notes you open will be listed here"
+msgstr "您打开的笔记将列在这里"
+
+msgid "There is a note “{name}” already"
+msgstr "已有笔记“{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "已有标签 #{tag}：勾选“合并”可将它们合为一个，之后将无法区分。"
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "主题和片段在其 CSS 中声明的设置，显示在右侧面板中"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "正在使用的主题和片段没有声明任何设置"
+
+msgid "Tick a listed task"
+msgstr "勾选列出的任务"
+
+msgid "Tick the card"
+msgstr "勾选卡片"
+
+msgid "Title"
+msgstr "标题"
+
+msgid "To do"
+msgstr "待办"
+
+msgid "Toggle the task done"
+msgstr "切换任务的完成状态"
+
+msgid "Weeks start on Monday"
+msgstr "每周从星期一开始"
+
+msgid "Write a Note"
+msgstr "写入笔记"
+
+msgid "Write the day a task is done"
+msgstr "写下任务完成的日期"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Monday"
+msgstr "星期一"
+
+msgid "Tuesday"
+msgstr "星期二"
+
+msgid "Wednesday"
+msgstr "星期三"
+
+msgid "Thursday"
+msgstr "星期四"
+
+msgid "Friday"
+msgstr "星期五"
+
+msgid "Saturday"
+msgstr "星期六"
+
+msgid "Sunday"
+msgstr "星期日"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "设置 › 扩展"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} 项任务"

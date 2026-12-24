@@ -6484,6 +6484,234 @@ msgstr "No hire Linken, oder no deem, wat si soen: eng Kaart vun den Theeme vum 
 msgid "the vault has too many notes for a map on this device"
 msgstr "den Tresor huet ze vill Notize fir eng Kaart op dësem Apparat"
 
+msgid "Add a card"
+msgstr "Kaart derbäisetzen"
+
+msgid "Add a column"
+msgstr "Kolonn derbäisetzen"
+
+msgid "Added to {name}"
+msgstr "Bei {name} derbäigesat"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "D’Symbol vun engem Dossier gëllt fir seng Notizen"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "E Mount am rietse Panneau, mat engem Punkt op den Deeg, déi eng Dagesnotiz hunn"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Eng Aktioun ass en eegene Befehl: si kritt eng Tast ënner Astellungen › Tastekierzelen"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Eng eidel Ufro: schreift LIST, TABLE, TASK oder CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "E Symbol oder en Emoji no Wiel virun engem Fichier oder engem Dossier"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Eng Notiz, bei déi een mat enger Tast zeréckkënnt, an op där den Tresor opgeet"
+
+msgid "Archive the card"
+msgstr "Kaart archivéieren"
+
+msgid "Ask before making a day's note"
+msgstr "Nofroen, ier d’Notiz vun engem Dag ugeluecht gëtt"
+
+msgid "Asking the vault…"
+msgstr "Den Tresor gëtt gefrot…"
+
+msgid "At top"
+msgstr "Uewen"
+
+msgid "A value"
+msgstr "E Wäert"
+
+msgid "Calendar"
+msgstr "Kalenner"
+
+msgid "Change a style setting"
+msgstr "Eng Stilastellung änneren"
+
+msgid "Change the calendar's month"
+msgstr "De Mount vum Kalenner änneren"
+
+msgid "Choose an icon"
+msgstr "Symbol wielen"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Eege Befehler: eng Zeil bei eng Notiz setzen, eng Notiz aus enger Schabloun uleeën, e Makro lafe loossen"
+
+msgid "Date and time format"
+msgstr "Format vum Datum an der Auerzäit"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Aufgabe mat Datum a Widderhuelung, an d’tasks-Bléck, déi se aus dem ganzen Tresor opzielen"
+
+msgid "Delete the card"
+msgstr "Kaart läschen"
+
+msgid "Delete the column"
+msgstr "Kolonn läschen"
+
+msgid "Doing"
+msgstr "Amgaang"
+
+msgid "Done"
+msgstr "Fäerdeg"
+
+msgid "Draw with an Extension"
+msgstr "Mat enger Erweiderung zeechnen"
+
+msgid "Edit the card"
+msgstr "Kaart änneren"
+
+msgid "Extensions"
+msgstr "Erweiderungen"
+
+msgid "File icons"
+msgstr "Symboler vu Fichieren"
+
+msgid "Forget the recent files"
+msgstr "Déi lescht Fichiere vergiessen"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Highest priority"
+msgstr "Héchst Prioritéit"
+
+msgid "High priority"
+msgstr "Héich Prioritéit"
+
+msgid "Medium priority"
+msgstr "Mëttel Prioritéit"
+
+msgid "Normal priority"
+msgstr "Normal Prioritéit"
+
+msgid "Low priority"
+msgstr "Niddreg Prioritéit"
+
+msgid "Lowest priority"
+msgstr "Niddregst Prioritéit"
+
+msgid "Homepage"
+msgstr "Startsäit"
+
+msgid "How many files"
+msgstr "Wéi vill Fichieren"
+
+msgid "Insert a Templater template"
+msgstr "Templater-Schabloun asetzen"
+
+msgid "Invalid date"
+msgstr "Ongültegen Datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Säi Wee am Tresor, wéi Start oder Notizen/Ufank; eidel: d’Dagesnotiz vun haut"
+
+msgid "Kanban boards"
+msgstr "Kanban-Tafelen"
+
+msgid "Lane"
+msgstr "Kolonn"
+
+msgid "List Extensions"
+msgstr "Erweiderungen opzielen"
+
+msgid "List tasks"
+msgstr "Aufgaben opzielen"
+
+msgid "Make the note of {date}"
+msgstr "D’Notiz vum {date} uleeën"
+
+msgid "Move a card"
+msgstr "Eng Kaart réckelen"
+
+msgid "Move the column"
+msgstr "Kolonn réckelen"
+
+msgid "Move the column left"
+msgstr "Kolonn no lénks réckelen"
+
+msgid "Move the column right"
+msgstr "Kolonn no riets réckelen"
+
+msgid "Move to {name}"
+msgstr "Op {name} réckelen"
+
+msgid "New action: add a line to a note"
+msgstr "Nei Aktioun: eng Zeil bei eng Notiz setzen"
+
+msgid "New action: make a note from a template"
+msgstr "Nei Aktioun: eng Notiz aus enger Schabloun uleeën"
+
+msgid "New action: the macro just recorded"
+msgstr "Nei Aktioun: de Makro, deen elo opgeholl gouf"
+
+msgid "New cards go first"
+msgstr "Nei Kaarte kommen als éischt"
+
+msgid "New Kanban board"
+msgstr "Nei Kanban-Tafel"
+
+msgid "Previous month"
+msgstr "Mount virdrun"
+
+msgid "Next month"
+msgstr "Nächste Mount"
+
+msgid "No date"
+msgstr "Keen Datum"
+
+msgid "No tags"
+msgstr "Keng Tags"
+
+msgid "Note"
+msgstr "Notiz"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Notize vum Kanban-Plugin, als Tafele gewisen, där hir Kaarte mat der Maus geréckelt ginn"
+
+msgid "Nothing found"
+msgstr "Näischt fonnt"
+
+msgid "Not recurring"
+msgstr "Net widderhuelend"
+
+msgid "Recurring"
+msgstr "Widderhuelend"
+
+msgid "Open a day's note"
+msgstr "D’Notiz vun engem Dag opmaachen"
+
+msgid "Open a Note at a Line"
+msgstr "Eng Notiz op enger Zeil opmaachen"
+
+msgid "Open it with the vault"
+msgstr "Mam Tresor opmaachen"
+
+msgid "Open the homepage"
+msgstr "Startsäit opmaachen"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Déi nächst vun enger widderhuelender Aufgab drënner setzen"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite féiert keng Skripter aus: dës Zeile gi weggelooss: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Ufroen iwwer den Tresor a dataview-Bléck, a Felder, déi Schlëssel:: Wäert geschriwwe ginn"
+
+msgid "Query the vault"
+msgstr "Den Tresor froen"
+
+msgid "Quick actions"
+msgstr "Séier Aktiounen"
+
 msgid "Reading the vault…"
 msgstr "Den Tresor gëtt gelies…"
 
@@ -6709,3 +6937,191 @@ msgstr "huet {notes} net geännert"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Waart op Är Äntwert…"
+
+msgid "Read the icon property"
+msgstr "D’Eegenschaft icon liesen"
+
+msgid "Recent files"
+msgstr "Lescht Fichieren"
+
+msgid "Remove an action"
+msgstr "Aktioun ewechhuelen"
+
+msgid "Remove its icon"
+msgstr "Säi Symbol ewechhuelen"
+
+msgid "Rename the column"
+msgstr "Kolonn ëmbenennen"
+
+msgid "Rename the tag"
+msgstr "Tag ëmbenennen"
+
+msgid "Replace the templates in the open note"
+msgstr "D’Schablounen an der oppener Notiz ersetzen"
+
+msgid "Reset the style settings"
+msgstr "Stilastellungen zerécksetzen"
+
+msgid "Set an Extension's Setting"
+msgstr "Eng Astellung vun enger Erweiderung änneren"
+
+msgid "Show the calendar"
+msgstr "Kalenner weisen"
+
+msgid "Show the recent files"
+msgstr "Lescht Fichiere weisen"
+
+msgid "Show the style settings"
+msgstr "Stilastellunge weisen"
+
+msgid "Show the weeks' numbers"
+msgstr "Wochennummere weisen"
+
+msgid "Show your actions"
+msgstr "Är Aktioune weisen"
+
+msgid "Style settings"
+msgstr "Stilastellungen"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tags an alle Notizen op eemol ëmbenannt an zesummegefouert"
+
+msgid "Tag tools"
+msgstr "Tag-Geschir"
+
+msgid "Tasks"
+msgstr "Aufgaben"
+
+msgid "Template"
+msgstr "Schabloun"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Schabloune fir den Templater-Plugin, ouni hire JavaScript: Datumen, Titelen, Froen"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "D’ad-note-Bléck vum Admonition-Plugin, als Hiweisbléck gewisen"
+
+msgid "The note has no heading “{name}”"
+msgstr "D’Notiz huet keng Iwwerschrëft „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Déi lescht opgemaachten Notizen, am lénkse Panneau"
+
+msgid "The notes you open will be listed here"
+msgstr "D’Notizen, déi Dir opmaacht, stinn dann hei"
+
+msgid "There is a note “{name}” already"
+msgstr "Et gëtt schonn eng Notiz „{name}“"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Et gëtt schonn en Tag #{tag}: kräizt Zesummeféieren un, fir een doraus ze maachen. Duerno sinn se net méi z’ënnerscheeden."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "D’Astellungen, déi Themen a Snippets an hirem CSS uginn, am rietse Panneau"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "D’Thema an d’Snippets am Gebrauch ginn keng Astellung un"
+
+msgid "Tick a listed task"
+msgstr "Eng opgezielten Aufgab ofhaken"
+
+msgid "Tick the card"
+msgstr "Kaart ofhaken"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To do"
+msgstr "Ze maachen"
+
+msgid "Toggle the task done"
+msgstr "D’Aufgab als gemaach ëmschalten"
+
+msgid "Weeks start on Monday"
+msgstr "D’Woch fänkt méindes un"
+
+msgid "Write a Note"
+msgstr "Eng Notiz schreiwen"
+
+msgid "Write the day a task is done"
+msgstr "Den Dag schreiwen, un deem eng Aufgab gemaach ass"
+
+msgid "Today"
+msgstr "Haut"
+
+msgid "January"
+msgstr "Januar"
+
+msgid "February"
+msgstr "Februar"
+
+msgid "March"
+msgstr "Mäerz"
+
+msgid "April"
+msgstr "Abrëll"
+
+msgid "May"
+msgstr "Mee"
+
+msgid "June"
+msgstr "Juni"
+
+msgid "July"
+msgstr "Juli"
+
+msgid "August"
+msgstr "August"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Dezember"
+
+msgid "Monday"
+msgstr "Méindeg"
+
+msgid "Tuesday"
+msgstr "Dënschdeg"
+
+msgid "Wednesday"
+msgstr "Mëttwoch"
+
+msgid "Thursday"
+msgstr "Donneschdeg"
+
+msgid "Friday"
+msgstr "Freideg"
+
+msgid "Saturday"
+msgstr "Samschdeg"
+
+msgid "Sunday"
+msgstr "Sonndeg"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Astellungen › Erweiderungen"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} Aufgab"
+msgstr[1] "{n} Aufgaben"

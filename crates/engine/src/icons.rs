@@ -562,6 +562,23 @@ pub const ICONS: &[(&str, &str)] = &[
         "more",
         "M10.5 5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M10.5 12a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0 M10.5 19a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0",
     ),
+    // A house: a roof, walls, a door.
+    ("home", "M3 11.5L12 4l9 7.5 M5.5 9.5V20h13V9.5 M10 20v-5.5h4V20"),
+    // A box with its lid, a line where it opens.
+    ("archive", "M3 4h18v5H3z M5 9v11h14V9 M10 13h4"),
+    // Four to mark a file with (`ext.icons.set`): a star, a heart, a flag, an open book.
+    ("star", "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8z"),
+    (
+        "heart",
+        "M12 20C5 15 3 11.5 3 8.5C3 6 5 4 7.5 4C9.5 4 11 5 12 6.8C13 5 14.5 4 16.5 4C19 4 21 6 21 8.5C21 11.5 19 15 12 20z",
+    ),
+    ("flag", "M6 21V4 M6 4.5h12l-2.5 4 2.5 4H6"),
+    ("book", "M12 6.5C10 5 7 4.5 3 5v13.5c4-.5 7 0 9 1.5c2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z M12 6.5V20"),
+    // A piece of a puzzle: what an extension is.
+    (
+        "puzzle",
+        "M4 8h4.5C7 5 9 3 11 3S15 5 13.5 8H18v4.5C21 11 23 13 23 15S21 19 18 17.5V21H4v-4.5C6.5 17.5 8 16 8 14.5S6.5 11.5 4 12.5z",
+    ),
     ("chevron-down", "M6 9l6 6 6-6"),
     ("chevron-right", "M9 6l6 6-6 6"),
     ("chevron-left", "M15 6l-6 6 6 6"),
@@ -837,6 +854,7 @@ pub fn for_command(id: &str) -> &'static str {
         "appearance.setTranslucent" => "contrast",
         "appearance.setAppIcon" => "image",
         "plugins.setCorePlugin" => "check-circle",
+        "plugins.list" | "plugins.set" | "plugins.draw" => "puzzle",
         "editor.setDefaultMode" => "read",
         "format.highlightColor" => "highlight",
         "workspace.moveToWindow" | "workspace.openInWindow" | "workspace.windows" => "external",

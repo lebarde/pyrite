@@ -79,11 +79,7 @@ pub struct NoteText {
 pub(crate) fn tags_in(text: &str, properties: &BTreeMap<String, pyrite_model::PropValue>) -> BTreeSet<String> {
     let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
     // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
-    for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
-        let items = value.items();
-        let words = items.iter().flat_map(|t| t.split_whitespace());
-        tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
-    }
+    tags.extend(pyrite_extend::property_tags(properties));
     tags
 }
 

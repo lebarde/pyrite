@@ -1,8 +1,15 @@
 # Notes for the user guide
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects; the assistant's long conversations, dreams and editors)
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects; the assistant's long conversations, dreams and editors; the extensions)
 
 Pyrite has no guide for the public yet. This page gathers what that guide must say when it is written (the owner's requests), section by section. Write it in the users' words, not the code's; then this page can go.
+
+## Coming from Obsidian with plugins
+
+- What `dataview` and `tasks` blocks, Kanban boards and `ad-…` blocks hold shows at once, without installing anything. The other modules are in Settings › Extensions, to turn on one by one. Pyrite runs no plugin and no script: a `dataviewjs` block stays code, a task query's `filter by function` line is named and left out.
+- A board (a note with `kanban-plugin` in its properties) is worked on as a board in Live Preview and in Reading view; Source mode shows its text. Every change of a card is one step to undo.
+- In a line of a query, `` `= this.rating` `` shows its answer; put the caret on it to change the query.
+- Templates written for Templater: dates, titles, questions work; what computes in JavaScript is left as it is, and Pyrite says which lines.
 
 ## Home and End
 

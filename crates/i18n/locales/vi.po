@@ -6463,6 +6463,234 @@ msgstr "Theo liên kết của chúng, hoặc theo nội dung: bản đồ các 
 msgid "the vault has too many notes for a map on this device"
 msgstr "kho có quá nhiều ghi chú để vẽ bản đồ trên thiết bị này"
 
+msgid "Add a card"
+msgstr "Thêm thẻ"
+
+msgid "Add a column"
+msgstr "Thêm cột"
+
+msgid "Added to {name}"
+msgstr "Đã thêm vào {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Biểu tượng của thư mục áp dụng cho các ghi chú trong đó"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Một tháng ở bảng bên phải, có dấu chấm ở những ngày có ghi chú hằng ngày"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Hành động là lệnh của riêng bạn: gán phím cho nó trong Cài đặt › Phím tắt"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Truy vấn trống: hãy viết LIST, TABLE, TASK hoặc CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Biểu tượng hoặc emoji do bạn chọn đứng trước tệp hoặc thư mục"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Ghi chú để quay lại bằng một phím, và để mở kho lên"
+
+msgid "Archive the card"
+msgstr "Lưu trữ thẻ"
+
+msgid "Ask before making a day's note"
+msgstr "Hỏi trước khi tạo ghi chú của một ngày"
+
+msgid "Asking the vault…"
+msgstr "Đang truy vấn kho…"
+
+msgid "At top"
+msgstr "Ở trên cùng"
+
+msgid "A value"
+msgstr "Một giá trị"
+
+msgid "Calendar"
+msgstr "Lịch"
+
+msgid "Change a style setting"
+msgstr "Đổi một thiết lập kiểu"
+
+msgid "Change the calendar's month"
+msgstr "Đổi tháng của lịch"
+
+msgid "Choose an icon"
+msgstr "Chọn biểu tượng"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Các lệnh của riêng bạn: thêm dòng vào ghi chú, tạo ghi chú từ mẫu, chạy macro"
+
+msgid "Date and time format"
+msgstr "Định dạng ngày và giờ"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Nhiệm vụ có ngày và lặp lại, cùng các khối tasks liệt kê chúng từ toàn bộ kho"
+
+msgid "Delete the card"
+msgstr "Xóa thẻ"
+
+msgid "Delete the column"
+msgstr "Xóa cột"
+
+msgid "Doing"
+msgstr "Đang làm"
+
+msgid "Done"
+msgstr "Đã xong"
+
+msgid "Draw with an Extension"
+msgstr "Vẽ bằng tiện ích mở rộng"
+
+msgid "Edit the card"
+msgstr "Sửa thẻ"
+
+msgid "Extensions"
+msgstr "Tiện ích mở rộng"
+
+msgid "File icons"
+msgstr "Biểu tượng tệp"
+
+msgid "Forget the recent files"
+msgstr "Quên các tệp gần đây"
+
+msgid "Group"
+msgstr "Nhóm"
+
+msgid "Highest priority"
+msgstr "Ưu tiên cao nhất"
+
+msgid "High priority"
+msgstr "Ưu tiên cao"
+
+msgid "Medium priority"
+msgstr "Ưu tiên trung bình"
+
+msgid "Normal priority"
+msgstr "Ưu tiên bình thường"
+
+msgid "Low priority"
+msgstr "Ưu tiên thấp"
+
+msgid "Lowest priority"
+msgstr "Ưu tiên thấp nhất"
+
+msgid "Homepage"
+msgstr "Trang chủ"
+
+msgid "How many files"
+msgstr "Bao nhiêu tệp"
+
+msgid "Insert a Templater template"
+msgstr "Chèn mẫu Templater"
+
+msgid "Invalid date"
+msgstr "Ngày không hợp lệ"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Đường dẫn của nó trong kho, như Nhà hoặc Ghi chú/Bắt đầu; trống: ghi chú hằng ngày của hôm nay"
+
+msgid "Kanban boards"
+msgstr "Bảng Kanban"
+
+msgid "Lane"
+msgstr "Cột"
+
+msgid "List Extensions"
+msgstr "Liệt kê tiện ích mở rộng"
+
+msgid "List tasks"
+msgstr "Liệt kê nhiệm vụ"
+
+msgid "Make the note of {date}"
+msgstr "Tạo ghi chú ngày {date}"
+
+msgid "Move a card"
+msgstr "Di chuyển thẻ"
+
+msgid "Move the column"
+msgstr "Di chuyển cột"
+
+msgid "Move the column left"
+msgstr "Di chuyển cột sang trái"
+
+msgid "Move the column right"
+msgstr "Di chuyển cột sang phải"
+
+msgid "Move to {name}"
+msgstr "Di chuyển tới {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Hành động mới: thêm dòng vào ghi chú"
+
+msgid "New action: make a note from a template"
+msgstr "Hành động mới: tạo ghi chú từ mẫu"
+
+msgid "New action: the macro just recorded"
+msgstr "Hành động mới: macro vừa ghi"
+
+msgid "New cards go first"
+msgstr "Thẻ mới đứng đầu"
+
+msgid "New Kanban board"
+msgstr "Bảng Kanban mới"
+
+msgid "Previous month"
+msgstr "Tháng trước"
+
+msgid "Next month"
+msgstr "Tháng sau"
+
+msgid "No date"
+msgstr "Không có ngày"
+
+msgid "No tags"
+msgstr "Không có thẻ gắn"
+
+msgid "Note"
+msgstr "Ghi chú"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Ghi chú của plugin Kanban, hiện dưới dạng bảng có thẻ di chuyển bằng chuột"
+
+msgid "Nothing found"
+msgstr "Không tìm thấy gì"
+
+msgid "Not recurring"
+msgstr "Không lặp lại"
+
+msgid "Recurring"
+msgstr "Lặp lại"
+
+msgid "Open a day's note"
+msgstr "Mở ghi chú của một ngày"
+
+msgid "Open a Note at a Line"
+msgstr "Mở ghi chú tại một dòng"
+
+msgid "Open it with the vault"
+msgstr "Mở nó cùng với kho"
+
+msgid "Open the homepage"
+msgstr "Mở trang chủ"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Đặt lần kế tiếp của nhiệm vụ lặp lại ở bên dưới"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite không chạy script: các dòng này bị bỏ qua: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Truy vấn kho trong các khối dataview, và các trường viết dạng khóa:: giá trị"
+
+msgid "Query the vault"
+msgstr "Truy vấn kho"
+
+msgid "Quick actions"
+msgstr "Hành động nhanh"
+
 msgid "Reading the vault…"
 msgstr "Đang đọc kho…"
 
@@ -6688,3 +6916,190 @@ msgstr "không thay đổi {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Đang chờ câu trả lời của bạn…"
+
+msgid "Read the icon property"
+msgstr "Đọc thuộc tính icon"
+
+msgid "Recent files"
+msgstr "Tệp gần đây"
+
+msgid "Remove an action"
+msgstr "Gỡ một hành động"
+
+msgid "Remove its icon"
+msgstr "Gỡ biểu tượng của nó"
+
+msgid "Rename the column"
+msgstr "Đổi tên cột"
+
+msgid "Rename the tag"
+msgstr "Đổi tên thẻ gắn"
+
+msgid "Replace the templates in the open note"
+msgstr "Thay các mẫu trong ghi chú đang mở"
+
+msgid "Reset the style settings"
+msgstr "Đặt lại các thiết lập kiểu"
+
+msgid "Set an Extension's Setting"
+msgstr "Đổi một thiết lập của tiện ích mở rộng"
+
+msgid "Show the calendar"
+msgstr "Hiện lịch"
+
+msgid "Show the recent files"
+msgstr "Hiện các tệp gần đây"
+
+msgid "Show the style settings"
+msgstr "Hiện các thiết lập kiểu"
+
+msgid "Show the weeks' numbers"
+msgstr "Hiện số tuần"
+
+msgid "Show your actions"
+msgstr "Hiện các hành động của bạn"
+
+msgid "Style settings"
+msgstr "Thiết lập kiểu"
+
+msgid "Tag"
+msgstr "Thẻ gắn"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Đổi tên và gộp thẻ gắn trong mọi ghi chú cùng lúc"
+
+msgid "Tag tools"
+msgstr "Công cụ thẻ gắn"
+
+msgid "Tasks"
+msgstr "Nhiệm vụ"
+
+msgid "Template"
+msgstr "Mẫu"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Mẫu viết cho plugin Templater, không kèm JavaScript: ngày, tiêu đề, câu hỏi"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Các khối ad-note của plugin Admonition, hiện dưới dạng chú thích"
+
+msgid "The note has no heading “{name}”"
+msgstr "Ghi chú không có tiêu đề “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Các ghi chú mở gần đây, liệt kê ở bảng bên trái"
+
+msgid "The notes you open will be listed here"
+msgstr "Các ghi chú bạn mở sẽ được liệt kê ở đây"
+
+msgid "There is a note “{name}” already"
+msgstr "Đã có ghi chú “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Đã có thẻ gắn #{tag}: hãy đánh dấu Gộp để biến chúng thành một. Sau đó không thể phân biệt chúng nữa."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Các thiết lập mà chủ đề và đoạn CSS khai báo, ở bảng bên phải"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Chủ đề và các đoạn CSS đang dùng không khai báo thiết lập nào"
+
+msgid "Tick a listed task"
+msgstr "Đánh dấu nhiệm vụ trong danh sách"
+
+msgid "Tick the card"
+msgstr "Đánh dấu thẻ"
+
+msgid "Title"
+msgstr "Tiêu đề"
+
+msgid "To do"
+msgstr "Cần làm"
+
+msgid "Toggle the task done"
+msgstr "Chuyển nhiệm vụ giữa đã làm và chưa làm"
+
+msgid "Weeks start on Monday"
+msgstr "Tuần bắt đầu vào thứ Hai"
+
+msgid "Write a Note"
+msgstr "Viết ghi chú"
+
+msgid "Write the day a task is done"
+msgstr "Ghi ngày nhiệm vụ hoàn thành"
+
+msgid "Today"
+msgstr "Hôm nay"
+
+msgid "January"
+msgstr "Tháng 1"
+
+msgid "February"
+msgstr "Tháng 2"
+
+msgid "March"
+msgstr "Tháng 3"
+
+msgid "April"
+msgstr "Tháng 4"
+
+msgid "May"
+msgstr "Tháng 5"
+
+msgid "June"
+msgstr "Tháng 6"
+
+msgid "July"
+msgstr "Tháng 7"
+
+msgid "August"
+msgstr "Tháng 8"
+
+msgid "September"
+msgstr "Tháng 9"
+
+msgid "October"
+msgstr "Tháng 10"
+
+msgid "November"
+msgstr "Tháng 11"
+
+msgid "December"
+msgstr "Tháng 12"
+
+msgid "Monday"
+msgstr "Thứ Hai"
+
+msgid "Tuesday"
+msgstr "Thứ Ba"
+
+msgid "Wednesday"
+msgstr "Thứ Tư"
+
+msgid "Thursday"
+msgstr "Thứ Năm"
+
+msgid "Friday"
+msgstr "Thứ Sáu"
+
+msgid "Saturday"
+msgstr "Thứ Bảy"
+
+msgid "Sunday"
+msgstr "Chủ Nhật"
+
+msgid "{month} {year}"
+msgstr "{month} năm {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Cài đặt › Tiện ích mở rộng"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} nhiệm vụ"

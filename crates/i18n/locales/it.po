@@ -6585,6 +6585,234 @@ msgstr "Secondo i loro collegamenti, o secondo ciò che dicono: una mappa degli 
 msgid "the vault has too many notes for a map on this device"
 msgstr "la cassaforte ha troppe note per una mappa su questo dispositivo"
 
+msgid "Add a card"
+msgstr "Aggiungi una scheda"
+
+msgid "Add a column"
+msgstr "Aggiungi una colonna"
+
+msgid "Added to {name}"
+msgstr "Aggiunto a {name}"
+
+msgid "Admonitions"
+msgstr "Ammonizioni"
+
+msgid "A folder's icon goes for its notes"
+msgstr "L’icona di una cartella vale per le sue note"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Un mese nel pannello destro, con un punto sui giorni che hanno una nota del giorno"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Un’azione è un comando tuo: riceve un tasto in Impostazioni › Scorciatoie da tastiera"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Una query vuota: scrivi LIST, TABLE, TASK o CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Un’icona o un’emoji a scelta davanti a un file o a una cartella"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Una nota a cui tornare con un tasto e su cui aprire la cassaforte"
+
+msgid "Archive the card"
+msgstr "Archivia la scheda"
+
+msgid "Ask before making a day's note"
+msgstr "Chiedi prima di creare la nota di un giorno"
+
+msgid "Asking the vault…"
+msgstr "Interrogazione della cassaforte…"
+
+msgid "At top"
+msgstr "In alto"
+
+msgid "A value"
+msgstr "Un valore"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Change a style setting"
+msgstr "Cambia un’impostazione di stile"
+
+msgid "Change the calendar's month"
+msgstr "Cambia il mese del calendario"
+
+msgid "Choose an icon"
+msgstr "Scegli un’icona"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Comandi tuoi: aggiungere una riga a una nota, creare una nota da un modello, eseguire una macro"
+
+msgid "Date and time format"
+msgstr "Formato di data e ora"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Attività con data e ricorrenti, e i blocchi tasks che le elencano da tutta la cassaforte"
+
+msgid "Delete the card"
+msgstr "Elimina la scheda"
+
+msgid "Delete the column"
+msgstr "Elimina la colonna"
+
+msgid "Doing"
+msgstr "In corso"
+
+msgid "Done"
+msgstr "Fatto"
+
+msgid "Draw with an Extension"
+msgstr "Disegna con un’estensione"
+
+msgid "Edit the card"
+msgstr "Modifica la scheda"
+
+msgid "Extensions"
+msgstr "Estensioni"
+
+msgid "File icons"
+msgstr "Icone dei file"
+
+msgid "Forget the recent files"
+msgstr "Dimentica i file recenti"
+
+msgid "Group"
+msgstr "Gruppo"
+
+msgid "Highest priority"
+msgstr "Priorità massima"
+
+msgid "High priority"
+msgstr "Priorità alta"
+
+msgid "Medium priority"
+msgstr "Priorità media"
+
+msgid "Normal priority"
+msgstr "Priorità normale"
+
+msgid "Low priority"
+msgstr "Priorità bassa"
+
+msgid "Lowest priority"
+msgstr "Priorità minima"
+
+msgid "Homepage"
+msgstr "Pagina iniziale"
+
+msgid "How many files"
+msgstr "Quanti file"
+
+msgid "Insert a Templater template"
+msgstr "Inserisci un modello Templater"
+
+msgid "Invalid date"
+msgstr "Data non valida"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Il suo percorso nella cassaforte, come Casa o Note/Inizio; vuoto: la nota del giorno di oggi"
+
+msgid "Kanban boards"
+msgstr "Bacheche Kanban"
+
+msgid "Lane"
+msgstr "Colonna"
+
+msgid "List Extensions"
+msgstr "Elenca le estensioni"
+
+msgid "List tasks"
+msgstr "Elenca le attività"
+
+msgid "Make the note of {date}"
+msgstr "Crea la nota del {date}"
+
+msgid "Move a card"
+msgstr "Sposta una scheda"
+
+msgid "Move the column"
+msgstr "Sposta la colonna"
+
+msgid "Move the column left"
+msgstr "Sposta la colonna a sinistra"
+
+msgid "Move the column right"
+msgstr "Sposta la colonna a destra"
+
+msgid "Move to {name}"
+msgstr "Sposta in {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Nuova azione: aggiungere una riga a una nota"
+
+msgid "New action: make a note from a template"
+msgstr "Nuova azione: creare una nota da un modello"
+
+msgid "New action: the macro just recorded"
+msgstr "Nuova azione: la macro appena registrata"
+
+msgid "New cards go first"
+msgstr "Le nuove schede vanno per prime"
+
+msgid "New Kanban board"
+msgstr "Nuova bacheca Kanban"
+
+msgid "Previous month"
+msgstr "Mese precedente"
+
+msgid "Next month"
+msgstr "Mese successivo"
+
+msgid "No date"
+msgstr "Nessuna data"
+
+msgid "No tags"
+msgstr "Nessun tag"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Le note fatte con il plugin Kanban, mostrate come bacheche le cui schede si spostano con il mouse"
+
+msgid "Nothing found"
+msgstr "Nessun risultato"
+
+msgid "Not recurring"
+msgstr "Non ricorrente"
+
+msgid "Recurring"
+msgstr "Ricorrente"
+
+msgid "Open a day's note"
+msgstr "Apri la nota di un giorno"
+
+msgid "Open a Note at a Line"
+msgstr "Apri una nota a una riga"
+
+msgid "Open it with the vault"
+msgstr "Aprila con la cassaforte"
+
+msgid "Open the homepage"
+msgstr "Apri la pagina iniziale"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Metti sotto la prossima di un’attività ricorrente"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite non esegue script: queste righe sono omesse: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Query sulla cassaforte, in blocchi dataview, e campi scritti chiave:: valore"
+
+msgid "Query the vault"
+msgstr "Interroga la cassaforte"
+
+msgid "Quick actions"
+msgstr "Azioni rapide"
+
 msgid "Reading the vault…"
 msgstr "Lettura della cassaforte…"
 
@@ -6810,3 +7038,191 @@ msgstr "non ha modificato {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "In attesa della tua risposta…"
+
+msgid "Read the icon property"
+msgstr "Leggi la proprietà icon"
+
+msgid "Recent files"
+msgstr "File recenti"
+
+msgid "Remove an action"
+msgstr "Rimuovi un’azione"
+
+msgid "Remove its icon"
+msgstr "Rimuovi la sua icona"
+
+msgid "Rename the column"
+msgstr "Rinomina la colonna"
+
+msgid "Rename the tag"
+msgstr "Rinomina il tag"
+
+msgid "Replace the templates in the open note"
+msgstr "Sostituisci i modelli nella nota aperta"
+
+msgid "Reset the style settings"
+msgstr "Ripristina le impostazioni di stile"
+
+msgid "Set an Extension's Setting"
+msgstr "Cambia un’impostazione di un’estensione"
+
+msgid "Show the calendar"
+msgstr "Mostra il calendario"
+
+msgid "Show the recent files"
+msgstr "Mostra i file recenti"
+
+msgid "Show the style settings"
+msgstr "Mostra le impostazioni di stile"
+
+msgid "Show the weeks' numbers"
+msgstr "Mostra i numeri delle settimane"
+
+msgid "Show your actions"
+msgstr "Mostra le tue azioni"
+
+msgid "Style settings"
+msgstr "Impostazioni di stile"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tag rinominati e uniti in tutte le note in una volta"
+
+msgid "Tag tools"
+msgstr "Strumenti per i tag"
+
+msgid "Tasks"
+msgstr "Attività"
+
+msgid "Template"
+msgstr "Modello"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "I modelli scritti per il plugin Templater, senza il loro JavaScript: date, titoli, domande"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "I blocchi ad-note del plugin Admonition, mostrati come riquadri"
+
+msgid "The note has no heading “{name}”"
+msgstr "La nota non ha un titolo “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Le note aperte di recente, elencate nel pannello sinistro"
+
+msgid "The notes you open will be listed here"
+msgstr "Le note che apri saranno elencate qui"
+
+msgid "There is a note “{name}” already"
+msgstr "C’è già una nota “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "C’è già un tag #{tag}: spunta Unisci per farne uno solo. Dopo non si potranno più distinguere."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Le impostazioni che temi e snippet dichiarano nel loro CSS, nel pannello destro"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Il tema e gli snippet in uso non dichiarano impostazioni"
+
+msgid "Tick a listed task"
+msgstr "Spunta un’attività elencata"
+
+msgid "Tick the card"
+msgstr "Spunta la scheda"
+
+msgid "Title"
+msgstr "Titolo"
+
+msgid "To do"
+msgstr "Da fare"
+
+msgid "Toggle the task done"
+msgstr "Segna l’attività come fatta o da fare"
+
+msgid "Weeks start on Monday"
+msgstr "Le settimane iniziano di lunedì"
+
+msgid "Write a Note"
+msgstr "Scrivi una nota"
+
+msgid "Write the day a task is done"
+msgstr "Scrivi il giorno in cui un’attività è fatta"
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "January"
+msgstr "gennaio"
+
+msgid "February"
+msgstr "febbraio"
+
+msgid "March"
+msgstr "marzo"
+
+msgid "April"
+msgstr "aprile"
+
+msgid "May"
+msgstr "maggio"
+
+msgid "June"
+msgstr "giugno"
+
+msgid "July"
+msgstr "luglio"
+
+msgid "August"
+msgstr "agosto"
+
+msgid "September"
+msgstr "settembre"
+
+msgid "October"
+msgstr "ottobre"
+
+msgid "November"
+msgstr "novembre"
+
+msgid "December"
+msgstr "dicembre"
+
+msgid "Monday"
+msgstr "lunedì"
+
+msgid "Tuesday"
+msgstr "martedì"
+
+msgid "Wednesday"
+msgstr "mercoledì"
+
+msgid "Thursday"
+msgstr "giovedì"
+
+msgid "Friday"
+msgstr "venerdì"
+
+msgid "Saturday"
+msgstr "sabato"
+
+msgid "Sunday"
+msgstr "domenica"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Impostazioni › Estensioni"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} attività"
+msgstr[1] "{n} attività"

@@ -37,6 +37,11 @@
  *               .code-type .code-function .code-variable .code-property)   in a `pre`
  *         ::selection
  *       figure (.image .note .missing .audio .remote) an embed under its line
+ *         span (.field-key .field-value .date .overdue .detail)   what an extension dresses
+ *       widget (in sidebar too) > th, td, li (.done), a (.from), button (.is-active :hover), hr,
+ *                pill > span.field-key, progress > span.bar, lane, card (.is-selected :hover),
+ *                cell (.is-selected .is-current .faint .strong :hover) > span.dot,
+ *                span (.faint .strong .error)       what an extension draws
  *       div.mermaid (.error) > shape (.node .cluster .actor .note .frame .tab .label
  *                              .slice-1….slice-6 .terminal .done .crit .band), edge (.dotted .thick .lifeline)
  *                                                   a diagram in place of its code block
@@ -449,6 +454,39 @@ figure.audio {
   font-size: 0.85em;
 }
 figure.remote { color: var(--text-faint); background: var(--background-code); border: 1px dashed var(--border); border-radius: var(--radius); padding: 12px; }
+/* What extensions draw */
+widget { font-family: var(--font-interface); font-size: 0.95em; line-height: 1.5; color: var(--text); padding: 8px 0 0 0; }
+sidebar widget { font-size: var(--font-size-interface); }
+widget th { font-weight: bold; border-right: none; color: var(--text-muted); border-bottom: 1px solid var(--border); padding: 4px 10px 4px 0; }
+widget td { border-right: none; border-bottom: 1px solid var(--border); padding: 4px 10px 4px 0; }
+widget li { color: var(--accent); }
+widget li.done { color: var(--text-faint); text-decoration: none; }
+widget a { color: var(--link); }
+widget a.from { color: var(--text-faint); font-size: 0.85em; }
+widget button { color: var(--text-muted); border-radius: var(--radius); padding: 3px 8px; }
+widget button:hover { color: var(--text); background: var(--background-hover); }
+widget button.is-active { color: var(--accent); background: var(--active); }
+widget pill { font-size: 0.9em; padding: 1px 8px; }
+widget progress { background: var(--background-hover); border-radius: 999px; }
+widget progress span.bar { background: var(--accent); border-radius: 999px; }
+widget cell { border-radius: var(--radius); padding: 3px 0; }
+widget cell:hover { background: var(--background-hover); }
+widget cell.faint { color: var(--text-faint); }
+widget cell.strong { color: var(--text-muted); font-size: 0.85em; }
+widget cell.is-current { color: var(--accent); font-weight: bold; }
+widget cell.is-selected { background: var(--active); }
+widget cell span.dot { color: var(--accent); }
+widget lane { background: var(--background-secondary); border-radius: 8px; padding: 10px; }
+widget card { background: var(--background); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; }
+widget card:hover { border-color: var(--text-faint); }
+widget hr { border-top: 1px solid var(--border); margin: 8px 0; }
+widget span.faint { color: var(--text-faint); }
+widget span.strong { font-weight: bold; }
+widget span.error { color: var(--text-error); }
+span.field-key { color: var(--text-muted); }
+span.date { color: var(--accent); }
+span.date.overdue { color: var(--text-error); }
+span.detail { color: var(--text-faint); }
 figure.missing { color: var(--text-faint); background: var(--background-code); border-radius: var(--radius); padding: 4px 8px; }
 
 h1, h2, h3, h4, h5, h6 {

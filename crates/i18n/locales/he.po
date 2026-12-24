@@ -6699,3 +6699,423 @@ msgstr "לא שינה את {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "ממתין לתשובה שלכם…"
+
+msgid "Add a card"
+msgstr "הוספת כרטיס"
+
+msgid "Add a column"
+msgstr "הוספת עמודה"
+
+msgid "Added to {name}"
+msgstr "נוסף אל {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "סמל של תיקייה חל גם על הפתקים שבה"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "חודש בחלונית הימנית, עם נקודה בימים שיש להם פתק יומי"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "פעולה היא פקודה משלך: היא מקבלת מקש בהגדרות › קיצורי מקשים"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "שאילתה ריקה: יש לכתוב LIST, TABLE, TASK או CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "סמל או אמוג׳י לבחירתך לפני קובץ או תיקייה"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "פתק שחוזרים אליו במקש, ושעליו נפתחת הכספת"
+
+msgid "Archive the card"
+msgstr "העברת הכרטיס לארכיון"
+
+msgid "Ask before making a day's note"
+msgstr "לשאול לפני יצירת פתק של יום"
+
+msgid "Asking the vault…"
+msgstr "הכספת נשאלת…"
+
+msgid "At top"
+msgstr "למעלה"
+
+msgid "A value"
+msgstr "ערך"
+
+msgid "Calendar"
+msgstr "לוח שנה"
+
+msgid "Change a style setting"
+msgstr "שינוי הגדרת סגנון"
+
+msgid "Change the calendar's month"
+msgstr "שינוי החודש בלוח השנה"
+
+msgid "Choose an icon"
+msgstr "בחירת סמל"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "פקודות משלך: הוספת שורה לפתק, יצירת פתק מתבנית, הפעלת מאקרו"
+
+msgid "Date and time format"
+msgstr "תבנית תאריך ושעה"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "משימות עם תאריך ומשימות חוזרות, ובלוקי tasks שמונים אותן מכל הכספת"
+
+msgid "Delete the card"
+msgstr "מחיקת הכרטיס"
+
+msgid "Delete the column"
+msgstr "מחיקת העמודה"
+
+msgid "Doing"
+msgstr "בעבודה"
+
+msgid "Done"
+msgstr "בוצע"
+
+msgid "Draw with an Extension"
+msgstr "ציור באמצעות הרחבה"
+
+msgid "Edit the card"
+msgstr "עריכת הכרטיס"
+
+msgid "Extensions"
+msgstr "הרחבות"
+
+msgid "File icons"
+msgstr "סמלי קבצים"
+
+msgid "Forget the recent files"
+msgstr "שכחת הקבצים האחרונים"
+
+msgid "Group"
+msgstr "קבוצה"
+
+msgid "Highest priority"
+msgstr "עדיפות עליונה"
+
+msgid "High priority"
+msgstr "עדיפות גבוהה"
+
+msgid "Medium priority"
+msgstr "עדיפות בינונית"
+
+msgid "Normal priority"
+msgstr "עדיפות רגילה"
+
+msgid "Low priority"
+msgstr "עדיפות נמוכה"
+
+msgid "Lowest priority"
+msgstr "עדיפות תחתונה"
+
+msgid "Homepage"
+msgstr "דף הבית"
+
+msgid "How many files"
+msgstr "כמה קבצים"
+
+msgid "Insert a Templater template"
+msgstr "הוספת תבנית Templater"
+
+msgid "Invalid date"
+msgstr "תאריך לא תקין"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "הנתיב שלו בכספת, למשל בית או פתקים/התחלה; ריק: הפתק היומי של היום"
+
+msgid "Kanban boards"
+msgstr "לוחות קנבן"
+
+msgid "Lane"
+msgstr "עמודה"
+
+msgid "List Extensions"
+msgstr "רשימת ההרחבות"
+
+msgid "List tasks"
+msgstr "רשימת המשימות"
+
+msgid "Make the note of {date}"
+msgstr "יצירת הפתק של {date}"
+
+msgid "Move a card"
+msgstr "העברת כרטיס"
+
+msgid "Move the column"
+msgstr "העברת העמודה"
+
+msgid "Move the column left"
+msgstr "העברת העמודה שמאלה"
+
+msgid "Move the column right"
+msgstr "העברת העמודה ימינה"
+
+msgid "Move to {name}"
+msgstr "העברה אל {name}"
+
+msgid "New action: add a line to a note"
+msgstr "פעולה חדשה: הוספת שורה לפתק"
+
+msgid "New action: make a note from a template"
+msgstr "פעולה חדשה: יצירת פתק מתבנית"
+
+msgid "New action: the macro just recorded"
+msgstr "פעולה חדשה: המאקרו שהוקלט זה עתה"
+
+msgid "New cards go first"
+msgstr "כרטיסים חדשים ראשונים"
+
+msgid "New Kanban board"
+msgstr "לוח קנבן חדש"
+
+msgid "Previous month"
+msgstr "החודש הקודם"
+
+msgid "Next month"
+msgstr "החודש הבא"
+
+msgid "No date"
+msgstr "ללא תאריך"
+
+msgid "No tags"
+msgstr "ללא תגיות"
+
+msgid "Note"
+msgstr "פתק"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "פתקים שנוצרו בתוסף Kanban, מוצגים כלוחות שכרטיסיהם מועברים בעכבר"
+
+msgid "Nothing found"
+msgstr "לא נמצא דבר"
+
+msgid "Not recurring"
+msgstr "לא חוזרת"
+
+msgid "Recurring"
+msgstr "חוזרת"
+
+msgid "Open a day's note"
+msgstr "פתיחת פתק של יום"
+
+msgid "Open a Note at a Line"
+msgstr "פתיחת פתק בשורה"
+
+msgid "Open it with the vault"
+msgstr "לפתוח אותו עם הכספת"
+
+msgid "Open the homepage"
+msgstr "פתיחת דף הבית"
+
+msgid "Put a recurring task's next one below it"
+msgstr "לשים את הפעם הבאה של משימה חוזרת מתחתיה"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite אינו מפעיל סקריפטים: השורות האלה הושמטו: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "שאילתות על הכספת בבלוקי dataview, ושדות שנכתבים מפתח:: ערך"
+
+msgid "Query the vault"
+msgstr "שאילתה על הכספת"
+
+msgid "Quick actions"
+msgstr "פעולות מהירות"
+
+msgid "Reading the vault…"
+msgstr "הכספת נקראת…"
+
+msgid "Read the icon property"
+msgstr "קריאת המאפיין icon"
+
+msgid "Recent files"
+msgstr "קבצים אחרונים"
+
+msgid "Remove an action"
+msgstr "הסרת פעולה"
+
+msgid "Remove its icon"
+msgstr "הסרת הסמל שלו"
+
+msgid "Rename the column"
+msgstr "שינוי שם העמודה"
+
+msgid "Rename the tag"
+msgstr "שינוי שם התגית"
+
+msgid "Replace the templates in the open note"
+msgstr "החלפת התבניות בפתק הפתוח"
+
+msgid "Reset the style settings"
+msgstr "איפוס הגדרות הסגנון"
+
+msgid "Set an Extension's Setting"
+msgstr "שינוי הגדרה של הרחבה"
+
+msgid "Show the calendar"
+msgstr "הצגת לוח השנה"
+
+msgid "Show the recent files"
+msgstr "הצגת הקבצים האחרונים"
+
+msgid "Show the style settings"
+msgstr "הצגת הגדרות הסגנון"
+
+msgid "Show the weeks' numbers"
+msgstr "הצגת מספרי השבועות"
+
+msgid "Show your actions"
+msgstr "הצגת הפעולות שלך"
+
+msgid "Style settings"
+msgstr "הגדרות סגנון"
+
+msgid "Tag"
+msgstr "תגית"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "שינוי שם ומיזוג של תגיות בכל הפתקים בבת אחת"
+
+msgid "Tag tools"
+msgstr "כלי תגיות"
+
+msgid "Tasks"
+msgstr "משימות"
+
+msgid "Template"
+msgstr "תבנית"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "תבניות שנכתבו לתוסף Templater, ללא ה־JavaScript שלהן: תאריכים, כותרות, שאלות"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "בלוקי ad-note של התוסף Admonition, מוצגים כהסברים"
+
+msgid "The note has no heading “{name}”"
+msgstr "אין בפתק כותרת “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "הפתקים שנפתחו לאחרונה, בחלונית השמאלית"
+
+msgid "The notes you open will be listed here"
+msgstr "הפתקים שייפתחו יופיעו כאן"
+
+msgid "There is a note “{name}” already"
+msgstr "כבר יש פתק “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "כבר יש תגית #{tag}: יש לסמן מיזוג כדי לעשות מהן אחת. לאחר מכן לא יהיה אפשר להבדיל ביניהן."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "ההגדרות שערכות נושא וקטעים מצהירים עליהן ב־CSS שלהם, בחלונית הימנית"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "ערכת הנושא והקטעים שבשימוש אינם מצהירים על הגדרות"
+
+msgid "Tick a listed task"
+msgstr "סימון משימה ברשימה"
+
+msgid "Tick the card"
+msgstr "סימון הכרטיס"
+
+msgid "Title"
+msgstr "כותרת"
+
+msgid "To do"
+msgstr "לביצוע"
+
+msgid "Toggle the task done"
+msgstr "החלפת המשימה בין בוצעה ללא בוצעה"
+
+msgid "Weeks start on Monday"
+msgstr "השבוע מתחיל ביום שני"
+
+msgid "Write a Note"
+msgstr "כתיבת פתק"
+
+msgid "Write the day a task is done"
+msgstr "לכתוב את היום שבו משימה בוצעה"
+
+msgid "Today"
+msgstr "היום"
+
+msgid "January"
+msgstr "ינואר"
+
+msgid "February"
+msgstr "פברואר"
+
+msgid "March"
+msgstr "מרץ"
+
+msgid "April"
+msgstr "אפריל"
+
+msgid "May"
+msgstr "מאי"
+
+msgid "June"
+msgstr "יוני"
+
+msgid "July"
+msgstr "יולי"
+
+msgid "August"
+msgstr "אוגוסט"
+
+msgid "September"
+msgstr "ספטמבר"
+
+msgid "October"
+msgstr "אוקטובר"
+
+msgid "November"
+msgstr "נובמבר"
+
+msgid "December"
+msgstr "דצמבר"
+
+msgid "Monday"
+msgstr "יום שני"
+
+msgid "Tuesday"
+msgstr "יום שלישי"
+
+msgid "Wednesday"
+msgstr "יום רביעי"
+
+msgid "Thursday"
+msgstr "יום חמישי"
+
+msgid "Friday"
+msgstr "יום שישי"
+
+msgid "Saturday"
+msgstr "יום שבת"
+
+msgid "Sunday"
+msgstr "יום ראשון"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "הגדרות › הרחבות"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} משימה"
+msgstr[1] "{n} משימות"
+msgstr[2] "{n} משימות"

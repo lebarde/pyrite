@@ -89,6 +89,7 @@ mod palette;
 mod panes;
 mod preview;
 pub mod table_picker;
+pub mod widgets;
 mod windows;
 
 use dialogs::{History, Rename};
@@ -307,6 +308,8 @@ pub struct App {
     /// Where the active pane showed its content at this frame: the phone's navigation floats
     /// over its foot.
     note_room: Option<egui::Rect>,
+    /// The open note's text, for the module that gives it a view of its own.
+    own_text: widgets::NoteText,
     /// The pinch or Ctrl+wheel gathered toward the next step of the text's size (Quick font
     /// size adjustment): a factor, 1 when none.
     font_pinch: f32,
@@ -473,6 +476,7 @@ impl App {
             notice: None,
             status_seen: (String::new(), 0.0),
             note_room: None,
+            own_text: widgets::NoteText::default(),
             font_pinch: 1.0,
             bars_hidden: false,
             focused: true,
@@ -674,7 +678,9 @@ impl App {
         // Reading view shows the note: the window doesn't change its text there (keys, menus,
         // the format bar), but a checkbox can still be ticked, as in Obsidian. Agents and the
         // command line run every command (they don't go through here).
-        if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" {
+        // A note with a view of its own (a board) is changed there: its text doesn't show.
+        let own_view = self.session.note_view().is_some();
+        if edits && self.session.appearance.mode == Mode::Reading && id != "format.toggleTask" && !own_view {
             return Err(self.reading_view());
         }
         // Closing what ends programs in terminals asks first.
@@ -741,6 +747,9 @@ impl App {
         }
         if let Some(shows) = shows {
             self.show(id, shows, &params, answer);
+        }
+        if id.starts_with(pyrite_engine::extend::PREFIX) {
+            self.ask_questions(id, answer);
         }
         if let Some(q) = dialogs::Question::of(answer) {
             self.question = Some(q);
@@ -1046,6 +1055,7 @@ impl App {
             Ask::Replace(query, with) => self.ask_replace(query, with),
             Ask::Move(path) => self.ask_move(path),
             Ask::Run(id, params) => self.run(id, params),
+            Ask::Widget(act, new_tab) => self.widget_ask(act, new_tab),
             Ask::Form(id, params) => self.ask_params(id, &params),
             Ask::Caret(block) => {
                 self.run(
@@ -1149,6 +1159,57 @@ impl App {
             None => path,
         };
         Some(vec![shown.to_string_lossy().into_owned()])
+    }
+
+    /// Do what was asked of something a module drew: a command, which the window asks its missing
+    /// parameters for; a link followed.
+    pub(crate) fn widget_ask(&mut self, act: widgets::Act, new_tab: bool) {
+        match act {
+            widgets::Act::Run(action) => {
+                let Some(spec) = self.session.registry().get(&action.command) else { return };
+                let mut params = if action.params.is_null() { json!({}) } else { action.params };
+                // What it needs and wasn't given, and what the module wants looked at.
+                let id = spec.id;
+                let mut asked = action.ask;
+                for f in spec.shape.iter().flat_map(|shape| &shape.fields) {
+                    if f.required && params.get(&f.name).is_none() && !asked.contains(&f.name) {
+                        asked.push(f.name.clone());
+                    }
+                }
+                if !asked.is_empty() {
+                    return self.ask_some(id, &params, &asked);
+                }
+                if new_tab
+                    && spec.shape.as_ref().is_some_and(|shape| shape.fields.iter().any(|f| f.name == "newTab"))
+                    && let Some(params) = params.as_object_mut()
+                {
+                    params.insert("newTab".into(), json!(true));
+                }
+                self.run(id, params);
+            }
+            widgets::Act::Follow(target) => {
+                if let Ok(r) = self.run_with("link.followLink", json!({"target": target, "newTab": new_tab}))
+                    && let Some(url) = r.get("external").and_then(Value::as_str)
+                {
+                    self.session.pending_url = Some(pyrite_engine::cmd::links::web_address(url));
+                }
+            }
+            widgets::Act::Set(field) => match field.kind {
+                // Where no control was drawn: a switch turns, anything else is asked.
+                pyrite_engine::extend::FieldKind::Toggle => {
+                    let on = field.value.as_bool().unwrap_or(false);
+                    self.widget_ask(widgets::Act::set(&field, json!(!on)), false);
+                }
+                _ => {
+                    let mut act = widgets::Act::set(&field, field.value.clone());
+                    if let widgets::Act::Run(action) = &mut act {
+                        action.ask = vec![field.param.clone()];
+                    }
+                    self.widget_ask(act, false);
+                }
+            },
+            widgets::Act::Flip(id) => self.editor.drawings.flip(id),
+        }
     }
 
     /// Run what the base view asked for.
@@ -1300,6 +1361,7 @@ impl App {
                 let (anchor, focus) = snapped.map_or((sel.anchor, sel.focus), |p| (p, p));
                 self.run("select.set", json!({"anchor": anchor, "focus": focus}));
             }
+            Action::Widget(act, new_tab) => self.widget_ask(act, new_tab),
             Action::ToggleTask(block) => self.run("format.toggleTask", json!({"block": block})),
             Action::OpenNote(path, new_tab) => self.run("file.open", json!({"path": path, "newTab": new_tab})),
             Action::FollowLink(at, new_tab) => {

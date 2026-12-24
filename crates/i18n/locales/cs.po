@@ -6486,6 +6486,234 @@ msgstr "Podle jejich odkazů, nebo podle toho, co říkají: mapa témat trezoru
 msgid "the vault has too many notes for a map on this device"
 msgstr "trezor má příliš mnoho poznámek pro mapu na tomto zařízení"
 
+msgid "Add a card"
+msgstr "Přidat kartu"
+
+msgid "Add a column"
+msgstr "Přidat sloupec"
+
+msgid "Added to {name}"
+msgstr "Přidáno do {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikona složky platí pro její poznámky"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Měsíc v pravém panelu, s tečkou u dnů, které mají denní poznámku"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Akce je váš vlastní příkaz: klávesu dostane v Nastavení › Klávesové zkratky"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Prázdný dotaz: napište LIST, TABLE, TASK nebo CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ikona nebo emoji podle vašeho výběru před souborem nebo složkou"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Poznámka, ke které se vracíte klávesou a na které se otevře trezor"
+
+msgid "Archive the card"
+msgstr "Archivovat kartu"
+
+msgid "Ask before making a day's note"
+msgstr "Zeptat se před vytvořením poznámky dne"
+
+msgid "Asking the vault…"
+msgstr "Dotazuje se trezor…"
+
+msgid "At top"
+msgstr "Nahoře"
+
+msgid "A value"
+msgstr "Hodnota"
+
+msgid "Calendar"
+msgstr "Kalendář"
+
+msgid "Change a style setting"
+msgstr "Změnit nastavení stylu"
+
+msgid "Change the calendar's month"
+msgstr "Změnit měsíc kalendáře"
+
+msgid "Choose an icon"
+msgstr "Vybrat ikonu"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Vaše vlastní příkazy: přidat řádek do poznámky, vytvořit poznámku ze šablony, spustit makro"
+
+msgid "Date and time format"
+msgstr "Formát data a času"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Úkoly s datem a opakované a bloky tasks, které je vypisují z celého trezoru"
+
+msgid "Delete the card"
+msgstr "Smazat kartu"
+
+msgid "Delete the column"
+msgstr "Smazat sloupec"
+
+msgid "Doing"
+msgstr "Rozpracováno"
+
+msgid "Done"
+msgstr "Hotovo"
+
+msgid "Draw with an Extension"
+msgstr "Kreslit pomocí rozšíření"
+
+msgid "Edit the card"
+msgstr "Upravit kartu"
+
+msgid "Extensions"
+msgstr "Rozšíření"
+
+msgid "File icons"
+msgstr "Ikony souborů"
+
+msgid "Forget the recent files"
+msgstr "Zapomenout nedávné soubory"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Highest priority"
+msgstr "Nejvyšší priorita"
+
+msgid "High priority"
+msgstr "Vysoká priorita"
+
+msgid "Medium priority"
+msgstr "Střední priorita"
+
+msgid "Normal priority"
+msgstr "Běžná priorita"
+
+msgid "Low priority"
+msgstr "Nízká priorita"
+
+msgid "Lowest priority"
+msgstr "Nejnižší priorita"
+
+msgid "Homepage"
+msgstr "Domovská stránka"
+
+msgid "How many files"
+msgstr "Kolik souborů"
+
+msgid "Insert a Templater template"
+msgstr "Vložit šablonu Templater"
+
+msgid "Invalid date"
+msgstr "Neplatné datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Její cesta v trezoru, například Domů nebo Poznámky/Začátek; prázdné: dnešní denní poznámka"
+
+msgid "Kanban boards"
+msgstr "Nástěnky Kanban"
+
+msgid "Lane"
+msgstr "Sloupec"
+
+msgid "List Extensions"
+msgstr "Vypsat rozšíření"
+
+msgid "List tasks"
+msgstr "Vypsat úkoly"
+
+msgid "Make the note of {date}"
+msgstr "Vytvořit poznámku dne {date}"
+
+msgid "Move a card"
+msgstr "Přesunout kartu"
+
+msgid "Move the column"
+msgstr "Přesunout sloupec"
+
+msgid "Move the column left"
+msgstr "Přesunout sloupec doleva"
+
+msgid "Move the column right"
+msgstr "Přesunout sloupec doprava"
+
+msgid "Move to {name}"
+msgstr "Přesunout do {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Nová akce: přidat řádek do poznámky"
+
+msgid "New action: make a note from a template"
+msgstr "Nová akce: vytvořit poznámku ze šablony"
+
+msgid "New action: the macro just recorded"
+msgstr "Nová akce: právě nahrané makro"
+
+msgid "New cards go first"
+msgstr "Nové karty jdou na začátek"
+
+msgid "New Kanban board"
+msgstr "Nová nástěnka Kanban"
+
+msgid "Previous month"
+msgstr "Předchozí měsíc"
+
+msgid "Next month"
+msgstr "Další měsíc"
+
+msgid "No date"
+msgstr "Bez data"
+
+msgid "No tags"
+msgstr "Bez štítků"
+
+msgid "Note"
+msgstr "Poznámka"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Poznámky doplňku Kanban zobrazené jako nástěnky, jejichž karty se přesouvají myší"
+
+msgid "Nothing found"
+msgstr "Nic nenalezeno"
+
+msgid "Not recurring"
+msgstr "Neopakuje se"
+
+msgid "Recurring"
+msgstr "Opakuje se"
+
+msgid "Open a day's note"
+msgstr "Otevřít poznámku dne"
+
+msgid "Open a Note at a Line"
+msgstr "Otevřít poznámku na řádku"
+
+msgid "Open it with the vault"
+msgstr "Otevřít ji s trezorem"
+
+msgid "Open the homepage"
+msgstr "Otevřít domovskou stránku"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Dát další opakovaný úkol pod něj"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite nespouští žádné skripty: tyto řádky jsou vynechány: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Dotazy na trezor v blocích dataview a pole zapsaná klíč:: hodnota"
+
+msgid "Query the vault"
+msgstr "Dotázat se trezoru"
+
+msgid "Quick actions"
+msgstr "Rychlé akce"
+
 msgid "Reading the vault…"
 msgstr "Čte se trezor…"
 
@@ -6711,3 +6939,192 @@ msgstr "nezměnil {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Čeká se na vaši odpověď…"
+
+msgid "Read the icon property"
+msgstr "Číst vlastnost icon"
+
+msgid "Recent files"
+msgstr "Nedávné soubory"
+
+msgid "Remove an action"
+msgstr "Odebrat akci"
+
+msgid "Remove its icon"
+msgstr "Odebrat jeho ikonu"
+
+msgid "Rename the column"
+msgstr "Přejmenovat sloupec"
+
+msgid "Rename the tag"
+msgstr "Přejmenovat štítek"
+
+msgid "Replace the templates in the open note"
+msgstr "Nahradit šablony v otevřené poznámce"
+
+msgid "Reset the style settings"
+msgstr "Obnovit nastavení stylu"
+
+msgid "Set an Extension's Setting"
+msgstr "Změnit nastavení rozšíření"
+
+msgid "Show the calendar"
+msgstr "Zobrazit kalendář"
+
+msgid "Show the recent files"
+msgstr "Zobrazit nedávné soubory"
+
+msgid "Show the style settings"
+msgstr "Zobrazit nastavení stylu"
+
+msgid "Show the weeks' numbers"
+msgstr "Zobrazit čísla týdnů"
+
+msgid "Show your actions"
+msgstr "Zobrazit vaše akce"
+
+msgid "Style settings"
+msgstr "Nastavení stylu"
+
+msgid "Tag"
+msgstr "Štítek"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Štítky přejmenované a sloučené ve všech poznámkách najednou"
+
+msgid "Tag tools"
+msgstr "Nástroje štítků"
+
+msgid "Tasks"
+msgstr "Úkoly"
+
+msgid "Template"
+msgstr "Šablona"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Šablony napsané pro doplněk Templater, bez jejich JavaScriptu: data, názvy, otázky"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Bloky ad-note doplňku Admonition zobrazené jako popisky"
+
+msgid "The note has no heading “{name}”"
+msgstr "Poznámka nemá nadpis „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Naposledy otevřené poznámky, vypsané v levém panelu"
+
+msgid "The notes you open will be listed here"
+msgstr "Zde budou vypsány poznámky, které otevřete"
+
+msgid "There is a note “{name}” already"
+msgstr "Poznámka „{name}“ už existuje"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Štítek #{tag} už existuje: zaškrtněte Sloučit, aby z nich byl jeden. Pak už je nepůjde rozlišit."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Nastavení, která motivy a úryvky uvádějí ve svém CSS, v pravém panelu"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Motiv a používané úryvky neuvádějí žádné nastavení"
+
+msgid "Tick a listed task"
+msgstr "Odškrtnout úkol v seznamu"
+
+msgid "Tick the card"
+msgstr "Odškrtnout kartu"
+
+msgid "Title"
+msgstr "Název"
+
+msgid "To do"
+msgstr "Udělat"
+
+msgid "Toggle the task done"
+msgstr "Přepnout úkol mezi hotovým a nehotovým"
+
+msgid "Weeks start on Monday"
+msgstr "Týden začíná v pondělí"
+
+msgid "Write a Note"
+msgstr "Napsat poznámku"
+
+msgid "Write the day a task is done"
+msgstr "Zapsat den, kdy je úkol hotový"
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "January"
+msgstr "leden"
+
+msgid "February"
+msgstr "únor"
+
+msgid "March"
+msgstr "březen"
+
+msgid "April"
+msgstr "duben"
+
+msgid "May"
+msgstr "květen"
+
+msgid "June"
+msgstr "červen"
+
+msgid "July"
+msgstr "červenec"
+
+msgid "August"
+msgstr "srpen"
+
+msgid "September"
+msgstr "září"
+
+msgid "October"
+msgstr "říjen"
+
+msgid "November"
+msgstr "listopad"
+
+msgid "December"
+msgstr "prosinec"
+
+msgid "Monday"
+msgstr "pondělí"
+
+msgid "Tuesday"
+msgstr "úterý"
+
+msgid "Wednesday"
+msgstr "středa"
+
+msgid "Thursday"
+msgstr "čtvrtek"
+
+msgid "Friday"
+msgstr "pátek"
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Sunday"
+msgstr "neděle"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Nastavení › Rozšíření"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} úkol"
+msgstr[1] "{n} úkoly"
+msgstr[2] "{n} úkolů"

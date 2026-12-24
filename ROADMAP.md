@@ -39,7 +39,7 @@ The parity percentage is not part of the gate: it counts features, whatever thei
 3. Milestone P, the widened catalog: editing (#26), links and navigation (#27), files (#28), then core plugins (#25), search (#29), canvas (#30), media (#31).
 4. Bases (#24), which Obsidian gained after 1.8.10: done on 2026-11-10 but for the map view.
 5. What 1.15.1 adds (#33): mostly small commands, taken with the everyday gaps of step 3.
-6. Extensions (#14), prototype X0 first.
+6. Extensions (#14): the contract, twelve modules and the trial X0 done on 2026-12-24 (the owner's order); external extensions wait for the owner's decisions.
 
 ## Milestones
 
@@ -52,7 +52,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 and #29 done; #31 but for playing sounds and videos and selecting a PDF's text) | ~150 h |
 | B | Bases (#24) | done on 2026-11-10 (the map view waits: map tiles need the network, the owner's call) | — |
 | C | The map of subjects ([semantic-map.md](docs/semantic-map.md)), scheduled by the owner on 2026-12-24 | the map without a model done on 2026-12-24; a model's vectors wait for the owner's choice of their source | — |
-| X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | designed | ~465 h |
+| X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | the contract, twelve modules and the trial done on 2026-12-24; external extensions wait for the owner; the bridge designed | ~330 h, the bridge's |
 
 ## Numbers (2026-11-10)
 

@@ -124,6 +124,37 @@ impl Shape {
         out
     }
 
+    /// Whether `v` are parameters of this shape: for a command described while Pyrite runs, whose
+    /// parameters no Rust type reads. Each field is of the kind its schema says; what is in a list
+    /// or an object is the command's to check.
+    pub fn check(&self, v: &Value) -> Result<(), CmdError> {
+        let empty = Map::new();
+        let map = match v {
+            Value::Null => &empty,
+            Value::Object(map) => map,
+            other => return Err(CmdError::Params(format!("parameters are a JSON object, not {}", kind_of(other)))),
+        };
+        if let Some(bad) = map.keys().find(|k| !self.fields.iter().any(|f| f.name == **k)) {
+            let bad: String = bad.chars().take(60).collect();
+            let names: Vec<String> = self.names().iter().map(|n| format!("`{n}`")).collect();
+            return Err(CmdError::Params(match names.is_empty() {
+                true => format!("unknown parameter `{bad}`: this command takes none"),
+                false => format!("unknown parameter `{bad}`; accepted: {}", names.join(", ")),
+            }));
+        }
+        for f in &self.fields {
+            let fits = match map.get(&f.name).filter(|v| !v.is_null()) {
+                Some(v) => fits(&f.schema, v),
+                None => !f.required,
+            };
+            if !fits {
+                let need = if f.required { " is required" } else { "" };
+                return Err(CmdError::Params(format!("`{}` ({}){need}", f.name, type_word(&f.schema, 0))));
+            }
+        }
+        Ok(())
+    }
+
     /// The JSON names of its fields.
     pub fn names(&self) -> Vec<&str> {
         self.fields.iter().map(|f| f.name.as_str()).collect()
@@ -258,6 +289,22 @@ pub fn parse<P: Params>(v: &Value) -> Result<P, CmdError> {
 /// `Ok(())` when `v` are valid parameters for `P` (examples, forms, recorded macros).
 pub fn validate<P: Params>(v: &Value) -> Result<(), CmdError> {
     parse::<P>(v).map(drop)
+}
+
+/// Whether `v` is what a field's schema says, as deep as its own type.
+fn fits(schema: &Value, v: &Value) -> bool {
+    if let Some(choices) = schema.get("enum").and_then(Value::as_array) {
+        return choices.contains(v);
+    }
+    match schema.get("type").and_then(Value::as_str) {
+        Some("string") => v.is_string(),
+        Some("integer") => v.is_i64() || v.is_u64(),
+        Some("number") => v.is_number(),
+        Some("boolean") => v.is_boolean(),
+        Some("array") => v.is_array(),
+        Some("object") => v.is_object(),
+        _ => true,
+    }
 }
 
 fn kind_of(v: &Value) -> &'static str {

@@ -33,6 +33,9 @@ pub(super) struct Entry {
 /// The note's structure, for one version of it and one view mode.
 pub(super) struct Structure {
     mode: Mode,
+    /// Which modules draw which blocks (by [`pyrite_engine::Session::plugins`]'s version): turned on or off, a block
+    /// is drawn or is code again.
+    drawn_by: u64,
     /// The blocks it was made from (kept alive: their addresses identify them).
     blocks: Vec<Arc<Block>>,
     /// The lines in the order they show.
@@ -98,7 +101,14 @@ fn mark<T: Copy>(slots: &mut [Option<T>], range: Range<usize>, value: T) {
 }
 
 impl Structure {
+    #[cfg(test)]
     pub(super) fn new(doc: &Document, mode: Mode) -> Structure {
+        Structure::with_modules(doc, mode, 0, |_| false)
+    }
+
+    /// The structure of `doc`, where `extends` says which blocks a module draws, as the modules
+    /// were at the version `drawn_by`.
+    pub(super) fn with_modules(doc: &Document, mode: Mode, drawn_by: u64, extends: impl Fn(&str) -> bool) -> Structure {
         let n = doc.blocks.len();
         let tables = table::tables(doc);
         let mut row_of = vec![None; n];
@@ -132,7 +142,7 @@ impl Structure {
                 mark(&mut math_of, m.blocks.clone(), k);
             }
         }
-        let fences = if mode == Mode::Source { Vec::new() } else { mermaid::drawn_fences(doc) };
+        let fences = if mode == Mode::Source { Vec::new() } else { mermaid::drawn_fences(doc, extends) };
         let mut fence_of = vec![None; n];
         for (k, f) in fences.iter().enumerate() {
             if let Some(k) = small(k) {
@@ -166,6 +176,7 @@ impl Structure {
         }
         Structure {
             mode,
+            drawn_by,
             blocks: doc.blocks.clone(),
             entries,
             entry_of,
@@ -300,6 +311,17 @@ impl Structure {
     /// A drawn fence's source, and what it holds.
     pub(super) fn drawn_source(&self, k: usize, doc: &Document) -> Option<(mermaid::FenceKind, String)> {
         self.fences.get(k).map(|f| (f.kind, f.source(doc)))
+    }
+
+    /// What a drawn fence's first line says: its language, and what follows.
+    pub(super) fn drawn_info(&self, k: usize, doc: &Document) -> String {
+        let open = self.fences.get(k).and_then(|f| doc.block(f.blocks.start));
+        open.map_or(String::new(), |b| mermaid::fence_info(&b.text).to_string())
+    }
+
+    /// The modules that were on when it was made.
+    pub(super) fn drawn_by(&self) -> u64 {
+        self.drawn_by
     }
 
     /// What entry `e` is, with selection `sel` (`live`: the active pane, whose selection

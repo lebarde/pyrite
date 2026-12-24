@@ -12,6 +12,8 @@ use serde_json::{Map, Value};
 pub enum Kind {
     /// Any text.
     Text,
+    /// A text of several lines.
+    Lines,
     /// A file or folder path (in the vault when relative).
     Path,
     /// A whole number.
@@ -35,6 +37,8 @@ pub struct Field {
     pub required: bool,
     /// What the field accepts.
     pub kind: Kind,
+    /// Its name as the form writes it.
+    pub shown: String,
     /// What the description says about it.
     pub note: String,
     /// Its default when left out, as text (the field's hint), when it is a constant.
@@ -55,6 +59,7 @@ fn kind(schema: &Value) -> Kind {
     }
     match schema.get("type").and_then(Value::as_str) {
         Some("string") if schema.get("format").and_then(Value::as_str) == Some("path") => Kind::Path,
+        Some("string") if schema.get("x-lines").is_some() => Kind::Lines,
         Some("string") => Kind::Text,
         Some("integer") => Kind::Integer,
         Some("number") => Kind::Number,
@@ -70,6 +75,7 @@ pub fn fields(shape: &Shape) -> Vec<Field> {
         .iter()
         .map(|f| Field {
             name: f.name.clone(),
+            shown: label(&f.name),
             required: f.required,
             kind: kind(&f.schema),
             note: f.description.clone(),
@@ -125,7 +131,7 @@ pub fn params(fields: &[Field]) -> Result<Value, String> {
     for f in fields {
         let v = f.value.trim();
         if v.is_empty() {
-            let texty = matches!(f.kind, Kind::Text | Kind::Path);
+            let texty = matches!(f.kind, Kind::Text | Kind::Lines | Kind::Path);
             if f.required && !texty {
                 return Err(format!("{} is required", label(&f.name)));
             }
@@ -135,7 +141,7 @@ pub fn params(fields: &[Field]) -> Result<Value, String> {
             continue;
         }
         let value = match &f.kind {
-            Kind::Text | Kind::Path | Kind::Choice(_) => Value::String(f.value.clone()),
+            Kind::Text | Kind::Lines | Kind::Path | Kind::Choice(_) => Value::String(f.value.clone()),
             Kind::Bool => Value::Bool(v == "true"),
             Kind::Integer => match v.parse::<i64>() {
                 Ok(i) => Value::from(i),

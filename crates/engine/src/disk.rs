@@ -60,6 +60,7 @@ pub(crate) fn indexed(s: &mut Session, note: &VaultPath, path: &Path) {
         Some(st) => s.disk.notes.insert(note.clone(), st),
         None => s.disk.notes.remove(note),
     };
+    s.happened(pyrite_extend::Event::NoteSaved { note: note.to_string() });
 }
 
 /// The note left the index.

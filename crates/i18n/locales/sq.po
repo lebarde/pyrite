@@ -6479,6 +6479,234 @@ msgstr "Sipas lidhjeve të tyre, ose sipas asaj që thonë: një hartë e temave
 msgid "the vault has too many notes for a map on this device"
 msgstr "kasaforta ka tepër shënime për një hartë në këtë pajisje"
 
+msgid "Add a card"
+msgstr "Shto një kartelë"
+
+msgid "Add a column"
+msgstr "Shto një shtyllë"
+
+msgid "Added to {name}"
+msgstr "U shtua te {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikona e një dosjeje vlen edhe për shënimet e saj"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Një muaj në panelin e djathtë, me një pikë te ditët që kanë shënim ditor"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Një veprim është një komandë e juaja: tastin e merr te Cilësimet › Shkurtoret e tastierës"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Kërkesë bosh: shkruani LIST, TABLE, TASK ose CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Një ikonë ose emoji sipas zgjedhjes suaj para një skedari ose dosjeje"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Një shënim ku ktheheni me një tast dhe ku hapet kasaforta"
+
+msgid "Archive the card"
+msgstr "Arkivo kartelën"
+
+msgid "Ask before making a day's note"
+msgstr "Pyet para se të krijohet shënimi i një dite"
+
+msgid "Asking the vault…"
+msgstr "Po pyetet kasaforta…"
+
+msgid "At top"
+msgstr "Në krye"
+
+msgid "A value"
+msgstr "Një vlerë"
+
+msgid "Calendar"
+msgstr "Kalendari"
+
+msgid "Change a style setting"
+msgstr "Ndrysho një cilësim stili"
+
+msgid "Change the calendar's month"
+msgstr "Ndrysho muajin e kalendarit"
+
+msgid "Choose an icon"
+msgstr "Zgjidh një ikonë"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Komanda të juajat: shto një rresht te një shënim, krijo një shënim nga një gjedhe, ekzekuto një makro"
+
+msgid "Date and time format"
+msgstr "Formati i datës dhe i orës"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Detyra me datë dhe të përsëritura, dhe blloqet tasks që i rendisin nga e gjithë kasaforta"
+
+msgid "Delete the card"
+msgstr "Fshi kartelën"
+
+msgid "Delete the column"
+msgstr "Fshi shtyllën"
+
+msgid "Doing"
+msgstr "Në punë"
+
+msgid "Done"
+msgstr "U krye"
+
+msgid "Draw with an Extension"
+msgstr "Vizato me një zgjerim"
+
+msgid "Edit the card"
+msgstr "Përpuno kartelën"
+
+msgid "Extensions"
+msgstr "Zgjerime"
+
+msgid "File icons"
+msgstr "Ikona skedarësh"
+
+msgid "Forget the recent files"
+msgstr "Harro skedarët e fundit"
+
+msgid "Group"
+msgstr "Grupi"
+
+msgid "Highest priority"
+msgstr "Përparësia më e lartë"
+
+msgid "High priority"
+msgstr "Përparësi e lartë"
+
+msgid "Medium priority"
+msgstr "Përparësi mesatare"
+
+msgid "Normal priority"
+msgstr "Përparësi normale"
+
+msgid "Low priority"
+msgstr "Përparësi e ulët"
+
+msgid "Lowest priority"
+msgstr "Përparësia më e ulët"
+
+msgid "Homepage"
+msgstr "Faqja kryesore"
+
+msgid "How many files"
+msgstr "Sa skedarë"
+
+msgid "Insert a Templater template"
+msgstr "Fut një gjedhe Templater"
+
+msgid "Invalid date"
+msgstr "Datë e pavlefshme"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Shtegu i tij në kasafortë, si Shtëpia ose Shënime/Fillimi; bosh: shënimi ditor i sotëm"
+
+msgid "Kanban boards"
+msgstr "Tabela Kanban"
+
+msgid "Lane"
+msgstr "Shtylla"
+
+msgid "List Extensions"
+msgstr "Rendit zgjerimet"
+
+msgid "List tasks"
+msgstr "Rendit detyrat"
+
+msgid "Make the note of {date}"
+msgstr "Krijo shënimin e {date}"
+
+msgid "Move a card"
+msgstr "Zhvendos një kartelë"
+
+msgid "Move the column"
+msgstr "Zhvendos shtyllën"
+
+msgid "Move the column left"
+msgstr "Zhvendos shtyllën majtas"
+
+msgid "Move the column right"
+msgstr "Zhvendos shtyllën djathtas"
+
+msgid "Move to {name}"
+msgstr "Zhvendos te {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Veprim i ri: shto një rresht te një shënim"
+
+msgid "New action: make a note from a template"
+msgstr "Veprim i ri: krijo një shënim nga një gjedhe"
+
+msgid "New action: the macro just recorded"
+msgstr "Veprim i ri: makroja e sapo regjistruar"
+
+msgid "New cards go first"
+msgstr "Kartelat e reja shkojnë të parat"
+
+msgid "New Kanban board"
+msgstr "Tabelë e re Kanban"
+
+msgid "Previous month"
+msgstr "Muaji i mëparshëm"
+
+msgid "Next month"
+msgstr "Muaji tjetër"
+
+msgid "No date"
+msgstr "Pa datë"
+
+msgid "No tags"
+msgstr "Pa etiketa"
+
+msgid "Note"
+msgstr "Shënim"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Shënime të bëra me shtojcën Kanban, të shfaqura si tabela kartelat e të cilave zhvendosen me miun"
+
+msgid "Nothing found"
+msgstr "Nuk u gjet asgjë"
+
+msgid "Not recurring"
+msgstr "Nuk përsëritet"
+
+msgid "Recurring"
+msgstr "Përsëritet"
+
+msgid "Open a day's note"
+msgstr "Hap shënimin e një dite"
+
+msgid "Open a Note at a Line"
+msgstr "Hap një shënim te një rresht"
+
+msgid "Open it with the vault"
+msgstr "Hape bashkë me kasafortën"
+
+msgid "Open the homepage"
+msgstr "Hap faqen kryesore"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Vendose poshtë të radhës së një detyre që përsëritet"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite nuk ekzekuton skripte: këta rreshta lihen jashtë: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Kërkesa mbi kasafortën, në blloqe dataview, dhe fusha të shkruara çelës:: vlerë"
+
+msgid "Query the vault"
+msgstr "Pyet kasafortën"
+
+msgid "Quick actions"
+msgstr "Veprime të shpejta"
+
 msgid "Reading the vault…"
 msgstr "Po lexohet kasaforta…"
 
@@ -6704,3 +6932,191 @@ msgstr "nuk ndryshoi {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Në pritje të përgjigjes suaj…"
+
+msgid "Read the icon property"
+msgstr "Lexo vetinë icon"
+
+msgid "Recent files"
+msgstr "Skedarët e fundit"
+
+msgid "Remove an action"
+msgstr "Hiq një veprim"
+
+msgid "Remove its icon"
+msgstr "Hiq ikonën e tij"
+
+msgid "Rename the column"
+msgstr "Riemërto shtyllën"
+
+msgid "Rename the tag"
+msgstr "Riemërto etiketën"
+
+msgid "Replace the templates in the open note"
+msgstr "Zëvendëso gjedhet në shënimin e hapur"
+
+msgid "Reset the style settings"
+msgstr "Rikthe cilësimet e stilit"
+
+msgid "Set an Extension's Setting"
+msgstr "Ndrysho një cilësim të një zgjerimi"
+
+msgid "Show the calendar"
+msgstr "Shfaq kalendarin"
+
+msgid "Show the recent files"
+msgstr "Shfaq skedarët e fundit"
+
+msgid "Show the style settings"
+msgstr "Shfaq cilësimet e stilit"
+
+msgid "Show the weeks' numbers"
+msgstr "Shfaq numrat e javëve"
+
+msgid "Show your actions"
+msgstr "Shfaq veprimet tuaja"
+
+msgid "Style settings"
+msgstr "Cilësimet e stilit"
+
+msgid "Tag"
+msgstr "Etiketë"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Etiketa të riemërtuara dhe të bashkuara në të gjitha shënimet njëherësh"
+
+msgid "Tag tools"
+msgstr "Mjete etiketash"
+
+msgid "Tasks"
+msgstr "Detyra"
+
+msgid "Template"
+msgstr "Gjedhe"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Gjedhe të shkruara për shtojcën Templater, pa JavaScript-in e tyre: data, tituj, pyetje"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Blloqet ad-note të shtojcës Admonition, të shfaqura si kuti të theksuara"
+
+msgid "The note has no heading “{name}”"
+msgstr "Shënimi nuk ka titull “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Shënimet e hapura së fundi, të renditura në panelin e majtë"
+
+msgid "The notes you open will be listed here"
+msgstr "Shënimet që hapni do të renditen këtu"
+
+msgid "There is a note “{name}” already"
+msgstr "Ka tashmë një shënim “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Ka tashmë një etiketë #{tag}: zgjidhni Bashko për t’i bërë një. Më pas nuk mund të dallohen."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Cilësimet që temat dhe copëzat deklarojnë në CSS-në e tyre, në panelin e djathtë"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema dhe copëzat në përdorim nuk deklarojnë asnjë cilësim"
+
+msgid "Tick a listed task"
+msgstr "Shëno një detyrë të renditur"
+
+msgid "Tick the card"
+msgstr "Shëno kartelën"
+
+msgid "Title"
+msgstr "Titulli"
+
+msgid "To do"
+msgstr "Për t’u bërë"
+
+msgid "Toggle the task done"
+msgstr "Ndërro detyrën mes të kryer dhe të pakryer"
+
+msgid "Weeks start on Monday"
+msgstr "Javët fillojnë të hënën"
+
+msgid "Write a Note"
+msgstr "Shkruaj një shënim"
+
+msgid "Write the day a task is done"
+msgstr "Shkruaj ditën kur kryhet një detyrë"
+
+msgid "Today"
+msgstr "Sot"
+
+msgid "January"
+msgstr "janar"
+
+msgid "February"
+msgstr "shkurt"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "prill"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "qershor"
+
+msgid "July"
+msgstr "korrik"
+
+msgid "August"
+msgstr "gusht"
+
+msgid "September"
+msgstr "shtator"
+
+msgid "October"
+msgstr "tetor"
+
+msgid "November"
+msgstr "nëntor"
+
+msgid "December"
+msgstr "dhjetor"
+
+msgid "Monday"
+msgstr "e hënë"
+
+msgid "Tuesday"
+msgstr "e martë"
+
+msgid "Wednesday"
+msgstr "e mërkurë"
+
+msgid "Thursday"
+msgstr "e enjte"
+
+msgid "Friday"
+msgstr "e premte"
+
+msgid "Saturday"
+msgstr "e shtunë"
+
+msgid "Sunday"
+msgstr "e diel"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Cilësimet › Zgjerime"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} detyrë"
+msgstr[1] "{n} detyra"

@@ -6698,3 +6698,422 @@ msgstr "ændrede ikke {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Venter på dit svar…"
+
+msgid "Add a card"
+msgstr "Tilføj et kort"
+
+msgid "Add a column"
+msgstr "Tilføj en kolonne"
+
+msgid "Added to {name}"
+msgstr "Tilføjet til {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "En mappes ikon gælder for dens noter"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "En måned i højre panel, med en prik på de dage, der har en dagsnote"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "En handling er en kommando, du selv laver: den får en tast i Indstillinger › Tastaturgenveje"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "En tom forespørgsel: skriv LIST, TABLE, TASK eller CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Et ikon eller en emoji efter eget valg foran en fil eller en mappe"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "En note at vende tilbage til med en tast, og som boksen åbner på"
+
+msgid "Archive the card"
+msgstr "Arkivér kortet"
+
+msgid "Ask before making a day's note"
+msgstr "Spørg, før en dags note oprettes"
+
+msgid "Asking the vault…"
+msgstr "Boksen forespørges…"
+
+msgid "At top"
+msgstr "Øverst"
+
+msgid "A value"
+msgstr "En værdi"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Change a style setting"
+msgstr "Skift en stilindstilling"
+
+msgid "Change the calendar's month"
+msgstr "Skift kalenderens måned"
+
+msgid "Choose an icon"
+msgstr "Vælg et ikon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Dine egne kommandoer: føj en linje til en note, lav en note ud fra en skabelon, kør en makro"
+
+msgid "Date and time format"
+msgstr "Format for dato og tid"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Opgaver med dato og gentagelse, og de tasks-blokke, der viser dem fra hele boksen"
+
+msgid "Delete the card"
+msgstr "Slet kortet"
+
+msgid "Delete the column"
+msgstr "Slet kolonnen"
+
+msgid "Doing"
+msgstr "I gang"
+
+msgid "Done"
+msgstr "Færdig"
+
+msgid "Draw with an Extension"
+msgstr "Tegn med en udvidelse"
+
+msgid "Edit the card"
+msgstr "Rediger kortet"
+
+msgid "Extensions"
+msgstr "Udvidelser"
+
+msgid "File icons"
+msgstr "Filikoner"
+
+msgid "Forget the recent files"
+msgstr "Glem de seneste filer"
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Highest priority"
+msgstr "Højeste prioritet"
+
+msgid "High priority"
+msgstr "Høj prioritet"
+
+msgid "Medium priority"
+msgstr "Mellem prioritet"
+
+msgid "Normal priority"
+msgstr "Normal prioritet"
+
+msgid "Low priority"
+msgstr "Lav prioritet"
+
+msgid "Lowest priority"
+msgstr "Laveste prioritet"
+
+msgid "Homepage"
+msgstr "Startside"
+
+msgid "How many files"
+msgstr "Hvor mange filer"
+
+msgid "Insert a Templater template"
+msgstr "Indsæt en Templater-skabelon"
+
+msgid "Invalid date"
+msgstr "Ugyldig dato"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Dens sti i boksen, f.eks. Hjem eller Noter/Start; tom: dagens dagsnote"
+
+msgid "Kanban boards"
+msgstr "Kanban-tavler"
+
+msgid "Lane"
+msgstr "Kolonne"
+
+msgid "List Extensions"
+msgstr "Vis udvidelserne på en liste"
+
+msgid "List tasks"
+msgstr "Vis opgaverne på en liste"
+
+msgid "Make the note of {date}"
+msgstr "Opret noten for {date}"
+
+msgid "Move a card"
+msgstr "Flyt et kort"
+
+msgid "Move the column"
+msgstr "Flyt kolonnen"
+
+msgid "Move the column left"
+msgstr "Flyt kolonnen til venstre"
+
+msgid "Move the column right"
+msgstr "Flyt kolonnen til højre"
+
+msgid "Move to {name}"
+msgstr "Flyt til {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ny handling: føj en linje til en note"
+
+msgid "New action: make a note from a template"
+msgstr "Ny handling: lav en note ud fra en skabelon"
+
+msgid "New action: the macro just recorded"
+msgstr "Ny handling: den makro, der lige er optaget"
+
+msgid "New cards go first"
+msgstr "Nye kort kommer først"
+
+msgid "New Kanban board"
+msgstr "Ny Kanban-tavle"
+
+msgid "Previous month"
+msgstr "Forrige måned"
+
+msgid "Next month"
+msgstr "Næste måned"
+
+msgid "No date"
+msgstr "Ingen dato"
+
+msgid "No tags"
+msgstr "Ingen tags"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Noter lavet med Kanban-pluginet, vist som tavler, hvis kort flyttes med musen"
+
+msgid "Nothing found"
+msgstr "Intet fundet"
+
+msgid "Not recurring"
+msgstr "Gentages ikke"
+
+msgid "Recurring"
+msgstr "Gentages"
+
+msgid "Open a day's note"
+msgstr "Åbn en dags note"
+
+msgid "Open a Note at a Line"
+msgstr "Åbn en note ved en linje"
+
+msgid "Open it with the vault"
+msgstr "Åbn den sammen med boksen"
+
+msgid "Open the homepage"
+msgstr "Åbn startsiden"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Sæt den næste af en gentaget opgave nedenunder"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite kører ingen scripts: disse linjer er udeladt: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Forespørgsler i boksen, i dataview-blokke, og felter skrevet nøgle:: værdi"
+
+msgid "Query the vault"
+msgstr "Forespørg boksen"
+
+msgid "Quick actions"
+msgstr "Hurtige handlinger"
+
+msgid "Reading the vault…"
+msgstr "Boksen læses…"
+
+msgid "Read the icon property"
+msgstr "Læs egenskaben icon"
+
+msgid "Recent files"
+msgstr "Seneste filer"
+
+msgid "Remove an action"
+msgstr "Fjern en handling"
+
+msgid "Remove its icon"
+msgstr "Fjern dens ikon"
+
+msgid "Rename the column"
+msgstr "Omdøb kolonnen"
+
+msgid "Rename the tag"
+msgstr "Omdøb tagget"
+
+msgid "Replace the templates in the open note"
+msgstr "Erstat skabelonerne i den åbne note"
+
+msgid "Reset the style settings"
+msgstr "Nulstil stilindstillingerne"
+
+msgid "Set an Extension's Setting"
+msgstr "Skift en udvidelses indstilling"
+
+msgid "Show the calendar"
+msgstr "Vis kalenderen"
+
+msgid "Show the recent files"
+msgstr "Vis de seneste filer"
+
+msgid "Show the style settings"
+msgstr "Vis stilindstillingerne"
+
+msgid "Show the weeks' numbers"
+msgstr "Vis ugenumrene"
+
+msgid "Show your actions"
+msgstr "Vis dine handlinger"
+
+msgid "Style settings"
+msgstr "Stilindstillinger"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tags omdøbt og flettet i alle noterne på én gang"
+
+msgid "Tag tools"
+msgstr "Tagværktøjer"
+
+msgid "Tasks"
+msgstr "Opgaver"
+
+msgid "Template"
+msgstr "Skabelon"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Skabeloner skrevet til Templater-pluginet, uden deres JavaScript: datoer, titler, spørgsmål"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition-pluginets ad-note-blokke, vist som infobokse"
+
+msgid "The note has no heading “{name}”"
+msgstr "Noten har ingen overskrift “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "De senest åbnede noter, vist i venstre panel"
+
+msgid "The notes you open will be listed here"
+msgstr "De noter, du åbner, vises her"
+
+msgid "There is a note “{name}” already"
+msgstr "Der er allerede en note “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Der er allerede et tag #{tag}: sæt hak ved Flet for at gøre dem til ét. Bagefter kan de ikke skelnes."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "De indstillinger, som temaer og stumper angiver i deres CSS, i højre panel"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Temaet og de stumper, der er i brug, angiver ingen indstilling"
+
+msgid "Tick a listed task"
+msgstr "Sæt hak ved en opgave på en liste"
+
+msgid "Tick the card"
+msgstr "Sæt hak ved kortet"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To do"
+msgstr "At gøre"
+
+msgid "Toggle the task done"
+msgstr "Skift opgaven mellem gjort og ikke gjort"
+
+msgid "Weeks start on Monday"
+msgstr "Ugen begynder om mandagen"
+
+msgid "Write a Note"
+msgstr "Skriv en note"
+
+msgid "Write the day a task is done"
+msgstr "Skriv den dag, en opgave bliver gjort"
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "January"
+msgstr "januar"
+
+msgid "February"
+msgstr "februar"
+
+msgid "March"
+msgstr "marts"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "juni"
+
+msgid "July"
+msgstr "juli"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"
+
+msgid "Monday"
+msgstr "mandag"
+
+msgid "Tuesday"
+msgstr "tirsdag"
+
+msgid "Wednesday"
+msgstr "onsdag"
+
+msgid "Thursday"
+msgstr "torsdag"
+
+msgid "Friday"
+msgstr "fredag"
+
+msgid "Saturday"
+msgstr "lørdag"
+
+msgid "Sunday"
+msgstr "søndag"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Indstillinger › Udvidelser"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} opgave"
+msgstr[1] "{n} opgaver"

@@ -391,6 +391,7 @@ fn inline(out: &mut String, rl: &RenderLine, source: &str) {
             Display::Hidden => continue,
             Display::Text => source.get(run.range.clone()).unwrap_or("").to_string(),
             Display::Replace(s) => s.to_string(),
+            Display::Said(ref s) => s.to_string(),
             Display::Math => math::linear(source.get(run.range.clone()).unwrap_or("")),
         };
         let want = tags_of(run, rl);

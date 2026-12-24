@@ -6700,3 +6700,422 @@ msgstr "ei muutnud: {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Ootab sinu vastust…"
+
+msgid "Add a card"
+msgstr "Lisa kaart"
+
+msgid "Add a column"
+msgstr "Lisa veerg"
+
+msgid "Added to {name}"
+msgstr "Lisatud: {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Kausta ikoon kehtib ka selle märkmetele"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Kuu parempoolsel paneelil, täpiga päevadel, millel on päevamärge"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Toiming on sinu enda käsk: see saab klahvi jaotises Seaded › Kiirklahvid"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tühi päring: kirjuta LIST, TABLE, TASK või CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Sinu valitud ikoon või emotikon faili või kausta ees"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Märge, mille juurde klahviga naasta ja millega hoidla avaneb"
+
+msgid "Archive the card"
+msgstr "Arhiveeri kaart"
+
+msgid "Ask before making a day's note"
+msgstr "Küsi enne päeva märkme loomist"
+
+msgid "Asking the vault…"
+msgstr "Hoidlalt päritakse…"
+
+msgid "At top"
+msgstr "Üleval"
+
+msgid "A value"
+msgstr "Väärtus"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Change a style setting"
+msgstr "Muuda stiiliseadet"
+
+msgid "Change the calendar's month"
+msgstr "Muuda kalendri kuud"
+
+msgid "Choose an icon"
+msgstr "Vali ikoon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Sinu enda käsud: lisa märkmele rida, loo mallist märge, käivita makro"
+
+msgid "Date and time format"
+msgstr "Kuupäeva ja kellaaja vorming"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Kuupäevaga ja korduvad ülesanded ning tasks-plokid, mis need kogu hoidlast loetlevad"
+
+msgid "Delete the card"
+msgstr "Kustuta kaart"
+
+msgid "Delete the column"
+msgstr "Kustuta veerg"
+
+msgid "Doing"
+msgstr "Töös"
+
+msgid "Done"
+msgstr "Tehtud"
+
+msgid "Draw with an Extension"
+msgstr "Joonista laiendusega"
+
+msgid "Edit the card"
+msgstr "Muuda kaarti"
+
+msgid "Extensions"
+msgstr "Laiendused"
+
+msgid "File icons"
+msgstr "Failiikoonid"
+
+msgid "Forget the recent files"
+msgstr "Unusta viimased failid"
+
+msgid "Group"
+msgstr "Rühm"
+
+msgid "Highest priority"
+msgstr "Kõrgeim prioriteet"
+
+msgid "High priority"
+msgstr "Kõrge prioriteet"
+
+msgid "Medium priority"
+msgstr "Keskmine prioriteet"
+
+msgid "Normal priority"
+msgstr "Tavaline prioriteet"
+
+msgid "Low priority"
+msgstr "Madal prioriteet"
+
+msgid "Lowest priority"
+msgstr "Madalaim prioriteet"
+
+msgid "Homepage"
+msgstr "Avaleht"
+
+msgid "How many files"
+msgstr "Mitu faili"
+
+msgid "Insert a Templater template"
+msgstr "Lisa Templateri mall"
+
+msgid "Invalid date"
+msgstr "Vigane kuupäev"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Selle tee hoidlas, näiteks Kodu või Märkmed/Algus; tühi: tänane päevamärge"
+
+msgid "Kanban boards"
+msgstr "Kanbani tahvlid"
+
+msgid "Lane"
+msgstr "Veerg"
+
+msgid "List Extensions"
+msgstr "Loetle laiendused"
+
+msgid "List tasks"
+msgstr "Loetle ülesanded"
+
+msgid "Make the note of {date}"
+msgstr "Loo märge päevale {date}"
+
+msgid "Move a card"
+msgstr "Teisalda kaart"
+
+msgid "Move the column"
+msgstr "Teisalda veerg"
+
+msgid "Move the column left"
+msgstr "Teisalda veerg vasakule"
+
+msgid "Move the column right"
+msgstr "Teisalda veerg paremale"
+
+msgid "Move to {name}"
+msgstr "Teisalda: {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Uus toiming: lisa märkmele rida"
+
+msgid "New action: make a note from a template"
+msgstr "Uus toiming: loo mallist märge"
+
+msgid "New action: the macro just recorded"
+msgstr "Uus toiming: äsja salvestatud makro"
+
+msgid "New cards go first"
+msgstr "Uued kaardid lähevad ette"
+
+msgid "New Kanban board"
+msgstr "Uus Kanbani tahvel"
+
+msgid "Previous month"
+msgstr "Eelmine kuu"
+
+msgid "Next month"
+msgstr "Järgmine kuu"
+
+msgid "No date"
+msgstr "Kuupäevata"
+
+msgid "No tags"
+msgstr "Siltideta"
+
+msgid "Note"
+msgstr "Märge"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanbani pluginaga tehtud märkmed, näidatud tahvlitena, mille kaarte teisaldatakse hiirega"
+
+msgid "Nothing found"
+msgstr "Midagi ei leitud"
+
+msgid "Not recurring"
+msgstr "Ei kordu"
+
+msgid "Recurring"
+msgstr "Kordub"
+
+msgid "Open a day's note"
+msgstr "Ava päeva märge"
+
+msgid "Open a Note at a Line"
+msgstr "Ava märge kindlal real"
+
+msgid "Open it with the vault"
+msgstr "Ava see koos hoidlaga"
+
+msgid "Open the homepage"
+msgstr "Ava avaleht"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Pane korduva ülesande järgmine kord selle alla"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite ei käivita skripte: need read jäetakse välja: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Hoidla päringud dataview-plokkides ja väljad kujul võti:: väärtus"
+
+msgid "Query the vault"
+msgstr "Päri hoidlalt"
+
+msgid "Quick actions"
+msgstr "Kiirtoimingud"
+
+msgid "Reading the vault…"
+msgstr "Hoidlat loetakse…"
+
+msgid "Read the icon property"
+msgstr "Loe omadust icon"
+
+msgid "Recent files"
+msgstr "Viimased failid"
+
+msgid "Remove an action"
+msgstr "Eemalda toiming"
+
+msgid "Remove its icon"
+msgstr "Eemalda selle ikoon"
+
+msgid "Rename the column"
+msgstr "Nimeta veerg ümber"
+
+msgid "Rename the tag"
+msgstr "Nimeta silt ümber"
+
+msgid "Replace the templates in the open note"
+msgstr "Asenda avatud märkme mallid"
+
+msgid "Reset the style settings"
+msgstr "Lähtesta stiiliseaded"
+
+msgid "Set an Extension's Setting"
+msgstr "Muuda laienduse seadet"
+
+msgid "Show the calendar"
+msgstr "Näita kalendrit"
+
+msgid "Show the recent files"
+msgstr "Näita viimaseid faile"
+
+msgid "Show the style settings"
+msgstr "Näita stiiliseadeid"
+
+msgid "Show the weeks' numbers"
+msgstr "Näita nädalanumbreid"
+
+msgid "Show your actions"
+msgstr "Näita sinu toiminguid"
+
+msgid "Style settings"
+msgstr "Stiiliseaded"
+
+msgid "Tag"
+msgstr "Silt"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Sildid nimetatakse ümber ja ühendatakse kõigis märkmetes korraga"
+
+msgid "Tag tools"
+msgstr "Siltide tööriistad"
+
+msgid "Tasks"
+msgstr "Ülesanded"
+
+msgid "Template"
+msgstr "Mall"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templateri pluginale kirjutatud mallid ilma nende JavaScriptita: kuupäevad, pealkirjad, küsimused"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonitioni plugina ad-note-plokid, näidatud esiletõstekastidena"
+
+msgid "The note has no heading “{name}”"
+msgstr "Märkmel pole pealkirja „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Viimati avatud märkmed, loetletud vasakpoolsel paneelil"
+
+msgid "The notes you open will be listed here"
+msgstr "Siin loetletakse märkmed, mille avad"
+
+msgid "There is a note “{name}” already"
+msgstr "Märge „{name}“ on juba olemas"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Silt #{tag} on juba olemas: märgi Ühenda, et neist saaks üks. Pärast ei saa neid enam eristada."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Seaded, mille teemad ja katked oma CSS-is kirjeldavad, parempoolsel paneelil"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Kasutusel olev teema ja katked ei kirjelda ühtegi seadet"
+
+msgid "Tick a listed task"
+msgstr "Märgi loendi ülesanne tehtuks"
+
+msgid "Tick the card"
+msgstr "Märgi kaart tehtuks"
+
+msgid "Title"
+msgstr "Pealkiri"
+
+msgid "To do"
+msgstr "Teha"
+
+msgid "Toggle the task done"
+msgstr "Lülita ülesanne tehtuks või tegemata"
+
+msgid "Weeks start on Monday"
+msgstr "Nädal algab esmaspäeval"
+
+msgid "Write a Note"
+msgstr "Kirjuta märge"
+
+msgid "Write the day a task is done"
+msgstr "Kirjuta päev, mil ülesanne tehtud sai"
+
+msgid "Today"
+msgstr "Täna"
+
+msgid "January"
+msgstr "jaanuar"
+
+msgid "February"
+msgstr "veebruar"
+
+msgid "March"
+msgstr "märts"
+
+msgid "April"
+msgstr "aprill"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "juuni"
+
+msgid "July"
+msgstr "juuli"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktoober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "detsember"
+
+msgid "Monday"
+msgstr "esmaspäev"
+
+msgid "Tuesday"
+msgstr "teisipäev"
+
+msgid "Wednesday"
+msgstr "kolmapäev"
+
+msgid "Thursday"
+msgstr "neljapäev"
+
+msgid "Friday"
+msgstr "reede"
+
+msgid "Saturday"
+msgstr "laupäev"
+
+msgid "Sunday"
+msgstr "pühapäev"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Seaded › Laiendused"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} ülesanne"
+msgstr[1] "{n} ülesannet"

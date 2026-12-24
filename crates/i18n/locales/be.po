@@ -6487,6 +6487,234 @@ msgstr "Паводле іх спасылак або паводле таго, п�
 msgid "the vault has too many notes for a map on this device"
 msgstr "у сховішчы зашмат нататак для карты на гэтай прыладзе"
 
+msgid "Add a card"
+msgstr "Дадаць картку"
+
+msgid "Add a column"
+msgstr "Дадаць слупок"
+
+msgid "Added to {name}"
+msgstr "Дададзена ў {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Значок папкі дзейнічае і для яе нататак"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Месяц на правай панэлі, з кропкай ля дзён, якія маюць нататку"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Дзеянне — гэта ваша ўласная каманда: клавішу ёй прызначаюць у Налады › Спалучэнні клавіш"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Пусты запыт: напішыце LIST, TABLE, TASK або CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Значок або эмодзі на ваш выбар перад файлам ці папкай"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Нататка, да якой вяртаюцца клавішай і на якой адкрываецца сховішча"
+
+msgid "Archive the card"
+msgstr "Архіваваць картку"
+
+msgid "Ask before making a day's note"
+msgstr "Пытаць перад стварэннем нататкі дня"
+
+msgid "Asking the vault…"
+msgstr "Запыт да сховішча…"
+
+msgid "At top"
+msgstr "Зверху"
+
+msgid "A value"
+msgstr "Значэнне"
+
+msgid "Calendar"
+msgstr "Каляндар"
+
+msgid "Change a style setting"
+msgstr "Змяніць наладу стылю"
+
+msgid "Change the calendar's month"
+msgstr "Змяніць месяц календара"
+
+msgid "Choose an icon"
+msgstr "Выбраць значок"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Вашы ўласныя каманды: дадаць радок у нататку, стварыць нататку па шаблоне, запусціць макрас"
+
+msgid "Date and time format"
+msgstr "Фармат даты і часу"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Задачы з датамі і паўторамі і блокі tasks, якія пералічваюць іх з усяго сховішча"
+
+msgid "Delete the card"
+msgstr "Выдаліць картку"
+
+msgid "Delete the column"
+msgstr "Выдаліць слупок"
+
+msgid "Doing"
+msgstr "У працы"
+
+msgid "Done"
+msgstr "Гатова"
+
+msgid "Draw with an Extension"
+msgstr "Намаляваць з дапамогай пашырэння"
+
+msgid "Edit the card"
+msgstr "Змяніць картку"
+
+msgid "Extensions"
+msgstr "Пашырэнні"
+
+msgid "File icons"
+msgstr "Значкі файлаў"
+
+msgid "Forget the recent files"
+msgstr "Забыць нядаўнія файлы"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Highest priority"
+msgstr "Найвышэйшы прыярытэт"
+
+msgid "High priority"
+msgstr "Высокі прыярытэт"
+
+msgid "Medium priority"
+msgstr "Сярэдні прыярытэт"
+
+msgid "Normal priority"
+msgstr "Звычайны прыярытэт"
+
+msgid "Low priority"
+msgstr "Нізкі прыярытэт"
+
+msgid "Lowest priority"
+msgstr "Найніжэйшы прыярытэт"
+
+msgid "Homepage"
+msgstr "Хатняя старонка"
+
+msgid "How many files"
+msgstr "Колькі файлаў"
+
+msgid "Insert a Templater template"
+msgstr "Уставіць шаблон Templater"
+
+msgid "Invalid date"
+msgstr "Няправільная дата"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Яе шлях у сховішчы, напрыклад Дом або Нататкі/Пачатак; пуста: сённяшняя нататка дня"
+
+msgid "Kanban boards"
+msgstr "Канбан-дошкі"
+
+msgid "Lane"
+msgstr "Слупок"
+
+msgid "List Extensions"
+msgstr "Пералічыць пашырэнні"
+
+msgid "List tasks"
+msgstr "Пералічыць задачы"
+
+msgid "Make the note of {date}"
+msgstr "Стварыць нататку за {date}"
+
+msgid "Move a card"
+msgstr "Перамясціць картку"
+
+msgid "Move the column"
+msgstr "Перамясціць слупок"
+
+msgid "Move the column left"
+msgstr "Перамясціць слупок улева"
+
+msgid "Move the column right"
+msgstr "Перамясціць слупок управа"
+
+msgid "Move to {name}"
+msgstr "Перамясціць у {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Новае дзеянне: дадаць радок у нататку"
+
+msgid "New action: make a note from a template"
+msgstr "Новае дзеянне: стварыць нататку па шаблоне"
+
+msgid "New action: the macro just recorded"
+msgstr "Новае дзеянне: толькі што запісаны макрас"
+
+msgid "New cards go first"
+msgstr "Новыя карткі ідуць першымі"
+
+msgid "New Kanban board"
+msgstr "Новая канбан-дошка"
+
+msgid "Previous month"
+msgstr "Папярэдні месяц"
+
+msgid "Next month"
+msgstr "Наступны месяц"
+
+msgid "No date"
+msgstr "Без даты"
+
+msgid "No tags"
+msgstr "Без тэгаў"
+
+msgid "Note"
+msgstr "Нататка"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Нататкі ўбудовы Kanban, паказаныя як дошкі, карткі якіх перамяшчаюць мышшу"
+
+msgid "Nothing found"
+msgstr "Нічога не знойдзена"
+
+msgid "Not recurring"
+msgstr "Не паўтараецца"
+
+msgid "Recurring"
+msgstr "Паўтараецца"
+
+msgid "Open a day's note"
+msgstr "Адкрыць нататку дня"
+
+msgid "Open a Note at a Line"
+msgstr "Адкрыць нататку на радку"
+
+msgid "Open it with the vault"
+msgstr "Адкрываць яе разам са сховішчам"
+
+msgid "Open the homepage"
+msgstr "Адкрыць хатнюю старонку"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Ставіць наступную паўторную задачу ніжэй"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite не выконвае скрыпты: гэтыя радкі прапушчаны: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Запыты да сховішча ў блоках dataview і палі выгляду ключ:: значэнне"
+
+msgid "Query the vault"
+msgstr "Запытаць сховішча"
+
+msgid "Quick actions"
+msgstr "Хуткія дзеянні"
+
 msgid "Reading the vault…"
 msgstr "Чытанне сховішча…"
 
@@ -6712,3 +6940,192 @@ msgstr "не змяніў {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Чаканне вашага адказу…"
+
+msgid "Read the icon property"
+msgstr "Чытаць уласцівасць icon"
+
+msgid "Recent files"
+msgstr "Нядаўнія файлы"
+
+msgid "Remove an action"
+msgstr "Прыбраць дзеянне"
+
+msgid "Remove its icon"
+msgstr "Прыбраць яго значок"
+
+msgid "Rename the column"
+msgstr "Перайменаваць слупок"
+
+msgid "Rename the tag"
+msgstr "Перайменаваць тэг"
+
+msgid "Replace the templates in the open note"
+msgstr "Замяніць шаблоны ў адкрытай нататцы"
+
+msgid "Reset the style settings"
+msgstr "Скінуць налады стылю"
+
+msgid "Set an Extension's Setting"
+msgstr "Змяніць наладу пашырэння"
+
+msgid "Show the calendar"
+msgstr "Паказаць каляндар"
+
+msgid "Show the recent files"
+msgstr "Паказаць нядаўнія файлы"
+
+msgid "Show the style settings"
+msgstr "Паказаць налады стылю"
+
+msgid "Show the weeks' numbers"
+msgstr "Паказваць нумары тыдняў"
+
+msgid "Show your actions"
+msgstr "Паказаць вашы дзеянні"
+
+msgid "Style settings"
+msgstr "Налады стылю"
+
+msgid "Tag"
+msgstr "Тэг"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Перайменаванне і аб'яднанне тэгаў адразу ва ўсіх нататках"
+
+msgid "Tag tools"
+msgstr "Інструменты для тэгаў"
+
+msgid "Tasks"
+msgstr "Задачы"
+
+msgid "Template"
+msgstr "Шаблон"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Шаблоны, напісаныя для ўбудовы Templater, без іх JavaScript: даты, загалоўкі, пытанні"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Блокі ad-note убудовы Admonition, паказаныя як вынаскі"
+
+msgid "The note has no heading “{name}”"
+msgstr "У нататцы няма загалоўка «{name}»"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Нядаўна адкрытыя нататкі на левай панэлі"
+
+msgid "The notes you open will be listed here"
+msgstr "Тут з'явяцца нататкі, якія вы адкрыеце"
+
+msgid "There is a note “{name}” already"
+msgstr "Нататка «{name}» ужо ёсць"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Тэг #{tag} ужо ёсць: адзначце «Аб'яднаць», каб зрабіць з іх адзін. Потым іх будзе не адрозніць."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Налады, якія тэмы і фрагменты абвяшчаюць у сваім CSS, на правай панэлі"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Тэма і выкарыстаныя фрагменты не абвяшчаюць налад"
+
+msgid "Tick a listed task"
+msgstr "Адзначыць задачу са спіса"
+
+msgid "Tick the card"
+msgstr "Адзначыць картку"
+
+msgid "Title"
+msgstr "Назва"
+
+msgid "To do"
+msgstr "Зрабіць"
+
+msgid "Toggle the task done"
+msgstr "Пераключыць задачу: зроблена ці не"
+
+msgid "Weeks start on Monday"
+msgstr "Тыдзень пачынаецца з панядзелка"
+
+msgid "Write a Note"
+msgstr "Напісаць нататку"
+
+msgid "Write the day a task is done"
+msgstr "Запісваць дзень, калі задача зроблена"
+
+msgid "Today"
+msgstr "Сёння"
+
+msgid "January"
+msgstr "студзень"
+
+msgid "February"
+msgstr "люты"
+
+msgid "March"
+msgstr "сакавік"
+
+msgid "April"
+msgstr "красавік"
+
+msgid "May"
+msgstr "май"
+
+msgid "June"
+msgstr "чэрвень"
+
+msgid "July"
+msgstr "ліпень"
+
+msgid "August"
+msgstr "жнівень"
+
+msgid "September"
+msgstr "верасень"
+
+msgid "October"
+msgstr "кастрычнік"
+
+msgid "November"
+msgstr "лістапад"
+
+msgid "December"
+msgstr "снежань"
+
+msgid "Monday"
+msgstr "панядзелак"
+
+msgid "Tuesday"
+msgstr "аўторак"
+
+msgid "Wednesday"
+msgstr "серада"
+
+msgid "Thursday"
+msgstr "чацвер"
+
+msgid "Friday"
+msgstr "пятніца"
+
+msgid "Saturday"
+msgstr "субота"
+
+msgid "Sunday"
+msgstr "нядзеля"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Налады › Пашырэнні"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} задача"
+msgstr[1] "{n} задачы"
+msgstr[2] "{n} задач"

@@ -6497,6 +6497,234 @@ msgstr "Po njihovih povezavah ali po tem, kar povedo: zemljevid tem trezorja, iz
 msgid "the vault has too many notes for a map on this device"
 msgstr "trezor ima preveč zapiskov za zemljevid v tej napravi"
 
+msgid "Add a card"
+msgstr "Dodaj kartico"
+
+msgid "Add a column"
+msgstr "Dodaj stolpec"
+
+msgid "Added to {name}"
+msgstr "Dodano v {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikona mape velja za njene zapiske"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mesec v desni plošči, s piko pri dneh, ki imajo dnevni zapisek"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Dejanje je vaš lastni ukaz: tipko dobi v Nastavitve › Bližnjice na tipkovnici"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Prazna poizvedba: napišite LIST, TABLE, TASK ali CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ikona ali emodži po vaši izbiri pred datoteko ali mapo"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Zapisek, h kateremu se vrnete s tipko in na katerem se odpre trezor"
+
+msgid "Archive the card"
+msgstr "Arhiviraj kartico"
+
+msgid "Ask before making a day's note"
+msgstr "Vprašaj pred ustvarjanjem zapiska dneva"
+
+msgid "Asking the vault…"
+msgstr "Poizvedovanje po trezorju…"
+
+msgid "At top"
+msgstr "Na vrhu"
+
+msgid "A value"
+msgstr "Vrednost"
+
+msgid "Calendar"
+msgstr "Koledar"
+
+msgid "Change a style setting"
+msgstr "Spremeni slogovno nastavitev"
+
+msgid "Change the calendar's month"
+msgstr "Spremeni mesec koledarja"
+
+msgid "Choose an icon"
+msgstr "Izberi ikono"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Vaši lastni ukazi: dodaj vrstico zapisku, ustvari zapisek iz predloge, zaženi makro"
+
+msgid "Date and time format"
+msgstr "Oblika datuma in časa"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Naloge z datumom in ponavljajoče se naloge ter bloki tasks, ki jih naštejejo iz vsega trezorja"
+
+msgid "Delete the card"
+msgstr "Izbriši kartico"
+
+msgid "Delete the column"
+msgstr "Izbriši stolpec"
+
+msgid "Doing"
+msgstr "V delu"
+
+msgid "Done"
+msgstr "Končano"
+
+msgid "Draw with an Extension"
+msgstr "Riši z razširitvijo"
+
+msgid "Edit the card"
+msgstr "Uredi kartico"
+
+msgid "Extensions"
+msgstr "Razširitve"
+
+msgid "File icons"
+msgstr "Ikone datotek"
+
+msgid "Forget the recent files"
+msgstr "Pozabi nedavne datoteke"
+
+msgid "Group"
+msgstr "Skupina"
+
+msgid "Highest priority"
+msgstr "Najvišja prednost"
+
+msgid "High priority"
+msgstr "Visoka prednost"
+
+msgid "Medium priority"
+msgstr "Srednja prednost"
+
+msgid "Normal priority"
+msgstr "Običajna prednost"
+
+msgid "Low priority"
+msgstr "Nizka prednost"
+
+msgid "Lowest priority"
+msgstr "Najnižja prednost"
+
+msgid "Homepage"
+msgstr "Domača stran"
+
+msgid "How many files"
+msgstr "Koliko datotek"
+
+msgid "Insert a Templater template"
+msgstr "Vstavi predlogo Templater"
+
+msgid "Invalid date"
+msgstr "Neveljaven datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Njegova pot v trezorju, na primer Dom ali Zapiski/Začetek; prazno: današnji dnevni zapisek"
+
+msgid "Kanban boards"
+msgstr "Table Kanban"
+
+msgid "Lane"
+msgstr "Stolpec"
+
+msgid "List Extensions"
+msgstr "Naštej razširitve"
+
+msgid "List tasks"
+msgstr "Naštej naloge"
+
+msgid "Make the note of {date}"
+msgstr "Ustvari zapisek za {date}"
+
+msgid "Move a card"
+msgstr "Premakni kartico"
+
+msgid "Move the column"
+msgstr "Premakni stolpec"
+
+msgid "Move the column left"
+msgstr "Premakni stolpec levo"
+
+msgid "Move the column right"
+msgstr "Premakni stolpec desno"
+
+msgid "Move to {name}"
+msgstr "Premakni v {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Novo dejanje: dodaj vrstico zapisku"
+
+msgid "New action: make a note from a template"
+msgstr "Novo dejanje: ustvari zapisek iz predloge"
+
+msgid "New action: the macro just recorded"
+msgstr "Novo dejanje: pravkar posneti makro"
+
+msgid "New cards go first"
+msgstr "Nove kartice gredo na začetek"
+
+msgid "New Kanban board"
+msgstr "Nova tabla Kanban"
+
+msgid "Previous month"
+msgstr "Prejšnji mesec"
+
+msgid "Next month"
+msgstr "Naslednji mesec"
+
+msgid "No date"
+msgstr "Brez datuma"
+
+msgid "No tags"
+msgstr "Brez oznak"
+
+msgid "Note"
+msgstr "Zapisek"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Zapiski vtičnika Kanban, prikazani kot table, katerih kartice se premikajo z miško"
+
+msgid "Nothing found"
+msgstr "Nič ni bilo najdeno"
+
+msgid "Not recurring"
+msgstr "Se ne ponavlja"
+
+msgid "Recurring"
+msgstr "Se ponavlja"
+
+msgid "Open a day's note"
+msgstr "Odpri zapisek dneva"
+
+msgid "Open a Note at a Line"
+msgstr "Odpri zapisek pri vrstici"
+
+msgid "Open it with the vault"
+msgstr "Odpri ga s trezorjem"
+
+msgid "Open the homepage"
+msgstr "Odpri domačo stran"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Naslednjo ponovitev naloge postavi pod njo"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite ne zaganja skriptov: te vrstice so izpuščene: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Poizvedbe po trezorju v blokih dataview in polja, zapisana kot ključ:: vrednost"
+
+msgid "Query the vault"
+msgstr "Poizveduj po trezorju"
+
+msgid "Quick actions"
+msgstr "Hitra dejanja"
+
 msgid "Reading the vault…"
 msgstr "Branje trezorja…"
 
@@ -6722,3 +6950,193 @@ msgstr "ni spremenil {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Čakanje na vaš odgovor…"
+
+msgid "Read the icon property"
+msgstr "Beri lastnost icon"
+
+msgid "Recent files"
+msgstr "Nedavne datoteke"
+
+msgid "Remove an action"
+msgstr "Odstrani dejanje"
+
+msgid "Remove its icon"
+msgstr "Odstrani njegovo ikono"
+
+msgid "Rename the column"
+msgstr "Preimenuj stolpec"
+
+msgid "Rename the tag"
+msgstr "Preimenuj oznako"
+
+msgid "Replace the templates in the open note"
+msgstr "Zamenjaj predloge v odprtem zapisku"
+
+msgid "Reset the style settings"
+msgstr "Ponastavi slogovne nastavitve"
+
+msgid "Set an Extension's Setting"
+msgstr "Spremeni nastavitev razširitve"
+
+msgid "Show the calendar"
+msgstr "Pokaži koledar"
+
+msgid "Show the recent files"
+msgstr "Pokaži nedavne datoteke"
+
+msgid "Show the style settings"
+msgstr "Pokaži slogovne nastavitve"
+
+msgid "Show the weeks' numbers"
+msgstr "Pokaži številke tednov"
+
+msgid "Show your actions"
+msgstr "Pokaži vaša dejanja"
+
+msgid "Style settings"
+msgstr "Slogovne nastavitve"
+
+msgid "Tag"
+msgstr "Oznaka"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Oznake, preimenovane in združene v vseh zapiskih hkrati"
+
+msgid "Tag tools"
+msgstr "Orodja za oznake"
+
+msgid "Tasks"
+msgstr "Naloge"
+
+msgid "Template"
+msgstr "Predloga"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Predloge, napisane za vtičnik Templater, brez njihovega JavaScripta: datumi, naslovi, vprašanja"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Bloki ad-note vtičnika Admonition, prikazani kot oblački"
+
+msgid "The note has no heading “{name}”"
+msgstr "Zapisek nima naslova »{name}«"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Nazadnje odprti zapiski, našteti v levi plošči"
+
+msgid "The notes you open will be listed here"
+msgstr "Tu bodo našteti zapiski, ki jih odprete"
+
+msgid "There is a note “{name}” already"
+msgstr "Zapisek »{name}« že obstaja"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Oznaka #{tag} že obstaja: označite Združi, da bo iz obeh ena. Potem ju ne bo več mogoče ločiti."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Nastavitve, ki jih teme in izrezki navajajo v svojem CSS, v desni plošči"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema in uporabljeni izrezki ne navajajo nobene nastavitve"
+
+msgid "Tick a listed task"
+msgstr "Odkljukaj nalogo s seznama"
+
+msgid "Tick the card"
+msgstr "Odkljukaj kartico"
+
+msgid "Title"
+msgstr "Naslov"
+
+msgid "To do"
+msgstr "Za narediti"
+
+msgid "Toggle the task done"
+msgstr "Preklopi nalogo med končano in nekončano"
+
+msgid "Weeks start on Monday"
+msgstr "Teden se začne v ponedeljek"
+
+msgid "Write a Note"
+msgstr "Napiši zapisek"
+
+msgid "Write the day a task is done"
+msgstr "Zapiši dan, ko je naloga končana"
+
+msgid "Today"
+msgstr "Danes"
+
+msgid "January"
+msgstr "januar"
+
+msgid "February"
+msgstr "februar"
+
+msgid "March"
+msgstr "marec"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "junij"
+
+msgid "July"
+msgstr "julij"
+
+msgid "August"
+msgstr "avgust"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"
+
+msgid "Monday"
+msgstr "ponedeljek"
+
+msgid "Tuesday"
+msgstr "torek"
+
+msgid "Wednesday"
+msgstr "sreda"
+
+msgid "Thursday"
+msgstr "četrtek"
+
+msgid "Friday"
+msgstr "petek"
+
+msgid "Saturday"
+msgstr "sobota"
+
+msgid "Sunday"
+msgstr "nedelja"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Nastavitve › Razširitve"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} naloga"
+msgstr[1] "{n} nalogi"
+msgstr[2] "{n} naloge"
+msgstr[3] "{n} nalog"

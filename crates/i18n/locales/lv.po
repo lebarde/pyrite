@@ -6488,6 +6488,234 @@ msgstr "Pēc to saitēm vai pēc tā, ko tās saka: glabātuves tematu karte, sa
 msgid "the vault has too many notes for a map on this device"
 msgstr "glabātuvē ir pārāk daudz piezīmju kartei šajā ierīcē"
 
+msgid "Add a card"
+msgstr "Pievienot kartīti"
+
+msgid "Add a column"
+msgstr "Pievienot kolonnu"
+
+msgid "Added to {name}"
+msgstr "Pievienots: {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Mapes ikona attiecas arī uz tās piezīmēm"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mēnesis labajā panelī, ar punktu pie dienām, kurām ir dienas piezīme"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Darbība ir jūsu pašu komanda: taustiņu tā iegūst Iestatījumi › Īsinājumtaustiņi"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tukšs vaicājums: rakstiet LIST, TABLE, TASK vai CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Jūsu izvēlēta ikona vai emocijzīme pirms faila vai mapes"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Piezīme, pie kuras atgriezties ar taustiņu un ar kuru atvērt glabātuvi"
+
+msgid "Archive the card"
+msgstr "Arhivēt kartīti"
+
+msgid "Ask before making a day's note"
+msgstr "Jautāt pirms dienas piezīmes izveides"
+
+msgid "Asking the vault…"
+msgstr "Vaicā glabātuvei…"
+
+msgid "At top"
+msgstr "Augšā"
+
+msgid "A value"
+msgstr "Vērtība"
+
+msgid "Calendar"
+msgstr "Kalendārs"
+
+msgid "Change a style setting"
+msgstr "Mainīt stila iestatījumu"
+
+msgid "Change the calendar's month"
+msgstr "Mainīt kalendāra mēnesi"
+
+msgid "Choose an icon"
+msgstr "Izvēlēties ikonu"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Jūsu pašu komandas: pievienot rindu piezīmei, izveidot piezīmi no veidnes, palaist makro"
+
+msgid "Date and time format"
+msgstr "Datuma un laika formāts"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Uzdevumi ar datumu un atkārtoti uzdevumi un tasks bloki, kas tos uzskaita no visas glabātuves"
+
+msgid "Delete the card"
+msgstr "Dzēst kartīti"
+
+msgid "Delete the column"
+msgstr "Dzēst kolonnu"
+
+msgid "Doing"
+msgstr "Darbā"
+
+msgid "Done"
+msgstr "Gatavs"
+
+msgid "Draw with an Extension"
+msgstr "Zīmēt ar paplašinājumu"
+
+msgid "Edit the card"
+msgstr "Rediģēt kartīti"
+
+msgid "Extensions"
+msgstr "Paplašinājumi"
+
+msgid "File icons"
+msgstr "Failu ikonas"
+
+msgid "Forget the recent files"
+msgstr "Aizmirst nesenos failus"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Highest priority"
+msgstr "Visaugstākā prioritāte"
+
+msgid "High priority"
+msgstr "Augsta prioritāte"
+
+msgid "Medium priority"
+msgstr "Vidēja prioritāte"
+
+msgid "Normal priority"
+msgstr "Parasta prioritāte"
+
+msgid "Low priority"
+msgstr "Zema prioritāte"
+
+msgid "Lowest priority"
+msgstr "Viszemākā prioritāte"
+
+msgid "Homepage"
+msgstr "Sākumlapa"
+
+msgid "How many files"
+msgstr "Cik failu"
+
+msgid "Insert a Templater template"
+msgstr "Ievietot Templater veidni"
+
+msgid "Invalid date"
+msgstr "Nederīgs datums"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Tās ceļš glabātuvē, piemēram, Mājas vai Piezīmes/Sākums; tukšs: šodienas piezīme"
+
+msgid "Kanban boards"
+msgstr "Kanban tāfeles"
+
+msgid "Lane"
+msgstr "Kolonna"
+
+msgid "List Extensions"
+msgstr "Uzskaitīt paplašinājumus"
+
+msgid "List tasks"
+msgstr "Uzskaitīt uzdevumus"
+
+msgid "Make the note of {date}"
+msgstr "Izveidot piezīmi par {date}"
+
+msgid "Move a card"
+msgstr "Pārvietot kartīti"
+
+msgid "Move the column"
+msgstr "Pārvietot kolonnu"
+
+msgid "Move the column left"
+msgstr "Pārvietot kolonnu pa kreisi"
+
+msgid "Move the column right"
+msgstr "Pārvietot kolonnu pa labi"
+
+msgid "Move to {name}"
+msgstr "Pārvietot uz {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Jauna darbība: pievienot rindu piezīmei"
+
+msgid "New action: make a note from a template"
+msgstr "Jauna darbība: izveidot piezīmi no veidnes"
+
+msgid "New action: the macro just recorded"
+msgstr "Jauna darbība: tikko ierakstītais makro"
+
+msgid "New cards go first"
+msgstr "Jaunas kartītes liek pirmās"
+
+msgid "New Kanban board"
+msgstr "Jauna Kanban tāfele"
+
+msgid "Previous month"
+msgstr "Iepriekšējais mēnesis"
+
+msgid "Next month"
+msgstr "Nākamais mēnesis"
+
+msgid "No date"
+msgstr "Bez datuma"
+
+msgid "No tags"
+msgstr "Bez birkām"
+
+msgid "Note"
+msgstr "Piezīme"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Spraudņa Kanban piezīmes, rādītas kā tāfeles, kuru kartītes pārvieto ar peli"
+
+msgid "Nothing found"
+msgstr "Nekas nav atrasts"
+
+msgid "Not recurring"
+msgstr "Neatkārtojas"
+
+msgid "Recurring"
+msgstr "Atkārtojas"
+
+msgid "Open a day's note"
+msgstr "Atvērt dienas piezīmi"
+
+msgid "Open a Note at a Line"
+msgstr "Atvērt piezīmi pie rindas"
+
+msgid "Open it with the vault"
+msgstr "Atvērt to kopā ar glabātuvi"
+
+msgid "Open the homepage"
+msgstr "Atvērt sākumlapu"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Nākamo atkārtoto uzdevumu likt zem tā"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite nepalaiž skriptus: šīs rindas ir izlaistas: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Vaicājumi glabātuvei dataview blokos un lauki, kas rakstīti atslēga:: vērtība"
+
+msgid "Query the vault"
+msgstr "Vaicāt glabātuvei"
+
+msgid "Quick actions"
+msgstr "Ātrās darbības"
+
 msgid "Reading the vault…"
 msgstr "Lasa glabātuvi…"
 
@@ -6713,3 +6941,192 @@ msgstr "nemainīja {notes}"
 #: crates/ui/src/chat/page.rs
 msgid "Waiting for your answer…"
 msgstr "Gaida jūsu atbildi…"
+
+msgid "Read the icon property"
+msgstr "Lasīt īpašību icon"
+
+msgid "Recent files"
+msgstr "Nesenie faili"
+
+msgid "Remove an action"
+msgstr "Noņemt darbību"
+
+msgid "Remove its icon"
+msgstr "Noņemt tās ikonu"
+
+msgid "Rename the column"
+msgstr "Pārdēvēt kolonnu"
+
+msgid "Rename the tag"
+msgstr "Pārdēvēt birku"
+
+msgid "Replace the templates in the open note"
+msgstr "Aizstāt veidnes atvērtajā piezīmē"
+
+msgid "Reset the style settings"
+msgstr "Atiestatīt stila iestatījumus"
+
+msgid "Set an Extension's Setting"
+msgstr "Mainīt paplašinājuma iestatījumu"
+
+msgid "Show the calendar"
+msgstr "Rādīt kalendāru"
+
+msgid "Show the recent files"
+msgstr "Rādīt nesenos failus"
+
+msgid "Show the style settings"
+msgstr "Rādīt stila iestatījumus"
+
+msgid "Show the weeks' numbers"
+msgstr "Rādīt nedēļu numurus"
+
+msgid "Show your actions"
+msgstr "Rādīt jūsu darbības"
+
+msgid "Style settings"
+msgstr "Stila iestatījumi"
+
+msgid "Tag"
+msgstr "Birka"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Birkas, ko pārdēvē un apvieno visās piezīmēs uzreiz"
+
+msgid "Tag tools"
+msgstr "Birku rīki"
+
+msgid "Tasks"
+msgstr "Uzdevumi"
+
+msgid "Template"
+msgstr "Veidne"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Spraudnim Templater rakstītas veidnes bez to JavaScript: datumi, virsraksti, jautājumi"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Spraudņa Admonition ad-note bloki, rādīti kā izceltņi"
+
+msgid "The note has no heading “{name}”"
+msgstr "Piezīmē nav virsraksta “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Nesen atvērtās piezīmes, uzskaitītas kreisajā panelī"
+
+msgid "The notes you open will be listed here"
+msgstr "Šeit tiks uzskaitītas piezīmes, ko atverat"
+
+msgid "There is a note “{name}” already"
+msgstr "Piezīme “{name}” jau ir"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Birka #{tag} jau ir: atzīmējiet Apvienot, lai no tām būtu viena. Pēc tam tās vairs nevarēs atšķirt."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Iestatījumi, ko motīvi un fragmenti norāda savā CSS, labajā panelī"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Motīvs un izmantotie fragmenti nenorāda nevienu iestatījumu"
+
+msgid "Tick a listed task"
+msgstr "Atzīmēt saraksta uzdevumu"
+
+msgid "Tick the card"
+msgstr "Atzīmēt kartīti"
+
+msgid "Title"
+msgstr "Nosaukums"
+
+msgid "To do"
+msgstr "Darāms"
+
+msgid "Toggle the task done"
+msgstr "Pārslēgt uzdevumu: padarīts vai ne"
+
+msgid "Weeks start on Monday"
+msgstr "Nedēļa sākas pirmdienā"
+
+msgid "Write a Note"
+msgstr "Uzrakstīt piezīmi"
+
+msgid "Write the day a task is done"
+msgstr "Ierakstīt dienu, kad uzdevums padarīts"
+
+msgid "Today"
+msgstr "Šodien"
+
+msgid "January"
+msgstr "janvāris"
+
+msgid "February"
+msgstr "februāris"
+
+msgid "March"
+msgstr "marts"
+
+msgid "April"
+msgstr "aprīlis"
+
+msgid "May"
+msgstr "maijs"
+
+msgid "June"
+msgstr "jūnijs"
+
+msgid "July"
+msgstr "jūlijs"
+
+msgid "August"
+msgstr "augusts"
+
+msgid "September"
+msgstr "septembris"
+
+msgid "October"
+msgstr "oktobris"
+
+msgid "November"
+msgstr "novembris"
+
+msgid "December"
+msgstr "decembris"
+
+msgid "Monday"
+msgstr "Pirmdiena"
+
+msgid "Tuesday"
+msgstr "Otrdiena"
+
+msgid "Wednesday"
+msgstr "Trešdiena"
+
+msgid "Thursday"
+msgstr "Ceturtdiena"
+
+msgid "Friday"
+msgstr "Piektdiena"
+
+msgid "Saturday"
+msgstr "Sestdiena"
+
+msgid "Sunday"
+msgstr "Svētdiena"
+
+msgid "{month} {year}"
+msgstr "{year}. g. {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Iestatījumi › Paplašinājumi"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} uzdevumu"
+msgstr[1] "{n} uzdevums"
+msgstr[2] "{n} uzdevumi"

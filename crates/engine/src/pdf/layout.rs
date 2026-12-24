@@ -528,6 +528,7 @@ fn spans_of<'r>(
             Display::Hidden => continue,
             Display::Text => text.get(r.range.clone()).unwrap_or("").to_string(),
             Display::Replace(s) => s.to_string(),
+            Display::Said(ref s) => s.to_string(),
             Display::Math => {
                 let tex = text.get(r.range.clone()).unwrap_or("");
                 let layout = math::layout(tex, math::display_inline(text, &r.range));

@@ -110,7 +110,7 @@ pub(super) fn has_vault(s: &Session) -> Option<&'static str> {
 }
 
 /// The note `path` names, which must be one of the vault's.
-pub(super) fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
+pub(crate) fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
     let note = VaultPath::new(path.trim())?;
     if s.graph.contains(&note) {
         return Ok(note);

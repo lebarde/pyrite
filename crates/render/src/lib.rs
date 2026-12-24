@@ -74,7 +74,7 @@ impl Elem {
 }
 
 /// How a run shows.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind", content = "text")]
 pub enum Display {
     /// As written.
@@ -83,6 +83,8 @@ pub enum Display {
     Hidden,
     /// Shown as this text instead (a bullet for `- `, a box for `[ ]`).
     Replace(&'static str),
+    /// Shown as this text, worked out from the source (a module's inline query and its answer).
+    Said(std::sync::Arc<str>),
     /// TeX shown as math: the painter lays it out with [`math::layout`] (in display style
     /// when written `$$…$$`, see [`math::display_inline`]); as text it reads [`math::linear`].
     Math,
@@ -129,6 +131,7 @@ impl RenderLine {
                 Display::Hidden => continue,
                 Display::Text => source.get(r.range.clone()).unwrap_or("").to_string(),
                 Display::Replace(s) => s.to_string(),
+                Display::Said(ref s) => s.to_string(),
                 Display::Math => math::linear(source.get(r.range.clone()).unwrap_or("")),
             };
             let start = text.len();
@@ -308,6 +311,85 @@ pub fn render_line_at(block: &Block, mode: Mode, reveal: Option<Range<usize>>) -
     let parsed = inline::parse(text, prefix..text.len());
     inline_runs(text, prefix..text.len(), &parsed.marks, mode, hide, reveal.as_ref(), &mut push);
     RenderLine { elem, runs, links: parsed.links, math: None }
+}
+
+/// How a piece of a line that a module dresses shows ([`dress`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Dress {
+    /// Syntax, hidden where the note's own is.
+    Syntax,
+    /// These nodes around what it already has.
+    Node(Elem),
+    /// This text in the place of all the piece, whatever it holds, unless `reveal` touches it.
+    Said(std::sync::Arc<str>),
+}
+
+/// A field's name (`due` in `[due:: 2026-01-02]`), its value.
+pub const FIELD_KEY: Elem = Elem::new("span", &["field-key"]);
+/// Its value.
+pub const FIELD_VALUE: Elem = Elem::new("span", &["field-value"]);
+/// A date something is due or planned.
+pub const DATE: Elem = Elem::new("span", &["date"]);
+/// The same, gone by.
+pub const OVERDUE: Elem = Elem::new("span", &["date", "overdue"]);
+/// What is said in passing.
+pub const DETAIL: Elem = Elem::new("span", &["detail"]);
+
+/// `line` with some of its text dressed: `marks`, in order and apart, by their bytes. A run that a
+/// mark covers in part is cut; what was hidden stays hidden. Syntax hides in Reading view, and in
+/// Live Preview unless `reveal` touches the mark's whole piece (`around`: its bytes).
+pub fn dress(
+    line: &mut RenderLine,
+    marks: &[(Range<usize>, Range<usize>, Dress)],
+    mode: Mode,
+    reveal: Option<&Range<usize>>,
+) {
+    for (range, around, how) in marks {
+        if let Dress::Said(text) = how {
+            say(line, range, text, mode == Mode::Source || (mode == Mode::LivePreview && touches(reveal, around)));
+            continue;
+        }
+        let mut out = Vec::with_capacity(line.runs.len().saturating_add(2));
+        for run in line.runs.drain(..) {
+            let (a, b) = (range.start.max(run.range.start), range.end.min(run.range.end));
+            if a >= b || run.display != Display::Text {
+                out.push(run);
+                continue;
+            }
+            let piece = |r: Range<usize>| Run { range: r, ..run.clone() };
+            if run.range.start < a {
+                out.push(piece(run.range.start..a));
+            }
+            let mut dressed = piece(a..b);
+            match how {
+                Dress::Said(_) => {}
+                Dress::Node(elem) => dressed.nodes.push(*elem),
+                Dress::Syntax => {
+                    dressed.nodes.push(MARKER);
+                    let shows = mode == Mode::Source || (mode == Mode::LivePreview && touches(reveal, around));
+                    if !shows {
+                        dressed.display = Display::Hidden;
+                    }
+                }
+            }
+            out.push(dressed);
+            if b < run.range.end {
+                out.push(piece(b..run.range.end));
+            }
+        }
+        line.runs = out;
+    }
+}
+
+/// `text` said in the place of the runs `range` holds whole: the first shows it, the others hide.
+/// Nothing changes while its source is shown.
+fn say(line: &mut RenderLine, range: &Range<usize>, text: &std::sync::Arc<str>, source: bool) {
+    let mut first = true;
+    let within = |r: &Run| range.start <= r.range.start && r.range.end <= range.end;
+    for run in line.runs.iter_mut().filter(|r| !source && within(r)) {
+        run.display =
+            if std::mem::take(&mut first) { Display::Said(std::sync::Arc::clone(text)) } else { Display::Hidden };
+    }
 }
 
 /// Strict line breaks (Markdown's rule): whether line `a` and the next line `b` are one
@@ -501,7 +583,7 @@ pub fn render_callout_line(
     if hide {
         push(0..h.marker.start, vec![CALLOUT_ICON], Display::Replace(ICON_SLOT));
     } else {
-        push(0..h.marker.start, vec![MARKER], syntax);
+        push(0..h.marker.start, vec![MARKER], syntax.clone());
     }
     // A foldable callout's chevron (`span.callout-fold`) follows its title.
     let chevron = (hide && h.fold.is_some()).then(|| Run {
@@ -568,7 +650,7 @@ fn table_row(block: &Block, role: table::Role, mode: Mode, reveal: Option<Range<
     for (k, cell) in table::cells(text).into_iter().enumerate() {
         let cell = with_typed_spaces(cell, rooms.get(k), reveal.as_ref());
         if cell.start > at {
-            runs.push(Run { range: at..cell.start, nodes: vec![MARKER], display: syntax, cell: None });
+            runs.push(Run { range: at..cell.start, nodes: vec![MARKER], display: syntax.clone(), cell: None });
         }
         let parsed = inline::parse(text, cell.clone());
         let before = runs.len();

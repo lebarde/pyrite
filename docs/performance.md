@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects; the extensions) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -109,6 +109,20 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
 The map of subjects (2026-12-24, other work running on the machine; `bench_frames_map`, 20,000 notes and
 40,000 links): 3.8 ms a frame with everything in view, zooming or gliding, 1.8 among the notes. It has
 no simulation, and its lands are one mesh.
+
+## Extensions
+
+A note of three queries over the vault of 20,000 notes, twelve modules on, icons in the explorer and the calendar open (2026-12-24, `bench_frames_modules`, 24 threads, while other builds ran):
+
+| | |
+|---|---|
+| Reading the vault for the modules, all of it, on a thread | 48 ms |
+| A table of 500 rows; a list; 200 tasks by note, on a thread | 18, 16, 40 ms |
+| Frames meanwhile | 0.9 ms, 2.3 ms at most |
+| Idle, scrolling, typing | 0.6, 0.6, 0.5 ms |
+| The frame after a save (its note is read again, alone) | 10 ms |
+
+Nothing reads the vault until something asks it a question: opening notes, a calendar, a homepage with modules on doesn't (`opening_notes_reads_no_vault`). An idle window sleeps (`a_window_over_a_large_vault_goes_to_sleep`). The memory the modules' view of the vault takes is not measured.
 
 ## The engine: a command
 

@@ -1,7 +1,7 @@
 //! The visits of the code (`docs/code`, a vault), kept true: what they name exists, what they
 //! quote is still there. Part of `cargo xtask docs`.
 //!
-//! - **An excerpt**, a fence opened by ```` ```rust crates/… ````: its lines are in that file, in
+//! - **An excerpt**, a fence opened by ```` ```rust crates/… ```` (or `css`): its lines are in that file, in
 //!   that order (a line `…` skips some). A fence that names no file is an example, not checked.
 //! - **A name in `code`**: a function, a type (`App::act`), a test, a command (`file.open`) or a
 //!   path is found in the repository.
@@ -133,7 +133,7 @@ impl Page {
                 match fence.take() {
                     None => fence = Some((info.trim().to_string(), Vec::new())),
                     Some((info, lines)) => {
-                        if let Some(file) = info.strip_prefix("rust ") {
+                        if let Some(file) = ["rust ", "css "].iter().find_map(|lang| info.strip_prefix(lang)) {
                             page.excerpts.push((file.trim().to_string(), lines));
                         }
                     }
@@ -312,11 +312,14 @@ mod tests {
     #[test]
     fn a_page_is_read() {
         let page = Page::read(
-            "---\nfrançais: \"[[Un clic]]\"\n---\nSee [`App::act`](https://x/a.rs) and `b`.\n```rust crates/a.rs\nx\n```\n```text\ny\n```\n",
+            "---\nfrançais: \"[[Un clic]]\"\n---\nSee [`App::act`](https://x/a.rs) and `b`.\n```rust crates/a.rs\nx\n```\n```css b.css\nz\n```\n```text\ny\n```\n",
         );
         assert_eq!(page.other.as_deref(), Some("Un clic"));
         assert_eq!(page.names, [("App::act".into(), Some("https://x/a.rs".into())), ("b".into(), None)]);
-        assert_eq!(page.excerpts, [("crates/a.rs".to_string(), vec!["x".to_string()])]);
+        assert_eq!(
+            page.excerpts,
+            [("crates/a.rs".to_string(), vec!["x".to_string()]), ("b.css".to_string(), vec!["z".to_string()])]
+        );
         assert_eq!(page.links, ["https://x/a.rs"]);
         assert_eq!(percent_decoded("A%20click.md"), "A click.md");
     }

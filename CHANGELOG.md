@@ -4,7 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
-| 2026-12-24 | A second visit of the code, [a letter reaches the disk](docs/code/Visits/A%20letter%20reaches%20the%20disk.md) (it replaces `docs/tour.md`), two more notions, and every page of [`docs/code`](docs/code/Start%20here.md) in French too |
+| 2026-12-24 | Five visits of the code in [`docs/code`](docs/code/Start%20here.md), each followed for real: a click becomes an action, a letter reaches the disk (it replaces `docs/tour.md`), a vault opens, a line becomes pixels, an agent asks; eight notions of Rust and egui; every page in English and in French, which the check now asks for |
 | 2026-12-22 | The code can be visited: [`docs/code`](docs/code/Start%20here.md) is a vault with an overall plan, a first guided visit in English and in French (a click becomes an action) and three notions of Rust and egui; `cargo xtask docs` checks that the names and the excerpts it cites are still in the code |
 | 2026-12-22 | A base with several broken formulas lists their errors in the order of the base: they changed places from one display to the next |
 | 2026-12-22 | In Arabic or Hebrew, the form of a command run from the palette shows (its place was computed as no number at all), and the help and the rename window have their columns the right way round. The graph without a vault, `(optional)` and `(default)` speak the 52 languages |

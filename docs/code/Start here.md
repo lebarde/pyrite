@@ -38,6 +38,9 @@ Each takes about ten minutes, with the code open beside. The names and the excer
 |---|---|
 | [A click becomes an action](Visits/A%20click%20becomes%20an%20action.md) | the window, the door, a command |
 | [A letter reaches the disk](Visits/A%20letter%20reaches%20the%20disk.md) | how a note changes, how it is drawn again, how it is saved without being lost |
+| [A vault opens](Visits/A%20vault%20opens.md) | how Pyrite knows who links to whom, without writing it anywhere |
+| [A line becomes pixels](Visits/A%20line%20becomes%20pixels.md) | Markdown read, a theme applied, letters placed and painted |
+| [An agent asks](Visits/An%20agent%20asks.md) | how a program drives Pyrite, and what keeps it within bounds |
 
 ## The notions
 
@@ -48,6 +51,9 @@ You know how to program but not Rust, or Rust but not egui? Each visit links to 
 - [Bytes and characters](Notions/Bytes%20and%20characters.md): why a place in a note is a number of bytes
 - [Sharing instead of copying](Notions/Sharing%20instead%20of%20copying.md): why keeping the whole note at each letter costs nothing
 - [Errors are values](Notions/Errors%20are%20values.md): what the `?` everywhere are, and why Pyrite doesn't stop on a bug
+- [Sharing the work](Notions/Sharing%20the%20work.md): how several cores read a vault without treading on each other
+- [From characters to glyphs](Notions/From%20characters%20to%20glyphs.md): what laying out a text means, and why it is kept
+- [Declared once](Notions/Declared%20once.md): how a command, its form, its help and what agents read never disagree
 
 ## Can I trust these pages?
 

@@ -225,3 +225,15 @@ fn a_note_is_told_without_what_isnt_language() {
         fields("a.md", odd);
     }
 }
+
+/// The graph's switch (Settings › Core plugins) takes its map away with it.
+#[test]
+fn the_graphs_switch_switches_its_map() {
+    let (dir, mut s) = vault("switch");
+    s.run("plugins.setCorePlugin", &json!({"plugin": "graph", "on": false})).unwrap();
+    for id in ["graph.openMap", "map.search", "map.regions"] {
+        assert!(matches!(s.run(id, &json!({})), Err(CmdError::Disabled(_))), "{id}");
+    }
+    s.run("link.related", &json!({"path": "Slugs.md"})).unwrap();
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -90,7 +90,7 @@ pub const CORE_PLUGINS: &[CorePlugin] = &[
         id: "graph",
         name: "Graph view",
         doc: "The notes and their links, drawn",
-        commands: &["graph.", "workspace.showLocalGraph"],
+        commands: &["graph.", "map.", "workspace.showLocalGraph"],
     },
     CorePlugin {
         id: "note-composer",

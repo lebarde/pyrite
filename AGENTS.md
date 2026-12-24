@@ -75,9 +75,9 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 | L2 | `terminal` | a terminal: the program it runs in a pseudo-terminal, xterm's emulation (over `alacritty_terminal`), its screen read out for a window; not built for the web (`NATIVE_ONLY`) |
 | L3 | `render` | Markdown lines to styled runs (inline syntax, Live Preview); later export back ends |
 | L4 | `engine` | Session, vault index (link graph), undo, **command registry**, appearance, catalog, safe I/O |
-| L4 | `harness` | the AI assistant's conversation and permissions, and the port (`Agent`) its engine fits; knows neither Pyrite nor Rig |
+| L4 | `harness` | the AI assistant's conversation (a long one summed up for the model), its permissions, the changes proposed, and the port (`Agent`) its engine fits; knows neither Pyrite nor Rig |
 | L5 | `agent` | control channel and MCP server |
-| L5 | `assistant`, `harness-rig` | the tools the chat's assistant has in Pyrite; its engine, **the only crate that knows Rig**, named by the apps alone ([`docs/harness`](docs/harness/README.md)) |
+| L5 | `assistant`, `harness-rig` | what the assistant can do in Pyrite: its tools, its dream, its door to editors (`pyrite-cli acp`); its engine, **the only crate that knows Rig**, named by the apps alone ([`docs/harness`](docs/harness/README.md)) |
 | L6 | `ui` | user interface (egui: rendered editor, file explorer, backlinks, palette, Quick Switcher) |
 | apps | `apps/pyrite`, `apps/pyrite-cli` | binaries |
 

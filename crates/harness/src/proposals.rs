@@ -54,10 +54,12 @@ impl<S> Assistant<S> {
         let same = |other: &Call| other.tool == call.tool && other.parameters == call.parameters;
         let waiting = self.proposals().count();
         if self.proposals().any(same) {
-            return Outcome::Failed("You proposed this already: propose something else, or finish.".into());
+            return Outcome::Failed("You proposed this already: nothing was added. Propose a different change, about something else, or stop calling tools and answer.".into());
         }
         if waiting >= MAX_PROPOSALS {
-            return Outcome::Failed(format!("That is enough: {waiting} proposals wait for the person. Finish now."));
+            return Outcome::Failed(format!(
+                "That is enough: {waiting} proposals wait for the person. Stop calling tools and answer."
+            ));
         }
         Outcome::Proposed
     }

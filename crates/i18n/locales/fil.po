@@ -6365,14 +6365,15 @@ msgstr "Basa lamang"
 msgid "Refuse"
 msgstr "Tanggihan"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Nagtatanong ang assistant bago ang bawat pagbabago (Shift+Tab: ang susunod na mode)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: ang susunod na mode"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Ginagawa ng assistant ang mga pagbabagong maibabalik mo, at nagtatanong bago ang iba (Shift+Tab: ang susunod na mode)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Nagtatanong ang assistant bago ang bawat pagbabago"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Binabasa ng assistant ang iyong mga tala at walang binabago (Shift+Tab: ang susunod na mode)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Binabasa ng assistant ang iyong mga tala at walang binabago"
 
 msgid "created {notes}"
 msgstr "ginawa ang {notes}"
@@ -6544,3 +6545,99 @@ msgstr "Ibinuod para sa modelo ang mga nasabi noon"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Mga binagong tala: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Managinip tungkol sa mga nabago"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Suriin ang mga iminungkahing pagbabago"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Magpasya sa isang iminungkahing pagbabago"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Mga mungkahing susuriin: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Walang susuriin"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Bumalik sa usapan"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Tanggapin"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Tanggihan, at sabihin kung bakit"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Bakit? Sasabihin ito sa susunod na panaginip"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Nagbago na ang mga tala: hindi na ito magagawa"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Walang nagbago mula noong huling panaginip"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Iminumungkahi: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, tinanggap"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, tinanggihan"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Sinusundan ang mga link ng {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sinundan ang mga link ng {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Ang assistant mismo ang nag-e-edit at gumagawa ng mga tala, at nagtatanong bago maglipat o magbura ng isa"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modelo"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Piliin muna ang modelo ng assistant sa Pyrite: Mga setting › Assistant"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Para sa window ng Pyrite ang command na ito: may sarili ang iyong editor"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Magbukas muna ng vault sa Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "nagmungkahi ng mga pagbabago sa {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "hindi binago ang {notes}"

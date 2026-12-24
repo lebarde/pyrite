@@ -6356,14 +6356,15 @@ msgstr "Yalnız oxumaq"
 msgid "Refuse"
 msgstr "İmtina et"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Köməkçi hər dəyişiklikdən əvvəl soruşur (Shift+Tab: növbəti rejim)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: növbəti rejim"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Köməkçi geri qaytara biləcəyiniz dəyişiklikləri edir, digərlərindən əvvəl soruşur (Shift+Tab: növbəti rejim)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Köməkçi hər dəyişiklikdən əvvəl soruşur"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Köməkçi qeydlərinizi oxuyur və heç nəyi dəyişmir (Shift+Tab: növbəti rejim)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Köməkçi qeydlərinizi oxuyur və heç nəyi dəyişmir"
 
 msgid "created {notes}"
 msgstr "{notes} yaratdı"
@@ -6535,3 +6536,99 @@ msgstr "Əvvəl deyilənlər model üçün xülasə edilib"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Dəyişdirilmiş qeydlər: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Dəyişənlər haqqında yuxu gör"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Təklif olunan dəyişiklikləri nəzərdən keçir"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Təklif olunan dəyişiklik barədə qərar ver"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Baxılacaq təkliflər: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Baxılacaq heç nə yoxdur"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Söhbətə qayıt"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Qəbul et"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "İmtina et və səbəbini de"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Niyə? Növbəti yuxuya deyiləcək"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Qeydlər o vaxtdan dəyişib: bu artıq mümkün deyil"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Son yuxudan bəri heç nə dəyişməyib"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Təklif edir: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, qəbul edildi"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, imtina edildi"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "{note} qeydinin keçidlərini izləyir"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "{notes} keçidlərini izlədi"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Köməkçi qeydləri özü redaktə edir və yaradır, birini köçürməzdən və ya silməzdən əvvəl soruşur"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Rejim"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Əvvəlcə Pyrite-da köməkçinin modelini seçin: Parametrlər › Köməkçi"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Bu əmr Pyrite pəncərəsi üçündür: redaktorunuzun öz əmrləri var"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Əvvəlcə Pyrite-da anbar açın"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "{notes} üçün dəyişikliklər təklif etdi"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "{notes} dəyişdirilmədi"

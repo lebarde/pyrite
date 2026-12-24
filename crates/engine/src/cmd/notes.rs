@@ -25,6 +25,8 @@ const MAX_NEIGHBOURS: usize = 20;
 /// The note's own links and backlinks whose links are followed to find its neighbours.
 const MAX_NEAR: usize = 500;
 
+/// Why an edit that changes nothing is refused.
+pub const SAME: &str = "`new` is the same as `old`: nothing would change";
 /// Notes named for one that isn't there, at most.
 const MAX_MEANT: usize = 3;
 /// Lines taken on each side of an edit, at most, to tell its place ([`undo`]).
@@ -133,7 +135,7 @@ pub(super) fn in_active_tab(s: &Session, note: &VaultPath) -> bool {
 }
 
 /// The note's Markdown as Pyrite has it: the active tab's, saved or not, else its file's.
-pub(super) fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
+pub fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
     if in_active_tab(s, note) {
         return crate::recovery::text_of(&s.tab.doc)
             .ok_or_else(|| CmdError::Failed(format!("couldn't write {} as Markdown", note.as_str())));
@@ -212,6 +214,9 @@ pub fn plan_edit(s: &Session, path: &str, old: &str) -> Result<(VaultPath, Strin
 }
 
 fn edit(s: &mut Session, v: EditNote) -> CmdResult {
+    if v.old == v.new && !v.old.is_empty() {
+        return Err(CmdError::Params(SAME.into()));
+    }
     // Checked before anything changes, to say where the passage is.
     let (note, text, at) = plan_edit(s, &v.path, &v.old)?;
     let line = text.get(..at).map_or(0, |before| before.matches('\n').count()) + 1;

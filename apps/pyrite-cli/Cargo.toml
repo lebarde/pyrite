@@ -3,7 +3,9 @@ name = "pyrite-cli"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Pyrite on the command line: convert, inspect, run commands, MCP"
+description = "Pyrite on the command line: convert, inspect, run commands, MCP, the assistant in an editor"
+# The assistant's engine's own (`pyrite-harness-rig`).
+rust-version = "1.97.1"
 
 [[bin]]
 name = "pyrite-cli"
@@ -13,6 +15,10 @@ path = "src/main.rs"
 pyrite-engine = { workspace = true }
 pyrite-build = { workspace = true }
 pyrite-agent = { workspace = true }
+# The assistant in an editor (`acp`), and what reaches its models.
+pyrite-assistant = { workspace = true }
+pyrite-harness = { workspace = true }
+pyrite-harness-rig = { workspace = true }
 serde_json = { workspace = true }
 # The system's language at startup (i18n): 1Password's, MIT OR Apache-2.0, no dependency on
 # Linux, Windows or macOS.

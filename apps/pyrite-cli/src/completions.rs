@@ -56,6 +56,7 @@ pub fn bash() -> String {
             ],
             operands: Operands::Nothing,
         },
+        Subcommand { name: "acp", flags: &[VAULT, VAULT_HERE, VERBOSE], operands: Operands::Nothing },
         Subcommand {
             name: "serve",
             flags: &[Flag("--control", Anything), VAULT, VAULT_HERE, NO_VAULT, VERBOSE],

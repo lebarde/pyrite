@@ -31,6 +31,8 @@ pub enum Shows {
     SearchField,
     /// The chat's field takes the keyboard.
     ChatField,
+    /// The chat shows the changes proposed, to accept or refuse each.
+    Proposals,
     /// The answer's `text` goes to the system clipboard.
     Clipboard,
     /// The picture at the answer's `path` (in the vault) goes to the system clipboard.

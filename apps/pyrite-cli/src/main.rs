@@ -1,5 +1,6 @@
 //! `pyrite-cli`: every engine command from the shell.
 
+mod acp;
 mod completions;
 
 use std::ffi::OsString;
@@ -26,6 +27,9 @@ usage: pyrite-cli <command> [options]
   parity [--markdown]            catalog coverage against Obsidian 1.15.1
   mcp [--read-root D] [--write-root D] [--author NAME] [VAULT]
                                  MCP server on stdio (confined to the roots if given)
+  acp [--vault DIR]              Pyrite's assistant for an editor that speaks the Agent Client
+                                 Protocol (Zed), on stdio: in the vault given, else the one the
+                                 editor's folder is in, else the last vault opened
   serve --control PORT [VAULT]   headless control channel on 127.0.0.1:PORT
   --completions bash             print the Bash completion script
   --version
@@ -191,6 +195,7 @@ fn run(args: &[OsString]) -> Result<(), Failure> {
         }
         "run" => cmd_run(args),
         "mcp" => cmd_mcp(args),
+        "acp" => cmd_acp(args),
         "serve" => cmd_serve(args),
         other => Err(Failure::Usage(fill(tr("unknown command `{name}`"), &[("name", &other)]))),
     }
@@ -329,6 +334,24 @@ fn cmd_run(args: &[OsString]) -> Result<(), Failure> {
         println!("{}", s.tab.doc.plain_text());
     }
     Ok(())
+}
+
+/// `acp [--vault DIR]`: the assistant for an editor, until it closes the input.
+fn cmd_acp(args: &[OsString]) -> Result<(), Failure> {
+    let mut vault = Vault::Last;
+    let mut i = 1;
+    while i < args.len() {
+        if !vault.parse(args, &mut i)? {
+            let name = args.get(i).map(utf8).transpose()?.unwrap_or("");
+            return Err(Failure::Usage(fill(tr("unknown option `{name}`"), &[("name", &name)])));
+        }
+        i += 1;
+    }
+    let vault = match vault {
+        Vault::Dir(dir) => Some(PathBuf::from(dir)),
+        Vault::Last | Vault::None => None,
+    };
+    pyrite_assistant::acp::serve_stdio(&acp::Desk { vault }).map_err(Failure::Run)
 }
 
 fn cmd_mcp(args: &[OsString]) -> Result<(), Failure> {

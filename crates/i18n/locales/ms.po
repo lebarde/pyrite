@@ -6346,14 +6346,15 @@ msgstr "Baca sahaja"
 msgid "Refuse"
 msgstr "Tolak"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Pembantu bertanya sebelum setiap perubahan (Shift+Tab: mod seterusnya)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: mod seterusnya"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Pembantu membuat perubahan yang boleh anda kembalikan, dan bertanya sebelum yang lain (Shift+Tab: mod seterusnya)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Pembantu bertanya sebelum setiap perubahan"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Pembantu membaca nota anda dan tidak mengubah apa-apa (Shift+Tab: mod seterusnya)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Pembantu membaca nota anda dan tidak mengubah apa-apa"
 
 msgid "created {notes}"
 msgstr "mencipta {notes}"
@@ -6525,3 +6526,99 @@ msgstr "Apa yang dikatakan sebelum ini telah diringkaskan untuk model"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Nota yang diubah: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Bermimpi tentang apa yang berubah"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Semak perubahan yang dicadangkan"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Putuskan perubahan yang dicadangkan"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Cadangan untuk disemak: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Tiada apa untuk disemak"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Kembali ke perbualan"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Terima"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Tolak, dan beritahu sebabnya"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Mengapa? Mimpi seterusnya akan diberitahu"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Nota telah berubah sejak itu: ini tidak boleh dilakukan lagi"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Tiada apa yang berubah sejak mimpi terakhir"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Mencadangkan: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, diterima"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, ditolak"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Mengikuti pautan {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "mengikuti pautan {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Pembantu menyunting dan mencipta nota sendiri, dan bertanya sebelum mengalihkan atau memadamnya"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mod"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Pilih dahulu model pembantu dalam Pyrite: Tetapan › Pembantu"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Perintah ini untuk tetingkap Pyrite: penyunting anda mempunyai perintahnya sendiri"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Buka dahulu brankas dalam Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "mencadangkan perubahan pada {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "tidak mengubah {notes}"

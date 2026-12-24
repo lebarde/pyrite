@@ -138,6 +138,23 @@ pub struct Question {
     pub shown: serde_json::Value,
 }
 
+/// A change a dream proposed, which waits for the person's yes or no.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Proposal {
+    /// The dream's conversation, for `chat.decide`.
+    pub dream: String,
+    /// The call's, for `chat.decide`.
+    pub id: String,
+    /// What it would use.
+    pub tool: String,
+    /// What it would give it: the note's path, the passages…
+    pub parameters: serde_json::Value,
+    /// What it would do, as its tool says it.
+    pub shown: serde_json::Value,
+    /// Why it can't be done any more, if so.
+    pub outdated: Option<String>,
+}
+
 /// What the file holds.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -180,6 +197,11 @@ pub enum Request {
     SumUp(String),
     /// Make a note of the conversation, of this name.
     MakeNote(Option<String>),
+    /// Look back on what changed and propose changes, minding this above all.
+    Dream(String),
+    /// Accept or refuse a change proposed.
+    #[allow(missing_docs)] // As `chat.decide`'s parameters.
+    Decide { dream: String, id: String, accept: bool, why: Option<String> },
 }
 
 /// What the engine knows of the chat. The conversation itself is the window's (`pyrite_harness` holds it):
@@ -198,6 +220,8 @@ pub struct Chat {
     pub questions: Vec<Question>,
     /// The calls whose change may be put back now (the window says so).
     pub put_back: Vec<String>,
+    /// The changes proposed that wait for the person (the window says so), the last dream's first.
+    pub proposals: Vec<Proposal>,
     /// Tokens the conversation takes, more or less (the window says so).
     pub held: u64,
     /// Tokens the model can hold, if anybody knows (the window says so).
@@ -278,7 +302,13 @@ impl Chat {
 
     /// The model the chat talks with, and how to reach it.
     pub fn model(&self) -> Option<Model> {
-        let (connector, name) = split(self.current()?)?;
+        self.reach(self.current()?)
+    }
+
+    /// How to reach `model` (`connector/name`), if it is one of the chat's.
+    pub fn reach(&self, model: &str) -> Option<Model> {
+        let there = self.setup.models.iter().any(|m| m == model);
+        let (connector, name) = split(model).filter(|_| there)?;
         Some(Model { server: self.server(connector)?, name: name.to_string() })
     }
 
@@ -352,7 +382,12 @@ impl Chat {
 
     /// How many tokens the model the chat talks with holds, if the person said.
     pub fn context(&self) -> Option<u64> {
-        self.setup.contexts.get(self.current()?).copied()
+        self.context_of(self.current()?)
+    }
+
+    /// The same, for `model` (`connector/name`).
+    pub fn context_of(&self, model: &str) -> Option<u64> {
+        self.setup.contexts.get(model).copied()
     }
 
     /// Say it; `None`: as its server says.

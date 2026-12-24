@@ -6361,14 +6361,15 @@ msgstr "Само читање"
 msgid "Refuse"
 msgstr "Одбиј"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Асистентот прашува пред секоја промена (Shift+Tab: следниот режим)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: следниот режим"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Асистентот ги прави промените што можете да ги вратите, а пред другите прашува (Shift+Tab: следниот режим)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Асистентот прашува пред секоја промена"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Асистентот ги чита вашите белешки и ништо не менува (Shift+Tab: следниот режим)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Асистентот ги чита вашите белешки и ништо не менува"
 
 msgid "created {notes}"
 msgstr "создаде {notes}"
@@ -6540,3 +6541,99 @@ msgstr "Претходно кажаното е резимирано за мод�
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Променети белешки: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Сонувај за тоа што се смени"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Прегледај ги предложените промени"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Одлучи за предложена промена"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Предлози за преглед: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Нема што да се прегледа"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Назад кон разговорот"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Прифати"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Одбиј и кажи зошто"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Зошто? Следниот сон ќе знае"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Белешките се сменија оттогаш: ова веќе не е можно"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ништо не се сменило од последниот сон"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Предлага: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, прифатено"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, одбиено"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Ги следи врските на {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "ги следеше врските на {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Асистентот сам уредува и создава белешки, а прашува пред да премести или избрише некоја"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Модел"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Прво изберете го моделот на асистентот во Pyrite: Поставки › Асистент"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Оваа команда е за прозорецот на Pyrite: вашиот уредувач има свои"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Прво отворете трезор во Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "предложи промени во {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "не измени {notes}"

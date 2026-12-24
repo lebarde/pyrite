@@ -3398,8 +3398,11 @@ name = "pyrite-cli"
 version = "0.8.3"
 dependencies = [
  "pyrite-agent",
+ "pyrite-assistant",
  "pyrite-build",
  "pyrite-engine",
+ "pyrite-harness",
+ "pyrite-harness-rig",
  "serde_json",
  "sys-locale",
 ]

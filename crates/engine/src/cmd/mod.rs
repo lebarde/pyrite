@@ -25,6 +25,7 @@ pub mod convert;
 pub mod cursors;
 pub mod dated;
 pub mod document;
+pub mod dream;
 pub mod edit;
 pub mod explorer;
 pub mod file;
@@ -129,6 +130,7 @@ pub fn registry() -> Registry {
     v.extend(sound::specs());
     v.extend(recorder::specs());
     v.extend(chat::specs());
+    v.extend(dream::specs());
     v.extend(remote::specs());
     v.extend(appearance::specs());
     v.extend(settings::specs());

@@ -6363,14 +6363,15 @@ msgstr "Vain luku"
 msgid "Refuse"
 msgstr "Kieltäydy"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Avustaja kysyy ennen jokaista muutosta (Vaihto+Sarkain: seuraava tila)"
+msgid "Shift+Tab: the next mode"
+msgstr "Vaihto+Sarkain: seuraava tila"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Avustaja tekee muutokset, jotka voit palauttaa, ja kysyy ennen muita (Vaihto+Sarkain: seuraava tila)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Avustaja kysyy ennen jokaista muutosta"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Avustaja lukee muistiinpanosi eikä muuta mitään (Vaihto+Sarkain: seuraava tila)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Avustaja lukee muistiinpanosi eikä muuta mitään"
 
 msgid "created {notes}"
 msgstr "loi {notes}"
@@ -6542,3 +6543,99 @@ msgstr "Aiemmin puhuttu on tiivistetty mallille"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Muutetut muistiinpanot: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Uneksi muuttuneesta"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Käy läpi ehdotetut muutokset"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Päätä ehdotetusta muutoksesta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Läpikäytäviä ehdotuksia: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Ei läpikäytävää"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Takaisin keskusteluun"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Hyväksy"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Kieltäydy ja kerro miksi"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Miksi? Seuraava uni saa tietää"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Muistiinpanot ovat muuttuneet: tätä ei voi enää tehdä"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Mikään ei ole muuttunut viime unen jälkeen"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Ehdottaa: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, hyväksytty"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, hylätty"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Seuraa muistiinpanon {note} linkkejä"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "seurasi linkkejä: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Avustaja muokkaa ja luo muistiinpanoja itse ja kysyy ennen kuin siirtää tai poistaa sellaisen"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Tila"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Kielimalli"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Valitse ensin avustajan kielimalli Pyritessa: Asetukset › Avustaja"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Tämä komento on Pyriten ikkunaa varten: editorillasi on omansa"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Avaa ensin holvi Pyritessa"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "ehdotti muutoksia: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "ei muuttanut: {notes}"

@@ -149,6 +149,9 @@ impl RigAgent {
         let spec = RunSpec {
             preamble: Some(turn.instructions.to_string()),
             max_turns: Some(MAX_STEPS),
+            // As OpenAI's format says it; a server that refuses it is asked again without
+            // ([`read`]).
+            additional_params: (!turn.thinks).then(|| serde_json::json!({"reasoning_effort": "none"})),
             max_invalid_tool_call_retries: MAX_UNKNOWN_TOOLS,
             ..RunSpec::new()
         };
@@ -304,9 +307,22 @@ async fn read(
 ) -> Result<Heard, String> {
     let asked = Instant::now();
     let mut first = None;
+    let mut plainer = request.additional_params.is_some().then(|| {
+        let mut plainer = request.clone();
+        plainer.additional_params = None;
+        plainer
+    });
     let mut reply = model.stream(request).map_err(|e| e.to_string())?;
     while let Some(item) = reply.next().await {
-        let item = item.map_err(|e| e.to_string())?;
+        let item = match (item, plainer.take()) {
+            (Ok(item), _) => item,
+            // Nothing was said yet: it may be what we asked beside the words that it refuses.
+            (Err(_), Some(plainer)) => {
+                reply = model.stream(plainer).map_err(|e| e.to_string())?;
+                continue;
+            }
+            (Err(e), None) => return Err(e.to_string()),
+        };
         // Its first word, thought or call; what Rig doesn't know (the count of tokens) isn't one.
         if matches!(item, Item::Event(_)) {
             first.get_or_insert_with(Instant::now);

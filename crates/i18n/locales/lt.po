@@ -6370,14 +6370,15 @@ msgstr "Tik skaitymas"
 msgid "Refuse"
 msgstr "Atsisakyti"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistentas klausia prieš kiekvieną pakeitimą (Shift+Tab: kita veiksena)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: kita veiksena"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistentas atlieka pakeitimus, kuriuos galite atkurti, o prieš kitus klausia (Shift+Tab: kita veiksena)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistentas klausia prieš kiekvieną pakeitimą"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistentas skaito jūsų pastabas ir nieko nekeičia (Shift+Tab: kita veiksena)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistentas skaito jūsų pastabas ir nieko nekeičia"
 
 msgid "created {notes}"
 msgstr "sukūrė {notes}"
@@ -6549,3 +6550,99 @@ msgstr "Kas pasakyta anksčiau, apibendrinta modeliui"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Pakeistos pastabos: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Sapnuoti apie tai, kas pasikeitė"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Peržiūrėti siūlomus pakeitimus"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Nuspręsti dėl siūlomo pakeitimo"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Peržiūrėtini pasiūlymai: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nėra ko peržiūrėti"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Grįžti į pokalbį"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Priimti"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Atsisakyti ir pasakyti kodėl"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Kodėl? Kitas sapnas sužinos"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Pastabos nuo tada pasikeitė: to padaryti nebegalima"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Nuo paskutinio sapno niekas nepasikeitė"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Siūlo: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, priimta"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, atsisakyta"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Seka pastabos {note} nuorodas"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sekė nuorodas: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistentas pats redaguoja ir kuria pastabas, o prieš perkeldamas ar ištrindamas klausia"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Veiksena"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modelis"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Pirmiausia pasirinkite asistento modelį programoje Pyrite: Nustatymai › Asistentas"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Ši komanda skirta Pyrite langui: jūsų redaktorius turi savų"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Pirmiausia atverkite saugyklą programoje Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "pasiūlė pakeitimus: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nepakeitė {notes}"

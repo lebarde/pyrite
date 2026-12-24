@@ -6,7 +6,7 @@ use serde_json::json;
 
 use pyrite_engine::chat::ChatMode;
 
-use crate::{Talk, assistant, changes, kept_lines, reader, records_of};
+use crate::{Talk, assistant, changes, dream, kept_lines, reader, records_of};
 
 /// A vault of two notes, beside a file that isn't in it.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
@@ -387,7 +387,7 @@ fn a_talk_is_kept_and_gone_on_with() {
     let kept = s.conversations();
     assert_eq!((kept.len(), kept[0].title.as_str()), (1, "When is the concert?"));
     let id = talk.id().unwrap().to_string();
-    let mut talk = talk.go_on_with(Box::new(Script::new([says("Yes.")])), ChatMode::Ask);
+    talk.go_on_with(Box::new(Script::new([says("Yes.")])), ChatMode::Ask);
     talk.send(&s, "the prompt", Some("/sure"));
     talk.tick(&mut s);
     let records = talk.records().to_vec();
@@ -421,5 +421,136 @@ fn a_conversation_becomes_a_note() {
     assert_eq!(crate::note::make(&mut s, talk.records(), Some("Ju/ne")).unwrap(), "Ju ne.md");
     assert_eq!(crate::note::make(&mut s, talk.records(), Some("Ju/ne")).unwrap(), "Ju ne 1.md");
     assert!(crate::note::make(&mut s, &[], None).is_err(), "nothing was said");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A vault where something happened: a conversation about the spring concert.
+fn dreamt_vault(name: &str) -> (std::path::PathBuf, Session) {
+    let (dir, mut s) = vault(name);
+    let mut talk = Talk::new(Box::new(Script::new([says("Noted: in June.")])), ChatMode::Ask);
+    talk.send(&s, "The concert moves to June", None);
+    talk.tick(&mut s);
+    (dir, s)
+}
+
+fn dreaming(s: &mut Session, replies: Vec<Reply>) -> Talk {
+    let prompt = dream::prompt(s, "").expect("something changed");
+    let mut talk = Talk::dream(Box::new(Script::new(replies)));
+    talk.send(s, &prompt, Some("/dream"));
+    talk.tick(s);
+    talk
+}
+
+fn why(call: Reply, why: &str) -> Reply {
+    let mut call = call;
+    call.calls.iter_mut().for_each(|(_, p)| p["why"] = json!(why));
+    call
+}
+
+/// Whatever its model sends, in whatever mode the chat is, a dream changes nothing: each change
+/// waits for the person, a restart included, and is made at their yes.
+#[test]
+fn a_dream_writes_nothing() {
+    let (dir, mut s) = dreamt_vault("dream");
+    s.chat.available = true;
+    s.run("chat.setMode", &json!({"mode": "auto"})).unwrap();
+    let all = |dir: &std::path::Path| (file(dir, "Choir/Spring.md"), file(dir, "Choir/June.md"), file(dir, "Long.md"));
+    let before = all(&dir);
+    let replies = vec![
+        why(edit("May", "June"), "You said so"),
+        why(calls("create_note", json!({"path": "Choir/June", "text": "x"})), "A place for it"),
+        calls("delete_note", json!({"path": "Long.md"})),
+        calls("edit_note", json!({"path": "AGENTS.md", "old": "x", "new": "y"})),
+        says("Two changes."),
+    ];
+    let mut talk = dreaming(&mut s, replies);
+    talk.set_mode(ChatMode::Auto);
+    talk.tick(&mut s);
+    assert!(!talk.assistant().busy() && talk.is_dream());
+    assert_eq!(all(&dir), before, "nothing is written");
+    let id = talk.id().unwrap().to_string();
+    drop(talk);
+
+    // Another day.
+    let waits = dream::waiting(&s, None);
+    let tools: Vec<&str> = waits.iter().map(|p| p.call.tool.as_str()).collect();
+    assert_eq!(tools, ["edit_note", "create_note"]);
+    assert!(waits.iter().all(|p| p.dream == id && p.shown.is_ok()));
+    assert_eq!(crate::say::given(&waits[0].call, "why"), "You said so");
+    dream::decide(&mut s, None, &id, &waits[0].call.id, true, None).unwrap();
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in June."));
+    dream::decide(&mut s, None, &id, &waits[1].call.id, false, Some("one note is enough".into())).unwrap();
+    assert!(dream::waiting(&s, None).is_empty() && file(&dir, "Choir/June.md").is_none());
+    assert!(dream::decide(&mut s, None, &id, &waits[0].call.id, true, None).is_err(), "once");
+
+    // What was accepted is put back from its conversation.
+    let mut talk = Talk::open(&s, Box::new(Script::default()), ChatMode::Ask, &id).unwrap();
+    assert!(talk.is_dream() && talk.may_put_back(&waits[0].call.id));
+    talk.put_back(&mut s, &waits[0].call.id).unwrap();
+    assert_eq!(all(&dir), before);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// The next dream looks back from the last one that went to its end, and is told what was refused,
+/// and why, and what waits still.
+#[test]
+fn a_dream_is_told_what_was_refused() {
+    let (dir, mut s) = dreamt_vault("refused");
+    let first = dream::prompt(&s, "the choir").unwrap();
+    for told in [
+        "<note path=\"Choir/Spring.md\"",
+        "The concert is in May.\n</note>",
+        "[there is more: read_note]",
+        "PERSON: The concert moves to June",
+        "ASSISTANT: Noted: in June.",
+        "above all: the choir",
+    ] {
+        assert!(first.contains(told), "{told}: {first}");
+    }
+    let replies = vec![
+        why(edit("May", "June"), "You said so"),
+        why(calls("create_note", json!({"path": "Choir/June", "text": "x"})), "A place for it"),
+        says("Two changes."),
+    ];
+    let mut talk = dreaming(&mut s, replies);
+    talk.decide(&mut s, "call-2", false, Some("no new notes".into())).unwrap();
+    // Nothing since: what the dream itself said isn't a change.
+    let old = std::time::SystemTime::now() - std::time::Duration::from_secs(3_600);
+    for note in ["Choir/Spring.md", "Long.md"] {
+        std::fs::File::options().write(true).open(dir.join("vault").join(note)).unwrap().set_modified(old).unwrap();
+    }
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    assert_eq!(dream::prompt(&s, ""), None);
+    std::thread::sleep(std::time::Duration::from_millis(1_100));
+    s.run("note.edit", &json!({"path": "Long.md", "old": "é".repeat(50_000), "new": "short"})).unwrap();
+    let next = dream::prompt(&s, "").unwrap();
+    assert!(next.contains("path=\"Long.md\"") && !next.contains("path=\"Choir/Spring.md\""), "{next}");
+    assert!(next.contains("- Creates June: A place for it. They said: no new notes"), "{next}");
+    assert!(next.contains("waiting for the person") && next.contains("- Edits Spring"), "{next}");
+
+    // One whose model failed looked at nothing for sure.
+    let mut failed = Talk::dream(Box::new(Script::new([calls("list_notes", json!({}))])));
+    failed.send(&s, &next, Some("/dream"));
+    failed.tick(&mut s);
+    assert!(dream::prompt(&s, "").is_some());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A note changed meanwhile: the proposal says why it can't be made, changes nothing, and can still
+/// be refused.
+#[test]
+fn a_proposal_out_of_date_says_so() {
+    let (dir, mut s) = dreamt_vault("outdated");
+    let talk = dreaming(&mut s, vec![why(edit("May", "June"), "You said so"), says("One.")]);
+    let id = talk.id().unwrap().to_string();
+    s.run("note.edit", &json!({"path": "Choir/Spring.md", "old": "May", "new": "July"})).unwrap();
+    let waits = dream::waiting(&s, Some(&talk));
+    assert!(waits[0].shown.as_ref().is_err_and(|why| why.contains("isn't in")), "{waits:?}");
+    let mut talk = talk;
+    assert!(dream::decide(&mut s, Some(&mut talk), &id, "call-1", true, None).is_err());
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in July."));
+    assert_eq!(dream::waiting(&s, Some(&talk)).len(), 1);
+    dream::decide(&mut s, Some(&mut talk), &id, "call-1", false, None).unwrap();
+    assert!(dream::waiting(&s, None).is_empty(), "kept too");
     std::fs::remove_dir_all(dir).unwrap();
 }

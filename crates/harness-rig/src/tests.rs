@@ -236,3 +236,48 @@ fn the_model_is_told_what_was_put_back() {
     assert!(said.contains("I accepted the change you proposed with `add` (a)") && said.contains("(a): too soon]"));
     assert!(said.contains("why?"));
 }
+
+/// Hurried, the model is asked not to think: only then.
+#[test]
+fn a_model_hurried_is_asked_not_to_think() {
+    let endless = says("Here.").after_thinking(&"Wait, let me see. ".repeat(100));
+    let (agent, asked) = agent(vec![endless, says("Here.")]);
+    let mut a: Assistant<()> = Assistant::new("", Vec::new(), agent);
+    a.patience = 1_000;
+    a.send("go");
+    settle(&mut a);
+    let sent = asked.lock().unwrap().clone();
+    let effort: Vec<Option<&Value>> = sent.iter().map(|r| r.get("reasoning_effort")).collect();
+    assert_eq!(effort, [None, Some(&json!("none"))]);
+    assert_eq!(a.records().last().map(|r| matches!(r, Record::Spent(_))), Some(true), "{:?}", a.records());
+}
+
+/// A server that refuses what it is asked beside the words is asked again without.
+#[test]
+fn a_strict_server_is_asked_again() {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = format!("http://{}/v1", listener.local_addr().unwrap());
+    let refused = Arc::new(Mutex::new(0));
+    let count = Arc::clone(&refused);
+    std::thread::spawn(move || {
+        while let Ok((mut stream, _)) = listener.accept() {
+            let said = match request(&stream) {
+                None => MODELS.to_string(),
+                Some(asked) if asked.get("reasoning_effort").is_some() => {
+                    *count.lock().unwrap() += 1;
+                    let body = r#"{"error": {"message": "unknown field reasoning_effort"}}"#;
+                    let head = "HTTP/1.1 422 Unprocessable\r\nConnection: close";
+                    format!("{head}\r\nContent-Length: {}\r\n\r\n{body}", body.len())
+                }
+                Some(_) => answer(0, &says("Here.")),
+            };
+            stream.write_all(said.as_bytes()).unwrap();
+        }
+    });
+    let agent = RigAgent::open_ai(&address, None, "test", || {});
+    let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(agent));
+    a.thinks = false;
+    a.send("go");
+    settle(&mut a);
+    assert_eq!((a.records().get(1), *refused.lock().unwrap()), (Some(&Record::Assistant("Here.".into())), 1));
+}

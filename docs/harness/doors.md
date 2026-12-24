@@ -1,6 +1,6 @@
 # Longe: the ACP door and the WASM door
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (first version)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-24 · **Change:** minor (the ACP door built for Pyrite)
 
 Both doors carry the same [`Conversation`](interface.md#two-levels): they translate, they decide nothing. A rule that had to be written in a door belongs in the core.
 
@@ -19,6 +19,8 @@ The [Agent Client Protocol](https://agentclientprotocol.com) lets an editor (the
 ```rust
 longe_acp::serve(tools(), model, &mut state)
 ```
+
+**Built on 2026-12-24**, for Pyrite: [`pyrite-cli acp`](pyrite.md#in-an-editor-pyrite-cli-acp). The translation below is the one written then, but for the points that page names; `longe-acp`, a crate for other applications, isn't.
 
 ## ACP: the translation
 

@@ -1,12 +1,24 @@
 //! A call of the assistant's in a person's words and language: for the window's chat, and for the
 //! editors that show it through the Agent Client Protocol.
 
+use pyrite_engine::chat::ChatMode;
 use pyrite_harness::Call;
 use pyrite_i18n::{fill, tr};
 use serde_json::Value;
 
 /// Characters of a title, a search or an error shown on one line.
 pub const MAX_SHOWN: usize = 300;
+
+/// A mode's name, and what it lets the assistant do.
+pub fn mode(mode: ChatMode) -> (&'static str, &'static str) {
+    match mode {
+        ChatMode::Plan => (tr("Reads only"), tr("The assistant reads your notes and changes nothing")),
+        ChatMode::Ask => (tr("Asks first"), tr("The assistant asks before each change it makes")),
+        ChatMode::Auto => {
+            (tr("Auto"), tr("The assistant edits and creates notes by itself, and asks before moving or deleting one"))
+        }
+    }
+}
 
 /// What a call does, on a line.
 pub fn title(call: &Call) -> String {
@@ -16,6 +28,7 @@ pub fn title(call: &Call) -> String {
         "search" => fill(tr("Searches for “{words}”"), &[("words", &one_line(given(call, "query"), MAX_SHOWN))]),
         "open_note" => tr("Reads the open note").to_string(),
         "list_notes" => tr("Lists the notes").to_string(),
+        "links" => fill(tr("Follows the links of {note}"), &[("note", &note())]),
         "edit_note" => fill(tr("Edits {note}"), &[("note", &note())]),
         "create_note" => fill(tr("Creates {note}"), &[("note", &note())]),
         "move_note" => fill(tr("Moves {note} to {place}"), &[("note", &note()), ("place", &place(given(call, "to")))]),

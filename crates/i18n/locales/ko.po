@@ -6335,14 +6335,15 @@ msgstr "읽기 전용"
 msgid "Refuse"
 msgstr "거부"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "어시스턴트가 변경할 때마다 먼저 묻습니다 (Shift+Tab: 다음 모드)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: 다음 모드"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "어시스턴트가 되돌릴 수 있는 변경은 바로 하고, 나머지는 먼저 묻습니다 (Shift+Tab: 다음 모드)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "어시스턴트가 변경할 때마다 먼저 묻습니다"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "어시스턴트가 노트를 읽기만 하고 아무것도 바꾸지 않습니다 (Shift+Tab: 다음 모드)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "어시스턴트가 노트를 읽기만 하고 아무것도 바꾸지 않습니다"
 
 msgid "created {notes}"
 msgstr "{notes} 만듦"
@@ -6514,3 +6515,99 @@ msgstr "이전 내용은 모델용으로 요약되어 있습니다"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "변경된 노트: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "바뀐 것에 대해 꿈꾸기"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "제안된 변경 검토"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "제안된 변경 결정"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "검토할 제안: {n}개"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "검토할 것이 없습니다"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "대화로 돌아가기"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "수락"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "이유를 말하고 거부"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "왜인가요? 다음 꿈에 전달됩니다"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "그 후 노트가 바뀌어 더 이상 할 수 없습니다"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "지난번 꿈 이후 바뀐 것이 없습니다"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "제안: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, 수락됨"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, 거부됨"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "{note}의 링크 따라가기"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "{notes}의 링크를 따라감"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "어시스턴트가 스스로 노트를 편집하고 만들며, 노트를 이동하거나 삭제하기 전에 묻습니다"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "모드"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "모델"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "먼저 Pyrite에서 어시스턴트의 모델을 선택하세요: 설정 › 어시스턴트"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "이 명령은 Pyrite 창에서 쓰는 것입니다. 편집기에는 자체 명령이 있습니다"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "먼저 Pyrite에서 보관함을 여세요"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "{notes}에 대한 변경을 제안함"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "{notes} 변경하지 않음"

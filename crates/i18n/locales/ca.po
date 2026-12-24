@@ -6362,14 +6362,15 @@ msgstr "Només lectura"
 msgid "Refuse"
 msgstr "Rebutja"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "L'assistent pregunta abans de cada canvi (Maj+Tab: el mode següent)"
+msgid "Shift+Tab: the next mode"
+msgstr "Maj+Tab: el mode següent"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "L'assistent fa els canvis que podeu restaurar i pregunta abans dels altres (Maj+Tab: el mode següent)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "L'assistent pregunta abans de cada canvi"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "L'assistent llegeix les vostres notes i no canvia res (Maj+Tab: el mode següent)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "L'assistent llegeix les vostres notes i no canvia res"
 
 msgid "created {notes}"
 msgstr "ha creat {notes}"
@@ -6541,3 +6542,99 @@ msgstr "El que s’ha dit abans està resumit per al model"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Notes canviades: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Somia sobre el que ha canviat"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Revisa els canvis proposats"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Decideix sobre un canvi proposat"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Propostes per revisar: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Res per revisar"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Torna a la conversa"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Accepta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Rebutja i digues per què"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Per què? El proper somni ho sabrà"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Les notes han canviat des de llavors: això ja no es pot fer"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Res no ha canviat des de l’últim somni"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Proposa: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, acceptat"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, rebutjat"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Segueix els enllaços de {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "ha seguit els enllaços de {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "L’assistent edita i crea notes ell mateix, i pregunta abans de moure’n o suprimir-ne una"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Trieu primer el model de l’assistent al Pyrite: Configuració › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Aquesta ordre és per a la finestra del Pyrite: el vostre editor té les seves"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Obriu primer una caixa forta al Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "ha proposat canvis a {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "no ha canviat {notes}"

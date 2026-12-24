@@ -6383,14 +6383,15 @@ msgstr "Qari biss"
 msgid "Refuse"
 msgstr "Irrifjuta"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "L-assistent jistaqsi qabel kull bidla (Shift+Tab: il-modalità li jmiss)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: il-modalità li jmiss"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "L-assistent jagħmel il-bidliet li tista' treġġa' lura, u jistaqsi qabel l-oħrajn (Shift+Tab: il-modalità li jmiss)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "L-assistent jistaqsi qabel kull bidla"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "L-assistent jaqra n-noti tiegħek u ma jibdel xejn (Shift+Tab: il-modalità li jmiss)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "L-assistent jaqra n-noti tiegħek u ma jibdel xejn"
 
 msgid "created {notes}"
 msgstr "ħoloq {notes}"
@@ -6562,3 +6563,99 @@ msgstr "Dak li ntqal qabel huwa miġbur fil-qosor għall-mudell"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Noti mibdula: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Oħlom dwar dak li nbidel"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Irrevedi l-bidliet proposti"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Iddeċiedi dwar bidla proposta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Proposti x’jiġu riveduti: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "M’hemm xejn x’jiġi rivedut"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Lura għall-konverżazzjoni"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Aċċetta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Irrifjuta, u għid għaliex"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Għaliex? Il-ħolma li jmiss tkun taf"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "In-noti nbidlu minn dakinhar: dan ma jistax isir aktar"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Xejn ma nbidel mill-aħħar ħolma"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Jipproponi: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, aċċettat"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, irrifjutat"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Isegwi l-links ta’ {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "segwa l-links ta’ {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "L-assistent jeditja u joħloq noti waħdu, u jistaqsi qabel ma jmexxi jew iħassar waħda"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modalità"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Mudell"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "L-ewwel agħżel il-mudell tal-assistent f’Pyrite: Settings › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Dan il-kmand huwa għat-tieqa ta’ Pyrite: l-editur tiegħek għandu tiegħu"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "L-ewwel iftaħ kaxxaforti f’Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "ippropona bidliet f’{notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "ma bidilx {notes}"

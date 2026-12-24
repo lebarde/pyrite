@@ -6367,14 +6367,15 @@ msgstr "Jen čtení"
 msgid "Refuse"
 msgstr "Odmítnout"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistent se ptá před každou změnou (Shift+Tab: další režim)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: další režim"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistent dělá změny, které můžete vrátit, a před ostatními se ptá (Shift+Tab: další režim)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistent se ptá před každou změnou"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistent čte vaše poznámky a nic nemění (Shift+Tab: další režim)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistent čte vaše poznámky a nic nemění"
 
 msgid "created {notes}"
 msgstr "vytvořil {notes}"
@@ -6546,3 +6547,99 @@ msgstr "Co bylo řečeno dříve, je pro model shrnuto"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Změněné poznámky: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Snít o tom, co se změnilo"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Projít navržené změny"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Rozhodnout o navržené změně"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Návrhy k posouzení: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Není co posuzovat"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Zpět ke konverzaci"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Přijmout"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Odmítnout a říct proč"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Proč? Příští sen se to dozví"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Poznámky se mezitím změnily: tohle už nejde udělat"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Od posledního snu se nic nezměnilo"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Navrhuje: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, přijato"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, odmítnuto"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Sleduje odkazy poznámky {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sledoval odkazy: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistent poznámky sám upravuje a vytváří a před přesunutím nebo smazáním se zeptá"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Režim"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Nejprve zvolte v Pyrite model asistenta: Nastavení › Asistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Tento příkaz je pro okno Pyrite: váš editor má své vlastní"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Nejprve otevřete v Pyrite trezor"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "navrhl změny v {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nezměnil {notes}"

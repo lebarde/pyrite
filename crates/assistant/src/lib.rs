@@ -6,7 +6,9 @@
 //! anyone; the one text it follows is the vault's `AGENTS.md`, and so the one it may not write
 //! (`the_vaults_instructions_are_told_and_only_the_person_writes_them`).
 
+pub mod acp;
 mod changes;
+pub mod dream;
 pub mod note;
 pub mod say;
 mod talk;
@@ -29,12 +31,17 @@ The person may be asked before each change, and may refuse it: then don't look f
 /// What the assistant is told in this vault: Pyrite's rules, then the person's own, from the
 /// vault's `AGENTS.md`; and whether there are some.
 pub fn instructions(s: &Session) -> (String, bool) {
+    let theirs = theirs(s);
+    (format!("{INSTRUCTIONS}{theirs}"), !theirs.is_empty())
+}
+
+/// What the person wrote for the assistant in this vault, as it is told it; nothing if they didn't.
+fn theirs(s: &Session) -> String {
     let told = s.instructions().told;
     if told.is_empty() {
-        return (INSTRUCTIONS.to_string(), false);
+        return String::new();
     }
-    let theirs = "\n\nThe person wrote what follows for you, in this vault's AGENTS.md. Follow it:\n\n";
-    (format!("{INSTRUCTIONS}{theirs}{told}"), true)
+    format!("\n\nThe person wrote what follows for you, in this vault's AGENTS.md. Follow it:\n\n{told}")
 }
 
 /// An assistant for a session's vault, that reads and never writes.

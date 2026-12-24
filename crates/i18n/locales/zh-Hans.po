@@ -6334,14 +6334,15 @@ msgstr "只读"
 msgid "Refuse"
 msgstr "拒绝"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "助手在每次修改前询问（Shift+Tab：下一个模式）"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab：下一个模式"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "助手直接做可恢复的修改，其他修改前询问（Shift+Tab：下一个模式）"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "助手在每次修改前询问"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "助手阅读你的笔记，不做任何修改（Shift+Tab：下一个模式）"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "助手阅读你的笔记，不做任何修改"
 
 msgid "created {notes}"
 msgstr "创建了 {notes}"
@@ -6513,3 +6514,99 @@ msgstr "之前的内容已为模型总结"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "已更改的笔记：{notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "就变化做梦"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "审阅建议的更改"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "决定一项建议的更改"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "待审阅的建议：{n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "没有可审阅的内容"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "返回对话"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "接受"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "拒绝并说明原因"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "为什么？下一次梦会得知"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "笔记此后已更改：无法再执行此操作"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "自上次做梦以来没有变化"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "建议：{change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}，已接受"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}，已拒绝"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "跟随 {note} 的链接"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "跟随了 {notes} 的链接"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "助手自行编辑和创建笔记，在移动或删除笔记前询问"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "模式"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "模型"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "请先在 Pyrite 中选择助手的模型：设置 › 助手"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "此命令用于 Pyrite 的窗口：您的编辑器有自己的命令"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "请先在 Pyrite 中打开一个仓库"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "建议更改 {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "未更改 {notes}"

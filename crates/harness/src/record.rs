@@ -114,7 +114,9 @@ impl Outcome {
             Outcome::Done(text) | Outcome::Failed(text) => text,
             Outcome::Refused => "The person, or the mode, doesn't allow this. Don't look for another way to do it.",
             Outcome::Proposed => {
-                "Noted: the person will decide later. It isn't done, and nothing has changed. Go on with your next proposal, or finish."
+                // Said so that a small model goes on: told only that it was noted, one proposed the same
+                // thing seventeen times.
+                "This proposal is noted for the person, who will decide later: don't send it again. Now propose a different change, about something else, or stop calling tools and answer."
             }
             Outcome::Cancelled => "Cancelled before it ran.",
         }

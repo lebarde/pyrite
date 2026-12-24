@@ -6394,14 +6394,15 @@ msgstr "Léamh amháin"
 msgid "Refuse"
 msgstr "Diúltaigh"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Fiafraíonn an cúntóir roimh gach athrú (Shift+Tab: an chéad mhód eile)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: an chéad mhód eile"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Déanann an cúntóir na hathruithe is féidir leat a chur ar ais, agus fiafraíonn sé roimh na cinn eile (Shift+Tab: an chéad mhód eile)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Fiafraíonn an cúntóir roimh gach athrú"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Léann an cúntóir do nótaí agus ní athraíonn sé dada (Shift+Tab: an chéad mhód eile)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Léann an cúntóir do nótaí agus ní athraíonn sé dada"
 
 msgid "created {notes}"
 msgstr "chruthaigh {notes}"
@@ -6573,3 +6574,99 @@ msgstr "Tá achoimre déanta don tsamhail ar a ndúradh roimhe"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Nótaí a athraíodh: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Taibhreamh faoinar athraigh"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Athbhreithnigh na hathruithe molta"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Déan cinneadh faoi athrú molta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Moltaí le hathbhreithniú: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Níl aon rud le hathbhreithniú"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Ar ais chuig an gcomhrá"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Glac leis"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Diúltaigh, agus abair cén fáth"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Cén fáth? Inseofar don chéad taibhreamh eile"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "D’athraigh na nótaí ó shin: ní féidir é seo a dhéanamh a thuilleadh"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Níor athraigh aon rud ón taibhreamh deireanach"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Molann: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, glactha"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, diúltaithe"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Leanann naisc {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "lean naisc {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Cuireann an cúntóir nótaí in eagar agus cruthaíonn sé iad é féin, agus fiafraíonn sé sula mbogann nó sula scriosann sé ceann"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mód"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Samhail"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Roghnaigh samhail an chúntóra in Pyrite ar dtús: Socruithe › Cúntóir"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Is d’fhuinneog Pyrite an t-ordú seo: tá a chuid féin ag d’eagarthóir"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Oscail cruinneachán in Pyrite ar dtús"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "mhol athruithe ar {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "níor athraigh {notes}"

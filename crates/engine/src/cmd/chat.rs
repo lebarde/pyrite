@@ -309,7 +309,7 @@ fn answering(s: &Session) -> Option<&'static str> {
     available(s).or((!s.chat.busy).then_some("the assistant isn't answering"))
 }
 
-fn can_send(s: &Session) -> Option<&'static str> {
+pub(super) fn can_send(s: &Session) -> Option<&'static str> {
     available(s)
         .or(s.vault_root.is_none().then_some("open a vault first"))
         .or(s.chat.model().is_none().then_some("choose a model first"))

@@ -124,6 +124,8 @@ fn an_edit_needs_its_passage_exactly_once() {
     assert!(none.contains("isn't in"), "{none}");
     let empty = s.run("note.edit", &json!({"path": "A.md", "old": "", "new": "x"})).unwrap_err().to_string();
     assert!(empty.contains("empty"), "{empty}");
+    let same = s.run("note.edit", &json!({"path": "A.md", "old": "b", "new": "b"})).unwrap_err().to_string();
+    assert!(same.contains("nothing would change"), "{same}");
     assert_eq!(read(&dir, "A.md"), "a b a");
     let _ = std::fs::remove_dir_all(dir);
 }

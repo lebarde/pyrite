@@ -140,7 +140,7 @@ Pyrite is meant to be the one place where your knowledge lives and grows. You ca
 
 - **Ask the chat.** Open it in the right panel and ask in plain words: « which projects are late? », « summarise what I read about Lili Boulanger », « draft the newsletter from my notes on the concert ». The assistant searches the vault, reads the notes it needs by numbered lines, follows their links, and answers with links back to them. Every step it took and what it cost are shown, folded, under the answer.
 - **Use the model you want.** Any server that speaks OpenAI's chat format: a model on your own machine (Ollama, llama.cpp, LM Studio…) or a hosted one. Connectors, models and keys are in Settings › Assistant; a key is kept in a file only you can read. Without a connector, nothing leaves your machine: Pyrite has no telemetry.
-- **Let an agent build.** Pyrite is a harness: its MCP server gives Claude Code or any MCP agent the same commands you have, including `note.read`, `note.links`, `note.edit` and `note.create`. An edit in an open note is one undo step; elsewhere, Pyrite keeps the previous text in the note's local history first. Open a terminal tab, start your agent there, and watch the notes appear in the explorer.
+- **Let an agent build.** Pyrite is a harness: its MCP server gives Claude Code or any MCP agent the same commands you have, including `note.read`, `note.links`, `note.edit`, `note.create`, `note.move` and `note.delete`. An edit in an open note is one undo step; elsewhere, Pyrite keeps the previous text in the note's local history first. Open a terminal tab, start your agent there, and watch the notes appear in the explorer.
 - **Script it.** `pyrite-cli run` runs commands on a vault without a window; `pyrite-cli serve` and `pyrite --control` take JSON lines from your own programs.
 
 ```sh
@@ -148,7 +148,7 @@ claude mcp add pyrite -- pyrite-cli mcp --vault ~/Notes
 pyrite-cli run --vault ~/Notes --cmd 'bases.query={"path":"Composers.base"}'
 ```
 
-The chat reads and answers today; editing notes from the chat, with each change shown for you to accept, is the next step ([the harness](docs/harness/README.md)).
+The assistant also changes notes, each change shown for you to accept and put back from the chat; `/dream` has it look back on the week and propose a few changes to review; and `pyrite-cli acp` puts it in an editor that speaks the Agent Client Protocol, such as Zed ([the harness](docs/harness/README.md)).
 
 ## Fast, and measured
 

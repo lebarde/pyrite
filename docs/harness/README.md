@@ -1,20 +1,23 @@
 # Pyrite's AI harness
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (Rig adopted, the first chat built)
+> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (every step of the arc built: long conversations, editors, the dream)
 
 The assistant in Pyrite's chat, and the harness under it. The origin is the owner's note of 2026-12-10.
 
-**Built:** the chat in the right panel, which reads the vault's notes, changes them as its mode lets it, follows the vault's `AGENTS.md` and takes `/` commands ([pyrite.md](pyrite.md#the-vaults-instructions-and-its-commands)), over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)). **Next:** [pyrite.md](pyrite.md#steps), A5.
+**Built:** the chat in the right panel, which reads the vault's notes, changes them as its mode lets it, follows the vault's `AGENTS.md` and takes `/` commands ([pyrite.md](pyrite.md#the-vaults-instructions-and-its-commands)), over [Rig](rig.md), which one crate alone knows ([below](#what-is-built)); long conversations summed up; [the same assistant in an editor](pyrite.md#in-an-editor-pyrite-cli-acp), over the Agent Client Protocol; [the dream](pyrite.md#the-dream-and-the-review-list), whose proposals the person reviews. **Left:** what is the owner's to choose ([pyrite.md](pyrite.md#left-to-the-owner)).
 
-The rest of this page and [interface.md](interface.md) are the **specification written before**, for a harness of our own named *Longe*. Its ideas are the ones built; its crates, its formats and its milestones L0 and L1 gave way to Rig. What isn't built yet (ACP, WASM, other hosts) still stands as a plan.
+The rest of this page and [interface.md](interface.md) are the **specification written before**, for a harness of our own named *Longe*. Its ideas are the ones built; its crates, its formats and its milestones L0 and L1 gave way to Rig. What isn't built yet (WASM, other hosts, ACP for other applications) still stands as a plan.
 
 ## What is built
 
 ```mermaid
 flowchart TB
     P["apps/pyrite, pyrite-android<br/>choose the engine"] --> UI["ui (L6)<br/>the chat's panel"]
+    E["Zed, or another editor"] -->|"Agent Client Protocol"| C["apps/pyrite-cli acp<br/>chooses the engine"]
+    C --> A
+    C --> HR
     P --> HR
-    UI --> A["pyrite-assistant (L5)<br/>Pyrite's tools: list, search, read"]
+    UI --> A["pyrite-assistant (L5)<br/>Pyrite's tools, the dream, the door to editors"]
     A --> H["pyrite-harness (L4)<br/>conversation, permissions,<br/>and the <b>port</b>: trait Agent"]
     HR["pyrite-harness-rig (L5)<br/>the only one that knows Rig"] -->|"fits"| H
     HR --> M["Model: Ollama, SoloLM…"]

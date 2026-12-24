@@ -287,7 +287,7 @@ span.chat-full:hover { color: var(--text); }
 div.chat-change { color: var(--text-muted); }
 span.chat-put-back { color: var(--accent); }
 span.chat-put-back:hover { color: var(--text); }
-div.chat-question { background: var(--background-secondary); border-radius: 6px; padding: 8px; color: var(--text); }
+div.chat-question { background: var(--background); border: 1px solid var(--border); border-radius: 6px; padding: 10px; color: var(--text); }
 span.chat-removed { color: var(--text-error); font-family: var(--font-monospace); font-size: 0.9em; }
 span.chat-added { color: var(--code-string); font-family: var(--font-monospace); font-size: 0.9em; }
 

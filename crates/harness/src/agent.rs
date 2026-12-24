@@ -43,6 +43,9 @@ pub struct Turn<'a> {
     /// a saved conversation had left open; every call in it has its result. It may begin with a
     /// [`Record::Compacted`], which stands for all that came before.
     pub records: &'a [Record],
+    /// Whether the model may think first. When not, the engine asks it to answer at once, if its
+    /// server has a way to say so.
+    pub thinks: bool,
 }
 
 /// What the model is told of a tool.

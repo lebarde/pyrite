@@ -28,6 +28,16 @@ pub struct Disk {
     pub conflict: Option<PathBuf>,
 }
 
+impl Disk {
+    /// The vault's notes, with when each was last written (Unix time), as the index saw them.
+    pub(crate) fn notes_written(&self) -> impl Iterator<Item = (&VaultPath, i64)> {
+        self.notes.iter().filter_map(|(note, stamp)| {
+            let since = stamp.modified?.duration_since(std::time::UNIX_EPOCH).ok()?;
+            Some((note, i64::try_from(since.as_secs()).ok()?))
+        })
+    }
+}
+
 /// Pyrite just read or wrote `path` for a tab: remember its stamp.
 pub(crate) fn seen(s: &mut Session, path: &Path) {
     match io::stamp(&s.access, path) {

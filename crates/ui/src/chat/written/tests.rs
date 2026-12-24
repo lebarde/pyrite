@@ -110,12 +110,12 @@ fn the_steps_are_summed_up() {
         call("z", "weather", json!({})),
     ];
     assert_eq!(
-        summary(records.iter()),
+        summary(records.iter(), &records),
         "Searched 2 times, read 2 notes, thought, read the open note, listed the notes, called weather, maps"
     );
-    assert_eq!(summary(records.iter().take(2)), "Searched for “concert”, read Spring");
+    assert_eq!(summary(records.iter().take(2), &records), "Searched for “concert”, read Spring");
     let long = call("s", "search", json!({"query": "word ".repeat(20)}));
-    assert_eq!(summary([long].iter()), format!("Searched for “{}…”", "word ".repeat(8).trim_end()));
+    assert_eq!(summary([long].iter(), &[]), format!("Searched for “{}…”", "word ".repeat(8).trim_end()));
 }
 
 /// What a tool gave back reads as fits it, never as raw JSON.

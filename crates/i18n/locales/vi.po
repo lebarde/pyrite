@@ -6344,14 +6344,15 @@ msgstr "Chỉ đọc"
 msgid "Refuse"
 msgstr "Từ chối"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Trợ lý hỏi trước mỗi thay đổi (Shift+Tab: chế độ kế tiếp)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: chế độ kế tiếp"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Trợ lý thực hiện các thay đổi bạn có thể hoàn tác và hỏi trước các thay đổi khác (Shift+Tab: chế độ kế tiếp)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Trợ lý hỏi trước mỗi thay đổi"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Trợ lý đọc ghi chú của bạn và không thay đổi gì (Shift+Tab: chế độ kế tiếp)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Trợ lý đọc ghi chú của bạn và không thay đổi gì"
 
 msgid "created {notes}"
 msgstr "đã tạo {notes}"
@@ -6523,3 +6524,99 @@ msgstr "Những gì đã nói trước đó được tóm tắt cho mô hình"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Ghi chú đã thay đổi: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Mơ về những gì đã thay đổi"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Xem lại các thay đổi được đề xuất"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Quyết định một thay đổi được đề xuất"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Đề xuất cần xem lại: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Không có gì để xem lại"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Quay lại cuộc trò chuyện"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Chấp nhận"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Từ chối và nói lý do"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Tại sao? Giấc mơ tiếp theo sẽ được biết"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Các ghi chú đã thay đổi từ đó: không thể làm việc này nữa"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Không có gì thay đổi kể từ giấc mơ trước"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Đề xuất: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, đã chấp nhận"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, đã từ chối"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Theo các liên kết của {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "đã theo các liên kết của {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Trợ lý tự sửa và tạo ghi chú, và hỏi trước khi di chuyển hoặc xóa một ghi chú"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Chế độ"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Mô hình"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Trước tiên hãy chọn mô hình của trợ lý trong Pyrite: Cài đặt › Trợ lý"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Lệnh này dành cho cửa sổ của Pyrite: trình soạn thảo của bạn có lệnh riêng"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Trước tiên hãy mở một kho trong Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "đã đề xuất thay đổi cho {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "không thay đổi {notes}"

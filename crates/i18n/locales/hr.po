@@ -6370,14 +6370,15 @@ msgstr "Samo čitanje"
 msgid "Refuse"
 msgstr "Odbij"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistent pita prije svake promjene (Shift+Tab: sljedeći način)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: sljedeći način"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistent radi promjene koje možete vratiti, a prije ostalih pita (Shift+Tab: sljedeći način)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistent pita prije svake promjene"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistent čita vaše bilješke i ništa ne mijenja (Shift+Tab: sljedeći način)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistent čita vaše bilješke i ništa ne mijenja"
 
 msgid "created {notes}"
 msgstr "stvorio {notes}"
@@ -6549,3 +6550,99 @@ msgstr "Prethodno rečeno sažeto je za model"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Promijenjene bilješke: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Sanjaj o onome što se promijenilo"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Pregledaj predložene izmjene"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Odluči o predloženoj izmjeni"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Prijedlozi za pregled: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nema se što pregledati"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Natrag na razgovor"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Prihvati"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Odbij i reci zašto"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Zašto? Sljedeći će san to znati"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Bilješke su se u međuvremenu promijenile: ovo više nije moguće"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ništa se nije promijenilo od posljednjeg sna"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Predlaže: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, prihvaćeno"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, odbijeno"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Prati poveznice bilješke {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "pratio poveznice: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistent sam uređuje i stvara bilješke, a pita prije nego što neku premjesti ili izbriše"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Način"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Najprije odaberite model pomoćnika u Pyriteu: Postavke › Pomoćnik"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Ova je naredba za prozor Pyritea: vaš uređivač ima svoje"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Najprije otvorite trezor u Pyriteu"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "predložio izmjene u {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nije izmijenio {notes}"

@@ -1,0 +1,25 @@
+# Whether what Pyrite says to other programs is what their protocols say. Out of the workspace, as
+# fuzz/ is: the crates that know those protocols bring features of their own to the ones we share
+# (`serde_json`'s `preserve_order`), and the workspace's tests must run on what ships.
+#
+#     cargo test --manifest-path conformance/Cargo.toml
+[package]
+name = "pyrite-conformance"
+version = "0.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+path = "lib.rs"
+
+[dev-dependencies]
+pyrite-assistant = { path = "../crates/assistant" }
+pyrite-engine = { path = "../crates/engine" }
+pyrite-harness = { path = "../crates/harness", features = ["testing"] }
+# The Agent Client Protocol's own types: Apache-2.0, pure Rust, by the protocol's makers.
+agent-client-protocol-schema = { version = "1.26", default-features = false }
+serde = "1"
+serde_json = "1"
+
+[workspace]

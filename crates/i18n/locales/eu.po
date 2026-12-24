@@ -6362,14 +6362,15 @@ msgstr "Irakurtzeko soilik"
 msgid "Refuse"
 msgstr "Ukatu"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Laguntzaileak aldaketa bakoitzaren aurretik galdetzen du (Maius+Tab: hurrengo modua)"
+msgid "Shift+Tab: the next mode"
+msgstr "Maius+Tab: hurrengo modua"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Laguntzaileak leheneratu ditzakezun aldaketak egiten ditu, eta besteen aurretik galdetzen du (Maius+Tab: hurrengo modua)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Laguntzaileak aldaketa bakoitzaren aurretik galdetzen du"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Laguntzaileak zure oharrak irakurtzen ditu eta ez du ezer aldatzen (Maius+Tab: hurrengo modua)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Laguntzaileak zure oharrak irakurtzen ditu eta ez du ezer aldatzen"
 
 msgid "created {notes}"
 msgstr "{notes} sortu du"
@@ -6541,3 +6542,99 @@ msgstr "Lehen esandakoa ereduarentzat laburtuta dago"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Aldatutako oharrak: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Egin amets aldatu denaz"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Berrikusi proposatutako aldaketak"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Erabaki proposatutako aldaketa bati buruz"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Berrikusteko proposamenak: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Ez dago berrikusteko ezer"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Itzuli elkarrizketara"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Onartu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Ukatu, eta esan zergatik"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Zergatik? Hurrengo ametsak jakingo du"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Oharrak aldatu egin dira ordutik: hau ezin da jada egin"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ezer ez da aldatu azken ametsetik"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Proposamena: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, onartuta"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, ukatuta"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "{note} oharraren estekei jarraitzen die"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "{notes} oharren estekei jarraitu die"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Laguntzaileak oharrak bere kabuz editatu eta sortzen ditu, eta bat eraman edo ezabatu aurretik galdetzen du"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modua"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Eredua"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Aukeratu lehenik laguntzailearen eredua Pyriten: Ezarpenak › Laguntzailea"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Agindu hau Pyriteren leihorako da: zure editoreak bereak ditu"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Ireki lehenik kutxa gotor bat Pyriten"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "{notes} oharretan aldaketak proposatu ditu"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "ez du {notes} aldatu"

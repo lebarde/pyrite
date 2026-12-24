@@ -17,40 +17,71 @@ const MAX_NAMED: usize = 10;
 
 /// The tools that change notes.
 pub fn writing() -> Vec<Tool<Session>> {
-    vec![edit(), create(), moving(), delete()]
+    vec![edit(false), create(false), moving(false), delete()]
+}
+
+/// Those a dream proposes changes with, each with why, for the person. It deletes nothing: a list
+/// is read fast, and a note deleted by a wrong click is found missing late.
+pub fn proposing() -> Vec<Tool<Session>> {
+    vec![edit(true), create(true), moving(true)]
+}
+
+/// What a call would do now, or why it can't be done.
+pub fn preview(s: &Session, call: &Call) -> Result<Value, String> {
+    let tools = writing();
+    let tool = tools.iter().find(|t| t.spec().name == call.tool);
+    tool.ok_or_else(|| format!("there is no tool `{}`", call.tool))?.preview(s, &call.parameters)
+}
+
+/// A tool's parameters, all required; `why`: with the reason for the change.
+fn parameters(why: bool, names: &[(&str, Value)]) -> Value {
+    let reason = json!({"type": "string", "description": "Why, in one short sentence for the person"});
+    let all = names.iter().cloned().chain(why.then_some(("why", reason)));
+    let (required, properties): (Vec<&str>, serde_json::Map<String, Value>) =
+        all.map(|(name, schema)| (name, (name.to_string(), schema))).unzip();
+    json!({"type": "object", "required": required, "properties": properties})
+}
+
+fn described(text: &str) -> Value {
+    json!({"type": "string", "description": text})
 }
 
 /// A path's schema: the same words everywhere, so that a model learns them once.
 fn path_schema() -> Value {
-    json!({"type": "string", "description": "Its path in the vault, such as Folder/Note.md"})
+    described("Its path in the vault, such as Folder/Note.md")
 }
 
-fn edit() -> Tool<Session> {
+fn edit(why: bool) -> Tool<Session> {
     Tool::new(
         "edit_note",
         "Replace a passage of a note by another: `old` must be in the note exactly once, as read_note gives it (without the line numbers). Read the note first.",
         Effect::Undoable,
-        json!({"type": "object", "required": ["path", "old", "new"], "properties": {
-            "path": path_schema(),
-            "old": {"type": "string", "description": "The passage as it is, there once only"},
-            "new": {"type": "string", "description": "What it becomes"}}}),
+        parameters(
+            why,
+            &[
+                ("path", path_schema()),
+                ("old", described("The passage as it is, there once only")),
+                ("new", described("What it becomes")),
+            ],
+        ),
         edit_note,
     )
     .previewing(|s, p| {
         let (path, old, new) = (writable(p, "path")?, text(p, "old")?, text(p, "new")?);
+        if old == new {
+            return Err(notes::SAME.into());
+        }
         let (note, ..) = notes::plan_edit(s, path, old).map_err(|e| e.to_string())?;
         Ok(json!({"path": note.as_str(), "old": old, "new": new}))
     })
 }
 
-fn create() -> Tool<Session> {
+fn create(why: bool) -> Tool<Session> {
     Tool::new(
         "create_note",
         "Create a note, never over another; its folders are made.",
         Effect::Undoable,
-        json!({"type": "object", "required": ["path", "text"], "properties": {
-            "path": path_schema(),
-            "text": {"type": "string", "description": "Its Markdown"}}}),
+        parameters(why, &[("path", path_schema()), ("text", described("Its Markdown"))]),
         create_note,
     )
     .previewing(|s, p| {
@@ -60,14 +91,12 @@ fn create() -> Tool<Session> {
     })
 }
 
-fn moving() -> Tool<Session> {
+fn moving(why: bool) -> Tool<Session> {
     Tool::new(
         "move_note",
         "Move a note to another folder, or rename it. The links to it in the other notes follow by themselves: don't edit them.",
         Effect::Permanent,
-        json!({"type": "object", "required": ["path", "to"], "properties": {
-            "path": path_schema(),
-            "to": {"type": "string", "description": "Its new path, such as Archive/Note.md"}}}),
+        parameters(why, &[("path", path_schema()), ("to", described("Its new path, such as Archive/Note.md"))]),
         move_note,
     )
     .previewing(|s, p| {
@@ -81,7 +110,7 @@ fn delete() -> Tool<Session> {
         "delete_note",
         "Delete a whole note (to remove a passage, use edit_note). Only when the person asks for it.",
         Effect::Permanent,
-        json!({"type": "object", "required": ["path"], "properties": {"path": path_schema()}}),
+        parameters(false, &[("path", path_schema())]),
         delete_note,
     )
     .previewing(|s, p| {

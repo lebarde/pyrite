@@ -7,9 +7,9 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 use std::time::Duration;
 
-use pyrite_assistant::can_put_back;
 use pyrite_assistant::say::{MAX_SHOWN, given, note_name, one_line, place, title};
-use pyrite_harness::{Call, Failure, Outcome, Record, Spent};
+use pyrite_assistant::{can_put_back, dream};
+use pyrite_harness::{Call, Decision, Failure, Outcome, Record, Returned, Spent};
 use pyrite_i18n::{fill, tr, trn};
 use serde_json::Value;
 
@@ -47,6 +47,9 @@ pub(super) enum Kind {
     Spent { more: String },
     /// A note the model changed by the call `id`: `may` it be put back now, or was it.
     Change { id: String, may: bool, back: bool },
+    /// A change the model proposed, which waits for the person or was refused; a click shows them
+    /// all.
+    Proposed,
 }
 
 /// The tools that change notes, which a line under the steps names, with a way to put back
@@ -159,6 +162,22 @@ impl Writer<'_> {
             if !CHANGES.contains(&call.tool.as_str()) {
                 continue;
             }
+            let decision = dream::decision(records, &call.id);
+            if let Some(None | Some(Decision::Refused(_))) = decision {
+                let change = title(call);
+                let said = if decision == Some(None) { tr("Proposes: {change}") } else { tr("{change}, refused") };
+                self.draw(Kind::Proposed, fill(said, &[("change", &change)]));
+                continue;
+            }
+            if let Some(Some(Decision::Accepted { back, .. })) = decision {
+                let returned = Returned { back: back.clone(), ..Returned::new(&call.id, Outcome::Done(String::new())) };
+                let put_back = records.iter().any(|r| matches!(r, Record::PutBack(id) if *id == call.id));
+                let may = !put_back && !self.busy && can_put_back(call, &returned);
+                let said = if put_back { tr("{change}, put back") } else { tr("{change}, accepted") };
+                let said = fill(said, &[("change", &title(call))]);
+                self.draw(Kind::Change { id: call.id.clone(), may, back: put_back }, said);
+                continue;
+            }
             let returned = records.iter().find_map(|r| match r {
                 Record::Returned(r) if r.id == call.id && r.outcome.is_done() => Some(r),
                 _ => None,
@@ -206,7 +225,8 @@ impl Writer<'_> {
             .collect();
         let all = Fold::Steps(first);
         let open = self.open.contains(&all);
-        self.draw(Kind::Fold { fold: all, open, failed: false }, summary(steps.iter().map(|(_, r)| *r)));
+        let line = summary(steps.iter().map(|(_, r)| *r), self.records);
+        self.draw(Kind::Fold { fold: all, open, failed: false }, line);
         if !open {
             return;
         }
@@ -256,18 +276,32 @@ enum Did {
     Searched,
     Read,
     ReadOpen,
+    Followed,
     Listed,
     Edited,
     Created,
     Moved,
     Deleted,
+    Proposed,
+    Tried,
     Called,
 }
 
 /// Steps on a line, as Claude Desktop sums them up: each kind of step in the order the model
 /// first took it, with what it was about when it took it once (`Thought, searched for
-/// “concert”, read 2 notes`).
-fn summary<'a>(steps: impl Iterator<Item = &'a Record>) -> String {
+/// “concert”, read 2 notes`). A change that wasn't made is said so.
+fn summary<'a>(steps: impl Iterator<Item = &'a Record>, records: &[Record]) -> String {
+    let changed = |call: &Call, did: Did| {
+        let returned = records.iter().find_map(|r| match r {
+            Record::Returned(r) if r.id == call.id => Some(&r.outcome),
+            _ => None,
+        });
+        match returned {
+            Some(Outcome::Proposed) => Did::Proposed,
+            Some(Outcome::Failed(_) | Outcome::Refused | Outcome::Cancelled) => Did::Tried,
+            Some(Outcome::Done(_)) | None => did,
+        }
+    };
     let mut did: Vec<(Did, Vec<String>)> = Vec::new();
     for step in steps {
         let (kind, about) = match step {
@@ -276,11 +310,12 @@ fn summary<'a>(steps: impl Iterator<Item = &'a Record>) -> String {
                 "search" => (Did::Searched, one_line(given(call, "query"), MAX_WORDS)),
                 "read_note" => (Did::Read, note_name(given(call, "path"))),
                 "open_note" => (Did::ReadOpen, String::new()),
+                "links" => (Did::Followed, note_name(given(call, "path"))),
                 "list_notes" => (Did::Listed, String::new()),
-                "edit_note" => (Did::Edited, note_name(given(call, "path"))),
-                "create_note" => (Did::Created, note_name(given(call, "path"))),
-                "move_note" => (Did::Moved, note_name(given(call, "path"))),
-                "delete_note" => (Did::Deleted, note_name(given(call, "path"))),
+                "edit_note" => (changed(call, Did::Edited), note_name(given(call, "path"))),
+                "create_note" => (changed(call, Did::Created), note_name(given(call, "path"))),
+                "move_note" => (changed(call, Did::Moved), note_name(given(call, "path"))),
+                "delete_note" => (changed(call, Did::Deleted), note_name(given(call, "path"))),
                 tool => (Did::Called, one_line(tool, MAX_SHOWN)),
             },
             _ => continue,
@@ -314,12 +349,15 @@ fn said_of_steps(kind: Did, about: &[String]) -> String {
             fill(trn("read {n} note", "read {n} notes", notes as u64), &[("n", &notes)])
         }
         Did::ReadOpen => tr("read the open note").to_string(),
+        Did::Followed => fill(tr("followed the links of {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Listed => tr("listed the notes").to_string(),
         // The notes changed are named, however many: each matters.
         Did::Edited => fill(tr("edited {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Created => fill(tr("created {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Moved => fill(tr("moved {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Deleted => fill(tr("deleted {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Proposed => fill(tr("proposed changes to {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Tried => fill(tr("didn't change {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Called => fill(tr("called {tool}"), &[("tool", &distinct.join(", "))]),
     }
 }
@@ -371,6 +409,7 @@ fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
             lines.extend(text.lines().map(escaped));
         }
         Some(Outcome::Refused) => lines.push(said(tr("Not allowed"))),
+        // Its line says what became of it.
         Some(Outcome::Proposed) => {}
         Some(Outcome::Cancelled) => lines.push(said(tr("Cancelled before it ran"))),
         None => {}

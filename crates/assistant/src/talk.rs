@@ -2,13 +2,15 @@
 //! speaks the Agent Client Protocol and a dream have in common. Whoever shows it turns it
 //! ([`Talk::tick`]) and draws its records.
 //!
-//! It is one conversation: beginning another, or opening a kept one, makes another [`Talk`].
+//! It is one conversation: beginning another, or opening a kept one, makes another [`Talk`], as a
+//! dream isn't given the same tools ([`crate::dream`]).
 
 use pyrite_engine::Session;
 use pyrite_engine::chat::ChatMode;
+use pyrite_engine::conversations::is_dream;
 use pyrite_harness::{Agent, Answer, Assistant, Record};
 
-use crate::{changes, instructions, kept_lines, mode_of, records_of};
+use crate::{changes, dream, instructions, kept_lines, mode_of, records_of};
 
 /// A conversation, and where it is kept.
 pub struct Talk {
@@ -17,30 +19,47 @@ pub struct Talk {
     id: Option<String>,
     /// What was kept of it last: its records' count, and whether a turn was under way.
     kept: (usize, bool),
+    /// It proposes its changes, whatever the chat's mode.
+    dream: bool,
 }
 
 impl Talk {
     /// A conversation about to begin.
     pub fn new(agent: Box<dyn Agent>, mode: ChatMode) -> Talk {
-        Talk { assistant: crate::assistant(agent, mode), id: None, kept: (0, false) }
+        Talk { assistant: crate::assistant(agent, mode), id: None, kept: (0, false), dream: false }
+    }
+
+    /// A dream about to begin.
+    pub fn dream(agent: Box<dyn Agent>) -> Talk {
+        Talk { assistant: dream::assistant(agent), id: None, kept: (0, false), dream: true }
+    }
+
+    /// An empty conversation of the same kind as another.
+    fn like(dream: bool, agent: Box<dyn Agent>, mode: ChatMode) -> Talk {
+        if dream { Talk::dream(agent) } else { Talk::new(agent, mode) }
     }
 
     /// A kept conversation, to go on with; a question left open is asked again.
     pub fn open(s: &Session, agent: Box<dyn Agent>, mode: ChatMode, id: &str) -> Result<Talk, String> {
         let records = records_of(&s.read_conversation(id).map_err(|e| e.to_string())?);
-        let mut talk = Talk::new(agent, mode);
+        let mut talk = Talk::like(is_dream(id), agent, mode);
         (talk.id, talk.kept) = (Some(id.to_string()), (records.len(), false));
         talk.assistant.restore(records);
         Ok(talk)
     }
 
-    /// The same conversation, with another model.
-    pub fn go_on_with(mut self, agent: Box<dyn Agent>, mode: ChatMode) -> Talk {
+    /// A conversation about to begin, whose file will have this name.
+    pub fn named(id: &str, agent: Box<dyn Agent>, mode: ChatMode) -> Talk {
+        Talk { id: Some(id.to_string()), ..Talk::new(agent, mode) }
+    }
+
+    /// Another model goes on with the conversation.
+    pub fn go_on_with(&mut self, agent: Box<dyn Agent>, mode: ChatMode) {
         self.assistant.stop();
-        let mut talk = Talk::new(agent, mode);
-        (talk.id, talk.kept) = (self.id, self.kept);
+        let mut talk = Talk::like(self.dream, agent, mode);
+        (talk.id, talk.kept) = (self.id.take(), self.kept);
         talk.assistant.restore(self.assistant.records().to_vec());
-        talk
+        *self = talk;
     }
 
     /// The conversation itself.
@@ -58,9 +77,16 @@ impl Talk {
         self.id.as_deref()
     }
 
-    /// Follow the chat's mode.
+    /// Whether it is a dream.
+    pub fn is_dream(&self) -> bool {
+        self.dream
+    }
+
+    /// Follow the chat's mode; a dream keeps to its own.
     pub fn set_mode(&mut self, mode: ChatMode) {
-        self.assistant.mode = mode_of(mode);
+        if !self.dream {
+            self.assistant.mode = mode_of(mode);
+        }
     }
 
     /// How many tokens the model can hold, if the person said.
@@ -72,9 +98,10 @@ impl Talk {
     /// conversation shows. Ignored while a turn is under way.
     pub fn send(&mut self, s: &Session, text: &str, typed: Option<&str>) {
         if self.id.is_none() {
-            self.id = Some(s.new_conversation_id());
+            self.id = Some(s.new_conversation_id(self.dream, |_| false));
         }
-        self.assistant.instruct(instructions(s).0);
+        let told = if self.dream { dream::instructions(s) } else { instructions(s).0 };
+        self.assistant.instruct(told);
         match typed {
             Some(typed) => self.assistant.send_command(typed, text),
             None => self.assistant.send(text),
@@ -106,6 +133,14 @@ impl Talk {
         let (call, returned) = self.assistant.may_put_back(id).ok_or("nothing to put back")?;
         changes::put_back(s, &call.clone(), &returned)?;
         self.assistant.put_back(id);
+        Ok(())
+    }
+
+    /// The person accepts the change proposed by the call `id` (it is made), or refuses it and may
+    /// say why.
+    pub fn decide(&mut self, s: &mut Session, id: &str, accept: bool, why: Option<String>) -> Result<(), String> {
+        if accept { self.assistant.accept(id, s) } else { self.assistant.refuse(id, why) }?;
+        self.keep(s);
         Ok(())
     }
 

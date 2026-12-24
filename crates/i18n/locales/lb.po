@@ -6365,14 +6365,15 @@ msgstr "Nëmme liesen"
 msgid "Refuse"
 msgstr "Refuséieren"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Den Assistent freet virun all Ännerung (Shift+Tab: de nächste Modus)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: de nächste Modus"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Den Assistent mécht d'Ännerungen, déi Dir zrécksetze kënnt, a freet virun deenen aneren (Shift+Tab: de nächste Modus)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Den Assistent freet virun all Ännerung"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Den Assistent liest Är Notizen an ännert näischt (Shift+Tab: de nächste Modus)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Den Assistent liest Är Notizen an ännert näischt"
 
 msgid "created {notes}"
 msgstr "huet {notes} erstallt"
@@ -6544,3 +6545,99 @@ msgstr "Wat virdru gesot gouf, ass fir de Modell zesummegefaasst"
 #: crates/assistant/src/note.rs
 msgid "Notes changed: {notes}"
 msgstr "Geännert Notizen: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Vun deem dreemen, wat geännert huet"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Proposéiert Ännerungen duerchkucken"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Iwwer eng proposéiert Ännerung entscheeden"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Virschléi fir duerchzekucken: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Näischt duerchzekucken"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Zréck an d’Gespréich"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Unhuelen"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Refuséieren a soe firwat"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Firwat? Den nächsten Dram gewuer et"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "D’Notizen hunn zanterhier geännert: dat geet net méi"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Zanter dem leschten Dram huet näischt geännert"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Proposéiert: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, ugeholl"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, refuséiert"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Follegt de Linke vun {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "ass de Linke vun {notes} gefollegt"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Den Assistent ännert an erstellt Notizen selwer a freet, ier en eng réckelt oder läscht"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modell"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Wielt fir d’éischt de Modell vum Assistent am Pyrite: Astellungen › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Dëse Befeel ass fir d’Fënster vu Pyrite: Ären Editor huet seng eege"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Maacht fir d’éischt en Tresor am Pyrite op"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "huet Ännerunge fir {notes} proposéiert"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "huet {notes} net geännert"

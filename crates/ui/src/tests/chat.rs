@@ -22,7 +22,9 @@ pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Ha
 /// The same, the vault in the folder `dir`.
 pub(super) fn window_on(dir: &std::path::Path, replies: Vec<Reply>) -> Harness<'static, App> {
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
-    std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
+    if !dir.join("Choir/Spring.md").exists() {
+        std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
+    }
     let mut s = Session::new(Document::new());
     s.access = pyrite_engine::FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir})).unwrap();
@@ -542,6 +544,53 @@ fn a_conversation_is_summed_up_and_made_a_note() {
     let s = &h.state().session;
     assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("The concert.md")), "{:?}", s.status);
     assert_eq!(s.tab.doc.plain_text(), "> When is the concert?\n\nIn May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A dream proposes and changes nothing; the chat says how many wait, and the list has the change,
+/// why, and the answers. Refused with a reason, accepted, and after a restart: the vault has what
+/// was accepted, and put back from its conversation.
+#[test]
+fn what_a_dream_proposes_is_reviewed_in_the_chat() {
+    let edit = json!({"path": "Choir/Spring.md", "old": "May", "new": "June", "why": "You said June"});
+    let create = json!({"path": "Choir/June", "text": "A new note", "why": "A place for it"});
+    let replies = vec![calls("edit_note", edit).and_calls("create_note", create), says("Two changes.")];
+    let (dir, mut h) = window("dream", replies.clone());
+    let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
+    h.state_mut().run("chat.setMode", json!({"mode": "auto"}));
+    say_and_settle(&mut h, "/dream");
+    assert_eq!(h.state().session.chat.proposals.len(), 2, "{:?}", h.state().chat.records());
+    assert_eq!(note(), "The concert is in May.");
+    assert!(h.query_by_label("Proposes: Edits Spring").is_some());
+
+    // Another day.
+    drop(h);
+    let mut h = window_on(&dir, Vec::new());
+    labelled(&mut h, "Proposals to review: 2");
+    for label in ["Edits Spring", "You said June", "- May", "+ June", "Creates June", "+ A new note"] {
+        assert!(h.query_by_label(label).is_some(), "{label}");
+    }
+    // The first card's first button has the keyboard: Enter accepts it.
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(note(), "The concert is in June.");
+    assert_eq!(h.state().session.chat.proposals.len(), 1);
+    labelled(&mut h, "Refuse, and say why");
+    h.event(egui::Event::Text("no new notes".into()));
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert!(h.query_by_label("Nothing to review").is_some());
+    assert!(!dir.join("Choir/June.md").exists());
+
+    let dream = h.state().session.dreams().first().cloned().unwrap();
+    h.key_press(Key::Escape);
+    settle(&mut h);
+    h.state_mut().run("chat.history", json!({"id": dream}));
+    settle(&mut h);
+    assert!(h.query_by_label("Creates June, refused").is_some());
+    labelled(&mut h, "Put back");
+    assert_eq!(note(), "The concert is in May.");
     std::fs::remove_dir_all(dir).unwrap();
 }
 

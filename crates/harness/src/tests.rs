@@ -522,3 +522,49 @@ fn a_summary_that_fails_ends_the_turn() {
     let end = [Record::User("go".into()), Record::Failed(Failure::Model("down".into()))];
     assert_eq!(a.records().get(2..), Some(&end[..]));
 }
+
+/// A small model may weigh things up for ever: past what it may think in one call, it is told to get
+/// on, once; if it goes on, the turn ends. What it had done in the turn stays done, once.
+#[test]
+fn a_model_that_only_thinks_is_hurried() {
+    /// It calls a tool, then thinks without end, and `heeds` what it is told or not.
+    struct Dreamer {
+        heeds: bool,
+        starts: Vec<(bool, usize)>,
+        events: Vec<Event>,
+        endless: bool,
+    }
+    impl Agent for Dreamer {
+        fn start(&mut self, turn: Turn<'_>) {
+            assert_eq!(turn.thinks, self.starts.is_empty(), "asked not to, the second time");
+            self.starts.push((turn.thinks, turn.records.len()));
+            let call = Call { id: "1".into(), tool: "add".into(), parameters: json!({"title": "a"}) };
+            let hurried = self.starts.len() > 1;
+            self.endless = hurried && !self.heeds;
+            self.events =
+                if hurried { vec![Event::Done, Event::Said("Here.".into())] } else { vec![Event::Call(call)] };
+        }
+        fn poll(&mut self) -> Option<Event> {
+            if self.endless { Some(Event::Thought("Wait, let me see. ".into())) } else { self.events.pop() }
+        }
+        fn result(&mut self, _: &Returned) {
+            self.endless = true;
+        }
+        fn stop(&mut self) {
+            self.endless = false;
+        }
+    }
+    for heeds in [true, false] {
+        let dreamer = Dreamer { heeds, starts: Vec::new(), events: Vec::new(), endless: false };
+        let mut a = Assistant::new("Be brief.", vec![adding()], Box::new(dreamer));
+        (a.mode, a.patience) = (Mode::Propose, 1_000);
+        a.send("go");
+        a.tick(&mut Vec::new());
+        assert!(!a.busy());
+        assert_eq!(a.proposals().count(), 1, "what it had done stays, once");
+        let thought: usize = a.records().iter().map(|r| if let Record::Thought(t) = r { t.len() } else { 0 }).sum();
+        assert!(thought < 2_100, "{thought}");
+        let end = if heeds { Record::Assistant("Here.".into()) } else { Record::Failed(Failure::TooLong) };
+        assert_eq!(a.records().last(), Some(&end));
+    }
+}

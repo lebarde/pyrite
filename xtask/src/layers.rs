@@ -24,6 +24,8 @@ pub const TABLE: &[(&str, Class)] = &[
     // L0: foundations (units, geometry, small pure helpers)
     ("geom", Class::Layer(0)),
     ("i18n", Class::Layer(0)),
+    // the values of properties and queries, with their dates
+    ("value", Class::Layer(0)),
     ("icon", Class::Layer(0)),
     // The build's identifier: the apps only (see its crate's documentation).
     ("build", Class::Layer(0)),

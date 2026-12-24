@@ -3418,6 +3418,7 @@ dependencies = [
  "pyrite-render",
  "pyrite-style",
  "pyrite-terminal",
+ "pyrite-value",
  "regex",
  "serde",
  "serde_json",
@@ -3573,6 +3574,14 @@ dependencies = [
  "unicode-bidi",
  "unicode-bidi-mirroring",
  "vello_cpu 0.1.0",
+]
+
+[[package]]
+name = "pyrite-value"
+version = "0.8.3"
+dependencies = [
+ "regex",
+ "serde_json",
 ]
 
 [[package]]

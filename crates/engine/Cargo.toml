@@ -11,6 +11,7 @@ pyrite-model = { workspace = true }
 pyrite-formats = { workspace = true }
 pyrite-style = { workspace = true }
 pyrite-render = { workspace = true }
+pyrite-value = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }

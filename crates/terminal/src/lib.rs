@@ -619,7 +619,14 @@ fn side(right: bool) -> Side {
 /// Open the PTY with `options`' program (or the system's shell), and say which program it runs
 /// (`None`: the user's shell, which the system names). On Windows without a program named, the
 /// first of [`shell::WINDOWS_SHELLS`] that starts.
+///
+/// One at a time: outside Linux, the C library's `openpty` finds the terminal's other end by `ptsname`,
+/// which answers in a buffer all threads share. Two terminals opened at the same instant could get each
+/// other's, and a program would not start (seen on FreeBSD:
+/// `terminals_opened_at_the_same_time_all_start`).
 fn open_pty(options: &Options, size: Size) -> std::io::Result<(tty::Pty, Option<String>)> {
+    static OPENING: Mutex<()> = Mutex::new(());
+    let _alone = lock(&OPENING);
     let tried: Vec<(String, Vec<String>)> = match (&options.program, shell::default_program()) {
         (Some(program), _) => vec![(program.clone(), options.args.clone())],
         (None, Some(_)) if cfg!(windows) => {

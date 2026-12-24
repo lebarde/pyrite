@@ -216,6 +216,16 @@ mod pty {
     }
 
     #[test]
+    fn terminals_opened_at_the_same_time_all_start() {
+        let open = || std::thread::spawn(|| (0..5).map(|_| run("/bin/sh", &["-c", "echo here"])).collect::<Vec<_>>());
+        for thread in [open(), open(), open(), open()] {
+            for t in thread.join().unwrap() {
+                wait(&t, |t| t.screen().text().iter().any(|l| l == "here"));
+            }
+        }
+    }
+
+    #[test]
     fn a_program_that_cannot_start_says_why() {
         let options = Options { program: Some("/no/such/program".into()), ..Options::default() };
         let e = Terminal::spawn(&options, small(), Arc::new(|| {})).unwrap_err();

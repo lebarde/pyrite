@@ -918,7 +918,8 @@ fn the_window_in_arabic_shows_no_english() {
             let text = t.galley.text();
             let arabic = text.chars().any(|c| ('\u{600}'..'\u{700}').contains(&c));
             let words = text.split_whitespace().filter(|w| w.len() > 1 && w.chars().all(|c| c.is_ascii_alphabetic()));
-            if !arabic && words.count() > 1 {
+            // (Windows' two shells, a field's hint: the names of programs.)
+            if !arabic && words.count() > 1 && text != "pwsh / powershell" {
                 english.insert(text.to_string());
             }
         }

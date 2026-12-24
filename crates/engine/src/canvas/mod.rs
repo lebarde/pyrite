@@ -37,28 +37,39 @@ fn num<'de, D: serde::Deserializer<'de>>(d: D) -> Result<i64, D::Error> {
 /// A card: `text`, `file` (a note or a file of the vault), `link` (a web page) or `group`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Card {
+    /// Its id, which the arrows name.
     pub id: String,
+    /// Its kind. A text, not an enum: a kind another app adds is kept and shown as well as can be.
     #[serde(rename = "type")]
     pub kind: String,
+    /// Its left side, in board units.
     #[serde(default, deserialize_with = "num")]
     pub x: i64,
+    /// Its top.
     #[serde(default, deserialize_with = "num")]
     pub y: i64,
+    /// Its width.
     #[serde(default, deserialize_with = "num")]
     pub width: i64,
+    /// Its height.
     #[serde(default, deserialize_with = "num")]
     pub height: i64,
     /// A preset `"1"`…`"6"` or `#rrggbb`.
     #[serde(default, skip_serializing_if = "is_none")]
     pub color: Option<String>,
+    /// A `text` card's Markdown.
     #[serde(default, skip_serializing_if = "is_none")]
     pub text: Option<String>,
+    /// A `file` card's path in the vault.
     #[serde(default, skip_serializing_if = "is_none")]
     pub file: Option<String>,
+    /// The part of the file shown: `#Heading` or `#^block`.
     #[serde(default, skip_serializing_if = "is_none")]
     pub subpath: Option<String>,
+    /// A `link` card's address.
     #[serde(default, skip_serializing_if = "is_none")]
     pub url: Option<String>,
+    /// A `group`'s name.
     #[serde(default, skip_serializing_if = "is_none")]
     pub label: Option<String>,
     /// A group's picture (a file of the vault), under its cards.
@@ -76,21 +87,31 @@ pub struct Card {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Edge {
+    /// Its id.
     pub id: String,
+    /// The card it leaves.
     pub from_node: String,
+    /// The side it leaves it by ([`SIDES`]); `None`: the nearest.
     #[serde(default, skip_serializing_if = "is_none")]
     pub from_side: Option<String>,
+    /// Its tail: `none` (the default) or `arrow`.
     #[serde(default, skip_serializing_if = "is_none")]
     pub from_end: Option<String>,
+    /// The card it reaches.
     pub to_node: String,
+    /// The side it reaches it by; `None`: the nearest.
     #[serde(default, skip_serializing_if = "is_none")]
     pub to_side: Option<String>,
+    /// Its head: `arrow` (the default) or `none`.
     #[serde(default, skip_serializing_if = "is_none")]
     pub to_end: Option<String>,
+    /// Its colour, as a card's.
     #[serde(default, skip_serializing_if = "is_none")]
     pub color: Option<String>,
+    /// The text on it.
     #[serde(default, skip_serializing_if = "is_none")]
     pub label: Option<String>,
+    /// Keys Pyrite doesn't know, kept.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
 }
@@ -98,10 +119,13 @@ pub struct Edge {
 /// A board: its cards (drawn in order: groups first is the convention) and arrows.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Canvas {
+    /// The cards.
     #[serde(default)]
     pub nodes: Vec<Card>,
+    /// The arrows.
     #[serde(default)]
     pub edges: Vec<Edge>,
+    /// Keys Pyrite doesn't know, kept.
     #[serde(flatten)]
     pub extra: Map<String, Value>,
     /// It held more than [`MAX_ITEMS`] cards or arrows: shown in part, never written back
@@ -142,6 +166,7 @@ pub fn inside(board: &Canvas, ids: &[String]) -> Vec<String> {
 pub const SIDES: [&str; 4] = ["top", "right", "bottom", "left"];
 
 impl Canvas {
+    /// Read a `.canvas`. An empty file is an empty board: other apps make it so.
     pub fn parse(text: &str) -> Result<Canvas, CmdError> {
         if text.trim().is_empty() {
             return Ok(Canvas::default());
@@ -160,6 +185,7 @@ impl Canvas {
         Ok(c)
     }
 
+    /// The board as its file holds it.
     pub fn to_text(&self) -> String {
         // Tabs, like the files other apps write.
         let mut out = Vec::new();
@@ -171,10 +197,12 @@ impl Canvas {
         String::from_utf8(out).unwrap_or_else(|_| "{}".into())
     }
 
+    /// The card `id`.
     pub fn card(&self, id: &str) -> Option<&Card> {
         self.nodes.iter().find(|n| n.id == id)
     }
 
+    /// The card `id`, to change it.
     pub fn card_mut(&mut self, id: &str) -> Option<&mut Card> {
         self.nodes.iter_mut().find(|n| n.id == id)
     }
@@ -234,9 +262,13 @@ pub struct Focus {
 /// A canvas open in a tab: its file, its board, and its undo and redo steps.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CanvasView {
+    /// Its file.
     pub path: PathBuf,
+    /// The board as it is now.
     pub canvas: Canvas,
+    /// The boards before each change, whole: a board is small, and going back can't go wrong.
     pub undo: Vec<Canvas>,
+    /// The boards taken back.
     pub redo: Vec<Canvas>,
     /// Bumped by every change (a window redraws, an id seed).
     pub version: u64,
@@ -253,12 +285,14 @@ pub const CUT: &str =
     "this canvas holds more than 20000 cards or arrows: Pyrite shows the first ones and doesn't change it";
 
 impl CanvasView {
+    /// Open the canvas at `path`.
     pub fn open(access: &FileAccess, path: &Path) -> Result<CanvasView, CmdError> {
         let canon = access.check_read(path)?;
         let text = io::read_text(access, &canon, MAX_BYTES)?;
         Ok(CanvasView { path: canon, canvas: Canvas::parse(&text)?, ..CanvasView::default() })
     }
 
+    /// Write it to its file; refused for a board read in part ([`Canvas::cut`]).
     pub fn save(&self, access: &FileAccess) -> Result<(), CmdError> {
         if self.canvas.cut {
             return Err(CmdError::Disabled(CUT.into()));

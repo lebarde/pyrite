@@ -31,9 +31,13 @@ pub fn bounds_of(board: &Canvas, ids: &[String]) -> Option<Bounds> {
 /// How cards line up on the selection's bounds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Align {
+    /// On the left side.
     Left,
+    /// On the right side.
     Right,
+    /// On the top.
     Top,
+    /// On the bottom.
     Bottom,
     /// Their centres on one vertical line.
     CenterX,

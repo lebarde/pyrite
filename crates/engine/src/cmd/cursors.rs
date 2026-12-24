@@ -21,7 +21,7 @@ fn several_cursors(s: &Session) -> Option<&'static str> {
     if s.tab.others.is_empty() { Some("there is one cursor") } else { None }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("select.addCursor", "Add Cursor", "Edit › Selection", add_cursor)
             .not_in_palette()

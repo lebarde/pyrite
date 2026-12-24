@@ -254,8 +254,6 @@ impl CanvasPane {
     }
 }
 
-/// The board's own menu (nothing selected): a group to jump to, the whole board in view,
-/// snapping, read-only, the picture.
 /// The board's menu (a right click on it, or a long touch): what to add, then the board's
 /// options. `(cx, cy)`: the middle of the view, where what is added goes.
 fn board_menu(

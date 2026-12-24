@@ -47,7 +47,7 @@ const MIN_NAME: usize = 2;
 /// Notes read at once when looking for unlinked mentions (shared out between the cores).
 const MENTION_BATCH: usize = 1024;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.mentions", "Show Mentions", "Links › Navigation", mentions)
             .note("answers {\"linked\": [{\"path\", \"lines\": [{\"block\", \"text\", \"links\": [[start, end]]}]}, then the canvases pointing to it: {\"path\", \"canvas\": true, \"cards\": [id]}], \"unlinked\": [{\"path\", \"lines\": [{\"block\", \"off\", \"len\", \"text\"}]}]}")

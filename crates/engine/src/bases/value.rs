@@ -8,36 +8,44 @@ use std::sync::Arc;
 
 use crate::clock::{self, DateTime, civil_from_days, days_from_civil};
 
+/// A second, in milliseconds.
 pub const MS_SECOND: i64 = 1000;
+/// A minute.
 pub const MS_MINUTE: i64 = 60 * MS_SECOND;
+/// An hour.
 pub const MS_HOUR: i64 = 60 * MS_MINUTE;
+/// A day. Days here are all as long: the times are wall-clock ones, without a zone.
 pub const MS_DAY: i64 = 24 * MS_HOUR;
+/// A week. (A month has no length of its own: see [`Duration`].)
 pub const MS_WEEK: i64 = 7 * MS_DAY;
 
 /// A value.
 #[derive(Clone, Debug)]
 pub enum Value {
+    /// Nothing: a property the note doesn't have.
     Null,
+    /// Yes or no.
     Bool(bool),
+    /// A number.
     Number(f64),
+    /// Text.
     Str(Arc<str>),
     /// Milliseconds since 1970-01-01 00:00 on the wall clock; `time`: it has a time of day
     /// (`2025-01-02T10:00`), not only a day.
-    Date {
-        ms: i64,
-        time: bool,
-    },
+    #[allow(missing_docs)] // Milliseconds of wall-clock time; whether an hour was given.
+    Date { ms: i64, time: bool },
+    /// A length of time.
     Duration(Duration),
+    /// A list; shared, for a value to be copied at no cost, as texts are.
     List(Arc<Vec<Value>>),
     /// An object's keys in their order.
     Object(Arc<Vec<(String, Value)>>),
     /// A link to a note or a file: its target as written, and the text it shows.
-    Link {
-        target: Arc<str>,
-        display: Option<Arc<str>>,
-    },
+    #[allow(missing_docs)]
+    Link { target: Arc<str>, display: Option<Arc<str>> },
     /// A file of the vault, by its vault path.
     File(Arc<str>),
+    /// A pattern.
     Regex(Arc<Regex>),
     /// A picture to show (`image(…)`): a vault path or a URL.
     Image(Arc<str>),
@@ -50,12 +58,16 @@ pub enum Value {
 /// A regular expression literal, `/pattern/flags`.
 #[derive(Debug)]
 pub struct Regex {
+    /// Between the slashes.
     pub source: String,
+    /// After them.
     pub flags: String,
+    /// The same, compiled.
     pub re: regex::Regex,
 }
 
 impl Regex {
+    /// Whether `g` is among the flags: every match, not the first.
     pub fn global(&self) -> bool {
         self.flags.contains('g')
     }
@@ -64,7 +76,10 @@ impl Regex {
 /// A length of time: whole months, then milliseconds.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Duration {
+    /// Months, kept apart because they aren't all as long: a month after 31 January is a matter of
+    /// calendar, not of milliseconds.
     pub months: i64,
+    /// The rest.
     pub ms: i64,
 }
 
@@ -74,14 +89,18 @@ impl Duration {
         self.months.saturating_mul(30 * MS_DAY).saturating_add(self.ms)
     }
 
+    /// The other way in time.
     pub fn negated(self) -> Duration {
         Duration { months: self.months.saturating_neg(), ms: self.ms.saturating_neg() }
     }
 
+    /// One, then the other.
     pub fn plus(self, o: Duration) -> Duration {
         Duration { months: self.months.saturating_add(o.months), ms: self.ms.saturating_add(o.ms) }
     }
 
+    /// `k` times as long. Half a month isn't a number of months: it is then counted in milliseconds,
+    /// a month taken at its average.
     pub fn scale(self, k: f64) -> Duration {
         let months = self.months as f64 * k;
         if months.fract() == 0.0 {
@@ -237,10 +256,12 @@ pub fn system_ms(t: std::time::SystemTime) -> i64 {
     )
 }
 
+/// A text.
 pub fn text(s: impl Into<Arc<str>>) -> Value {
     Value::Str(s.into())
 }
 
+/// A list.
 pub fn list(items: Vec<Value>) -> Value {
     Value::List(Arc::new(items))
 }
@@ -305,6 +326,7 @@ impl Value {
         }
     }
 
+    /// The number it is or reads as; a date's is its milliseconds.
     pub fn as_number(&self) -> Option<f64> {
         match self {
             Value::Number(n) => Some(*n),
@@ -325,6 +347,7 @@ impl Value {
         }
     }
 
+    /// The duration it is or reads as (`"2 weeks"`).
     pub fn as_duration(&self) -> Option<Duration> {
         match self {
             Value::Duration(d) => Some(*d),
@@ -333,6 +356,7 @@ impl Value {
         }
     }
 
+    /// Its text, when it is one.
     pub fn as_str(&self) -> Option<&str> {
         match self {
             Value::Str(s) | Value::Html(s) => Some(s),
@@ -406,6 +430,7 @@ pub fn file_basename(path: &str) -> &str {
     }
 }
 
+/// A number as a cell shows it, and as JavaScript names what isn't one.
 pub fn number_text(n: f64) -> String {
     if n.is_nan() {
         return "NaN".into();
@@ -421,6 +446,7 @@ pub fn number_text(n: f64) -> String {
     t.trim_end_matches('0').trim_end_matches('.').to_string()
 }
 
+/// A date as a cell shows it, with its hour when it has one.
 pub fn date_text(ms: i64, time: bool) -> String {
     let t = civil(ms);
     if time {

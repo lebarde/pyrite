@@ -1,5 +1,6 @@
-//! Dictionaries to download: the one place Pyrite goes on the network, and only when asked, each
-//! time (`spell.download`, whose `acceptNetwork` the window sets after saying what it means).
+//! Dictionaries to download, only when asked, each time (`spell.download`, whose `acceptNetwork` the
+//! window sets after saying what it means). With the pictures from the internet ([`crate::remote`]),
+//! it is all the engine goes on the network for.
 //!
 //! Hunspell, the format, is a library and runs no download service. The files come from
 //! Titus Wormer's collection, UTF-8 throughout, read from GitHub at a fixed commit so that what

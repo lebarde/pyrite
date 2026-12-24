@@ -22,14 +22,18 @@ const GAP: f32 = 3.0;
 /// chosen, the header included.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct TablePicker {
+    /// Its top left; `None`: under the caret.
     pub at: Option<Pos2>,
+    /// Columns chosen.
     pub columns: usize,
+    /// Rows chosen, the header included.
     pub rows: usize,
     /// It was shown in a frame before: the click that opened it is not a click elsewhere.
     shown: bool,
 }
 
 impl TablePicker {
+    /// Open at `at`, on a small table: three by three.
     pub fn new(at: Option<Pos2>) -> Self {
         TablePicker { at, columns: 3, rows: 3, shown: false }
     }

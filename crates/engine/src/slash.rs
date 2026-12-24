@@ -48,8 +48,11 @@ pub const BUILT_IN: [(&str, &str, Option<&str>); 5] = [
 /// A command the vault defines.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Defined {
+    /// What comes after the `/`.
     pub name: String,
+    /// What it is for, shown in the list.
     pub description: String,
+    /// What the assistant is told when it is called.
     pub prompt: String,
     /// The file that defines it, from the vault's root.
     pub from: String,
@@ -78,6 +81,7 @@ pub enum Typed {
 /// A command offered for what is typed.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Offered {
+    /// What comes after the `/`.
     pub name: String,
     /// What it does: a built-in one's label (to translate), a defined one's first line.
     pub description: String,

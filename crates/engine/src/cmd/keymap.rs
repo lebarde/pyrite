@@ -21,7 +21,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("editor.setKeymap", "Keymap", "Settings › Editor", set_keymap)
             .note("Vim's modes, or the editor's own keys; saved with the vault")

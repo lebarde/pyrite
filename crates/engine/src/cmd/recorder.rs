@@ -15,7 +15,7 @@ params! {
 
 const ACTIONS: &[&str] = &["toggle", "start", "stop", "status"];
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("audio.toggleRecording", "Start or Stop Recording", "Audio recorder", toggle)
             .note("records the microphone into the attachments folder (`Recording 20261122153100.wav`); stopped, the recording is embedded at the caret of the open note, else opened")

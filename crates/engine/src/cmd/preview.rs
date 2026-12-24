@@ -52,7 +52,7 @@ pub fn needs_mod(s: &Session, source: &str) -> bool {
     !s.options.preview_without_mod.iter().any(|x| x == source)
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new(
             "link.setPreviewModifier",

@@ -33,6 +33,7 @@ pub struct Film {
     length: f32,
     /// Where it is, in seconds.
     pub t: f32,
+    /// Whether it runs, or waits where it is.
     pub playing: bool,
     /// `timeline.appear` of the dots in order, and how many notes are out by then.
     appear_sorted: Vec<f32>,
@@ -43,18 +44,24 @@ pub struct Film {
 /// much it glows (0 to 1); how much of each line has grown (0 to 1) and whether it grows from
 /// its first end.
 pub struct Frame {
+    /// Where it is; `None` before it is born.
     pub pos: Vec<Option<Vec2>>,
+    /// How big, by dot.
     pub scale: Vec<f32>,
+    /// How much it glows, by dot.
     pub glow: Vec<f32>,
+    /// How much of the line is there, by line, and which way it grows.
     pub links: Vec<(f32, bool)>,
 }
 
 /// What the film's bar asks for.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum FilmAsk {
+    /// Play or pause.
     Toggle,
     /// Go to this point (0 to 1).
     Seek(f32),
+    /// Back to the graph.
     Close,
 }
 
@@ -103,6 +110,7 @@ impl Film {
         self.playing && self.t >= self.length + HOLD
     }
 
+    /// Go to this point (0 to 1).
     pub fn seek(&mut self, at: f32) {
         self.t = at.clamp(0.0, 1.0) * self.length;
     }

@@ -1,7 +1,7 @@
 //! A media tab ([`pyrite_engine::media`]): a picture as big as fits (or zoomed, turned, dragged
 //! around), a PDF's pages one under the other (rasterized by the engine's `hayro` reader, a few
 //! a frame, kept as textures near the pages shown; the bar turns the pages, zooms, turns, finds),
-//! a sound or a video as a card that opens it in the system's program. Thin: every change is a
+//! a sound or a video as a card with what plays it ([`crate::sound`]). Thin: every change is a
 //! `media.*` command; this keeps the textures and the scroll position.
 
 use std::collections::HashMap;
@@ -18,6 +18,7 @@ use serde_json::{Value, json};
 
 use crate::look::{Look, color, paint_box, tint};
 
+/// The media view's node in the style tree.
 pub const MEDIA: Node<'static> = Node::new("media");
 /// Pages rasterized in one frame at most (each takes tens of milliseconds); the rest next frame.
 const RENDERS_PER_FRAME: usize = 2;
@@ -37,6 +38,7 @@ const KEPT_THUMBS: usize = 60;
 
 /// What the tab asks the window to do.
 pub enum MediaAsk {
+    /// Run a command.
     Run(&'static str, Value),
 }
 
@@ -168,6 +170,7 @@ impl MediaPane {
         self.thumbs.len()
     }
 
+    /// Show the active tab's file; what the person asks for comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Vec<MediaAsk> {
         let mut asks = Vec::new();
         self.system_apps = s.system_apps;

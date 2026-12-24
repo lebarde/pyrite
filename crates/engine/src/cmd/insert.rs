@@ -1,4 +1,10 @@
 //! Inserting Markdown constructs at the caret: footnotes, callouts, math blocks, rules.
+//!
+//! Each is written so that Markdown reads what was meant, which is not always at the caret: a rule
+//! keeps a blank line over it, or the text above would become a heading
+//! (`a_rule_never_turns_the_text_above_into_a_heading`); a footnote's text goes to the end of the
+//! note. In a code block all of them would be code, and are refused
+//! (`inserts_that_would_break_a_fence_are_disabled_in_code`).
 
 use pyrite_model::{BlockKind, Document, Pos};
 use pyrite_render::footnote_def;
@@ -19,7 +25,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("format.insertFootnote", "Insert Footnote", "Home › Insert", insert_footnote)
             .note("the next free number at the caret, its definition at the end of the note, the caret in it"),

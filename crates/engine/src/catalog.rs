@@ -365,8 +365,11 @@ pub fn later() -> Vec<(&'static str, &'static str, &'static str, &'static str, &
 /// Coverage of one area of the catalog.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Area {
+    /// Its name.
     pub name: &'static str,
+    /// Features whose command exists.
     pub live: usize,
+    /// Features listed.
     pub total: usize,
     /// `Group › Feature (`id`)` for every feature without a command.
     pub missing: Vec<String>,
@@ -375,12 +378,18 @@ pub struct Area {
 /// Parity summary: per area and overall, with the missing features.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Parity {
+    /// Features whose command exists.
     pub live: usize,
+    /// Features listed.
     pub total: usize,
+    /// The first over the second.
     pub percent: f64,
+    /// The same, by area.
     pub areas: Vec<Area>,
 }
 
+/// How far `reg` covers the catalog. A feature counts when its command is there: what the command is
+/// worth, the tests say.
 pub fn compute(reg: &Registry) -> Parity {
     let mut areas: Vec<Area> = Vec::new();
     let all = entries();

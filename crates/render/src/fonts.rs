@@ -8,19 +8,30 @@
 //! - STIX Two Math 2.13: formulas ([`crate::math::FONT`]).
 //! - Noto Sans Arabic 2.013: Arabic.
 
+/// Liberation Sans, the default of the interface and of the text.
 pub static SANS: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Regular.ttf");
+/// Its bold.
 pub static SANS_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Bold.ttf");
+/// Its italic.
 pub static SANS_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-Italic.ttf");
+/// Its bold italic.
 pub static SANS_BOLD_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LiberationSans-BoldItalic.ttf");
+/// Libertinus Serif, a book's text.
 pub static SERIF: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSerif-Regular.otf");
+/// Its bold.
 pub static SERIF_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSerif-Bold.otf");
+/// Its italic.
 pub static SERIF_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSerif-Italic.otf");
+/// Its bold italic.
 pub static SERIF_BOLD_ITALIC: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSerif-BoldItalic.otf");
 /// Libertinus Sans Bold: a serif page's headings.
 pub static SERIF_HEADING: &[u8] = include_bytes!("../../../assets/fonts/LibertinusSans-Bold.otf");
+/// Liberation Mono, for code.
 pub static MONO: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Regular.ttf");
+/// Its bold.
 pub static MONO_BOLD: &[u8] = include_bytes!("../../../assets/fonts/LiberationMono-Bold.ttf");
 /// Noto Sans Arabic 2.013: the Arabic script (Liberation draws Hebrew, not Arabic), after the
 /// text's own font in every family.
 pub static ARABIC: &[u8] = include_bytes!("../../../assets/fonts/NotoSansArabic-Regular.ttf");
+/// Its bold.
 pub static ARABIC_BOLD: &[u8] = include_bytes!("../../../assets/fonts/NotoSansArabic-Bold.ttf");

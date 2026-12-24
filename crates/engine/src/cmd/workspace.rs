@@ -1,4 +1,11 @@
-//! Workspace and UI layout commands.
+//! What is around the note: tabs, panes, side panels, Focus Mode, the palette's list, the help.
+//! They are commands too, kept in the session rather than in the window, so that an agent can tell
+//! what the person sees, and tests can check it without a window.
+//!
+//! A tab is left through one door, `leave`, which saves its note first: a tab that waits never has
+//! changes its file lacks, so nothing is lost if Pyrite stops, and a file changed meanwhile by
+//! another program can be read again. What only the system can do (minimize, full screen) is left as
+//! a request, which the window takes at its next frame ([`crate::window::Request`]).
 
 use crate::shows::Shows;
 use serde_json::{Value, json};
@@ -93,7 +100,7 @@ fn in_focus_mode(s: &Session) -> Option<&'static str> {
 }
 
 #[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.commandPalette", "Open Command Palette", "View › Command Palette", command_palette)
             .shows(Shows::Palette)

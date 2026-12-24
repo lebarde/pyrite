@@ -23,10 +23,12 @@ pub enum FileAccess {
     #[default]
     Unrestricted,
     /// Agents: only below these roots (canonical); `None` grants nothing.
+    #[allow(missing_docs)]
     Confined { read: Option<PathBuf>, write: Option<PathBuf> },
 }
 
 impl FileAccess {
+    /// Nothing to read, nothing to write: the tests' sessions, which must not touch anyone's files.
     pub fn deny_all() -> Self {
         FileAccess::Confined { read: None, write: None }
     }
@@ -40,10 +42,13 @@ impl FileAccess {
         Ok(FileAccess::Confined { read: read.map(canon).transpose()?, write: write.map(canon).transpose()? })
     }
 
+    /// The real path of `p` if it may be read. Links are followed first: what counts is where the file
+    /// is, not what it is called.
     pub fn check_read(&self, p: &Path) -> Result<PathBuf, CmdError> {
         self.check(p, true)
     }
 
+    /// The real path of `p` if it may be written; the file may not exist yet, its folder must be allowed.
     pub fn check_write(&self, p: &Path) -> Result<PathBuf, CmdError> {
         self.check(p, false)
     }
@@ -86,6 +91,7 @@ pub fn format_of(p: &Path) -> Result<Format, CmdError> {
     Ok(Format::from_extension(ext)?)
 }
 
+/// Read a note. Its size is asked before it is read: a huge file is refused, not loaded.
 pub fn open_path(access: &FileAccess, p: &Path) -> Result<(Document, PathBuf), CmdError> {
     let path = access.check_read(p)?;
     let format = format_of(&path)?;
@@ -102,6 +108,7 @@ pub fn open_path(access: &FileAccess, p: &Path) -> Result<(Document, PathBuf), C
     Ok((doc, path))
 }
 
+/// Write a note, whole, in place of the file ([`atomic_write`]).
 pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Format, PathBuf), CmdError> {
     let path = access.check_write(p)?;
     let format = format_of(&path)?;
@@ -114,7 +121,9 @@ pub fn save_path(access: &FileAccess, p: &Path, doc: &Document) -> Result<(Forma
 /// program changed it since.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct FileStamp {
+    /// When it was written, if the system says.
     pub modified: Option<std::time::SystemTime>,
+    /// Its size: two writes in the same instant of a coarse clock often differ by it.
     pub len: u64,
 }
 
@@ -1017,8 +1026,11 @@ mod tests {
 /// its bytes, and the face to use in a collection (`.ttc`).
 #[derive(Clone, Debug)]
 pub struct SystemFont {
+    /// Its file's name.
     pub name: String,
+    /// The file.
     pub bytes: Vec<u8>,
+    /// The face, in a collection.
     pub index: u32,
 }
 

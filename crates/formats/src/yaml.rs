@@ -18,11 +18,17 @@ pub const MAX_BYTES: usize = 4 * 1024 * 1024;
 /// A YAML value. A map keeps its keys in the order of the file.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Yaml {
+    /// `null`, `~`, or nothing after the key.
     Null,
+    /// `true` or `false`.
     Bool(bool),
+    /// A number. YAML's integers are kept as one: exact up to 2^53, more than a property holds.
     Number(f64),
+    /// Text, its quotes read.
     Str(String),
+    /// A list, written either way.
     List(Vec<Yaml>),
+    /// A map: a list of pairs, not a hash map, for the file to be written back in its own order.
     Map(Vec<(String, Yaml)>),
 }
 
@@ -46,6 +52,7 @@ impl Yaml {
         }
     }
 
+    /// The number, one written between quotes included.
     pub fn as_f64(&self) -> Option<f64> {
         match self {
             Yaml::Number(n) => Some(*n),
@@ -54,6 +61,7 @@ impl Yaml {
         }
     }
 
+    /// The items; none for what isn't a list, so that a wrong file reads as an empty one.
     pub fn as_list(&self) -> &[Yaml] {
         match self {
             Yaml::List(l) => l,
@@ -61,6 +69,7 @@ impl Yaml {
         }
     }
 
+    /// The pairs; none for what isn't a map.
     pub fn as_map(&self) -> &[(String, Yaml)] {
         match self {
             Yaml::Map(m) => m,
@@ -79,6 +88,7 @@ pub fn number_text(n: f64) -> String {
 pub struct YamlError {
     /// From 1.
     pub line: usize,
+    /// What is wrong there.
     pub message: String,
 }
 

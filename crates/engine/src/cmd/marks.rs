@@ -1,4 +1,7 @@
-//! Comments and clearing the inline marks of a selection.
+//! Comments (`%%…%%`) put and taken off, and the marks of a selection cleared.
+//!
+//! What is a mark is asked of the renderer ([`pyrite_render::inline`]), not looked for in the
+//! text: a star that is only a star stays (`clear_formatting_leaves_literal_stars_and_code_blocks`).
 
 use std::ops::Range;
 
@@ -12,7 +15,7 @@ use crate::{CmdResult, CommandSpec, Selection, Session};
 
 const COMMENT: &str = "%%";
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("format.toggleComment", "Toggle Comment", "Home › Font", toggle_comment)
             .at_each_cursor()

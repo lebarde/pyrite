@@ -1,4 +1,18 @@
-//! Link graph and backlink indexing for vault notes.
+//! The index of the vault's links: which note links to which, and with them the tags, the
+//! properties and the headings that the panels, the bases and the suggestions ask of the whole
+//! vault.
+//!
+//! **Why an index.** A note's backlinks are written in the *other* notes: without an index, showing
+//! them would read the whole vault. It is only ever kept in memory and made again when a vault opens
+//! ([`crate::vault::reindex`]): the notes stay the one truth, and there is no file to repair.
+//!
+//! **Why reading is apart from indexing.** What a text holds ([`read_note`]) depends on that text
+//! alone, so notes are read on every core at once. Which note a link names depends on every other
+//! note, so that part ([`LinkGraph::index_read`]) runs on one, in the vault's order: the index is
+//! the same on any computer.
+//!
+//! **What holds.** Whatever changed, one note at a time, the index is the one a new reading of the
+//! vault would give (`incremental_backlinks_match_a_full_rebuild`).
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
@@ -131,6 +145,7 @@ fn keys_of(path: &VaultPath) -> [String; 2] {
 }
 
 impl LinkGraph {
+    /// A graph that knows no note.
     pub fn new() -> Self {
         Self::default()
     }
@@ -391,7 +406,6 @@ impl LinkGraph {
         self.outgoing.get(source).map(Vec::as_slice).unwrap_or_default()
     }
 
-    /// Get all notes carrying a given tag.
     /// Whether the vault holds this note.
     pub fn contains(&self, note: &VaultPath) -> bool {
         self.notes.contains(note)
@@ -412,6 +426,7 @@ impl LinkGraph {
         self.embeds.get(note).map(Vec::as_slice).unwrap_or_default()
     }
 
+    /// The notes that have this tag, sorted.
     pub fn notes_with_tag(&self, tag: &str) -> Vec<VaultPath> {
         self.tags.get(tag).map(|s| s.iter().cloned().collect()).unwrap_or_default()
     }

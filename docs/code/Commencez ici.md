@@ -65,6 +65,7 @@ Ces pages-là sont en anglais.
 
 | Pour comprendre | Lisez |
 |---|---|
+| Pourquoi un fichier est fait ainsi | ses premières lignes : son rôle, ses raisons, et les tests qui gardent ce qu'il promet (`cargo xtask docs` vérifie qu'ils existent) |
 | Pourquoi le code est découpé ainsi | [architecture.md](https://github.com/lebarde/pyrite/blob/main/docs/architecture.md), puis la première page de chaque crate (`cargo doc --no-deps --open`) |
 | Les règles pour travailler ici | [AGENTS.md](https://github.com/lebarde/pyrite/blob/main/AGENTS.md) |
 | Ce qui est mesuré | [performance.md](https://github.com/lebarde/pyrite/blob/main/docs/performance.md) |

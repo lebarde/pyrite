@@ -1,6 +1,6 @@
 //! A base in its tab (`bases.*`): a toolbar (the views, the count and its limit, sort, filter,
-//! properties, group, search, a new item), then the view shown as a table, cards, a list or a
-//! board of columns. In the table a click selects a cell (Shift+click: a range), the arrows
+//! properties, group, search, a new item), then the view shown as a table, cards, a list, a
+//! board of columns or a map ([`crate::map`]). In the table a click selects a cell (Shift+click: a range), the arrows
 //! move (the keys are `bases.select`'s), a double click or Enter edits it, a checkbox toggles
 //! at once; a column's heading opens its menu (sort, group, summary, rename, hide, move), its
 //! right edge resizes it. On the board a card dragged to another column takes that column's
@@ -26,6 +26,7 @@ use crate::look::{Look, color, paint_box, tint};
 mod dialogs;
 use dialogs::{Dialog, FilterDialog, FormulaDialog, Prompt, PromptDialog, Then};
 
+/// The base's node in the style tree.
 pub const BASE: Node<'static> = Node::new("base");
 
 /// A column's width when the base sets none.
@@ -50,6 +51,7 @@ const PICTURE_SIDE: u32 = 640;
 /// What the base view asks the app to do.
 #[derive(Clone, Debug, PartialEq)]
 pub enum BaseAsk {
+    /// Run a command.
     Run(&'static str, Value),
     /// Open a file of the vault (`true`: in a new tab).
     Open(String, bool),

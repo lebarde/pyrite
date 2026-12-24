@@ -44,6 +44,7 @@ const QUESTION_HEIGHT: f32 = 180.0;
 /// Reaches a model; it asks the window for a frame each time something comes.
 pub type Connect = Box<dyn Fn(&Model, &egui::Context) -> Box<dyn Agent>>;
 
+/// The chat's pane: the conversation shown, and the message being written.
 #[derive(Default)]
 pub struct ChatPane {
     /// The conversation, with the model and the vault it is about.
@@ -233,6 +234,7 @@ impl ChatPane {
         if self.draft.contains('\n') { String::new() } else { std::mem::take(&mut self.draft) }
     }
 
+    /// What the person is writing.
     #[cfg(test)]
     pub fn draft(&self) -> &str {
         &self.draft
@@ -262,6 +264,7 @@ impl ChatPane {
         self.talk.as_ref().map_or(&[], |t| t.assistant.records())
     }
 
+    /// Show it; what the person asks of the rest of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
         if modes(ui, look, Mode::Chat).is_some() {
             self.asked = Some(ChatAsk::Commands);

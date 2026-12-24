@@ -70,7 +70,7 @@ fn need_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_none() { Some("no vault is open") } else { None }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let place = "View › Graph";
     vec![
         CommandSpec::new("graph.setForces", "Set Graph Forces", place, set_forces)

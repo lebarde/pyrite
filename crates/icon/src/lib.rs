@@ -4,8 +4,6 @@
 //! ICO and ICNS are containers: each holds the icon at several sizes, here as PNG images (ICO
 //! takes them since Windows Vista, ICNS since Mac OS X 10.7).
 
-#![warn(missing_docs)]
-
 mod raster;
 
 pub use raster::{MAX_SIZE, adaptive_foreground, rgba};

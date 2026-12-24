@@ -45,6 +45,7 @@ pub type Wake = Arc<dyn Fn() + Send + Sync>;
 pub const MAX_SCROLLBACK: usize = 100_000;
 /// The largest view, in cells: a window's size is input like any other.
 pub const MAX_COLS: u16 = 1000;
+/// The most lines of a view, as [`MAX_COLS`].
 pub const MAX_LINES: u16 = 500;
 /// The smallest view: the emulation needs a cell to stand on.
 const MIN_CELLS: u16 = 2;
@@ -52,9 +53,13 @@ const MIN_CELLS: u16 = 2;
 /// The view's size, in cells, and a cell's in pixels (programs that draw pictures ask for it).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Size {
+    /// Cells across.
     pub cols: u16,
+    /// Cells down.
     pub lines: u16,
+    /// A cell's width, in pixels.
     pub cell_width: u16,
+    /// A cell's height, in pixels.
     pub cell_height: u16,
 }
 
@@ -101,16 +106,21 @@ impl Dimensions for Size {
 /// The cursor a program gets until it asks for another.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CursorChoice {
+    /// Its shape.
     pub shape: CursorKind,
+    /// Whether it blinks.
     pub blinking: bool,
 }
 
 /// The cursor's shapes a user may choose.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum CursorKind {
+    /// Fills the cell.
     #[default]
     Block,
+    /// A bar before the character, as in the editor.
     Bar,
+    /// A line under the character.
     Underline,
 }
 
@@ -119,6 +129,7 @@ pub enum CursorKind {
 pub struct Options {
     /// The program; `None`: the system's own shell ([`shell::default_program`]).
     pub program: Option<String>,
+    /// What the program is started with.
     pub args: Vec<String>,
     /// The folder it starts in (the program's own, `$HOME` for a shell, when `None`).
     pub cwd: Option<PathBuf>,
@@ -126,6 +137,7 @@ pub struct Options {
     pub env: Vec<(String, String)>,
     /// Lines kept above the view (at most [`MAX_SCROLLBACK`]).
     pub scrollback: usize,
+    /// The cursor until the program asks for another.
     pub cursor: CursorChoice,
 }
 
@@ -526,6 +538,7 @@ impl Terminal {
         }
     }
 
+    /// Select nothing.
     pub fn clear_selection(&self) {
         self.term.lock().selection = None;
     }

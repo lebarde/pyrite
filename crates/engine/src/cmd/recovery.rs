@@ -47,7 +47,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("recovery.list", "Open Local History", "File › Recovery", list)
             .shows(Shows::History)

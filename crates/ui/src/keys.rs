@@ -1,5 +1,12 @@
 //! The keyboard: keys become commands through the registry's shortcuts (`Mod+B`), typed text
 //! becomes `text.insert`; Up, Down, Page Up and Page Down move by the editor's visual rows.
+//!
+//! One key means many things, and who is asked first is the whole of this file. From the nearest to
+//! the farthest: a keymap (Vim), the suggestions while they show, the tab's own view (a base, a
+//! board, the graph), the keys a view gives its commands, the note as it is laid out (a table's
+//! cells, the rows on screen), and last the shortcuts anyone can change. Each answers whether the
+//! key was its own; the first yes ends it. What is open over the note takes them all
+//! (`a_window_over_the_note_keeps_the_keys_from_it`).
 
 use egui::{Key, Modifiers};
 use pyrite_engine::keymap::{Keymap, Mode as KeyMode};

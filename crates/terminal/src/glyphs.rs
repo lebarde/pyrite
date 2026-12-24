@@ -16,10 +16,12 @@
 #[derive(Clone, Debug, PartialEq)]
 pub enum Mark {
     /// A filled rectangle; `alpha` of the ink (255: solid; less for the shades ░ ▒ ▓).
+    #[allow(missing_docs)]
     Rect { min: [f32; 2], max: [f32; 2], alpha: u8 },
     /// A filled convex polygon.
     Polygon(Vec<[f32; 2]>),
     /// A line through the points, `width` thick (a curve is many short steps).
+    #[allow(missing_docs)]
     Line { points: Vec<[f32; 2]>, width: f32 },
 }
 

@@ -27,9 +27,13 @@ const TICK: f64 = 0.25;
 pub trait Player {
     /// Play `file` from `from` seconds (in place of what played).
     fn play(&mut self, file: &Path, from: f64) -> Result<(), String>;
+    /// Stop where it is.
     fn pause(&mut self);
+    /// Go on from there.
     fn resume(&mut self);
+    /// Go to `at` seconds.
     fn seek(&mut self, at: f64) -> Result<(), String>;
+    /// Stop, and let the file go.
     fn stop(&mut self);
     /// What it hears now.
     fn heard(&mut self) -> Heard;
@@ -67,8 +71,11 @@ pub fn command(file: &Path) -> &'static str {
 /// the frame's painters (the texture lives in the [`App`]).
 #[derive(Clone)]
 pub struct Picture {
+    /// The video's file.
     pub file: PathBuf,
+    /// Its picture now, given to the graphics card.
     pub texture: egui::TextureId,
+    /// The picture's size, in pixels.
     pub size: egui::Vec2,
 }
 
@@ -129,11 +136,13 @@ pub fn click_video(bar: &Bar, r: Rect, sound: &Sound, p: Pos2, relative: &str) -
 pub struct Bar {
     /// The sound file (as the engine names it: checked, absolute).
     pub file: PathBuf,
+    /// The bar's style (`figure.audio`).
     pub style: Arc<ComputedStyle>,
     font: egui::FontId,
 }
 
 impl Bar {
+    /// The bar of `file`, ready to place.
     pub fn new(look: &mut Look, file: PathBuf) -> Bar {
         let style = look.style(&[crate::editor::EDITOR, Node::with("figure", &["audio"])]);
         let font = look.font(&style);
@@ -159,6 +168,7 @@ impl Bar {
         (button, time, track)
     }
 
+    /// Paint it in `r`: the button, the time and how far `sound` is, if this file is the one playing.
     pub fn paint(&self, painter: &egui::Painter, r: Rect, sound: &Sound) {
         let st = &self.style;
         crate::look::paint_box(painter, r, st);

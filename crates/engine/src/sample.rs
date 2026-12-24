@@ -3,6 +3,8 @@
 
 use pyrite_model::Document;
 
+/// A note with a little of everything, the one every command's example runs on: in the tests, and with
+/// `--sample`.
 pub fn sample_document() -> Document {
     let text = "# The Pyrite Handbook\n\
                 Pyrite is built one command at a time.\n\
@@ -47,6 +49,7 @@ pub const SANDBOX: &[(&str, &str)] = &[
 
 /// The folder of a phone app's own vault, and its first note.
 pub const FIRST_VAULT: &str = "Pyrite";
+/// Its first note.
 pub const FIRST_NOTE: &str = "Welcome.md";
 
 impl crate::Session {

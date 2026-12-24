@@ -16,6 +16,7 @@ use crate::Session;
 #[serde(rename_all = "camelCase", tag = "do")]
 pub enum Request {
     /// Record into this file (a new one, checked writable).
+    #[allow(missing_docs)]
     Start { file: PathBuf },
     /// Stop and finish the file.
     Stop,
@@ -34,6 +35,7 @@ pub struct Captured {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Recorder {
+    /// Whether it records.
     pub recording: bool,
     /// The file being recorded, or the last one.
     pub file: Option<PathBuf>,

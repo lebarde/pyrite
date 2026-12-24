@@ -233,7 +233,6 @@ pub(super) fn paint_selection(
     }
 }
 
-/// A to-do checkbox, drawn over its placeholder: a rounded square, a check when done.
 /// A task's box on screen: in its placeholder, centred on the text (see [`text_middle`]).
 pub(super) fn checkbox_rect(line: &Line, b: &Checkbox) -> Rect {
     let r0 = line.galley().pos_from_cursor(CCursor::new(b.shown.start));
@@ -340,6 +339,7 @@ const X_MIDDLE: f32 = 0.27;
 /// A bullet's radius, in ems.
 const BULLET_RADIUS: f32 = 0.16;
 
+/// A to-do checkbox, drawn over its placeholder: a rounded square, a check when done.
 pub(super) fn paint_checkbox(painter: &egui::Painter, line: &Line, b: &Checkbox) {
     let rect = checkbox_rect(line, b);
     let size = rect.width();

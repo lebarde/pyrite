@@ -26,7 +26,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("tools.convertFormats", "Convert Older Formats", "Tools › Notes", convert)
             .note("rewrites every note of the vault; code stays as it is; each note changed keeps its former text in its File Recovery history")

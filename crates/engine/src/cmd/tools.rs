@@ -59,7 +59,7 @@ params! {
 /// Steps a macro may contain.
 const MAX_MACRO_STEPS: usize = 10_000;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("tools.agentControl", "Inspect Agent Control", "Tools › Agent", agent_control)
             .shows(Shows::Agents)

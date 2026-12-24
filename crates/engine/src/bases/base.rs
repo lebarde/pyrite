@@ -48,6 +48,7 @@ impl Filter {
         }
     }
 
+    /// As the file writes it.
     pub fn to_yaml(&self) -> Yaml {
         let group =
             |k: &str, l: &[Filter]| Yaml::Map(vec![(k.into(), Yaml::List(l.iter().map(Filter::to_yaml).collect()))]);
@@ -81,6 +82,7 @@ impl Filter {
         }
     }
 
+    /// As a command answers it.
     pub fn to_json(&self) -> serde_json::Value {
         use serde_json::json;
         match self {
@@ -103,7 +105,9 @@ impl Filter {
 /// An order on a property.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SortBy {
+    /// The property's key.
     pub property: String,
+    /// From the greatest to the least.
     pub desc: bool,
 }
 
@@ -125,17 +129,23 @@ impl SortBy {
 /// A view's layout.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Layout {
+    /// A row per file, a column per property.
     Table,
+    /// A card per file, with its picture.
     Cards,
+    /// A line per file.
     List,
+    /// A column per value of the grouping property, cards in it.
     Kanban,
     /// The notes with coordinates, on a map of the world.
     Map,
 }
 
 impl Layout {
+    /// Every layout.
     pub const ALL: [Layout; 5] = [Layout::Table, Layout::Cards, Layout::List, Layout::Kanban, Layout::Map];
 
+    /// Its name in the file ([`View::kind`]).
     pub fn name(self) -> &'static str {
         match self {
             Layout::Table => "table",
@@ -146,6 +156,7 @@ impl Layout {
         }
     }
 
+    /// The layout [`Self::name`] names.
     pub fn from_name(n: &str) -> Option<Layout> {
         Layout::ALL.into_iter().find(|l| l.name() == n)
     }
@@ -178,12 +189,17 @@ fn place_of_yaml(y: &Yaml) -> Option<(f64, f64)> {
 pub struct View {
     /// `table`, `cards`, `list`, `kanban`, or another program's type (shown as a table).
     pub kind: String,
+    /// Its name, which the person gave.
     pub name: String,
+    /// The most files it shows.
     pub limit: Option<usize>,
+    /// The files it keeps, among those the base keeps.
     pub filters: Option<Filter>,
     /// The properties shown, in order.
     pub order: Vec<String>,
+    /// How the files are sorted: by the first, then the second among equals…
     pub sort: Vec<SortBy>,
+    /// The property that makes the groups.
     pub group_by: Option<SortBy>,
     /// The groups shown, in this order; `None`: all.
     pub group_order: Option<Vec<String>>,
@@ -193,9 +209,11 @@ pub struct View {
     pub column_size: Vec<(String, f64)>,
     /// The cards' picture property.
     pub image: Option<String>,
+    /// A card's width.
     pub card_size: Option<f64>,
     /// `cover` or `contain`.
     pub image_fit: Option<String>,
+    /// A card picture's height for a width of 1.
     pub image_aspect_ratio: Option<f64>,
     /// `short`, `medium`, `tall`, `extra-tall`.
     pub row_height: Option<String>,
@@ -211,6 +229,7 @@ pub struct View {
 }
 
 impl View {
+    /// A view that shows everything.
     pub fn new(layout: Layout, name: &str) -> View {
         View {
             kind: layout.name().into(),
@@ -347,6 +366,7 @@ impl View {
         self.column_size.iter().find(|(k, _)| k == key).map(|(_, w)| *w)
     }
 
+    /// The summary chosen under the column `key`.
     pub fn summary(&self, key: &str) -> Option<&str> {
         self.summaries.iter().find(|(k, _)| k == key).map(|(_, s)| s.as_str())
     }
@@ -408,7 +428,10 @@ fn merged_views(new: &[Yaml], was: &[Yaml], read: &[Yaml]) -> Vec<Yaml> {
 /// A whole `.base` file.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Base {
+    /// The files every view keeps.
     pub filters: Option<Filter>,
+    /// Name → formula. In the file's order, as all the lists here: someone's file is written back as
+    /// they laid it out.
     pub formulas: Vec<(String, String)>,
     /// Property → display name.
     pub display_names: Vec<(String, String)>,
@@ -416,7 +439,9 @@ pub struct Base {
     pub property_extra: Vec<(String, Vec<(String, Yaml)>)>,
     /// Custom summaries: name → formula over `values`.
     pub summaries: Vec<(String, String)>,
+    /// Its views; the first is shown when it opens.
     pub views: Vec<View>,
+    /// Keys Pyrite doesn't read, kept.
     pub extra: Vec<(String, Yaml)>,
     /// The file as read, which writing it back keeps where nothing changed.
     pub source: Source,
@@ -560,6 +585,7 @@ impl Base {
         name.and_then(|n| self.views.iter().position(|v| v.name == n)).unwrap_or(0)
     }
 
+    /// The name chosen for a property, with or without `note.` before it.
     pub fn display_name(&self, key: &str) -> Option<&str> {
         let short = key.strip_prefix("note.").unwrap_or(key);
         self.display_names
@@ -568,6 +594,7 @@ impl Base {
             .map(|(_, n)| n.as_str())
     }
 
+    /// The formula of this name.
     pub fn formula(&self, name: &str) -> Option<&str> {
         self.formulas.iter().find(|(k, _)| k == name).map(|(_, f)| f.as_str())
     }
@@ -596,6 +623,7 @@ pub enum Prop {
 }
 
 impl Prop {
+    /// What a key of the file names: `file.…`, `formula.…`, or a note's property.
     pub fn of(key: &str) -> Prop {
         if let Some(f) = key.strip_prefix("file.") {
             Prop::File(f.into())

@@ -12,6 +12,7 @@ pub const MAX_REGISTER: usize = pyrite_model::MAX_DOC_BYTES;
 /// What a register holds.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Register {
+    /// What was yanked or deleted.
     pub text: String,
     /// Whole lines (`yy`, `dd`): put back above or below the caret's line.
     pub lines: bool,

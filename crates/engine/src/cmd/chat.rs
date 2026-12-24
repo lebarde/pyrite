@@ -16,6 +16,7 @@ const MAX_NAME: usize = 1_000;
 const MAX_CONNECTOR: usize = 60;
 /// The settings' ids of the connectors and the models.
 pub const CONNECTORS: &str = "connectors";
+/// The models', beside [`CONNECTORS`].
 pub const MODELS: &str = "models";
 
 params! {
@@ -109,7 +110,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("chat.send", "Send a Message", "Agents", send)
             .note("to the window's assistant, which reads the vault's notes to answer, and sends what it reads to the model's server; a message that starts with /name runs that command (`chat.commands`)")

@@ -21,10 +21,12 @@ pub struct Path {
 }
 
 impl Path {
+    /// Begin a contour here.
     pub fn move_to(&mut self, x: f32, y: f32) {
         self.contours.push(vec![(x, y)]);
     }
 
+    /// A straight line to here.
     pub fn line_to(&mut self, x: f32, y: f32) {
         match self.contours.last_mut() {
             Some(c) => c.push((x, y)),
@@ -48,6 +50,7 @@ impl Path {
         ((hull / 3.0).ceil() as usize).clamp(1, 64)
     }
 
+    /// A curve with one control point (TrueType's), as short lines.
     pub fn quad_to(&mut self, x1: f32, y1: f32, x: f32, y: f32) {
         let p0 = self.last();
         let n = Path::steps(&[p0, (x1, y1), (x, y)]);
@@ -58,6 +61,7 @@ impl Path {
         }
     }
 
+    /// A curve with two (OpenType's, PDF's), as short lines.
     pub fn cubic_to(&mut self, c1: (f32, f32), c2: (f32, f32), to: (f32, f32)) {
         let p0 = self.last();
         let n = Path::steps(&[p0, c1, c2, to]);
@@ -133,7 +137,9 @@ pub type Clip = (f32, f32, f32, f32);
 
 /// Opaque pixels, row after row.
 pub struct Pixmap {
+    /// In pixels.
     pub width: u32,
+    /// In pixels.
     pub height: u32,
     data: Vec<u8>,
 }
@@ -344,6 +350,7 @@ impl OutlineBuilder for Outline<'_> {
 }
 
 impl Font {
+    /// Read a font's file; `None` when it isn't one.
     pub fn new(data: &'static [u8]) -> Option<Font> {
         Face::parse(data, 0).ok().map(|face| Font { face, data, arabic: None })
     }

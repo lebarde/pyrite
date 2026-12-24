@@ -37,7 +37,9 @@ fn dir_of(s: &Session, file: &Path) -> Option<PathBuf> {
 /// One snapshot: its id (when it was taken, Unix milliseconds) and size.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Snapshot {
+    /// When it was taken.
     pub id: u64,
+    /// Its bytes.
     pub size: u64,
 }
 

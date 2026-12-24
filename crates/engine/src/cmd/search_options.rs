@@ -51,7 +51,7 @@ params! {
 /// Most notes `search.copyResults` copies.
 const MAX_COPIED: usize = 1_000;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let loc = "Search › Options";
     vec![
         CommandSpec::new("search.setSort", "Change Sort Order", loc, set_sort)

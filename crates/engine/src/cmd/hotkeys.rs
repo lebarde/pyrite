@@ -40,7 +40,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("hotkeys.list", "List Hotkeys", "Settings › Hotkeys", list).keeps_document(),
         CommandSpec::new("hotkeys.set", "Set Hotkey", "Settings › Hotkeys", set)

@@ -183,7 +183,7 @@ macro_rules! place_of {
     };
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.new", "New Canvas", "Canvas", new_canvas)
             .note("an empty .canvas file, opened")

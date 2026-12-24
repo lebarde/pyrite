@@ -47,13 +47,16 @@ impl fmt::Debug for Key {
 /// How to reach a connector.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Server {
+    /// Where it answers, as an OpenAI server does (`http://127.0.0.1:4000/v1`).
     pub address: String,
+    /// The key it asks for, if any.
     pub key: Option<Key>,
 }
 
 /// A model, and how to reach it.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Model {
+    /// Who runs it.
     pub server: Server,
     /// Its name there.
     pub name: String,
@@ -62,7 +65,9 @@ pub struct Model {
 /// A connector, as the settings show it.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ConnectorRow {
+    /// The name the person gave it.
     pub name: String,
+    /// Its address.
     pub address: String,
     /// It has a key (which is never shown).
     pub key: bool,
@@ -73,7 +78,9 @@ pub struct ConnectorRow {
 pub struct ModelRow {
     /// `connector/name`, as the commands want it.
     pub model: String,
+    /// Its connector.
     pub connector: String,
+    /// Its name there.
     pub name: String,
     /// The chat talks with it.
     pub current: bool,
@@ -121,6 +128,7 @@ crate::choice! {
 pub struct Question {
     /// The call's, for `chat.answer`.
     pub id: String,
+    /// What it wants to use.
     pub tool: String,
     /// The note it would change, if it names one.
     pub path: Option<String>,
@@ -149,11 +157,11 @@ struct Connector {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Request {
     /// Say this; `typed`: the command typed for it, which is what the conversation shows.
-    Send {
-        text: String,
-        typed: Option<String>,
-    },
+    #[allow(missing_docs)]
+    Send { text: String, typed: Option<String> },
+    /// Stop answering.
     Stop,
+    /// Begin a new conversation.
     New,
     /// The answer to the question of this call, or to the first one.
     Answer(Option<String>, Answer),
@@ -163,6 +171,8 @@ pub enum Request {
     Resume(String),
 }
 
+/// What the engine knows of the chat. The conversation itself is the window's (`pyrite_harness` holds it):
+/// here is only what the commands need, and what they ask.
 #[derive(Clone, Debug, Default)]
 pub struct Chat {
     /// The window has an assistant (it says so).
@@ -277,7 +287,9 @@ const MAX_TITLE: usize = 120;
 pub struct Kept {
     /// When it began, as its file is named: `2026-12-21_10-30-12`.
     pub id: String,
+    /// What the person said first.
     pub title: String,
+    /// When it began, for a person to read.
     pub began: String,
 }
 

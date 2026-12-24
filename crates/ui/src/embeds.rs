@@ -33,6 +33,7 @@ const PDF_WIDTH: f32 = 700.0;
 /// What an embed shows, sized for the line's width.
 #[derive(Clone)]
 pub enum Shown {
+    /// A picture, at this size.
     Image(egui::TextureId, Vec2),
     /// A note's text, laid out, in its frame's style.
     Note(Arc<Galley>, Arc<ComputedStyle>),
@@ -278,6 +279,7 @@ impl Embeds {
 }
 
 impl Embeds {
+    /// Pictures from the internet asked for so far.
     #[cfg(test)]
     pub fn fetched(&self) -> usize {
         self.remote.len()

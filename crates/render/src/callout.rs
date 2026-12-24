@@ -13,7 +13,9 @@ use serde::Serialize;
 /// written. Aliases share their main type's class (Obsidian's list).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 pub struct CalloutType {
+    /// The class it styles with (`callout-warning`), its aliases' too.
     pub class: &'static str,
+    /// Its title when none is written.
     pub title: &'static str,
 }
 
@@ -122,7 +124,9 @@ pub fn header(text: &str) -> Option<Header> {
 /// One callout of a note: its lines (blocks) and its type.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Callout {
+    /// Its lines, the title's first.
     pub blocks: Range<usize>,
+    /// Its type; styled as `note` when Pyrite doesn't know the name.
     pub kind: CalloutType,
     /// `Some('-')`: folded when rendered.
     pub fold: Option<char>,

@@ -16,8 +16,11 @@ pub const MAX_PANES: usize = 16;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Pane {
+    /// Its id, while the window lives.
     pub id: u64,
+    /// Its tabs' ids. The tabs themselves are the session's: a pane only says where they show.
     pub tabs: Vec<u64>,
+    /// The one it shows.
     pub shown: u64,
     /// Its tabs show as strips on either side of the one it shows, instead of a tab bar.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -34,6 +37,7 @@ pub struct Side {
 }
 
 /// The panes as `workspace.json` keeps them: the tabs by their place in its list.
+#[allow(missing_docs)] // The same fields as [`PaneNode`]'s, where they are told.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum SavedPanes {
@@ -60,7 +64,10 @@ const MAX_SAVED_DEPTH: usize = MAX_PANES;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind")]
 pub enum PaneNode {
+    /// One pane.
     Pane(Pane),
+    /// Several, along a line.
+    #[allow(missing_docs)]
     Split {
         vertical: bool,
         children: Vec<PaneNode>,
@@ -76,7 +83,9 @@ pub const MIN_SHARE: u32 = 50;
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Layout {
+    /// The first cut, or the only pane.
     pub root: PaneNode,
+    /// The pane with the keyboard.
     pub focus: u64,
     #[serde(skip)]
     next_pane: u64,
@@ -264,13 +273,18 @@ impl PaneNode {
 /// Where a pane is in the note area, the whole area being `0..1` across and down.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Place {
+    /// From 0 to 1.
     pub left: f32,
+    /// From 0 to 1.
     pub top: f32,
+    /// From 0 to 1.
     pub right: f32,
+    /// From 0 to 1.
     pub bottom: f32,
 }
 
 /// A way to look from a pane.
+#[allow(missing_docs)] // The names say it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Toward {
     Left,
@@ -394,6 +408,7 @@ impl Layout {
         out
     }
 
+    /// How many panes.
     pub fn pane_count(&self) -> usize {
         self.panes().len()
     }
@@ -408,6 +423,7 @@ impl Layout {
         self.panes().into_iter().find(|p| p.tabs.contains(&tab))
     }
 
+    /// The pane with the keyboard.
     pub fn focused(&self) -> Option<&Pane> {
         self.panes().into_iter().find(|p| p.id == self.focus)
     }

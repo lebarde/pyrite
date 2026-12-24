@@ -38,6 +38,7 @@ pub struct Column {
     pub key: String,
     /// Its display name, else a name made from its key.
     pub label: String,
+    /// What it shows.
     pub prop: Prop,
 }
 
@@ -54,6 +55,7 @@ pub type Cell = Result<Value, String>;
 /// A file the view shows.
 #[derive(Clone, Debug)]
 pub struct Row {
+    /// The file.
     pub path: Arc<str>,
     /// One per column.
     pub cells: Vec<Cell>,
@@ -70,6 +72,7 @@ pub struct Group {
     pub key: Value,
     /// Its text (empty for none).
     pub label: String,
+    /// Its files.
     pub rows: Vec<Row>,
     /// One per column: the summary's value, if the column has one.
     pub summaries: Vec<Option<Cell>>,
@@ -85,10 +88,13 @@ impl Group {
 /// A view's results.
 #[derive(Clone, Debug)]
 pub struct Results {
+    /// Which of the base's views, from 0.
     pub view: usize,
+    /// The columns, in order.
     pub columns: Vec<Column>,
     /// One group (with an empty label) when the view isn't grouped.
     pub groups: Vec<Group>,
+    /// Whether the view is grouped.
     pub grouped: bool,
     /// Files the filters kept (before the limit).
     pub total: usize,
@@ -99,10 +105,12 @@ pub struct Results {
 }
 
 impl Results {
+    /// The files shown, group after group.
     pub fn rows(&self) -> impl Iterator<Item = &Row> {
         self.groups.iter().flat_map(|g| g.rows.iter())
     }
 
+    /// How many files are shown.
     pub fn shown(&self) -> usize {
         self.groups.iter().map(|g| g.rows.len()).sum()
     }

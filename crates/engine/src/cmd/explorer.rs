@@ -119,7 +119,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("files.expandAll", "Expand All", "File › Explorer", expand_all).keeps_document(),
         CommandSpec::new("files.collapseAll", "Collapse All", "File › Explorer", collapse_all).keeps_document(),

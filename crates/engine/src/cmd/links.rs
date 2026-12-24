@@ -1,4 +1,13 @@
-//! Wikilink and backlink commands.
+//! Links: written, offered while one is typed, followed, listed.
+//!
+//! Each question about a link is asked of whoever knows. What is a link at the caret: the renderer
+//! (`link_at`), so what looks like one is what a click follows. Which note a target names:
+//! [`crate::graph`]. How a new one is written: the settings (`link_text`), whichever command
+//! writes it (`the_new_link_format_names_the_note_as_chosen`).
+//!
+//! Following a link to a note that isn't there makes it, as in Obsidian
+//! (`following_an_unresolved_link_creates_the_note`). An address on the web is only answered: the
+//! engine starts no program, whoever called opens it.
 
 use crate::shows::Shows;
 use pyrite_formats::format_wikilink;
@@ -87,7 +96,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.insertWikilink", "Insert Wikilink", "Links › Creation", insert_wikilink)
             .key("Mod+K")
@@ -454,7 +463,9 @@ pub(crate) fn link_at(s: &Session, at: Pos) -> Option<(String, bool)> {
 pub struct LinkHere {
     /// Its target as written (`Note#Heading`, `https://…`), and where that is in its line.
     pub written: String,
+    /// Its line.
     pub block: usize,
+    /// Its bytes in it.
     pub at: std::ops::Range<usize>,
     /// It leads to the web.
     pub external: bool,
@@ -535,10 +546,6 @@ pub fn link_in(
     Some((heading.map_or_else(|| target.clone(), |h| format!("{target}#{}", pyrite_formats::percent_decode(h))), false))
 }
 
-/// Follow a link: the `target` given, else the link at `at`, else the link under the caret.
-/// An internal target is resolved in the vault like Obsidian (exact path, then the shortest
-/// path with that note name), without `#heading` or `^block`; an external one is returned
-/// as `{"external": url}` for the caller to open (the engine never launches programs).
 /// The link a command follows: `target`, else the link at `at` or the caret; whether it is a
 /// web address.
 pub(crate) fn link_target(s: &Session, target: Option<String>, at: Option<Pos>) -> Result<(String, bool), CmdError> {
@@ -563,6 +570,10 @@ fn from_the_open_note(s: &Session, target: String) -> String {
     if s.graph.resolve(&named).is_some() { format!("{named}{rest}") } else { target }
 }
 
+/// Follow a link: the `target` given, else the link at `at`, else the link under the caret.
+/// An internal target is resolved in the vault like Obsidian (exact path, then the shortest
+/// path with that note name), without `#heading` or `^block`; an external one is returned
+/// as `{"external": url}` for the caller to open (the engine never launches programs).
 fn follow_link(s: &mut Session, v: Follow) -> CmdResult {
     let (target, external) = link_target(s, v.target, v.at)?;
     if external {

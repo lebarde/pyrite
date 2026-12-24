@@ -45,7 +45,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("diagram.insert", "Insert Diagram", "Editor", insert)
             .note("a small example of the type, after the caret's line (or the code block it is in), the caret in it")

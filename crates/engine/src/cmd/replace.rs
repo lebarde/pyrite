@@ -39,7 +39,7 @@ fn needs_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_none() { Some("no vault is open") } else { None }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("search.previewReplace", "Preview Replace in Vault", "Search › Vault", preview)
             .example(r#"{"query": "colour"}"#)

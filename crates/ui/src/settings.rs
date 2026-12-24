@@ -13,6 +13,7 @@ use crate::at;
 /// The settings window's state while it is open.
 #[derive(Default)]
 pub struct Dialog {
+    /// The section shown, by its place in the list.
     pub section: usize,
     /// A number being dragged: its setting and value (the command runs when the drag ends).
     dragging: Option<(String, f64)>,

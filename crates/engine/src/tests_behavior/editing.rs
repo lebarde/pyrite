@@ -791,7 +791,6 @@ fn properties_are_renamed_and_edited_as_yaml() {
     assert_eq!(std::fs::read_to_string(root.join("A.md")).unwrap(), "---\nz: [p, q]\n# kept\n---\nbody\n");
 }
 
-/// The vault knows every property name, and a note's `tags` count as tags.
 /// Found by the fuzzer (2026-12-22): a name that ends in a space YAML keeps, the no-break one a
 /// French keyboard puts before a colon, was read as the property without it.
 #[test]
@@ -809,6 +808,7 @@ fn a_property_is_the_one_of_exactly_that_name() {
     assert_eq!(source(&s), "status: d\nstate: c", "white space typed around a name is nothing");
 }
 
+/// The vault knows every property name, and a note's `tags` count as tags.
 #[test]
 fn the_index_knows_properties_and_their_tags() {
     let (mut s, root) = typed_vault("index-props", "status: draft\ntags: [alpha, \"#beta\"]");

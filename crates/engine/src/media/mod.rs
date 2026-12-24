@@ -3,9 +3,8 @@
 //! page of a PDF, the zoom, and a text searched in the PDF. A window draws it (it decodes the
 //! picture, or rasterizes the pages with [`pdf::PdfFile`]); the commands are in `cmd::media`.
 //!
-//! Sounds and videos aren't played: playing them needs the system's sound output, which no
-//! pure-Rust crate reaches on Linux without linking the C ALSA library (the owner's decision,
-//! gap #31). Their tab says what they are and opens them in the system's program.
+//! What plays, and where it is, is not the tab's: a sound started in a note goes on when its tab
+//! opens ([`crate::sound`]).
 
 pub mod pdf;
 
@@ -18,6 +17,7 @@ use crate::{CmdError, FileAccess, io};
 /// Smallest and largest zoom (1 = a pixel of the picture, or a point of the PDF, per point of
 /// the screen).
 pub const MIN_ZOOM: f64 = 0.1;
+/// The closest, times the real size.
 pub const MAX_ZOOM: f64 = 8.0;
 /// A zoom step: in or out by this factor.
 pub const ZOOM_STEP: f64 = 1.25;
@@ -26,15 +26,20 @@ pub const ZOOM_STEP: f64 = 1.25;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum MediaKind {
+    /// A picture.
     Image,
+    /// A PDF.
     Pdf,
+    /// A sound.
     Audio,
+    /// A video.
     Video,
 }
 
 /// Obsidian's lists of the files it shows (Settings › Files and links, "Detect all file
 /// extensions" aside).
 pub const AUDIO: &[&str] = &["mp3", "wav", "m4a", "3gp", "flac", "ogg", "oga", "opus", "webm"];
+/// The videos', the same way.
 pub const VIDEO: &[&str] = &["mp4", "webm", "ogv", "mov", "mkv"];
 
 /// The kind of a file, by its extension; `None` for what isn't media. A `.webm` is a video.
@@ -77,10 +82,12 @@ impl Zoom {
 pub struct Password(String);
 
 impl Password {
+    /// Keep a password.
     pub fn new(p: impl Into<String>) -> Password {
         Password(p.into())
     }
 
+    /// The password itself, to open the file with it. Named so that each use is seen in a review.
     pub fn expose(&self) -> &str {
         &self.0
     }
@@ -95,7 +102,9 @@ impl std::fmt::Debug for Password {
 /// A media file open in a tab.
 #[derive(Clone, Debug, PartialEq)]
 pub struct MediaView {
+    /// Its file.
     pub path: PathBuf,
+    /// What it is.
     pub kind: MediaKind,
     /// Its size in bytes.
     pub bytes: u64,
@@ -105,11 +114,13 @@ pub struct MediaView {
     pub pages: usize,
     /// Why a PDF can't be read.
     pub error: Option<String>,
+    /// How close it is seen.
     pub zoom: Zoom,
     /// Turned clockwise by this many quarter turns.
     pub turns: u8,
     /// A text searched in the PDF, and the place of the match shown (from 0, through the pages).
     pub find: String,
+    /// Which match is shown.
     pub found: usize,
     /// Each place it is: the page (from 0) and the box, in points from the page's corner.
     pub matches: Vec<(usize, [f32; 4])>,
@@ -120,6 +131,7 @@ pub struct MediaView {
 }
 
 impl MediaView {
+    /// Open the file at `path`. A PDF that can't be read opens with its error.
     pub fn open(access: &FileAccess, path: &Path) -> Result<MediaView, CmdError> {
         let canon = access.check_read(path)?;
         let kind = kind_of(&canon).ok_or_else(|| {
@@ -155,6 +167,7 @@ impl MediaView {
         read_pdf_with(access, &self.path, self.password.as_ref().map_or("", Password::expose))
     }
 
+    /// Something changed: whoever shows it must look again.
     pub fn bump(&mut self) {
         self.version = self.version.wrapping_add(1);
     }

@@ -11,6 +11,7 @@ use std::io::{BufRead, Write};
 use pyrite_engine::Session;
 use serde_json::{Value, json};
 
+/// The version of MCP answered, whichever a client offers: it may then refuse, as the protocol says.
 pub const PROTOCOL_VERSION: &str = "2025-06-18";
 
 fn tools(s: &Session) -> Value {

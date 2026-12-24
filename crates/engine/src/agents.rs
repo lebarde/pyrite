@@ -29,22 +29,27 @@ pub struct Request {
     pub at: i64,
     /// The command (or protocol method) asked for.
     pub command: String,
+    /// Whether it was done.
     pub ok: bool,
     /// The error, cut short, when it failed.
     pub error: Option<String>,
 }
 
+/// What agents asked of this session, so that the person can see it ([`cmd::tools`](crate::cmd::tools)).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct AgentLog {
+    /// The way agents come in, when the window opened one.
     pub channel: Option<Channel>,
     /// Requests since the session started.
     pub count: u64,
+    /// Those that failed.
     pub failed: u64,
     /// The last requests, most recent last.
     pub recent: VecDeque<Request>,
 }
 
 impl AgentLog {
+    /// Note a request, and why it failed if it did. Its parameters are not kept: they hold the person's text.
     pub fn record(&mut self, command: &str, error: Option<&str>) {
         self.count = self.count.saturating_add(1);
         if error.is_some() {

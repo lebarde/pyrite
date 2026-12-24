@@ -243,6 +243,7 @@ pub const DEFAULT_NOTE_NAME: &str = "Untitled";
 pub const DEFAULT_INDENT_WIDTH: usize = 4;
 /// Six commands are read at a glance (the owner's choice, 2026-12-21).
 const DEFAULT_COMMAND_ROWS: usize = 6;
+/// Beyond, a list is no longer an offer.
 pub const MAX_COMMAND_ROWS: usize = 50;
 /// Wider than this, an indent is no longer a level of a list.
 pub const MAX_INDENT_WIDTH: usize = 8;
@@ -291,6 +292,9 @@ impl SearchOptions {
     }
 }
 
+/// The settings of a vault, kept in its `.pyrite` folder; those about the look are in
+/// [`appearance`](crate::appearance). A missing one takes its default, so that a file written by an older
+/// Pyrite, or by hand, is always good.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Options {
@@ -299,6 +303,7 @@ pub struct Options {
     /// Renaming or moving a note rewrites the links to it; off, the window asks each time
     /// (Obsidian's default).
     pub update_links: bool,
+    /// Where a new note goes.
     pub new_note_location: NewNoteLocation,
     /// The folder for new notes when the location is [`NewNoteLocation::Folder`] (vault path).
     pub new_note_folder: String,
@@ -316,11 +321,15 @@ pub struct Options {
     /// Daily notes (Obsidian's Daily notes plugin): their folder (`""`: the root), their name's
     /// format (may hold `/` for folders by year or month), the note new ones start from.
     pub daily_folder: String,
+    /// See `daily_folder`.
     pub daily_format: String,
+    /// See `daily_folder`.
     pub daily_template: String,
     /// Unique notes (Obsidian's Unique note creator): the same, named down to the minute.
     pub unique_folder: String,
+    /// See `unique_folder`.
     pub unique_format: String,
+    /// See `unique_folder`.
     pub unique_template: String,
     /// How many links away a local graph reaches when it opens (1 to 5).
     pub local_graph_depth: usize,
@@ -338,6 +347,7 @@ pub struct Options {
     pub properties_display: PropertiesDisplay,
     /// Note Composer: where a merged note's text goes, what an extraction leaves.
     pub merge_at: MergePlace,
+    /// See `merge_at`.
     pub extract_leaves: ExtractLeaves,
     /// Note Composer: the note (a vault path, `.md` optional) the merged or extracted text is
     /// poured into (`{{content}}`, `{{fromTitle}}`, `{{newTitle}}`, `{{date}}`…); "" for none.
@@ -456,6 +466,7 @@ pub struct Options {
     /// Where a new canvas goes (Obsidian's "Default location for new canvas files"): the
     /// vault's root, the open file's folder, or `canvas_folder`.
     pub canvas_location: NewNoteLocation,
+    /// See `canvas_location`.
     pub canvas_folder: String,
     /// What the wheel does over a canvas.
     pub canvas_wheel: CanvasWheel,

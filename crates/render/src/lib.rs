@@ -59,11 +59,15 @@ pub enum Mode {
 /// One node of a style path: a tag and its classes (the `pyrite-style` vocabulary).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 pub struct Elem {
+    /// Its tag, as a stylesheet names it (`strong`).
     pub tag: &'static str,
+    /// Its classes (`wikilink`). Static, like the tag: the vocabulary is closed, so a node costs nothing
+    /// to make and compares fast.
     pub classes: &'static [&'static str],
 }
 
 impl Elem {
+    /// The node `tag.class.class`.
     pub const fn new(tag: &'static str, classes: &'static [&'static str]) -> Elem {
         Elem { tag, classes }
     }
@@ -73,7 +77,9 @@ impl Elem {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "kind", content = "text")]
 pub enum Display {
+    /// As written.
     Text,
+    /// Not at all: the syntax, where the mode hides it.
     Hidden,
     /// Shown as this text instead (a bullet for `- `, a box for `[ ]`).
     Replace(&'static str),
@@ -85,9 +91,11 @@ pub enum Display {
 /// A piece of the line with one style.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
 pub struct Run {
+    /// Its bytes in the block's text.
     pub range: Range<usize>,
     /// Style nodes from the line element down (the line element itself excluded).
     pub nodes: Vec<Elem>,
+    /// How it shows.
     pub display: Display,
     /// In a table row: the cell it belongs to (`None` for the pipes between cells).
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -99,7 +107,9 @@ pub struct Run {
 pub struct RenderLine {
     /// The line's element: `p`, `h1`…`h6`, `blockquote`, `li`, `pre`.
     pub elem: Elem,
+    /// Its pieces, in order and without a gap.
     pub runs: Vec<Run>,
+    /// Its links, for who follows them.
     #[serde(skip)]
     pub links: Vec<LinkSpan>,
     /// The first line of a rendered `$$` block: the block's TeX, shown as display math in
@@ -171,6 +181,7 @@ const BULLET: Elem = Elem::new("span", &["bullet"]);
 const CHECKBOX: Elem = Elem::new("span", &["checkbox"]);
 /// Where a rendered callout's title shows its type's icon, and a foldable one its chevron.
 pub const CALLOUT_ICON: Elem = Elem::new("span", &["callout-icon"]);
+/// The room of a foldable callout's chevron, after its title.
 pub const CALLOUT_FOLD: Elem = Elem::new("span", &["callout-fold"]);
 /// The room an icon takes in a line's text (an em space and a space): the painter draws the
 /// icon there.
@@ -180,7 +191,9 @@ pub const ICON_SLOT_AFTER: &str = " \u{2003}";
 
 /// What a bullet and a checkbox look like when their Markdown is hidden.
 pub const BULLET_GLYPH: &str = "•  ";
+/// A task's box, not done.
 pub const BOX_EMPTY: &str = "☐ ";
+/// A task's box, done.
 pub const BOX_DONE: &str = "☑ ";
 
 fn elem_of(kind: Kind) -> Elem {

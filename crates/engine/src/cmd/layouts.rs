@@ -23,10 +23,15 @@ const MAX_NAME_CHARS: usize = 100;
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct Layout {
+    /// The tabs, and which is active.
     pub tabs: SavedTabs,
+    /// Whether the left panel is open.
     pub left_sidebar: bool,
+    /// Whether the right one is.
     pub right_sidebar: bool,
+    /// What the left panel shows.
     pub left_view: LeftView,
+    /// What the right one shows.
     pub right_view: RightView,
 }
 
@@ -67,7 +72,7 @@ fn has_layouts(s: &Session) -> Option<&'static str> {
         .or_else(|| if read(s).is_ok_and(|l| !l.layouts.is_empty()) { None } else { Some("no layout was saved") })
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let area = "View › Layouts";
     vec![
         CommandSpec::new("workspaces.save", "Save Layout", area, save)

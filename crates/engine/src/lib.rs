@@ -40,7 +40,8 @@
 //! - **A note is only changed by an edit of it**, and saved by replacing the file whole
 //!   ([`io::atomic_write`]): `editing_one_line_keeps_every_other_byte_of_the_file`.
 //! - **Only [`io`] touches the file system**, under the session's [`FileAccess`]; on the web
-//!   that file system is a memory one (`memfs`). Only [`dictionaries`] goes on the network.
+//!   that file system is a memory one (`memfs`). Only [`dictionaries`] and
+//!   [`remote`] go on the network, when the person said yes.
 //! - **Nothing here knows of a window**: `cargo xtask layers` refuses a UI toolkit below L6.
 //!
 //! # Why it is built so
@@ -131,20 +132,27 @@ pub use pyrite_style as style;
 pub use session::{LeftView, RightView, Selection, Session, TextAction, UNDO_MAX, Workspace};
 pub use tabs::TabInfo;
 
+/// Why a command didn't run. Its text is an answer to a person or an agent: it says what was wrong
+/// and, when there is a way out, which.
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
 pub enum CmdError {
+    /// No command has this id.
     #[error("unknown command `{0}` (list them with `commands`)")]
     Unknown(String),
+    /// The parameters aren't those the command takes; the message names the one that is wrong.
     #[error("bad parameters: {0}")]
     Params(String),
+    /// Not now: there is nothing to undo, no note is open…
     #[error("not available: {0}")]
     Disabled(String),
+    /// The file is out of what the session may read or write ([`io::FileAccess`]).
     #[error("file access refused: {0}")]
     Access(String),
     /// The file changed on disk since Pyrite read it: writing would lose that change
     /// (`file.resolveConflict` says which version to keep).
     #[error("changed outside Pyrite: {0}")]
     Conflict(String),
+    /// It ran, and couldn't: the reason, as a sentence.
     #[error("{0}")]
     Failed(String),
 }
@@ -161,6 +169,7 @@ impl From<pyrite_formats::FormatError> for CmdError {
     }
 }
 
+/// What a command answers: JSON, the same for the window, the command line and an agent.
 pub type CmdResult = Result<Value, CmdError>;
 
 /// `None` = enabled; `Some(reason)` = disabled, with a reason a user or an agent can act on.
@@ -200,6 +209,7 @@ impl Binding {
 pub struct CommandSpec {
     /// Stable id `area.camelCase`. Never renamed once released (agents and macros use it).
     pub id: &'static str,
+    /// Its name for a person, in English: the window translates it where it is shown.
     pub label: &'static str,
     /// Where it lives in the UI: `Home › Font`, `File`… (also the catalog's grouping).
     pub location: &'static str,
@@ -248,7 +258,9 @@ pub struct CommandSpec {
     /// (`search.global`, the data behind the search pane, is reached by
     /// `workspace.showSearch`): the palette offers one way to do one thing.
     pub palette: bool,
+    /// Whether it can run now, and if not why.
     pub enabled: EnabledFn,
+    /// What it does.
     pub run: RunFn,
 }
 
@@ -328,6 +340,7 @@ impl CommandSpec {
         self.shows = Some(shows);
         self
     }
+    /// Its default shortcut ([`Self::shortcut`]).
     pub fn key(mut self, s: &'static str) -> Self {
         self.shortcut = s;
         self
@@ -365,10 +378,13 @@ impl CommandSpec {
             None => serde_json::json!({"type": "object", "description": self.params}),
         }
     }
+    /// Parameters that work on the sample note. Not only for the reader: a test runs every command with
+    /// its example, then undoes it (`every_example_runs_and_undo_restores`).
     pub fn example(mut self, e: &'static str) -> Self {
         self.example = e;
         self
     }
+    /// Its icon, by name; without this, one is found from its id.
     pub fn icon(mut self, name: &'static str) -> Self {
         self.icon = name;
         self
@@ -437,6 +453,7 @@ impl CommandSpec {
         self.cursors = cursors::Cursors::Keep;
         self
     }
+    /// When it can run (always, without this).
     pub fn when(mut self, f: EnabledFn) -> Self {
         self.enabled = f;
         self
@@ -450,6 +467,7 @@ pub struct Registry {
 }
 
 impl Registry {
+    /// The commands, each with its icon, found by id from now on.
     pub fn new(mut specs: Vec<CommandSpec>) -> Self {
         for s in &mut specs {
             if s.icon.is_empty() {
@@ -459,9 +477,11 @@ impl Registry {
         let by_id = specs.iter().enumerate().map(|(i, s)| (s.id, i)).collect();
         Registry { specs, by_id }
     }
+    /// The command `id`.
     pub fn get(&self, id: &str) -> Option<&CommandSpec> {
         self.by_id.get(id).and_then(|i| self.specs.get(*i))
     }
+    /// Every command, in the order they were declared.
     pub fn all(&self) -> &[CommandSpec] {
         &self.specs
     }

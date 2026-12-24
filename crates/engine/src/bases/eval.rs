@@ -25,6 +25,7 @@ pub const MAX_FORMULA_DEPTH: usize = 32;
 /// thousands of rows would keep the window busy for minutes (a few seconds' work at most).
 pub const MAX_VIEW_STEPS: u64 = 20_000_000;
 
+/// A value, or why there is none: a sentence, shown in the cell.
 pub type Result<T> = std::result::Result<T, String>;
 
 /// The formulas of a base, read once.
@@ -32,7 +33,9 @@ pub type Formulas = HashMap<String, std::result::Result<Expr, String>>;
 
 /// Where an expression is evaluated: the vault, the base's formulas, the row's file, `this`.
 pub struct Ctx<'a> {
+    /// The vault.
     pub files: &'a Files,
+    /// The base's.
     pub formulas: &'a Formulas,
     /// The row's file (none in a summary).
     pub row: Option<Arc<str>>,
@@ -52,6 +55,7 @@ pub struct Ctx<'a> {
 pub struct Locals(Vec<(&'static str, Value)>);
 
 impl Locals {
+    /// These, and `name`, which hides another of that name.
     pub fn with(mut self, name: &'static str, v: Value) -> Locals {
         self.0.retain(|(n, _)| *n != name);
         self.0.push((name, v));
@@ -64,6 +68,8 @@ impl Locals {
 }
 
 impl<'a> Ctx<'a> {
+    /// A place to evaluate: the row's file, the file the base is in (`this`), and what time it is. The
+    /// time is given, not asked: every row of a view gets the same one.
     pub fn new(
         files: &'a Files,
         formulas: &'a Formulas,
@@ -90,6 +96,7 @@ impl<'a> Ctx<'a> {
         self.value(e, &Locals::default())
     }
 
+    /// [`Self::eval`], with names of its own (`value`, `index`, in a list's functions).
     pub fn eval_with(&self, e: &Expr, locals: &Locals) -> Result<Value> {
         self.steps.set(0);
         self.value(e, locals)
@@ -237,6 +244,7 @@ impl<'a> Ctx<'a> {
         }
     }
 
+    /// `v.name`: a file's, a date's, a list's, an object's… Null when it has none.
     pub fn field(&self, v: &Value, name: &str) -> Value {
         match v {
             Value::File(p) => self.file_field(p, name),
@@ -873,6 +881,7 @@ fn escape_html(s: &str) -> String {
     s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;").replace('"', "&quot;").replace('\'', "&#39;")
 }
 
+/// Whether a text is an address to open, by how it starts.
 pub fn is_url(s: &str) -> bool {
     s.starts_with("http://") || s.starts_with("https://") || s.starts_with("mailto:")
 }

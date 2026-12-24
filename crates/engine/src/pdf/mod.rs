@@ -1,5 +1,5 @@
 //! PDF export (`file.exportPdf`): a note laid out on pages, written from the PDF 1.7
-//! specification (ISO 32000-1) by hand. The bundled Liberation fonts are embedded whole
+//! specification (ISO 32000-1) by hand. The bundled fonts are embedded whole
 //! (TrueType in a CID font, Identity-H, with a ToUnicode map, so text can be searched and
 //! copied); the note is read as in Reading view (`pyrite_render::render_line`): headings, bold,
 //! italic, code, strikethrough, highlights, links, lists, tasks, quotes, code blocks
@@ -40,8 +40,10 @@ pub const MAX_PAGES: usize = 2000;
 
 /// Page sizes in points.
 pub const A4: (f32, f32) = (595.28, 841.89);
+/// American letter.
 pub const LETTER: (f32, f32) = (612.0, 792.0);
 
+/// How the PDF is laid out: the person's choices in Export to PDF.
 #[derive(Clone, Debug)]
 pub struct Options {
     /// Width and height, in points.

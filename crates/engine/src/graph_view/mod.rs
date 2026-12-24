@@ -74,17 +74,22 @@ impl Default for GraphQuery {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum NodeKind {
+    /// A note.
     Note,
     /// A link target with no note.
     Unresolved,
+    /// A tag.
     Tag,
 }
 
+/// A dot.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct GraphNode {
     /// A note's vault path, an unresolved link's target, or `#tag`.
     pub id: String,
+    /// What is written under it.
     pub label: String,
+    /// What it stands for.
     pub kind: NodeKind,
     /// The colour group (1 to [`GROUPS`]) of a note in a top-level folder; 0 at the root.
     pub group: u8,
@@ -103,7 +108,9 @@ pub const BACKWARD: u8 = 2;
 /// duplicates, no loops).
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct GraphData {
+    /// The dots.
     pub nodes: Vec<GraphNode>,
+    /// The lines.
     pub links: Vec<(u32, u32)>,
     /// Which way each line goes: [`FORWARD`], [`BACKWARD`], or both.
     pub ways: Vec<u8>,
@@ -112,6 +119,7 @@ pub struct GraphData {
 }
 
 impl GraphData {
+    /// Where the dot `id` is in `nodes`.
     pub fn index_of(&self, id: &str) -> Option<usize> {
         self.nodes.iter().position(|n| n.id == id)
     }

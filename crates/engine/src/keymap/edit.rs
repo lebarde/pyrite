@@ -61,8 +61,11 @@ pub fn clear_lines(doc: &mut Document, span: Span) -> Result<Pos> {
 /// Which way an operator changes case.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Case {
+    /// `gu`
     Lower,
+    /// `gU`
     Upper,
+    /// `g~`
     Toggle,
 }
 

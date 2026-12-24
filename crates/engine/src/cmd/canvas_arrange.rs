@@ -140,7 +140,7 @@ pub fn editable(s: &Session) -> Option<&'static str> {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.duplicate", "Duplicate Cards", "Canvas", duplicate)
             .not_in_palette()

@@ -41,6 +41,8 @@ const MAX_UNKNOWN_TOOLS: usize = 3;
 
 type Wake = Arc<dyn Fn() + Send + Sync>;
 
+/// An engine on Rig: a loop over a model reached through a server that speaks OpenAI's format. Rig's
+/// own loop runs the tools itself; this one only asks for them, as [`Agent`] wants.
 pub struct RigAgent {
     model: DynModel<Completion>,
     /// As the server knows it.

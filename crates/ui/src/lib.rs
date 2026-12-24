@@ -114,7 +114,9 @@ pub const AUTOSAVE_AFTER: f64 = 2.0;
 
 /// A control-channel request the window must answer on its own thread.
 pub struct ControlRequest {
+    /// The request, as [`Handler`] takes it.
     pub request: Value,
+    /// Where the answer goes; the thread that serves the agent waits for it.
     pub reply: Sender<Value>,
 }
 
@@ -130,7 +132,10 @@ pub struct Shared {
 /// How a request is answered (the desktop app passes the agent crate's `protocol::handle`).
 pub type Handler = fn(&mut Session, &Value) -> Value;
 
+/// The window: a [`Session`], and what only a window has to remember (what is open over it, what was
+/// laid out, what waits for a yes). The person's work is all in the session.
 pub struct App {
+    /// What the window shows and changes, by its commands only.
     pub session: Session,
     look: Look,
     editor: Editor,
@@ -155,12 +160,13 @@ pub struct App {
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
-    /// The canvas board (shown while `Session::canvas` is set).
     /// The local graph of the right panel.
     side_graph: graph::GraphPane,
+    /// The canvas board (shown while `Session::canvas` is set).
     pub board: canvas::CanvasPane,
     /// The base view (shown while the active tab has a base).
     pub base_view: bases::BasePane,
+    /// The picture or the PDF of the active tab.
     pub media_view: media::MediaPane,
     /// The settings window, while it is open.
     settings: Option<settings::Dialog>,
@@ -215,6 +221,7 @@ pub struct App {
     pub connect: Option<chat::Connect>,
     /// Asks a server which models it has, when the window can.
     pub offered: Option<models::Offered>,
+    /// The chat with the assistant.
     pub chat: chat::ChatPane,
     /// The right panel's view chosen over the commands.
     switched: Option<Ask>,
@@ -365,6 +372,7 @@ impl App {
         }
     }
 
+    /// A window on `session`, before its first frame.
     #[allow(clippy::too_many_lines, reason = "the first value of each field")]
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
@@ -562,6 +570,8 @@ impl App {
         self
     }
 
+    /// Answer the requests that come by `rx`, between two frames: an agent and the person take turns on
+    /// one session, so neither sees the other's change half done.
     pub fn with_control(mut self, rx: Receiver<ControlRequest>, handler: Handler) -> Self {
         self.control = Some((rx, handler));
         self

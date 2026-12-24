@@ -23,7 +23,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let loc = "View › Panes";
     vec![
         CommandSpec::new("workspace.moveToWindow", "Move Current Tab to New Window", loc, move_to_window)

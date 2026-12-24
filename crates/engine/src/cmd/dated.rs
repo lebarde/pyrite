@@ -74,7 +74,7 @@ fn need_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_some() { None } else { Some("no vault is open") }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let notes = "Tools › Notes";
     vec![
         CommandSpec::new("tools.openDailyNote", "Open Today's Daily Note", notes, daily_note)

@@ -61,17 +61,24 @@ pub enum Field {
 /// Which lines `task:` operators look at.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TaskKind {
+    /// Every task.
     Any,
+    /// Those to do.
     Todo,
+    /// Those done.
     Done,
 }
 
 /// The pieces of text a scoped group must match within one of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Unit {
+    /// `line:`
     Line,
+    /// `block:`
     Block,
+    /// `section:`
     Section,
+    /// `task:`, `task-todo:`, `task-done:`
     Task(TaskKind),
 }
 
@@ -80,32 +87,33 @@ pub enum Unit {
 pub enum Pat {
     /// A word or phrase (lowercased already when the case is ignored).
     Text(String),
+    /// `/pattern/`
     Regex(regex::Regex),
 }
 
 /// A parsed query expression.
 #[derive(Clone, Debug)]
 pub enum Expr {
+    /// Every one of these (words side by side).
     And(Vec<Expr>),
+    /// One of these (`OR`).
     Or(Vec<Expr>),
+    /// Not this (`-`).
     Not(Box<Expr>),
-    Term {
-        field: Field,
-        pat: Pat,
-        compare: Compare,
-    },
+    /// A word, a phrase or a pattern, and where to look for it.
+    #[allow(missing_docs)]
+    Term { field: Field, pat: Pat, compare: Compare },
     /// The group must match inside one unit of the text.
     Within(Unit, Box<Expr>),
     /// `[name]` or `[name:value]`.
-    Property {
-        name: String,
-        value: Option<Box<Expr>>,
-    },
+    #[allow(missing_docs)]
+    Property { name: String, value: Option<Box<Expr>> },
 }
 
 /// How a text term is compared with the text: case aside or not, accents aside or not.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Compare {
+    /// `A` isn't `a`.
     pub case_sensitive: bool,
     /// `é`, `è`, `ê` and `e` are the same letter (Settings of the search pane, as Obsidian
     /// 1.15.1's Ignore Diacritics): accents and other combining marks are left out.
@@ -175,7 +183,9 @@ pub fn loose(text: &str) -> String {
 /// A parsed query.
 #[derive(Clone, Debug)]
 pub struct Query {
+    /// What it asks.
     pub expr: Expr,
+    /// How its texts are compared.
     pub compare: Compare,
     /// Why part of the query was not understood (e.g. an invalid regular expression), if so.
     pub error: Option<String>,
@@ -183,10 +193,15 @@ pub struct Query {
 
 /// What a note offers to a query.
 pub struct Candidate<'a> {
+    /// Its path in the vault.
     pub path: &'a str,
+    /// Its name.
     pub name: &'a str,
+    /// Its text, without its properties.
     pub text: &'a str,
+    /// Its tags.
     pub tags: &'a [String],
+    /// Its properties.
     pub properties: &'a BTreeMap<String, PropValue>,
 }
 
@@ -690,6 +705,8 @@ impl Expr {
 }
 
 impl Query {
+    /// Read a query. It never fails: a search answers while it is being typed, so what isn't understood
+    /// is told in `error` and the rest is searched.
     pub fn parse(q: &str, case_sensitive: bool) -> Query {
         Query::parse_with(q, Compare::case(case_sensitive))
     }

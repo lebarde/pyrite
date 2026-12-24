@@ -23,22 +23,31 @@ use pyrite_model::{
 /// Inputs above this size are refused before parsing (JSON overhead included).
 pub const MAX_INPUT_BYTES: usize = MAX_DOC_BYTES.saturating_mul(2);
 
+/// Why a file can't be read or written, in a sentence for the person or the agent who asked.
 #[derive(Debug, thiserror::Error, Clone, PartialEq)]
 pub enum FormatError {
+    /// The extension isn't one of [`Format::KNOWN`].
     #[error("unknown file type `{0}` (known: {known})", known = Format::KNOWN)]
     UnknownType(String),
+    /// Over the limit named, in bytes.
     #[error("the file is larger than {0} bytes")]
     TooLarge(usize),
+    /// Not text. Nothing is guessed: read as another encoding then saved, the note would be spoilt.
     #[error("the file is not valid UTF-8 text")]
     NotUtf8,
+    /// The native format doesn't hold together.
+    #[allow(missing_docs)]
     #[error("unreadable {format} file: {message}")]
     Corrupt { format: &'static str, message: String },
+    /// The text given for the frontmatter would end it early.
     #[error("the frontmatter can't hold a `---` line")]
     Frontmatter,
+    /// The document itself is over the model's limits.
     #[error(transparent)]
     Model(#[from] ModelError),
 }
 
+/// What a file is written in, from its extension.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Format {
     /// Markdown (.md, .markdown): the primary format for Obsidian notes.
@@ -50,8 +59,10 @@ pub enum Format {
 }
 
 impl Format {
+    /// The extensions, for a person or an agent who got one wrong.
     pub const KNOWN: &'static str = "md, markdown, pyrite, json, txt";
 
+    /// The format of a file named `.ext` (in any case).
     pub fn from_extension(ext: &str) -> Result<Format, FormatError> {
         match ext.to_ascii_lowercase().as_str() {
             "md" | "markdown" => Ok(Format::Markdown),
@@ -67,6 +78,7 @@ impl Format {
     }
 }
 
+/// Read a file's bytes. They are hostile: too many, not text or cut short, the answer is an error.
 pub fn read(format: Format, bytes: &[u8]) -> Result<Document, FormatError> {
     if bytes.len() > MAX_INPUT_BYTES {
         return Err(FormatError::TooLarge(MAX_INPUT_BYTES));
@@ -94,6 +106,7 @@ pub fn read(format: Format, bytes: &[u8]) -> Result<Document, FormatError> {
     Ok(doc)
 }
 
+/// The bytes to save. For Markdown, those that were read when nothing was changed.
 pub fn write(format: Format, doc: &Document) -> Result<Vec<u8>, FormatError> {
     match format {
         Format::Native => serde_json::to_vec_pretty(doc)
@@ -564,8 +577,11 @@ pub fn wikilink_spans(text: &str) -> Vec<(std::ops::Range<usize>, WikiLink)> {
 /// links are not vault links and are left out.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct MarkdownLink {
+    /// The path's bytes in the text: what a rename rewrites, and nothing around it.
     pub range: std::ops::Range<usize>,
+    /// The path, decoded.
     pub path: String,
+    /// What follows `#`, decoded.
     pub heading: Option<String>,
     /// Written `<like this>` (spaces stay spaces).
     pub angle: bool,

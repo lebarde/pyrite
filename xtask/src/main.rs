@@ -6,6 +6,7 @@
 mod android;
 mod assets;
 mod bench;
+mod comments;
 mod docs;
 mod i18n;
 mod ios;
@@ -88,18 +89,21 @@ pub fn root() -> PathBuf {
     manifest.parent().map(PathBuf::from).unwrap_or(manifest)
 }
 
+/// Cargo, from the workspace's root: the one that runs this, so that both are of one toolchain.
 pub fn cargo() -> Command {
     let mut c = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
     c.current_dir(root());
     c
 }
 
+/// Run a command to its end, saying it first (`what`), as a person would type it.
 pub fn run(mut cmd: Command, what: &str) -> Result<(), String> {
     eprintln!("$ {what}");
     let status = cmd.status().map_err(|e| format!("{what}: failed to spawn: {e}"))?;
     if status.success() { Ok(()) } else { Err(format!("{what}: exited with {status}")) }
 }
 
+/// What Cargo knows of the workspace's packages.
 pub fn metadata() -> Result<serde_json::Value, String> {
     let out = cargo()
         .args(["metadata", "--format-version", "1", "--no-deps"])

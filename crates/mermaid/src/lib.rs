@@ -38,8 +38,6 @@
 //! - The same source gives the same picture (`layout_is_deterministic`): no map's order, no
 //!   random start, or a diagram would shift when the note is opened again.
 
-#![warn(missing_docs)]
-
 mod c4;
 mod class;
 mod draw;

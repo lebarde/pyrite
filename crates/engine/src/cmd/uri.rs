@@ -76,7 +76,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let area = "Links › URI";
     vec![
         CommandSpec::new("uri.handle", "Handle a pyrite:// Link", area, handle)

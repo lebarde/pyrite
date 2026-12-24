@@ -102,7 +102,7 @@ fn need_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_none() { Some("no vault is open") } else { None }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("bookmark.toggleFile", "Bookmark Current File", "Bookmarks › Edit", toggle_file)
             .note("bookmarks it, or removes the bookmark it has")

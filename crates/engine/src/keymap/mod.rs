@@ -49,6 +49,7 @@ pub enum Mode {
 }
 
 impl Mode {
+    /// Whether something is being selected.
     pub fn is_visual(self) -> bool {
         matches!(self, Mode::Visual | Mode::VisualLine | Mode::VisualBlock)
     }
@@ -69,6 +70,7 @@ pub struct Screen {
     pub from: Pos,
     /// Where the rows on screen below and above the caret's begin, at its column.
     pub row_down: Option<Pos>,
+    /// See `row_down`.
     pub row_up: Option<Pos>,
 }
 
@@ -76,8 +78,11 @@ pub struct Screen {
 /// lines from `start`'s to `end`'s.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Span {
+    /// Where it starts.
     pub start: Pos,
+    /// Where it ends.
     pub end: Pos,
+    /// Whole lines.
     pub lines: bool,
 }
 
@@ -93,9 +98,11 @@ impl Span {
 /// its registers. One per window (as Vim's mode is), in [`crate::Session::keys`].
 #[derive(Clone, Debug, Default)]
 pub struct State {
+    /// The mode.
     pub mode: Mode,
     /// The keys of a command typed only in part (`d2`, `"a`, `g`).
     pub pending: Vec<keys::Key>,
+    /// What was yanked and deleted.
     pub registers: registers::Registers,
     /// How many rows of the note the window shows (`<C-d>` scrolls half of them); 0 when
     /// unknown.

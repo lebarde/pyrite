@@ -70,7 +70,7 @@ fn a_note_is_open(s: &Session) -> Option<&'static str> {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let loc = "Tools › Slides";
     vec![
         CommandSpec::new("slides.start", "Start Presentation", loc, start)

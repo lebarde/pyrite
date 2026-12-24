@@ -8,6 +8,7 @@ use super::Span;
 use super::motion::{self, Class, after_char, char_at, class_at, line, line_len};
 
 /// What the object is.
+#[allow(missing_docs)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Object {
     /// `w`, `W`: a word (big: up to blanks).

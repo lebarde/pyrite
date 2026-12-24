@@ -17,25 +17,34 @@ pub const MAX_FILES: usize = 200_000;
 /// One file of the vault.
 #[derive(Clone, Debug, Default)]
 pub struct FileRow {
+    /// Its path in the vault. Shared: the same text is a key of every index here.
     pub path: Arc<str>,
     /// With its extension.
     pub name: String,
+    /// Without its extension.
     pub basename: String,
+    /// The path of its folder, empty at the root.
     pub folder: String,
+    /// Its extension, without the dot.
     pub ext: String,
+    /// In bytes.
     pub size: u64,
     /// Wall-clock milliseconds.
     pub mtime: Option<i64>,
+    /// When it was made, the same way.
     pub ctime: Option<i64>,
+    /// Its properties, for a note.
     pub props: BTreeMap<String, PropValue>,
     /// Without `#`.
     pub tags: Vec<String>,
     /// Link targets as written.
     pub links: Vec<String>,
+    /// Embed targets as written.
     pub embeds: Vec<String>,
 }
 
 impl FileRow {
+    /// A file known by its path alone.
     pub fn new(path: &str) -> FileRow {
         let name = path.rsplit('/').next().unwrap_or(path).to_string();
         let (basename, ext) = match name.rfind('.') {
@@ -48,6 +57,7 @@ impl FileRow {
         FileRow { path: path.into(), name, basename, folder, ext, ..FileRow::default() }
     }
 
+    /// Whether it is a note.
     pub fn is_note(&self) -> bool {
         self.ext.eq_ignore_ascii_case("md")
     }
@@ -56,6 +66,7 @@ impl FileRow {
 /// The vault's files, and how a link finds one.
 #[derive(Clone, Debug, Default)]
 pub struct Files {
+    /// Every file.
     pub rows: Vec<FileRow>,
     by_path: HashMap<Arc<str>, usize>,
     /// A path without `.md`, lower-cased → the file.
@@ -69,6 +80,7 @@ pub struct Files {
 }
 
 impl Files {
+    /// The files, with their indexes made: by path, by name, and who links to whom.
     pub fn new(rows: Vec<FileRow>, types: BTreeMap<String, PropType>) -> Files {
         let mut f = Files { rows, types, ..Files::default() };
         for (i, r) in f.rows.iter().enumerate() {
@@ -99,6 +111,7 @@ impl Files {
         f
     }
 
+    /// The file at this path.
     pub fn row(&self, path: &str) -> Option<&FileRow> {
         self.by_path.get(path).and_then(|&i| self.rows.get(i))
     }
@@ -129,6 +142,7 @@ impl Files {
         found.and_then(|i| self.rows.get(i)).map(|r| Arc::clone(&r.path))
     }
 
+    /// The files that link to `path`.
     pub fn backlinks(&self, path: &str) -> &[Arc<str>] {
         self.backlinks.get(path).map(Vec::as_slice).unwrap_or_default()
     }
@@ -219,6 +233,7 @@ pub fn link_value(t: &str) -> Option<Value> {
     Some(Value::Link { target: target.trim().into(), display })
 }
 
+/// A YAML value as a formula's; past 32 levels deep, nothing.
 pub fn from_yaml(y: &pyrite_formats::yaml::Yaml, depth: usize) -> Value {
     use pyrite_formats::yaml::Yaml;
     if depth > 32 {

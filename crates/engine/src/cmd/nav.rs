@@ -48,7 +48,7 @@ impl Visits {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("nav.back", "Navigate Back", "Links › Navigation", |s, _: NoParams| step(s, true))
             .shows(Shows::Reveal)

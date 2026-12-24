@@ -67,7 +67,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("format.bold", "Bold", "Home › Font", bold)
             .at_each_cursor()
@@ -637,7 +637,6 @@ fn code_block(s: &mut Session, v: Toggle) -> CmdResult {
     Ok(json!({"kind": BlockKind::CodeBlock, "value": true}))
 }
 
-/// A line with something deeper right under it.
 /// One line's change for [`cycle_list`]: `removed` bytes at `at` give way to `insert`.
 struct LineEdit {
     block: usize,

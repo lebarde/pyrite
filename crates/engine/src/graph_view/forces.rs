@@ -1,5 +1,10 @@
 //! The force simulation: repulsion between every pair of dots (a Barnes–Hut quadtree), links as
 //! springs, a weak gravity, velocity Verlet with a cooling `alpha`.
+//!
+//! The quadtree is what makes it possible: ten thousand dots are fifty million pairs, for each frame.
+//! Seen from far enough (`THETA2`), a crowd of dots pushes as one dot in its middle, and the pairs
+//! become a few steps down a tree for each dot. The cooling is what ends it: forces alone would
+//! have the dots tremble for ever.
 
 use std::collections::HashMap;
 
@@ -40,7 +45,9 @@ const FAR: f32 = 1.0e6;
 /// Positions and speeds of a graph's dots, advanced by [`Layout::tick`].
 #[derive(Clone, Debug, Default)]
 pub struct Layout {
+    /// Each dot's place across, in the order of the graph's nodes.
     pub x: Vec<f32>,
+    /// Each dot's place down.
     pub y: Vec<f32>,
     pub(super) vx: Vec<f32>,
     pub(super) vy: Vec<f32>,
@@ -50,6 +57,7 @@ pub struct Layout {
     pub alpha: f32,
     /// What `alpha` heads for: 0 to cool down, higher to keep moving (while dragging).
     pub alpha_target: f32,
+    /// How strong each force is.
     pub forces: Forces,
 }
 
@@ -116,10 +124,12 @@ impl Layout {
         }
     }
 
+    /// How many dots.
     pub fn len(&self) -> usize {
         self.x.len()
     }
 
+    /// Whether there are none.
     pub fn is_empty(&self) -> bool {
         self.x.is_empty()
     }

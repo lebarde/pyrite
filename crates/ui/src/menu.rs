@@ -16,6 +16,7 @@ use serde_json::json;
 use crate::look::{Look, color, paint_box, tint};
 use crate::sheet;
 
+/// A menu's node in the style tree.
 pub const MENU: Node<'static> = Node::new("menu");
 
 /// The style tree's node of the menus shown: `menu.sheet` on a narrow window.
@@ -131,6 +132,7 @@ pub(crate) fn offered(s: &Session, spec: &pyrite_engine::CommandSpec) -> bool {
     }
 }
 
+/// A row that runs the command `id`, named `label` or as the command is. Whether it was chosen.
 pub fn command(ui: &mut egui::Ui, look: &mut Look, s: &Session, id: &str, label: Option<&str>) -> bool {
     command_with(ui, look, s, id, label, &[])
 }
@@ -530,7 +532,9 @@ fn insert_menu(ui: &mut egui::Ui, look: &mut Look, s: &Session, sub: &mut Chosen
 /// What a note's menu asks for.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum NoteAsk {
+    /// Open it in a tab of its own.
     OpenInNewTab,
+    /// Ask for its new name.
     Rename,
     /// Choose a folder, then `vault.moveFile`.
     Move,

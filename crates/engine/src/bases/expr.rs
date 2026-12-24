@@ -16,6 +16,8 @@ pub const MAX_LEN: usize = 16 * 1024;
 /// The deepest nesting read.
 pub const MAX_DEPTH: usize = 64;
 
+/// An operator between two values.
+#[allow(missing_docs)] // The names say it; `Rem` is `%`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum BinOp {
     Or,
@@ -33,21 +35,29 @@ pub enum BinOp {
     Rem,
 }
 
+/// An operator before a value.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum UnOp {
+    /// `!x`
     Not,
+    /// `-x`
     Neg,
 }
 
 /// An expression's tree.
 #[derive(Clone, Debug)]
 pub enum Expr {
+    /// A value written as such: `3`, `"text"`, `/pattern/`.
     Lit(Value),
     /// A name alone: `file`, `note`, `formula`, `this`, `value`…, or a note's property.
     Name(String),
+    /// `[a, b]`
     List(Vec<Expr>),
+    /// `{"a": b}`
     Object(Vec<(String, Expr)>),
+    /// An operator and its value.
     Unary(UnOp, Box<Expr>),
+    /// An operator between two values.
     Binary(BinOp, Box<Expr>, Box<Expr>),
     /// `target.name`.
     Field(Box<Expr>, String),

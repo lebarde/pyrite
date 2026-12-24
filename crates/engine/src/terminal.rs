@@ -148,6 +148,7 @@ pub struct Settings {
     pub program: String,
     /// Its arguments, used with a program named.
     pub args: Vec<String>,
+    /// The folder it starts in.
     pub start: StartIn,
     /// The folder for [`StartIn::Folder`]: absolute, or in the vault.
     pub folder: String,
@@ -157,17 +158,23 @@ pub struct Settings {
     pub fonts: Vec<String>,
     /// The text's size in points (none: the theme's code size).
     pub font_size: Option<f64>,
+    /// A line's height, times the text's.
     pub line_height: f64,
     /// The colours chosen, `#rrggbb` by slot ([`Slot::as_str`]); the others come from the theme.
     pub colors: BTreeMap<String, String>,
+    /// The cursor's shape, until a program chooses another.
     pub cursor: CursorShape,
+    /// Whether it blinks.
     pub blink: bool,
+    /// Lines kept above the view.
     pub scrollback: u32,
     /// Selecting text copies it.
     pub copy_on_select: bool,
+    /// What a bell does.
     pub bell: Bell,
     /// On a Mac, Option sends Meta (Escape first) rather than its own characters.
     pub option_as_meta: bool,
+    /// Room around the text, in points.
     pub padding: f64,
 }
 
@@ -240,6 +247,7 @@ pub fn parse_hex(c: &str) -> Option<[u8; 3]> {
 /// The terminals' settings, and where they are kept.
 #[derive(Default)]
 pub struct Terminals {
+    /// How they look and what they run.
     pub settings: Settings,
     /// The user's settings folder, when the session's binary keeps them.
     folder: Option<PathBuf>,
@@ -273,14 +281,18 @@ impl Terminals {
 pub struct Launch {
     /// `None`: the system's own shell.
     pub program: Option<String>,
+    /// Its arguments.
     pub args: Vec<String>,
+    /// The folder it starts in; `None`: the program's own choice.
     pub cwd: Option<PathBuf>,
+    /// Variables added to Pyrite's.
     pub env: Vec<(String, String)>,
 }
 
 /// A tab's terminal: what it runs, and the terminal once the window started it.
 #[derive(Clone)]
 pub struct TerminalTab {
+    /// What it runs.
     pub launch: Launch,
     /// Shared by the tab's copies (a command's rollback keeps one): the same program.
     #[cfg(not(target_arch = "wasm32"))]
@@ -294,6 +306,7 @@ impl std::fmt::Debug for TerminalTab {
 }
 
 impl TerminalTab {
+    /// A tab about to run `launch`: the window starts it when it knows the room it has.
     pub fn new(launch: Launch) -> TerminalTab {
         TerminalTab {
             launch,

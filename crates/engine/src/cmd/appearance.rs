@@ -243,7 +243,9 @@ params! {
 #[derive(Debug, Clone, serde::Deserialize)]
 #[serde(untagged)]
 pub enum Vars {
+    /// All of them, or none.
     All(bool),
+    /// Those.
     Names(Vec<String>),
 }
 
@@ -278,7 +280,7 @@ const NO_VAULT: &str = "no vault is open";
 const MAX_CSS: usize = pyrite_style::parse::MAX_CSS_BYTES;
 
 #[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("appearance.setScheme", "Use Light or Dark Mode", "Settings › Appearance", set_scheme)
             .note("system: light or dark as the system is")

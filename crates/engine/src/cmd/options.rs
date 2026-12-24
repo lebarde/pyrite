@@ -123,7 +123,7 @@ params! {
 }
 
 #[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("editor.setDefaultMode", "Default View for New Tabs", "Settings › Editor", set_default_mode)
             .note("how a new tab shows its note: `editing` (the editing view the window has) or `reading`; each tab keeps its own view")

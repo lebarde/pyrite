@@ -63,7 +63,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("note.read", "Read a Note", "File", read)
             .icon("read")

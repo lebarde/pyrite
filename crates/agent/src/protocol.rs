@@ -10,6 +10,7 @@ use serde_json::{Value, json};
 /// Steps one `engine.batch` may carry.
 pub const MAX_BATCH: usize = 10_000;
 
+/// Answer one request. It never fails: whatever is wrong with `req` is said in the reply.
 pub fn handle(s: &mut Session, req: &Value) -> Value {
     let id = req.get("id").cloned().unwrap_or(Value::Null);
     let method = req.get("method").and_then(Value::as_str).unwrap_or("");

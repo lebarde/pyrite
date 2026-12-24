@@ -13,20 +13,34 @@ use std::ops::Range;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Kind {
     // Wrappers, outermost first (the order of nesting in the style path).
+    /// `[[Note]]`
     WikiLink,
+    /// `![[picture.png]]`
     Embed,
+    /// `[text](address)`, `<address>`, or an address alone.
     Link,
+    /// `**bold**`
     Strong,
+    /// `*italic*`
     Em,
+    /// `~~struck through~~`
     Del,
+    /// `==highlighted==`
     Highlight,
     // Leaves.
+    /// `` `code` ``
     Code,
+    /// `$x^2$`
     Math,
+    /// `%%not shown%%`
     Comment,
+    /// `#tag`
     Tag,
+    /// `[^1]`
     Footnote,
+    /// The address of a link, hidden when the link is rendered.
     Url,
+    /// The `\\` that takes the next character for itself.
     Escape,
     /// Syntax characters: `**`, `[[`, `](`, `%%`…
     Marker,
@@ -45,24 +59,33 @@ pub fn highlight_color(text: &str, at: usize) -> Option<(usize, usize)> {
     HIGHLIGHT_COLORS.iter().position(|(e, _)| *e == c).map(|i| (i, c.len_utf8()))
 }
 
+/// What a piece of the line is. Where several cover the same bytes, the order of [`Kind`] says which
+/// is the outer node.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Mark {
+    /// Its bytes in the line.
     pub range: Range<usize>,
+    /// What it is.
     pub kind: Kind,
 }
 
 /// A link found in the line: the whole source range and where it points.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LinkSpan {
+    /// From its first character of syntax to its last.
     pub range: Range<usize>,
+    /// Where it points, as written, its alias left out.
     pub target: String,
+    /// A wiki link, an embed or a link.
     pub kind: Kind,
 }
 
 /// Everything found in a run of inline text.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Inline {
+    /// What the line is made of.
     pub marks: Vec<Mark>,
+    /// Where it leads.
     pub links: Vec<LinkSpan>,
 }
 

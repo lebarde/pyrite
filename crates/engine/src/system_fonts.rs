@@ -45,18 +45,22 @@ pub fn style_slot(bold: bool, italic: bool) -> usize {
 /// One face: a file, and the face's index in it (a collection holds several).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Face {
+    /// Its file.
     pub path: PathBuf,
+    /// Its place in it.
     pub index: u32,
 }
 
 /// A family, with its faces by [`style_slot`].
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Family {
+    /// Its name.
     pub name: String,
     faces: [Option<Face>; STYLES],
 }
 
 impl Family {
+    /// The face of style `slot`, when the family has it.
     pub fn face(&self, slot: usize) -> Option<&Face> {
         self.faces.get(slot)?.as_ref()
     }

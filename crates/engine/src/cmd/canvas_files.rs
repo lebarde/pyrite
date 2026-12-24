@@ -81,7 +81,7 @@ fn open(s: &Session) -> Option<&'static str> {
     if s.tab.canvas.is_some() { None } else { Some("no canvas is open") }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.convertToFile", "Convert to File", "Canvas", convert_to_file)
             .not_in_palette()

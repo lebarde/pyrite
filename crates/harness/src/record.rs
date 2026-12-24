@@ -1,4 +1,9 @@
 //! A conversation as it is shown, kept, and given to an engine: one list, only added to.
+//!
+//! One list and not three, so that what the person reads, what is on the disk and what the model is
+//! told can't differ. Only added to, because a model is given all of it at each call: a past that
+//! changed would be answers to questions nobody asked. The form is ours, not an engine's: a
+//! conversation outlives the engine it began with (`a_saved_conversation_keeps_its_form`).
 
 use std::time::Duration;
 
@@ -13,6 +18,7 @@ pub enum Record {
     User(String),
     /// The person called a command of theirs: what they typed, and the prompt it stands for,
     /// which the model is given.
+    #[allow(missing_docs)] // The variant's doc tells both.
     Command { typed: String, prompt: String },
     /// The model spoke (the last one grows while it speaks).
     Assistant(String),
@@ -32,23 +38,31 @@ pub enum Record {
     PutBack(String),
 }
 
+/// A tool the model asks for.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Call {
+    /// The engine's, one for each call: its result, and a change put back, find it by this.
     pub id: String,
+    /// The tool's name; it may not exist (a model invents some).
     pub tool: String,
+    /// What the model passes it: input from a stranger, checked by the tool.
     pub parameters: Value,
 }
 
+/// What became of a [`Call`].
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Returned {
     /// The call's.
     pub id: String,
+    /// How it ended.
     pub outcome: Outcome,
 }
 
+/// How a call ended.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Outcome {
+    /// It ran; what it found or did, for the model to read.
     Done(String),
     /// The tool's error, a sentence for the model.
     Failed(String),
@@ -68,6 +82,7 @@ impl Outcome {
         }
     }
 
+    /// Whether the tool ran and did what it was asked.
     pub fn is_done(&self) -> bool {
         matches!(self, Outcome::Done(_))
     }
@@ -84,6 +99,7 @@ pub struct Spent {
     /// Tokens the model read (each call reads the whole conversation) and wrote, thoughts
     /// included; `None` when the server didn't count them all.
     pub read: Option<u64>,
+    /// See [`Spent::read`].
     pub written: Option<u64>,
     /// Before its first word: the queue, loading the model, reading what it is given.
     pub waited: Duration,

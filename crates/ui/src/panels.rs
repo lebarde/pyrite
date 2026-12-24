@@ -136,10 +136,6 @@ pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, tex
     ui.label(egui::RichText::new(text).color(color(faint.color)).font(look.font(&faint)));
 }
 
-/// The search pane: a query field (`search.global`'s language), then each matching note and
-/// its lines, the hits highlighted. Searched again when the query, the vault or the open note
-/// changes, once typing pauses for [`SEARCH_PAUSE`] (a search reads the whole vault: 90 ms
-/// on 20,000 notes, too much for every keystroke).
 /// Seconds without a change before the search pane searches again.
 pub const SEARCH_PAUSE: f64 = 0.25;
 
@@ -147,6 +143,10 @@ pub const SEARCH_PAUSE: f64 = 0.25;
 /// the pane's options (order, context, explanation).
 type SearchKey = (String, u64, u64, usize, bool, (&'static str, bool, bool, Option<pyrite_engine::model::VaultPath>));
 
+/// The search pane: a query field (`search.global`'s language), then each matching note and
+/// its lines, the hits highlighted. Searched again when the query, the vault or the open note
+/// changes, once typing pauses for [`SEARCH_PAUSE`] (a search reads the whole vault: too much for
+/// every keystroke).
 #[derive(Default)]
 pub struct SearchPane {
     query: String,
@@ -198,6 +198,7 @@ impl SearchPane {
         replace.then(|| Ask::Replace(self.query.clone(), self.replacement.clone()))
     }
 
+    /// Show it; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
         let (at_once, step) = self.field(ui, look, s);
         self.search_when_due(ui, s, at_once);
@@ -634,6 +635,7 @@ pub struct TagsPane {
 }
 
 impl TagsPane {
+    /// Show it; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
         if self.key != Some(s.graph.version()) {
             self.key = Some(s.graph.version());
@@ -725,6 +727,7 @@ pub struct PropertiesPane {
 }
 
 impl PropertiesPane {
+    /// Show it; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
         if s.tab_is_empty() || s.tab.graph_view.is_some() {
             hint(ui, look, BACKLINKS, tr("Open a note"));

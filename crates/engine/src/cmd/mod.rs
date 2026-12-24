@@ -1,5 +1,13 @@
-//! Command implementations, one module per area. Each module exposes `specs()`.
-//! Command modules never touch the file system: they go through `crate::io` (tested).
+//! The commands, one module per area. A module reads in the order it is declared: its parameters
+//! ([`crate::params!`]), `specs()`, the list of its commands, then what each does.
+//!
+//! Its rules are tests, so that a new command can't forget one:
+//!
+//! - it never touches the file system: it goes through [`crate::io`], which knows what the session
+//!   may read and write (`command_modules_never_touch_the_file_system`);
+//! - it says what it is for, with an example that runs and can be undone
+//!   (`every_command_is_documented`, `every_example_runs_and_undo_restores`);
+//! - it survives any parameter (`hostile_params_never_panic`).
 
 pub mod about;
 pub mod anchors;

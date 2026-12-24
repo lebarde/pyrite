@@ -14,10 +14,15 @@ use unicode_bidi::{BidiClass, BidiInfo, Level, bidi_class};
 /// it is moved from the pen, and the byte (in the text) of the character it comes from.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Glyph {
+    /// The glyph's number in its font.
     pub id: u16,
+    /// How far the pen goes after it.
     pub advance: f32,
+    /// How far right of the pen it is drawn (an Arabic mark sits on its letter this way).
     pub dx: f32,
+    /// How far above the pen.
     pub dy: f32,
+    /// The byte of its character in the text: the way back from what is drawn to what is written.
     pub cluster: usize,
 }
 

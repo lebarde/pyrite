@@ -1,5 +1,18 @@
 //! The conversation, for an application that draws frames: [`Assistant::tick`] runs what may
 //! run, over the application's own state and on its own thread, and never waits.
+//!
+//! What holds, whatever the engine and whatever the model says (`the_scripted_agent_keeps_the_rules`
+//! goes through all of it):
+//!
+//! - **Nothing changes without the right to**: the [`Mode`] and the tool's [`Effect`] decide. A yes
+//!   is for one call (`a_yes_is_for_one_call`), and « always » ends with the conversation
+//!   (`always_holds_until_the_conversation_is_reopened`).
+//! - **Every call gets a result**, a refusal and a stopped turn included: models refuse a
+//!   conversation with a hole in it.
+//! - **A question waits as long as it takes**, a restart included: it is a call without its result in
+//!   the records, asked again when they come back ([`Assistant::restore`]).
+//! - **A turn ends**: past so many calls or so much text it is stopped
+//!   (`an_engine_that_never_ends_is_stopped`), for a model can turn in circles.
 
 use std::collections::BTreeSet;
 
@@ -38,11 +51,14 @@ pub enum Mode {
     Auto,
 }
 
+/// What the person answers to a call that waits for them.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Answer {
+    /// Run it, this once.
     Allow,
     /// This tool, until the conversation is closed.
     AllowAlways,
+    /// Don't run it; the model is told so, and told not to look for another way.
     Refuse,
 }
 
@@ -100,11 +116,15 @@ struct Open {
     allowed: Option<bool>,
 }
 
+/// A conversation with a model that can use tools: what was said, what may run, what waits for the
+/// person. It is a state machine the application turns ([`Assistant::tick`]), so that a window that
+/// draws frames never waits for a model, and a tool never meets the application's state half changed.
 pub struct Assistant<S> {
     agent: Box<dyn Agent>,
     instructions: String,
     specs: Vec<ToolSpec>,
     tools: Vec<(Effect, Run<S>)>,
+    /// What it may do without asking. It may change in the middle of a conversation.
     pub mode: Mode,
     records: Vec<Record>,
     phase: Phase,
@@ -119,6 +139,7 @@ pub struct Assistant<S> {
 }
 
 impl<S> Assistant<S> {
+    /// A conversation about to begin: nothing said, asking before any change.
     pub fn new(instructions: &str, tools: Vec<Tool<S>>, agent: Box<dyn Agent>) -> Self {
         let (specs, tools) = tools.into_iter().map(|t| (t.spec, (t.effect, t.run))).unzip();
         Assistant {
@@ -147,6 +168,7 @@ impl<S> Assistant<S> {
         self.open.iter().filter(|o| o.allowed.is_none()).map(|o| &o.call)
     }
 
+    /// Whether a turn is under way (waiting for the person's answer is still one).
     pub fn busy(&self) -> bool {
         self.phase != Phase::Idle
     }
@@ -174,6 +196,8 @@ impl<S> Assistant<S> {
         self.instructions = instructions;
     }
 
+    /// The person answers the call `id`. An answer to a call that isn't waiting is ignored: a click
+    /// may come after the turn was stopped.
     pub fn answer(&mut self, id: &str, answer: Answer) {
         let Some(open) = self.open.iter_mut().find(|o| o.call.id == id && o.allowed.is_none()) else { return };
         open.allowed = Some(answer != Answer::Refuse);

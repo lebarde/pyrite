@@ -16,6 +16,7 @@ use crate::look::{Look, color, paint_box};
 /// What a panel asks the app to do.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ask {
+    /// Open this note.
     Open(String),
     /// Open in a new tab (Mod+click, middle click, the context menu).
     OpenInNewTab(String),
@@ -25,6 +26,7 @@ pub enum Ask {
     NewNote(String),
     /// A new folder inside this one.
     NewFolder(String),
+    /// Ask for this file's new name.
     Rename(String),
     /// Choose a folder to move this note into.
     Move(String),
@@ -139,6 +141,7 @@ fn row_kind(item: &VaultItem, current: Option<&str>) -> &'static str {
 
 /// The panels' root nodes: `sidebar.explorer`, `sidebar.backlinks`.
 pub const EXPLORER: Node<'static> = Node::with("sidebar", &["explorer"]);
+/// The backlinks' panel.
 pub const BACKLINKS: Node<'static> = Node::with("sidebar", &["backlinks"]);
 
 /// One row of a panel: background by state, an indent, a label, an optional faint hint, and
@@ -356,6 +359,7 @@ impl Explorer {
         self.current.as_ref().and_then(|(_, rel)| rel.as_deref())
     }
 
+    /// Show it; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session) -> Option<Ask> {
         let frame = ui.ctx().cumulative_frame_nr();
         let back = self.drawn.is_none_or(|f| f.saturating_add(1) < frame);
@@ -726,6 +730,7 @@ fn split_name(path: &str) -> (String, String) {
 }
 
 impl Backlinks {
+    /// Show the links to `current`; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
         heading(ui, look, BACKLINKS, tr("Backlinks"));
         let key = (current.map(str::to_string), s.files_version);
@@ -833,6 +838,7 @@ pub struct Outgoing {
 }
 
 impl Outgoing {
+    /// Show the links `current` holds; what the person asks of the window comes back.
     pub fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &mut Session, current: Option<&str>) -> Option<Ask> {
         heading(ui, look, BACKLINKS, tr("Outgoing links"));
         let faint = look.style(&[BACKLINKS, Node::with("span", &["hint"])]);

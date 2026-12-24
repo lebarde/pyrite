@@ -36,7 +36,7 @@ params! {
 /// [`HIGHLIGHT_COLORS`].
 const NAMES: [&str; 6] = ["Blue", "Green", "Yellow", "Red", "Orange", "Purple"];
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("format.highlightColor", "Highlight in Colour", "Home › Font", highlight_in)
             .note("Obsidian 1.14's coloured highlight, `==🔵words==`: wraps the selection or the caret's word; inside a highlight, gives it the colour, or takes the highlight off when it has it already")

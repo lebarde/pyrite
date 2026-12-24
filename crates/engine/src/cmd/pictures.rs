@@ -20,7 +20,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("embed.copyImage", "Copy Picture", "Media", copy)
             .note("the picture embedded on the caret's line (or the line given) goes to the system clipboard as a picture")

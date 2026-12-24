@@ -13,8 +13,11 @@ pub type Rgb = [u8; 3];
 pub struct Palette {
     /// Black, red, green, yellow, blue, magenta, cyan, white, then their bright forms.
     pub ansi: [Rgb; 16],
+    /// Text the program gave no colour.
     pub foreground: Rgb,
+    /// Behind it.
     pub background: Rgb,
+    /// The cursor, until the program gives it another colour (OSC 12).
     pub cursor: Rgb,
     /// Behind selected text.
     pub selection: Rgb,

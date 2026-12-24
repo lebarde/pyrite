@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-24 | The why beside the code (R8 done): everything a crate offers says what it is for (`missing_docs`, for the whole workspace), and the head of each file why it is made so and which test guards what it promises; `cargo xtask docs` now checks the names the comments cite, some 1,100. Five explanations that were no longer true are corrected, and ten comments left on the wrong item when code moved are back in their place |
 | 2026-12-24 | Five visits of the code in [`docs/code`](docs/code/Start%20here.md), each followed for real: a click becomes an action, a letter reaches the disk (it replaces `docs/tour.md`), a vault opens, a line becomes pixels, an agent asks; eight notions of Rust and egui; every page in English and in French, which the check now asks for |
 | 2026-12-22 | The code can be visited: [`docs/code`](docs/code/Start%20here.md) is a vault with an overall plan, a first guided visit in English and in French (a click becomes an action) and three notions of Rust and egui; `cargo xtask docs` checks that the names and the excerpts it cites are still in the code |
 | 2026-12-22 | A base with several broken formulas lists their errors in the order of the base: they changed places from one display to the next |

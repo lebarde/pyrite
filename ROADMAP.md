@@ -48,7 +48,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 | # | Milestone | State | Remaining (estimated) |
 |---|---|---|---|
 | M7 | Platforms, packaging, PDF export, 1.0 release (#10, #13) | in progress: the packages and the GitHub workflows made ([packaging.md](docs/packaging.md)); the release is the owner's call | ~10 h |
-| R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6 done, R7 and R8 under way | ~12 h |
+| R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6, R8 and R9 done, R7 under way | ~12 h |
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 and #29 done; #31 but for playing sounds and videos and selecting a PDF's text) | ~150 h |
 | B | Bases (#24) | done on 2026-11-10 (the map view waits: map tiles need the network, the owner's call) | — |
 | X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | designed | ~465 h |

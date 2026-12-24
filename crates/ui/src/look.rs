@@ -1,5 +1,9 @@
 //! The CSS theme, applied to egui: fonts, text formats, widget visuals. The only place the UI
 //! turns styles into egui types; widgets ask for a style path, never for a colour.
+//!
+//! A colour chosen in a widget would be out of every theme's reach, and nobody would know until
+//! someone wrote a theme: a test paints the whole window and refuses a node the vocabulary lacks
+//! (`the_ui_only_paints_nodes_of_the_vocabulary`).
 
 use std::sync::Arc;
 
@@ -158,6 +162,7 @@ pub fn portable_cursor(icon: egui::CursorIcon) -> egui::CursorIcon {
     }
 }
 
+/// A stylesheet's colour, as egui takes it.
 pub fn color(c: Rgba) -> Color32 {
     Color32::from_rgba_unmultiplied(c.r, c.g, c.b, c.a)
 }
@@ -357,6 +362,7 @@ fn text_format(s: &ComputedStyle, font: FontId) -> TextFormat {
 
 /// The theme and a style cache for one window.
 pub struct Look {
+    /// The theme painted with.
     pub theme: Arc<Theme>,
     cache: StyleCache,
     /// The theme version egui's visuals were last set from.
@@ -401,6 +407,7 @@ pub const FINGER: f32 = 44.0;
 pub const FINGER_ROW: f32 = 40.0;
 
 impl Look {
+    /// Paint with `theme`; the fonts come with the first frames.
     pub fn new(theme: Arc<Theme>) -> Self {
         Look {
             theme,
@@ -522,10 +529,12 @@ impl Look {
         self.atlas_epoch.wrapping_mul(2).wrapping_add(u64::from(self.fonts_ready))
     }
 
+    /// The font of a style, at its size: its family if it is there, the bundled one meanwhile.
     pub fn font(&self, s: &ComputedStyle) -> FontId {
         FontId::new(s.font_size, family_among(s, self.fonts_ready, &self.system))
     }
 
+    /// What egui needs to lay a text out in this style.
     pub fn text_format(&self, s: &ComputedStyle) -> TextFormat {
         text_format(s, self.font(s))
     }

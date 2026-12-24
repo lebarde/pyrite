@@ -1,4 +1,9 @@
-//! Renaming a heading, and the links that name it.
+//! Renaming a heading, and the links that name it. A link names a heading by its text
+//! (`[[Note#Heading]]`), so changing that text by hand leaves the links leading nowhere, and says
+//! nothing: that is what this command is for.
+//!
+//! In the open note, the heading and its links are one undo step. The other notes are rewritten in
+//! their files, as when a note is renamed ([`crate::relink`]).
 
 use pyrite_formats::{markdown_link_spans, percent_encode_path, wikilink_spans};
 use pyrite_model::{Pos, VaultPath, line};
@@ -17,7 +22,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.renameHeading", "Rename Heading", "Links › Refactor", rename)
             .note("the caret's heading; links to it in the vault follow, if the setting to update links is on")

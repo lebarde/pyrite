@@ -32,13 +32,16 @@ pub const MAX_UNDO: usize = 100;
 /// A cell, by its row (counted through the groups, in the order shown) and column.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct CellPos {
+    /// From 0.
     pub row: usize,
+    /// From 0.
     pub col: usize,
 }
 
 /// A change the undo steps take back: the base's text, and the notes a cell edit rewrote.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Step {
+    /// The base's text before, then after; `None` when only notes changed.
     pub base: Option<(String, String)>,
     /// Each file: its text before, then after.
     pub files: Vec<(PathBuf, String, String)>,
@@ -47,7 +50,9 @@ pub struct Step {
 /// A base open in a tab.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct BaseView {
+    /// Its file.
     pub path: PathBuf,
+    /// What the file says.
     pub base: Base,
     /// Why the file can't be read (it shows the error; nothing is written over it).
     pub error: Option<String>,
@@ -57,10 +62,13 @@ pub struct BaseView {
     pub search: String,
     /// The selected cells: from `anchor` to `cursor`.
     pub cursor: Option<CellPos>,
+    /// Where the selection began.
     pub anchor: Option<CellPos>,
     /// The groups folded, by label.
     pub collapsed: BTreeSet<String>,
+    /// The steps to take back. A base has its own: undoing in it must not touch the note of another tab.
     pub undo: Vec<Step>,
+    /// The steps taken back.
     pub redo: Vec<Step>,
     /// Bumped by every change (a window runs the view again).
     pub version: u64,
@@ -72,6 +80,7 @@ pub fn is_base(p: &Path) -> bool {
 }
 
 impl BaseView {
+    /// Read a base. A file that can't be read opens all the same, with its error: the person sees why.
     pub fn open(access: &FileAccess, path: &Path) -> Result<BaseView, CmdError> {
         let canon = access.check_read(path)?;
         let text = io::read_text(access, &canon, base::MAX_BYTES)?;
@@ -111,6 +120,7 @@ impl BaseView {
         Ok(out)
     }
 
+    /// Keep a step to take back. The oldest goes when there are too many.
     pub fn record(&mut self, step: Step) {
         self.undo.push(step);
         if self.undo.len() > MAX_UNDO {
@@ -120,6 +130,7 @@ impl BaseView {
         self.bump();
     }
 
+    /// Something changed: whoever shows the base must run its view again.
     pub fn bump(&mut self) {
         self.version = self.version.wrapping_add(1);
     }

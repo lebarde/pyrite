@@ -182,8 +182,11 @@ pub struct MapView {
 
 /// A note on the map.
 pub struct Pin<'a> {
+    /// Its file, in the vault.
     pub path: &'a str,
+    /// The name beside the pin.
     pub name: &'a str,
+    /// Where it is.
     pub at: World,
 }
 

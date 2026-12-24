@@ -292,8 +292,6 @@ fn the_ribbon_opens_the_daily_note_and_a_new_canvas() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The left panel's foot: the vault switcher lists the vaults opened, then Manage vaults…
-/// (the vault picker); Help opens its window, which runs a command it names.
 /// Owner's request (2026-11-04): the vault switcher says a vault is temporary, and what it
 /// means.
 #[test]
@@ -315,6 +313,8 @@ fn the_vault_switcher_says_a_vault_is_temporary() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// The left panel's foot: the vault switcher lists the vaults opened, then Manage vaults…
+/// (the vault picker); Help opens its window, which runs a command it names.
 #[test]
 fn the_left_panel_ends_with_the_vault_switcher_help_and_settings() {
     let (dir, mut s) = vault("footer");

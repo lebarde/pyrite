@@ -22,7 +22,7 @@ params! {
 
 const ACTIONS: &[&str] = &["toggle", "play", "pause", "seek", "stop", "status"];
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("embed.audio", "Play or Pause Sound", "Media", play)
             .shows(Shows::Picks("path", List::Files))

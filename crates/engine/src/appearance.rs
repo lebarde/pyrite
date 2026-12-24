@@ -1,6 +1,12 @@
-//! How the session looks: light or dark, the editing view (Source, Live Preview, Reading),
-//! the theme, CSS snippets and the theme settings (accent colour, fonts, text size). State of the session, not of the document (no undo step), so
-//! the CLI, the control channel and MCP see and change it like the desktop does.
+//! How the session looks: light or dark, the editing view (Source, Live Preview, Reading), the
+//! theme, CSS snippets and the theme settings (accent colour, fonts, text size). State of the
+//! session, not of the document (no undo step), so the CLI, the control channel and MCP see and
+//! change it like the desktop does.
+//!
+//! The sheets are laid one over the other, and a later one wins: Pyrite's own theme, which every
+//! node can count on, so that a theme need not say everything; the person's theme; their snippets;
+//! then the settings, for a choice made in a window to hold whatever the theme
+//! (`theme_settings_override_every_theme`).
 
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, OnceLock};
@@ -28,8 +34,11 @@ fn builtin() -> Arc<Stylesheet> {
 /// A named stylesheet the user added: a theme or a snippet.
 #[derive(Clone, Debug)]
 pub struct Sheet {
+    /// Its name, which is its file's.
     pub name: String,
+    /// The text as written: what is saved and shown.
     pub css: String,
+    /// The same, parsed once, shared by every rebuild of the theme.
     pub parsed: Arc<Stylesheet>,
     /// One of the themes compiled into Pyrite (`pyrite_style::BUILTIN_THEMES`): saved by name,
     /// never copied into the vault.
@@ -40,6 +49,8 @@ pub struct Sheet {
 }
 
 impl Sheet {
+    /// A sheet of the person's. A faulty one is a sheet all the same: what can't be read is reported,
+    /// and the rest applies.
     pub fn new(name: impl Into<String>, css: impl Into<String>) -> Sheet {
         let css = css.into();
         let parsed = Arc::new(parse_linted(&css));
@@ -89,11 +100,14 @@ impl SchemeMode {
 /// in both.
 #[derive(Clone, Debug, Default)]
 pub struct Themes {
+    /// For the light scheme.
     pub light: Option<Sheet>,
+    /// For the dark scheme.
     pub dark: Option<Sheet>,
 }
 
 impl Themes {
+    /// The theme of a scheme.
     pub fn get(&self, scheme: Scheme) -> Option<&Sheet> {
         match scheme {
             Scheme::Light => self.light.as_ref(),
@@ -101,6 +115,7 @@ impl Themes {
         }
     }
 
+    /// Choose the theme of a scheme; `None`: back to the built-in one.
     pub fn set(&mut self, scheme: Scheme, theme: Option<Sheet>) {
         match scheme {
             Scheme::Light => self.light = theme,
@@ -134,18 +149,24 @@ pub const FONT_SIZES: std::ops::RangeInclusive<f32> = 8.0..=48.0;
 /// A font role a setting may change, and the variable it sets.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum FontRole {
+    /// The window's own text.
     Interface,
+    /// The notes'.
     Text,
+    /// Code's.
     Monospace,
 }
 
 impl FontRole {
+    /// Every role.
     pub const ALL: [FontRole; 3] = [FontRole::Interface, FontRole::Text, FontRole::Monospace];
 
+    /// The role [`Self::name`] names.
     pub fn parse(s: &str) -> Option<FontRole> {
         FontRole::ALL.into_iter().find(|r| r.name() == s)
     }
 
+    /// Its name in commands and settings.
     pub fn name(self) -> &'static str {
         match self {
             FontRole::Interface => "interface",
@@ -199,7 +220,9 @@ pub fn font_list<S: AsRef<str>>(names: &[S]) -> Option<Vec<String>> {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SavedFonts {
+    /// A single name, as settings written before that date have it.
     One(String),
+    /// A list.
     Many(Vec<String>),
 }
 
@@ -224,12 +247,15 @@ impl SavedFonts {
 /// as `!important` custom properties on the root.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct ThemeSettings {
+    /// The accent colour.
     pub accent: Option<Rgba>,
     /// The note's text size in pixels.
     pub font_size: Option<f32>,
     /// The families of each role, in the order tried ([`font_list`]); none: the theme's.
     pub font_interface: Vec<String>,
+    /// See `font_interface`.
     pub font_text: Vec<String>,
+    /// See `font_interface`.
     pub font_monospace: Vec<String>,
 }
 
@@ -243,6 +269,7 @@ impl ThemeSettings {
         }
     }
 
+    /// Choose the families of a role.
     pub fn set_fonts(&mut self, role: FontRole, families: Vec<String>) {
         let slot = match role {
             FontRole::Interface => &mut self.font_interface,
@@ -275,6 +302,7 @@ impl ThemeSettings {
         format!(":root {{\n{}\n}}\n", body.join("\n"))
     }
 
+    /// The settings as `appearance.get` answers them.
     pub fn to_json(&self) -> Value {
         json!({
             "accent": self.accent.map(|c| c.hex()),
@@ -288,6 +316,8 @@ impl ThemeSettings {
     }
 }
 
+/// How the window looks: the theme built from the sheets and the settings, and what chose them. It lives
+/// in the engine, not in the window, so that an agent can ask how a heading looks without one.
 #[derive(Clone, Debug)]
 pub struct Appearance {
     /// How the scheme is chosen (Settings › Appearance).
@@ -296,6 +326,7 @@ pub struct Appearance {
     pub system_scheme: Scheme,
     /// The scheme shown: `scheme_mode` resolved against `system_scheme` by [`Self::rebuild`].
     scheme: Scheme,
+    /// How much Markdown shows: Source, Live Preview or Reading.
     pub mode: Mode,
     /// The user's theme for each scheme, layered over the built-in one.
     pub themes: Themes,
@@ -501,7 +532,9 @@ const MAX_SETTINGS_BYTES: usize = 64 * 1024;
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, rename_all = "camelCase")]
 pub struct ThemeName {
+    /// Its name.
     pub name: String,
+    /// It is compiled into Pyrite: no file to look for.
     pub builtin: bool,
 }
 
@@ -512,21 +545,30 @@ pub struct ThemeName {
 pub struct Settings {
     /// `light`, `dark` or `system` ([`SchemeMode`]).
     pub scheme: Option<String>,
+    /// See [`Appearance::mode`].
     pub mode: Option<Mode>,
+    /// The theme of the light scheme.
     pub light_theme: Option<ThemeName>,
+    /// The theme of the dark scheme.
     pub dark_theme: Option<ThemeName>,
     /// Before 2026-11-04, one theme for both schemes: read, never written (see
     /// [`Appearance::load`]).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub theme: Option<String>,
+    /// Whether `theme` was a built-in one.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub builtin_theme: bool,
+    /// The snippets in use, in the order they are layered.
     pub snippets: Vec<String>,
     /// `#rrggbb(aa)`.
     pub accent: Option<String>,
+    /// The text's size.
     pub font_size: Option<f32>,
+    /// The window's font.
     pub font_interface: Option<SavedFonts>,
+    /// The notes' font.
     pub font_text: Option<SavedFonts>,
+    /// Code's font.
     pub font_monospace: Option<SavedFonts>,
     /// Whether the formatting bar shows (`None`: it does).
     pub format_bar: Option<bool>,

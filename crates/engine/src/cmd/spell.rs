@@ -1,4 +1,5 @@
-//! Spell checking ([`crate::spell`]): checking, suggestions, the words added, the dictionaries.
+//! Spell checking ([`crate::spell`]): checking, suggestions, the words added, the dictionaries. The
+//! dictionaries and the words are the person's, not a vault's: they follow them from one to the next.
 
 use crate::shows::{Dialog, Shows};
 use serde_json::{Value, json};
@@ -58,7 +59,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let place = "Settings › Spell check";
     vec![
         CommandSpec::new("spell.toggle", "Toggle Spell Check", place, toggle)

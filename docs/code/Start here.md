@@ -63,6 +63,7 @@ You know how to program but not Rust, or Rust but not egui? Each visit links to 
 
 | To understand | Read |
 |---|---|
+| Why a file is made as it is | its first lines: its job, its reasons, and the tests that guard what it promises (`cargo xtask docs` checks they exist) |
 | Why the code is cut as it is | [architecture.md](https://github.com/lebarde/pyrite/blob/main/docs/architecture.md), then each crate's first page (`cargo doc --no-deps --open`) |
 | The rules for working here | [AGENTS.md](https://github.com/lebarde/pyrite/blob/main/AGENTS.md) |
 | What is measured | [performance.md](https://github.com/lebarde/pyrite/blob/main/docs/performance.md) |

@@ -4,12 +4,19 @@
 /// A wall-clock moment. `weekday`: 0 is Sunday.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct DateTime {
+    /// The year.
     pub year: i64,
+    /// From 1.
     pub month: u32,
+    /// From 1.
     pub day: u32,
+    /// From 0 to 23.
     pub hour: u32,
+    /// From 0 to 59.
     pub minute: u32,
+    /// From 0 to 59.
     pub second: u32,
+    /// From 0 (Sunday) to 6.
     pub weekday: u32,
 }
 

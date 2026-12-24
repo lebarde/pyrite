@@ -21,6 +21,7 @@ pub fn set_verbose(on: bool) {
     VERBOSE.store(on, Ordering::Relaxed);
 }
 
+/// Whether anything is written.
 pub fn verbose() -> bool {
     VERBOSE.load(Ordering::Relaxed)
 }
@@ -129,6 +130,7 @@ impl Timer {
         }
     }
 
+    /// Milliseconds since; `None` where there is no clock (the web).
     pub fn ms(&self) -> Option<f64> {
         #[cfg(not(target_arch = "wasm32"))]
         {

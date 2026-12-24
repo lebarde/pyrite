@@ -18,12 +18,16 @@ const MAX_LINES: usize = 200;
 /// How a kind of card is painted.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Paint {
+    /// Behind the text.
     pub fill: Rgba,
+    /// Around the card.
     pub border: Rgba,
+    /// The text.
     pub text: Rgba,
 }
 
 /// The theme's colours and sizes for the board (`canvas`, `card`, `arrow`), in board units.
+#[allow(missing_docs)] // Each is the property of the same name in the theme.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Look {
     pub background: Rgba,
@@ -128,7 +132,9 @@ fn mix(a: Rgba, b: Rgba, k: f32) -> Rgba {
 /// What the cards show, read by the caller: a picture of the vault, a note's text (narrowed to
 /// a heading or a block when given one).
 pub struct Sources<'a> {
+    /// The picture at this path.
     pub picture: &'a dyn Fn(&str) -> Option<image::RgbaImage>,
+    /// The note at this path, and the part of it.
     pub note: &'a dyn Fn(&str, Option<&str>) -> Option<String>,
 }
 

@@ -61,7 +61,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("canvas.setColor", "Set Canvas Colour", "Canvas", set_color)
             .not_in_palette()

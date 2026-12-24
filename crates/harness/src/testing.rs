@@ -16,15 +16,18 @@ const PATIENCE: Duration = Duration::from_secs(10);
 pub struct Reply {
     /// What it thinks first.
     pub thought: String,
+    /// What it says.
     pub text: String,
     /// The tools it calls, with their parameters.
     pub calls: Vec<(String, Value)>,
 }
 
+/// A reply that only speaks.
 pub fn says(text: &str) -> Reply {
     Reply { text: text.to_string(), ..Reply::default() }
 }
 
+/// A reply that calls one tool.
 pub fn calls(tool: &str, parameters: Value) -> Reply {
     Reply::default().and_calls(tool, parameters)
 }
@@ -54,6 +57,7 @@ pub struct Script {
 }
 
 impl Script {
+    /// An agent that will give these replies, then end its turns at once.
     pub fn new(replies: impl IntoIterator<Item = Reply>) -> Script {
         Script { replies: replies.into_iter().collect(), ..Script::default() }
     }

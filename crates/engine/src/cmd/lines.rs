@@ -11,7 +11,7 @@ use crate::cmd::smart_lists::{self, renumber};
 use crate::params::NoParams;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session};
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("edit.indent", "Indent", "Edit › Lines", indent)
             .at_each_cursor()

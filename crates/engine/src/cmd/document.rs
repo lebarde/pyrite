@@ -20,7 +20,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("document.getText", "Get Text", "Agents", get_text).keeps_document(),
         CommandSpec::new("document.inspect", "Inspect Document", "Agents", inspect).keeps_document(),
@@ -92,6 +92,7 @@ pub fn headings(doc: &pyrite_model::Document) -> Vec<(u8, String, usize)> {
 pub struct Footnote {
     /// Its number in Reading view (the order of its first reference).
     pub number: usize,
+    /// What the note calls it.
     pub label: String,
     /// Its definition's text.
     pub text: String,

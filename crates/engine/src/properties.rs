@@ -24,13 +24,21 @@ pub const MAX_TYPES: usize = 4096;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum PropType {
+    /// A line of text.
     Text,
+    /// A list of texts.
     Multitext,
+    /// A number.
     Number,
+    /// Yes or no.
     Checkbox,
+    /// A day.
     Date,
+    /// A day and an hour.
     Datetime,
+    /// The note's tags; only `tags` is of this type.
     Tags,
+    /// The note's other names; only `aliases` is of this type.
     Aliases,
 }
 
@@ -39,6 +47,7 @@ impl PropType {
     pub const CHOICES: [PropType; 6] =
         [PropType::Text, PropType::Multitext, PropType::Number, PropType::Checkbox, PropType::Date, PropType::Datetime];
 
+    /// Its name in `types.json`.
     pub fn name(self) -> &'static str {
         match self {
             PropType::Text => "text",
@@ -135,8 +144,11 @@ fn fits(kind: PropType, value: &PropValue) -> bool {
 /// A note's property as the window and the agents see it.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Property {
+    /// Its name.
     pub key: String,
+    /// What it holds.
     pub value: PropValue,
+    /// Its type: the one chosen for this name, else what the value looks like.
     pub kind: PropType,
     /// The name's type is fixed, or was chosen (not only read off the value).
     pub assigned: bool,

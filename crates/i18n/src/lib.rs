@@ -14,8 +14,6 @@
 //!
 //! `cargo xtask i18n` checks that every literal passed to these functions has its French entry.
 
-#![warn(missing_docs)]
-
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeSet;
 use std::collections::HashMap;
@@ -193,7 +191,7 @@ impl Rule {
 
 /// Every language but English: its variant, its code (the catalog's file name), its name in
 /// itself, its plural rule, and whether the bundled fonts draw it (`false`: the window looks
-/// for the system's fonts, see `pyrite_engine::io::script_fonts`).
+/// for the system's fonts, see `pyrite_engine::io::script_font`).
 macro_rules! languages {
     ($( $v:ident = $code:literal, $name:literal, $rule:ident, $bundled:literal; )*) => {
         /// A language Pyrite speaks.

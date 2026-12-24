@@ -1,6 +1,6 @@
 # Refactoring plan
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-22 · **Change:** R9 (tests by theme, the editor by job, no function over 100 lines but the tables) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-24 · **Change:** R8 done (the visits, every item documented, the why at the head of each file) · **Target:** Obsidian 1.8.10
 
 The code's structural debts and the plan to pay them, from the review of 2026-10-21 (catalog at
 100 %, about 28.7k lines of Rust, 249 tests). The owner agreed with the plan. Each item is a gap
@@ -206,7 +206,7 @@ foundations are sound, the debts are local. The plan, in order:
 2. **Performance** (done): R5.
 3. **Quick wins** (done): R6.
 4. **Long functions and crate boundaries** (under way): R7 (R4's second half).
-5. **Transmission**: R8, later, with the owner.
+5. **Transmission** (done): R8.
 
 ## R5 — Performance on colossal data
 
@@ -305,21 +305,17 @@ Done on 2026-12-12 for the two that needed nothing else: `pyrite-math` (`render:
 
 ## R8 — Transmission
 
-**Specified by the owner and begun again on 2026-12-22**: the visits of the code, a vault ([`docs/code`](code/Start%20here.md)), for people to walk through it: an overall plan, guided visits, a notebook of the Rust and egui notions Pyrite uses, every page in English and in French, all checked against the code by `cargo xtask docs`. The owner approved the tone on the first visit (2026-12-24). Written: the plan; five visits (a click, a letter down to the disk, opening a vault, a line of Markdown to the pixels, an agent's request); eight notions. To come: the why beside the code. **Before, from 2026-11-06, the owner agreeing.** Done: a narrative `//!` on `engine`, `model`, `formats`, `agent`, `ui`, `render`, `style` and `render::mermaid` (what it is for, where to start reading, its invariants with the test guarding each, why it is built so); a key press followed from the window to the disk (now a visit); `cargo doc` with no broken link is part of `cargo xtask ci`. `render::math` explains TeX's model where it is used. Left: `style`, `render::mermaid`, `missing_docs`. The goal: every module, every choice and every invariant understood
+**Done (2026-12-24)**, as the owner specified it on 2026-12-22. The goal: every module, every choice and every invariant understood by someone who discovers the code. Not more comments for their own sake, but three layers that were missing:
 
-`missing_docs` is on, as a warning the gate refuses, for `geom`, `i18n`, `model`, `style`, `render::math` and `render::mermaid`.
-by someone who discovers the code. Not more comments for their own sake, but three layers that
-are missing: a narrative `//!` per crate (its job, its central types, how data flows through
-it, its invariants, where to start reading: `cargo doc` becomes the book of the project); the
-invariants next to the code they constrain, each naming the test that guards it; the reasons
-for the choices (blocks shared by `Arc` rather than a rope, an immediate-mode UI, one MCP
-`execute` tool, the caps on tabs and panes) written where they can be found. `missing_docs`
-turned on crate by crate, the algorithmic code first (`render::math`, `render::mermaid`,
-`style`), from the bottom layer up.
+- **To walk through it: the visits**, a vault ([`docs/code`](code/Start%20here.md)): an overall plan, five guided visits (a click, a letter down to the disk, opening a vault, a line of Markdown to the pixels, an agent's request), eight notions of Rust and egui, every page in English and in French.
+- **To know what a thing is for: the documentation of every item a crate offers.** `missing_docs` is on for the whole workspace (in the root `Cargo.toml`), a warning the gate refuses. Where the names say it all (the keys of a keyboard, left and right), it is allowed there, and says so; the commands' parameters aren't asked for one, since theirs goes to agents, who pay for it.
+- **To know why: the head of each file**, beside the code it is about: its job, the reason of its shape, what holds, and the test that guards it. A crate's (`cargo doc` opens on it) says where to start reading.
+
+What keeps them true is `cargo xtask docs`: the names and the excerpts the visits cite exist, and so do the names the comments cite (`xtask/src/comments.rs`: a test renamed leaves no « guarded by » behind). Links between items are `cargo doc`'s to check. Whether an explanation is still *right*, only a reader can tell: reading all the heads again on 2026-12-24 found five that no longer were (sounds said not to play, one place said to be the only one on the network), and ten comments left on the wrong item when code moved.
 
 ## R9 — The owner's review of 2026-12-22: reliable first, then easy to visit
 
-**Done (2026-12-22)**, one commit each, behaviour unchanged and proved so (below). The owner asked for a more reliable product and for code people can visit; the bugs came first (see `CHANGELOG.md`), then this, then the documentation (R8 goes on from here).
+**Done (2026-12-22)**, one commit each, behaviour unchanged and proved so (below). The owner asked for a more reliable product and for code people can visit; the bugs came first (see `CHANGELOG.md`), then this, then the documentation (R8).
 
 - **The window's tests by theme.** `ui/src/tests.rs` (9,118 lines, in the order they were written) is `ui/src/tests/`, one file per theme (`editor`, `links`, `files`, `narrow`…); `mod.rs` holds what several share.
 - **The editor by job.** `ui/src/editor/mod.rs` (1,890 lines) and `layout.rs` (1,418) are fifteen files: `structure` (what each line is), `place` (where the lines go), `pieces` then `run` (a line styled, then laid out), `paint`, `caret`, `pointer`, `handles`, `around` (the title, the properties, the backlinks at the foot)… The parameters that always went together are values: `Note`, `Showing`, `Room`.

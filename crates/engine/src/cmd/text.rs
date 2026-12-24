@@ -1,4 +1,9 @@
-//! Typing: insert, Enter, Backspace, Delete. Behaviour follows docs/behavior-parity.md.
+//! Typing: text inserted, letters and words deleted, lines moved (Enter is in `newline`). Behaviour
+//! follows docs/behavior-parity.md.
+//!
+//! A person's keys and an agent's text come by the same command. One parameter tells them apart,
+//! `autoPair`: closing a bracket helps who types it, and would spoil a text given whole
+//! (`an_agents_text_is_written_as_given_and_the_settings_turn_pairing_off`).
 
 use pyrite_model::{BlockKind, Pos};
 use serde_json::json;
@@ -16,7 +21,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("text.insert", "Type Text", "Keyboard", insert)
             .not_in_palette()

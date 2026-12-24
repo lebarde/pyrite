@@ -20,17 +20,16 @@ const MAX_REQUESTS: usize = 16;
 #[serde(rename_all = "camelCase", tag = "do")]
 pub enum Request {
     /// Play this file (checked readable), from `from` seconds.
-    Play {
-        file: PathBuf,
-        from: f64,
-    },
+    #[allow(missing_docs)]
+    Play { file: PathBuf, from: f64 },
+    /// Stop where it is.
     Pause,
     /// Go on from where it paused.
     Resume,
     /// Go to `at` seconds.
-    Seek {
-        at: f64,
-    },
+    #[allow(missing_docs)]
+    Seek { at: f64 },
+    /// Stop, and let the file go.
     Stop,
 }
 
@@ -53,6 +52,7 @@ pub struct Heard {
 pub struct Sound {
     /// The file playing or paused.
     pub file: Option<PathBuf>,
+    /// Whether it plays now.
     pub playing: bool,
     /// Where it is, in seconds.
     pub at: f64,

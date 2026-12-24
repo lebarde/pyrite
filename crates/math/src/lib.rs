@@ -13,8 +13,6 @@
 //! the output too ([`MAX_ITEMS`]); an unknown command is laid out as its source, flagged as an
 //! error (the painter colours it), and nothing panics.
 
-#![warn(missing_docs)]
-
 mod layout;
 mod linear;
 mod node;

@@ -9,6 +9,7 @@
 use pyrite_model::{Document, Pos};
 
 /// A motion, as a keymap names it.
+#[allow(missing_docs)] // `big`: a word up to the next blank (`W`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Motion {
     /// `h`: a character left, on the line.
@@ -63,6 +64,7 @@ pub enum Motion {
 /// `f`, `F`, `t` or `T` with its character.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Find {
+    /// The character looked for.
     pub ch: char,
     /// `f` and `t` look right, `F` and `T` left.
     pub forward: bool,
@@ -116,6 +118,7 @@ impl Motion {
 /// Where a motion lands, and the column vertical motions keep after it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Landing {
+    /// The place.
     pub at: Pos,
     /// The column (in characters) `j` and `k` aim at; `usize::MAX` after `$`.
     pub column: usize,
@@ -285,8 +288,11 @@ fn step_over_line_end(doc: &Document, p: Pos) -> Pos {
 /// runs of other marks; its big words are runs of anything but blanks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Class {
+    /// A space, a tab.
     Blank,
+    /// A letter, a digit or `_`; anything but a blank, for big words.
     Word,
+    /// Any other mark.
     Punct,
     /// An empty line: a word of its own for `w` and `b`.
     EmptyLine,
@@ -302,6 +308,7 @@ pub fn class_at(doc: &Document, p: Pos, big: bool) -> Class {
     }
 }
 
+/// The class of `c`, for small words or `big` ones.
 pub fn class_of(c: char, big: bool) -> Class {
     if c.is_whitespace() {
         Class::Blank

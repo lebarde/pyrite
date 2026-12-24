@@ -144,6 +144,7 @@ macro_rules! filters_of {
 /// The graph a tab shows: global or local (centred on the tab's note), and its filters.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct GraphView {
+    /// Around the tab's note only.
     pub local: bool,
     /// The filters (`center` is unused: a local graph follows the active note).
     pub query: GraphQuery,
@@ -157,7 +158,9 @@ pub struct GraphView {
 /// A zoom asked by a command: `step` is +1 (closer), -1 (farther) or 0 (everything in view).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
 pub struct ZoomAsk {
+    /// One more at each ask: the window knows a new one from one already done.
     pub serial: u64,
+    /// Which way.
     pub step: i8,
 }
 
@@ -174,7 +177,7 @@ const ZOOM_IN_KEYS: &[Binding] = &[Binding::new("+", "{}"), Binding::new("=", "{
 const ZOOM_OUT_KEYS: &[Binding] = &[Binding::new("-", "{}"), Binding::new("Mod+-", "{}")];
 const FIT_KEYS: &[Binding] = &[Binding::new("0", "{}"), Binding::new("Mod+0", "{}")];
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("graph.open", "Open Graph", "View › Graph", open)
             .note("the open note's local graph, else the whole vault's")
@@ -320,8 +323,11 @@ fn show_vault_graph(s: &mut Session, query: GraphQuery) -> CmdResult {
 /// A step of the graph cycle (`Mod+G`, `Mod+Shift+G`): what a tab shows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CycleView {
+    /// The note.
     Note,
+    /// The whole vault's graph.
     VaultGraph,
+    /// The graph around the note.
     NoteGraph,
 }
 

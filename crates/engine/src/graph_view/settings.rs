@@ -16,6 +16,7 @@ pub const GROUP_COLORS: [&str; 6] = ["#c0623e", "#3e7fbf", "#8b5fbf", "#b8902a",
 /// A search and the colour of the notes it finds.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ColorGroup {
+    /// The search, as the search pane takes it.
     pub query: String,
     /// `#rrggbb`.
     pub color: String,
@@ -23,11 +24,17 @@ pub struct ColorGroup {
 
 /// The ranges of the settings, what a file or a command can't go past: (least, most).
 pub const CENTER: (f32, f32) = (0.0, 1.0);
+/// How strongly dots push one another away.
 pub const REPEL: (f32, f32) = (0.0, 1000.0);
+/// How strongly a link pulls.
 pub const LINK: (f32, f32) = (0.0, 1.0);
+/// How long a link would be, left alone.
 pub const DISTANCE: (f32, f32) = (10.0, 500.0);
+/// The dots' size, times the theme's.
 pub const NODE_SIZE: (f32, f32) = (0.2, 5.0);
+/// The links' width, times the theme's.
 pub const LINK_WIDTH: (f32, f32) = (0.1, 5.0);
+/// How near one must be to read the names: more shows them from farther.
 pub const TEXT_FADE: (f32, f32) = (-3.0, 3.0);
 
 /// What the graph view does and shows.
@@ -50,6 +57,7 @@ pub struct GraphSettings {
     pub text_fade: f32,
     /// Arrows on links, from the note that links to the note linked.
     pub arrows: bool,
+    /// The colours, the first that fits being taken.
     pub groups: Vec<ColorGroup>,
 }
 

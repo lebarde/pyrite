@@ -1,4 +1,5 @@
-//! The panes' sizes.
+//! The panes' sizes: the line between two panes, dragged in the window, ends as a command like the
+//! rest, so the sizes come back with the vault.
 
 use serde_json::json;
 
@@ -16,7 +17,7 @@ params! {
 /// Deepest split path accepted.
 const MAX_PATH: usize = 32;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.resizeSplit", "Resize Split", "View › Panes", resize_split)
             .not_in_palette()

@@ -51,7 +51,9 @@ use structure::Structure;
 /// A document to paint: the active tab's, or another pane's.
 #[derive(Clone, Copy)]
 pub struct View<'a> {
+    /// The text.
     pub doc: &'a Document,
+    /// The selection painted in it.
     pub sel: Selection,
     /// The other cursors of the active tab.
     pub others: &'a [Selection],
@@ -105,7 +107,9 @@ struct Foot {
 pub enum Action {
     /// A click in another pane: make its tab active.
     Focus,
+    /// Move the caret, or select.
     Select(Selection),
+    /// Tick the task of this line, or untick it.
     ToggleTask(usize),
     /// Follow the link at a position; `true`: in a new tab (Mod+click).
     FollowLink(Pos, bool),
@@ -238,6 +242,7 @@ pub struct Editor {
     touch: touch::Touch,
 }
 
+/// The editor's node in the style tree.
 pub const EDITOR: Node<'static> = Node::new("editor");
 
 impl Editor {
@@ -277,6 +282,7 @@ impl Editor {
         self.content_h
     }
 
+    /// Forget the column Up and Down aim at: the caret went elsewhere by another way.
     pub fn reset_goal(&mut self) {
         self.goal_x = None;
         self.ahead = None;

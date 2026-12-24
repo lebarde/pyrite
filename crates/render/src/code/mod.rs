@@ -24,9 +24,13 @@ use languages::{C_LIKE, Keys, SPECS, Spec};
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Token {
+    /// A word the language keeps for itself.
     Keyword,
+    /// Between quotes, quotes included.
     String,
+    /// What the language doesn't read.
     Comment,
+    /// A number.
     Number,
     /// `true`, `false`, `null`, `None`…
     Literal,
@@ -94,6 +98,7 @@ impl Lang {
 /// What a line leaves open for the next.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Carry {
+    /// Nothing: the next line starts afresh.
     #[default]
     Nothing,
     /// A block comment.
@@ -107,7 +112,9 @@ pub enum Carry {
 /// A line inside a code block whose language Pyrite knows.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct CodeLine {
+    /// The block's language.
     pub lang: Lang,
+    /// What the line before left open.
     pub carry: Carry,
 }
 

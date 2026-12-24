@@ -19,6 +19,7 @@ pub const SHOWN: usize = 10;
 /// One suggestion: a note or a command.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Item {
+    /// What the row says.
     pub name: String,
     /// The faint text after it: a note's folder, a command's key.
     pub folder: String,
@@ -33,7 +34,9 @@ pub struct Item {
 pub struct Suggest {
     start: Option<Pos>,
     query: String,
+    /// What fits what is typed, the best first.
     pub items: Vec<Item>,
+    /// The row Enter takes.
     pub selected: usize,
     /// Escape closed the list for what starts here.
     dismissed: Option<Pos>,

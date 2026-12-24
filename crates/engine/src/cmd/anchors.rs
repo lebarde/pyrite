@@ -44,7 +44,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.copyBlockLink", "Copy Link to Block", "Links › Creation", copy_block_link)
             .shows(Shows::Clipboard)

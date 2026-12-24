@@ -1,4 +1,9 @@
 //! The port: what the conversation asks of an engine, and nothing about how it does it.
+//!
+//! It is made so that an engine can't take liberties: it says what it wants run ([`Event::Call`])
+//! and is told what came of it. Whether it may is decided on the other side, once, for every engine
+//! there will be. An engine shows it keeps the rules by passing `testing::check`
+//! (`rig_keeps_the_rules`).
 
 use serde_json::Value;
 
@@ -31,6 +36,8 @@ pub trait Agent {
 pub struct Turn<'a> {
     /// What the assistant is, and the rules it follows.
     pub instructions: &'a str,
+    /// What the model may ask for. Every tool is told, those the mode refuses too: it is the
+    /// permission that says no, with a sentence the model understands.
     pub tools: &'a [ToolSpec],
     /// The conversation so far. It ends on what the person said, or on the results of the calls
     /// a saved conversation had left open; every call in it has its result.
@@ -40,7 +47,9 @@ pub struct Turn<'a> {
 /// What the model is told of a tool.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ToolSpec {
+    /// What the model calls it by.
     pub name: String,
+    /// What it does, for the model to choose.
     pub description: String,
     /// A JSON schema.
     pub parameters: Value,
@@ -54,9 +63,12 @@ pub enum Event {
     /// More of what the model thinks before it speaks or calls, when the engine hears it: the
     /// person may read it; the model isn't given it back.
     Thought(String),
+    /// The model wants a tool run; the engine then waits for [`Agent::result`].
     Call(Call),
     /// What a call to the model cost, once it has answered, when the engine knows.
     Spent(Spent),
+    /// The turn is over.
     Done,
+    /// The turn is over, badly.
     Failed(Failure),
 }

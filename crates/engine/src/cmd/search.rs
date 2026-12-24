@@ -1,4 +1,11 @@
-//! Search and navigation commands: find in file, replace, tag search, and quick switcher.
+//! Finding: in the vault, in the note, from match to match; replacing in the note; the tags; the
+//! Quick Switcher.
+//!
+//! A search reads the notes themselves, on every core at once; there is no index of words to keep up
+//! to date, and `docs/performance.md` has what it costs. The open note is searched as it is on the
+//! screen, saved or not. Every search is in the pane, and F3 goes from a match to the next, through
+//! the notes (`every_search_is_in_the_pane_and_f3_goes_from_match_to_match`): one place to look, one
+//! language of queries ([`crate::query`]).
 
 use crate::shows::Shows;
 use pyrite_model::{Document, Pos, VaultPath};
@@ -72,15 +79,19 @@ params! {
 /// query explained, and where it looks (one note, or the whole vault).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Shape {
+    /// Their order.
     pub sort: crate::options::SearchSort,
+    /// Give the lines around each one found.
     pub context: bool,
+    /// Say how the query was read.
     pub explain: bool,
+    /// Look in this note only.
     pub file: Option<VaultPath>,
 }
 
 const MAX_SEARCH_RESULTS: usize = 1_000;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("find.find", "Find in File", "Search › In File", find_in_file)
             .note("the search pane, on the open note only; F3 goes from one match to the next (`search.next`)")
@@ -219,6 +230,7 @@ impl Session {
     }
 }
 
+/// Search the notes, their order and what is given with them being the default ones.
 pub fn search(s: &Session, raw: &str, case_sensitive: bool, limit: usize) -> CmdResult {
     search_shaped(s, raw, case_sensitive, limit, Shape::default())
 }

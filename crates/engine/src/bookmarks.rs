@@ -34,6 +34,7 @@ const UNTITLED_GROUP: &str = "Group";
 #[serde(tag = "type", rename_all = "camelCase")]
 pub enum Item {
     /// A note or another file; `subpath` is `#Heading` for a heading.
+    #[allow(missing_docs)] // `title`, here and below: the name the person gave, else the file's.
     File {
         path: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -41,16 +42,22 @@ pub enum Item {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<String>,
     },
+    /// A folder.
+    #[allow(missing_docs)]
     Folder {
         path: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<String>,
     },
+    /// A search.
+    #[allow(missing_docs)]
     Search {
         query: String,
         #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<String>,
     },
+    /// Bookmarks put together, groups included.
+    #[allow(missing_docs)]
     Group {
         title: String,
         #[serde(default)]
@@ -109,7 +116,9 @@ impl Item {
 /// Where a moved item lands, next to the item it is moved to.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Place {
+    /// Before it.
     Before,
+    /// After it.
     After,
     /// At the end of that group.
     Into,
@@ -121,6 +130,7 @@ type Address = Vec<usize>;
 /// A vault's bookmarks.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Bookmarks {
+    /// In the order shown.
     pub items: Vec<Item>,
     /// The vault they were loaded for.
     root: Option<PathBuf>,
@@ -261,6 +271,7 @@ impl Bookmarks {
         self.flat().len()
     }
 
+    /// Whether there are none.
     pub fn is_empty(&self) -> bool {
         self.items.is_empty()
     }

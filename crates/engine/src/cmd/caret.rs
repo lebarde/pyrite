@@ -1,4 +1,10 @@
-//! Caret movement and selection. Pure: they never change the document.
+//! The caret moved, and text selected, by characters, words, lines, paragraphs. They never change
+//! the note.
+//!
+//! Up and Down go by the note's lines here. On the screen a long line is several rows, which only
+//! the window knows: it finds the place itself and says it with `select.set`. In a line that goes
+//! right to left, Left and Right move the other way in the text, as they do on the screen
+//! (`the_arrows_move_the_other_way_in_a_right_to_left_line`).
 
 use serde_json::json;
 
@@ -45,7 +51,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("caret.left", "Move Left", "Keyboard", left)
             .caret()

@@ -1,4 +1,11 @@
-//! Frontmatter properties commands.
+//! The properties on top of a note (its frontmatter): added, changed, renamed, removed, in this note
+//! or in the whole vault.
+//!
+//! A property's type belongs to its name, for the whole vault, not to the note
+//! (`a_property_has_a_type_in_the_whole_vault`): `due` is a date everywhere, or nothing could sort
+//! by it. A few names have one that can't change (`some_names_keep_their_type`). A value is checked
+//! against its type when a command writes it, never when a note is read: what a person wrote by hand
+//! is shown as it is.
 
 use pyrite_model::PropValue;
 use serde_json::{Value, json};
@@ -93,7 +100,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("props.markdownLinks", "Links in Properties", "Properties › Metadata", links_in_properties)
             .note("the note's property values that are links, `[[Note]]` or `[text](Note.md)` (Obsidian 1.11), each with the note it leads to (`null`: none yet); they count as backlinks and follow a rename")

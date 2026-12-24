@@ -33,8 +33,6 @@
 //! can't leave the vault; [`WikiLink`], `[[target#heading|alias]]`; [`NoteMeta`]; [`VaultItem`],
 //! the folder tree.
 
-#![warn(missing_docs)]
-
 use std::collections::BTreeMap;
 use std::ops::Range;
 use std::sync::Arc;

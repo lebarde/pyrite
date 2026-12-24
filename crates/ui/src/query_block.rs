@@ -61,6 +61,7 @@ impl Results {
         })
     }
 
+    /// Paint the results in `r`.
     pub fn paint(&self, painter: &Painter, r: Rect) {
         paint_box(painter, r, &self.style);
         let at = r.min + vec2(self.style.padding.left, self.style.padding.top);

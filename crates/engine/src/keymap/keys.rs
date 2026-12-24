@@ -9,6 +9,7 @@ use std::fmt;
 pub const MAX_KEYS: usize = 4096;
 
 /// A key pressed.
+#[allow(missing_docs)] // The names are the ones written on the keys.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Key {
     /// A character typed (`d`, `$`, `D`, `é`).

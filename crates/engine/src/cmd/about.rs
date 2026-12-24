@@ -57,7 +57,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("app.debugInfo", "Debug Information", "Help", debug_info)
             .note("the version, the system, the language, the theme and the vault's size, as text copied to the clipboard for a bug report; no note's name or content")

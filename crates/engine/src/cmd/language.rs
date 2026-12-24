@@ -28,7 +28,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("app.setLanguage", "Language", "Settings › General", set_language)
             .note("the language of the menus, settings and messages; auto: the system's")

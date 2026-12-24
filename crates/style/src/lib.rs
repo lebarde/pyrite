@@ -36,8 +36,6 @@
 //! - A rule that can't apply is reported rather than silently kept
 //!   (`selectors_that_never_match_are_warned_about`).
 
-#![warn(missing_docs)]
-
 pub mod animation;
 pub mod parse;
 pub mod props;

@@ -18,6 +18,7 @@ use crate::at;
 use crate::look;
 use crate::{App, icons, tabs};
 
+/// The title bar's node in the style tree.
 pub const TITLEBAR: Node<'static> = Node::new("titlebar");
 
 /// Side of a title bar button (the window's buttons are wider, as on most systems).
@@ -599,8 +600,6 @@ impl App {
         ctx.send_viewport_cmd(cmd);
     }
 
-    /// Without the system's frame, the window's edges resize it (not while maximized or full
-    /// screen).
     /// The title bar's ground is dragged: the window manager moves the window, if the press
     /// was on the bare ground and the button is still down. Asked otherwise (a press on a tab,
     /// or already released), GNOME keeps the move waiting and swallows the next click: each
@@ -615,6 +614,8 @@ impl App {
         }
     }
 
+    /// Without the system's frame, the window's edges resize it (not while maximized or full
+    /// screen).
     pub(crate) fn resize_edges(&mut self, ctx: &egui::Context) {
         use egui::viewport::ResizeDirection as D;
         if !self.frameless {

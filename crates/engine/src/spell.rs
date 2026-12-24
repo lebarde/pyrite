@@ -83,7 +83,9 @@ impl std::fmt::Debug for Spell {
 /// beside it).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Found {
+    /// Its name.
     pub name: String,
+    /// The rules' file.
     pub aff: PathBuf,
 }
 
@@ -174,14 +176,17 @@ impl Spell {
         self.settings.enabled && !self.loaded.is_empty()
     }
 
+    /// Whether words are checked.
     pub fn is_enabled(&self) -> bool {
         self.settings.enabled
     }
 
+    /// One more at each change: what was underlined with another must be looked at again.
     pub fn version(&self) -> u64 {
         self.version
     }
 
+    /// Why the dictionaries can't be used, if they can't.
     pub fn problem(&self) -> Option<&str> {
         self.problem.as_deref()
     }
@@ -191,6 +196,7 @@ impl Spell {
         self.loaded.iter().map(|l| l.name.as_str()).collect()
     }
 
+    /// The words the person added.
     pub fn added_words(&self) -> &BTreeSet<String> {
         &self.words
     }

@@ -129,7 +129,7 @@ fn zoomable(s: &Session) -> Option<&'static str> {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let loc = "Media";
     vec![
         CommandSpec::new("media.open", "Open Media", loc, open_media)

@@ -84,6 +84,7 @@ impl Filter {
         Filter::new(&s.options.excluded)
     }
 
+    /// Whether nothing is excluded.
     pub fn is_empty(&self) -> bool {
         self.starts.is_empty() && self.patterns.is_empty()
     }

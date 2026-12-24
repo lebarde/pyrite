@@ -3,7 +3,8 @@
 //! - every progress doc (ROADMAP.md and docs/*.md, except generated ones) starts with a status
 //!   line `> **Last reviewed:** … · **Last updated:** … · **Change:** …`;
 //! - every relative Markdown link in the root's documents and docs/ points to a file that exists;
-//! - the visits of the code (docs/code) name and quote code that exists ([`crate::visits`]).
+//! - the visits of the code (docs/code) name and quote code that exists ([`crate::visits`]);
+//! - so do the names that the code's own comments cite ([`crate::comments`]).
 
 use std::path::{Path, PathBuf};
 
@@ -108,8 +109,9 @@ pub fn run(root: &Path) -> Result<(), String> {
         .filter(|rel| rel.starts_with(crate::visits::VAULT))
         .collect();
     problems.extend(crate::visits::problems(root, &visits));
+    problems.extend(crate::comments::problems(root));
     if problems.is_empty() {
-        println!("docs: {} file(s) checked, status lines and links OK", files.len());
+        println!("docs: {} file(s) checked, status lines, links and names cited OK", files.len());
         Ok(())
     } else {
         Err(format!("{} docs problem(s):\n  {}", problems.len(), problems.join("\n  ")))

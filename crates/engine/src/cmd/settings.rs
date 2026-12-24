@@ -12,7 +12,7 @@ use crate::params::NoParams;
 use crate::{CmdResult, CommandSpec, Session};
 use pyrite_style::Scheme;
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("workspace.openSettings", "Open Settings", "View › Settings", open_settings)
             .shows(Shows::Settings)

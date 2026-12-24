@@ -2,9 +2,10 @@
 //! key (or one `{"method": "auth", "key": …}` per connection). The key is 256 random bits,
 //! written to `<profile>/control-key.local-<port>` (mode 0600 on Unix) and removed on exit.
 //!
-//! Any local program (and possibly a web page) can reach a loopback port: hence the key, the
-//! line limit, the authentication deadline and closing the connection on invalid JSON (so an
-//! HTTP request sent to the port can't run anything).
+//! Any local program (and possibly a web page) can reach a loopback port: hence the key
+//! (`requests_need_the_key`), the line limit, the authentication deadline
+//! (`a_slow_or_crowding_client_is_turned_away`) and closing the connection on invalid JSON, so an
+//! HTTP request sent to the port can't run anything (`invalid_json_closes_the_connection`).
 
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::{Ipv4Addr, TcpListener, TcpStream};
@@ -15,7 +16,9 @@ use std::time::Duration;
 use pyrite_engine::Session;
 use serde_json::{Value, json};
 
+/// The longest request, in bytes: a batch fits, a client that never ends its line is cut off.
 pub const MAX_LINE: usize = 1024 * 1024;
+/// How long a connection may stay without giving the key (`UntilAuthorised` measures it).
 pub const AUTH_DEADLINE: Duration = Duration::from_secs(30);
 /// Connections served at once: agents open one or two; past this, a program opening them by
 /// the thousand (one thread each) is turned away.
@@ -41,6 +44,8 @@ impl Read for UntilAuthorised {
     }
 }
 
+/// Where the key of a channel on `port` is written: one file a port, so that two windows don't
+/// overwrite each other's. `None` when there is no profile folder to put it in.
 pub fn key_path(port: u16) -> Option<PathBuf> {
     pyrite_engine::io::profile_dir().map(|d| d.join(format!("control-key.local-{port}")))
 }
@@ -71,6 +76,8 @@ impl Drop for KeyFile {
     }
 }
 
+/// Write the key where only the user can read it, for as long as the [`KeyFile`] lives. The right to
+/// read is set when the file is made, never after: between the two, anyone could.
 pub fn write_key(path: &Path, key: &str) -> Result<KeyFile, String> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| format!("{}: {e}", dir.display()))?;

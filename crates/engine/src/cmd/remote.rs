@@ -20,7 +20,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("embed.externalImage", "Show Pictures from the Internet", "Media", show)
             .note("the active note's pictures from the internet (`![](https://…)`) load, while the window is open; `always`: for every note, from now on. Loading one tells its server your address. Answers how many the note has")

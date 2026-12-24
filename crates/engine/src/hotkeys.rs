@@ -74,8 +74,11 @@ fn same_key(a: &str, b: &str) -> bool {
 /// One row of the list of hotkeys.
 #[derive(Clone, Debug)]
 pub struct Hotkey {
+    /// The command's id.
     pub spec_id: &'static str,
+    /// Its name.
     pub label: &'static str,
+    /// Its place in the window.
     pub location: &'static str,
     /// Its key now (`""`: none).
     pub key: String,

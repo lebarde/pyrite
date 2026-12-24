@@ -14,7 +14,7 @@ use crate::cmd::text::delete_selection;
 use crate::params::NoParams;
 use crate::{CmdError, CmdResult, CommandSpec, Selection, Session};
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("text.enter", "New Paragraph", "Keyboard", enter).at_each_cursor().key("Enter"),
         CommandSpec::new("text.lineBreak", "Line Break", "Keyboard", line_break)

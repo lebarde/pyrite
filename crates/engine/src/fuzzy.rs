@@ -10,7 +10,9 @@ pub const MAX_QUERY: usize = 128;
 /// `char`s) of the candidate, for highlighting.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Match {
+    /// How good it is.
     pub score: i32,
+    /// What to highlight.
     pub chars: Vec<usize>,
 }
 
@@ -50,6 +52,7 @@ fn is_word_start(prev: Option<char>, c: char) -> bool {
 pub struct Query(Vec<char>);
 
 impl Query {
+    /// Get a query ready, once for all the candidates: case and accents set aside, blanks ignored.
     pub fn new(query: &str) -> Query {
         // (An accent typed apart from its letter isn't one to find.)
         let told = |c: &char| !c.is_whitespace() && !unicode_normalization::char::is_combining_mark(*c);

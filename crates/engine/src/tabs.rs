@@ -28,7 +28,9 @@ pub struct Tab {
     pub id: u64,
     /// Pinned: it isn't closed by accident, and what opens from it opens in a new tab.
     pub pinned: bool,
+    /// The note. An empty one in a tab that shows something else.
     pub doc: Document,
+    /// The caret and the selection.
     pub sel: Selection,
     /// The other cursors ([`crate::cursors`]).
     pub others: Vec<Selection>,
@@ -37,6 +39,7 @@ pub struct Tab {
     pub paired: Option<Pos>,
     /// The file the note was opened from or last saved to.
     pub path: Option<PathBuf>,
+    /// The note has changes its file doesn't.
     pub dirty: bool,
     pub(crate) history: Vec<Arc<Snapshot>>,
     pub(crate) redo: Vec<Arc<Snapshot>>,
@@ -126,11 +129,17 @@ pub struct Tabs {
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TabInfo {
+    /// Its id, while the session lives.
     pub id: u64,
+    /// What the tab bar shows.
     pub title: String,
+    /// Its file.
     pub path: Option<PathBuf>,
+    /// It has changes not saved.
     pub dirty: bool,
+    /// It is the one shown.
     pub active: bool,
+    /// It is pinned.
     pub pinned: bool,
     /// No note: a new tab, empty until something is opened in it.
     pub empty: bool,
@@ -622,21 +631,27 @@ pub mod saved {
     #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
     #[serde(default)]
     pub struct SavedTab {
+        /// Its file, from the vault's folder when it is inside.
         #[serde(skip_serializing_if = "Option::is_none")]
         pub path: Option<String>,
+        /// The graph it shows, instead of a file.
         #[serde(skip_serializing_if = "Option::is_none")]
         pub graph: Option<String>,
         /// The note's caret and selection when the window closed.
         #[serde(skip_serializing_if = "Option::is_none")]
         pub caret: Option<Selection>,
+        /// See [`Tab`](super::Tab).
         #[serde(skip_serializing_if = "std::ops::Not::not")]
         pub pinned: bool,
     }
 
+    /// The tabs, in order.
     #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
     #[serde(default)]
     pub struct SavedTabs {
+        /// From left to right.
         pub tabs: Vec<SavedTab>,
+        /// The active one's place.
         pub active: usize,
         /// The panes, holding the tabs by their place in `tabs` (none: one pane, as a file
         /// from before panes were kept).

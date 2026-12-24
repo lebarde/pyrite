@@ -53,7 +53,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("link.extractSelection", "Extract Selection to Note", "Links › Refactor", extract_selection)
             .note("in the folder for new notes, with a number when the name is taken; a link takes its place (Composer Options)")

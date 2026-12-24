@@ -10,12 +10,15 @@ use serde_json::{Map, Value};
 /// What a parameter takes.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Kind {
+    /// Any text.
     Text,
     /// A file or folder path (in the vault when relative).
     Path,
     /// A whole number.
     Integer,
+    /// Any number.
     Number,
+    /// A box to tick.
     Bool,
     /// One of these strings.
     Choice(Vec<String>),
@@ -26,8 +29,11 @@ pub enum Kind {
 /// One parameter of a command.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Field {
+    /// Its name in the JSON, shown beside the field.
     pub name: String,
+    /// The command doesn't run without it.
     pub required: bool,
+    /// What the field accepts.
     pub kind: Kind,
     /// What the description says about it.
     pub note: String,

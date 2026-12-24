@@ -12,11 +12,17 @@ use crate::palette::{Palette, Rgb};
 /// How a run of cells looks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub struct Look {
+    /// The text's colour, inverse, dim and hidden already applied.
     pub fg: Rgb,
+    /// The background's, the selection already applied.
     pub bg: Rgb,
+    /// Bold.
     pub bold: bool,
+    /// Italic.
     pub italic: bool,
+    /// Underlined, whichever underline the program asked for.
     pub underline: bool,
+    /// Struck through.
     pub strike: bool,
 }
 
@@ -28,7 +34,9 @@ pub struct Run {
     pub col: usize,
     /// How many cells it covers (a wide character covers two).
     pub cells: usize,
+    /// Its characters, combining marks included.
     pub text: String,
+    /// How they look.
     pub look: Look,
     /// Its characters are drawn as shapes ([`crate::glyphs`]: box drawing, blocks, braille),
     /// one a cell, not with the font. Such a run holds them alone.
@@ -38,27 +46,35 @@ pub struct Run {
 /// The cursor's shape.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Shape {
+    /// A filled cell.
     Block,
     /// A block's outline: the terminal doesn't have the keyboard.
     Hollow,
+    /// A bar before the character.
     Bar,
+    /// A line under the character.
     Underline,
 }
 
 /// Where the cursor is in the view, and how it looks.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Cursor {
+    /// Its line in the view, from 0.
     pub line: usize,
+    /// Its column, from 0.
     pub col: usize,
+    /// Its shape.
     pub shape: Shape,
     /// The program wants it to blink.
     pub blinking: bool,
+    /// Its colour.
     pub color: Rgb,
 }
 
 /// The view: what the window paints.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Screen {
+    /// How many cells a line has.
     pub cols: usize,
     /// One per line of the view, top to bottom.
     pub rows: Vec<Vec<Run>>,

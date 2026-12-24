@@ -8,7 +8,9 @@
 /// A point of an icon's outline, on the 24 × 24 grid.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Pt {
+    /// Across.
     pub x: f32,
+    /// Down.
     pub y: f32,
 }
 

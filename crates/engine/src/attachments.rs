@@ -38,6 +38,7 @@ pub fn media(tree: &VaultItem, max: usize) -> Vec<String> {
 /// What an embed shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Embedded {
+    /// A picture, at this path.
     Image(PathBuf),
     /// A note (its file), and the heading it starts at, if any.
     Note(PathBuf, Option<String>),

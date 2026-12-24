@@ -12,6 +12,7 @@ use serde::Serialize;
 /// Most columns a table may have (wider rows are cut there).
 pub const MAX_COLUMNS: usize = 64;
 
+/// Where a column's text sits, from the delimiter row.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Align {
@@ -20,15 +21,21 @@ pub enum Align {
     Start,
     /// `:--`: at the left, whichever way the text goes (as HTML's `text-align: left`).
     Left,
+    /// `:-:`
     Center,
+    /// `--:`
     Right,
 }
 
+/// What a row of a table is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Role {
+    /// The first row, the columns' names.
     Header,
+    /// The second, dashes and colons: hidden once rendered.
     Delimiter,
+    /// Any other.
     Body,
 }
 
@@ -37,10 +44,12 @@ pub enum Role {
 pub struct Table {
     /// Its blocks: the header is the first, the delimiter the second.
     pub blocks: Range<usize>,
+    /// One per column. A row may have fewer cells, or more.
     pub aligns: Vec<Align>,
 }
 
 impl Table {
+    /// What the line `block` is in this table; `None` outside it.
     pub fn role(&self, block: usize) -> Option<Role> {
         if !self.blocks.contains(&block) {
             return None;

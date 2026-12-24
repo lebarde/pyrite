@@ -2,6 +2,11 @@
 //! lasts as long as the page; a [`Store`] set by the web app keeps it beyond that: each change
 //! goes through it, and a change it refuses fails, so that a save never seems to work when it
 //! didn't (a browser gives a page a few megabytes).
+//!
+//! A name does here what it does in `std::fs`, whose documentation is the one to read; the few
+//! that aren't in it are [`crate::fsys`]'s own.
+
+#![allow(missing_docs)]
 
 use std::cell::{Cell, RefCell};
 use std::collections::BTreeMap;
@@ -14,8 +19,11 @@ use std::time::SystemTime;
 /// A change for the [`Store`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Change<'a> {
+    /// This file now holds these bytes.
     File(&'a Path, &'a [u8]),
+    /// This folder was made.
     Folder(&'a Path),
+    /// This file or folder is gone.
     Removed(&'a Path),
 }
 

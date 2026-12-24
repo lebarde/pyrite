@@ -4,8 +4,6 @@
 //! request) goes through these helpers: parsed with an error, never assumed finite, clamped to a
 //! sane range.
 
-#![warn(missing_docs)]
-
 /// Points per inch (the internal unit is the typographic point).
 pub const PT_PER_INCH: f64 = 72.0;
 /// The largest length the model accepts, in points (about 350 m): beyond is hostile input.

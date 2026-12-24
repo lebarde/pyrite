@@ -60,7 +60,7 @@ params! {
     }
 }
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let in_table = |s: &Session| if at(s).is_some() { None } else { Some("the caret is not in a table") };
     vec![
         CommandSpec::new("table.nextCell", "Next Cell", "Editor › Table", next_cell)

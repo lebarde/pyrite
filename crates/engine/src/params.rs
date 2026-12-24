@@ -30,6 +30,7 @@ pub trait Params: DeserializeOwned + 'static {
 
 /// The JSON Schema of a type that can be a parameter.
 pub trait Schema {
+    /// What a value of this type may be.
     fn schema() -> Value;
     /// May be left out (`Option<T>`).
     const OPTIONAL: bool = false;
@@ -40,6 +41,7 @@ pub trait Schema {
 pub struct Field {
     /// Its JSON name (`updateLinks`).
     pub name: String,
+    /// The command doesn't run without it.
     pub required: bool,
     /// What it is for (its doc comment).
     pub description: String,
@@ -52,7 +54,9 @@ pub struct Field {
 /// A command's parameters: their fields in order and a remark about them.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Shape {
+    /// The remark: what the fields' own descriptions don't say.
     pub description: String,
+    /// The fields.
     pub fields: Vec<Field>,
 }
 
@@ -285,6 +289,9 @@ fn kind_of(v: &Value) -> &'static str {
 ///
 /// A default given with `= value` is documentation: the field stays an `Option` and the
 /// command applies it (use a constant for both).
+///
+/// A comment here is not only for who reads the code: it goes into the schema, which agents read and
+/// pay for. So a parameter whose name says it all has none, and `missing_docs` doesn't ask.
 #[macro_export]
 macro_rules! params {
     (
@@ -297,6 +304,7 @@ macro_rules! params {
         }
     ) => {
         $(#[doc = $doc])*
+        #[allow(missing_docs)]
         #[derive(Debug, Clone, ::serde::Deserialize)]
         #[serde(deny_unknown_fields, rename_all = "camelCase")]
         $vis struct $name {
@@ -349,6 +357,7 @@ macro_rules! choice {
         }
     ) => {
         $(#[$meta])*
+        #[allow(missing_docs)]
         #[derive(Debug, Clone, Copy, PartialEq, Eq, ::serde::Deserialize, ::serde::Serialize)]
         $vis enum $name {
             $( $(#[doc = $vdoc])* #[serde(rename = $s)] $variant, )*
@@ -424,6 +433,7 @@ crate::params! {
 pub struct FilePath(pub String);
 
 impl FilePath {
+    /// The path as it was given.
     pub fn as_str(&self) -> &str {
         &self.0
     }

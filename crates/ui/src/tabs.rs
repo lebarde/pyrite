@@ -12,14 +12,19 @@ use pyrite_i18n::tr;
 
 use crate::look::{Look, button_state, paint_box, tint};
 
+/// The tab bar's node in the style tree.
 pub const TABBAR: Node<'static> = Node::new("tabbar");
 
 /// What the tab bar asks the app to do.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum TabAsk {
+    /// Show this tab.
     Activate(usize),
+    /// Close this one.
     Close(usize),
+    /// Close every other tab.
     CloseOthers(usize),
+    /// Open an empty tab.
     New,
     /// Activate this tab, then run a command (split).
     Then(usize, &'static str),

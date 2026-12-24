@@ -27,7 +27,9 @@ pub const BACKREF: Elem = Elem::new("span", &["footnote-backref"]);
 /// A footnote of the note, numbered.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Note {
+    /// What the note calls it (`note` in `[^note]`).
     pub label: String,
+    /// The number shown, from 1.
     pub number: usize,
     /// Its definition's line.
     pub def: usize,
@@ -38,6 +40,7 @@ pub struct Note {
 /// The note's footnotes: those referred to and defined, in the order of their first reference.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Footnotes {
+    /// In the order they are shown.
     pub notes: Vec<Note>,
     by_label: HashMap<String, usize>,
     /// Every definition line (gathered ones and those left out): hidden where they are.

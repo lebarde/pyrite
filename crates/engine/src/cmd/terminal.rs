@@ -81,7 +81,7 @@ params! {
 
 const LOCATION: &str = "Settings › Terminal";
 
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("terminal.open", "Open Terminal", "View › Terminal", open)
             .note("always in a new tab, in the folder Settings › Terminal names, running its shell; the window starts the program when it first shows the tab")

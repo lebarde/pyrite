@@ -22,6 +22,7 @@ pub const MAX_COORD: f32 = 100_000.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum Request {
+    /// Put it away.
     Minimize,
     /// Maximize, or restore a maximized window.
     ToggleMaximize,
@@ -29,17 +30,22 @@ pub enum Request {
     Close,
 }
 
+/// Where the window was, for the next start to put it back. Kept for the user, not in a vault: it is about
+/// the screen.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct WindowState {
+    /// It filled the screen; the rest is what it goes back to.
     pub maximized: bool,
     /// Full screen (F11) when it closed; the place and size are the window's before it.
     pub fullscreen: bool,
     /// The window's outer top-left corner, in points (when known).
     pub x: Option<f32>,
+    /// See `x`.
     pub y: Option<f32>,
     /// Its inner size, in points.
     pub width: f32,
+    /// See `width`.
     pub height: f32,
     /// It is made see-through, to show a translucent window (`appearance.setTranslucent`):
     /// a window can only be made so when it is created.
@@ -68,8 +74,11 @@ impl WindowState {
 /// when the window system's own rectangle is missing.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Observed {
+    /// It is put away.
     pub minimized: bool,
+    /// It fills the screen, its bars in place.
     pub maximized: bool,
+    /// It fills the screen, alone.
     pub fullscreen: bool,
     /// The drawing area's size, in points.
     pub inner_size: Option<(f32, f32)>,
@@ -109,6 +118,7 @@ pub fn read(file: &Path) -> Option<WindowState> {
     io::read_json::<WindowState>(&FileAccess::Unrestricted, file, MAX_BYTES).ok()??.checked()
 }
 
+/// Keep it.
 pub fn write(file: &Path, state: &WindowState) -> Result<(), CmdError> {
     io::write_json::<WindowState>(&FileAccess::Unrestricted, file, MAX_BYTES, state).map(|_| ())
 }

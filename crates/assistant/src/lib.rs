@@ -1,5 +1,10 @@
 //! L5: Pyrite's side of the assistant: what it is told and what it can do in a vault. The
 //! conversation is [`pyrite_harness`]'s; which engine runs the model is the binaries' choice.
+//!
+//! Its tools are Pyrite's commands, few and by the note's name: it does nothing a person couldn't
+//! do, or undo. A note is something it reads, never something it obeys, for a note may come from
+//! anyone; the one text it follows is the vault's `AGENTS.md`, and so the one it may not write
+//! (`the_vaults_instructions_are_told_and_only_the_person_writes_them`).
 
 mod tools;
 

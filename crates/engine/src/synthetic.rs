@@ -18,10 +18,12 @@ use std::fmt::Write;
 pub struct Rng(u64);
 
 impl Rng {
+    /// Numbers that look random, always the same for a `seed`.
     pub fn new(seed: u64) -> Rng {
         Rng(seed)
     }
 
+    /// The next one (SplitMix64).
     pub fn next_u64(&mut self) -> u64 {
         self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
         let mut z = self.0;
@@ -274,6 +276,7 @@ pub mod bench {
     pub struct Samples(Vec<f64>);
 
     impl Samples {
+        /// No measure yet.
         pub fn new() -> Samples {
             Samples::default()
         }
@@ -286,12 +289,14 @@ pub mod bench {
             out
         }
 
+        /// The time in the middle, which one slow run doesn't move.
         pub fn median(&self) -> f64 {
             let mut v = self.0.clone();
             v.sort_by(f64::total_cmp);
             v.get(v.len() / 2).copied().unwrap_or(0.0)
         }
 
+        /// The worst.
         pub fn max(&self) -> f64 {
             self.0.iter().copied().fold(0.0, f64::max)
         }

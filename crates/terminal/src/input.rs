@@ -3,6 +3,7 @@
 //! knows a toolkit: the window names its keys with [`Key`] and [`Mods`].
 
 /// A key that is not text: text goes as it is typed ([`crate::Terminal::text`]).
+#[allow(missing_docs)] // The names are the ones written on the keys.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Key {
     Enter,
@@ -28,7 +29,9 @@ pub enum Key {
 /// The modifiers held with a key.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Mods {
+    /// Shift.
     pub shift: bool,
+    /// Ctrl (Cmd, on a Mac, is the window's).
     pub ctrl: bool,
     /// Alt (Option on a Mac, when it is Meta): the key comes after an Escape.
     pub alt: bool,
@@ -164,6 +167,7 @@ pub fn paste_bytes(text: &str, bracketed: bool) -> Vec<u8> {
 }
 
 /// A mouse button, or a turn of the wheel.
+#[allow(missing_docs)] // The names say it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Button {
     Left,
@@ -179,8 +183,11 @@ pub enum Button {
 /// held, or [`Button::None`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MouseAction {
+    /// A button goes down, or the wheel turns.
     Press,
+    /// A button comes up.
     Release,
+    /// The pointer moves.
     Motion,
 }
 

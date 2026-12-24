@@ -84,7 +84,7 @@ impl Sources {
 
 /// A Rust text without its `//` comments (a line's end: a string holding `//` loses its own,
 /// which no name is in).
-fn without_comments(text: &str) -> String {
+pub fn without_comments(text: &str) -> String {
     let code = |l: &str| l.split_once("//").map_or(l, |(code, _)| code).to_string();
     text.lines().map(code).collect::<Vec<_>>().join("\n")
 }

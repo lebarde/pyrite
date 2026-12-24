@@ -27,6 +27,7 @@ use serde_json::{Value, json};
 use crate::lines::LineBatch;
 use crate::look::{Look, color, paint_box, tint};
 
+/// The graph's node in the style tree.
 pub const GRAPH: Node<'static> = Node::new("graph");
 
 /// What the graph view asks the app to do.

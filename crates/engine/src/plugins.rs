@@ -9,9 +9,13 @@ use crate::Session;
 /// A core plugin: its id (as the settings file writes it), name, what it does, and its
 /// commands: ids, or prefixes ending with `.` for a whole family.
 pub struct CorePlugin {
+    /// Its id.
     pub id: &'static str,
+    /// Its name.
     pub name: &'static str,
+    /// What it does, for the settings.
     pub doc: &'static str,
+    /// What goes away when it is turned off.
     pub commands: &'static [&'static str],
 }
 

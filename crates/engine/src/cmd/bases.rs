@@ -1,5 +1,5 @@
 //! Bases' commands ([`crate::bases`]): a `.base` file created, opened, embedded; its views
-//! (table, cards, list, board) added, chosen, renamed, removed; its filters, formulas,
+//! (table, cards, list, board, map) added, chosen, renamed, removed; its filters, formulas,
 //! columns, sort, groups, summaries and limit; its cells edited, selected, copied and pasted,
 //! with undo; its results searched, exported as CSV, copied, and answered as JSON to agents.
 //! A command acts on the base of the active tab, on its view shown unless `view` names one.
@@ -392,7 +392,7 @@ fn note(s: &Session) -> Option<&'static str> {
 }
 
 #[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
-pub fn specs() -> Vec<CommandSpec> {
+pub(crate) fn specs() -> Vec<CommandSpec> {
     let loc = "Bases";
     let mut v = vec![
         CommandSpec::new("bases.new", "New Base", loc, new_base)
@@ -595,6 +595,8 @@ fn change_base(s: &mut Session, f: impl FnOnce(&mut Base) -> Result<(), CmdError
     Ok(())
 }
 
+/// Open the base at `path`, on its view `view` (its name; the first without one), in the tab that has it
+/// if there is one.
 pub fn open_path(s: &mut Session, path: &Path, new_tab: bool, view: Option<&str>) -> CmdResult {
     let mut opened = BaseView::open(&s.access, path)?;
     opened.view = opened.base.view_index(view);

@@ -37,9 +37,13 @@ const SAME_LINE: f64 = 0.5;
 
 /// Why a PDF can't be shown (a window translates these).
 pub const NOT_A_PDF: &str = "This file isn't a PDF Pyrite can read.";
+/// It needs a password.
 pub const PROTECTED: &str = "This PDF is protected by a password.";
+/// It needs another one.
 pub const WRONG_PASSWORD: &str = "This password doesn't open this PDF.";
+/// There is nothing to show.
 pub const NO_PAGES: &str = "This PDF has no pages.";
+/// The file is damaged, or beyond what the reader knows.
 pub const UNREADABLE: &str = "This PDF couldn't be read.";
 
 /// A PDF, read.
@@ -56,21 +60,27 @@ impl std::fmt::Debug for PdfFile {
 
 /// A page rasterized: premultiplied RGBA, row after row.
 pub struct Raster {
+    /// In pixels.
     pub width: u32,
+    /// In pixels.
     pub height: u32,
+    /// Four bytes a pixel.
     pub rgba: Vec<u8>,
 }
 
 /// A letter of a page's text and its box, in points from the page's top left corner.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Letter {
+    /// The letter; several characters for a ligature.
     pub text: String,
+    /// Left, top, right, bottom.
     pub rect: [f32; 4],
 }
 
 /// A page's text: its letters in reading order (spaces and line ends added between them).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct PageText {
+    /// In reading order.
     pub letters: Vec<Letter>,
 }
 
@@ -78,12 +88,16 @@ pub struct PageText {
 /// when it leads elsewhere), how deep it is (0 at the top).
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct OutlineEntry {
+    /// What it says.
     pub title: String,
+    /// The page it leads to.
     pub page: Option<usize>,
+    /// How deep it is.
     pub depth: usize,
 }
 
 impl PageText {
+    /// The page's text, to search or copy.
     pub fn text(&self) -> String {
         self.letters.iter().map(|l| l.text.as_str()).collect()
     }
@@ -136,6 +150,7 @@ fn guarded<T>(f: impl FnOnce() -> T) -> Result<T, String> {
 }
 
 impl PdfFile {
+    /// Read a PDF without a password.
     pub fn read(bytes: Vec<u8>) -> Result<PdfFile, String> {
         PdfFile::read_with(bytes, "")
     }
@@ -158,6 +173,7 @@ impl PdfFile {
         Ok(PdfFile { pdf: Arc::new(pdf) })
     }
 
+    /// How many pages.
     pub fn pages(&self) -> usize {
         self.pdf.pages().len()
     }

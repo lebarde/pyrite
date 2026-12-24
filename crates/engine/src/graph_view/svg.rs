@@ -11,16 +11,22 @@ use super::{GraphData, GraphNode, NodeKind};
 
 /// The colours and sizes of the graph, read from the theme (`graph`, `node`, `link`).
 pub struct GraphLook {
+    /// Behind everything.
     pub background: pyrite_style::Rgba,
+    /// The names.
     pub label: pyrite_style::Rgba,
+    /// Their size.
     pub font_size: f32,
+    /// Their font.
     pub font_family: String,
     /// Fill, ring colour, ring width and radius for each kind of dot: `[note, unresolved, tag,
     /// current, group-1 … group-6]`.
     pub nodes: Vec<(pyrite_style::Rgba, pyrite_style::Rgba, f32, f32)>,
+    /// The links' colour and width.
     pub link: (pyrite_style::Rgba, f32),
     /// Multiples of the theme's sizes (the graph's settings).
     pub node_size: f32,
+    /// See `node_size`.
     pub link_width: f32,
 }
 

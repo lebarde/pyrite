@@ -43,6 +43,9 @@ unicode-bidi = "0.3"
 # Denied everywhere; `cargo xtask layers` allows it in one place only (UNSAFE_ALLOWED: Android's
 # entry point). `forbid` couldn't be lifted there.
 unsafe_code = "deny"
+# What a crate offers says what it is for (R8). Where the names say it all, `#[allow]` it and why:
+# a comment that repeats a name is one more thing to read.
+missing_docs = "warn"
 
 # The "never crash" rule (AGENTS.md), for every crate: no unwrap, expect, panic, unreachable,
 # todo or unimplemented, no indexing or slicing that can go out of bounds. Tests are exempt where

@@ -1,4 +1,19 @@
-//! The editing session: document, selection, undo/redo, file, status. One per window/document.
+//! The [`Session`]: the open note, the selection, the settings, and [`Session::run`], the one way
+//! to change them.
+//!
+//! `run` is a list of steps named after when they happen: `before` keeps what to go back to, `call`
+//! does the command (once, or at each cursor), then comes `succeeded` or `failed`. Their order gives
+//! the guarantees, so that a command has none to give itself:
+//!
+//! - **The way back is made first.** A command that fails, or panics, half-way needs no clean-up of
+//!   its own (`a_failed_command_changes_nothing`, `a_panicking_command_is_contained`). The same copy
+//!   is the undo step.
+//! - **One step for what the person asked.** A command may run others; only the outermost makes a
+//!   step (`a_macro_is_one_undo_step_and_repeat_reruns_the_last_command`). Letters typed in a row
+//!   are one too (`typing_is_one_undo_step_and_caret_moves_split_it`).
+//! - **A change is seen, not declared.** Whether the note changed is found by comparing its lines'
+//!   addresses with the copy's: a command that did nothing leaves no step and no note to save
+//!   (`a_command_without_effect_leaves_no_undo_step`).
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -22,14 +37,18 @@ const MAX_DEPTH: u8 = 4;
 /// A selection: where it started (anchor) and where the caret is (focus).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Selection {
+    /// The end that stays.
     pub anchor: Pos,
+    /// The end that moves.
     pub focus: Pos,
 }
 
 impl Selection {
+    /// No selection, a caret here.
     pub fn caret(p: Pos) -> Self {
         Selection { anchor: p, focus: p }
     }
+    /// Whether nothing is selected.
     pub fn is_collapsed(&self) -> bool {
         self.anchor == self.focus
     }
@@ -43,10 +62,14 @@ impl Selection {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum LeftView {
+    /// The file explorer.
     #[default]
     Files,
+    /// The search.
     Search,
+    /// The tags.
     Tags,
+    /// The bookmarks.
     Bookmarks,
 }
 
@@ -54,9 +77,12 @@ pub enum LeftView {
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum RightView {
+    /// The notes that link to the active one.
     #[default]
     Backlinks,
+    /// The note's headings; a PDF's pages.
     Outline,
+    /// The note's properties, and the vault's.
     Properties,
     /// The open note's outgoing links and the notes it names without a link.
     Outgoing,
@@ -72,7 +98,9 @@ pub enum RightView {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Workspace {
+    /// Whether the left panel is open.
     pub left_sidebar: bool,
+    /// Whether the right one is.
     pub right_sidebar: bool,
     /// The left panel's view (`workspace.showFiles`, `showSearch`, `showTags`).
     pub left_view: LeftView,
@@ -140,6 +168,8 @@ pub struct TextAction {
     pub editable: bool,
 }
 
+/// What is open and what the settings say: all that a command may read or change. The window, the command
+/// line and an agent each hold one, and change it by [`Session::run`].
 pub struct Session {
     /// The active tab: its note (`tab.doc`, `tab.sel`, `tab.path`, `tab.dirty`), undo and redo,
     /// or the graph or canvas it shows ([`crate::tabs`]).
@@ -318,6 +348,8 @@ fn default_registry() -> Arc<Registry> {
 }
 
 impl Session {
+    /// A session on `doc`, with every command. It keeps nothing for the next one (settings, habits,
+    /// snapshots, open tabs) until told where; `access` narrows what its commands may read and write.
     pub fn new(doc: Document) -> Self {
         Self::with_registry(doc, default_registry())
     }
@@ -461,6 +493,7 @@ impl Session {
         }
     }
 
+    /// Its commands.
     pub fn registry(&self) -> &Registry {
         &self.registry
     }
@@ -472,9 +505,11 @@ impl Session {
         self.tab.after_edit
     }
 
+    /// Whether there is an edit to take back.
     pub fn can_undo(&self) -> bool {
         !self.tab.history.is_empty()
     }
+    /// Whether there is one to do again.
     pub fn can_redo(&self) -> bool {
         !self.tab.redo.is_empty()
     }
@@ -764,6 +799,7 @@ impl Session {
         }
     }
 
+    /// The selected text.
     pub fn selected_text(&self) -> String {
         let (a, b) = self.tab.sel.ordered();
         self.tab.doc.text_range(a, b).unwrap_or_default()

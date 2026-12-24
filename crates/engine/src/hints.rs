@@ -32,6 +32,7 @@ pub const MAX_HINTS: usize = 6;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Field {
     /// The palette's, among the commands (`chat`: Tab goes to the chat).
+    #[allow(missing_docs)]
     Commands { chat: bool },
     /// A list's: one of its rows is chosen.
     List,
@@ -46,10 +47,11 @@ pub enum Field {
 #[serde(rename_all = "camelCase")]
 pub enum Context {
     /// The palette's field, a list's, a form's.
-    Commands {
-        chat: bool,
-    },
+    #[allow(missing_docs)]
+    Commands { chat: bool },
+    /// A list to choose from.
     List,
+    /// A command's parameters.
     Form,
     /// The chat's field.
     Chat,
@@ -58,9 +60,9 @@ pub enum Context {
     /// A new tab, nothing open in it.
     EmptyTab,
     /// The graph view (the whole vault's, or the active note's).
-    Graph {
-        local: bool,
-    },
+    #[allow(missing_docs)]
+    Graph { local: bool },
+    /// A board.
     Canvas,
     /// A note in Reading view.
     Reading,

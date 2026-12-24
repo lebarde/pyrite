@@ -22,6 +22,7 @@ use serde_json::{Value, json};
 use crate::lines::LineBatch;
 use crate::look::{Look, color, paint_box, tint};
 
+/// The canvas's node in the style tree.
 pub const CANVAS: Node<'static> = Node::new("canvas");
 
 /// Closest and farthest zoom.
@@ -93,9 +94,12 @@ enum Drag {
     },
 }
 
+/// What is selected on the board, by its id in the file: it stays selected if the file is read again.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Selected {
+    /// A card.
     Card(String),
+    /// An arrow.
     Arrow(String),
 }
 
@@ -149,6 +153,7 @@ pub struct CanvasPane {
     drag: Option<Drag>,
     /// Where a dragged or resized card is drawn until the command lands (canvas units).
     live: Option<(String, Rect)>,
+    /// What is selected (the first, when several cards are).
     pub selected: Option<Selected>,
     /// The other cards selected, beside `selected`.
     also: Vec<String>,

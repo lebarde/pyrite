@@ -6,7 +6,7 @@
 //!
 //! [`Session::run`] is the centre of the program: read it first, it is short. Then one command
 //! from end to end, `insert` in [`cmd::text`]; then [`tabs::Tab`], what a session is mostly
-//! made of. `docs/tour.md` follows a key press from the window to the disk.
+//! made of. `docs/code` (« A letter reaches the disk ») follows a key from the window to the disk.
 //!
 //! # Everything is a command
 //!

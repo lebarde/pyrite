@@ -74,6 +74,6 @@ Measured by a tool that can be re-run. Never present an estimate as a measuremen
 | [`docs/obsidian-inventory.md`](docs/obsidian-inventory.md) | what Obsidian has and Pyrite doesn't |
 | [`docs/parity-checklist.md`](docs/parity-checklist.md) | the catalog against the commands (generated) |
 | [`docs/behavior-parity.md`](docs/behavior-parity.md), [`ui-parity.md`](docs/ui-parity.md), [`file-format-parity.md`](docs/file-format-parity.md) | how Pyrite follows Obsidian, in detail |
-| [`docs/tour.md`](docs/tour.md), [`architecture.md`](docs/architecture.md) | how the code is built |
+| [`docs/code`](docs/code/Start%20here.md), [`architecture.md`](docs/architecture.md) | how the code is built |
 | [`docs/refactoring.md`](docs/refactoring.md), [`performance.md`](docs/performance.md) | the code's health |
 | [`docs/theming.md`](docs/theming.md), [`mcp.md`](docs/mcp.md), [`control-protocol.md`](docs/control-protocol.md), [`extensions.md`](docs/extensions.md), [`harness/`](docs/harness/README.md) | references and designs |

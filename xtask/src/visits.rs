@@ -7,7 +7,7 @@
 //!   path is found in the repository.
 //! - **A link to the repository on GitHub**: the file exists, and defines the name it is under.
 //!   (A visit links to the code this way: a relative link out of the vault opens nothing in it.)
-//! - **A visit in two languages** cites the same code in both.
+//! - **Every page is there in both languages**, and cites the same code in both.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -259,9 +259,7 @@ pub fn problems(root: &Path, files: &[String]) -> Vec<String> {
     let mut out: Vec<String> = pages.iter().flat_map(|(rel, page)| problems_of(root, rel, page, &sources)).collect();
     for (rel, page) in &pages {
         let Some(other) = &page.other else {
-            if rel.contains("/Visits/") || rel.contains("/Visites/") {
-                out.push(format!("{rel}: no `français:` or `english:` property names the visit in the other language"));
-            }
+            out.push(format!("{rel}: no `français:` or `english:` property names the page in the other language"));
             continue;
         };
         let named = format!("/{other}.md");

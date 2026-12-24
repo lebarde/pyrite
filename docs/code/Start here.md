@@ -1,7 +1,8 @@
 ---
 tags: [pyrite, code]
+français: "[[Commencez ici]]"
 ---
-Pyrite's code, to be visited like a building: come in, follow one thing from room to room, leave when you like. This folder is a vault: open it in Pyrite (`cargo run -p pyrite -- --vault docs/code`), and the backlinks and the graph will help you around. It reads on GitHub as well.
+Pyrite's code, to be visited like a building: come in, follow one thing from room to room, leave when you like. This folder is a vault: open it in Pyrite (`cargo run -p pyrite -- --vault docs/code`), and the backlinks and the graph will help you around. It reads on GitHub as well. [En français](Commencez%20ici.md).
 
 ## The building
 
@@ -20,19 +21,23 @@ render --> model["model: the note, a list of lines"]
 formats --> model
 ```
 
-If you remember one thing, let it be this: **the window decides nothing about your notes**. It turns what you do into a *command*, a name and its parameters, and hands it to the engine's `Session`. The menus, the keys, the mouse, the command line and an AI agent all knock on that same door, [`Session::run`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/session.rs).
-
 The other crates (formulas, diagrams, the terminal, the assistant…) hang from these floors; [architecture.md](https://github.com/lebarde/pyrite/blob/main/docs/architecture.md) lists them all.
+
+## Four things to remember
+
+- **One door.** The window decides nothing about your notes. It turns what you do into a *command*, a name and its parameters, and hands it to the engine. The menus, the keys, the mouse, the command line and an AI agent all knock at [`Session::run`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/session.rs), so every promise made there holds for all of them.
+- **The text is the truth.** A heading, a task, a link are worked out from the Markdown each time, never stored beside it.
+- **Whatever comes from outside may be wrong.** Files, parameters, agents: no crash, no endless loop. The test `hostile_params_never_panic` throws junk at every command.
+- **A frame costs what is on screen**, not what is in the vault.
 
 ## The visits
 
 Each takes about ten minutes, with the code open beside. The names and the excerpts are the real ones.
 
-| Visit | En français | What it shows |
-|---|---|---|
-| [A click becomes an action](Visits/A%20click%20becomes%20an%20action.md) | [Un clic devient une action](Visites/Un%20clic%20devient%20une%20action.md) | the window, the door, a command |
-
-[tour.md](https://github.com/lebarde/pyrite/blob/main/docs/tour.md) is an older visit, shorter: a letter typed, down to the disk.
+| Visit | What it shows |
+|---|---|
+| [A click becomes an action](Visits/A%20click%20becomes%20an%20action.md) | the window, the door, a command |
+| [A letter reaches the disk](Visits/A%20letter%20reaches%20the%20disk.md) | how a note changes, how it is drawn again, how it is saved without being lost |
 
 ## The notions
 
@@ -41,7 +46,18 @@ You know how to program but not Rust, or Rust but not egui? Each visit links to 
 - [Immediate mode](Notions/Immediate%20mode.md): why there are no widgets to be found
 - [Asking, not doing](Notions/Asking,%20not%20doing.md): what the borrow checker did to the shape of the window
 - [Bytes and characters](Notions/Bytes%20and%20characters.md): why a place in a note is a number of bytes
+- [Sharing instead of copying](Notions/Sharing%20instead%20of%20copying.md): why keeping the whole note at each letter costs nothing
+- [Errors are values](Notions/Errors%20are%20values.md): what the `?` everywhere are, and why Pyrite doesn't stop on a bug
 
 ## Can I trust these pages?
 
-`cargo xtask docs`, part of the checks before each commit, reads them. A function named here that no longer exists, an excerpt that no longer matches its file, a visit whose two languages cite different code: each fails the check. It can't tell whether the *explanation* is still right; if you find one that isn't, that is a bug.
+`cargo xtask docs`, part of the checks before each commit, reads them. A function named here that no longer exists, an excerpt that no longer matches its file, a page whose two languages cite different code: each fails the check. It can't tell whether the *explanation* is still right; if you find one that isn't, that is a bug.
+
+## And then?
+
+| To understand | Read |
+|---|---|
+| Why the code is cut as it is | [architecture.md](https://github.com/lebarde/pyrite/blob/main/docs/architecture.md), then each crate's first page (`cargo doc --no-deps --open`) |
+| The rules for working here | [AGENTS.md](https://github.com/lebarde/pyrite/blob/main/AGENTS.md) |
+| What is measured | [performance.md](https://github.com/lebarde/pyrite/blob/main/docs/performance.md) |
+| What is missing | [gaps.md](https://github.com/lebarde/pyrite/blob/main/docs/gaps.md) |

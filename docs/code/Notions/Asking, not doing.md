@@ -1,5 +1,6 @@
 ---
 tags: [notion, rust]
+français: "[[Demander, ne pas faire]]"
 ---
 Rust lets a value have many readers, or one writer, never both at once. The compiler checks it, and that check is called the *borrow checker*. `&Session` is a reader's pass, `&mut Session` the writer's.
 

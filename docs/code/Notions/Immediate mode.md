@@ -1,5 +1,6 @@
 ---
 tags: [notion, egui]
+français: "[[Le mode immédiat]]"
 ---
 In most window toolkits you create a button, keep it, and change it later. Two things then have to agree, your data and the widget that shows it, and a good part of the bugs come from them not agreeing.
 
@@ -20,4 +21,4 @@ What it changes when you read Pyrite:
 - **The order of the code is the order on the screen**, and of two things in the same place, the last one drawn gets the click.
 - **A frame must be cheap.** It runs at every refresh of the screen while something moves, so a view works only on what is in sight. At rest, no frame is drawn at all.
 
-In Pyrite: [`App::window`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/frame.rs) is that function for the whole window. Met in [A click becomes an action](../Visits/A%20click%20becomes%20an%20action.md).
+In Pyrite: [`App::window`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/frame.rs) is that function for the whole window. Met in [A click becomes an action](../Visits/A%20click%20becomes%20an%20action.md) and [A letter reaches the disk](../Visits/A%20letter%20reaches%20the%20disk.md).

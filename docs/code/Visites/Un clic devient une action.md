@@ -21,7 +21,7 @@ F-->>Vous: la note Goal
 
 ## 1. Une image commence
 
-Le bouton de la souris remonte. Le système prévient egui, egui demande une image, et [`App::window`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/frame.rs) s'exécute : toute la fenêtre, redessinée de haut en bas. Aucun bouton n'attend son clic nulle part, ce qui surprend tout le monde la première fois ([Immediate mode](../Notions/Immediate%20mode.md), en anglais comme les autres notions).
+Le bouton de la souris remonte. Le système prévient egui, egui demande une image, et [`App::window`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/frame.rs) s'exécute : toute la fenêtre, redessinée de haut en bas. Aucun bouton n'attend son clic nulle part, ce qui surprend tout le monde la première fois ([Le mode immédiat](../Carnet/Le%20mode%20imm%C3%A9diat.md)).
 
 Cette fonction est une bonne première page à lire. C'est la liste des étapes d'une image, et presque rien d'autre.
 
@@ -66,7 +66,7 @@ pub(super) struct Seg {
 
 (Un *galley* est le mot d'egui pour un texte mis en page, prêt à peindre.)
 
-Vous avez cliqué sur le `o` de Goal. [`target_at`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/editor/hit.rs) trouve la ligne sous le pointeur, et [`Line::link_under`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/editor/layout.rs) fait le reste : le caractère affiché à cet endroit porte le numéro 7 ; la carte dit que c'est l'octet 9 de la source ([pourquoi des octets ?](../Notions/Bytes%20and%20characters.md)) ; l'octet 9 est dans un lien. La réponse est une `Target::Link`.
+Vous avez cliqué sur le `o` de Goal. [`target_at`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/editor/hit.rs) trouve la ligne sous le pointeur, et [`Line::link_under`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/editor/layout.rs) fait le reste : le caractère affiché à cet endroit porte le numéro 7 ; la carte dit que c'est l'octet 9 de la source ([pourquoi des octets ?](../Carnet/Octets%20et%20caract%C3%A8res.md)) ; l'octet 9 est dans un lien. La réponse est une `Target::Link`.
 
 Une règle intervient ici, choisie par l'auteur de Pyrite. Tant que le curseur est *dans* un lien, vous êtes en train de l'écrire : un clic place le curseur au lieu de quitter la note. Ctrl+clic (`command`) le suit quand même :
 
@@ -78,7 +78,7 @@ Une règle intervient ici, choisie par l'auteur de Pyrite. Tant que le curseur e
 
 [`Editor::mouse`](https://github.com/lebarde/pyrite/blob/main/crates/ui/src/editor/pointer.rs) sait maintenant ce qui a été cliqué. Il n'ouvre rien. Il répond par une valeur, `Action::FollowLink`, qui remonte à travers les fonctions qui l'ont appelé.
 
-Il ne pourrait pas faire plus s'il le voulait : on lui a prêté la session pour la lire, pas pour la changer. C'est d'abord une règle de Rust, et ensuite une bonne habitude ([Asking, not doing](../Notions/Asking,%20not%20doing.md)).
+Il ne pourrait pas faire plus s'il le voulait : on lui a prêté la session pour la lire, pas pour la changer. C'est d'abord une règle de Rust, et ensuite une bonne habitude ([Demander, ne pas faire](../Carnet/Demander,%20ne%20pas%20faire.md)).
 
 ## 5. L'action devient une commande
 

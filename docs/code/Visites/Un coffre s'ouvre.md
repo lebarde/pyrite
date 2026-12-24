@@ -66,7 +66,7 @@ Maintenant, la partie longue : ouvrir chaque fichier, y trouver les liens, les 
 let read = crate::parallel::map(&notes, &|note: &&VaultPath| {
 ```
 
-[`map`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs) coupe la liste en autant de parts que l'ordinateur a de cœurs, seize au plus, les lit côte à côte, et rend les réponses dans l'ordre de la liste. On en a le droit parce que [`read_note`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs) n'a besoin que du texte qu'on lui donne : elle ne regarde ni l'index, ni les autres notes ([Partager le travail](../Carnet/Partager%20le%20travail.md)). C'est pourquoi elle dit que *Shop* nomme *Baker*, et pas de quelle note il s'agit. Elle ne peut pas le savoir.
+[`map`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs) coupe la liste en autant de parts que l'ordinateur a de cœurs, seize au plus, les lit côte à côte, et rend les réponses dans l'ordre de la liste. On en a le droit parce que [`read_note`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs) n'a besoin que du texte qu'on lui donne : elle ne regarde ni l'index, ni les autres notes ([Partager le travail](../Carnet/Partager%20le%20travail.md)). C'est pourquoi elle dit que *Shop* nomme *Baker*, et pas de quelle note il s'agit. Elle ne peut pas le savoir.
 
 Un fichier illisible reste une note : il a un nom, donc les liens vers lui mènent quelque part.
 
@@ -140,5 +140,5 @@ Puis cassez quelque chose. Dans `add_note` (`crates/engine/src/graph.rs`), enlev
 - [`an_unreadable_folder_leaves_the_vault_readable`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/io.rs) : l'étape 3
 - [`confinement_refuses_paths_outside_the_roots`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/io.rs) : le gardien de l'étape 2
 - [`indexing_thousands_of_notes_is_fast`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs) : l'étape 4, née du coffre qui prenait des minutes
-- [`results_keep_the_order_of_the_items`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs) : l'étape 5
+- [`results_keep_the_order_of_the_items`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs) : l'étape 5
 - [`refresh_follows_outside_changes`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/disk.rs) : l'étape 8

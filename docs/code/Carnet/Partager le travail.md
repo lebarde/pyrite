@@ -18,7 +18,7 @@ std::thread::scope(|scope| {
 Deux habitudes font le reste dans Pyrite :
 
 - **Distribuer ce qui ne dépend de rien.** Lire une note ne demande que son texte : mille notes se lisent dans n'importe quel ordre. Les ranger dans l'index modifie l'index ; un seul ouvrier le fait, ensuite. Le plus long est dans la première partie.
-- **Rendre les réponses dans l'ordre.** [`parallel::map`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs) renvoie ses résultats dans l'ordre de départ, quel que soit le thread arrivé le premier. Le même coffre donne le même index sur un cœur et sur seize, et un bug vu sur une machine se voit sur les autres.
+- **Rendre les réponses dans l'ordre.** [`parallel::map`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs) renvoie ses résultats dans l'ordre de départ, quel que soit le thread arrivé le premier. Le même coffre donne le même index sur un cœur et sur seize, et un bug vu sur une machine se voit sur les autres.
 
 En dessous de 64 éléments, elle ne prend pas cette peine : démarrer un thread coûte plus que lire quelques notes. Et dans un navigateur, où Pyrite n'a pas de threads, la même fonction fait le travail toute seule.
 

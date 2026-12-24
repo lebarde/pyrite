@@ -225,7 +225,7 @@ now; the results, what was fixed and what to optimize next are in
   and answers the mouse in one function (R7 cuts it).
 - The file explorer and the palette draw only the rows in view; the canvas indexes its cards
   once a frame; the graph's links are one mesh; the search pane waits for typing to pause.
-- `engine::parallel` shares a job out between the cores, results in order: `search.global`,
+- `geom::parallel` shares a job out between the cores, results in order: `search.global`,
   unlinked mentions and the graph's repulsion use it. The notes and tags come from the index,
   never from a walk of the disk.
 

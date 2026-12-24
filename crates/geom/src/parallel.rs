@@ -3,7 +3,8 @@
 //!
 //! The result is in the order of the input whatever the number of threads, so a job gives the
 //! same answer on one core and on sixteen. On wasm (no threads) and for small inputs, the work
-//! runs on the calling thread.
+//! runs on the calling thread. Here, at the bottom, because the engine and the crates under it
+//! share their work the same way (the engine offers it again as `pyrite_engine::parallel`).
 
 /// Inputs below this run on the calling thread: starting threads would cost more.
 const MIN_PARALLEL: usize = 64;

@@ -148,7 +148,7 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
    for typing to pause.
 7. **`search.global`, `nav.quickSwitcher` and `link.mentions` walked the disk** for the list of
    notes, and the search built a map of every tag of the vault at every call: the index knows
-   both. Reading the notes is shared out between the cores (`engine::parallel`), in batches,
+   both. Reading the notes is shared out between the cores (`geom::parallel`), in batches,
    the results in the vault's order (the same answer on one core and on sixteen).
 8. **The graph's repulsion** allocated a stack per dot and ran on one core: one stack per
    thread, the dots shared out between the cores (bit-identical results).

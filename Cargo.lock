@@ -3413,6 +3413,7 @@ dependencies = [
  "js-sys",
  "miniz_oxide 0.8.9",
  "pyrite-formats",
+ "pyrite-geom",
  "pyrite-i18n",
  "pyrite-model",
  "pyrite-render",

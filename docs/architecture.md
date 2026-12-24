@@ -12,7 +12,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 
 | Layer | Crate | Job |
 |---|---|---|
-| L0 | `geom` | units, measurement parsing, clamping helpers |
+| L0 | `geom` | units, measurement parsing, clamping helpers; work shared out between the cores (`parallel`) and crowds of dots (`quadtree`) |
 | L0 | `icon` | the application icon drawn from `assets/pyrite.svg`, and its files for the packages (PNG, ICO, ICNS) |
 | L0 | `build` | the build's identifier (its commit, `-dirty` when files were changed since), shown beside the version; the apps only depend on it, since it is built again whenever a source changes |
 | L1 | `model` | document model (`Arc`-shared blocks), edit primitives with checked positions |

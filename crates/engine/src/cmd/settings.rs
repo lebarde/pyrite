@@ -53,6 +53,8 @@ fn choice(
 ///   what the button says after a first click, which only arms it: a second one runs it);
 /// - `connectors`, `models`: the assistant's ([`crate::chat`]), as `connectors` and `models` list
 ///   them, changed with the `chat.*` commands;
+/// - `embeddings`: the models that read the notes for the map ([`crate::embeddings`]), as
+///   `embeddings.list` lists them, changed with the `embeddings.*` commands;
 /// - `hotkeys`: no value: the list of [`Session::hotkeys`], changed with `hotkeys.set`.
 ///
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
@@ -390,6 +392,9 @@ pub fn describe(s: &Session) -> Value {
         // The web has no terminal.
         if crate::terminal::available(s).is_none() {
             sections.push(crate::cmd::terminal::section(s));
+        }
+        if crate::embeddings::refused(s).is_none() {
+            sections.push(crate::cmd::embeddings::section(s));
         }
         sections.push(toolbars_section(s));
         sections.push(palette_section(s));

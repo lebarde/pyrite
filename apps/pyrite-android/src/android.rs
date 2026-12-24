@@ -138,6 +138,7 @@ fn session(android: &AndroidApp, shared: Option<&Path>) -> Session {
     session.remember_language(language(android).as_deref());
     session.remember_spell();
     session.remember_chat();
+    session.remember_embeddings();
     session.remember_terminal();
     // Translate, and the other apps that act on a selected text: in the text bar.
     session.text_apps = crate::java::text_apps(android);

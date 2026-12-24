@@ -6476,15 +6476,6 @@ msgstr "Sorodni zapiski"
 msgid "Show Related Notes"
 msgstr "Pokaži sorodne zapiske"
 
-msgid "Notes Without Vectors"
-msgstr "Zapiski brez vektorjev"
-
-msgid "Give Notes Their Vectors"
-msgstr "Daj zapiskom njihove vektorje"
-
-msgid "Map Source"
-msgstr "Vir zemljevida"
-
 msgid "By links"
 msgstr "Po povezavah"
 
@@ -7140,3 +7131,82 @@ msgstr[0] "{n} naloga"
 msgstr[1] "{n} nalogi"
 msgstr[2] "{n} naloge"
 msgstr[3] "{n} nalog"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Izpiši modele vložitev"
+
+msgid "Choose the Embedding Model"
+msgstr "Izberi model vložitev"
+
+msgid "Download an Embedding Model"
+msgstr "Prenesi model vložitev"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Dodaj model vložitev iz mape"
+
+msgid "Remove an Embedding Model"
+msgstr "Odstrani model vložitev"
+
+msgid "Embeddings"
+msgstr "Vložitve"
+
+msgid "Embedding model"
+msgstr "Model vložitev"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Majhen jezikovni model, ki bere zapiske po pomenu, za zemljevid tem in sorodne zapiske: pozna sopomenke in zbližuje jezike. Brez njega štejejo skupne besede"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "najmanjši: dober zemljevid, lahek za računalnik"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "najnatančnejši: loči bližnje teme, trikrat počasnejši"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "najhitrejši: za počasen računalnik ali ogromen trezor, manj natančen"
+
+msgid "None: the notes' own words"
+msgstr "Noben: besede zapiskov"
+
+msgid "Download…"
+msgstr "Prenesi…"
+
+msgid "From Hugging Face…"
+msgstr "Iz Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Iz mape…"
+
+msgid "From a server…"
+msgstr "S strežnika…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Izjava o zasebnosti Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Model prihaja iz Hugging Face, ki vidi vaš naslov IP in čas zahteve ter ju lahko shrani. Pyrite ne pošlje nič drugega. Vaši zapiski ostanejo v tem računalniku."
+
+msgid "Your notes will be sent to this server"
+msgstr "Vaši zapiski bodo poslani na ta strežnik"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Besedilo vseh zapiskov tega trezorja gre na {address}, in znova, ko se zapisek spremeni. Če strežnik ni v tem računalniku, jih lahko bere njegov upravljavec. Samo za ta trezor."
+
+msgid "Send the notes"
+msgstr "Pošlji zapiske"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Strežnik med povezovalniki pomočnika, ki daje vložitve, kot Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Njegovo ime na vrhu njegove strani: BERT, RoBERTa, XLM-RoBERTa, ModernBERT ali Model2Vec, do 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Njegovega povezovalnika ni več: uporabijo se besede zapiskov"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Model bere zapiske: {n} od {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Nastavitve › Vložitve"

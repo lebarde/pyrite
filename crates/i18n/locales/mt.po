@@ -6481,15 +6481,6 @@ msgstr "Noti relatati"
 msgid "Show Related Notes"
 msgstr "Uri n-noti relatati"
 
-msgid "Notes Without Vectors"
-msgstr "Noti mingħajr vetturi"
-
-msgid "Give Notes Their Vectors"
-msgstr "Agħti lin-noti l-vetturi tagħhom"
-
-msgid "Map Source"
-msgstr "Sors tal-mappa"
-
 msgid "By links"
 msgstr "Skont il-links"
 
@@ -7145,3 +7136,82 @@ msgstr[0] "{n} kompitu"
 msgstr[1] "{n} kompiti"
 msgstr[2] "{n} kompitu"
 msgstr[3] "{n} kompitu"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Elenka l-mudelli tal-embeddings"
+
+msgid "Choose the Embedding Model"
+msgstr "Agħżel il-mudell tal-embeddings"
+
+msgid "Download an Embedding Model"
+msgstr "Niżżel mudell tal-embeddings"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Żid mudell tal-embeddings minn folder"
+
+msgid "Remove an Embedding Model"
+msgstr "Neħħi mudell tal-embeddings"
+
+msgid "Embeddings"
+msgstr "Embeddings"
+
+msgid "Embedding model"
+msgstr "Mudell tal-embeddings"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mudell żgħir tal-lingwa li jaqra n-noti skont it-tifsira tagħhom, għall-mappa tas-suġġetti u n-noti relatati: jaf is-sinonimi u jqarreb il-lingwi. Mingħajru, jgħoddu l-kliem komuni"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "l-iżgħar: mappa tajba, ħafif għall-kompjuter"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "l-aktar fin: jagħraf suġġetti qrib, tliet darbiet aktar bil-mod"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "l-aktar mgħaġġel: għal kompjuter bil-mod jew kaxxaforti enormi, inqas preċiż"
+
+msgid "None: the notes' own words"
+msgstr "Xejn: il-kliem tan-noti stess"
+
+msgid "Download…"
+msgstr "Niżżel…"
+
+msgid "From Hugging Face…"
+msgstr "Minn Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Minn folder…"
+
+msgid "From a server…"
+msgstr "Minn server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Id-dikjarazzjoni tal-privatezza ta’ Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Il-mudell ġej minn Hugging Face, li jara l-indirizz IP tiegħek u l-ħin tat-talba, u jista’ jżommhom. Pyrite ma jibgħat xejn aktar. In-noti tiegħek jibqgħu f’dan il-kompjuter."
+
+msgid "Your notes will be sent to this server"
+msgstr "In-noti tiegħek se jintbagħtu lil dan is-server"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "It-test tan-noti kollha ta’ din il-kaxxaforti jmur għand {address}, u mill-ġdid meta nota tinbidel. Jekk mhux f’dan il-kompjuter, min imexxih jista’ jaqrahom. Għal din il-kaxxaforti biss."
+
+msgid "Send the notes"
+msgstr "Ibgħat in-noti"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Server mill-konnetturi tal-assistent li jagħti embeddings, bħal Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Ismu fil-quċċata tal-paġna tiegħu: BERT, RoBERTa, XLM-RoBERTa, ModernBERT jew Model2Vec, sa 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Il-konnettur tiegħu m’għadux hemm: jintuża l-kliem tan-noti"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Il-mudell qed jaqra n-noti: {n} minn {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Settings › Embeddings"

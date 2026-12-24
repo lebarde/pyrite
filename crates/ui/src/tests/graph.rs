@@ -279,7 +279,7 @@ fn the_graph_views_settings_act_on_it() {
 }
 
 /// Our own notes, of known subjects (`crates/atlas/src/tests`), in a vault.
-fn told_vault(name: &str) -> (std::path::PathBuf, Session) {
+pub(super) fn told_vault(name: &str) -> (std::path::PathBuf, Session) {
     let dir = fresh_dir(name);
     for note in include_str!("../../../atlas/src/tests/notes_en.txt").split("=== ").skip(1) {
         let (head, body) = note.split_once('\n').unwrap();
@@ -292,7 +292,7 @@ fn told_vault(name: &str) -> (std::path::PathBuf, Session) {
 }
 
 /// Frames until `ready`, the map being drawn on its own thread.
-fn wait_for(h: &mut Harness<'static, App>, ready: impl Fn(&App) -> bool) {
+pub(super) fn wait_for(h: &mut Harness<'static, App>, ready: impl Fn(&App) -> bool) {
     for _ in 0..500 {
         h.run_steps(1);
         if ready(h.state()) {

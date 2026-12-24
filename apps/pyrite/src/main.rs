@@ -293,6 +293,7 @@ fn remembered_session() -> Session {
     session.remember_language(sys_locale::get_locale().as_deref());
     session.remember_spell();
     session.remember_chat();
+    session.remember_embeddings();
     session.remember_terminal();
     session
 }

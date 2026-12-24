@@ -6466,15 +6466,6 @@ msgstr "Близькі нотатки"
 msgid "Show Related Notes"
 msgstr "Показати близькі нотатки"
 
-msgid "Notes Without Vectors"
-msgstr "Нотатки без векторів"
-
-msgid "Give Notes Their Vectors"
-msgstr "Дати нотаткам їхні вектори"
-
-msgid "Map Source"
-msgstr "Джерело карти"
-
 msgid "By links"
 msgstr "За посиланнями"
 
@@ -7129,3 +7120,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} завдання"
 msgstr[1] "{n} завдання"
 msgstr[2] "{n} завдань"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Список моделей ембедингів"
+
+msgid "Choose the Embedding Model"
+msgstr "Вибрати модель ембедингів"
+
+msgid "Download an Embedding Model"
+msgstr "Завантажити модель ембедингів"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Додати модель ембедингів із теки"
+
+msgid "Remove an Embedding Model"
+msgstr "Прибрати модель ембедингів"
+
+msgid "Embeddings"
+msgstr "Ембединги"
+
+msgid "Embedding model"
+msgstr "Модель ембедингів"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Невелика мовна модель, яка читає нотатки за змістом, для мапи тем і близьких нотаток: вона знає синоніми та зближує мови. Без неї враховуються спільні слова"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "найменша: добра мапа, легка для комп’ютера"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "найточніша: розрізняє близькі теми, утричі повільніша"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "найшвидша: для повільного комп’ютера чи величезного сховища, менш точна"
+
+msgid "None: the notes' own words"
+msgstr "Немає: слова самих нотаток"
+
+msgid "Download…"
+msgstr "Завантажити…"
+
+msgid "From Hugging Face…"
+msgstr "З Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Із теки…"
+
+msgid "From a server…"
+msgstr "Із сервера…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Заява про конфіденційність Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Модель надходить із Hugging Face, який бачить вашу IP-адресу та час запиту і може їх зберігати. Pyrite більше нічого не надсилає. Ваші нотатки лишаються на цьому комп’ютері."
+
+msgid "Your notes will be sent to this server"
+msgstr "Ваші нотатки буде надіслано на цей сервер"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Текст усіх нотаток цього сховища йде на {address}, і знову, коли нотатка змінюється. Якщо сервер не на цьому комп’ютері, його власник може їх прочитати. Лише для цього сховища."
+
+msgid "Send the notes"
+msgstr "Надіслати нотатки"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Сервер із конекторів асистента, який дає ембединги, як Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Її назва вгорі її сторінки: BERT, RoBERTa, XLM-RoBERTa, ModernBERT або Model2Vec, до 2 ГБ."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Її конектора вже немає: використовуються слова нотаток"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Модель читає нотатки: {n} із {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Налаштування › Ембединги"

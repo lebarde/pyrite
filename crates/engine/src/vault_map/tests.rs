@@ -9,7 +9,7 @@ use crate::model::Document;
 const NOTES: &str = include_str!("../../../atlas/src/tests/notes_en.txt");
 
 /// A vault of these notes, in no folder that says their subject, and its session, which keeps its maps.
-fn vault(name: &str) -> (PathBuf, Session) {
+pub(crate) fn vault(name: &str) -> (PathBuf, Session) {
     let dir = std::env::temp_dir().join(format!("pyrite-map-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(dir.join("vault")).unwrap();
@@ -22,20 +22,20 @@ fn vault(name: &str) -> (PathBuf, Session) {
     (dir, s)
 }
 
-fn opened(dir: &std::path::Path) -> Session {
+pub(crate) fn opened(dir: &std::path::Path) -> Session {
     let mut s = Session::new(Document::new());
     s.maps = Some(dir.join("cache"));
     s.run("vault.open", &json!({"path": dir.join("vault").to_str().unwrap()})).unwrap();
     s
 }
 
-fn subject(path: &str) -> &'static str {
+pub(crate) fn subject(path: &str) -> &'static str {
     let title = path.trim_end_matches(".md");
     let heads = NOTES.split("=== ").skip(1).filter_map(|n| n.lines().next()?.split_once(" | "));
     heads.into_iter().find(|(_, t)| *t == title).map_or("?", |(s, _)| s)
 }
 
-fn paths(v: &Value) -> Vec<String> {
+pub(crate) fn paths(v: &Value) -> Vec<String> {
     v.as_array().unwrap().iter().map(|n| n["path"].as_str().unwrap().to_string()).collect()
 }
 
@@ -144,53 +144,6 @@ fn a_window_is_never_held() {
     // Another vault: the map is no longer this one's.
     s.vault_root = Some(dir.clone());
     assert!(shown(&s).is_none());
-    let _ = std::fs::remove_dir_all(&dir);
-}
-
-/// Vectors from elsewhere: a source that knows the subjects, whatever the words, draws them as regions.
-#[test]
-fn vectors_given_from_outside_draw_the_map() {
-    let (dir, mut s) = vault("vectors");
-    let missing = s.run("map.missingVectors", &json!({"model": "scripted"})).unwrap();
-    let notes = missing["notes"].as_array().unwrap();
-    assert_eq!(missing["missing"], json!(42));
-    assert!(notes[0]["text"].as_str().unwrap().len() > 40);
-    assert!(s.run("map.setSource", &json!({"model": "scripted"})).is_err(), "no vectors yet");
-    let subjects = ["bread", "stars", "garden", "bicycle", "rome", "music"];
-    let vector = |i: usize, path: &str| -> Vec<f32> {
-        let own = subjects.iter().position(|x| *x == subject(path)).unwrap();
-        let noise = |j: usize| ((i * 31 + j * 17) % 13) as f32 * 0.02;
-        (0..32).map(|j| if j == own { 1.0 } else { 0.3 + noise(j) }).collect()
-    };
-    let mut given: Vec<Value> = notes
-        .iter()
-        .enumerate()
-        .map(|(i, n)| json!({"path": n["path"], "of": n["of"], "vector": vector(i, n["path"].as_str().unwrap())}))
-        .collect();
-    // One is late: it stands among the notes whose words are near its own.
-    let late = given.pop().unwrap();
-    given.push(json!({"path": "Nowhere.md", "of": "0", "vector": [1.0]}));
-    let r = s.run("map.giveVectors", &json!({"model": "scripted", "notes": given})).unwrap();
-    assert_eq!((r["kept"].clone(), r["refused"].clone()), (json!(41), json!(["Nowhere.md"])));
-    s.run("map.setSource", &json!({"model": "scripted"})).unwrap();
-    let map = current(&mut s).unwrap();
-    assert_eq!(map.model(), "scripted");
-    assert_eq!(map.regions.len(), 6);
-    let region = |path: &str| map.notes[map.find(path).unwrap()].region;
-    for n in map.notes.iter().filter(|n| Some(&*n.id) != late["path"].as_str()) {
-        let same = map.notes.iter().find(|m| subject(&m.id) == subject(&n.id)).unwrap();
-        assert_eq!(region(&n.id), region(&same.id), "{}", n.id);
-    }
-    // Kept for the model: a note that changed is the only one asked for again.
-    std::fs::write(dir.join("vault/Pedal.md"), "Half pedal, always.").unwrap();
-    s.run("vault.refresh", &json!({})).unwrap();
-    let left = s.run("map.missingVectors", &json!({"model": "scripted"})).unwrap();
-    let left = paths(&left["notes"]);
-    assert_eq!(left.len(), 2, "{left:?}");
-    assert!(left.contains(&"Pedal.md".into()));
-    // Back to the words.
-    s.run("map.setSource", &json!({"model": ""})).unwrap();
-    assert_eq!(current(&mut s).unwrap().model(), "");
     let _ = std::fs::remove_dir_all(&dir);
 }
 

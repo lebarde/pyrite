@@ -6468,15 +6468,6 @@ msgstr "Artimos pastabos"
 msgid "Show Related Notes"
 msgstr "Rodyti artimas pastabas"
 
-msgid "Notes Without Vectors"
-msgstr "Pastabos be vektorių"
-
-msgid "Give Notes Their Vectors"
-msgstr "Suteikti pastaboms jų vektorius"
-
-msgid "Map Source"
-msgstr "Žemėlapio šaltinis"
-
 msgid "By links"
 msgstr "Pagal nuorodas"
 
@@ -7131,3 +7122,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} užduotis"
 msgstr[1] "{n} užduotys"
 msgstr[2] "{n} užduočių"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Įterpinių modelių sąrašas"
+
+msgid "Choose the Embedding Model"
+msgstr "Pasirinkti įterpinių modelį"
+
+msgid "Download an Embedding Model"
+msgstr "Atsisiųsti įterpinių modelį"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Pridėti įterpinių modelį iš aplanko"
+
+msgid "Remove an Embedding Model"
+msgstr "Pašalinti įterpinių modelį"
+
+msgid "Embeddings"
+msgstr "Įterpiniai"
+
+msgid "Embedding model"
+msgstr "Įterpinių modelis"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mažas kalbos modelis, skaitantis pastabas pagal prasmę, temų žemėlapiui ir artimoms pastaboms: jis pažįsta sinonimus ir suartina kalbas. Be jo lemia bendri žodžiai"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "mažiausias: geras žemėlapis, lengvas kompiuteriui"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "tiksliausias: skiria artimas temas, tris kartus lėtesnis"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "greičiausias: lėtam kompiuteriui ar milžiniškai saugyklai, ne toks tikslus"
+
+msgid "None: the notes' own words"
+msgstr "Joks: pačių pastabų žodžiai"
+
+msgid "Download…"
+msgstr "Atsisiųsti…"
+
+msgid "From Hugging Face…"
+msgstr "Iš Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Iš aplanko…"
+
+msgid "From a server…"
+msgstr "Iš serverio…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face privatumo pareiškimas"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modelis ateina iš Hugging Face, kuri mato jūsų IP adresą ir užklausos laiką ir gali juos saugoti. Pyrite nieko daugiau nesiunčia. Jūsų pastabos lieka šiame kompiuteryje."
+
+msgid "Your notes will be sent to this server"
+msgstr "Jūsų pastabos bus išsiųstos į šį serverį"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Visų šios saugyklos pastabų tekstas keliauja į {address}, ir vėl, kai pastaba pasikeičia. Jei serveris ne šiame kompiuteryje, jo valdytojas gali jas skaityti. Tik šiai saugyklai."
+
+msgid "Send the notes"
+msgstr "Siųsti pastabas"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Serveris iš asistento jungčių, teikiantis įterpinius, kaip Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Jo pavadinimas puslapio viršuje: BERT, RoBERTa, XLM-RoBERTa, ModernBERT arba Model2Vec, iki 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Jo jungties nebėra: naudojami pastabų žodžiai"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modelis skaito pastabas: {n} iš {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Nustatymai › Įterpiniai"

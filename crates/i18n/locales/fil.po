@@ -6463,15 +6463,6 @@ msgstr "Mga kaugnay na tala"
 msgid "Show Related Notes"
 msgstr "Ipakita ang mga kaugnay na tala"
 
-msgid "Notes Without Vectors"
-msgstr "Mga talang walang vector"
-
-msgid "Give Notes Their Vectors"
-msgstr "Ibigay sa mga tala ang kanilang vector"
-
-msgid "Map Source"
-msgstr "Pinagmulan ng mapa"
-
 msgid "By links"
 msgstr "Ayon sa mga link"
 
@@ -7125,3 +7116,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} gawain"
 msgstr[1] "{n} na gawain"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Ilista ang mga embedding model"
+
+msgid "Choose the Embedding Model"
+msgstr "Pumili ng embedding model"
+
+msgid "Download an Embedding Model"
+msgstr "Mag-download ng embedding model"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Magdagdag ng embedding model mula sa folder"
+
+msgid "Remove an Embedding Model"
+msgstr "Alisin ang embedding model"
+
+msgid "Embeddings"
+msgstr "Mga embedding"
+
+msgid "Embedding model"
+msgstr "Embedding model"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Isang maliit na modelo ng wika na binabasa ang mga tala ayon sa kahulugan, para sa mapa ng mga paksa at mga kaugnay na tala: alam nito ang mga kasingkahulugan at pinaglalapit ang mga wika. Kung wala ito, ang magkakaparehong salita ang batayan"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "ang pinakamaliit: magandang mapa, magaan sa computer"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "ang pinakapino: napag-iiba ang magkakalapit na paksa, tatlong beses na mas mabagal"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "ang pinakamabilis: para sa mabagal na computer o napakalaking vault, hindi gaanong eksakto"
+
+msgid "None: the notes' own words"
+msgstr "Wala: ang mga salita ng mga tala mismo"
+
+msgid "Download…"
+msgstr "I-download…"
+
+msgid "From Hugging Face…"
+msgstr "Mula sa Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Mula sa folder…"
+
+msgid "From a server…"
+msgstr "Mula sa server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Pahayag sa privacy ng Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Galing ang modelo sa Hugging Face, na nakikita ang iyong IP address at oras ng kahilingan, at maaaring itago ang mga ito. Wala nang ibang ipinapadala ang Pyrite. Mananatili ang iyong mga tala sa computer na ito."
+
+msgid "Your notes will be sent to this server"
+msgstr "Ipapadala ang iyong mga tala sa server na ito"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Pupunta sa {address} ang teksto ng lahat ng tala ng vault na ito, at muli kapag nagbago ang isang tala. Kung wala ito sa computer na ito, mababasa ang mga iyon ng nagpapatakbo nito. Para sa vault na ito lamang."
+
+msgid "Send the notes"
+msgstr "Ipadala ang mga tala"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Isang server sa mga connector ng assistant na nagbibigay ng embedding, tulad ng Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Ang pangalan nito sa itaas ng pahina nito: BERT, RoBERTa, XLM-RoBERTa, ModernBERT o Model2Vec, hanggang 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Wala na ang connector nito: ginagamit ang mga salita ng mga tala"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Binabasa ng modelo ang mga tala: {n} sa {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Mga setting › Mga embedding"

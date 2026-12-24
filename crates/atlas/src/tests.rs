@@ -283,6 +283,25 @@ proptest::proptest! {
     }
 }
 
+/// The notes' vectors by the model of a folder (`PYRITE_ATLAS_MODEL`).
+fn turned(notes: &[Known], folder: &std::path::Path) -> Vec<Option<Vec<f32>>> {
+    let file = |name: &str| std::fs::read(folder.join(name)).ok();
+    let (config, tokenizer, weights) = (file("config.json"), file("tokenizer.json"), file("model.safetensors"));
+    let (modules, pooling) = (file("modules.json"), file("1_Pooling/config.json"));
+    let files = pyrite_embed::Files {
+        config: &config.unwrap(),
+        tokenizer: &tokenizer.unwrap(),
+        weights: &weights.unwrap(),
+        modules: modules.as_deref(),
+        pooling: pooling.as_deref(),
+        prompts: None,
+    };
+    let before = std::env::var("PYRITE_ATLAS_PROMPT").unwrap_or_default();
+    let model = pyrite_embed::Model::read(&files).unwrap().with_prompts(&before, "");
+    let texts: Vec<String> = notes.iter().map(|k| format!("{}\n{}", k.title, k.body)).collect();
+    model.embed_all(&texts, &|| true).unwrap().into_iter().map(Result::unwrap).collect()
+}
+
 #[test]
 #[ignore]
 fn judge() {
@@ -297,7 +316,10 @@ fn judge() {
     };
     for langs in [&["fr"][..], &["en"], &["fr", "en"]] {
         let notes: Vec<Known> = all().filter(|k| langs.contains(&&*k.lang)).collect();
-        let map = drawn(&notes);
+        let vectors = std::env::var("PYRITE_ATLAS_MODEL").ok().map(|m| turned(&notes, std::path::Path::new(&m)));
+        let of = |i: usize| vectors.as_ref()?.get(i)?.clone();
+        let given = vectors.is_some().then_some(Given { model: "judged", of: &of });
+        let map = Atlas::of(&list(notes.len()), &|i| notes.get(i).map(read), given.as_ref(), None, &|_| true).unwrap();
         println!(
             "{} {} notes, {} regions, {:.3?}",
             langs.join("+"),

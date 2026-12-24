@@ -7,6 +7,7 @@ mod chat;
 mod direction;
 mod dock;
 mod editor;
+mod embeddings;
 mod explorer;
 mod files;
 mod gestures;

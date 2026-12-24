@@ -266,6 +266,8 @@ pub struct Session {
     pub maps: Option<PathBuf>,
     /// The vault's map: its notes laid out by what they say.
     pub vault_map: crate::vault_map::VaultMap,
+    /// The language models that read the notes for it.
+    pub embeddings: crate::embeddings::Embeddings,
     /// The user's language choice's file (`cmd::language`), when the binary keeps it.
     pub language_file: Option<PathBuf>,
     /// `auto` or a language's code (`fr`).
@@ -405,6 +407,7 @@ impl Session {
             commands_file: None,
             maps: None,
             vault_map: crate::vault_map::VaultMap::default(),
+            embeddings: crate::embeddings::Embeddings::default(),
             language_file: None,
             language_choice: "auto".into(),
             system_language: None,

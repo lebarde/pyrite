@@ -51,7 +51,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 | R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6, R8 and R9 done, R7 under way | ~12 h |
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 and #29 done; #31 but for playing sounds and videos and selecting a PDF's text) | ~150 h |
 | B | Bases (#24) | done on 2026-11-10 (the map view waits: map tiles need the network, the owner's call) | — |
-| C | The map of subjects ([semantic-map.md](docs/semantic-map.md)), scheduled by the owner on 2026-12-24 | the map without a model done on 2026-12-24; a model's vectors wait for the owner's choice of their source | — |
+| C | The map of subjects ([semantic-map.md](docs/semantic-map.md)), scheduled by the owner on 2026-12-24 | the map by the notes' words, then by a language model (run in Pyrite, or a server's), done on 2026-12-24 | — |
 | X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | the contract, twelve modules and the trial done on 2026-12-24; external extensions wait for the owner; the bridge designed | ~330 h, the bridge's |
 
 ## Numbers (2026-11-10)
@@ -78,4 +78,4 @@ Measured by a tool that can be re-run. Never present an estimate as a measuremen
 | [`docs/code`](docs/code/Start%20here.md), [`architecture.md`](docs/architecture.md) | how the code is built |
 | [`docs/refactoring.md`](docs/refactoring.md), [`performance.md`](docs/performance.md) | the code's health |
 | [`docs/theming.md`](docs/theming.md), [`mcp.md`](docs/mcp.md), [`control-protocol.md`](docs/control-protocol.md), [`extensions.md`](docs/extensions.md), [`harness/`](docs/harness/README.md) | references and designs |
-| [`docs/semantic-map.md`](docs/semantic-map.md) | the map of subjects: how it is made, how good it is, what the owner has to choose |
+| [`docs/semantic-map.md`](docs/semantic-map.md) | the map of subjects: how it is made, how good it is, with a language model and without |

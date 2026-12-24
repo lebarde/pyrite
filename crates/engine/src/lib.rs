@@ -70,6 +70,7 @@ pub mod cursors;
 pub mod desktop;
 pub mod dictionaries;
 pub mod disk;
+pub mod embeddings;
 pub mod excluded;
 mod fsys;
 pub mod fuzzy;

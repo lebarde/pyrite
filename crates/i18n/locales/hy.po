@@ -6458,15 +6458,6 @@ msgstr "Մոտ նշումներ"
 msgid "Show Related Notes"
 msgstr "Ցույց տալ մոտ նշումները"
 
-msgid "Notes Without Vectors"
-msgstr "Նշումներ առանց վեկտորների"
-
-msgid "Give Notes Their Vectors"
-msgstr "Տալ նշումներին իրենց վեկտորները"
-
-msgid "Map Source"
-msgstr "Քարտեզի աղբյուրը"
-
 msgid "By links"
 msgstr "Ըստ հղումների"
 
@@ -7123,3 +7114,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} առաջադրանք"
 msgstr[1] "{n} առաջադրանք"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Ներդրումների մոդելների ցանկ"
+
+msgid "Choose the Embedding Model"
+msgstr "Ընտրել ներդրումների մոդելը"
+
+msgid "Download an Embedding Model"
+msgstr "Ներբեռնել ներդրումների մոդել"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Ավելացնել ներդրումների մոդել թղթապանակից"
+
+msgid "Remove an Embedding Model"
+msgstr "Հեռացնել ներդրումների մոդելը"
+
+msgid "Embeddings"
+msgstr "Ներդրումներ"
+
+msgid "Embedding model"
+msgstr "Ներդրումների մոդել"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Փոքր լեզվական մոդել, որը կարդում է նշումներն ըստ իմաստի՝ թեմաների քարտեզի և մոտ նշումների համար․ գիտի հոմանիշները և մոտեցնում է լեզուները։ Առանց դրա հաշվի են առնվում ընդհանուր բառերը"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "ամենափոքրը․ լավ քարտեզ, թեթև համակարգչի համար"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "ամենաճշգրիտը․ տարբերում է մոտ թեմաները, երեք անգամ դանդաղ"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "ամենաարագը․ դանդաղ համակարգչի կամ հսկա պահոցի համար, պակաս ճշգրիտ"
+
+msgid "None: the notes' own words"
+msgstr "Ոչ մեկը՝ նշումների սեփական բառերը"
+
+msgid "Download…"
+msgstr "Ներբեռնել…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face-ից…"
+
+msgid "From a folder…"
+msgstr "Թղթապանակից…"
+
+msgid "From a server…"
+msgstr "Սերվերից…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face-ի գաղտնիության հայտարարությունը"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Մոդելը գալիս է Hugging Face-ից, որը տեսնում է ձեր IP հասցեն և հարցման ժամը և կարող է պահել դրանք։ Pyrite-ը ուրիշ ոչինչ չի ուղարկում։ Ձեր նշումները մնում են այս համակարգչում։"
+
+msgid "Your notes will be sent to this server"
+msgstr "Ձեր նշումները կուղարկվեն այս սերվերին"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Այս պահոցի բոլոր նշումների տեքստը գնում է {address}, և կրկին, երբ նշումը փոխվում է։ Եթե այն այս համակարգչում չէ, այն վարողը կարող է կարդալ դրանք։ Միայն այս պահոցի համար։"
+
+msgid "Send the notes"
+msgstr "Ուղարկել նշումները"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Օգնականի միակցիչների սերվեր, որը տալիս է ներդրումներ, ինչպես Ollama-ն։"
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Նրա անունը իր էջի վերևում՝ BERT, RoBERTa, XLM-RoBERTa, ModernBERT կամ Model2Vec, մինչև 2 ԳԲ։"
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Նրա միակցիչն այլևս չկա․ օգտագործվում են նշումների բառերը"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Մոդելը կարդում է նշումները՝ {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Կարգավորումներ › Ներդրումներ"

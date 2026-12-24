@@ -45,3 +45,4 @@ other proprietary product.
 | `docs/images/multicursor.gif` | the Pyrite Team (a screenshot of Pyrite on a demo vault of our own text: several cursors editing at once (an animation)) | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/outline.pdf` | Pyrite's contributors (written by hand for the tests: two blank pages and an outline) | original, made for Pyrite | MIT (as the project) |
 | `crates/engine/src/media/testdata/locked.pdf` | Pyrite's contributors (`outline.pdf` encrypted with `pdftk`, AES-128, password "sesame") | original, made for Pyrite | MIT (as the project) |
+| `crates/embed/src/tests/` (`bert`, `modernbert`, `xlm-roberta`, `table`) | the Pyrite project | made for the tests: tiny models of each kind with random numbers and our own word list; the vectors expected of them computed with `sentence-transformers` 5.4.1 | MIT (this repository's) |

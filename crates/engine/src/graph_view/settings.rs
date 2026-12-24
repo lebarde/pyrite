@@ -69,8 +69,6 @@ pub struct GraphSettings {
     pub arrows: bool,
     /// How the notes are laid out.
     pub layout: GraphLayout,
-    /// The model whose vectors the map is drawn from (`map.setSource`); empty: the notes' own words.
-    pub vectors: String,
     /// The colours, the first that fits being taken.
     pub groups: Vec<ColorGroup>,
 }
@@ -88,7 +86,6 @@ impl Default for GraphSettings {
             text_fade: 0.0,
             arrows: false,
             layout: GraphLayout::default(),
-            vectors: String::new(),
             groups: Vec::new(),
         }
     }
@@ -128,9 +125,6 @@ impl GraphSettings {
         self.text_fade = within(self.text_fade, TEXT_FADE, d.text_fade);
         self.groups.retain(|g| is_color(&g.color) && g.query.len() <= MAX_QUERY);
         self.groups.truncate(MAX_GROUPS);
-        if self.vectors.len() > MAX_QUERY {
-            self.vectors.clear();
-        }
         self
     }
 

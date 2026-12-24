@@ -6442,15 +6442,6 @@ msgstr "Ghi chú liên quan"
 msgid "Show Related Notes"
 msgstr "Hiện ghi chú liên quan"
 
-msgid "Notes Without Vectors"
-msgstr "Ghi chú chưa có vectơ"
-
-msgid "Give Notes Their Vectors"
-msgstr "Gán vectơ cho ghi chú"
-
-msgid "Map Source"
-msgstr "Nguồn của bản đồ"
-
 msgid "By links"
 msgstr "Theo liên kết"
 
@@ -7103,3 +7094,82 @@ msgstr "Cài đặt › Tiện ích mở rộng"
 msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} nhiệm vụ"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Liệt kê mô hình nhúng"
+
+msgid "Choose the Embedding Model"
+msgstr "Chọn mô hình nhúng"
+
+msgid "Download an Embedding Model"
+msgstr "Tải mô hình nhúng"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Thêm mô hình nhúng từ thư mục"
+
+msgid "Remove an Embedding Model"
+msgstr "Gỡ mô hình nhúng"
+
+msgid "Embeddings"
+msgstr "Nhúng"
+
+msgid "Embedding model"
+msgstr "Mô hình nhúng"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Một mô hình ngôn ngữ nhỏ đọc ghi chú theo ý nghĩa, cho bản đồ chủ đề và ghi chú liên quan: nó biết từ đồng nghĩa và kéo các ngôn ngữ lại gần. Không có nó thì dựa vào từ chung"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "nhỏ nhất: bản đồ tốt, nhẹ cho máy tính"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "tinh nhất: phân biệt chủ đề gần nhau, chậm gấp ba"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "nhanh nhất: cho máy tính chậm hoặc kho rất lớn, kém chính xác hơn"
+
+msgid "None: the notes' own words"
+msgstr "Không: từ ngữ của chính ghi chú"
+
+msgid "Download…"
+msgstr "Tải xuống…"
+
+msgid "From Hugging Face…"
+msgstr "Từ Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Từ thư mục…"
+
+msgid "From a server…"
+msgstr "Từ máy chủ…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Tuyên bố quyền riêng tư của Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Mô hình đến từ Hugging Face, nơi thấy địa chỉ IP của bạn và thời điểm yêu cầu, và có thể lưu lại. Pyrite không gửi gì khác. Ghi chú của bạn ở lại trên máy tính này."
+
+msgid "Your notes will be sent to this server"
+msgstr "Ghi chú của bạn sẽ được gửi đến máy chủ này"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Văn bản của mọi ghi chú trong kho này được gửi đến {address}, và gửi lại khi ghi chú thay đổi. Nếu máy chủ không ở trên máy tính này, người vận hành có thể đọc chúng. Chỉ cho kho này."
+
+msgid "Send the notes"
+msgstr "Gửi ghi chú"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Một máy chủ trong các trình kết nối của trợ lý có cung cấp phép nhúng, như Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Tên ở đầu trang của nó: BERT, RoBERTa, XLM-RoBERTa, ModernBERT hoặc Model2Vec, tối đa 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Trình kết nối của nó không còn: dùng từ ngữ của ghi chú"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Mô hình đang đọc ghi chú: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Cài đặt › Nhúng"

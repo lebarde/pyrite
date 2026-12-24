@@ -6566,15 +6566,6 @@ msgstr "Notes proches"
 msgid "Show Related Notes"
 msgstr "Afficher les notes proches"
 
-msgid "Notes Without Vectors"
-msgstr "Notes sans vecteurs"
-
-msgid "Give Notes Their Vectors"
-msgstr "Donner leurs vecteurs aux notes"
-
-msgid "Map Source"
-msgstr "Source de la carte"
-
 msgid "By links"
 msgstr "Par liens"
 
@@ -7228,3 +7219,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} tâche"
 msgstr[1] "{n} tâches"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Lister les modèles d’embeddings"
+
+msgid "Choose the Embedding Model"
+msgstr "Choisir le modèle d’embeddings"
+
+msgid "Download an Embedding Model"
+msgstr "Télécharger un modèle d’embeddings"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Ajouter un modèle d’embeddings depuis un dossier"
+
+msgid "Remove an Embedding Model"
+msgstr "Retirer un modèle d’embeddings"
+
+msgid "Embeddings"
+msgstr "Embeddings"
+
+msgid "Embedding model"
+msgstr "Modèle d’embeddings"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Un petit modèle de langue qui lit les notes selon leur sens, pour la carte des sujets et les notes proches : il connaît les synonymes et rapproche les langues. Sans lui, elles se fondent sur les mots en commun"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "le plus petit : une bonne carte, léger pour l’ordinateur"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "le plus fin : il distingue des sujets voisins, trois fois plus lent"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "le plus rapide : pour un ordinateur lent ou un coffre immense, moins précis"
+
+msgid "None: the notes' own words"
+msgstr "Aucun : les mots des notes"
+
+msgid "Download…"
+msgstr "Télécharger…"
+
+msgid "From Hugging Face…"
+msgstr "Depuis Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Depuis un dossier…"
+
+msgid "From a server…"
+msgstr "Depuis un serveur…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Déclaration de confidentialité de Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Le modèle vient de Hugging Face, qui voit votre adresse IP et l’heure de la demande, et peut les conserver. Pyrite n’envoie rien d’autre. Vos notes restent sur cet ordinateur."
+
+msgid "Your notes will be sent to this server"
+msgstr "Vos notes seront envoyées à ce serveur"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Le texte de toutes les notes de ce coffre part vers {address}, et de nouveau quand une note change. S’il n’est pas sur cet ordinateur, la personne qui s’en occupe peut les lire. Pour ce coffre seulement."
+
+msgid "Send the notes"
+msgstr "Envoyer les notes"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Un serveur des connecteurs de l’assistant qui fournit des embeddings, comme Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Son nom en haut de sa page : BERT, RoBERTa, XLM-RoBERTa, ModernBERT ou Model2Vec, 2 Go au plus."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Son connecteur n’existe plus : les mots des notes servent à sa place"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Le modèle lit les notes : {n} sur {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Paramètres › Embeddings"

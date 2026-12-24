@@ -52,6 +52,8 @@ pub enum GraphAsk {
     OpenVault,
 }
 
+/// A model reading this many notes or fewer (an edit) isn't worth a word at the foot of the map.
+const FEW_NOTES: usize = 20;
 /// Closest and farthest zoom.
 const ZOOM: (f32, f32) = (0.02, 8.0);
 /// Below this zoom labels are hidden; they fade in over the next [`LABEL_FADE`]. Dots with
@@ -879,7 +881,12 @@ impl GraphPane {
                 let percent = (at * 100.0).round();
                 pyrite_i18n::fill(tr("Drawing the map… {n} %"), &[("n", &percent)])
             }
-            _ => return,
+            _ => match s.embeddings.reading.filter(|(_, all)| *all > FEW_NOTES) {
+                Some((done, all)) => {
+                    pyrite_i18n::fill(tr("The model reads the notes: {n} of {all}"), &[("n", &done), ("all", &all)])
+                }
+                None => return,
+            },
         };
         let style = look.style(&[GRAPH]);
         let galley = painter.layout_no_wrap(text, look.font(&style), tint(style.color, &style));

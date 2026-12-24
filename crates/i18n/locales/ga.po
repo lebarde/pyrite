@@ -6492,15 +6492,6 @@ msgstr "Nótaí gaolmhara"
 msgid "Show Related Notes"
 msgstr "Taispeáin nótaí gaolmhara"
 
-msgid "Notes Without Vectors"
-msgstr "Nótaí gan veicteoirí"
-
-msgid "Give Notes Their Vectors"
-msgstr "Tabhair a veicteoirí do na nótaí"
-
-msgid "Map Source"
-msgstr "Foinse na léarscáile"
-
 msgid "By links"
 msgstr "De réir nasc"
 
@@ -7160,3 +7151,82 @@ msgstr[1] "{n} thasc"
 msgstr[2] "{n} thasc"
 msgstr[3] "{n} dtasc"
 msgstr[4] "{n} tasc"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Liostaigh na samhlacha leabaithe"
+
+msgid "Choose the Embedding Model"
+msgstr "Roghnaigh an tsamhail leabaithe"
+
+msgid "Download an Embedding Model"
+msgstr "Íoslódáil samhail leabaithe"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Cuir samhail leabaithe leis ó fhillteán"
+
+msgid "Remove an Embedding Model"
+msgstr "Bain samhail leabaithe"
+
+msgid "Embeddings"
+msgstr "Leabuithe"
+
+msgid "Embedding model"
+msgstr "Samhail leabaithe"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Samhail bheag teanga a léann na nótaí de réir a gcéille, don léarscáil ábhar agus do na nótaí gaolmhara: tá comhchiallaigh ar eolas aici agus tugann sí teangacha le chéile. Gan í, is iad na focail i gcoiteann a chomhairtear"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "an ceann is lú: léarscáil mhaith, éadrom ar an ríomhaire"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "an ceann is beaichte: idirdhealaíonn sí ábhair ghaolmhara, trí huaire níos moille"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "an ceann is tapúla: do ríomhaire mall nó do chruinneachán ollmhór, níos lú beaichte"
+
+msgid "None: the notes' own words"
+msgstr "Ceann ar bith: focail na nótaí féin"
+
+msgid "Download…"
+msgstr "Íoslódáil…"
+
+msgid "From Hugging Face…"
+msgstr "Ó Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Ó fhillteán…"
+
+msgid "From a server…"
+msgstr "Ó fhreastalaí…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Ráiteas príobháideachais Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Tagann an tsamhail ó Hugging Face, a fheiceann do sheoladh IP agus am an iarratais, agus a fhéadann iad a choinneáil. Ní sheolann Pyrite aon rud eile. Fanann do nótaí ar an ríomhaire seo."
+
+msgid "Your notes will be sent to this server"
+msgstr "Seolfar do nótaí chuig an bhfreastalaí seo"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Téann téacs gach nóta den chruinneachán seo chuig {address}, agus arís nuair a athraíonn nóta. Mura bhfuil sé ar an ríomhaire seo, is féidir leis an té a ritheann é iad a léamh. Don chruinneachán seo amháin."
+
+msgid "Send the notes"
+msgstr "Seol na nótaí"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Freastalaí de chuid nascóirí an chúntóra a thugann leabuithe, mar Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "A hainm ag barr a leathanaigh: BERT, RoBERTa, XLM-RoBERTa, ModernBERT nó Model2Vec, suas le 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Tá a nascóir imithe: úsáidtear focail na nótaí"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Tá an tsamhail ag léamh na nótaí: {n} as {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Socruithe › Leabuithe"

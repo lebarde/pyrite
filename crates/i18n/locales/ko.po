@@ -6433,15 +6433,6 @@ msgstr "관련 노트"
 msgid "Show Related Notes"
 msgstr "관련 노트 표시"
 
-msgid "Notes Without Vectors"
-msgstr "벡터가 없는 노트"
-
-msgid "Give Notes Their Vectors"
-msgstr "노트에 벡터 부여"
-
-msgid "Map Source"
-msgstr "지도의 출처"
-
 msgid "By links"
 msgstr "링크별"
 
@@ -7094,3 +7085,82 @@ msgstr "설정 › 확장 기능"
 msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "할 일 {n}개"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "임베딩 모델 목록"
+
+msgid "Choose the Embedding Model"
+msgstr "임베딩 모델 선택"
+
+msgid "Download an Embedding Model"
+msgstr "임베딩 모델 다운로드"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "폴더에서 임베딩 모델 추가"
+
+msgid "Remove an Embedding Model"
+msgstr "임베딩 모델 제거"
+
+msgid "Embeddings"
+msgstr "임베딩"
+
+msgid "Embedding model"
+msgstr "임베딩 모델"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "노트를 뜻으로 읽는 작은 언어 모델로, 주제 지도와 관련 노트에 쓰입니다. 동의어를 알고 여러 언어를 가깝게 모읍니다. 없으면 공통 단어를 따릅니다"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "가장 작음: 좋은 지도, 컴퓨터에 가벼움"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "가장 정밀함: 가까운 주제도 구별, 세 배 느림"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "가장 빠름: 느린 컴퓨터나 거대한 보관함용, 덜 정확함"
+
+msgid "None: the notes' own words"
+msgstr "없음: 노트 자체의 단어"
+
+msgid "Download…"
+msgstr "다운로드…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face에서…"
+
+msgid "From a folder…"
+msgstr "폴더에서…"
+
+msgid "From a server…"
+msgstr "서버에서…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face 개인정보 보호 정책"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "모델은 Hugging Face에서 옵니다. IP 주소와 요청 시각이 보이며 보관될 수 있습니다. Pyrite는 다른 것을 보내지 않습니다. 노트는 이 컴퓨터에 남습니다."
+
+msgid "Your notes will be sent to this server"
+msgstr "노트가 이 서버로 전송됩니다"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "이 보관함의 모든 노트 텍스트가 {address}(으)로 전송되고, 노트가 바뀌면 다시 전송됩니다. 이 컴퓨터에 있는 서버가 아니면 운영자가 읽을 수 있습니다. 이 보관함에만 적용됩니다."
+
+msgid "Send the notes"
+msgstr "노트 보내기"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "어시스턴트의 커넥터 중 Ollama처럼 임베딩을 주는 서버."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "페이지 맨 위의 이름: BERT, RoBERTa, XLM-RoBERTa, ModernBERT 또는 Model2Vec, 최대 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "커넥터가 없어졌습니다: 노트의 단어를 사용합니다"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "모델이 노트를 읽는 중: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "설정 › 임베딩"

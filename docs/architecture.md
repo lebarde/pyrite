@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects: the atlas crate, L2; the extensions) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects: the atlas and embed crates, L2; the extensions) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
 structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
@@ -19,6 +19,7 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L1 | `model` | document model (`Arc`-shared blocks), edit primitives with checked positions |
 | L2 | `formats` | Markdown (lossless), native JSON and plain-text readers/writers (bytes in, bytes out) |
 | L2 | `style` | themes in a CSS subset: parser with diagnostics, property table, cascade over a style tree, the tree's vocabulary, cache ([theming.md](theming.md)) |
+| L2 | `embed` | texts turned into vectors by a small language model, for the map of subjects ([semantic-map.md](semantic-map.md#with-a-model)) |
 | L2 | `atlas` | the map of subjects: texts in; places, regions, names and coasts out, the same bits on every machine ([semantic-map.md](semantic-map.md)) |
 | L2 | `terminal` | a terminal: the program in a pseudo-terminal and xterm's emulation (`alacritty_terminal`), the view read out as runs of cells; needs none of ours, below the engine, which keeps a terminal in a tab; never built for the web (`NATIVE_ONLY` in `xtask/src/layers.rs`) |
 | L3 | `render` | Markdown lines to styled runs: inline syntax, style nodes, Source / Live Preview / Reading |

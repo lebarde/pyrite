@@ -6459,15 +6459,6 @@ msgstr "Rokon jegyzetek"
 msgid "Show Related Notes"
 msgstr "Rokon jegyzetek megjelenítése"
 
-msgid "Notes Without Vectors"
-msgstr "Vektor nélküli jegyzetek"
-
-msgid "Give Notes Their Vectors"
-msgstr "Vektorok megadása a jegyzetekhez"
-
-msgid "Map Source"
-msgstr "A térkép forrása"
-
 msgid "By links"
 msgstr "Hivatkozások szerint"
 
@@ -7121,3 +7112,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} feladat"
 msgstr[1] "{n} feladat"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Beágyazási modellek listája"
+
+msgid "Choose the Embedding Model"
+msgstr "Beágyazási modell kiválasztása"
+
+msgid "Download an Embedding Model"
+msgstr "Beágyazási modell letöltése"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Beágyazási modell hozzáadása mappából"
+
+msgid "Remove an Embedding Model"
+msgstr "Beágyazási modell eltávolítása"
+
+msgid "Embeddings"
+msgstr "Beágyazások"
+
+msgid "Embedding model"
+msgstr "Beágyazási modell"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Kis nyelvi modell, amely jelentésük szerint olvassa a jegyzeteket, a témák térképéhez és a rokon jegyzetekhez: ismeri a rokon értelmű szavakat, és közelebb hozza a nyelveket. Nélküle a közös szavak számítanak"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "a legkisebb: jó térkép, kíméli a számítógépet"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "a legfinomabb: a közeli témákat is megkülönbözteti, háromszor lassabb"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "a leggyorsabb: lassú számítógéphez vagy hatalmas széfhez, kevésbé pontos"
+
+msgid "None: the notes' own words"
+msgstr "Semelyik: a jegyzetek saját szavai"
+
+msgid "Download…"
+msgstr "Letöltés…"
+
+msgid "From Hugging Face…"
+msgstr "A Hugging Face-ről…"
+
+msgid "From a folder…"
+msgstr "Mappából…"
+
+msgid "From a server…"
+msgstr "Kiszolgálóról…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "A Hugging Face adatvédelmi nyilatkozata"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "A modell a Hugging Face-ről érkezik, amely látja az IP-címét és a kérés idejét, és megőrizheti őket. A Pyrite semmi mást nem küld. A jegyzetei ezen a számítógépen maradnak."
+
+msgid "Your notes will be sent to this server"
+msgstr "A jegyzeteit elküldjük erre a kiszolgálóra"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "A széf összes jegyzetének szövege ide megy: {address}, és újra, ha egy jegyzet változik. Ha nem ezen a számítógépen van, az üzemeltetője elolvashatja őket. Csak ehhez a széfhez."
+
+msgid "Send the notes"
+msgstr "Jegyzetek küldése"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Az asszisztens összekötőinek egyik kiszolgálója, amely beágyazásokat ad, mint az Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "A neve az oldala tetején: BERT, RoBERTa, XLM-RoBERTa, ModernBERT vagy Model2Vec, legfeljebb 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Az összekötője eltűnt: a jegyzetek szavai számítanak"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "A modell olvassa a jegyzeteket: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Beállítások › Beágyazások"

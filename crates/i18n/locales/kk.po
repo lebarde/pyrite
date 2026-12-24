@@ -6456,15 +6456,6 @@ msgstr "Жақын жазбалар"
 msgid "Show Related Notes"
 msgstr "Жақын жазбаларды көрсету"
 
-msgid "Notes Without Vectors"
-msgstr "Векторсыз жазбалар"
-
-msgid "Give Notes Their Vectors"
-msgstr "Жазбаларға векторларын беру"
-
-msgid "Map Source"
-msgstr "Картаның дереккөзі"
-
 msgid "By links"
 msgstr "Сілтемелер бойынша"
 
@@ -7118,3 +7109,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} тапсырма"
 msgstr[1] "{n} тапсырма"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Эмбеддинг модельдерінің тізімі"
+
+msgid "Choose the Embedding Model"
+msgstr "Эмбеддинг моделін таңдау"
+
+msgid "Download an Embedding Model"
+msgstr "Эмбеддинг моделін жүктеп алу"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Бумадан эмбеддинг моделін қосу"
+
+msgid "Remove an Embedding Model"
+msgstr "Эмбеддинг моделін алып тастау"
+
+msgid "Embeddings"
+msgstr "Эмбеддингтер"
+
+msgid "Embedding model"
+msgstr "Эмбеддинг моделі"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Жазбаларды мағынасына қарай оқитын шағын тіл моделі, тақырыптар картасы мен жақын жазбалар үшін: синонимдерді біледі, тілдерді жақындастырады. Онсыз ортақ сөздер ескеріледі"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "ең кішісі: жақсы карта, компьютерге жеңіл"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "ең дәлі: жақын тақырыптарды ажыратады, үш есе баяу"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "ең жылдамы: баяу компьютерге не үлкен қоймаға, дәлдігі төмендеу"
+
+msgid "None: the notes' own words"
+msgstr "Ешқайсысы: жазбалардың өз сөздері"
+
+msgid "Download…"
+msgstr "Жүктеп алу…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face-тен…"
+
+msgid "From a folder…"
+msgstr "Бумадан…"
+
+msgid "From a server…"
+msgstr "Серверден…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face құпиялық мәлімдемесі"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Модель Hugging Face-тен келеді, ол IP мекенжайыңызды және сұрау уақытын көреді, сақтай алады. Pyrite басқа ештеңе жібермейді. Жазбаларыңыз осы компьютерде қалады."
+
+msgid "Your notes will be sent to this server"
+msgstr "Жазбаларыңыз осы серверге жіберіледі"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Осы қойманың барлық жазбаларының мәтіні {address} мекенжайына барады, жазба өзгергенде қайтадан. Ол осы компьютерде болмаса, оны басқаратын адам оқи алады. Тек осы қойма үшін."
+
+msgid "Send the notes"
+msgstr "Жазбаларды жіберу"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Көмекші коннекторларының Ollama сияқты эмбеддинг беретін сервері."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Бетінің жоғарғы жағындағы атауы: BERT, RoBERTa, XLM-RoBERTa, ModernBERT не Model2Vec, 2 ГБ дейін."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Оның коннекторы жоқ: жазбалардың сөздері қолданылады"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Модель жазбаларды оқып жатыр: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Баптаулар › Эмбеддингтер"

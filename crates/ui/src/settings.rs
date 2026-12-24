@@ -34,6 +34,10 @@ pub struct Dialog {
     previews: crate::font_preview::Previews,
     /// The assistant's connectors and models.
     models: crate::models::Editor,
+    /// The models that read the notes for the map.
+    embeddings: crate::embedding_models::Editor,
+    /// The download of one is to stop.
+    stop_fetching: bool,
     /// On a phone, a section's page shows, not the list of them.
     page: bool,
     /// The settings as last described: computed again when a command ran (`Session::ran`),
@@ -103,7 +107,12 @@ impl App {
         let Some(mut dialog) = self.settings.take() else { return };
         let mut runs: Vec<(String, Value)> = Vec::new();
         dialog.hotkeys.listen(ctx, &self.session, &mut runs);
-        dialog.models.follow(ctx, &self.session, self.offered.as_ref());
+        let asked = dialog.embeddings.connector().or(dialog.models.connector()).map(String::from);
+        dialog.models.offers.follow(ctx, &self.session, self.offered.as_ref(), asked.as_deref());
+        if self.session.embeddings.doing.is_some() || self.session.embeddings.reading.is_some() {
+            // How far they are shows.
+            ctx.request_repaint_after(std::time::Duration::from_secs(1));
+        }
         let phone = self.compact;
         let mut open = true;
         if ctx.input_mut(|i| i.consume_key(Modifiers::NONE, Key::Escape)) {
@@ -165,6 +174,9 @@ impl App {
         dialog.described = described;
         for (id, params) in runs {
             self.run(&id, params);
+        }
+        if std::mem::take(&mut dialog.stop_fetching) {
+            self.stop_fetching();
         }
         if open {
             self.settings = Some(dialog);
@@ -341,6 +353,11 @@ fn setting(
         Some("fonts") => fonts(ui, look, set, dialog, runs),
         Some("connectors") => dialog.models.connectors(ui, look, set, runs),
         Some("models") => dialog.models.models(ui, look, set, runs),
+        Some("embeddings") => match dialog.embeddings.show(ui, set, &dialog.models.offers) {
+            Some(crate::embedding_models::Act::Run(id, params)) => runs.push((id.to_string(), params)),
+            Some(crate::embedding_models::Act::Stop) => dialog.stop_fetching = true,
+            None => {}
+        },
         _ => {}
     }
 }
@@ -391,7 +408,7 @@ impl<'a> Setting<'a> {
         let control = control_width(self.kind(), ui);
         ui.set_width((ui.available_width() - control - CONTROL_GAP).max(MIN_TEXT_WIDTH));
         let mut name = egui::RichText::new(self.label).strong();
-        if matches!(self.kind(), Some("connectors" | "models")) {
+        if matches!(self.kind(), Some("connectors" | "models" | "embeddings")) {
             name = name.heading();
         }
         let name = ui.add(egui::Label::new(name).sense(egui::Sense::click()));

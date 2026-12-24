@@ -70,6 +70,9 @@ impl Vault {
     fn open(&self, s: &mut Session) -> Result<(), Failure> {
         s.remember_vaults();
         s.remember_spell();
+        // The model that reads the notes for the map, and the connectors it may be at.
+        s.remember_chat();
+        s.remember_embeddings();
         s.keep_snapshots();
         let r = match self {
             Vault::None => return Ok(()),

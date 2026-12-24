@@ -6468,15 +6468,6 @@ msgstr "Srodne bilješke"
 msgid "Show Related Notes"
 msgstr "Prikaži srodne bilješke"
 
-msgid "Notes Without Vectors"
-msgstr "Bilješke bez vektora"
-
-msgid "Give Notes Their Vectors"
-msgstr "Daj bilješkama njihove vektore"
-
-msgid "Map Source"
-msgstr "Izvor karte"
-
 msgid "By links"
 msgstr "Po poveznicama"
 
@@ -7131,3 +7122,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} zadatak"
 msgstr[1] "{n} zadatka"
 msgstr[2] "{n} zadataka"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Popis modela ugradnje"
+
+msgid "Choose the Embedding Model"
+msgstr "Odaberi model ugradnje"
+
+msgid "Download an Embedding Model"
+msgstr "Preuzmi model ugradnje"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Dodaj model ugradnje iz mape"
+
+msgid "Remove an Embedding Model"
+msgstr "Ukloni model ugradnje"
+
+msgid "Embeddings"
+msgstr "Ugradnje"
+
+msgid "Embedding model"
+msgstr "Model ugradnje"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mali jezični model koji čita bilješke po značenju, za kartu tema i srodne bilješke: poznaje sinonime i zbližava jezike. Bez njega vrijede zajedničke riječi"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "najmanji: dobra karta, lagan za računalo"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "najfiniji: razlikuje bliske teme, triput sporiji"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "najbrži: za sporo računalo ili golem trezor, manje točan"
+
+msgid "None: the notes' own words"
+msgstr "Nijedan: riječi bilješki"
+
+msgid "Download…"
+msgstr "Preuzmi…"
+
+msgid "From Hugging Face…"
+msgstr "S Hugging Facea…"
+
+msgid "From a folder…"
+msgstr "Iz mape…"
+
+msgid "From a server…"
+msgstr "S poslužitelja…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Izjava o privatnosti Hugging Facea"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Model dolazi s Hugging Facea, koji vidi vašu IP adresu i vrijeme zahtjeva te ih može čuvati. Pyrite ne šalje ništa drugo. Vaše bilješke ostaju na ovom računalu."
+
+msgid "Your notes will be sent to this server"
+msgstr "Vaše će bilješke biti poslane na ovaj poslužitelj"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Tekst svih bilješki ovog trezora ide na {address}, i ponovno kad se bilješka promijeni. Ako poslužitelj nije na ovom računalu, može ih čitati onaj tko ga vodi. Samo za ovaj trezor."
+
+msgid "Send the notes"
+msgstr "Pošalji bilješke"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Poslužitelj iz konektora pomoćnika koji daje ugradnje, kao Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Njegovo ime na vrhu njegove stranice: BERT, RoBERTa, XLM-RoBERTa, ModernBERT ili Model2Vec, do 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Njegova konektora više nema: koriste se riječi bilješki"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Model čita bilješke: {n} od {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Postavke › Ugradnje"

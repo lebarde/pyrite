@@ -6458,15 +6458,6 @@ msgstr "Skyldir minnispunktar"
 msgid "Show Related Notes"
 msgstr "Sýna skylda minnispunkta"
 
-msgid "Notes Without Vectors"
-msgstr "Minnispunktar án vigra"
-
-msgid "Give Notes Their Vectors"
-msgstr "Gefa minnispunktum vigra sína"
-
-msgid "Map Source"
-msgstr "Uppruni kortsins"
-
 msgid "By links"
 msgstr "Eftir tenglum"
 
@@ -7120,3 +7111,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} verkefni"
 msgstr[1] "{n} verkefni"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Telja upp innfellingarlíkön"
+
+msgid "Choose the Embedding Model"
+msgstr "Velja innfellingarlíkan"
+
+msgid "Download an Embedding Model"
+msgstr "Sækja innfellingarlíkan"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Bæta við innfellingarlíkani úr möppu"
+
+msgid "Remove an Embedding Model"
+msgstr "Fjarlægja innfellingarlíkan"
+
+msgid "Embeddings"
+msgstr "Innfellingar"
+
+msgid "Embedding model"
+msgstr "Innfellingarlíkan"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Lítið mállíkan sem les minnispunktana eftir merkingu, fyrir efniskortið og skylda minnispunkta: það þekkir samheiti og færir tungumál saman. Án þess ráða sameiginleg orð"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "það minnsta: gott kort, létt fyrir tölvuna"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "það nákvæmasta: greinir skyld efni að, þrisvar sinnum hægara"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "það hraðasta: fyrir hæga tölvu eða risastóra hvelfingu, ónákvæmara"
+
+msgid "None: the notes' own words"
+msgstr "Ekkert: orð minnispunktanna sjálfra"
+
+msgid "Download…"
+msgstr "Sækja…"
+
+msgid "From Hugging Face…"
+msgstr "Frá Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Úr möppu…"
+
+msgid "From a server…"
+msgstr "Frá þjóni…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Persónuverndaryfirlýsing Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Líkanið kemur frá Hugging Face, sem sér IP-tölu þína og tíma beiðninnar og getur geymt þau. Pyrite sendir ekkert annað. Minnispunktarnir þínir verða áfram á þessari tölvu."
+
+msgid "Your notes will be sent to this server"
+msgstr "Minnispunktarnir þínir verða sendir á þennan þjón"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Texti allra minnispunkta í þessari hvelfingu fer til {address}, og aftur þegar minnispunktur breytist. Sé þjónninn ekki á þessari tölvu getur sá sem rekur hann lesið þá. Aðeins fyrir þessa hvelfingu."
+
+msgid "Send the notes"
+msgstr "Senda minnispunktana"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Þjónn meðal tenginga aðstoðarmannsins sem gefur innfellingar, eins og Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Heiti þess efst á síðu þess: BERT, RoBERTa, XLM-RoBERTa, ModernBERT eða Model2Vec, að hámarki 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Tenging þess er horfin: orð minnispunktanna eru notuð"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Líkanið les minnispunktana: {n} af {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Stillingar › Innfellingar"

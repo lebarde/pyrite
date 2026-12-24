@@ -6444,15 +6444,6 @@ msgstr "Nota berkaitan"
 msgid "Show Related Notes"
 msgstr "Tunjukkan nota berkaitan"
 
-msgid "Notes Without Vectors"
-msgstr "Nota tanpa vektor"
-
-msgid "Give Notes Their Vectors"
-msgstr "Beri nota vektornya"
-
-msgid "Map Source"
-msgstr "Sumber peta"
-
 msgid "By links"
 msgstr "Mengikut pautan"
 
@@ -7105,3 +7096,82 @@ msgstr "Tetapan › Sambungan"
 msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} tugas"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Senarai model pembenaman"
+
+msgid "Choose the Embedding Model"
+msgstr "Pilih model pembenaman"
+
+msgid "Download an Embedding Model"
+msgstr "Muat turun model pembenaman"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Tambah model pembenaman daripada folder"
+
+msgid "Remove an Embedding Model"
+msgstr "Buang model pembenaman"
+
+msgid "Embeddings"
+msgstr "Pembenaman"
+
+msgid "Embedding model"
+msgstr "Model pembenaman"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Model bahasa kecil yang membaca nota mengikut maknanya, untuk peta topik dan nota berkaitan: ia mengenal sinonim dan mendekatkan bahasa. Tanpanya, perkataan yang sama dikira"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "yang terkecil: peta yang baik, ringan untuk komputer"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "yang terhalus: membezakan topik yang dekat, tiga kali lebih perlahan"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "yang terpantas: untuk komputer perlahan atau brankas yang sangat besar, kurang tepat"
+
+msgid "None: the notes' own words"
+msgstr "Tiada: perkataan nota itu sendiri"
+
+msgid "Download…"
+msgstr "Muat turun…"
+
+msgid "From Hugging Face…"
+msgstr "Dari Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Dari folder…"
+
+msgid "From a server…"
+msgstr "Dari pelayan…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Kenyataan privasi Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Model ini datang dari Hugging Face, yang melihat alamat IP anda dan masa permintaan, dan boleh menyimpannya. Pyrite tidak menghantar apa-apa lagi. Nota anda kekal di komputer ini."
+
+msgid "Your notes will be sent to this server"
+msgstr "Nota anda akan dihantar ke pelayan ini"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Teks semua nota dalam brankas ini pergi ke {address}, dan sekali lagi apabila nota berubah. Jika bukan di komputer ini, pengendalinya boleh membacanya. Untuk brankas ini sahaja."
+
+msgid "Send the notes"
+msgstr "Hantar nota"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Pelayan daripada penyambung pembantu yang memberi pembenaman, seperti Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Namanya di bahagian atas halamannya: BERT, RoBERTa, XLM-RoBERTa, ModernBERT atau Model2Vec, hingga 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Penyambungnya sudah tiada: perkataan nota digunakan"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Model sedang membaca nota: {n} daripada {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Tetapan › Pembenaman"

@@ -1,10 +1,10 @@
 # The map of subjects
 
-> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** major (first version) · **Target:** none (Pyrite's own)
+> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** major (a language model may read the notes) · **Target:** none (Pyrite's own)
 
 The graph view draws a vault as a sky: the notes that link to one another make constellations. The map draws it as land: the notes that speak of the same things are neighbours, whatever their links, and each subject is a region with a name, a colour and a coast. The links are still drawn, so that one between two far subjects is a long line across the map.
 
-The owner scheduled it on 2026-12-24, in this order: a map without any model first; vectors from a model as an option after it, whose source is theirs to choose ([the owner's choices](#the-owners-choices)).
+The owner scheduled it on 2026-12-24, in this order: a map without any model first; then, their choice of the same day, a small language model that reads the notes, run in Pyrite or by a server ([With a model](#with-a-model)). It is an option: without one, everything here works by the notes' words.
 
 ## What there is
 
@@ -14,6 +14,7 @@ The owner scheduled it on 2026-12-24, in this order: a map without any model fir
 | A question placed on the map, with the notes that answer it: the field *Ask the map…*, or the palette | `map.search` |
 | The related notes, in the right panel: those not linked to the open note first, each with the words that bring them together, and *Link* to write a link to it at the caret | `workspace.showRelated`, `link.related` |
 | The map drawn again from nothing | `map.redraw` |
+| The model that reads the notes: Settings › Embeddings | `embeddings.list`, `embeddings.use`, `embeddings.download`, `embeddings.addFolder`, `embeddings.remove` |
 
 Agents have the same, and `map.regions` (the regions, or one with its notes), `graph.data {"map": true}` (the dots' places and regions) and `graph.exportSvg {"map": true}` (a picture). In a window, a command never waits for a map being drawn: it answers from the last one, or that it is on its way.
 
@@ -31,8 +32,10 @@ The rest of the graph keeps its sense on the map:
 | Layer | Where | What |
 |---|---|---|
 | L2 | `crates/atlas` | texts in; places, regions, names and coasts out. No file, no window, no network, no other crate of ours but `geom` |
+| L2 | `crates/embed` | a language model's files in, texts in; vectors out. No file opened, no window, no network; not built for the web |
+| L4 | `engine::embeddings` | which model, where it is, the notes it has to read, their vectors kept; the only part that goes on the network |
 | L4 | `engine::vault_map` | which notes, read from the vault; the map kept in the user's cache folder; the work as a value that runs on any thread; the commands in `cmd/map.rs` |
-| L6 | `ui::map_work`, `ui::lands`, `ui::related` | the thread, one drawing at a time and only when something shows the map; the painting; the panel |
+| L6 | `ui::map_work`, `ui::lands`, `ui::related`, `ui::embedding_models` | the threads, begun only when something shows the map; the painting; the panel; the settings' page |
 
 From the notes to the map, each step in a file of `crates/atlas/src`:
 
@@ -76,7 +79,7 @@ What these numbers don't say:
 - **It needs notes.** With seven notes for a subject, two in five of a note's five nearest are strangers; with twenty-five, one in seventeen. A vault of thirty notes has a map, not a reliable one.
 - **It was tuned on part of them.** On the notes kept apart, the tuning brought *Five* from 0.43 to 0.51 in French, from 0.39 to 0.54 in English and from 0.49 to 0.60 mixed.
 
-What it can't do, and a model could: know that `oven` and `four` are one thing, or `car` and `vehicle`, when no note of the vault says both. In the mixed vault of ordinary notes, five subjects of fourteen make one region in both languages (Rome, Japan, programming, video games, stoicism), the others two (`bois` and `joinery`, `voyage` and `touring`). A name is a word of the notes, not always the one a person would choose (`nature` for stoicism).
+What it can't do, and [a model can](#with-a-model): know that `oven` and `four` are one thing, or `car` and `vehicle`, when no note of the vault says both. In the mixed vault of ordinary notes, five subjects of fourteen make one region in both languages (Rome, Japan, programming, video games, stoicism), the others two (`bois` and `joinery`, `voyage` and `touring`). A name is a word of the notes, not always the one a person would choose (`nature` for stoicism).
 
 To judge a change: `PYRITE_ATLAS_NOTES=<folder> cargo test --release -p pyrite-atlas judge -- --ignored --nocapture`, on a folder of notes in the form of ours; it prints these marks and draws the maps.
 
@@ -94,35 +97,82 @@ None of it is on the window's thread. A frame of the map of 20,000 notes takes 3
 
 **Where it is offered.** The owner wants it only where the machine can bear it. The measures give a simple ground: *is there a thread beside the window's?* With one, the first map of the biggest vault takes under a minute on a single core of this machine, so minutes at worst on a slow one, once, without holding anything up: every device but the web has it, up to 20,000 notes, the most the graph draws. On the web the page would freeze, so the limit is 750 notes. Over the limit, the command, the switch and the panel say why. (A phone was not measured.)
 
-## Vectors from elsewhere
+## With a model
 
-A model that knows languages turns a text into some hundreds of numbers, near ones for near meanings. The map can be drawn from such vectors instead of words, and Pyrite asks no model for them. The door is three commands, marked experimental:
+A small language model (an *embedding* model) turns a text into some hundreds of numbers, near ones for near meanings: `oven` and `four`, `car` and `vehicle`. When the person chooses one, the map, the related notes and the questions asked of the map go by it. The words still name the regions, and stand for a note the model hasn't read yet.
 
-1. `map.missingVectors {"model"}`: the notes the model gave no vector for since they changed, each with the text to turn into one.
-2. `map.giveVectors {"model", "notes": [{"path", "of", "vector"}]}`: they are kept in the user's cache folder, per note and per model.
-3. `map.setSource {"model"}`: the map is drawn from them; `""` goes back to words.
+### Which ones
 
-A note without its vector yet stands by its words. `map.search` takes the question's own `vector`; without one the question goes by its words. Names always come from words.
+| | Download | Its network | Notes a second | 1,038 notes, all told | Memory at its peak | Licence |
+|---|---|---|---|---|---|---|
+| None: the notes' words | | | | 0.4 s | 46 MB | |
+| **Bekko 8M** (`bekko-embedding-v1-a8m`), the one to begin with | 246 MB | 4 layers | 340 | 3.8 s | 790 MB | MIT |
+| Granite 97M (`granite-embedding-97m-multilingual-r2`) | 220 MB | 12 layers | 107 | 10 s | 620 MB | Apache-2.0 |
+| Blink 64M (`blink-multilingual-64M`) | 268 MB | none: a table of pieces of words | 64,000 | 0.7 s | 600 MB | MIT |
 
-This was tried with a scripted source only, which knows the subjects: six regions for six subjects, in both languages (`vectors_from_elsewhere_draw_the_map`). It shows that the way works, not how good a real model would be. On 2026-12-24 the machine had no embedding model that may be used: the local server (SoloLM) listed chat models only and answered 404 for embeddings.
+(AMD Ryzen 9 9900X, release build, 2026-12-24; a note of some 90 words. A second start finds everything kept: 0.03 s. The program grows by 6 MB.) The first is the smallest network that reads words in their sentence, hence the default the owner asked for: the three files are about as big, since most of each is its table of a hundred languages' pieces of words.
+
+Any other can be used:
+
+- **from Hugging Face**, by its name there (`intfloat/multilingual-e5-small`): Pyrite downloads its files;
+- **from a folder** where it was downloaded by other means: `config.json`, `tokenizer.json` and `model.safetensors`, with `modules.json`, `1_Pooling/config.json` and `config_sentence_transformers.json` when it has them (`hf download` brings them all). It stays where it is. A folder put in `embedding-models/`, in the user's cache folder, is found too;
+- **from a server** that answers as OpenAI's does (`POST …/embeddings`): Ollama, LM Studio, vLLM. It is one of the assistant's connectors. Tried with Ollama 0.40 and `embeddinggemma`.
+
+The kinds run here are BERT, RoBERTa, XLM-RoBERTa, ModernBERT and Model2Vec. Another is refused by its name, before its weights are downloaded: run as if it were one of these, it would give numbers that look right and mean nothing. A model of the kind Pyrite can't run can still be a server's.
+
+### Is it better?
+
+Yes, and much, on the notes of [the table above](#is-it-good-enough-without-a-model), judged the same way:
+
+| Notes, French and English mixed | | First | Five | Map | Other language | Regions |
+|---|---|---|---|---|---|---|
+| Ordinary, 705 | words | 0.96 | 0.94 | 0.93 | 0.80 | 0.85 |
+| | Bekko 8M | 0.97 | 0.96 | 0.95 | 0.93 | 0.94 |
+| | Granite 97M | 0.98 | 0.96 | 0.97 | 0.94 | 0.97 |
+| | Blink 64M | 0.95 | 0.92 | 0.93 | 0.90 | 0.91 |
+| Hard, 338 | words | 0.81 | 0.66 | 0.59 | 0.51 | 0.61 |
+| | Bekko 8M | 0.83 | 0.77 | 0.76 | 0.69 | 0.76 |
+| | Granite 97M | 0.88 | 0.80 | 0.79 | 0.73 | 0.81 |
+| | Blink 64M | 0.73 | 0.62 | 0.61 | 0.54 | 0.61 |
+| Few notes each, 210 | words | 0.73 | 0.60 | 0.57 | 0.53 | 0.60 |
+| | Bekko 8M | 0.98 | 0.91 | 0.92 | 0.86 | 0.94 |
+| | Granite 97M | 0.94 | 0.91 | 0.88 | 0.86 | 0.90 |
+| | Blink 64M | 0.87 | 0.80 | 0.81 | 0.78 | 0.84 |
+
+The mixed vault of ordinary notes has fourteen subjects: the words make 25 regions of them, Granite and Blink 14, Bekko 15. In one language alone, on hard notes, Blink does worse than the words (0.47 against 0.54 for *Five* in French): it is for speed and for several languages. `multilingual-e5-small`, tried too, is no better than Bekko and three times as slow.
+
+The same limits hold: these are made-up notes, and nobody has judged it on their own vault yet. To judge a model: the command of the section above with `PYRITE_ATLAS_MODEL=<its folder>`.
+
+### What it promises
+
+- **Nothing on the network without a yes, each time.** A download says first that Hugging Face sees who asks. Of the models offered, the revision is fixed and the weights are checked against the sum of those tried.
+- **A server gets the text of every note**, and again when one changes. So the yes says it, with the address; and it is for the vault open then, no other (`a_server_is_for_one_vault`). The choice is kept in the person's settings, never in a vault: one that comes from elsewhere can't have its notes sent.
+- **With a model that runs here, the notes stay here.**
+- **The numbers are the right ones**: the same as `sentence-transformers`, Hugging Face's own (a cosine of 0.99999 or more), for a tiny model of each kind in the tests (`the_vectors_are_the_references`) and for the three offered.
+- **A spoilt or hostile model is an error at worst** (`a_spoilt_model_never_panics`).
+
+### How it works
+
+`crates/embed` reads the model: `table.rs` for Model2Vec, `encoder.rs` for the others, over `candle` for the matrices and `tokenizers` for the pieces of words (both Hugging Face's, pure Rust with the features taken). A note is told as its title, tags, headings and text, 4,000 characters at most, read in windows of 512 pieces whose vectors are averaged.
+
+In a window the notes are read beside it, only when something shows the map or the related notes. Until four fifths of the vault have their vectors, the map is the words' one, with how far the reading is at its foot. What was read is written every twenty seconds: closed in the middle, it goes on from there. The vectors are kept in the user's cache folder, one file for each model; an edit has one note read again. A model that rests two minutes is let go, but the system gets back only part of its memory: on Linux, with Bekko, Pyrite goes from 160 MB to 900, then back to 710 until it closes (the rest is free for Pyrite's own use, in too many small parts to be given back). A session that finds every vector kept loads no model.
+
+A question asked of the map is placed by its words at once, then by the model a moment later.
+
+A map drawn from a model isn't promised to be the same to the last bit from one machine to another, as the words' is: the matrices' library sums in the order each processor likes best.
 
 ## The owner's choices
 
-**Where vectors would come from.** Nothing is chosen, and nothing in the code leans to one.
+On 2026-12-24, after a first version by words alone, which advised to stay there: a model run in Pyrite, two or three to choose from, the smallest by default, any other made easy, and a server such as Ollama as another way.
 
-| | What it means |
-|---|---|
-| None: words only | Nothing to ship, nothing to send, the same everywhere, 7.7 s for 20,000 notes. Two languages, and synonyms never met together, stay apart |
-| A small model run inside Pyrite | Nothing leaves the device. Needs a pure-Rust runtime (`candle` and `tract` are the ones to look at; neither was tried, nor their licence or size checked) and a model file to ship or to download: tens to hundreds of megabytes, a licence to accept, and for a download a new door to the network. The time for a big vault and the gain in quality aren't measured |
-| The server named for the chat | No new dependency. But the network rule lets the assistant send what a message needs; this would send **the text of every note**, and again each time one changes: another promise, to be asked for apart. A server on the same machine keeps it local. The server must offer embeddings: the owner's didn't |
-| A script or an agent, by the door above | Works today. For people who can write one |
-
-The recommendation: stay with words now, and measure one small multilingual model on the owner's own vault before choosing. What a model would bring first is the two languages meeting.
-
-**Whether the map becomes the graph's default.** It isn't: the graph opens by links until told otherwise, and the vault remembers. The recommendation is to keep it so until the owner has lived with the map on a real vault. One line changes it (`GraphLayout`'s default).
+**Whether the map becomes the graph's default** is still open. It isn't: the graph opens by links until told otherwise, and the vault remembers. The recommendation is to keep it so until the owner has lived with the map on a real vault. One line changes it (`GraphLayout`'s default).
 
 ## Not done
 
+- The model serves the map alone: the search of the vault still goes by words, and so does what the assistant looks for.
+- The memory a model leaves behind until Pyrite closes: reading the notes in a process of its own would give it back whole.
+- Models in GGUF files, or with a last step of their own (`Dense`: LaBSE, EmbeddingGemma), aren't run here: a server can.
+- A model on a phone was not tried, and may be too much for its memory. The web has none.
 - A person can't rename a region, nor join two.
 - The map isn't shared between devices (see [It stays put](#it-stays-put)).
 - The map of *Bases* (`bases.viewMap`) is another thing: places in the world.

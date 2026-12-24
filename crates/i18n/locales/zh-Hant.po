@@ -6432,15 +6432,6 @@ msgstr "相關筆記"
 msgid "Show Related Notes"
 msgstr "顯示相關筆記"
 
-msgid "Notes Without Vectors"
-msgstr "沒有向量的筆記"
-
-msgid "Give Notes Their Vectors"
-msgstr "為筆記提供向量"
-
-msgid "Map Source"
-msgstr "地圖的資料來源"
-
 msgid "By links"
 msgstr "依連結"
 
@@ -7093,3 +7084,82 @@ msgstr "設定 › 擴充功能"
 msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} 項任務"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "列出嵌入模型"
+
+msgid "Choose the Embedding Model"
+msgstr "選擇嵌入模型"
+
+msgid "Download an Embedding Model"
+msgstr "下載嵌入模型"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "從資料夾新增嵌入模型"
+
+msgid "Remove an Embedding Model"
+msgstr "移除嵌入模型"
+
+msgid "Embeddings"
+msgstr "嵌入"
+
+msgid "Embedding model"
+msgstr "嵌入模型"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "依含義閱讀筆記的小型語言模型，用於主題地圖和相關筆記：它懂得同義詞，並拉近不同語言。沒有它時，依據共同的詞語"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "最小：地圖不錯，電腦負擔輕"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "最精細：能區分相近的主題，速度慢三倍"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "最快：適合較慢的電腦或龐大的儲存庫，精度較低"
+
+msgid "None: the notes' own words"
+msgstr "無：筆記自身的詞語"
+
+msgid "Download…"
+msgstr "下載…"
+
+msgid "From Hugging Face…"
+msgstr "從 Hugging Face…"
+
+msgid "From a folder…"
+msgstr "從資料夾…"
+
+msgid "From a server…"
+msgstr "從伺服器…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face 隱私權聲明"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "模型來自 Hugging Face，它會看到你的 IP 位址和請求時間，並可能保留。Pyrite 不傳送其他任何內容。你的筆記留在這台電腦上。"
+
+msgid "Your notes will be sent to this server"
+msgstr "你的筆記將傳送到此伺服器"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "此儲存庫所有筆記的文字都會傳送到 {address}，筆記變更時會再次傳送。如果它不在這台電腦上，其營運者可以閱讀這些筆記。僅用於此儲存庫。"
+
+msgid "Send the notes"
+msgstr "傳送筆記"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "助理連接器中可提供嵌入的伺服器，如 Ollama。"
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "其頁面頂端的名稱：BERT、RoBERTa、XLM-RoBERTa、ModernBERT 或 Model2Vec，最大 2 GB。"
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "其連接器已不存在：使用筆記的詞語"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "模型正在閱讀筆記：{n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "設定 › 嵌入"

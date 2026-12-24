@@ -6458,15 +6458,6 @@ msgstr "Besläktade anteckningar"
 msgid "Show Related Notes"
 msgstr "Visa besläktade anteckningar"
 
-msgid "Notes Without Vectors"
-msgstr "Anteckningar utan vektorer"
-
-msgid "Give Notes Their Vectors"
-msgstr "Ge anteckningarna deras vektorer"
-
-msgid "Map Source"
-msgstr "Kartans källa"
-
 msgid "By links"
 msgstr "Efter länkar"
 
@@ -7123,3 +7114,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} uppgift"
 msgstr[1] "{n} uppgifter"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Lista inbäddningsmodeller"
+
+msgid "Choose the Embedding Model"
+msgstr "Välj inbäddningsmodell"
+
+msgid "Download an Embedding Model"
+msgstr "Hämta en inbäddningsmodell"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Lägg till en inbäddningsmodell från en mapp"
+
+msgid "Remove an Embedding Model"
+msgstr "Ta bort en inbäddningsmodell"
+
+msgid "Embeddings"
+msgstr "Inbäddningar"
+
+msgid "Embedding model"
+msgstr "Inbäddningsmodell"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "En liten språkmodell som läser anteckningarna efter betydelse, för ämneskartan och de besläktade anteckningarna: den kan synonymer och för språk samman. Utan den räknas gemensamma ord"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "den minsta: en bra karta, lätt för datorn"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "den finaste: skiljer närliggande ämnen åt, tre gånger så långsam"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "den snabbaste: för en långsam dator eller ett enormt valv, mindre exakt"
+
+msgid "None: the notes' own words"
+msgstr "Ingen: anteckningarnas egna ord"
+
+msgid "Download…"
+msgstr "Hämta…"
+
+msgid "From Hugging Face…"
+msgstr "Från Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Från en mapp…"
+
+msgid "From a server…"
+msgstr "Från en server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Faces integritetspolicy"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modellen kommer från Hugging Face, som ser din IP-adress och tiden för förfrågan och kan spara dem. Pyrite skickar inget annat. Dina anteckningar stannar på den här datorn."
+
+msgid "Your notes will be sent to this server"
+msgstr "Dina anteckningar skickas till den här servern"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Texten i alla anteckningar i det här valvet går till {address}, och igen när en anteckning ändras. Om servern inte finns på den här datorn kan den som driver den läsa dem. Bara för det här valvet."
+
+msgid "Send the notes"
+msgstr "Skicka anteckningarna"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "En server bland assistentens anslutningar som ger inbäddningar, som Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Namnet högst upp på dess sida: BERT, RoBERTa, XLM-RoBERTa, ModernBERT eller Model2Vec, högst 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Dess anslutning är borta: anteckningarnas ord används"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modellen läser anteckningarna: {n} av {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Inställningar › Inbäddningar"

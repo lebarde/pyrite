@@ -6461,15 +6461,6 @@ msgstr "Läheiset muistiinpanot"
 msgid "Show Related Notes"
 msgstr "Näytä läheiset muistiinpanot"
 
-msgid "Notes Without Vectors"
-msgstr "Muistiinpanot ilman vektoreita"
-
-msgid "Give Notes Their Vectors"
-msgstr "Anna muistiinpanoille niiden vektorit"
-
-msgid "Map Source"
-msgstr "Kartan lähde"
-
 msgid "By links"
 msgstr "Linkkien mukaan"
 
@@ -7126,3 +7117,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} tehtävä"
 msgstr[1] "{n} tehtävää"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Luettele upotusmallit"
+
+msgid "Choose the Embedding Model"
+msgstr "Valitse upotusmalli"
+
+msgid "Download an Embedding Model"
+msgstr "Lataa upotusmalli"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Lisää upotusmalli kansiosta"
+
+msgid "Remove an Embedding Model"
+msgstr "Poista upotusmalli"
+
+msgid "Embeddings"
+msgstr "Upotukset"
+
+msgid "Embedding model"
+msgstr "Upotusmalli"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Pieni kielimalli, joka lukee muistiinpanot merkityksen mukaan aihekarttaa ja läheisiä muistiinpanoja varten: se tuntee synonyymit ja tuo kielet yhteen. Ilman sitä ratkaisevat yhteiset sanat"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "pienin: hyvä kartta, kevyt tietokoneelle"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "tarkin: erottaa läheiset aiheet, kolme kertaa hitaampi"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "nopein: hitaalle tietokoneelle tai valtavalle holville, epätarkempi"
+
+msgid "None: the notes' own words"
+msgstr "Ei mitään: muistiinpanojen omat sanat"
+
+msgid "Download…"
+msgstr "Lataa…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Facesta…"
+
+msgid "From a folder…"
+msgstr "Kansiosta…"
+
+msgid "From a server…"
+msgstr "Palvelimelta…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Facen tietosuojaseloste"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Malli tulee Hugging Facesta, joka näkee IP-osoitteesi ja pyynnön ajankohdan ja voi säilyttää ne. Pyrite ei lähetä muuta. Muistiinpanosi pysyvät tällä tietokoneella."
+
+msgid "Your notes will be sent to this server"
+msgstr "Muistiinpanosi lähetetään tälle palvelimelle"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Tämän holvin kaikkien muistiinpanojen teksti menee osoitteeseen {address}, ja uudelleen kun muistiinpano muuttuu. Jos palvelin ei ole tällä tietokoneella, sen ylläpitäjä voi lukea ne. Vain tälle holville."
+
+msgid "Send the notes"
+msgstr "Lähetä muistiinpanot"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Avustajan yhdistimien palvelin, joka antaa upotuksia, kuten Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Sen nimi sivunsa yläosassa: BERT, RoBERTa, XLM-RoBERTa, ModernBERT tai Model2Vec, enintään 2 Gt."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Sen yhdistin on poissa: käytetään muistiinpanojen sanoja"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Malli lukee muistiinpanoja: {n}/{all}"
+
+msgid "Settings › Embeddings"
+msgstr "Asetukset › Upotukset"

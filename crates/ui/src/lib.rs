@@ -29,6 +29,7 @@
 
 pub mod bars;
 pub mod bases;
+mod beside;
 mod bidi;
 mod bookmarks;
 pub mod button;
@@ -36,6 +37,7 @@ pub mod canvas;
 mod canvas_menu;
 pub mod chat;
 pub mod editor;
+mod embedding_models;
 pub mod embeds;
 mod export_pdf;
 pub mod film;
@@ -163,10 +165,8 @@ pub struct App {
     outgoing: shell::Outgoing,
     /// The notes that speak of the same things as the open one.
     related: related::Related,
-    /// The vault's map being drawn on a thread of its own.
-    drawing: Option<map_work::Drawing>,
-    /// The links' version for which drawing it failed: not tried again until they change.
-    map_given_up: Option<u64>,
+    /// The map drawn beside the window, the notes read by a model, a model downloaded.
+    map_work: map_work::MapWork,
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
@@ -409,8 +409,7 @@ impl App {
             export_choices: Default::default(),
             outgoing: shell::Outgoing::default(),
             related: related::Related::default(),
-            drawing: None,
-            map_given_up: None,
+            map_work: map_work::MapWork::default(),
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
@@ -788,9 +787,10 @@ impl App {
             Dialog::Download => self.ask_download(),
             // Export to PDF from the window: its options first, as Obsidian asks.
             Dialog::ExportPdf => self.ask_export_pdf(),
-            // A file of the computer: the system's dialog, on its own thread.
-            Dialog::OpenFile => {
-                let Some(dialog) = self.pick_file else {
+            // A file or a folder of the computer: the system's dialog, on its own thread.
+            Dialog::OpenFile | Dialog::OpenFolder => {
+                let own = if dialog == Dialog::OpenFile { self.pick_file } else { self.pick_folder };
+                let Some(dialog) = own else {
                     return Err(CmdError::Disabled("this window has no file dialog".into()));
                 };
                 let start = pyrite_engine::io::home();

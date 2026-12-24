@@ -6460,15 +6460,6 @@ msgstr "Verwante notities"
 msgid "Show Related Notes"
 msgstr "Verwante notities tonen"
 
-msgid "Notes Without Vectors"
-msgstr "Notities zonder vectoren"
-
-msgid "Give Notes Their Vectors"
-msgstr "Notities hun vectoren geven"
-
-msgid "Map Source"
-msgstr "Bron van de kaart"
-
 msgid "By links"
 msgstr "Op links"
 
@@ -7125,3 +7116,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} taak"
 msgstr[1] "{n} taken"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Embeddingmodellen tonen"
+
+msgid "Choose the Embedding Model"
+msgstr "Embeddingmodel kiezen"
+
+msgid "Download an Embedding Model"
+msgstr "Embeddingmodel downloaden"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Embeddingmodel uit een map toevoegen"
+
+msgid "Remove an Embedding Model"
+msgstr "Embeddingmodel verwijderen"
+
+msgid "Embeddings"
+msgstr "Embeddings"
+
+msgid "Embedding model"
+msgstr "Embeddingmodel"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Een klein taalmodel dat de notities naar hun betekenis leest, voor de onderwerpenkaart en de verwante notities: het kent synoniemen en brengt talen samen. Zonder model tellen de gedeelde woorden"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "het kleinste: een goede kaart, licht voor de computer"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "het fijnste: onderscheidt verwante onderwerpen, drie keer zo traag"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "het snelste: voor een trage computer of een enorme kluis, minder precies"
+
+msgid "None: the notes' own words"
+msgstr "Geen: de woorden van de notities"
+
+msgid "Download…"
+msgstr "Downloaden…"
+
+msgid "From Hugging Face…"
+msgstr "Van Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Uit een map…"
+
+msgid "From a server…"
+msgstr "Van een server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Privacyverklaring van Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Het model komt van Hugging Face, dat je IP-adres en het tijdstip van de aanvraag ziet en kan bewaren. Pyrite verstuurt verder niets. Je notities blijven op deze computer."
+
+msgid "Your notes will be sent to this server"
+msgstr "Je notities worden naar deze server gestuurd"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "De tekst van alle notities van deze kluis gaat naar {address}, en opnieuw als een notitie verandert. Staat de server niet op deze computer, dan kan de beheerder ze lezen. Alleen voor deze kluis."
+
+msgid "Send the notes"
+msgstr "Notities versturen"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Een server uit de connectors van de assistent die embeddings geeft, zoals Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "De naam bovenaan de pagina: BERT, RoBERTa, XLM-RoBERTa, ModernBERT of Model2Vec, tot 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "De connector is weg: de woorden van de notities worden gebruikt"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Het model leest de notities: {n} van {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Instellingen › Embeddings"

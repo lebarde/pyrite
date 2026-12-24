@@ -781,6 +781,9 @@ fn every_text_the_window_shows_is_translated() {
     for l in crate::plugins::built_in() {
         s.run("plugins.setCorePlugin", &serde_json::json!({"plugin": l.about.id, "on": true})).unwrap();
     }
+    // The models that read the notes: their section shows where choices are kept.
+    let nowhere = std::env::temp_dir().join("pyrite-no-settings");
+    s.embeddings.keep_in(&nowhere, &nowhere);
     let mut missing = Vec::new();
     let langs: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| *l != Lang::En).collect();
     let mut check = |t: &str, what: &str| {
@@ -794,6 +797,7 @@ fn every_text_the_window_shows_is_translated() {
         check(c.label, c.id);
         check(c.location, c.id);
     }
+    crate::embeddings::offered::ALL.iter().for_each(|m| check(m.why, m.id));
     // What a form asks for, for a module's command.
     let asks = |c: &&crate::CommandSpec| {
         c.id.starts_with(pyrite_extend::PREFIX) && c.shape.iter().any(|s| s.fields.iter().any(|f| f.required))

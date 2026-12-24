@@ -167,7 +167,7 @@ pub(crate) struct Editor {
     /// The connector a model is being added to, and what is typed of its name.
     adding: Option<(String, String)>,
     /// What each server asked offers.
-    offers: BTreeMap<String, (Server, Offer)>,
+    pub(crate) offers: Offers,
     /// The field just opened takes the keyboard.
     focus: bool,
 }
@@ -184,7 +184,44 @@ struct Form {
     sent: bool,
 }
 
-enum Offer {
+/// The models of the servers asked, by their connector.
+#[derive(Default)]
+pub(crate) struct Offers(BTreeMap<String, (Server, Offer)>);
+
+impl Offers {
+    /// What a connector's server offers, once it was asked.
+    pub(crate) fn of(&self, connector: &str) -> Option<&Offer> {
+        self.0.get(connector).map(|(_, offer)| offer)
+    }
+
+    /// Ask the server of `connector` which models it has, if it wasn't; take the answers that came.
+    pub(crate) fn follow(
+        &mut self,
+        ctx: &egui::Context,
+        s: &Session,
+        offered: Option<&Offered>,
+        connector: Option<&str>,
+    ) {
+        if let Some(connector) = connector
+            && let (Some(server), Some(offered)) = (s.chat.server(connector), offered)
+            && self.0.get(connector).is_none_or(|(asked, _)| *asked != server)
+        {
+            let answer = offered(&server, ctx);
+            self.0.insert(connector.to_string(), (server, Offer::Asked(answer)));
+        }
+        for (_, offer) in self.0.values_mut() {
+            let Offer::Asked(answer) = offer else { continue };
+            *offer = match answer.try_recv() {
+                Ok(Ok(models)) => Offer::Models(models),
+                Ok(Err(error)) => Offer::Failed(error),
+                Err(TryRecvError::Disconnected) => Offer::Failed(String::new()),
+                Err(TryRecvError::Empty) => continue,
+            };
+        }
+    }
+}
+
+pub(crate) enum Offer {
     Asked(Receiver<Result<Vec<String>, String>>),
     Models(Vec<String>),
     Failed(String),
@@ -212,24 +249,9 @@ impl Editor {
         self.focus = true;
     }
 
-    /// Ask the server of the connector a model is being added to which it has.
-    pub(crate) fn follow(&mut self, ctx: &egui::Context, s: &Session, offered: Option<&Offered>) {
-        if let Some((connector, _)) = &self.adding
-            && let (Some(server), Some(offered)) = (s.chat.server(connector), offered)
-            && self.offers.get(connector).is_none_or(|(asked, _)| *asked != server)
-        {
-            let answer = offered(&server, ctx);
-            self.offers.insert(connector.clone(), (server, Offer::Asked(answer)));
-        }
-        for (_, offer) in self.offers.values_mut() {
-            let Offer::Asked(answer) = offer else { continue };
-            *offer = match answer.try_recv() {
-                Ok(Ok(models)) => Offer::Models(models),
-                Ok(Err(error)) => Offer::Failed(error),
-                Err(TryRecvError::Disconnected) => Offer::Failed(String::new()),
-                Err(TryRecvError::Empty) => continue,
-            };
-        }
+    /// The connector a model is being added to.
+    pub(crate) fn connector(&self) -> Option<&str> {
+        self.adding.as_ref().map(|(connector, _)| connector.as_str())
     }
 
     /// The connectors (`kind: "connectors"`): a row each, to change or remove; then a form for
@@ -318,7 +340,7 @@ impl Editor {
             }
             match &mut self.adding {
                 Some((to, typed)) if *to == connector.name => {
-                    let offer = self.offers.get(to).map(|(_, offer)| offer);
+                    let offer = self.offers.of(to);
                     let has = |name: &str| here.iter().any(|m| m.name == name);
                     let first = std::mem::take(&mut self.focus);
                     match pick(ui, typed, offer, has, first) {
@@ -356,7 +378,7 @@ fn connectors_of(set: &Value) -> Vec<ConnectorRow> {
 }
 
 /// A button with an edge, as the settings' others.
-fn button(ui: &mut egui::Ui, text: &str) -> egui::Response {
+pub(crate) fn button(ui: &mut egui::Ui, text: &str) -> egui::Response {
     ui.add(egui::Button::new(text).stroke(ui.visuals().widgets.noninteractive.bg_stroke))
 }
 
@@ -439,13 +461,13 @@ impl Form {
     }
 }
 
-enum Picked {
+pub(crate) enum Picked {
     Model(String),
     Nothing,
 }
 
 /// A model to add: found among those the server offers, or named by hand.
-fn pick(
+pub(crate) fn pick(
     ui: &mut egui::Ui,
     typed: &mut String,
     offer: Option<&Offer>,

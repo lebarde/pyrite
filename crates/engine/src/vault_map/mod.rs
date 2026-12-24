@@ -10,9 +10,11 @@
 //! from the notes and can be again, and a vault that is synchronised or versioned shouldn't carry
 //! megabytes that change with each note. What it holds of them: their paths, and the words that name
 //! regions.
+//!
+//! **What it is drawn from.** The notes' words, or their vectors when the person chose a model
+//! ([`crate::embeddings`]): then the words still name the regions, and stand for a note the model hasn't read.
 
 mod fields;
-mod vectors;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -20,9 +22,8 @@ use std::time::{Duration, SystemTime};
 
 pub use fields::fields;
 use pyrite_atlas::{Atlas, Given, MAX_NOTES, Spot, Vectors};
-pub use vectors::{give, missing, use_model};
 
-use crate::{CmdError, FileAccess, Session, io};
+use crate::{CmdError, FileAccess, Session, embeddings, io};
 
 /// The folder under the cache folder.
 pub const DIR: &str = "maps";
@@ -57,6 +58,13 @@ pub struct VaultMap {
     /// Bumped when they are others.
     vectors_version: u64,
     saved: Option<SystemTime>,
+}
+
+impl VaultMap {
+    /// The vectors the map is drawn from, if a model gave some.
+    pub(crate) fn vectors(&self) -> Option<Arc<Vectors>> {
+        self.vectors.clone()
+    }
 }
 
 /// What a map is drawn from: another key, and it may have changed.
@@ -129,9 +137,45 @@ fn folder(s: &Session) -> Option<PathBuf> {
     Some(s.maps.as_ref()?.join(format!("{name:016x}")))
 }
 
+/// A file of the open vault's folder: of its words' (`""`) or of a model's.
+fn file(s: &Session, what: &str, model: &str) -> Option<PathBuf> {
+    let name = match model {
+        "" => what.to_string(),
+        model => format!("{what}-{:016x}", crate::recovery::hash(model)),
+    };
+    Some(folder(s)?.join(name))
+}
+
+/// Where the vectors a model gave for the open vault's notes are kept.
+pub(crate) fn vectors_file(s: &Session, model: &str) -> Option<PathBuf> {
+    file(s, "vectors", model)
+}
+
+/// Draw the map from these vectors from now on.
+pub(crate) fn set_vectors(s: &mut Session, vectors: Vectors) {
+    let own = &mut s.vault_map;
+    if own.vectors.as_ref().is_none_or(|v| **v != vectors) {
+        own.vectors = Some(Arc::new(vectors));
+        own.vectors_version += 1;
+    }
+}
+
+/// Have the vectors of the vault's model in memory when they are ready, and no others.
+fn follow_model(s: &mut Session) {
+    match embeddings::ready(s) {
+        Some((_, None)) => {}
+        Some((_, Some(kept))) => set_vectors(s, kept),
+        None if s.vault_map.vectors.is_some() => {
+            s.vault_map.vectors = None;
+            s.vault_map.vectors_version += 1;
+        }
+        None => {}
+    }
+}
+
 /// The map to draw for the vault to have its own as it is now; `None` when it has, or can't have one.
 pub fn work(s: &mut Session) -> Option<Work> {
-    vectors::follow_setting(s);
+    follow_model(s);
     let key = key(s)?;
     let own = &s.vault_map;
     if (own.made_of.as_ref() == Some(&key) && !own.afresh) || refused(s).is_some() {
@@ -146,7 +190,7 @@ pub fn work(s: &mut Session) -> Option<Work> {
         access: s.access.clone(),
         notes,
         before: own.map.clone().filter(|_| same_vault && !own.afresh),
-        file: folder(s).map(|d| d.join(vectors::file_name("map", model))),
+        file: file(s, "map", model),
         afresh: own.afresh,
         vectors: own.vectors.clone(),
         saved: own.saved.filter(|_| same_vault),
@@ -232,7 +276,7 @@ pub fn shown(s: &Session) -> Option<Arc<Atlas>> {
 }
 
 /// The vault's map, for a command: drawn here and now if it must be, but in a window, whose thread it would
-/// hold: there it is the last one drawn.
+/// hold: there it is the last one drawn. A model that can't read the notes is an error, not a map of another kind.
 pub fn current(s: &mut Session) -> Result<Arc<Atlas>, CmdError> {
     if let Some(reason) = refused(s) {
         return Err(CmdError::Disabled(reason.into()));
@@ -241,14 +285,64 @@ pub fn current(s: &mut Session) -> Result<Arc<Atlas>, CmdError> {
         s.vault_map.wanted = work(s).is_some();
         return shown(s).ok_or_else(|| CmdError::Disabled("the map is being drawn: ask again in a moment".into()));
     }
+    if let Some(work) = embeddings::work(s) {
+        embeddings::take(s, work.run(&|_, _| true));
+        if let Some(why) = &s.embeddings.problem {
+            return Err(CmdError::Failed(format!("the notes couldn't be read by the model: {why}")));
+        }
+    }
     if let Some(done) = work(s).and_then(|w| w.run(&|_| true)) {
         take(s, done);
     }
     shown(s).ok_or_else(|| CmdError::Failed("the map couldn't be drawn".into()))
 }
 
+/// How few notes answer a question at most.
+const ANSWERS: usize = 12;
+/// Notes less near than this share nothing worth telling.
+pub(crate) const LEAST_NEAR: f32 = 0.15;
+
+/// Place a question among these notes, the nearest first; no question on the map when there are none.
+fn place_among(s: &mut Session, map: &Atlas, text: String, near: &[(u32, f32)]) {
+    s.vault_map.question = map.spot(near).map(|spot| {
+        let words = spot.region.and_then(|r| map.regions.get(usize::from(r))).map(|r| r.named.words.clone());
+        let path = |(i, w): &(u32, f32)| Some((map.notes.get(*i as usize)?.id.clone(), *w));
+        Question { text, spot, words: words.unwrap_or_default(), near: near.iter().filter_map(path).collect() }
+    });
+}
+
+/// Place a question by its own words; those the map doesn't know are looked for in the notes.
+pub(crate) fn place_by_words(s: &mut Session, map: &Atlas, text: String) {
+    let mut near = map.nearest_to(&pyrite_atlas::Text { body: &text, ..Default::default() }, ANSWERS);
+    near.retain(|(_, w)| *w >= LEAST_NEAR);
+    if near.is_empty() {
+        near = that_say(s, map, &text);
+    }
+    place_among(s, map, text, &near);
+}
+
+/// The notes that hold a question's words, when those are too rare to have a place of their own on the map (a
+/// name one note alone says).
+fn that_say(s: &mut Session, map: &Atlas, text: &str) -> Vec<(u32, f32)> {
+    let found = s.run("search.global", &serde_json::json!({"query": text})).unwrap_or_default();
+    let notes = found.get("results").and_then(serde_json::Value::as_array).cloned().unwrap_or_default();
+    let place = |n: &serde_json::Value| u32::try_from(map.find(n.get("path")?.as_str()?)?).ok();
+    notes.iter().filter_map(place).take(ANSWERS).map(|i| (i, 1.0)).collect()
+}
+
+/// Place a question by the vector the vault's model gave it, if the map is drawn from that model.
+pub(crate) fn place(s: &mut Session, text: String, vector: &[f32]) {
+    let Some(map) = shown(s) else { return };
+    let mut near = map.nearest_to_given(vector, ANSWERS);
+    near.retain(|(_, w)| *w >= LEAST_NEAR);
+    if !near.is_empty() {
+        place_among(s, &map, text, &near);
+    }
+}
+
 /// Another vault opens: nothing of this one's map stays.
 pub(crate) fn forget(s: &mut Session) {
+    embeddings::forget(s);
     let (background, version) = (s.vault_map.background, s.vault_map.version.wrapping_add(1));
     s.vault_map = VaultMap { background, version, ..VaultMap::default() };
 }
@@ -260,4 +354,4 @@ pub fn afresh(s: &mut Session) {
 }
 
 #[cfg(test)]
-mod tests;
+pub(crate) mod tests;

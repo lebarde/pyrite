@@ -6454,15 +6454,6 @@ msgstr "Lähedased märkmed"
 msgid "Show Related Notes"
 msgstr "Näita lähedasi märkmeid"
 
-msgid "Notes Without Vectors"
-msgstr "Vektoriteta märkmed"
-
-msgid "Give Notes Their Vectors"
-msgstr "Anna märkmetele nende vektorid"
-
-msgid "Map Source"
-msgstr "Kaardi allikas"
-
 msgid "By links"
 msgstr "Linkide järgi"
 
@@ -7119,3 +7110,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} ülesanne"
 msgstr[1] "{n} ülesannet"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Loetle vektormudelid"
+
+msgid "Choose the Embedding Model"
+msgstr "Vali vektormudel"
+
+msgid "Download an Embedding Model"
+msgstr "Laadi alla vektormudel"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Lisa vektormudel kaustast"
+
+msgid "Remove an Embedding Model"
+msgstr "Eemalda vektormudel"
+
+msgid "Embeddings"
+msgstr "Vektoresitused"
+
+msgid "Embedding model"
+msgstr "Vektormudel"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Väike keelemudel, mis loeb märkmeid tähenduse järgi, teemade kaardi ja lähedaste märkmete jaoks: see tunneb sünonüüme ja toob keeled kokku. Ilma selleta loevad ühised sõnad"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "väikseim: hea kaart, arvutile kerge"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "täpseim: eristab lähedasi teemasid, kolm korda aeglasem"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "kiireim: aeglasele arvutile või tohutule hoidlale, vähem täpne"
+
+msgid "None: the notes' own words"
+msgstr "Puudub: märkmete endi sõnad"
+
+msgid "Download…"
+msgstr "Laadi alla…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face’ist…"
+
+msgid "From a folder…"
+msgstr "Kaustast…"
+
+msgid "From a server…"
+msgstr "Serverist…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face’i privaatsusteade"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Mudel tuleb Hugging Face’ist, mis näeb teie IP-aadressi ja päringu aega ning võib need alles hoida. Pyrite ei saada midagi muud. Teie märkmed jäävad sellesse arvutisse."
+
+msgid "Your notes will be sent to this server"
+msgstr "Teie märkmed saadetakse sellesse serverisse"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Selle hoidla kõigi märkmete tekst läheb aadressile {address}, ja uuesti, kui märge muutub. Kui server pole selles arvutis, saab selle haldaja neid lugeda. Ainult selle hoidla jaoks."
+
+msgid "Send the notes"
+msgstr "Saada märkmed"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Assistendi konnektorite server, mis annab vektoresitusi, nagu Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Selle nimi lehe ülaosas: BERT, RoBERTa, XLM-RoBERTa, ModernBERT või Model2Vec, kuni 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Selle konnektorit enam pole: kasutatakse märkmete sõnu"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Mudel loeb märkmeid: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Seaded › Vektoresitused"

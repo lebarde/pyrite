@@ -141,8 +141,8 @@ fn set_display(s: &mut Session, v: Display) -> CmdResult {
 
 fn reset(s: &mut Session, _: NoParams) -> CmdResult {
     let kept = std::mem::take(&mut s.options.graph);
-    let GraphSettings { groups, layout, vectors, .. } = kept;
-    s.options.graph = GraphSettings { groups, layout, vectors, ..GraphSettings::default() };
+    let GraphSettings { groups, layout, .. } = kept;
+    s.options.graph = GraphSettings { groups, layout, ..GraphSettings::default() };
     answer(s, true)
 }
 

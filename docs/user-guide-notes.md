@@ -30,9 +30,11 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 
 ## The map of subjects
 
-- The map reads the words of your notes, on your device, and nothing else: it doesn't know what they mean. Notes that say the same things in the same words are near; the same subject in two languages may make two regions, until some notes mix them.
+- Without a model, the map reads the words of your notes, on your device, and nothing else: it doesn't know what they mean. Notes that say the same things in the same words are near; the same subject in two languages may make two regions, until some notes mix them.
 - It needs notes: with a handful for each subject it is a rough sketch, with twenty or more it is reliable. A clear title, headings and tags help it.
 - It changes as little as it can: a note you edit moves only if its subject did. *Redraw the Map* starts afresh. Another device draws its own: the same regions, not in the same places.
+- A model that knows meanings makes it much better, above all for a vault in several languages: Settings › Embeddings. Begin with Bekko 8M. It is downloaded once (some 250 MB), then works without the network; it takes up to 800 MB of memory while it reads.
+- Another model from Hugging Face works by its name, or from a folder: `hf download intfloat/multilingual-e5-small --local-dir ~/models/multilingual-e5-small`, then *From a folder…*. With Ollama: `ollama pull embeddinggemma`, then *From a server…*. A server gets the text of all the vault's notes: fine on your own computer, think twice elsewhere.
 - Related Notes, in the right panel, is its everyday use: what you already wrote on this, that you haven't linked yet.
 
 ## Links

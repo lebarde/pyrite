@@ -6463,15 +6463,6 @@ msgstr "Verwandt Notizen"
 msgid "Show Related Notes"
 msgstr "Verwandt Notizen uweisen"
 
-msgid "Notes Without Vectors"
-msgstr "Notizen ouni Vecteuren"
-
-msgid "Give Notes Their Vectors"
-msgstr "Den Notizen hir Vecteure ginn"
-
-msgid "Map Source"
-msgstr "Quell vun der Kaart"
-
 msgid "By links"
 msgstr "No Linken"
 
@@ -7125,3 +7116,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} Aufgab"
 msgstr[1] "{n} Aufgaben"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Embedding-Modeller oplëschten"
+
+msgid "Choose the Embedding Model"
+msgstr "Embedding-Modell wielen"
+
+msgid "Download an Embedding Model"
+msgstr "En Embedding-Modell eroflueden"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "En Embedding-Modell aus engem Dossier derbäisetzen"
+
+msgid "Remove an Embedding Model"
+msgstr "En Embedding-Modell ewechhuelen"
+
+msgid "Embeddings"
+msgstr "Embeddings"
+
+msgid "Embedding model"
+msgstr "Embedding-Modell"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "E klengt Sproochmodell, dat d’Notize no hirem Sënn liest, fir d’Kaart vun den Themen an déi verwandt Notizen: et kennt Synonymmer a bréngt Sprooche beieneen. Ouni Modell zielen déi gemeinsam Wierder"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "dat klengst: eng gutt Kaart, liicht fir de Computer"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "dat feinst: ënnerscheet no Themen, dräimol sou lues"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "dat séierst: fir e luese Computer oder en immensen Tresor, manner genee"
+
+msgid "None: the notes' own words"
+msgstr "Keent: d’Wierder vun den Notizen"
+
+msgid "Download…"
+msgstr "Eroflueden…"
+
+msgid "From Hugging Face…"
+msgstr "Vun Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Aus engem Dossier…"
+
+msgid "From a server…"
+msgstr "Vun engem Server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Dateschutzerklärung vun Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "D’Modell kënnt vun Hugging Face, dat Är IP-Adress an d’Zäit vun der Ufro gesäit a se späichere kann. Pyrite schéckt soss näischt. Är Notize bleiwen op dësem Computer."
+
+msgid "Your notes will be sent to this server"
+msgstr "Är Notize ginn un dëse Server geschéckt"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Den Text vun allen Notize vun dësem Tresor geet un {address}, an nach eng Kéier wann eng Notiz ännert. Wann en net op dësem Computer ass, kann dee, deen e bedreift, se liesen. Nëmme fir dësen Tresor."
+
+msgid "Send the notes"
+msgstr "D’Notize schécken"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "E Server vun de Connecteure vum Assistent, deen Embeddings gëtt, wéi Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Säin Numm uewen op senger Säit: BERT, RoBERTa, XLM-RoBERTa, ModernBERT oder Model2Vec, bis 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Säi Connecteur ass fort: d’Wierder vun den Notize gi benotzt"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "D’Modell liest d’Notizen: {n} vun {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Astellungen › Embeddings"

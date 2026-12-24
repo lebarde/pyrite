@@ -6434,15 +6434,6 @@ msgstr "関連するノート"
 msgid "Show Related Notes"
 msgstr "関連するノートを表示"
 
-msgid "Notes Without Vectors"
-msgstr "ベクトルのないノート"
-
-msgid "Give Notes Their Vectors"
-msgstr "ノートにベクトルを与える"
-
-msgid "Map Source"
-msgstr "地図の元データ"
-
 msgid "By links"
 msgstr "リンク別"
 
@@ -7095,3 +7086,82 @@ msgstr "設定 › 拡張機能"
 msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "タスク {n} 件"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "埋め込みモデルの一覧"
+
+msgid "Choose the Embedding Model"
+msgstr "埋め込みモデルを選択"
+
+msgid "Download an Embedding Model"
+msgstr "埋め込みモデルをダウンロード"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "フォルダーから埋め込みモデルを追加"
+
+msgid "Remove an Embedding Model"
+msgstr "埋め込みモデルを削除"
+
+msgid "Embeddings"
+msgstr "埋め込み"
+
+msgid "Embedding model"
+msgstr "埋め込みモデル"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "ノートを意味で読む小さな言語モデル。主題の地図と関連するノートに使われます。同義語を知り、異なる言語のノートを近づけます。なければ共通の単語で判断します"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "最小：良い地図、パソコンに軽い"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "最も精密：近い主題を見分ける、3 倍遅い"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "最速：遅いパソコンや巨大な保管庫向け、精度は控えめ"
+
+msgid "None: the notes' own words"
+msgstr "なし：ノート自身の単語"
+
+msgid "Download…"
+msgstr "ダウンロード…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face から…"
+
+msgid "From a folder…"
+msgstr "フォルダーから…"
+
+msgid "From a server…"
+msgstr "サーバーから…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face のプライバシーに関する声明"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "モデルは Hugging Face から届きます。IP アドレスと要求の時刻が見え、保存されることがあります。Pyrite はほかに何も送りません。ノートはこのパソコンに残ります。"
+
+msgid "Your notes will be sent to this server"
+msgstr "ノートがこのサーバーに送られます"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "この保管庫のすべてのノートの本文が {address} に送られ、ノートが変わるたびに再び送られます。このパソコンにないサーバーなら、運営者が読むことができます。この保管庫だけの設定です。"
+
+msgid "Send the notes"
+msgstr "ノートを送る"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "アシスタントのコネクターのうち、Ollama のように埋め込みを返すサーバー。"
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "ページの上部にある名前：BERT、RoBERTa、XLM-RoBERTa、ModernBERT、Model2Vec、2 GB まで。"
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "コネクターがなくなりました：ノートの単語を使います"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "モデルがノートを読んでいます：{n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "設定 › 埋め込み"

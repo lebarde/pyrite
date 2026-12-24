@@ -6453,15 +6453,6 @@ msgstr "פתקים קרובים"
 msgid "Show Related Notes"
 msgstr "הצגת פתקים קרובים"
 
-msgid "Notes Without Vectors"
-msgstr "פתקים ללא וקטורים"
-
-msgid "Give Notes Their Vectors"
-msgstr "מתן וקטורים לפתקים"
-
-msgid "Map Source"
-msgstr "מקור המפה"
-
 msgid "By links"
 msgstr "לפי קישורים"
 
@@ -7119,3 +7110,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} משימה"
 msgstr[1] "{n} משימות"
 msgstr[2] "{n} משימות"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "רשימת מודלי ההטמעה"
+
+msgid "Choose the Embedding Model"
+msgstr "בחירת מודל ההטמעה"
+
+msgid "Download an Embedding Model"
+msgstr "הורדת מודל הטמעה"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "הוספת מודל הטמעה מתיקייה"
+
+msgid "Remove an Embedding Model"
+msgstr "הסרת מודל הטמעה"
+
+msgid "Embeddings"
+msgstr "הטמעות"
+
+msgid "Embedding model"
+msgstr "מודל הטמעה"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "מודל שפה קטן שקורא את הפתקים לפי משמעותם, עבור מפת הנושאים והפתקים הקרובים: הוא מכיר מילים נרדפות ומקרב בין שפות. בלעדיו, המילים המשותפות קובעות"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "הקטן ביותר: מפה טובה, קל למחשב"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "המדויק ביותר: מבחין בין נושאים קרובים, איטי פי שלושה"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "המהיר ביותר: למחשב איטי או לכספת ענקית, פחות מדויק"
+
+msgid "None: the notes' own words"
+msgstr "ללא: מילות הפתקים עצמם"
+
+msgid "Download…"
+msgstr "הורדה…"
+
+msgid "From Hugging Face…"
+msgstr "מ-Hugging Face…"
+
+msgid "From a folder…"
+msgstr "מתיקייה…"
+
+msgid "From a server…"
+msgstr "משרת…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "הצהרת הפרטיות של Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "המודל מגיע מ-Hugging Face, שרואה את כתובת ה-IP שלך ואת שעת הבקשה ועשוי לשמור אותן. Pyrite לא שולח דבר נוסף. הפתקים שלך נשארים במחשב הזה."
+
+msgid "Your notes will be sent to this server"
+msgstr "הפתקים שלך יישלחו לשרת הזה"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "הטקסט של כל הפתקים בכספת הזו נשלח אל {address}, ושוב כשפתק משתנה. אם הוא לא במחשב הזה, מי שמפעיל אותו יכול לקרוא אותם. לכספת הזו בלבד."
+
+msgid "Send the notes"
+msgstr "שליחת הפתקים"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "שרת ממחברי העוזר שנותן הטמעות, כמו Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "שמו בראש הדף שלו: BERT, ‏RoBERTa, ‏XLM-RoBERTa, ‏ModernBERT או Model2Vec, עד 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "המחבר שלו איננו עוד: נעשה שימוש במילות הפתקים"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "המודל קורא את הפתקים: {n} מתוך {all}"
+
+msgid "Settings › Embeddings"
+msgstr "הגדרות › הטמעות"

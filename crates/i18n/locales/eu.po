@@ -6460,15 +6460,6 @@ msgstr "Antzeko oharrak"
 msgid "Show Related Notes"
 msgstr "Erakutsi antzeko oharrak"
 
-msgid "Notes Without Vectors"
-msgstr "Bektorerik gabeko oharrak"
-
-msgid "Give Notes Their Vectors"
-msgstr "Eman oharrei beren bektoreak"
-
-msgid "Map Source"
-msgstr "Maparen iturburua"
-
 msgid "By links"
 msgstr "Esteken arabera"
 
@@ -7122,3 +7113,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} zeregin"
 msgstr[1] "{n} zeregin"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Zerrendatu embedding ereduak"
+
+msgid "Choose the Embedding Model"
+msgstr "Aukeratu embedding eredua"
+
+msgid "Download an Embedding Model"
+msgstr "Deskargatu embedding eredu bat"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Gehitu embedding eredu bat karpeta batetik"
+
+msgid "Remove an Embedding Model"
+msgstr "Kendu embedding eredu bat"
+
+msgid "Embeddings"
+msgstr "Embedding-ak"
+
+msgid "Embedding model"
+msgstr "Embedding eredua"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Oharrak esanahiaren arabera irakurtzen dituen hizkuntza-eredu txiki bat, gaien maparako eta antzeko oharretarako: sinonimoak ezagutzen ditu eta hizkuntzak hurbiltzen ditu. Hura gabe, hitz komunak erabiltzen dira"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "txikiena: mapa ona, arina ordenagailuarentzat"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "zehatzena: hurbileko gaiak bereizten ditu, hiru aldiz motelagoa"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "azkarrena: ordenagailu motel baterako edo kutxa gotor handi baterako, ez hain zehatza"
+
+msgid "None: the notes' own words"
+msgstr "Bat ere ez: oharren hitzak"
+
+msgid "Download…"
+msgstr "Deskargatu…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face-tik…"
+
+msgid "From a folder…"
+msgstr "Karpeta batetik…"
+
+msgid "From a server…"
+msgstr "Zerbitzari batetik…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face-ren pribatutasun-adierazpena"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Eredua Hugging Face-tik dator: zure IP helbidea eta eskaeraren ordua ikusten ditu, eta gorde ditzake. Pyrite-k ez du beste ezer bidaltzen. Zure oharrak ordenagailu honetan geratzen dira."
+
+msgid "Your notes will be sent to this server"
+msgstr "Zure oharrak zerbitzari honetara bidaliko dira"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Kutxa gotor honetako ohar guztien testua {address} helbidera doa, eta berriro ohar bat aldatzen denean. Ordenagailu honetan ez badago, kudeatzen duenak irakur ditzake. Kutxa gotor honetarako soilik."
+
+msgid "Send the notes"
+msgstr "Bidali oharrak"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Laguntzailearen konektoreetako zerbitzari bat, embedding-ak ematen dituena, Ollama bezala."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Haren izena orriaren goialdean: BERT, RoBERTa, XLM-RoBERTa, ModernBERT edo Model2Vec, gehienez 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Haren konektorea ez dago jada: oharren hitzak erabiltzen dira"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Eredua oharrak irakurtzen ari da: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Ezarpenak › Embedding-ak"

@@ -27,6 +27,7 @@ pub mod dated;
 pub mod document;
 pub mod dream;
 pub mod edit;
+pub mod embeddings;
 pub mod explorer;
 pub mod file;
 pub mod format;
@@ -111,6 +112,7 @@ pub fn registry() -> Registry {
     v.extend(pictures::specs());
     v.extend(graph_settings::specs());
     v.extend(map::specs());
+    v.extend(embeddings::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());
     v.extend(preview::specs());

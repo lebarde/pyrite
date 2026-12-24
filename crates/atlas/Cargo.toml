@@ -16,6 +16,8 @@ libm = "0.2"
 
 [dev-dependencies]
 proptest = { workspace = true }
+# `judge` with a real model's vectors.
+pyrite-embed = { workspace = true }
 
 [lints]
 workspace = true

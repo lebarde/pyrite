@@ -6500,15 +6500,6 @@ msgstr "Nodiadau cysylltiedig"
 msgid "Show Related Notes"
 msgstr "Dangos nodiadau cysylltiedig"
 
-msgid "Notes Without Vectors"
-msgstr "Nodiadau heb fectorau"
-
-msgid "Give Notes Their Vectors"
-msgstr "Rhoi eu fectorau i’r nodiadau"
-
-msgid "Map Source"
-msgstr "Ffynhonnell y map"
-
 msgid "By links"
 msgstr "Yn ôl dolenni"
 
@@ -7166,3 +7157,82 @@ msgstr[2] "{n} tasg"
 msgstr[3] "{n} tasg"
 msgstr[4] "{n} tasg"
 msgstr[5] "{n} tasg"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Rhestru modelau mewnblannu"
+
+msgid "Choose the Embedding Model"
+msgstr "Dewis y model mewnblannu"
+
+msgid "Download an Embedding Model"
+msgstr "Lawrlwytho model mewnblannu"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Ychwanegu model mewnblannu o ffolder"
+
+msgid "Remove an Embedding Model"
+msgstr "Tynnu model mewnblannu"
+
+msgid "Embeddings"
+msgstr "Mewnblaniadau"
+
+msgid "Embedding model"
+msgstr "Model mewnblannu"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Model iaith bach sy’n darllen y nodiadau yn ôl eu hystyr, ar gyfer y map pynciau a’r nodiadau cysylltiedig: mae’n gwybod cyfystyron ac yn dod ag ieithoedd at ei gilydd. Hebddo, y geiriau cyffredin sy’n cyfrif"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "y lleiaf: map da, ysgafn ar y cyfrifiadur"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "y manylaf: mae’n gwahaniaethu pynciau agos, deirgwaith yn arafach"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "y cyflymaf: ar gyfer cyfrifiadur araf neu goffr enfawr, llai manwl"
+
+msgid "None: the notes' own words"
+msgstr "Dim: geiriau’r nodiadau eu hunain"
+
+msgid "Download…"
+msgstr "Lawrlwytho…"
+
+msgid "From Hugging Face…"
+msgstr "O Hugging Face…"
+
+msgid "From a folder…"
+msgstr "O ffolder…"
+
+msgid "From a server…"
+msgstr "O weinydd…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Datganiad preifatrwydd Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Daw’r model o Hugging Face, sy’n gweld eich cyfeiriad IP ac amser y cais, ac a all eu cadw. Nid yw Pyrite yn anfon dim arall. Mae eich nodiadau’n aros ar y cyfrifiadur hwn."
+
+msgid "Your notes will be sent to this server"
+msgstr "Anfonir eich nodiadau at y gweinydd hwn"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Mae testun pob nodyn yn y coffr hwn yn mynd i {address}, ac eto pan fydd nodyn yn newid. Os nad yw ar y cyfrifiadur hwn, gall pwy bynnag sy’n ei redeg eu darllen. Ar gyfer y coffr hwn yn unig."
+
+msgid "Send the notes"
+msgstr "Anfon y nodiadau"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Gweinydd o blith cysylltwyr y cynorthwyydd sy’n rhoi mewnblaniadau, fel Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Ei enw ar frig ei dudalen: BERT, RoBERTa, XLM-RoBERTa, ModernBERT neu Model2Vec, hyd at 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Mae ei gysylltydd wedi mynd: defnyddir geiriau’r nodiadau"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Mae’r model yn darllen y nodiadau: {n} o {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Gosodiadau › Mewnblaniadau"

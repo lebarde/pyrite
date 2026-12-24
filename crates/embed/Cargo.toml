@@ -1,0 +1,26 @@
+[package]
+name = "pyrite-embed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: texts turned into vectors by a small language model, on the processor: a model's files in, numbers out; no file, no window, no network"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+# Matrices, and the format models come in (safetensors): Hugging Face's, MIT OR Apache-2.0, pure Rust
+# without its default features' accelerators. Its shapes are checked: a hostile file is an error.
+candle-core = { version = "0.11.1", default-features = false }
+candle-nn = { version = "0.11.1", default-features = false }
+# The threads the matrices' library shares its sums on (`Model::embed_all` holds them back). MIT OR Apache-2.0,
+# in the tree through it.
+rayon = "1"
+# How many cores there are, their second threads aside. MIT OR Apache-2.0, in the tree through it.
+num_cpus = "1"
+# A model's own way to cut a text in pieces, read from its `tokenizer.json`: Hugging Face's,
+# Apache-2.0. `fancy-regex` in place of its default Oniguruma, which is C.
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+
+[lints]
+workspace = true

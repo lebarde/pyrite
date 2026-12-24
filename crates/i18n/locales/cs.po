@@ -6465,15 +6465,6 @@ msgstr "Příbuzné poznámky"
 msgid "Show Related Notes"
 msgstr "Zobrazit příbuzné poznámky"
 
-msgid "Notes Without Vectors"
-msgstr "Poznámky bez vektorů"
-
-msgid "Give Notes Their Vectors"
-msgstr "Dát poznámkám jejich vektory"
-
-msgid "Map Source"
-msgstr "Zdroj mapy"
-
 msgid "By links"
 msgstr "Podle odkazů"
 
@@ -7128,3 +7119,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} úkol"
 msgstr[1] "{n} úkoly"
 msgstr[2] "{n} úkolů"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Vypsat modely vnoření"
+
+msgid "Choose the Embedding Model"
+msgstr "Vybrat model vnoření"
+
+msgid "Download an Embedding Model"
+msgstr "Stáhnout model vnoření"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Přidat model vnoření ze složky"
+
+msgid "Remove an Embedding Model"
+msgstr "Odebrat model vnoření"
+
+msgid "Embeddings"
+msgstr "Vnoření"
+
+msgid "Embedding model"
+msgstr "Model vnoření"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Malý jazykový model, který čte poznámky podle významu, pro mapu témat a příbuzné poznámky: zná synonyma a sbližuje jazyky. Bez něj rozhodují společná slova"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "nejmenší: dobrá mapa, šetrný k počítači"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "nejjemnější: rozliší blízká témata, třikrát pomalejší"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "nejrychlejší: pro pomalý počítač nebo obrovský trezor, méně přesný"
+
+msgid "None: the notes' own words"
+msgstr "Žádný: vlastní slova poznámek"
+
+msgid "Download…"
+msgstr "Stáhnout…"
+
+msgid "From Hugging Face…"
+msgstr "Z Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Ze složky…"
+
+msgid "From a server…"
+msgstr "Ze serveru…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Prohlášení o ochraně soukromí Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Model pochází z Hugging Face, který vidí vaši IP adresu a čas požadavku a může je uchovat. Pyrite nic jiného neposílá. Vaše poznámky zůstávají v tomto počítači."
+
+msgid "Your notes will be sent to this server"
+msgstr "Vaše poznámky budou odeslány na tento server"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Text všech poznámek tohoto trezoru jde na {address}, a znovu, když se poznámka změní. Není-li server v tomto počítači, může je jeho provozovatel číst. Jen pro tento trezor."
+
+msgid "Send the notes"
+msgstr "Odeslat poznámky"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Server z konektorů asistenta, který dává vnoření, jako Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Jeho název nahoře na jeho stránce: BERT, RoBERTa, XLM-RoBERTa, ModernBERT nebo Model2Vec, nejvýše 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Jeho konektor zmizel: použijí se slova poznámek"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Model čte poznámky: {n} z {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Nastavení › Vnoření"

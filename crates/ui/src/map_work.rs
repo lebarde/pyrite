@@ -2,58 +2,46 @@
 //! the window must go on. One drawing at a time, begun only when something shows the map (the graph
 //! laid out by subject, the related notes) or a command asked for it; a vault nobody looks at this way costs
 //! nothing. When a note changes meanwhile, another follows, and it is short.
+//!
+//! When the person chose a language model ([`pyrite_engine::embeddings`]), it reads the notes the same way, on a
+//! thread of its own: the map goes by the words until it has, minutes the first time for a big vault. A model
+//! downloaded or tried is a third work, which goes on whatever the window shows.
 
 use std::path::PathBuf;
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
-use std::sync::mpsc::{Receiver, TryRecvError, channel};
+use std::sync::mpsc::TryRecvError;
 
-use pyrite_engine::RightView;
+use pyrite_engine::embeddings::{self, Errand};
 use pyrite_engine::graph_view::settings::GraphLayout;
-use pyrite_engine::vault_map::{self, Done, Work};
+use pyrite_engine::vault_map;
+use pyrite_engine::{CmdError, RightView};
 
 use crate::App;
+use crate::beside::Beside;
 
-/// A map being drawn on a thread of its own.
-pub(crate) struct Drawing {
-    done: Receiver<Option<Done>>,
-    /// Thousandths of the work done.
-    along: Arc<AtomicU32>,
-    stop: Arc<AtomicBool>,
-    /// The vault it is of.
-    root: Option<PathBuf>,
+/// What the drawing's progress is counted in.
+const STEPS: f32 = 1000.0;
+
+/// The works under way.
+#[derive(Default)]
+pub(crate) struct MapWork {
+    drawing: Option<(PathBuf, Beside<Option<vault_map::Done>>)>,
+    reading: Option<(PathBuf, Beside<embeddings::Done>)>,
+    errand: Option<(Errand, Beside<Result<String, CmdError>>)>,
+    /// The links' version for which drawing the map, or reading the notes, failed: not tried again until they change.
+    given_up: Option<u64>,
 }
 
-impl Drop for Drawing {
-    /// Nobody waits for it any more (another vault, the window closed): the thread stops at its next step.
-    fn drop(&mut self) {
-        self.stop.store(true, Ordering::Relaxed);
-    }
-}
-
-impl Drawing {
-    fn begin(work: Work, root: Option<PathBuf>, ctx: &egui::Context) -> Drawing {
-        let (send, done) = channel();
-        let (along, stop) = (Arc::new(AtomicU32::new(0)), Arc::new(AtomicBool::new(false)));
-        let (told, stopped, ctx) = (Arc::clone(&along), Arc::clone(&stop), ctx.clone());
-        let job = move || {
-            let go = |at: f32| {
-                let now = (at * 1000.0) as u32;
-                // (A frame for each hundredth: the window sleeps between.)
-                if told.swap(now, Ordering::Relaxed) / 10 != now / 10 {
-                    ctx.request_repaint();
-                }
-                !stopped.load(Ordering::Relaxed)
-            };
-            let _ = send.send(work.run(&go));
-            ctx.request_repaint();
-        };
-        if cfg!(target_arch = "wasm32") {
-            job();
-        } else if std::thread::Builder::new().name("map".into()).spawn(job).is_err() {
-            pyrite_engine::log::debug("the vault's map: no thread to draw it on");
+/// The result of a work, if it came; it is over then. `died` is told when its thread is gone without one.
+fn over<K, T: Send + 'static>(work: &mut Option<(K, Beside<T>)>, died: &mut bool) -> Option<(K, T)> {
+    let result = work.as_ref()?.1.poll();
+    match result {
+        Err(TryRecvError::Empty) => None,
+        Err(TryRecvError::Disconnected) => {
+            *died = true;
+            *work = None;
+            None
         }
-        Drawing { done, along, stop, root }
+        Ok(result) => work.take().map(|(of, _)| (of, result)),
     }
 }
 
@@ -66,36 +54,80 @@ impl App {
         graph || related || s.vault_map.wanted
     }
 
-    /// Take a map that is ready, begin the next one if it is needed.
+    /// Take what is ready of the map, begin what it needs next.
     pub(crate) fn draw_map(&mut self, ctx: &egui::Context) {
-        if let Some(drawing) = &self.drawing {
-            if drawing.root != self.session.vault_root {
-                self.drawing = None;
-            } else {
-                match drawing.done.try_recv() {
-                    Ok(done) => {
-                        self.drawing = None;
-                        if let Some(done) = done {
-                            vault_map::take(&mut self.session, done);
-                        }
-                    }
-                    // Its thread died: not again for the same notes.
-                    Err(TryRecvError::Disconnected) => {
-                        self.drawing = None;
-                        self.map_given_up = Some(self.session.graph.version());
-                    }
-                    Err(TryRecvError::Empty) => {}
-                }
-            }
+        let work = &mut self.map_work;
+        let root = self.session.vault_root.clone();
+        // A work of another vault: nobody waits for it.
+        work.drawing.take_if(|(of, _)| Some(&*of) != root.as_ref());
+        work.reading.take_if(|(of, _)| Some(&*of) != root.as_ref());
+        let mut died = false;
+        if let Some((_, Some(done))) = over(&mut work.drawing, &mut died) {
+            vault_map::take(&mut self.session, done);
         }
-        let given_up = self.map_given_up == Some(self.session.graph.version());
-        if self.drawing.is_none()
-            && !given_up
+        if let Some((_, done)) = over(&mut work.reading, &mut died) {
+            embeddings::take(&mut self.session, done);
+        }
+        let now = self.session.graph.version();
+        if died {
+            work.given_up = Some(now);
+        }
+        if work.given_up != Some(now)
+            && let Some(root) = root
             && self.map_is_looked_at()
-            && let Some(work) = vault_map::work(&mut self.session)
         {
-            self.drawing = Some(Drawing::begin(work, self.session.vault_root.clone(), ctx));
+            self.begin_map(ctx, root);
         }
-        self.graph.drawing = self.drawing.as_ref().map(|d| d.along.load(Ordering::Relaxed) as f32 / 1000.0);
+        // A model that rests leaves the memory. (Asked at each frame: one drawn meanwhile forgets the wait.)
+        if let Some(left) = self.session.embeddings.let_rest() {
+            ctx.request_repaint_after(left);
+        }
+        let work = &self.map_work;
+        self.graph.drawing = work.drawing.as_ref().map(|(_, w)| w.along().0 as f32 / STEPS);
+        self.session.embeddings.reading = work.reading.as_ref().map(|(_, w)| {
+            let (done, all) = w.along();
+            (done as usize, all as usize)
+        });
+        self.fetch_model(ctx);
+    }
+
+    fn begin_map(&mut self, ctx: &egui::Context, root: PathBuf) {
+        let work = &mut self.map_work;
+        if work.drawing.is_none()
+            && let Some(drawing) = vault_map::work(&mut self.session)
+        {
+            let draw = move |go: crate::beside::Go| drawing.run(&|at| go((at * STEPS) as u64, STEPS as u64));
+            work.drawing = Some((root.clone(), Beside::begin("map", ctx, draw)));
+        }
+        if work.reading.is_none()
+            && let Some(reading) = embeddings::work(&mut self.session)
+        {
+            let read = move |go: crate::beside::Go| reading.run(&|done, all| go(done as u64, all as u64));
+            work.reading = Some((root, Beside::begin("notes", ctx, read)));
+        }
+    }
+
+    /// Follow the model being downloaded or tried, begin the one asked for.
+    fn fetch_model(&mut self, ctx: &egui::Context) {
+        let work = &mut self.map_work;
+        let mut died = false;
+        if let Some((errand, result)) = over(&mut work.errand, &mut died) {
+            // What went wrong is told where the model was asked for (`Embeddings::problem`).
+            let _ = embeddings::settle(&mut self.session, errand, result);
+        }
+        let own = &mut self.session.embeddings;
+        if let (None, Some(errand), Some(home)) = (&work.errand, &own.errand, own.home()) {
+            let (errand, home) = (errand.clone(), home.to_path_buf());
+            let job = errand.clone();
+            let run = move |go: crate::beside::Go| job.run(&home, &|done, all| go(done, all));
+            work.errand = Some((errand, Beside::begin("model", ctx, run)));
+            own.errand = None;
+        }
+        own.doing = work.errand.as_ref().map(|(errand, w)| (errand.model(), w.along().0, w.along().1));
+    }
+
+    /// Give up the model being downloaded.
+    pub(crate) fn stop_fetching(&mut self) {
+        self.map_work.errand = None;
     }
 }

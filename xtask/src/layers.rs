@@ -38,6 +38,8 @@ pub const TABLE: &[(&str, Class)] = &[
     ("mermaid", Class::Layer(2)),
     // texts laid out on a map by what they say: numbers in, places and names out, no file, no window
     ("atlas", Class::Layer(2)),
+    // texts turned into vectors by a small language model: a model's files in, numbers out (NATIVE_ONLY)
+    ("embed", Class::Layer(2)),
     ("style", Class::Layer(2)),
     // a terminal and the program it runs (a pseudo-terminal): a subject of its own, which needs
     // none of ours; below the engine, which keeps a terminal in a tab (NATIVE_ONLY: no web)
@@ -69,8 +71,9 @@ pub const TABLE: &[(&str, Class)] = &[
     ("xtask", Class::Exempt),
 ];
 
-/// Allowed orderings *inside* one layer: in each chain, a later crate may use an earlier one.
-pub const INTRA_LAYER_ORDER: &[&[&str]] = &[&["extend", "modules"]];
+/// Allowed orderings *inside* one layer: in each chain, a later crate may use an earlier one. (`atlas` uses `embed` in
+/// its tests alone, to judge a map drawn by a model; more would break the web's build, which has no `embed`.)
+pub const INTRA_LAYER_ORDER: &[&[&str]] = &[&["extend", "modules"], &["embed", "atlas"]];
 
 /// External crates that are a UI toolkit or windowing dependency (`*` = prefix).
 pub const UI_CRATES: &[&str] =
@@ -78,7 +81,8 @@ pub const UI_CRATES: &[&str] =
 
 /// External crates (`*` = prefix) that one workspace crate alone may name, binaries included: it
 /// hides them behind an interface of ours, so that they can be replaced.
-pub const CONFINED: &[(&str, &str)] = &[("rig", "harness-rig"), ("rig-*", "harness-rig")];
+pub const CONFINED: &[(&str, &str)] =
+    &[("rig", "harness-rig"), ("rig-*", "harness-rig"), ("candle-*", "embed"), ("tokenizers", "embed")];
 
 /// Crates that plug one of those into such an interface: the binaries choose them, and no other
 /// crate may depend on one.
@@ -90,10 +94,10 @@ pub const UI_MIN_LAYER: u8 = 6;
 /// Last layer that must build for wasm32 (the UI crate is added too).
 pub const WASM_MAX_LAYER: u8 = 4;
 
-/// Crates the web never builds: a page can't start a process. Those that use one name it for
+/// Crates the web never builds: a page can't start a process, nor hold a language model. Those that use one name it for
 /// the other targets only (`[target.'cfg(not(target_arch = "wasm32"))'.dependencies]`), and
 /// switch off what it does on the web (the command says why).
-pub const NATIVE_ONLY: &[&str] = &["terminal"];
+pub const NATIVE_ONLY: &[&str] = &["terminal", "embed"];
 
 pub fn short_name(pkg: &str) -> &str {
     pkg.strip_prefix(PREFIX).unwrap_or(pkg)

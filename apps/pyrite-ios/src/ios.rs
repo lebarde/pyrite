@@ -84,6 +84,7 @@ fn session(documents: Option<&Path>) -> Session {
     session.remember_language(sys_locale::get_locale().as_deref());
     session.remember_spell();
     session.remember_chat();
+    session.remember_embeddings();
     if session.run("vault.openLast", &json!({})).is_err() {
         match documents {
             Some(folder) => session.open_first_vault(folder),

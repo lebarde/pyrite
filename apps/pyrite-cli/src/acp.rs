@@ -48,6 +48,7 @@ impl Host for Desk {
         s.recent_vaults = None;
         s.keep_snapshots();
         s.remember_chat();
+        s.remember_embeddings();
         s.chat.available = true;
         s.run("vault.open", &json!({"path": vault.to_string_lossy()})).map_err(|e| e.to_string())?;
         Ok(s)

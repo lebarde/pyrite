@@ -6453,15 +6453,6 @@ msgstr "Beslektede notater"
 msgid "Show Related Notes"
 msgstr "Vis beslektede notater"
 
-msgid "Notes Without Vectors"
-msgstr "Notater uten vektorer"
-
-msgid "Give Notes Their Vectors"
-msgstr "Gi notatene vektorene deres"
-
-msgid "Map Source"
-msgstr "Kartets kilde"
-
 msgid "By links"
 msgstr "Etter lenker"
 
@@ -7115,3 +7106,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} oppgave"
 msgstr[1] "{n} oppgaver"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Vis innbyggingsmodeller"
+
+msgid "Choose the Embedding Model"
+msgstr "Velg innbyggingsmodell"
+
+msgid "Download an Embedding Model"
+msgstr "Last ned en innbyggingsmodell"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Legg til en innbyggingsmodell fra en mappe"
+
+msgid "Remove an Embedding Model"
+msgstr "Fjern en innbyggingsmodell"
+
+msgid "Embeddings"
+msgstr "Innbygginger"
+
+msgid "Embedding model"
+msgstr "Innbyggingsmodell"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "En liten språkmodell som leser notatene etter mening, for emnekartet og de beslektede notatene: den kjenner synonymer og bringer språk sammen. Uten den teller felles ord"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "den minste: et godt kart, lett for datamaskinen"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "den fineste: skiller nære emner, tre ganger så treg"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "den raskeste: for en treg datamaskin eller et enormt hvelv, mindre nøyaktig"
+
+msgid "None: the notes' own words"
+msgstr "Ingen: notatenes egne ord"
+
+msgid "Download…"
+msgstr "Last ned…"
+
+msgid "From Hugging Face…"
+msgstr "Fra Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Fra en mappe…"
+
+msgid "From a server…"
+msgstr "Fra en server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Faces personvernerklæring"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modellen kommer fra Hugging Face, som ser IP-adressen din og tidspunktet for forespørselen og kan lagre dem. Pyrite sender ikke noe annet. Notatene dine blir på denne datamaskinen."
+
+msgid "Your notes will be sent to this server"
+msgstr "Notatene dine sendes til denne serveren"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Teksten i alle notatene i dette hvelvet går til {address}, og på nytt når et notat endres. Er serveren ikke på denne datamaskinen, kan den som driver den lese dem. Bare for dette hvelvet."
+
+msgid "Send the notes"
+msgstr "Send notatene"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "En server blant assistentens koblinger som gir innbygginger, som Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Navnet øverst på siden: BERT, RoBERTa, XLM-RoBERTa, ModernBERT eller Model2Vec, opptil 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Koblingen er borte: notatenes ord brukes"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modellen leser notatene: {n} av {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Innstillinger › Innbygginger"

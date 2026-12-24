@@ -889,11 +889,12 @@ pub fn for_command(id: &str) -> &'static str {
         "format.unfoldAll" => "unfold-all",
         "graph.open" | "graph.openLocal" => "graph",
         "graph.openGlobal" => "globe",
-        "graph.openMap" | "graph.setLayout" | "graph.toggleLayout" | "map.regions" | "map.redraw" | "map.setSource" => {
-            "map"
-        }
+        "graph.openMap" | "graph.setLayout" | "graph.toggleLayout" | "map.regions" | "map.redraw" => "map",
         "map.search" => "search",
-        "map.missingVectors" | "map.giveVectors" => "braces",
+        "embeddings.list" | "embeddings.use" => "map",
+        "embeddings.download" => "download",
+        "embeddings.addFolder" => "folder-open",
+        "embeddings.remove" => "minus-circle",
         "link.related" | "workspace.showRelated" => "related",
         "graph.close" => "x",
         "graph.zoomIn" => "zoom-in",

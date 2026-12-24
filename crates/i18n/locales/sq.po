@@ -6458,15 +6458,6 @@ msgstr "Shënime të afërta"
 msgid "Show Related Notes"
 msgstr "Shfaq shënimet e afërta"
 
-msgid "Notes Without Vectors"
-msgstr "Shënime pa vektorë"
-
-msgid "Give Notes Their Vectors"
-msgstr "Jepu shënimeve vektorët e tyre"
-
-msgid "Map Source"
-msgstr "Burimi i hartës"
-
 msgid "By links"
 msgstr "Sipas lidhjeve"
 
@@ -7120,3 +7111,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} detyrë"
 msgstr[1] "{n} detyra"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Listo modelet e përfshirjeve"
+
+msgid "Choose the Embedding Model"
+msgstr "Zgjidh modelin e përfshirjeve"
+
+msgid "Download an Embedding Model"
+msgstr "Shkarko një model përfshirjesh"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Shto një model përfshirjesh nga një dosje"
+
+msgid "Remove an Embedding Model"
+msgstr "Hiq një model përfshirjesh"
+
+msgid "Embeddings"
+msgstr "Përfshirje"
+
+msgid "Embedding model"
+msgstr "Modeli i përfshirjeve"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Një model i vogël gjuhësor që i lexon shënimet sipas kuptimit, për hartën e temave dhe shënimet e afërta: i njeh sinonimet dhe i afron gjuhët. Pa të, vlejnë fjalët e përbashkëta"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "më i vogli: hartë e mirë, i lehtë për kompjuterin"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "më i holli: dallon tema të afërta, tri herë më i ngadaltë"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "më i shpejti: për një kompjuter të ngadaltë ose një kasafortë gjigante, më pak i saktë"
+
+msgid "None: the notes' own words"
+msgstr "Asnjë: fjalët e shënimeve"
+
+msgid "Download…"
+msgstr "Shkarko…"
+
+msgid "From Hugging Face…"
+msgstr "Nga Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Nga një dosje…"
+
+msgid "From a server…"
+msgstr "Nga një server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Deklarata e privatësisë e Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modeli vjen nga Hugging Face, që sheh adresën tuaj IP dhe orën e kërkesës, dhe mund t’i ruajë. Pyrite nuk dërgon asgjë tjetër. Shënimet tuaja mbeten në këtë kompjuter."
+
+msgid "Your notes will be sent to this server"
+msgstr "Shënimet tuaja do t’i dërgohen këtij serveri"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Teksti i të gjitha shënimeve të kësaj kasaforte shkon te {address}, dhe sërish kur një shënim ndryshon. Nëse nuk është në këtë kompjuter, kush e drejton mund t’i lexojë. Vetëm për këtë kasafortë."
+
+msgid "Send the notes"
+msgstr "Dërgo shënimet"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Një server i lidhësve të asistentit që jep përfshirje, si Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Emri i tij në krye të faqes së vet: BERT, RoBERTa, XLM-RoBERTa, ModernBERT ose Model2Vec, deri në 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Lidhësi i tij nuk është më: përdoren fjalët e shënimeve"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modeli lexon shënimet: {n} nga {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Cilësimet › Përfshirje"

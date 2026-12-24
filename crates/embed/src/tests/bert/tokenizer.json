@@ -1,0 +1,167 @@
+{
+  "version": "1.0",
+  "truncation": null,
+  "padding": null,
+  "added_tokens": [],
+  "normalizer": {
+    "type": "BertNormalizer",
+    "clean_text": true,
+    "handle_chinese_chars": true,
+    "strip_accents": null,
+    "lowercase": true
+  },
+  "pre_tokenizer": {
+    "type": "BertPreTokenizer"
+  },
+  "post_processor": {
+    "type": "TemplateProcessing",
+    "single": [
+      {
+        "SpecialToken": {
+          "id": "[CLS]",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      },
+      {
+        "SpecialToken": {
+          "id": "[SEP]",
+          "type_id": 0
+        }
+      }
+    ],
+    "pair": [
+      {
+        "Sequence": {
+          "id": "A",
+          "type_id": 0
+        }
+      },
+      {
+        "Sequence": {
+          "id": "B",
+          "type_id": 1
+        }
+      }
+    ],
+    "special_tokens": {
+      "[CLS]": {
+        "id": "[CLS]",
+        "ids": [
+          2
+        ],
+        "tokens": [
+          "[CLS]"
+        ]
+      },
+      "[SEP]": {
+        "id": "[SEP]",
+        "ids": [
+          3
+        ],
+        "tokens": [
+          "[SEP]"
+        ]
+      }
+    }
+  },
+  "decoder": null,
+  "model": {
+    "type": "WordPiece",
+    "unk_token": "[UNK]",
+    "continuing_subword_prefix": "##",
+    "max_input_chars_per_word": 100,
+    "vocab": {
+      "[PAD]": 0,
+      "[UNK]": 1,
+      "[CLS]": 2,
+      "[SEP]": 3,
+      "the": 4,
+      "a": 5,
+      "of": 6,
+      "and": 7,
+      "to": 8,
+      "in": 9,
+      "bread": 10,
+      "flour": 11,
+      "water": 12,
+      "dough": 13,
+      "oven": 14,
+      "star": 15,
+      "moon": 16,
+      "sky": 17,
+      "telescope": 18,
+      "planet": 19,
+      "note": 20,
+      "music": 21,
+      "piano": 22,
+      "song": 23,
+      "le": 24,
+      "la": 25,
+      "de": 26,
+      "et": 27,
+      "pain": 28,
+      "eau": 29,
+      "four": 30,
+      "lune": 31,
+      "ciel": 32,
+      "musique": 33,
+      "b": 34,
+      "c": 35,
+      "d": 36,
+      "e": 37,
+      "f": 38,
+      "g": 39,
+      "h": 40,
+      "i": 41,
+      "j": 42,
+      "k": 43,
+      "l": 44,
+      "m": 45,
+      "n": 46,
+      "o": 47,
+      "p": 48,
+      "q": 49,
+      "r": 50,
+      "s": 51,
+      "t": 52,
+      "u": 53,
+      "v": 54,
+      "w": 55,
+      "x": 56,
+      "y": 57,
+      "z": 58,
+      "##a": 59,
+      "##b": 60,
+      "##c": 61,
+      "##d": 62,
+      "##e": 63,
+      "##f": 64,
+      "##g": 65,
+      "##h": 66,
+      "##i": 67,
+      "##j": 68,
+      "##k": 69,
+      "##l": 70,
+      "##m": 71,
+      "##n": 72,
+      "##o": 73,
+      "##p": 74,
+      "##q": 75,
+      "##r": 76,
+      "##s": 77,
+      "##t": 78,
+      "##u": 79,
+      "##v": 80,
+      "##w": 81,
+      "##x": 82,
+      "##y": 83,
+      "##z": 84
+    }
+  }
+}

@@ -6468,15 +6468,6 @@ msgstr "Note înrudite"
 msgid "Show Related Notes"
 msgstr "Afișează notele înrudite"
 
-msgid "Notes Without Vectors"
-msgstr "Note fără vectori"
-
-msgid "Give Notes Their Vectors"
-msgstr "Dă notelor vectorii lor"
-
-msgid "Map Source"
-msgstr "Sursa hărții"
-
 msgid "By links"
 msgstr "După legături"
 
@@ -7131,3 +7122,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} sarcină"
 msgstr[1] "{n} sarcini"
 msgstr[2] "{n} de sarcini"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Listează modelele de embedding"
+
+msgid "Choose the Embedding Model"
+msgstr "Alege modelul de embedding"
+
+msgid "Download an Embedding Model"
+msgstr "Descarcă un model de embedding"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Adaugă un model de embedding dintr-un dosar"
+
+msgid "Remove an Embedding Model"
+msgstr "Elimină un model de embedding"
+
+msgid "Embeddings"
+msgstr "Embeddinguri"
+
+msgid "Embedding model"
+msgstr "Model de embedding"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Un mic model lingvistic care citește notele după sens, pentru harta subiectelor și notele înrudite: cunoaște sinonimele și apropie limbile. Fără el, contează cuvintele comune"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "cel mai mic: o hartă bună, ușor pentru calculator"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "cel mai fin: deosebește subiecte apropiate, de trei ori mai lent"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "cel mai rapid: pentru un calculator lent sau un seif uriaș, mai puțin exact"
+
+msgid "None: the notes' own words"
+msgstr "Niciunul: cuvintele notelor"
+
+msgid "Download…"
+msgstr "Descarcă…"
+
+msgid "From Hugging Face…"
+msgstr "De la Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Dintr-un dosar…"
+
+msgid "From a server…"
+msgstr "De la un server…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Declarația de confidențialitate Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modelul vine de la Hugging Face, care vă vede adresa IP și ora cererii și le poate păstra. Pyrite nu trimite nimic altceva. Notele dumneavoastră rămân pe acest calculator."
+
+msgid "Your notes will be sent to this server"
+msgstr "Notele dumneavoastră vor fi trimise acestui server"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Textul tuturor notelor din acest seif merge la {address}, și din nou când o notă se schimbă. Dacă nu este pe acest calculator, cine îl administrează le poate citi. Numai pentru acest seif."
+
+msgid "Send the notes"
+msgstr "Trimite notele"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Un server dintre conectorii asistentului care oferă embeddinguri, ca Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Numele lui din capul paginii sale: BERT, RoBERTa, XLM-RoBERTa, ModernBERT sau Model2Vec, cel mult 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Conectorul lui nu mai există: se folosesc cuvintele notelor"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modelul citește notele: {n} din {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Setări › Embeddinguri"

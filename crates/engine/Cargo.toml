@@ -59,3 +59,8 @@ ureq = "3"
 # Terminals in tabs (`crate::terminal`): the emulator and the program it runs. Not on the web,
 # where a page can't start a program.
 pyrite-terminal = { workspace = true }
+# Language models that read the notes for the map (`crate::embeddings`). Not on the web: a page can't
+# hold one.
+pyrite-embed = { workspace = true }
+# Whether a model downloaded is the one tried (MIT OR Apache-2.0, RustCrypto's).
+sha2 = "0.11"

@@ -6455,15 +6455,6 @@ msgstr "ახლობელი ჩანაწერები"
 msgid "Show Related Notes"
 msgstr "ახლობელი ჩანაწერების ჩვენება"
 
-msgid "Notes Without Vectors"
-msgstr "ჩანაწერები ვექტორების გარეშე"
-
-msgid "Give Notes Their Vectors"
-msgstr "ჩანაწერებისთვის ვექტორების მიცემა"
-
-msgid "Map Source"
-msgstr "რუკის წყარო"
-
 msgid "By links"
 msgstr "ბმულების მიხედვით"
 
@@ -7120,3 +7111,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} ამოცანა"
 msgstr[1] "{n} ამოცანა"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "ემბედინგის მოდელების სია"
+
+msgid "Choose the Embedding Model"
+msgstr "ემბედინგის მოდელის არჩევა"
+
+msgid "Download an Embedding Model"
+msgstr "ემბედინგის მოდელის ჩამოტვირთვა"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "ემბედინგის მოდელის დამატება საქაღალდიდან"
+
+msgid "Remove an Embedding Model"
+msgstr "ემბედინგის მოდელის წაშლა"
+
+msgid "Embeddings"
+msgstr "ემბედინგები"
+
+msgid "Embedding model"
+msgstr "ემბედინგის მოდელი"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "პატარა ენობრივი მოდელი, რომელიც ჩანაწერებს აზრის მიხედვით კითხულობს, თემების რუკისა და ახლობელი ჩანაწერებისთვის: იცის სინონიმები და აახლოებს ენებს. მის გარეშე საერთო სიტყვები ითვლება"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "ყველაზე პატარა: კარგი რუკა, მსუბუქი კომპიუტერისთვის"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "ყველაზე ზუსტი: ასხვავებს ახლო თემებს, სამჯერ ნელი"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "ყველაზე სწრაფი: ნელი კომპიუტერისთვის ან უზარმაზარი საცავისთვის, ნაკლებად ზუსტი"
+
+msgid "None: the notes' own words"
+msgstr "არცერთი: თავად ჩანაწერების სიტყვები"
+
+msgid "Download…"
+msgstr "ჩამოტვირთვა…"
+
+msgid "From Hugging Face…"
+msgstr "Hugging Face-იდან…"
+
+msgid "From a folder…"
+msgstr "საქაღალდიდან…"
+
+msgid "From a server…"
+msgstr "სერვერიდან…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face-ის კონფიდენციალურობის განცხადება"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "მოდელი მოდის Hugging Face-იდან, რომელიც ხედავს თქვენს IP მისამართს და მოთხოვნის დროს და შეუძლია მათი შენახვა. Pyrite სხვას არაფერს აგზავნის. თქვენი ჩანაწერები ამ კომპიუტერში რჩება."
+
+msgid "Your notes will be sent to this server"
+msgstr "თქვენი ჩანაწერები ამ სერვერზე გაიგზავნება"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "ამ საცავის ყველა ჩანაწერის ტექსტი მიდის მისამართზე {address}, და ხელახლა, როცა ჩანაწერი იცვლება. თუ ის ამ კომპიუტერში არ არის, მის მმართველს შეუძლია მათი წაკითხვა. მხოლოდ ამ საცავისთვის."
+
+msgid "Send the notes"
+msgstr "ჩანაწერების გაგზავნა"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "ასისტენტის კონექტორების სერვერი, რომელიც ემბედინგებს იძლევა, როგორც Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "მისი სახელი გვერდის თავში: BERT, RoBERTa, XLM-RoBERTa, ModernBERT ან Model2Vec, 2 გბ-მდე."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "მისი კონექტორი აღარ არის: გამოიყენება ჩანაწერების სიტყვები"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "მოდელი კითხულობს ჩანაწერებს: {n} / {all}"
+
+msgid "Settings › Embeddings"
+msgstr "პარამეტრები › ემბედინგები"

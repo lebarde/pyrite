@@ -6464,15 +6464,6 @@ msgstr "Συγγενικές σημειώσεις"
 msgid "Show Related Notes"
 msgstr "Εμφάνιση συγγενικών σημειώσεων"
 
-msgid "Notes Without Vectors"
-msgstr "Σημειώσεις χωρίς διανύσματα"
-
-msgid "Give Notes Their Vectors"
-msgstr "Απόδοση διανυσμάτων στις σημειώσεις"
-
-msgid "Map Source"
-msgstr "Πηγή του χάρτη"
-
 msgid "By links"
 msgstr "Κατά συνδέσμους"
 
@@ -7126,3 +7117,82 @@ msgid "{n} task"
 msgid_plural "{n} tasks"
 msgstr[0] "{n} εργασία"
 msgstr[1] "{n} εργασίες"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Λίστα μοντέλων ενσωμάτωσης"
+
+msgid "Choose the Embedding Model"
+msgstr "Επιλογή μοντέλου ενσωμάτωσης"
+
+msgid "Download an Embedding Model"
+msgstr "Λήψη μοντέλου ενσωμάτωσης"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Προσθήκη μοντέλου ενσωμάτωσης από φάκελο"
+
+msgid "Remove an Embedding Model"
+msgstr "Αφαίρεση μοντέλου ενσωμάτωσης"
+
+msgid "Embeddings"
+msgstr "Ενσωματώσεις"
+
+msgid "Embedding model"
+msgstr "Μοντέλο ενσωμάτωσης"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Ένα μικρό γλωσσικό μοντέλο που διαβάζει τις σημειώσεις κατά το νόημά τους, για τον χάρτη των θεμάτων και τις συγγενικές σημειώσεις: γνωρίζει τα συνώνυμα και φέρνει κοντά τις γλώσσες. Χωρίς αυτό, μετρούν οι κοινές λέξεις"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "το μικρότερο: καλός χάρτης, ελαφρύ για τον υπολογιστή"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "το ακριβέστερο: ξεχωρίζει κοντινά θέματα, τρεις φορές πιο αργό"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "το ταχύτερο: για αργό υπολογιστή ή τεράστιο θησαυροφυλάκιο, λιγότερο ακριβές"
+
+msgid "None: the notes' own words"
+msgstr "Κανένα: οι λέξεις των σημειώσεων"
+
+msgid "Download…"
+msgstr "Λήψη…"
+
+msgid "From Hugging Face…"
+msgstr "Από το Hugging Face…"
+
+msgid "From a folder…"
+msgstr "Από φάκελο…"
+
+msgid "From a server…"
+msgstr "Από διακομιστή…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Δήλωση απορρήτου του Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Το μοντέλο έρχεται από το Hugging Face, που βλέπει τη διεύθυνση IP σας και την ώρα του αιτήματος και μπορεί να τις κρατήσει. Το Pyrite δεν στέλνει τίποτε άλλο. Οι σημειώσεις σας μένουν σε αυτόν τον υπολογιστή."
+
+msgid "Your notes will be sent to this server"
+msgstr "Οι σημειώσεις σας θα σταλούν σε αυτόν τον διακομιστή"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Το κείμενο όλων των σημειώσεων αυτού του θησαυροφυλακίου πηγαίνει στο {address}, και ξανά όταν αλλάζει μια σημείωση. Αν δεν βρίσκεται σε αυτόν τον υπολογιστή, όποιος τον διαχειρίζεται μπορεί να τις διαβάσει. Μόνο για αυτό το θησαυροφυλάκιο."
+
+msgid "Send the notes"
+msgstr "Αποστολή των σημειώσεων"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Ένας διακομιστής από τις συνδέσεις του βοηθού που δίνει ενσωματώσεις, όπως το Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Το όνομά του στην κορυφή της σελίδας του: BERT, RoBERTa, XLM-RoBERTa, ModernBERT ή Model2Vec, έως 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Η σύνδεσή του δεν υπάρχει πια: χρησιμοποιούνται οι λέξεις των σημειώσεων"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Το μοντέλο διαβάζει τις σημειώσεις: {n} από {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Ρυθμίσεις › Ενσωματώσεις"

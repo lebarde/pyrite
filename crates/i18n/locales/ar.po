@@ -6486,15 +6486,6 @@ msgstr "ملاحظات قريبة"
 msgid "Show Related Notes"
 msgstr "إظهار الملاحظات القريبة"
 
-msgid "Notes Without Vectors"
-msgstr "ملاحظات بلا متجهات"
-
-msgid "Give Notes Their Vectors"
-msgstr "إعطاء الملاحظات متجهاتها"
-
-msgid "Map Source"
-msgstr "مصدر الخريطة"
-
 msgid "By links"
 msgstr "حسب الروابط"
 
@@ -7152,3 +7143,82 @@ msgstr[2] "{n} مهمتان"
 msgstr[3] "{n} مهام"
 msgstr[4] "{n} مهمة"
 msgstr[5] "{n} مهمة"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "سرد نماذج التضمين"
+
+msgid "Choose the Embedding Model"
+msgstr "اختيار نموذج التضمين"
+
+msgid "Download an Embedding Model"
+msgstr "تنزيل نموذج تضمين"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "إضافة نموذج تضمين من مجلد"
+
+msgid "Remove an Embedding Model"
+msgstr "إزالة نموذج تضمين"
+
+msgid "Embeddings"
+msgstr "التضمينات"
+
+msgid "Embedding model"
+msgstr "نموذج التضمين"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "نموذج لغوي صغير يقرأ الملاحظات بحسب معناها، لخريطة المواضيع والملاحظات القريبة: يعرف المترادفات ويقرّب بين اللغات. من دونه يُعتمد على الكلمات المشتركة"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "الأصغر: خريطة جيدة، وخفيف على الحاسوب"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "الأدق: يميّز المواضيع المتقاربة، وأبطأ بثلاث مرات"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "الأسرع: لحاسوب بطيء أو خزنة ضخمة، وأقل دقة"
+
+msgid "None: the notes' own words"
+msgstr "لا شيء: كلمات الملاحظات نفسها"
+
+msgid "Download…"
+msgstr "تنزيل…"
+
+msgid "From Hugging Face…"
+msgstr "من Hugging Face…"
+
+msgid "From a folder…"
+msgstr "من مجلد…"
+
+msgid "From a server…"
+msgstr "من خادم…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "بيان خصوصية Hugging Face"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "يأتي النموذج من Hugging Face، الذي يرى عنوان IP الخاص بك ووقت الطلب وقد يحتفظ بهما. لا يرسل Pyrite أي شيء آخر. تبقى ملاحظاتك على هذا الحاسوب."
+
+msgid "Your notes will be sent to this server"
+msgstr "ستُرسل ملاحظاتك إلى هذا الخادم"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "يذهب نص كل ملاحظات هذه الخزنة إلى {address}، ومرة أخرى عند تغيّر ملاحظة. إن لم يكن على هذا الحاسوب، فيمكن لمن يديره قراءتها. لهذه الخزنة فقط."
+
+msgid "Send the notes"
+msgstr "إرسال الملاحظات"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "خادم من موصّلات المساعد يعطي تضمينات، مثل Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "اسمه في أعلى صفحته: BERT أو RoBERTa أو XLM-RoBERTa أو ModernBERT أو Model2Vec، حتى 2 غيغابايت."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "لم يعد موصّله موجودًا: تُستعمل كلمات الملاحظات"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "النموذج يقرأ الملاحظات: {n} من {all}"
+
+msgid "Settings › Embeddings"
+msgstr "الإعدادات › التضمينات"

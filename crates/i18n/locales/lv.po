@@ -6467,15 +6467,6 @@ msgstr "Tuvas piezīmes"
 msgid "Show Related Notes"
 msgstr "Rādīt tuvās piezīmes"
 
-msgid "Notes Without Vectors"
-msgstr "Piezīmes bez vektoriem"
-
-msgid "Give Notes Their Vectors"
-msgstr "Piešķirt piezīmēm to vektorus"
-
-msgid "Map Source"
-msgstr "Kartes avots"
-
 msgid "By links"
 msgstr "Pēc saitēm"
 
@@ -7130,3 +7121,82 @@ msgid_plural "{n} tasks"
 msgstr[0] "{n} uzdevumu"
 msgstr[1] "{n} uzdevums"
 msgstr[2] "{n} uzdevumi"
+
+# The models that read the notes (crates/engine/src/cmd/embeddings.rs, crates/ui/src/embedding_models.rs)
+msgid "List Embedding Models"
+msgstr "Iegulšanas modeļu saraksts"
+
+msgid "Choose the Embedding Model"
+msgstr "Izvēlēties iegulšanas modeli"
+
+msgid "Download an Embedding Model"
+msgstr "Lejupielādēt iegulšanas modeli"
+
+msgid "Add an Embedding Model from a Folder"
+msgstr "Pievienot iegulšanas modeli no mapes"
+
+msgid "Remove an Embedding Model"
+msgstr "Noņemt iegulšanas modeli"
+
+msgid "Embeddings"
+msgstr "Iegulumi"
+
+msgid "Embedding model"
+msgstr "Iegulšanas modelis"
+
+msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mazs valodas modelis, kas lasa piezīmes pēc nozīmes, tematu kartei un tuvajām piezīmēm: tas pazīst sinonīmus un tuvina valodas. Bez tā nozīme ir kopīgajiem vārdiem"
+
+msgid "the smallest: a good map, light on the computer"
+msgstr "mazākais: laba karte, viegls datoram"
+
+msgid "the finest: tells close subjects apart, three times as slow"
+msgstr "smalkākais: atšķir tuvus tematus, trīs reizes lēnāks"
+
+msgid "the quickest: for a slow computer or a huge vault, less exact"
+msgstr "ātrākais: lēnam datoram vai milzīgai glabātuvei, mazāk precīzs"
+
+msgid "None: the notes' own words"
+msgstr "Neviens: pašu piezīmju vārdi"
+
+msgid "Download…"
+msgstr "Lejupielādēt…"
+
+msgid "From Hugging Face…"
+msgstr "No Hugging Face…"
+
+msgid "From a folder…"
+msgstr "No mapes…"
+
+msgid "From a server…"
+msgstr "No servera…"
+
+msgid "Hugging Face's privacy statement"
+msgstr "Hugging Face privātuma paziņojums"
+
+msgid "The model comes from Hugging Face, which sees your IP address and the time of the request, and may keep them. Pyrite sends nothing else. Your notes stay on this computer."
+msgstr "Modelis nāk no Hugging Face, kas redz jūsu IP adresi un pieprasījuma laiku un var tos saglabāt. Pyrite neko citu nesūta. Jūsu piezīmes paliek šajā datorā."
+
+msgid "Your notes will be sent to this server"
+msgstr "Jūsu piezīmes tiks nosūtītas šim serverim"
+
+msgid "The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."
+msgstr "Visu šīs glabātuves piezīmju teksts nonāk {address}, un vēlreiz, kad piezīme mainās. Ja serveris nav šajā datorā, tā uzturētājs var tās lasīt. Tikai šai glabātuvei."
+
+msgid "Send the notes"
+msgstr "Sūtīt piezīmes"
+
+msgid "A server of the assistant's connectors that gives embeddings, as Ollama does."
+msgstr "Serveris no asistenta savienotājiem, kas dod iegulumus, kā Ollama."
+
+msgid "Its name at the top of its page: BERT, RoBERTa, XLM-RoBERTa, ModernBERT or Model2Vec, up to 2 GB."
+msgstr "Tā nosaukums lapas augšā: BERT, RoBERTa, XLM-RoBERTa, ModernBERT vai Model2Vec, līdz 2 GB."
+
+msgid "Its connector is gone: the notes' words are used"
+msgstr "Tā savienotāja vairs nav: tiek izmantoti piezīmju vārdi"
+
+msgid "The model reads the notes: {n} of {all}"
+msgstr "Modelis lasa piezīmes: {n} no {all}"
+
+msgid "Settings › Embeddings"
+msgstr "Iestatījumi › Iegulumi"

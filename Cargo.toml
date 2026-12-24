@@ -25,6 +25,7 @@ pyrite-style = { path = "crates/style" }
 pyrite-math = { path = "crates/math" }
 pyrite-mermaid = { path = "crates/mermaid" }
 pyrite-atlas = { path = "crates/atlas" }
+pyrite-embed = { path = "crates/embed" }
 pyrite-terminal = { path = "crates/terminal" }
 pyrite-render = { path = "crates/render" }
 pyrite-engine = { path = "crates/engine" }

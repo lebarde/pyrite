@@ -12,6 +12,7 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use egui::{Key, KeyboardShortcut, Modifiers};
+use pyrite_assistant::say;
 use pyrite_engine::Session;
 use pyrite_engine::chat::ChatMode;
 use pyrite_engine::chat::{Model, Request};
@@ -162,7 +163,8 @@ impl App {
         s.chat.questions = talk.assistant.questions().map(question).collect();
         let records = talk.assistant.records();
         let calls = records.iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.as_str()) } else { None });
-        s.chat.put_back = calls.filter(|id| talk.assistant.may_put_back(id).is_some()).map(String::from).collect();
+        let back = calls.filter(|id| pyrite_assistant::may_put_back(&talk.assistant, id));
+        s.chat.put_back = back.map(String::from).collect();
     }
 }
 
@@ -184,9 +186,11 @@ fn harness_answer(answer: pyrite_engine::chat::Answer) -> pyrite_harness::Answer
 }
 
 /// A call waiting for the person, as the engine shows it to agents.
-fn question(call: &pyrite_harness::Call) -> pyrite_engine::chat::Question {
+fn question(asked: pyrite_harness::Question<'_>) -> pyrite_engine::chat::Question {
+    let call = asked.call;
     let path = call.parameters.get("path").and_then(serde_json::Value::as_str).map(String::from);
-    pyrite_engine::chat::Question { id: call.id.clone(), tool: call.tool.clone(), path }
+    let shown = asked.shown.cloned().unwrap_or_default();
+    pyrite_engine::chat::Question { id: call.id.clone(), tool: call.tool.clone(), path, shown }
 }
 
 /// The mode's name, on its button.
@@ -384,7 +388,9 @@ impl ChatPane {
     /// removes and writes, and the person's answers. The theme styles it (`.chat-question`,
     /// `.chat-removed`, `.chat-added`).
     fn question(&mut self, ui: &mut egui::Ui, look: &mut Look) -> Option<Ask> {
-        let call = self.talk.as_ref()?.assistant.questions().next()?.clone();
+        let asked = self.talk.as_ref()?.assistant.questions().next()?;
+        let (call, always) = (asked.call.clone(), asked.always);
+        let details = asked.shown.map(|shown| say::details(&call, shown)).unwrap_or_default();
         let boxed = look.style(&[BACKLINKS, Node::with("div", &["chat-question"])]);
         let line_of = |look: &mut Look, class: &'static str| {
             let style = look.style(&[BACKLINKS, Node::with("div", &["chat-question"]), Node::with("span", &[class])]);
@@ -394,8 +400,11 @@ impl ChatPane {
         let mut ask = None;
         crate::look::frame(&boxed).show(ui, |ui| {
             ui.set_width(ui.available_width());
-            let title = fill(tr("Allow? {change}"), &[("change", &written::title_of_call(&call))]);
+            let title = fill(tr("Allow? {change}"), &[("change", &say::title(&call))]);
             ui.label(egui::RichText::new(title).color(color(boxed.color)).font(look.font(&boxed)));
+            for detail in &details {
+                ui.label(egui::RichText::new(detail).color(color(boxed.color)).font(look.font(&boxed)));
+            }
             egui::ScrollArea::vertical().max_height(QUESTION_HEIGHT).auto_shrink([false, true]).show(ui, |ui| {
                 for line in written::diff_lines(&call).iter().filter(|l| !l.starts_with("```")) {
                     let (font, tint) = if line.starts_with('-') { removed.clone() } else { added.clone() };
@@ -403,9 +412,9 @@ impl ChatPane {
                 }
             });
             ui.horizontal_wrapped(|ui| {
-                for (label, answer) in
-                    [(tr("Allow"), "allow"), (tr("Always in this conversation"), "always"), (tr("Refuse"), "refuse")]
-                {
+                let answers =
+                    [(tr("Allow"), "allow"), (tr("Always in this conversation"), "always"), (tr("Refuse"), "refuse")];
+                for (label, answer) in answers.into_iter().filter(|(_, a)| always || *a != "always") {
                     let button = egui::Button::new(label).min_size(egui::vec2(0.0, look.target(0.0)));
                     if ui.add(button).clicked() {
                         ask = Some(Ask::Run("chat.answer", json!({"id": call.id, "answer": answer})));
@@ -726,8 +735,16 @@ impl Page {
                 }
                 Kind::Change { id, may, back } => {
                     let style = look.style(&[BACKLINKS, Node::with("div", &["chat-change"])]);
-                    paint_line(&painter, look, line, &style, &drawn.text, None);
-                    if *may && !*back && put_back_button(ui, look, &painter, line, area, id) {
+                    let button = (*may && !*back).then(|| put_back_button(ui, look, &painter, line, area, id));
+                    // What changed, in the room the button leaves.
+                    let mut room = line;
+                    match &button {
+                        Some(b) if crate::mirror::window() => room.set_left(b.rect.right()),
+                        Some(b) => room.set_right(b.rect.left()),
+                        None => {}
+                    }
+                    paint_line(&painter, look, room, &style, &drawn.text, None);
+                    if button.is_some_and(|b| b.clicked()) {
                         clicked = Some(Clicked::PutBack(id.clone()));
                     }
                 }
@@ -786,8 +803,7 @@ impl Page {
     }
 }
 
-/// "Put back", at the end of the line of the change `id` made (`.chat-put-back`): whether it was
-/// clicked.
+/// "Put back", at the end of the line of the change `id` made (`.chat-put-back`).
 fn put_back_button(
     ui: &mut egui::Ui,
     look: &mut Look,
@@ -795,7 +811,7 @@ fn put_back_button(
     line: egui::Rect,
     area: egui::Rect,
     id: &str,
-) -> bool {
+) -> egui::Response {
     let key = egui::Id::new(("chat-put-back", id));
     let path =
         |state| [BACKLINKS, Node::with("div", &["chat-change"]), Node::with("span", &["chat-put-back"]).state(state)];
@@ -812,7 +828,7 @@ fn put_back_button(
         egui::Color32::PLACEHOLDER,
     );
     resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, text));
-    resp.on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+    resp.on_hover_cursor(egui::CursorIcon::PointingHand)
 }
 
 /// What was clicked among the lines the chat draws.

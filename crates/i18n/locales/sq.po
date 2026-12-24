@@ -6431,3 +6431,63 @@ msgstr "(parazgjedhje)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Hapni një kasafortë dhe çdo shënim bëhet këtu një yll, çdo lidhje një vijë mes dy prej tyre: një hartë e gjallë e asaj që dini, për të shëtitur duke ndjekur fijet e saj."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Zhvendos {note} te {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Fshin {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Lidhje drejt tij që do ta ndjekin: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Lidhja drejt tij te {file} mbetet siç është: aty shkruani vetëm ju"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Shkon te koshi i kasafortës"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Shkon te koshi i sistemit"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Fshihet përgjithmonë"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Shënime që lidhen me të: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} u zhvendos te {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} u fshi"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "zhvendosi {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "fshiu {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Zhvendos një shënim"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Fshi një shënim"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Rikthe një shënim të fshirë"

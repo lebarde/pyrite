@@ -6465,3 +6465,63 @@ msgstr "(réamhshocrú)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Oscail cruinneachán agus déantar réalta de gach nóta anseo, agus líne idir dhá cheann de gach nasc: léarscáil bheo dá bhfuil ar eolas agat, le siúl tríthi ag leanúint a snáitheanna."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Bogann {note} go {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Scriosann {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Naisc chuige a leanfaidh é: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Fanann an nasc chuige in {file} mar atá: is tusa amháin a scríobhann ansin"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Téann sé go bosca bruscair an chruinneacháin"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Téann sé go bosca bruscair an chórais"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Scriostar go buan é"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Nótaí a nascann leis: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Bogadh {note} go {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Scriosadh {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "bhog {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "scrios {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Bog nóta"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Scrios nóta"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Cuir nóta scriosta ar ais"

@@ -456,10 +456,7 @@ fn a_change_is_asked_made_put_back_and_kept() {
     let edit = calls("edit_note", json!({"path": "Choir/Spring.md", "old": "May", "new": "June"}));
     let (dir, mut h) = window("change", vec![edit, says("Changed.")]);
     let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
-    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text("Move the concert to June");
-    settle(&mut h);
-    h.key_press(Key::Enter);
-    settle(&mut h);
+    say_and_settle(&mut h, "Move the concert to June");
     assert_eq!(h.state().session.chat.questions.len(), 1, "{:?}", h.state().chat.records());
     assert!(h.query_by_label("- May").is_some() && h.query_by_label("+ June").is_some(), "the change shows");
     assert_eq!(note(), "The concert is in May.");
@@ -484,6 +481,35 @@ fn a_change_is_asked_made_put_back_and_kept() {
     h.run_steps(30);
     h.run();
     std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A note deleted is asked with where it goes and what links to it, and without « always »;
+/// put back, it is where it was.
+#[test]
+fn a_note_deleted_is_asked_each_time_and_put_back() {
+    let delete = calls("delete_note", json!({"path": "Choir/Spring.md"}));
+    let (dir, mut h) = window("delete", vec![delete, says("Deleted.")]);
+    std::fs::write(dir.join("A note with a long name that links to it.md"), "[[Spring]]").unwrap();
+    h.state_mut().run("vault.refresh", json!({}));
+    h.state_mut().run("chat.setMode", json!({"mode": "auto"}));
+    say_and_settle(&mut h, "Delete the note about spring");
+    for label in ["Allow? Deletes Spring", "It goes to the vault's trash", "Allow", "Refuse"] {
+        assert!(h.query_by_label(label).is_some(), "{label}");
+    }
+    assert!(h.query_by_label_contains("Notes that link to it: A note with").is_some());
+    assert!(h.query_by_label("Always in this conversation").is_none());
+    labelled(&mut h, "Allow");
+    assert!(!dir.join("Choir/Spring.md").exists());
+    labelled(&mut h, "Put back");
+    assert_eq!(std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap(), "The concert is in May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+fn say_and_settle(h: &mut Harness<'static, App>, text: &str) {
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text(text);
+    settle(h);
+    h.key_press(Key::Enter);
+    settle(h);
 }
 
 /// Shift+Tab in the field goes round the modes; the button says the mode.

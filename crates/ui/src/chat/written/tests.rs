@@ -11,7 +11,7 @@ fn call(id: &str, tool: &str, parameters: Value) -> Record {
 }
 
 fn returned(id: &str, outcome: Outcome) -> Record {
-    Record::Returned(Returned { id: id.into(), outcome })
+    Record::Returned(Returned::new(id, outcome))
 }
 
 fn fold(fold: Fold, open: bool, failed: bool) -> Kind {

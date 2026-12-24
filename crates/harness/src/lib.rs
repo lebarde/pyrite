@@ -15,7 +15,7 @@ mod record;
 pub mod testing;
 
 pub use agent::{Agent, Event, MAX_STEPS, ToolSpec, Turn};
-pub use assistant::{Answer, Assistant, Effect, Mode, Tool};
+pub use assistant::{Answer, Assistant, Done, Effect, Mode, Question, Tool};
 pub use record::{Call, Failure, Outcome, Record, Returned, Spent};
 
 #[cfg(test)]

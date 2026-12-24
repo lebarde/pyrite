@@ -8,6 +8,7 @@ description = "Pyrite L5: what the assistant is and can do in a vault"
 [dependencies]
 pyrite-engine = { workspace = true }
 pyrite-harness = { workspace = true }
+pyrite-i18n = { workspace = true }
 serde_json = { workspace = true }
 
 [dev-dependencies]

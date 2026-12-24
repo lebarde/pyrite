@@ -6,6 +6,7 @@
 //! A note open in the active tab is read and edited there, saved or not: an edit is one undo
 //! step. Any other note is read from its file (a note in a tab in the background is always
 //! saved) and an edit writes it back, its former text kept first in its File Recovery history.
+//! `cmd::note_files` moves and deletes them.
 
 use std::collections::{HashMap, HashSet};
 
@@ -23,6 +24,11 @@ const MAX_LINKS: usize = 200;
 const MAX_NEIGHBOURS: usize = 20;
 /// The note's own links and backlinks whose links are followed to find its neighbours.
 const MAX_NEAR: usize = 500;
+
+/// Notes named for one that isn't there, at most.
+const MAX_MEANT: usize = 3;
+/// Lines taken on each side of an edit, at most, to tell its place ([`undo`]).
+const MAX_UNDO_LINES: usize = 20;
 
 params! {
     pub struct ReadNote {
@@ -81,7 +87,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("note.edit", "Edit a Note", "File", edit)
             .icon("edit")
-            .note("replaces `old`, which must be in the note exactly once, by `new`; in the active tab, one undo step; elsewhere the file is written, its former text kept in File Recovery first; the caret and the tab stay where they are")
+            .note("replaces `old`, which must be in the note exactly once, by `new`; in the active tab, one undo step; elsewhere the file is written, its former text kept in File Recovery first; the caret and the tab stay where they are. `undo`, when there is one, is the `old` and `new` that put it back; otherwise the same ones the other way round do")
             .example(r#"{"path": "Projects/Plan.md", "old": "- [ ] Call the hall", "new": "- [x] Call the hall"}"#)
             .when(has_vault)
             .not_in_palette()
@@ -97,27 +103,37 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-fn has_vault(s: &Session) -> Option<&'static str> {
+pub(super) fn has_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_some() { None } else { Some("open a vault first") }
 }
 
 /// The note `path` names, which must be one of the vault's.
-fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
+pub(super) fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
     let note = VaultPath::new(path.trim())?;
     if s.graph.contains(&note) {
-        Ok(note)
-    } else {
-        Err(CmdError::Params(format!("no note `{}` in the vault (paths end in .md)", note.as_str())))
+        return Ok(note);
     }
+    let meant = namesakes(s, &note);
+    let hint =
+        if meant.is_empty() { " (paths end in .md)".into() } else { format!(": did you mean {}?", meant.join(" or ")) };
+    Err(CmdError::Params(format!("no note `{}` in the vault{hint}", note.as_str())))
+}
+
+/// The notes of the same name as `wanted` in other folders, case aside: a model often gives a
+/// note's name for its path.
+fn namesakes(s: &Session, wanted: &VaultPath) -> Vec<String> {
+    let name = wanted.note_name().to_lowercase();
+    let same = s.graph.notes().filter(|n| n.note_name().to_lowercase() == name);
+    same.take(MAX_MEANT).map(|n| format!("`{}`", n.as_str())).collect()
 }
 
 /// Whether `note` is the one in the active tab.
-fn in_active_tab(s: &Session, note: &VaultPath) -> bool {
+pub(super) fn in_active_tab(s: &Session, note: &VaultPath) -> bool {
     s.tab.path.as_deref().and_then(|p| crate::vault::note_path(s, p)).as_ref() == Some(note)
 }
 
 /// The note's Markdown as Pyrite has it: the active tab's, saved or not, else its file's.
-fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
+pub(super) fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
     if in_active_tab(s, note) {
         return crate::recovery::text_of(&s.tab.doc)
             .ok_or_else(|| CmdError::Failed(format!("couldn't write {} as Markdown", note.as_str())));
@@ -183,14 +199,21 @@ fn neighbours(s: &Session, note: &VaultPath, linked: &[VaultPath], backlinks: &[
     found.into_iter().take(MAX_NEIGHBOURS).map(|(n, _)| n).collect()
 }
 
-fn edit(s: &mut Session, v: EditNote) -> CmdResult {
-    let note = note(s, &v.path)?;
-    if v.old.is_empty() {
+/// The note `note.edit` would change, its text now, and where in it the passage is; or why it
+/// can't. Nothing is changed.
+pub fn plan_edit(s: &Session, path: &str, old: &str) -> Result<(VaultPath, String, usize), CmdError> {
+    let note = note(s, path)?;
+    if old.is_empty() {
         return Err(CmdError::Params("`old` is empty: give the passage to replace".into()));
     }
-    // Checked before anything changes, to say where the passage is.
     let text = text_of(s, &note)?;
-    let at = once(&text, &v.old, note.as_str())?;
+    let at = once(&text, old, note.as_str())?;
+    Ok((note, text, at))
+}
+
+fn edit(s: &mut Session, v: EditNote) -> CmdResult {
+    // Checked before anything changes, to say where the passage is.
+    let (note, text, at) = plan_edit(s, &v.path, &v.old)?;
     let line = text.get(..at).map_or(0, |before| before.matches('\n').count()) + 1;
     let (old, new) = (v.old, v.new);
     let done = crate::rewrite::each_note(s, [note.clone()], |doc| {
@@ -210,7 +233,36 @@ fn edit(s: &mut Session, v: EditNote) -> CmdResult {
     if let Some(why) = done.failed.first() {
         return Err(CmdError::Failed(why.clone()));
     }
-    Ok(json!({"path": note.as_str(), "line": line}))
+    let mut answer = json!({"path": note.as_str(), "line": line});
+    if let (Some(undo), Some(o)) = (undo(&text, at, &old, &new), answer.as_object_mut()) {
+        o.insert("undo".into(), undo);
+    }
+    Ok(answer)
+}
+
+/// The passages that put an edit back, when giving `new` for `old` wouldn't: nothing took the
+/// passage's place, or what did is elsewhere in the note too. Lines around it are taken until it
+/// is there once only.
+fn undo(text: &str, at: usize, old: &str, new: &str) -> Option<Value> {
+    let (before, after) = (text.get(..at)?, text.get(at.checked_add(old.len())?..)?);
+    let edited = [before, new, after].concat();
+    let once = |passage: &str| !passage.is_empty() && edited.match_indices(passage).nth(1).is_none();
+    if once(new) {
+        return None;
+    }
+    let (mut head, mut tail) = (before.len(), 0usize);
+    for _ in 0..MAX_UNDO_LINES {
+        // One more line on each side: the rest of the line first.
+        head = before.get(..head)?.trim_end_matches('\n').rfind('\n').map_or(0, |i| i + 1);
+        let rest = after.get(tail..)?;
+        tail += rest.find('\n').map_or(rest.len(), |i| i + 1);
+        let around = |middle: &str| Some([before.get(head..)?, middle, after.get(..tail)?].concat());
+        let (is, was) = (around(new)?, around(old)?);
+        if once(&is) {
+            return Some(json!({"old": is, "new": was}));
+        }
+    }
+    None
 }
 
 /// Where `passage` is in `text`, when it is there exactly once.
@@ -228,15 +280,22 @@ fn once(text: &str, passage: &str, note: &str) -> Result<usize, CmdError> {
     }
 }
 
-fn create(s: &mut Session, v: CreateNote) -> CmdResult {
-    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-    let trimmed = v.path.trim();
+/// The note `note.create` would make, or why it can't. Nothing is changed.
+pub fn plan_create(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
+    let root = s.vault_root.as_ref().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let trimmed = path.trim();
     let wanted = if trimmed.to_lowercase().ends_with(".md") { trimmed.to_string() } else { format!("{trimmed}.md") };
     let note = VaultPath::new(&wanted)?;
-    let file = root.join(note.as_str());
-    if io::exists(&s.access, &file) || s.graph.contains(&note) {
+    if io::exists(&s.access, &root.join(note.as_str())) || s.graph.contains(&note) {
         return Err(CmdError::Failed(format!("`{}` is taken: a note is never created over another", note.as_str())));
     }
+    Ok(note)
+}
+
+fn create(s: &mut Session, v: CreateNote) -> CmdResult {
+    let note = plan_create(s, &v.path)?;
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let file = root.join(note.as_str());
     if let Some(dir) = file.parent() {
         io::ensure_folder(&s.access, dir)?;
     }

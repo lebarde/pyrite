@@ -6431,3 +6431,63 @@ msgstr "(sjálfgefið)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Opnaðu hvelfingu og hver minnispunktur verður stjarna hér, hver tengill lína milli tveggja þeirra: lifandi kort af því sem þú veist, til að reika um með því að fylgja þráðum þess."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Færir {note} í {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Eyðir {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Tenglar í hana sem fylgja með: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Tengillinn í hana í {file} helst óbreyttur: þar skrifar þú ein(n)"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Hún fer í ruslafötu hvelfingarinnar"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Hún fer í ruslafötu kerfisins"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Henni er eytt endanlega"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Minnispunktar sem tengja í hana: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} færð í {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} eytt"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "færði {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "eyddi {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Færa minnispunkt"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Eyða minnispunkti"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Setja eyddan minnispunkt til baka"

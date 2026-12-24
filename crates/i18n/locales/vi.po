@@ -6415,3 +6415,63 @@ msgstr "(mặc định)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Mở một kho và mỗi ghi chú sẽ thành một ngôi sao ở đây, mỗi liên kết là một đường nối hai ngôi sao: tấm bản đồ sống động về những gì bạn biết, để dạo bước theo từng sợi dây của nó."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Di chuyển {note} đến {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Xóa {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Số liên kết đến ghi chú này sẽ đổi theo: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Liên kết trong {file} vẫn giữ nguyên: chỉ bạn viết ở đó"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ghi chú vào thùng rác của kho"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ghi chú vào thùng rác của hệ thống"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Ghi chú bị xóa vĩnh viễn"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Các ghi chú liên kết đến ghi chú này: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Đã di chuyển {note} đến {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Đã xóa {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "đã di chuyển {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "đã xóa {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Di chuyển ghi chú"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Xóa ghi chú"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Khôi phục ghi chú đã xóa"

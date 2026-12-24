@@ -102,7 +102,7 @@ Fn(&mut S, P) -> Result<Value, String>
 .preview(|s: &S, p: &EditNote| Preview::Diff { path, before, after })
 ```
 
-What the person is shown before saying yes: `Diff`, `Text`, or by default the tool's name and its parameters. The preview takes `&S`, so it can't change anything. It is computed again at the moment of the answer: if it differs, the person is asked again.
+What the person is shown before saying yes: `Diff`, `Text`, or by default the tool's name and its parameters. The preview takes `&S`, so it can't change anything. It is computed again at the moment of the answer: if it differs, the person is asked again. As built (`Tool::previewing`), the preview is JSON of the application's, and may say why the call can't be done: then nobody is asked, and the model reads why.
 
 ### Text from elsewhere
 
@@ -116,7 +116,7 @@ A result carries a `Trust` †: `Own` (the application's words) or `Foreign` (a 
 | **Ask** (default) | runs | asks | asks | asks |
 | **Auto** | runs | runs | asks | asks |
 
-- `Answer::{Allow, AllowAlways, Refuse}` †. "Always" holds for one tool, in one conversation, and is forgotten when it is reopened.
+- `Answer::{Allow, AllowAlways, Refuse}` †. "Always" holds for one tool, in one conversation, and is forgotten when it is reopened. As built, it holds for `Undoable` tools only: what can't be undone, or leaves, is asked each time.
 - `Policy::rule(tool, verdict)` sets a tool apart. A `Refuse` always wins.
 - The list of tools sent to the model is the same in every mode: changing it would lose the model's cache, and a model can call a tool it wasn't given anyway. The refusal is in the core.
 

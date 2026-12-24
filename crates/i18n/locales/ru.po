@@ -6441,3 +6441,63 @@ msgstr "(по умолчанию)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Откройте хранилище, и каждая заметка станет здесь звездой, а каждая ссылка — линией между двумя из них: живая карта того, что вы знаете, по которой можно бродить, следуя её нитям."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Перемещает {note} в {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Удаляет {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Ссылки на неё, которые обновятся: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Ссылка на неё в {file} останется как есть: там пишете только вы"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Она попадёт в корзину хранилища"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Она попадёт в корзину системы"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Она удаляется навсегда"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Заметки со ссылкой на неё: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Перемещено: {note} в {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Удалено: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "переместил {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "удалил {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Переместить заметку"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Удалить заметку"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Вернуть удалённую заметку"

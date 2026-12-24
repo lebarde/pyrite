@@ -6428,3 +6428,63 @@ msgstr "(ნაგულისხმევი)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "გახსენით საცავი და აქ ყოველი ჩანაწერი ვარსკვლავად იქცევა, ყოველი ბმული კი ორს შორის ხაზად: თქვენი ცოდნის ცოცხალი რუკა, რომელზეც მისი ძაფების მიყოლებით იხეტიალებთ."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} გადააქვს {place}-ში"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "შლის {note}-ს"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "ბმულები მასზე, რომლებიც გაჰყვება: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "ბმული მასზე ფაილში {file} უცვლელი რჩება: იქ მხოლოდ თქვენ წერთ"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "გადადის საცავის ნაგვის ყუთში"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "გადადის სისტემის ნაგვის ყუთში"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "სამუდამოდ იშლება"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "ჩანაწერები, რომლებიც მასზე მიუთითებს: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} გადატანილია {place}-ში"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} წაიშალა"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "გადაიტანა {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "წაშალა {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "ჩანაწერის გადატანა"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "ჩანაწერის წაშლა"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "წაშლილი ჩანაწერის დაბრუნება"

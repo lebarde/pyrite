@@ -135,7 +135,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .when(available)
             .keeps_document(),
         CommandSpec::new("chat.questions", "The Assistant's Questions", "Agents", questions)
-            .note("the changes the assistant waits to make, oldest first, and the calls whose change may be put back")
+            .note("the changes the assistant waits to make, oldest first, each with what it would do (`shown`), and the calls whose change may be put back; `busy`: it is answering, or waits for an answer")
             .when(available)
             .not_in_palette()
             .keeps_document(),
@@ -214,7 +214,8 @@ fn set_mode(s: &mut Session, v: SetMode) -> CmdResult {
 }
 
 fn questions(s: &mut Session, _: NoParams) -> CmdResult {
-    Ok(json!({"mode": s.chat.mode().as_str(), "questions": s.chat.questions, "putBack": s.chat.put_back}))
+    Ok(json!({"busy": s.chat.busy, "mode": s.chat.mode().as_str(), "questions": s.chat.questions,
+        "putBack": s.chat.put_back}))
 }
 
 fn answer(s: &mut Session, v: AnswerQuestion) -> CmdResult {
@@ -496,7 +497,8 @@ mod tests {
         assert_eq!(mode(&mut s, json!({})), "plan");
         assert_eq!(mode(&mut s, json!({"mode": "ask"})), "ask");
         assert!(s.run("chat.answer", &json!({"answer": "allow"})).is_err(), "nothing asked");
-        s.chat.questions = vec![crate::chat::Question { id: "c1".into(), tool: "edit_note".into(), path: None }];
+        s.chat.questions =
+            vec![crate::chat::Question { id: "c1".into(), tool: "edit_note".into(), path: None, shown: Value::Null }];
         assert!(s.run("chat.answer", &json!({"answer": "allow", "id": "c2"})).is_err());
         assert_eq!(s.run("chat.answer", &json!({"answer": "refuse"})).unwrap()["id"], "c1");
         assert!(s.chat.questions.is_empty());

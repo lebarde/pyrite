@@ -6436,3 +6436,63 @@ msgstr "(Standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Maacht en Tresor op, an all Notiz gëtt hei e Stär, all Link eng Linn tëscht zwee dovun: eng lieweg Kaart vun deem, wat Dir wësst, fir duerch ze wanderen an hire Fiedem nozegoen."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Réckelt {note} op {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Läscht {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Linken drop, déi matginn: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "De Link drop an {file} bleift, wéi en ass: do schreift nëmmen Dir"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Si kënnt an de Dreckskëscht vum Tresor"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Si kënnt an de Dreckskëscht vum System"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Si gëtt definitiv geläscht"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notizen, déi drop verlinken: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} op {place} geréckelt"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} geläscht"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "huet {notes} geréckelt"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "huet {notes} geläscht"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Eng Notiz réckelen"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Eng Notiz läschen"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Eng geläscht Notiz zrécksetzen"

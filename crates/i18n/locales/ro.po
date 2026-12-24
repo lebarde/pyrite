@@ -6441,3 +6441,63 @@ msgstr "(implicit)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Deschide un seif și fiecare notă devine aici o stea, fiecare legătură o linie între două dintre ele: o hartă vie a ceea ce știi, prin care să te plimbi urmându-i firele."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Mută {note} în {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Șterge {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Legături către ea care o vor urma: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Legătura către ea din {file} rămâne cum este: acolo scrieți doar dumneavoastră"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ajunge în coșul de gunoi al seifului"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ajunge în coșul de gunoi al sistemului"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Este ștearsă definitiv"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notițe cu legătură către ea: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} mutată în {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} ștearsă"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "a mutat {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "a șters {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Mută o notiță"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Șterge o notiță"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Restabilește o notiță ștearsă"

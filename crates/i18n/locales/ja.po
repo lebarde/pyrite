@@ -6407,3 +6407,63 @@ msgstr "（既定）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "保管庫を開くと、ノートはここで星になり、リンクは星と星を結ぶ線になります。あなたが知っていることの生きた地図を、糸をたどりながら歩けます。"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} を {place} へ移動"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} を削除"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "追従するリンクの数：{n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file} 内のリンクはそのまま残ります。そこに書けるのはあなただけです"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "保管庫のゴミ箱に移動します"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "システムのゴミ箱に移動します"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "完全に削除されます"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "このノートにリンクしているノート：{notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} を {place} へ移動しました"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} を削除しました"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} を移動"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} を削除"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "ノートを移動"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "ノートを削除"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "削除したノートを元に戻す"

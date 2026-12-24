@@ -96,10 +96,15 @@ pub fn moved(s: &mut Session, from: &Path, to: &Path) {
         s.graph.remove_note(&old);
         crate::disk::unindexed(s, &old);
     }
-    if let Some(note) = note_path(s, to)
-        && let Ok(text) = io::read_text(&s.access, to, pyrite_model::MAX_DOC_BYTES)
+    added(s, to);
+}
+
+/// A file has come to `p` (copied, moved, back from the trash): index it if it is a note.
+pub fn added(s: &mut Session, p: &Path) {
+    if let Some(note) = note_path(s, p)
+        && let Ok(text) = io::read_text(&s.access, p, pyrite_model::MAX_DOC_BYTES)
     {
         s.graph.index_note(&note, &text);
-        crate::disk::indexed(s, &note, to);
+        crate::disk::indexed(s, &note, p);
     }
 }

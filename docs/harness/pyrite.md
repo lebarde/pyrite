@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-21 · **Change:** minor (step A4: the assistant writes, as its mode lets it, each change put back from the chat; conversations kept in the vault)
+> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (step A5: notes moved and deleted, always asked, with what it would do; put back from the chat)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note of 2026-12-10, § 1.
 
@@ -15,10 +15,10 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | The answer | shown as a note in Reading view: its links open the notes. Under it, faint, what the turn cost: the model, the time, the tokens read and written (as its server counts them) and how fast it wrote; hovered, the calls to the model, the time before its first word (the queue, loading the model, reading the conversation) and the time it wrote |
 | While it works | where its next words will come, an icon moves (a star that turns, by default), with what the model is doing: *Waiting for the model…* until something comes of it (the model may be loading), *Thinking…* while it thinks; past a second, how long the turn has taken. The theme picks the icon and its moves in CSS ([theming](../theming.md#animations)) |
 | How it got there | the model's steps between two things it says, what it thought (if its server sends it: `reasoning_content`, `reasoning`) and each call of a tool, sum up on a faint line, as in Claude Desktop (*Thought, searched for “concert”, read Spring*). A click unfolds them, a line each (a thought's first words, what a call did); a click on one shows what it holds: the thought, or what the tool was given (when its line doesn't say it) and all it gave back, laid out to be read: a note's text as it reads in the note (what it embeds, as a link), the notes found or listed as links, JSON as its fields, never as JSON. What it thought is never sent back to a model |
-| What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"); edit a note by passages, create one (A4, 2026-12-21), as its mode lets it |
-| Its mode | the button beside the model, or Shift+Tab in the field, goes round *Reads only* (`plan`: changes are refused), *Asks first* (`ask`, the default: each change waits for the person) and *Auto* (`auto`: the changes that can be put back are made, the others asked); kept for the user (`assistant.json`) |
-| A change asked | boxed above the field: what it does, the lines it removes and writes, then *Allow*, *Always in this conversation* (that tool), *Refuse* (the model is told not to look for another way) |
-| A change made | a line under the steps names the note, with *Put back*: the passage written becomes the one replaced, a note created goes where deleted files go. Refused when that isn't sure (a passage removed: Undo in the note, or File recovery; a note changed since). The model is told with the person's next message |
+| What it can do | list the notes, search them, read one, read the one on the screen with what is selected in it ("this note"); edit a note by passages, create one (A4, 2026-12-21), move or rename one, delete one (A5, 2026-12-24), as its mode lets it |
+| Its mode | the button beside the model, or Shift+Tab in the field, goes round *Reads only* (`plan`: changes are refused), *Asks first* (`ask`, the default: each change waits for the person) and *Auto* (`auto`: notes edited and created without asking; moved and deleted, asked still); kept for the user (`assistant.json`) |
+| A change asked | boxed above the field: what it does, the lines it removes and writes, how many links follow a note moved, where a note deleted goes and which notes link to it; then *Allow*, *Always in this conversation* (that tool; not offered for a note moved or deleted, asked each time in every mode), *Refuse* (the model is told not to look for another way). A change that can't be made (a passage that isn't there, a path taken) isn't asked: the model is told why. One that would now do something else than what was shown is asked again |
+| A change made | a line under the steps names the note, with *Put back*: the passage written becomes the one replaced, a note created goes where deleted files go, a note moved goes back with the links to it, a note deleted comes out of the trash (nothing is offered when the settings delete for good). Refused when that isn't sure (a note changed since, a place taken). The model is told with the person's next message |
 | Kept | each conversation in the vault, `<settings folder>/assistant/<when it began>.jsonl` (a line for its title, then a record a line), at each record and when a turn ends; the clock button lists them (*Open a Conversation*), the last begun first, and one opened goes on where it was, a question left open asked again |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
 | Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
@@ -30,7 +30,7 @@ Four guards:
 - **Another vault begins another conversation**: what was said of one isn't sent about the next.
 - **The agents of the control channel** can write in the chat, not answer its questions (it has none yet).
 
-Not yet: the notes of several folders, the web, moving and deleting notes. The chat can't tell a model being loaded from one reading the conversation: both are *Waiting for the model…* until SoloLM says which (asked of SoloLM on 2026-12-11; its engine on Rig would read it in the stream, before Rig).
+Not yet: the notes of several folders, the web. The chat can't tell a model being loaded from one reading the conversation: both are *Waiting for the model…* until SoloLM says which (asked of SoloLM on 2026-12-11; its engine on Rig would read it in the stream, before Rig).
 
 ## Connectors, models and keys
 
@@ -89,7 +89,7 @@ The owner's note proposed that the model call any command through `execute`. Rea
 
 **333 commands are too many to choose from**, for a local model above all.
 
-So nine tools in the end (the first five are built, `read_note` and `links` over `note.read` and `note.links`), which name the note they act on and never move the caret:
+So nine tools, all built, which name the note they act on and never move the caret:
 
 | Tool | Effect | Does |
 |---|---|---|
@@ -100,10 +100,12 @@ So nine tools in the end (the first five are built, `read_note` and `links` over
 | `links` | Read | a note's links, backlinks and near neighbours in the graph |
 | `edit_note` | Undoable | replaces one exact passage by another; refuses if it isn't there exactly once |
 | `create_note` | Undoable | a new note, never over another |
-| `move_note` | Permanent | moves or renames, links updated |
-| `delete_note` | Permanent | to `.trash/` |
+| `move_note` | Permanent | moves or renames, the links to it following |
+| `delete_note` | Permanent | to the trash the settings choose |
 
-Each is first a command of Pyrite's (`note.read`, `note.edit`…), so that Claude Code gains them too, through MCP.
+Each is first a command of Pyrite's (`note.read`, `note.edit`, `note.move`, `note.delete`…), so that Claude Code gains them too, through MCP; `preview` has the last two say what they would do. `note.restore` takes out of the trash what `note.delete` put there, and nothing else.
+
+Both of these can be put back from the chat, and stay `Permanent` all the same: a folder tidied by a model that misread is a dozen notes to put back one by one. Three things they never do: write `AGENTS.md`, even to follow a note that moves (its new name would be written in what the assistant obeys: the link stays, and the person is told), put a note in a hidden folder, take the note's attachments with it. A note deleted while it is on the screen closes its tab, with what was typed saved first.
 
 `edit_note` has a duty: to deserve `Undoable`. If the note is open, in whatever tab, the edit goes through its document as one undo step. If it isn't, the text goes to the local history (`engine::recovery`) before the file is written, and the chat offers *Put back*. **As long as that isn't done and tested, it is `Permanent` and Auto mode asks.**
 
@@ -194,7 +196,7 @@ The list shows six at most (Settings › General › Commands shown while typing
 | A3 | the chat in the right panel; a real model; Plan mode, reading tools only | **done**, on 2026-12-11 |
 | A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | **done**, on 2026-12-21: `edit_note` and `create_note` (`Undoable`), the three modes, *Put back*, conversations kept in the vault |
 | — | The vault's `AGENTS.md` and the chat's `/` commands | done (2026-12-22) |
-| A5 | Auto mode (built with A4), `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | |
+| A5 | Auto mode (built with A4); `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | the two tools **done**, on 2026-12-24 |
 | A6 | the dream and the review list | |
 
 ## Left to the owner

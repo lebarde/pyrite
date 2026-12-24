@@ -6417,3 +6417,63 @@ msgstr "(lalai)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Buka brankas dan setiap nota menjadi bintang di sini, setiap pautan menjadi garis antara dua bintang: peta hidup tentang apa yang anda tahu, untuk dijelajahi dengan mengikuti benangnya."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Mengalihkan {note} ke {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Memadam {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Pautan kepadanya yang akan mengikut: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Pautan kepadanya dalam {file} kekal seperti sedia ada: hanya anda yang menulis di situ"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ia pergi ke tong sampah brankas"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ia pergi ke tong sampah sistem"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Ia dipadam selama-lamanya"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Nota yang memautkannya: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} dialihkan ke {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} dipadam"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "mengalihkan {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "memadam {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Alihkan nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Padam nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Kembalikan nota yang dipadam"

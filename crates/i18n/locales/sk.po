@@ -6439,3 +6439,63 @@ msgstr "(predvolené)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Otvorte trezor a každá poznámka sa tu stane hviezdou, každý odkaz čiarou medzi dvoma z nich: živá mapa toho, čo viete, po ktorej sa dá túlať po jej vláknach."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Presúva {note} do {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Odstraňuje {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Odkazy na ňu, ktoré sa upravia: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Odkaz na ňu v {file} zostáva, aký je: tam píšete len vy"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Pôjde do koša trezoru"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Pôjde do systémového koša"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Odstráni sa natrvalo"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Poznámky, ktoré na ňu odkazujú: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Presunuté: {note} do {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Odstránené: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "presunul {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "odstránil {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Presunúť poznámku"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Odstrániť poznámku"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Vrátiť odstránenú poznámku"

@@ -6,7 +6,11 @@
 //! anyone; the one text it follows is the vault's `AGENTS.md`, and so the one it may not write
 //! (`the_vaults_instructions_are_told_and_only_the_person_writes_them`).
 
+mod changes;
+pub mod say;
 mod tools;
+
+pub use changes::can_put_back;
 
 use pyrite_engine::Session;
 use pyrite_engine::chat::ChatMode;
@@ -39,7 +43,7 @@ pub fn reader(agent: Box<dyn Agent>) -> Assistant<Session> {
 
 /// An assistant for a session's vault, that reads and writes as `mode` lets it.
 pub fn assistant(agent: Box<dyn Agent>, mode: ChatMode) -> Assistant<Session> {
-    let tools = tools::reading().into_iter().chain(tools::writing()).collect();
+    let tools = tools::reading().into_iter().chain(changes::writing()).collect();
     let mut assistant = Assistant::new(INSTRUCTIONS, tools, agent);
     assistant.mode = mode_of(mode);
     assistant
@@ -54,10 +58,15 @@ pub fn mode_of(mode: ChatMode) -> Mode {
     }
 }
 
+/// Whether what the call `id` changed may be put back now.
+pub fn may_put_back(assistant: &Assistant<Session>, id: &str) -> bool {
+    assistant.may_put_back(id).is_some_and(|(call, returned)| changes::can_put_back(call, returned))
+}
+
 /// Put back what the call `id` changed, if it may be: noted in the conversation when done.
 pub fn put_back(assistant: &mut Assistant<Session>, s: &mut Session, id: &str) -> Result<(), String> {
-    let call = assistant.may_put_back(id).cloned().ok_or("nothing to put back")?;
-    tools::put_back(s, &call.tool, &call.parameters)?;
+    let (call, returned) = assistant.may_put_back(id).ok_or("nothing to put back")?;
+    changes::put_back(s, &call.clone(), &returned.clone())?;
     assistant.put_back(id);
     Ok(())
 }

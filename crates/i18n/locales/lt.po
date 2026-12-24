@@ -6441,3 +6441,63 @@ msgstr "(numatytoji)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Atverkite saugyklą, ir kiekvienas užrašas čia taps žvaigžde, kiekviena nuoroda – linija tarp dviejų: gyvas to, ką žinote, žemėlapis, po kurį galima klajoti sekant jo gijomis."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Perkelia {note} į {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Ištrina {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Nuorodos į ją, kurios pasikeis kartu: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Nuoroda į ją faile {file} lieka kokia buvo: ten rašote tik jūs"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ji keliauja į saugyklos šiukšlinę"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ji keliauja į sistemos šiukšlinę"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Ji ištrinama visam laikui"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Pastabos su nuoroda į ją: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} perkelta į {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} ištrinta"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "perkėlė {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "ištrynė {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Perkelti pastabą"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Ištrinti pastabą"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Atkurti ištrintą pastabą"

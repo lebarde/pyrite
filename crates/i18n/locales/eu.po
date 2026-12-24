@@ -6433,3 +6433,63 @@ msgstr "(lehenetsia)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ireki kutxa gotor bat, eta ohar bakoitza izar bihurtzen da hemen, esteka bakoitza biren arteko lerro: dakizunaren mapa bizia, bere hariei jarraituz ibiltzeko."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} {place}(e)ra eramaten du"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} ezabatzen du"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Harekin batera eguneratuko diren estekak: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file}(e)ko esteka dagoen bezala geratzen da: han zuk bakarrik idazten duzu"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Kutxa gotorraren zakarrontzira doa"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Sistemaren zakarrontzira doa"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Betiko ezabatzen da"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Harako esteka duten oharrak: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} {place}(e)ra eramanda"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} ezabatuta"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} eraman du"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} ezabatu du"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Eraman ohar bat"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Ezabatu ohar bat"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Leheneratu ezabatutako ohar bat"

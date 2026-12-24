@@ -6432,3 +6432,63 @@ msgstr "(alapértelmezett)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Nyiss meg egy széfet, és minden jegyzet csillag lesz itt, minden hivatkozás vonal kettő között: élő térkép arról, amit tudsz, amelyet a szálait követve járhatsz be."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Áthelyezi: {note} → {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Törli: {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "A rá mutató hivatkozások, amelyek követik: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "A rá mutató hivatkozás a(z) {file} fájlban úgy marad, ahogy van: oda csak Ön ír"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "A széf kukájába kerül"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "A rendszer kukájába kerül"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Véglegesen törlődik"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Rá hivatkozó jegyzetek: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} áthelyezve ide: {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} törölve"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "áthelyezte: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "törölte: {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Jegyzet áthelyezése"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Jegyzet törlése"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Törölt jegyzet visszaállítása"

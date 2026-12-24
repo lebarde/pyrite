@@ -6536,3 +6536,63 @@ msgstr "(Standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Öffne einen Tresor, und jede Notiz wird hier ein Stern, jeder Link eine Linie zwischen zweien: eine lebendige Karte dessen, was du weißt, durch die du ihren Fäden folgend wandern kannst."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Verschiebt {note} nach {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Löscht {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Links darauf, die mitgehen: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Der Link darauf in {file} bleibt, wie er ist: Dort schreiben nur Sie"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Sie kommt in den Papierkorb des Tresors"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Sie kommt in den Papierkorb des Systems"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Sie wird endgültig gelöscht"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notizen, die darauf verlinken: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} nach {place} verschoben"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} gelöscht"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} verschoben"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} gelöscht"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Notiz verschieben"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Notiz löschen"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Gelöschte Notiz zurücksetzen"

@@ -6434,3 +6434,63 @@ msgstr "(oletus)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Avaa holvi, niin jokaisesta muistiinpanosta tulee täällä tähti ja jokaisesta linkistä viiva kahden välille: elävä kartta siitä, mitä tiedät, kuljettavaksi sen lankoja seuraten."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Siirtää {note} kohteeseen {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Poistaa {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Linkit siihen, jotka seuraavat mukana: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Linkki siihen tiedostossa {file} jää ennalleen: vain sinä kirjoitat sinne"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Se menee holvin roskakoriin"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Se menee järjestelmän roskakoriin"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Se poistetaan pysyvästi"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Muistiinpanot, jotka linkittävät siihen: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} siirretty kohteeseen {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} poistettu"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "siirsi {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "poisti {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Siirrä muistiinpano"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Poista muistiinpano"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Palauta poistettu muistiinpano"

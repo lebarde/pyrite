@@ -6405,3 +6405,63 @@ msgstr "（默认）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "打开一个仓库，每篇笔记都会在这里变成一颗星，每个链接都会成为两颗星之间的连线：一张关于你所知之事的活地图，循着丝线漫游其中。"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "将 {note} 移到 {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "删除 {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "随之更新的链接：{n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file} 中的链接保持不变：那里只有您能写"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "它会进入仓库的回收站"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "它会进入系统的回收站"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "它将被永久删除"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "链接到它的笔记：{notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "已将 {note} 移到 {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "已删除 {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "移动了 {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "删除了 {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "移动笔记"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "删除笔记"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "恢复已删除的笔记"

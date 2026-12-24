@@ -165,7 +165,7 @@ fn a_change_waits_for_the_person_and_can_be_put_back() {
     let (dir, mut s) = vault("ask");
     let mut a = writer(ChatMode::Ask, vec![edit("May", "June"), says("Done.")]);
     a.tick(&mut s);
-    let asked: Vec<String> = a.questions().map(|c| c.id.clone()).collect();
+    let asked: Vec<String> = a.questions().map(|q| q.call.id.clone()).collect();
     assert_eq!(asked.len(), 1, "{:?}", a.records());
     assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."), "not yet");
     a.answer(&asked[0], pyrite_harness::Answer::Allow);
@@ -180,7 +180,7 @@ fn a_change_waits_for_the_person_and_can_be_put_back() {
 
     let mut a = writer(ChatMode::Ask, vec![edit("May", "June"), says("No?")]);
     a.tick(&mut s);
-    let id = a.questions().next().map(|c| c.id.clone()).unwrap();
+    let id = a.questions().next().map(|q| q.call.id.clone()).unwrap();
     a.answer(&id, pyrite_harness::Answer::Refuse);
     a.tick(&mut s);
     assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."), "refused");
@@ -217,8 +217,8 @@ fn auto_writes_and_reading_only_refuses() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// A change is put back only when that is sure: a passage removed, or a note changed since,
-/// stays as it is.
+/// A passage removed comes back where it was; a note created that changed since stays, and so does
+/// a passage nobody can find any more.
 #[test]
 fn a_change_is_put_back_only_when_that_is_sure() {
     let (dir, mut s) = vault("sure");
@@ -227,11 +227,16 @@ fn a_change_is_put_back_only_when_that_is_sure() {
     a.tick(&mut s);
     let ids: Vec<String> =
         a.records().iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.clone()) } else { None }).collect();
-    assert!(put_back(&mut a, &mut s, &ids[0]).is_err(), "a passage removed");
+    put_back(&mut a, &mut s, &ids[0]).unwrap();
+    assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."));
     std::fs::write(dir.join("vault/New.md"), "first, then more").unwrap();
-    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
     assert!(put_back(&mut a, &mut s, &ids[1]).is_err(), "changed since");
     assert_eq!(file(&dir, "New.md").as_deref(), Some("first, then more"));
+
+    let mut a = writer(ChatMode::Auto, vec![edit("May", "June"), says("Done.")]);
+    a.tick(&mut s);
+    s.run("note.edit", &json!({"path": "Choir/Spring.md", "old": "June", "new": "July"})).unwrap();
+    assert!(put_back(&mut a, &mut s, "call-1").is_err(), "the person wrote over it");
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -275,5 +280,87 @@ fn the_vaults_instructions_are_told_and_only_the_person_writes_them() {
     assert_eq!(failed.count(), 3, "{:?}", a.records());
     assert_eq!(std::fs::read_to_string(dir.join("vault/AGENTS.md")).unwrap(), "Answer in Greek.");
     assert!(!dir.join("vault/.claude").exists());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// Moving and deleting are asked in every mode that writes, « always » or not, with what they would
+/// do; then the note goes back with its links, or comes out of the trash.
+#[test]
+fn moving_and_deleting_are_always_asked_and_can_be_put_back() {
+    for mode in [ChatMode::Ask, ChatMode::Auto] {
+        let (dir, mut s) = vault("permanent");
+        std::fs::write(dir.join("vault/Links.md"), "[[Spring]]").unwrap();
+        s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+        let moves = calls("move_note", json!({"path": "Choir/Spring.md", "to": "Old/Concert"}));
+        let deletes = calls("delete_note", json!({"path": "Old/Concert.md"}));
+        let mut a = writer(mode, vec![moves, deletes, says("Done.")]);
+        a.tick(&mut s);
+        let shown = a.questions().next().and_then(|q| q.shown.cloned()).unwrap();
+        assert_eq!((&shown["to"], &shown["links"]), (&json!("Old/Concert.md"), &json!(1)));
+        a.answer("call-1", pyrite_harness::Answer::AllowAlways);
+        a.tick(&mut s);
+        assert_eq!(file(&dir, "Links.md").as_deref(), Some("[[Concert]]"), "{mode:?}");
+        let shown = a.questions().next().and_then(|q| q.shown.cloned()).expect("asked too");
+        assert_eq!((&shown["trash"], &shown["linkedFrom"]), (&json!("vault"), &json!(["Links.md"])));
+        a.answer("call-2", pyrite_harness::Answer::Allow);
+        a.tick(&mut s);
+        assert_eq!((a.busy(), file(&dir, "Old/Concert.md")), (false, None));
+
+        put_back(&mut a, &mut s, "call-2").unwrap();
+        put_back(&mut a, &mut s, "call-1").unwrap();
+        assert_eq!(file(&dir, "Choir/Spring.md").as_deref(), Some("The concert is in May."));
+        assert_eq!(file(&dir, "Links.md").as_deref(), Some("[[Spring]]"));
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+}
+
+/// Deleted for good, there is nothing to put back, and nothing offers it.
+#[test]
+fn what_is_deleted_for_good_isnt_offered_back() {
+    let (dir, mut s) = vault("gone");
+    s.run("files.setDeletedLocation", &json!({"location": "permanent"})).unwrap();
+    let mut a = writer(ChatMode::Ask, vec![calls("delete_note", json!({"path": "Choir/Spring.md"})), says("Done.")]);
+    a.tick(&mut s);
+    assert_eq!(a.questions().next().and_then(|q| q.shown.cloned()).unwrap()["trash"], "none");
+    a.answer("call-1", pyrite_harness::Answer::Allow);
+    a.tick(&mut s);
+    assert_eq!(file(&dir, "Choir/Spring.md"), None);
+    assert!(!crate::may_put_back(&a, "call-1") && put_back(&mut a, &mut s, "call-1").is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A change that can't be made is the model's to correct: the person isn't asked about it, and
+/// the model reads which note it may have meant.
+#[test]
+fn a_change_that_cant_be_made_isnt_asked() {
+    let (dir, mut s) = vault("cant");
+    let wrong = vec![
+        edit("April", "June"),
+        calls("edit_note", json!({"path": "Spring.md", "old": "May", "new": "June"})),
+        calls("create_note", json!({"path": "Long.md", "text": "x"})),
+        calls("move_note", json!({"path": "Choir/Spring.md", "to": "Long.md"})),
+        calls("delete_note", json!({"path": "Choir"})),
+        calls("delete_note", json!({"path": "AGENTS.md"})),
+        calls("move_note", json!({"path": "Long.md", "to": "AGENTS.md"})),
+        calls("move_note", json!({"path": "Long.md", "to": ".claude/commands/x.md"})),
+        calls("move_note", json!({"path": "Long.md"})),
+        says("Sorry."),
+    ];
+    std::fs::write(dir.join("vault/AGENTS.md"), "Be kind.").unwrap();
+    s.run("vault.open", &json!({"path": dir.join("vault")})).unwrap();
+    let mut a = writer(ChatMode::Ask, wrong);
+    a.tick(&mut s);
+    assert!(!a.busy(), "asked: {:?}", a.questions().next());
+    let failed: Vec<&str> = a
+        .records()
+        .iter()
+        .filter_map(|r| match r {
+            Record::Returned(r) if matches!(r.outcome, Outcome::Failed(_)) => Some(r.outcome.for_model()),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(failed.len(), 9, "{failed:?}");
+    assert!(failed[1].contains("did you mean `Choir/Spring.md`?"), "{failed:?}");
+    assert_eq!(file(&dir, "AGENTS.md").as_deref(), Some("Be kind."));
     std::fs::remove_dir_all(dir).unwrap();
 }

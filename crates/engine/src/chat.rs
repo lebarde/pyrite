@@ -132,6 +132,8 @@ pub struct Question {
     pub tool: String,
     /// The note it would change, if it names one.
     pub path: Option<String>,
+    /// What it would do, as its tool says it before it runs.
+    pub shown: serde_json::Value,
 }
 
 /// What the file holds.

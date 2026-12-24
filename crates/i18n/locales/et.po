@@ -6427,3 +6427,63 @@ msgstr "(vaikimisi)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ava hoidla ja igast märkmest saab siin täht, igast lingist joon kahe tähe vahel: elav kaart sellest, mida sa tead, kus rännata selle niite pidi."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Teisaldab {note} asukohta {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Kustutab {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Lingid sellele, mis tulevad kaasa: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Link sellele failis {file} jääb nii, nagu on: sinna kirjutate ainult teie"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "See läheb hoidla prügikasti"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "See läheb süsteemi prügikasti"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "See kustutatakse jäädavalt"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Märkmed, mis sellele viitavad: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} teisaldatud asukohta {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} kustutatud"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "teisaldas {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "kustutas {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Teisalda märge"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Kustuta märge"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Taasta kustutatud märge"

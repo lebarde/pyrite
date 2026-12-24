@@ -211,7 +211,8 @@ impl LinkGraph {
         let joined = normalize(&if dir.is_empty() { link.to_string() } else { format!("{dir}/{link}") });
         let explicit = link.starts_with("./") || link.starts_with("../");
         if dir.is_empty() || explicit || self.by_path.contains_key(link_key(&joined)) {
-            (joined, !dir.is_empty())
+            // At the root, only `./` says it is relative (a `..` there leads out of the vault).
+            (joined, link.starts_with("./") || !dir.is_empty())
         } else {
             (normalize(link), false)
         }

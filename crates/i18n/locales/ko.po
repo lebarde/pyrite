@@ -6406,3 +6406,63 @@ msgstr "(기본)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "보관함을 열면 모든 노트가 여기서 별이 되고, 모든 링크가 두 별을 잇는 선이 됩니다. 실을 따라 거닐 수 있는, 당신이 아는 것의 살아 있는 지도입니다."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note}을(를) {place}(으)로 이동"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} 삭제"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "함께 바뀌는 링크: {n}개"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file}의 링크는 그대로 둡니다. 그곳에는 사용자만 씁니다"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "보관함의 휴지통으로 이동합니다"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "시스템의 휴지통으로 이동합니다"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "완전히 삭제됩니다"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "이 노트에 링크된 노트: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note}을(를) {place}(으)로 이동함"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} 삭제됨"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} 이동함"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} 삭제함"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "노트 이동"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "노트 삭제"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "삭제한 노트 되돌리기"

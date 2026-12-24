@@ -47,6 +47,7 @@ pub mod mentions;
 pub mod mermaid;
 pub mod nav;
 pub(crate) mod newline;
+pub mod note_files;
 pub mod notes;
 pub mod options;
 pub(crate) mod pairing;
@@ -93,6 +94,7 @@ pub fn registry() -> Registry {
     v.extend(layouts::specs());
     v.extend(nav::specs());
     v.extend(notes::specs());
+    v.extend(note_files::specs());
     v.extend(anchors::specs());
     v.extend(heading_rename::specs());
     v.extend(uri::specs());

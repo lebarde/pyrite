@@ -218,6 +218,15 @@ pub fn after(s: &mut Session, b: Before, to: &Path) -> Value {
 }
 
 impl Before {
+    /// Leave the notes `keep` names as they are, their links to the moved note included. Those it
+    /// would have rewritten.
+    pub(crate) fn leave_out(&mut self, keep: impl Fn(&VaultPath) -> bool) -> Vec<VaultPath> {
+        let kept = self.notes().filter(|n| keep(n)).cloned().collect::<std::collections::BTreeSet<_>>();
+        self.sources.retain(|n, _| !kept.contains(n));
+        self.markdown.retain(|n, _| !kept.contains(n));
+        kept.into_iter().collect()
+    }
+
     /// How many links it would rewrite.
     fn links(&self) -> usize {
         let md: usize = self.markdown.values().map(Vec::len).sum();

@@ -6433,3 +6433,63 @@ msgstr "(per defecte)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Obre una caixa forta i cada nota esdevé aquí una estrella, cada enllaç una línia entre dues: un mapa viu del que saps, per passejar-hi seguint-ne els fils."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Mou {note} a {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Suprimeix {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Enllaços que hi porten i que la seguiran: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "L’enllaç que hi porta a {file} es queda com està: només hi escriviu vós"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Va a la paperera de la caixa forta"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Va a la paperera del sistema"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Se suprimeix definitivament"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notes que hi enllacen: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} moguda a {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} suprimida"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "ha mogut {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "ha suprimit {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Mou una nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Suprimeix una nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Restaura una nota suprimida"

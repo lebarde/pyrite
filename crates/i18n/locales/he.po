@@ -6426,3 +6426,63 @@ msgstr "(ברירת מחדל)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "פתחו כספת וכל פתק יהפוך כאן לכוכב, כל קישור לקו בין שניים מהם: מפה חיה של מה שאתם יודעים, לשוטט בה בעקבות חוטיה."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "מעביר את {note} אל {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "מוחק את {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "קישורים אליו שיתעדכנו: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "הקישור אליו ב־{file} נשאר כמו שהוא: רק את או אתה כותבים שם"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "הוא עובר לאשפת הכספת"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "הוא עובר לאשפת המערכת"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "הוא נמחק לצמיתות"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "פתקים שמקשרים אליו: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} הועבר אל {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} נמחק"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "העביר את {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "מחק את {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "העברת פתק"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "מחיקת פתק"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "החזרת פתק שנמחק"

@@ -25,7 +25,7 @@ fn rig_keeps_the_rules() {
 #[test]
 fn the_model_is_sent_the_whole_of_a_saved_conversation() {
     let call = |id: &str| Call { id: id.into(), tool: "add".into(), parameters: json!({"title": id}) };
-    let returned = |id: &str, outcome| Record::Returned(Returned { id: id.into(), outcome });
+    let returned = |id: &str, outcome| Record::Returned(Returned::new(id, outcome));
     let (agent, asked) = agent(vec![says("Done.")]);
     let mut a: Assistant<()> = Assistant::new("Be brief.", vec![tool()], agent);
     a.restore(vec![
@@ -94,7 +94,7 @@ fn the_key_is_never_in_an_error() {
 }
 
 fn tool() -> Tool<()> {
-    Tool::new("add", "Adds.", Effect::Read, json!({"type": "object"}), |(): &mut (), _| Ok("added".into()))
+    Tool::new("add", "Adds.", Effect::Read, json!({"type": "object"}), |(): &mut (), _| Ok(String::from("added")))
 }
 
 fn settle(a: &mut Assistant<()>) {
@@ -180,7 +180,7 @@ fn the_model_is_told_what_was_put_back() {
     let records = vec![
         Record::User("add a".into()),
         Record::Called(call),
-        Record::Returned(Returned { id: "a".into(), outcome: Outcome::Done("added a".into()) }),
+        Record::Returned(Returned::new("a", Outcome::Done("added a".into()))),
         Record::Assistant("Added.".into()),
         Record::PutBack("a".into()),
         Record::User("why?".into()),

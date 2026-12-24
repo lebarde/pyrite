@@ -6428,3 +6428,63 @@ msgstr "(varsayılan)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Bir kasa açın; her not burada bir yıldıza, her bağlantı ikisi arasında bir çizgiye dönüşür: bildiklerinizin, ipliklerini izleyerek dolaşacağınız canlı bir haritası."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} notunu {place} konumuna taşıyor"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} notunu siliyor"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Onunla birlikte güncellenecek bağlantılar: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file} içindeki bağlantı olduğu gibi kalır: oraya yalnızca siz yazarsınız"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Kasanın çöp kutusuna gider"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Sistemin çöp kutusuna gider"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Kalıcı olarak silinir"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Ona bağlantı veren notlar: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} {place} konumuna taşındı"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} silindi"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} taşıdı"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} sildi"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Not taşı"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Not sil"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Silinen notu geri al"

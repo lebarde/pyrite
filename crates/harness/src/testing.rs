@@ -147,7 +147,7 @@ pub fn check(agent: impl Fn(Vec<Reply>) -> Box<dyn Agent>) {
     let (mut a, mut tasks) = begin(Mode::Ask, vec![both, says("Done.")]);
     settle(&mut a, &mut tasks);
     assert!(tasks.is_empty(), "it asks first");
-    let ids: Vec<String> = a.questions().map(|q| q.id.clone()).collect();
+    let ids: Vec<String> = a.questions().map(|q| q.call.id.clone()).collect();
     assert_eq!(ids.len(), 2);
     for (id, answer) in ids.iter().zip([Answer::Refuse, Answer::Allow]) {
         a.answer(id, answer);
@@ -177,7 +177,7 @@ pub fn check(agent: impl Fn(Vec<Reply>) -> Box<dyn Agent>) {
     let (mut a, mut tasks) = begin(Mode::Auto, vec![add_milk(), publish]);
     settle(&mut a, &mut tasks);
     assert_eq!(tasks, ["milk"], "the change ran, the publication waits");
-    assert_eq!(a.questions().map(|q| q.tool.as_str()).collect::<Vec<_>>(), ["publish"]);
+    assert_eq!(a.questions().map(|q| q.call.tool.as_str()).collect::<Vec<_>>(), ["publish"]);
 
     // Stopping closes the open call, and the conversation goes on.
     a.stop();
@@ -227,7 +227,7 @@ fn settle(assistant: &mut Assistant<Tasks>, tasks: &mut Tasks) {
 }
 
 fn allow(assistant: &mut Assistant<Tasks>) {
-    let ids: Vec<String> = assistant.questions().map(|q| q.id.clone()).collect();
+    let ids: Vec<String> = assistant.questions().map(|q| q.call.id.clone()).collect();
     for id in ids {
         assistant.answer(&id, Answer::Allow);
     }

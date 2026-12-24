@@ -6473,3 +6473,63 @@ msgstr "(rhagosodedig)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Agorwch goffr a daw pob nodyn yn seren yma, pob dolen yn llinell rhwng dwy ohonynt: map byw o’r hyn a wyddoch, i grwydro drwyddo gan ddilyn ei edefynnau."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Yn symud {note} i {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Yn dileu {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Dolenni iddo a fydd yn dilyn: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Mae’r ddolen iddo yn {file} yn aros fel y mae: dim ond chi sy’n ysgrifennu yno"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Mae’n mynd i fin sbwriel y coffr"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Mae’n mynd i fin sbwriel y system"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Mae’n cael ei ddileu am byth"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Nodiadau sy’n dolennu iddo: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Symudwyd {note} i {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Dilëwyd {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "wedi symud {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "wedi dileu {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Symud nodyn"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Dileu nodyn"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Adfer nodyn a ddilëwyd"

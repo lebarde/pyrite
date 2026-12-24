@@ -6439,3 +6439,63 @@ msgstr "(domyślne)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Otwórz sejf, a każda notatka stanie się tu gwiazdą, każdy link linią między dwiema z nich: żywa mapa tego, co wiesz, po której można wędrować, idąc za jej nićmi."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Przenosi {note} do {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Usuwa {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Linki do niej, które się dostosują: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Link do niej w {file} zostaje bez zmian: tam piszesz tylko ty"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Trafi do kosza sejfu"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Trafi do kosza systemu"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Zostanie usunięta na zawsze"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notatki, które do niej linkują: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Przeniesiono {note} do {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Usunięto {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "przeniósł {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "usunął {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Przenieś notatkę"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Usuń notatkę"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Przywróć usuniętą notatkę"

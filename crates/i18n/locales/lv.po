@@ -6440,3 +6440,63 @@ msgstr "(noklusējums)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Atveriet glabātuvi, un katra piezīme šeit kļūst par zvaigzni, katra saite – par līniju starp divām: dzīva karte tam, ko zināt, pa kuru klīst, sekojot tās pavedieniem."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Pārvieto {note} uz {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Dzēš {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Saites uz to, kas sekos līdzi: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Saite uz to failā {file} paliek, kāda ir: tur rakstāt tikai jūs"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Tā nonāk glabātavas atkritnē"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Tā nonāk sistēmas atkritnē"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Tā tiek dzēsta neatgriezeniski"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Piezīmes ar saiti uz to: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} pārvietota uz {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} dzēsta"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "pārvietoja {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "dzēsa {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Pārvietot piezīmi"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Dzēst piezīmi"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Atjaunot dzēstu piezīmi"

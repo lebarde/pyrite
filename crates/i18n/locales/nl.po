@@ -6433,3 +6433,63 @@ msgstr "(standaard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Open een kluis en elke notitie wordt hier een ster, elke koppeling een lijn tussen twee ervan: een levende kaart van wat je weet, om doorheen te dwalen langs haar draden."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Verplaatst {note} naar {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Verwijdert {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Links ernaar die meegaan: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "De link ernaar in {file} blijft zoals hij is: daar schrijft alleen u"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ze gaat naar de prullenbak van de kluis"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ze gaat naar de prullenbak van het systeem"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Ze wordt definitief verwijderd"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notities die ernaar linken: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} verplaatst naar {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} verwijderd"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "verplaatste {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "verwijderde {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Een notitie verplaatsen"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Een notitie verwijderen"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Een verwijderde notitie terugzetten"

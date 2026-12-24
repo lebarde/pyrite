@@ -6454,3 +6454,63 @@ msgstr "(default)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Iftaħ kaxxaforti u kull nota ssir stilla hawn, kull ħolqa linja bejn tnejn minnhom: mappa ħajja ta’ dak li taf, biex timxi fiha billi ssegwi l-ħjut tagħha."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Imexxi {note} lejn {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Iħassar {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Links lejha li se jsegwuha: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Il-link lejha f’{file} jibqa’ kif inhu: hemmhekk tikteb int biss"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Tmur fl-iskart tal-kaxxaforti"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Tmur fl-iskart tas-sistema"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Titħassar għal dejjem"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Noti b’link lejha: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} imxiet lejn {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} tħassret"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "mexxa {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "ħassar {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Mexxi nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Ħassar nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Reġġa’ lura nota mħassra"

@@ -6437,3 +6437,63 @@ msgstr "(προεπιλογή)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ανοίξτε ένα θησαυροφυλάκιο και κάθε σημείωση γίνεται εδώ ένα αστέρι, κάθε σύνδεσμος μια γραμμή ανάμεσα σε δύο: ένας ζωντανός χάρτης όσων γνωρίζετε, για να περιπλανηθείτε ακολουθώντας τα νήματά του."
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Μετακινεί {note} στο {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Διαγράφει {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Σύνδεσμοι προς αυτήν που θα ακολουθήσουν: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Ο σύνδεσμος προς αυτήν στο {file} μένει ως έχει: εκεί γράφετε μόνο εσείς"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Πηγαίνει στον κάδο του θησαυροφυλακίου"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Πηγαίνει στον κάδο του συστήματος"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Διαγράφεται οριστικά"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Σημειώσεις με σύνδεσμο προς αυτήν: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Μετακινήθηκε: {note} στο {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Διαγράφηκε: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "μετακίνησε {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "διέγραψε {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Μετακίνηση σημείωσης"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Διαγραφή σημείωσης"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Επαναφορά διαγραμμένης σημείωσης"

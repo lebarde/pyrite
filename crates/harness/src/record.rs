@@ -56,6 +56,16 @@ pub struct Returned {
     pub id: String,
     /// How it ended.
     pub outcome: Outcome,
+    /// What the application needs to put the change back, when it can. Never told to a model.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub back: Option<Value>,
+}
+
+impl Returned {
+    /// A call's end, with nothing to put back.
+    pub fn new(id: impl Into<String>, outcome: Outcome) -> Returned {
+        Returned { id: id.into(), outcome, back: None }
+    }
 }
 
 /// How a call ended.

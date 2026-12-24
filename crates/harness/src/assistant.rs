@@ -19,7 +19,9 @@
 //!   (`what_is_proposed_isnt_done`).
 //! - **The model is never sent more than it can hold**: a long conversation is summed up first
 //!   (`a_long_conversation_is_summed_up`).
-//! - **A model that only thinks is hurried**, then stopped (`a_model_that_only_thinks_is_hurried`).
+//! - **A model that only thinks is hurried**, then stopped (`a_model_that_only_thinks_is_hurried`);
+//!   one that makes the same call again and again is asked to answer without its tools
+//!   (`a_model_that_turns_in_circles_is_asked_to_answer`).
 //! - **A turn ends**: past so many calls or so much text it is stopped
 //!   (`an_engine_that_never_ends_is_stopped`), for a model can turn in circles.
 
@@ -39,6 +41,14 @@ const MAX_SAID: usize = 4 * 1024 * 1024;
 /// Bytes a model may think in one call before it is hurried, unless the application says less:
 /// some ten minutes of a small model's, more than a good one needs about notes.
 const THOUGHT: usize = 100_000;
+
+/// Calls made again in a turn, nothing having changed, before the model is asked to answer: the
+/// third time it makes the same one.
+const CIRCLES: usize = 2;
+
+/// What a model that turns in circles is told.
+const ANSWER: &str = "\n\nYou have made the same call several times: there is nothing more to get from your tools now. \
+Give your answer, with what you know.";
 
 /// What a model that only thinks is told, once in a turn.
 const HURRY: &str = "\n\nYou have thought about this for a very long time without doing anything. \
@@ -154,7 +164,8 @@ impl<S> Tool<S> {
 
     /// What the person is shown before they say yes: what the call would do now, in a form of
     /// the application's, or why it can't (a sentence for the model, as `run`'s). It changes
-    /// nothing.
+    /// nothing. Two calls it shows the same do the same; two that have the same `target`, a field of
+    /// it, are about the same thing, and can't both be made. Either way, one is enough.
     pub fn previewing(mut self, preview: impl Fn(&S, &Value) -> Result<Value, String> + 'static) -> Self {
         self.does.preview = Some(Box::new(preview));
         self
@@ -223,6 +234,11 @@ pub struct Assistant<S> {
     pub thinks: bool,
     /// Bytes the model may think in one call before it is hurried: few when nobody watches.
     pub patience: usize,
+    /// What this turn's calls would do, since the last one that changed something; how many of them
+    /// were made before; and whether the model was asked to answer without its tools.
+    pub(crate) made: Vec<(String, Value)>,
+    pub(crate) circles: usize,
+    pub(crate) closing: bool,
     /// This call's thoughts, and whether it was hurried in this turn.
     pub(crate) thought: usize,
     pub(crate) hurried: bool,
@@ -260,6 +276,9 @@ impl<S> Assistant<S> {
             mode: Mode::default(),
             thinks: true,
             patience: THOUGHT,
+            made: Vec::new(),
+            circles: 0,
+            closing: false,
             thought: 0,
             hurried: false,
             records: Vec::new(),
@@ -349,7 +368,7 @@ impl<S> Assistant<S> {
         let instructions = format!("{}{more}", self.instructions);
         let turn = Turn {
             instructions: &instructions,
-            tools: &self.specs,
+            tools: if self.closing { &[] } else { &self.specs },
             records: &records,
             thinks: self.thinks && !self.hurried,
         };
@@ -453,6 +472,11 @@ impl<S> Assistant<S> {
             if !self.open.is_empty() {
                 return;
             }
+            if self.phase == Phase::Running && self.circles >= CIRCLES && !self.closing {
+                self.agent.stop();
+                self.closing = true;
+                self.start(ANSWER);
+            }
             if self.phase == Phase::Starting {
                 self.begin_turn();
             }
@@ -552,6 +576,7 @@ impl<S> Assistant<S> {
         for mut open in std::mem::take(&mut self.open) {
             match self.run(&mut open, state) {
                 Some((outcome, back)) => {
+                    self.follow_circles(&open.call, &outcome, state);
                     let mut returned = Returned { id: open.engines.unwrap_or(open.call.id.clone()), outcome, back };
                     if self.phase == Phase::Running {
                         self.agent.result(&returned);
@@ -561,6 +586,29 @@ impl<S> Assistant<S> {
                 }
                 None => self.open.push(open),
             }
+        }
+    }
+
+    /// Whether the model makes a call again: the same tool, to do the same, nothing having changed
+    /// since. Its reasons may differ: what a preview shows is what counts.
+    fn follow_circles(&mut self, call: &Call, outcome: &Outcome, state: &S) {
+        let reads = self.does(&call.tool).is_none_or(|d| d.effect == Effect::Read);
+        if outcome.is_done() && !reads {
+            self.made.clear();
+            self.circles = 0;
+            return;
+        }
+        let does = self.preview_of(&call.tool, &call.parameters, state).ok().filter(|shown| !shown.is_null());
+        // While it proposes, two changes about the same thing are one too many.
+        let does = does.map(|shown| match shown.get("target") {
+            Some(target) if self.mode == Mode::Propose => target.clone(),
+            _ => shown,
+        });
+        let made = (call.tool.clone(), does.unwrap_or_else(|| call.parameters.clone()));
+        if self.made.contains(&made) {
+            self.circles = self.circles.saturating_add(1);
+        } else {
+            self.made.push(made);
         }
     }
 
@@ -633,5 +681,7 @@ impl<S> Assistant<S> {
         self.phase = Phase::Idle;
         (self.calls, self.said) = (0, 0);
         (self.summary, self.summed_up, self.hurried) = (None, false, false);
+        (self.circles, self.closing) = (0, false);
+        self.made.clear();
     }
 }

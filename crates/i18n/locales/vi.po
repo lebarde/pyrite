@@ -6620,3 +6620,7 @@ msgstr "đã đề xuất thay đổi cho {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "không thay đổi {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Đang chờ câu trả lời của bạn…"

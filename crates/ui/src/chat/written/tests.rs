@@ -116,6 +116,12 @@ fn the_steps_are_summed_up() {
     assert_eq!(summary(records.iter().take(2), &records), "Searched for “concert”, read Spring");
     let long = call("s", "search", json!({"query": "word ".repeat(20)}));
     assert_eq!(summary([long].iter(), &[]), format!("Searched for “{}…”", "word ".repeat(8).trim_end()));
+
+    // The person is asked: nothing is deleted yet.
+    let mut asked = vec![call("d", "delete_note", json!({"path": "Dune.md"}))];
+    assert_eq!(summary(asked.iter(), &asked), "Proposed changes to Dune");
+    asked.push(returned("d", Outcome::Done(String::new())));
+    assert_eq!(summary(asked.iter(), &asked), "Deleted Dune");
 }
 
 /// What a tool gave back reads as fits it, never as raw JSON.

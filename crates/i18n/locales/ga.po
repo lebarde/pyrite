@@ -6670,3 +6670,7 @@ msgstr "mhol athruithe ar {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "níor athraigh {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Ag fanacht le do fhreagra…"

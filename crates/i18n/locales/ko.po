@@ -6611,3 +6611,7 @@ msgstr "{notes}에 대한 변경을 제안함"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "{notes} 변경하지 않음"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "답변을 기다리는 중…"

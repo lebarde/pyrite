@@ -6646,3 +6646,7 @@ msgstr "a propus modificări la {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "nu a modificat {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Se așteaptă răspunsul tău…"

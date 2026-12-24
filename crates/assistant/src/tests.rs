@@ -68,7 +68,7 @@ fn it_reads_a_range_and_the_links() {
 #[test]
 fn it_reads_the_note_on_the_screen() {
     let (dir, mut s) = vault("screen");
-    let ask = || vec![calls("open_note", json!({})), says("Yes.")];
+    let ask = || vec![calls("current_note", json!({})), says("Yes.")];
     assert!(matches!(&run(&mut s, ask())[0], Outcome::Failed(_)), "none is open");
     s.run("file.open", &json!({"path": "Choir/Spring.md"})).unwrap();
     s.run("caret.docEnd", &json!({})).unwrap();
@@ -339,6 +339,31 @@ fn what_is_deleted_for_good_isnt_offered_back() {
 
 /// A change that can't be made is the model's to correct: the person isn't asked about it, and
 /// the model reads which note it may have meant.
+/// What the model reads of an error names no place of the disk: it may go to a server far away.
+#[test]
+fn the_model_isnt_told_where_the_vault_is() {
+    let (dir, s) = vault("where");
+    let root = s.vault_root.clone().unwrap();
+    let error = pyrite_engine::CmdError::Failed(format!("couldn't move {} to there", root.join("Long.md").display()));
+    assert_eq!(crate::tools::for_model(&s, &error), "couldn't move Long.md to there");
+
+    // A note another program took meanwhile, the question waiting.
+    let mut s = s;
+    let mut a = writer(ChatMode::Ask, vec![calls("delete_note", json!({"path": "Long.md"})), says("It is gone.")]);
+    a.tick(&mut s);
+    let id = a.questions().next().unwrap().call.id.clone();
+    std::fs::remove_file(root.join("Long.md")).unwrap();
+    a.answer(&id, pyrite_harness::Answer::Allow);
+    a.tick(&mut s);
+    let failed = a.records().iter().find_map(|r| match r {
+        Record::Returned(r) => Some(r.outcome.for_model().to_string()),
+        _ => None,
+    });
+    let failed = failed.unwrap();
+    assert!(failed.contains("isn't there any more") && !failed.contains(root.to_str().unwrap()), "{failed}");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 #[test]
 fn a_change_that_cant_be_made_isnt_asked() {
     let (dir, mut s) = vault("cant");

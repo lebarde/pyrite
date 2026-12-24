@@ -39,6 +39,11 @@ use rig_core::tool::{ToolExecutionError, ToolOutput, ToolResult};
 /// Consecutive calls to a tool that doesn't exist before the turn fails.
 const MAX_UNKNOWN_TOOLS: usize = 3;
 
+/// Tokens of an answer asked for at once and briefly. Some models go on for ever inside a tool's
+/// parameters, which a server only gives once whole: nothing of it is seen (`gemma4:12b`, more than
+/// ten minutes, on 2026-12-24).
+const BRIEF: u64 = 8_192;
+
 type Wake = Arc<dyn Fn() + Send + Sync>;
 
 /// An engine on Rig: a loop over a model reached through a server that speaks OpenAI's format. Rig's
@@ -151,7 +156,8 @@ impl RigAgent {
             max_turns: Some(MAX_STEPS),
             // As OpenAI's format says it; a server that refuses it is asked again without
             // ([`read`]).
-            additional_params: (!turn.thinks).then(|| serde_json::json!({"reasoning_effort": "none"})),
+            additional_params: (!turn.thinks)
+                .then(|| serde_json::json!({"reasoning_effort": "none", "max_tokens": BRIEF})),
             max_invalid_tool_call_retries: MAX_UNKNOWN_TOOLS,
             ..RunSpec::new()
         };
@@ -235,7 +241,8 @@ impl Running {
         while let ModelTurnOutcome::NeedsResolution(call) = outcome {
             let advice = format!("There is no tool `{}`: use one of those you were given.", call.tool_name);
             let action = InvalidToolCallAction::retry(advice);
-            outcome = self.run.resolve_invalid_tool_call(action).map_err(failure)?;
+            // Refused once the retries are spent: the model calls what isn't there again and again.
+            outcome = self.run.resolve_invalid_tool_call(action).map_err(|_| Failure::TooManyCalls)?;
         }
         Ok(())
     }

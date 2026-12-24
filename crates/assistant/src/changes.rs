@@ -10,7 +10,7 @@ use pyrite_engine::cmd::{note_files, notes};
 use pyrite_harness::{Call, Done, Effect, Returned, Tool};
 use serde_json::{Value, json};
 
-use crate::tools::{command, text};
+use crate::tools::{command, for_model, text};
 
 /// Notes named in what a tool answers, at most.
 const MAX_NAMED: usize = 10;
@@ -35,7 +35,7 @@ pub fn preview(s: &Session, call: &Call) -> Result<Value, String> {
 
 /// A tool's parameters, all required; `why`: with the reason for the change.
 fn parameters(why: bool, names: &[(&str, Value)]) -> Value {
-    let reason = json!({"type": "string", "description": "Why, in one short sentence for the person"});
+    let reason = json!({"type": "string", "description": "Why, in one short sentence for the person, naming the note or the conversation that says so"});
     let all = names.iter().cloned().chain(why.then_some(("why", reason)));
     let (required, properties): (Vec<&str>, serde_json::Map<String, Value>) =
         all.map(|(name, schema)| (name, (name.to_string(), schema))).unzip();
@@ -71,8 +71,8 @@ fn edit(why: bool) -> Tool<Session> {
         if old == new {
             return Err(notes::SAME.into());
         }
-        let (note, ..) = notes::plan_edit(s, path, old).map_err(|e| e.to_string())?;
-        Ok(json!({"path": note.as_str(), "old": old, "new": new}))
+        let (note, ..) = notes::plan_edit(s, path, old).map_err(|e| for_model(s, &e))?;
+        Ok(json!({"path": note.as_str(), "old": old, "new": new, "target": [note.as_str(), old]}))
     })
 }
 
@@ -86,8 +86,8 @@ fn create(why: bool) -> Tool<Session> {
     )
     .previewing(|s, p| {
         let (path, text) = (writable(p, "path")?, text(p, "text")?);
-        let note = notes::plan_create(s, path).map_err(|e| e.to_string())?;
-        Ok(json!({"path": note.as_str(), "text": text}))
+        let note = notes::plan_create(s, path).map_err(|e| for_model(s, &e))?;
+        Ok(json!({"path": note.as_str(), "text": text, "target": note.as_str()}))
     })
 }
 
@@ -100,8 +100,12 @@ fn moving(why: bool) -> Tool<Session> {
         move_note,
     )
     .previewing(|s, p| {
-        let plan = note_files::plan_move(s, writable(p, "path")?, writable(p, "to")?).map_err(|e| e.to_string())?;
-        Ok(plan.json())
+        let plan = note_files::plan_move(s, writable(p, "path")?, writable(p, "to")?).map_err(|e| for_model(s, &e))?;
+        let mut shown = plan.json();
+        if let Some(o) = shown.as_object_mut() {
+            o.insert("target".into(), json!(plan.from.as_str()));
+        }
+        Ok(shown)
     })
 }
 
@@ -114,7 +118,7 @@ fn delete() -> Tool<Session> {
         delete_note,
     )
     .previewing(|s, p| {
-        let plan = note_files::plan_delete(s, writable(p, "path")?).map_err(|e| e.to_string())?;
+        let plan = note_files::plan_delete(s, writable(p, "path")?).map_err(|e| for_model(s, &e))?;
         Ok(plan.json())
     })
 }

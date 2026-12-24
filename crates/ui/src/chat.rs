@@ -175,7 +175,12 @@ impl ChatPane {
         ask = review::Review::link(ui, look, s).or(ask);
         let records = self.shown.as_ref().map_or(&[][..], |t| t.talk.records());
         let summing_up = self.shown.as_ref().is_some_and(|t| t.talk.assistant().summing_up());
-        let doing = if summing_up { Some(tr("Summing up what was said…")) } else { doing(records) };
+        let asked = self.shown.as_ref().is_some_and(|t| t.talk.assistant().questions().next().is_some());
+        let doing = match (summing_up, asked) {
+            (true, _) => Some(tr("Summing up what was said…")),
+            (_, true) => Some(tr("Waiting for your answer…")),
+            _ => doing(records),
+        };
         self.page.show(ui, look, s, records, doing).or(ask)
     }
 

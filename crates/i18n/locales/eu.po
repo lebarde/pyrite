@@ -6638,3 +6638,7 @@ msgstr "{notes} oharretan aldaketak proposatu ditu"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "ez du {notes} aldatu"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Zure erantzunaren zain…"

@@ -49,13 +49,28 @@ fn the_model_is_sent_the_whole_of_a_saved_conversation() {
 }
 
 #[test]
-fn a_model_that_turns_in_circles_is_stopped() {
-    let (agent, asked) = agent(vec![calls("add", json!({})); 60]);
+fn a_model_that_calls_without_end_is_stopped() {
+    let (agent, asked) = agent((0..60).map(|n| calls("add", json!({"title": n.to_string()}))).collect());
     let mut a: Assistant<()> = Assistant::new("", vec![tool()], agent);
     a.send("go");
     settle(&mut a);
     assert!(a.records().contains(&Record::Failed(Failure::TooManyCalls)), "{:?}", a.records());
     assert_eq!(asked.lock().unwrap().len(), pyrite_harness::MAX_STEPS);
+}
+
+/// Asked to answer without its tools, it still calls one; as one that makes tools up.
+#[test]
+fn a_model_that_insists_on_what_isnt_there_is_stopped() {
+    let insists = |name: &str, times: usize| {
+        let (agent, asked) = agent(vec![calls(name, json!({})); 60]);
+        let mut a: Assistant<()> = Assistant::new("", vec![tool()], agent);
+        a.send("go");
+        settle(&mut a);
+        assert!(a.records().contains(&Record::Failed(Failure::TooManyCalls)), "{:?}", a.records());
+        assert_eq!(asked.lock().unwrap().len(), times, "{name}");
+    };
+    insists("add", 3 + 1 + super::MAX_UNKNOWN_TOOLS);
+    insists("wipe_the_disk", 1 + super::MAX_UNKNOWN_TOOLS);
 }
 
 /// The turn ends with what it cost: the server's count of tokens, over each answer.

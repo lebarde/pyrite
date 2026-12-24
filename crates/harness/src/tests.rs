@@ -203,7 +203,11 @@ fn adding() -> Tool<Vec<String>> {
     };
     let preview = move |s: &Vec<String>, p: &Value| {
         let title = title(p)?;
-        if s.contains(&title) { Err(format!("{title} is there already")) } else { Ok(json!({"after": s.len()})) }
+        if s.contains(&title) {
+            Err(format!("{title} is there already"))
+        } else {
+            Ok(json!({"add": title, "after": s.len()}))
+        }
     };
     Tool::new("add", "", Effect::Permanent, json!({}), add).previewing(preview)
 }
@@ -235,12 +239,12 @@ fn a_yes_is_for_what_was_shown() {
     let mut a = adds(vec![calls("add", json!({"title": "a"})), says("Done.")], Mode::Ask);
     let mut list = Vec::new();
     a.tick(&mut list);
-    assert_eq!(a.questions().next().unwrap().shown, Some(&json!({"after": 0})));
+    assert_eq!(a.questions().next().unwrap().shown, Some(&json!({"add": "a", "after": 0})));
     list.push("theirs".to_string());
     a.answer("call-1", Answer::Allow);
     a.tick(&mut list);
     assert_eq!(list, ["theirs"], "asked again");
-    assert_eq!(a.questions().next().unwrap().shown, Some(&json!({"after": 1})));
+    assert_eq!(a.questions().next().unwrap().shown, Some(&json!({"add": "a", "after": 1})));
     a.answer("call-1", Answer::Allow);
     a.tick(&mut list);
     assert_eq!((list, a.busy()), (vec!["theirs".to_string(), "a".to_string()], false));
@@ -293,7 +297,7 @@ fn what_is_proposed_isnt_done() {
     a.restore(serde_json::from_str(&saved).unwrap());
     a.tick(&mut list);
     assert_eq!((list.len(), a.busy()), (1, false), "reopening does nothing either");
-    assert_eq!(a.preview("call-1", &list), Ok(json!({"after": 1})));
+    assert_eq!(a.preview("call-1", &list), Ok(json!({"add": "a", "after": 1})));
     a.accept("call-1", &mut list).unwrap();
     assert_eq!(list, ["there", "a"]);
     assert!(a.accept("call-1", &mut list).is_err() && a.refuse("call-1", None).is_err(), "once");
@@ -303,6 +307,21 @@ fn what_is_proposed_isnt_done() {
     let refused = Record::Decided { id: "call-5".into(), decision: Decision::Refused(Some("not now".into())) };
     assert_eq!(a.records().last(), Some(&refused));
     assert!(a.may_put_back("call-1").is_some() && a.may_put_back("call-5").is_none());
+}
+
+/// Two changes about the same thing exclude each other: the first one stays.
+#[test]
+fn one_proposal_for_each_thing() {
+    let preview = |_: &(), p: &Value| Ok(json!({"target": p["note"], "text": p["text"]}));
+    let write = Tool::new("write", "", Effect::Undoable, json!({}), |(): &mut (), _: &Value| Ok(String::new()));
+    let call = |note: &str, text: &str| calls("write", json!({"note": note, "text": text}));
+    let replies = vec![call("a", "one"), call("a", "two"), call("b", "one"), says("Two.")];
+    let mut a = Assistant::new("", vec![write.previewing(preview)], Box::new(Script::new(replies)));
+    a.mode = Mode::Propose;
+    a.send("go");
+    a.tick(&mut ());
+    let texts: Vec<&Value> = a.proposals().map(|c| &c.parameters).collect();
+    assert_eq!(texts, [&json!({"note": "a", "text": "one"}), &json!({"note": "b", "text": "one"})]);
 }
 
 /// A proposal that can't be made any more waits still, and says why.
@@ -567,4 +586,33 @@ fn a_model_that_only_thinks_is_hurried() {
         let end = if heeds { Record::Assistant("Here.".into()) } else { Record::Failed(Failure::TooLong) };
         assert_eq!(a.records().last(), Some(&end));
     }
+}
+
+/// The same call for the third time, nothing having changed: the model is asked to answer, and has
+/// no tool to do otherwise. A call made again after a change is another one.
+#[test]
+fn a_model_that_turns_in_circles_is_asked_to_answer() {
+    let add = |why: &str| calls("add", json!({"title": "a", "why": why}));
+    let mut a = adds(vec![add("x"), add("y"), add("z"), add("never heard"), says("One proposal.")], Mode::Propose);
+    a.tick(&mut Vec::new());
+    assert_eq!((a.busy(), a.proposals().count()), (false, 1), "the same change, whatever its reason");
+    let called = a.records().iter().filter(|r| matches!(r, Record::Called(_))).count();
+    assert_eq!((called, a.records().iter().any(|r| *r == Record::Assistant("One proposal.".into()))), (3, true));
+
+    let read = || calls("read", json!({}));
+    let write = |n: u64| calls("write", json!({"n": n}));
+    let replies = vec![read(), write(1), read(), write(2), read(), read(), write(3), says("Done.")];
+    let tools = vec![
+        Tool::new("read", "", Effect::Read, json!({}), |n: &mut u64, _: &Value| Ok(n.to_string())),
+        Tool::new("write", "", Effect::Undoable, json!({}), |n: &mut u64, p: &Value| {
+            *n = p["n"].as_u64().unwrap_or(0);
+            Ok(String::new())
+        }),
+    ];
+    let mut a = Assistant::new("", tools, Box::new(Script::new(replies)));
+    a.mode = Mode::Auto;
+    let mut n = 0;
+    a.send("go");
+    a.tick(&mut n);
+    assert_eq!((n, a.records().iter().any(|r| *r == Record::Assistant("Done.".into()))), (3, true));
 }

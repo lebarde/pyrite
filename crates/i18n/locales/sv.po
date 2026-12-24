@@ -6636,3 +6636,7 @@ msgstr "föreslog ändringar i {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "ändrade inte {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Väntar på ditt svar…"

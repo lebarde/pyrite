@@ -6678,3 +6678,7 @@ msgstr "wedi cynnig newidiadau i {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "heb newid {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Yn aros am eich ateb…"

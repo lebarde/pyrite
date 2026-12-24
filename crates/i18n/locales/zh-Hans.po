@@ -6610,3 +6610,7 @@ msgstr "建议更改 {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "未更改 {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "正在等待你的回答…"

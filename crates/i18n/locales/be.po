@@ -6644,3 +6644,7 @@ msgstr "прапанаваў змены ў {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "не змяніў {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Чаканне вашага адказу…"

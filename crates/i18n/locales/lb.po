@@ -6641,3 +6641,7 @@ msgstr "huet Ännerunge fir {notes} proposéiert"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "huet {notes} net geännert"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Waart op Är Äntwert…"

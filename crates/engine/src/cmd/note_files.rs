@@ -141,7 +141,7 @@ fn named(notes: &[VaultPath]) -> Vec<&str> {
 
 /// What `note.move` would do, or why it can't: nothing is changed.
 pub fn plan_move(s: &Session, path: &str, to: &str) -> Result<MovePlan, CmdError> {
-    let from = note(s, path)?;
+    let from = on_disk(s, path)?;
     let to = destination(s, &from, to)?;
     if to == from {
         return Err(CmdError::Params(format!("`{}` is already there", from.as_str())));
@@ -164,7 +164,7 @@ pub fn plan_move(s: &Session, path: &str, to: &str) -> Result<MovePlan, CmdError
 
 /// What `note.delete` would do, or why it can't: nothing is changed.
 pub fn plan_delete(s: &Session, path: &str) -> Result<DeletePlan, CmdError> {
-    let note = note(s, path)?;
+    let note = on_disk(s, path)?;
     let trash = match bin(s, &file_of(s, &note)?, false)? {
         Some(Bin::Folder(_)) => Trash::Vault,
         Some(Bin::System(_)) => Trash::System,
@@ -199,6 +199,15 @@ fn is_folder(s: &Session, path: &VaultPath) -> bool {
 
 fn hidden(path: &VaultPath) -> bool {
     path.as_str().split('/').any(|p| p.starts_with('.'))
+}
+
+/// The note `path` names, still there: another program may have taken it since the index was read.
+fn on_disk(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
+    let note = note(s, path)?;
+    if io::exists(&s.access, &file_of(s, &note)?) {
+        return Ok(note);
+    }
+    Err(CmdError::Params(format!("`{}` isn't there any more: another program moved or deleted it", note.as_str())))
 }
 
 fn file_of(s: &Session, path: &VaultPath) -> Result<PathBuf, CmdError> {

@@ -6641,3 +6641,7 @@ msgstr "nagmungkahi ng mga pagbabago sa {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "hindi binago ang {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Hinihintay ang sagot mo…"

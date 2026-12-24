@@ -122,7 +122,7 @@ fn chunk(kind: &str, message: &str, text: &str) -> Value {
 /// The protocol's kinds of tools, for the editor to pick an icon.
 fn kind(tool: &str) -> &'static str {
     match tool {
-        "read_note" | "open_note" | "list_notes" | "links" => "read",
+        "read_note" | "current_note" | "open_note" | "list_notes" | "links" => "read",
         "search" => "search",
         "edit_note" | "create_note" => "edit",
         "move_note" => "move",

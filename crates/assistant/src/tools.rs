@@ -2,7 +2,7 @@
 //! note they act on, and never touch the tab or the caret: the person goes on writing meanwhile.
 
 use pyrite_engine::model::VaultPath;
-use pyrite_engine::{Session, io};
+use pyrite_engine::{CmdError, Session, io};
 use pyrite_harness::{Effect, Tool};
 use serde_json::{Value, json};
 
@@ -33,8 +33,9 @@ pub fn reading() -> Vec<Tool<Session>> {
             search,
         ),
         Tool::new(
-            "open_note",
-            "The note the person has on the screen, and what is selected in it: what they mean by \"this note\", \"here\" or \"this\".",
+            // `open_note` first: a small model took it for a way to open the one it named.
+            "current_note",
+            "The note the person has on the screen now, and what is selected in it: what they mean by \"this note\", \"here\" or \"this\". For another note, use read_note.",
             Effect::Read,
             json!({"type": "object", "properties": {}}),
             open_note,
@@ -149,8 +150,21 @@ pub(crate) fn command(s: &mut Session, id: &str, params: &Value) -> Result<Value
     let status = s.status.clone();
     s.run(id, params).map_err(|e| {
         s.status = status;
-        e.to_string()
+        for_model(s, &e)
     })
+}
+
+/// An error as the model reads it: a vault's place on the disk, and the person's folder, often
+/// their name, stay out of what is sent to a server.
+pub(crate) fn for_model(s: &Session, error: &CmdError) -> String {
+    let text = error.to_string();
+    let home = io::home();
+    let root = s.vault_root.as_ref().and_then(|r| r.to_str());
+    let places = [(root, ""), (home.as_ref().and_then(|h| h.to_str()), "~/")];
+    places
+        .into_iter()
+        .filter_map(|(place, by)| Some((place?.trim_end_matches('/'), by)))
+        .fold(text, |text, (place, by)| if place.is_empty() { text } else { text.replace(&format!("{place}/"), by) })
 }
 
 pub(crate) fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {

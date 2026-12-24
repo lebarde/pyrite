@@ -24,10 +24,21 @@ const LINES_HEIGHT: f32 = 240.0;
 #[derive(Default)]
 pub(super) struct Review {
     open: bool,
-    /// The keyboard goes to the first button at the next frame.
+    /// The keyboard goes to the first card's button, once no key is held: a key that repeats would
+    /// decide on one card after the other.
     focus: bool,
-    /// The proposal being refused with a reason (its dream and its id), and what is typed.
-    refusing: Option<(String, String, String)>,
+    /// The proposal being refused with a reason.
+    refusing: Option<Refusing>,
+}
+
+/// A proposal being refused with a reason.
+struct Refusing {
+    dream: String,
+    id: String,
+    why: String,
+    /// The field takes the keyboard at the next frame. Its own, and not [`Review::focus`]: the next
+    /// card's button took it, and a space typed in the reason accepted that card.
+    focus: bool,
 }
 
 impl Review {
@@ -69,10 +80,14 @@ impl Review {
             }
             return None;
         }
+        ui.add_space(8.0);
         let mut ask = None;
         egui::ScrollArea::vertical().id_salt("chat-review").auto_shrink([false, false]).show(ui, |ui| {
             for proposal in &s.chat.proposals {
-                ask = self.card(ui, look, proposal).or(ask.take());
+                // Its own ids, and not its place's: the next card's button would inherit the keyboard,
+                // and a key held.
+                let card = ui.push_id((&proposal.dream, &proposal.id), |ui| self.card(ui, look, proposal));
+                ask = card.inner.or(ask.take());
                 ui.add_space(8.0);
             }
         });
@@ -100,17 +115,18 @@ impl Review {
         let decide = |answer: &str, why: &str| {
             Some(Ask::Run("chat.decide", json!({"dream": p.dream, "id": p.id, "answer": answer, "why": why})))
         };
-        let mine = self.refusing.as_mut().filter(|(dream, id, _)| *dream == p.dream && *id == p.id);
-        if let Some((_, _, why)) = mine {
+        if let Some(mine) = self.refusing.as_mut().filter(|r| r.dream == p.dream && r.id == p.id) {
             let id = egui::Id::new(("chat-refuse", &p.dream, &p.id));
-            let edit = egui::TextEdit::singleline(why).hint_text(tr("Why? The next dream is told"));
+            let edit = egui::TextEdit::singleline(&mut mine.why).hint_text(tr("Why? The next dream is told"));
             let field = boxed(ui, look, id, edit);
-            if std::mem::take(&mut self.focus) {
+            if std::mem::take(&mut mine.focus) {
                 field.request_focus();
+                // The click that opened it takes the keyboard for its whole frame.
+                mine.focus = ui.input(|i| i.pointer.any_click());
             }
             let (enter, escape) = ui.input(|i| (i.key_pressed(Key::Enter), i.key_pressed(Key::Escape)));
             let refused = change::button(ui, look, tr("Refuse"), true).clicked() || (field.lost_focus() && enter);
-            let why = why.clone();
+            let why = mine.why.clone();
             if refused || (field.lost_focus() && escape) {
                 self.refusing = None;
             }
@@ -126,12 +142,15 @@ impl Review {
             if refuse.clicked() {
                 ask = decide("refuse", "");
             }
-            if std::mem::take(&mut self.focus) {
+            let held = ui.input(|i| i.key_down(Key::Enter) || i.key_down(Key::Space));
+            if self.focus && self.refusing.is_none() && !held {
+                self.focus = false;
                 if p.outdated.is_none() { accept.request_focus() } else { refuse.request_focus() }
             }
             if change::button(ui, look, tr("Refuse, and say why"), true).clicked() {
-                self.refusing = Some((p.dream.clone(), p.id.clone(), String::new()));
-                self.focus = true;
+                let (dream, id) = (p.dream.clone(), p.id.clone());
+                self.refusing = Some(Refusing { dream, id, why: String::new(), focus: true });
+                self.focus = false;
             }
         });
         // The next card's buttons take the keyboard once this one is gone.

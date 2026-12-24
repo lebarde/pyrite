@@ -6633,3 +6633,7 @@ msgstr "შესთავაზა ცვლილებები: {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "არ შეცვალა {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "თქვენს პასუხს ელოდება…"

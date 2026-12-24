@@ -6632,3 +6632,7 @@ msgstr "{notes} üçün dəyişikliklər təklif etdi"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "{notes} dəyişdirilmədi"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Cavabınız gözlənilir…"

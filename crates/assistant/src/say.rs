@@ -26,7 +26,7 @@ pub fn title(call: &Call) -> String {
     match call.tool.as_str() {
         "read_note" => fill(tr("Reads {note}"), &[("note", &one_line(without_md(given(call, "path")), MAX_SHOWN))]),
         "search" => fill(tr("Searches for “{words}”"), &[("words", &one_line(given(call, "query"), MAX_SHOWN))]),
-        "open_note" => tr("Reads the open note").to_string(),
+        "current_note" | "open_note" => tr("Reads the open note").to_string(),
         "list_notes" => tr("Lists the notes").to_string(),
         "links" => fill(tr("Follows the links of {note}"), &[("note", &note())]),
         "edit_note" => fill(tr("Edits {note}"), &[("note", &note())]),

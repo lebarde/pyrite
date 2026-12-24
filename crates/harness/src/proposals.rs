@@ -48,13 +48,23 @@ impl<S> Assistant<S> {
     /// What the model is told of a change it wants to make while nobody is there: it is noted for
     /// the person, unless it can't be made, was proposed already, or is one too many.
     pub(crate) fn propose(&self, call: &Call, state: &S) -> Outcome {
-        if let Err(why) = self.preview_of(&call.tool, &call.parameters, state) {
-            return Outcome::Failed(why);
-        }
-        let same = |other: &Call| other.tool == call.tool && other.parameters == call.parameters;
+        let shown = match self.preview_of(&call.tool, &call.parameters, state) {
+            Ok(shown) => shown,
+            Err(why) => return Outcome::Failed(why),
+        };
+        // The same change, whatever its reason, or another about the same thing: when one is made,
+        // the other can't be. Without a preview, the same parameters.
+        let same = |other: &Call| {
+            let does = self.preview_of(&other.tool, &other.parameters, state).unwrap_or_default();
+            match shown.get("target") {
+                Some(target) => does.get("target") == Some(target),
+                None if shown.is_null() => other.tool == call.tool && other.parameters == call.parameters,
+                None => other.tool == call.tool && does == shown,
+            }
+        };
         let waiting = self.proposals().count();
         if self.proposals().any(same) {
-            return Outcome::Failed("You proposed this already: nothing was added. Propose a different change, about something else, or stop calling tools and answer.".into());
+            return Outcome::Failed("You proposed a change to this already: nothing was added. Propose a change about something else, or stop calling tools and answer.".into());
         }
         if waiting >= MAX_PROPOSALS {
             return Outcome::Failed(format!(

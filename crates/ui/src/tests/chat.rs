@@ -499,6 +499,7 @@ fn a_note_deleted_is_asked_each_time_and_put_back() {
         assert!(h.query_by_label(label).is_some(), "{label}");
     }
     assert!(h.query_by_label_contains("Notes that link to it: A note with").is_some());
+    assert!(h.query_by_label_contains("Waiting for the model").is_none(), "it waits for the person");
     assert!(h.query_by_label("Always in this conversation").is_none());
     labelled(&mut h, "Allow");
     assert!(!dir.join("Choir/Spring.md").exists());
@@ -580,6 +581,10 @@ fn what_a_dream_proposes_is_reviewed_in_the_chat() {
     settle(&mut h);
     h.key_press(Key::Enter);
     settle(&mut h);
+    let told = pyrite_harness::Decision::Refused(Some("no new notes".into()));
+    let lines = h.state().session.read_conversation(&h.state().session.dreams()[0]).unwrap();
+    let decided = |r: &Record| matches!(r, Record::Decided { decision, .. } if *decision == told);
+    assert!(pyrite_assistant::records_of(&lines).iter().any(decided), "{lines:?}");
     assert!(h.query_by_label("Nothing to review").is_some());
     assert!(!dir.join("Choir/June.md").exists());
 
@@ -591,6 +596,44 @@ fn what_a_dream_proposes_is_reviewed_in_the_chat() {
     assert!(h.query_by_label("Creates June, refused").is_some());
     labelled(&mut h, "Put back");
     assert_eq!(note(), "The concert is in May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// What is typed to say why one change is refused goes there, and decides on no other: a space
+/// would press the button that has the keyboard. A key held decides on one card.
+#[test]
+fn a_reason_typed_accepts_nothing_else() {
+    let edit = |old: &str| calls("edit_note", json!({"path": "Choir/Spring.md", "old": old, "new": "x", "why": "why"}));
+    let replies = vec![edit("The"), edit("concert"), edit("May"), says("Three.")];
+    let (dir, mut h) = window("reason", replies);
+    let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
+    say_and_settle(&mut h, "/dream");
+    labelled(&mut h, "Proposals to review: 3");
+    let first = h.query_all_by_label("Refuse, and say why").next().unwrap().rect().center();
+    click(&mut h, first);
+    settle(&mut h);
+    for _ in 0..3 {
+        h.key_down(Key::Space);
+        h.event(egui::Event::Text(" ".into()));
+        settle(&mut h);
+        h.key_up(Key::Space);
+        settle(&mut h);
+    }
+    assert_eq!((h.state().session.chat.proposals.len(), note().as_str()), (3, "The concert is in May."));
+    h.key_press(Key::Escape);
+    settle(&mut h);
+
+    // Enter, held: one card.
+    h.state_mut().run("chat.review", json!({}));
+    settle(&mut h);
+    h.key_down(Key::Enter);
+    settle(&mut h);
+    for _ in 0..5 {
+        let (key, modifiers) = (Key::Enter, egui::Modifiers::NONE);
+        h.event(egui::Event::Key { key, physical_key: None, pressed: true, repeat: true, modifiers });
+        settle(&mut h);
+    }
+    assert_eq!(h.state().session.chat.proposals.len(), 2, "{}", note());
     std::fs::remove_dir_all(dir).unwrap();
 }
 

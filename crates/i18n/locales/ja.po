@@ -6612,3 +6612,7 @@ msgstr "{notes} への変更を提案"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "{notes} は未変更"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "あなたの回答を待機中…"

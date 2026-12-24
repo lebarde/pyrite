@@ -6624,3 +6624,7 @@ msgstr "mengusulkan perubahan pada {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "tidak mengubah {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Menunggu jawaban Anda…"

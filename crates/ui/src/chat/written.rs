@@ -297,9 +297,10 @@ fn summary<'a>(steps: impl Iterator<Item = &'a Record>, records: &[Record]) -> S
             _ => None,
         });
         match returned {
-            Some(Outcome::Proposed) => Did::Proposed,
+            // Not yet: the person is asked.
+            Some(Outcome::Proposed) | None => Did::Proposed,
             Some(Outcome::Failed(_) | Outcome::Refused | Outcome::Cancelled) => Did::Tried,
-            Some(Outcome::Done(_)) | None => did,
+            Some(Outcome::Done(_)) => did,
         }
     };
     let mut did: Vec<(Did, Vec<String>)> = Vec::new();
@@ -309,7 +310,7 @@ fn summary<'a>(steps: impl Iterator<Item = &'a Record>, records: &[Record]) -> S
             Record::Called(call) => match call.tool.as_str() {
                 "search" => (Did::Searched, one_line(given(call, "query"), MAX_WORDS)),
                 "read_note" => (Did::Read, note_name(given(call, "path"))),
-                "open_note" => (Did::ReadOpen, String::new()),
+                "current_note" | "open_note" => (Did::ReadOpen, String::new()),
                 "links" => (Did::Followed, note_name(given(call, "path"))),
                 "list_notes" => (Did::Listed, String::new()),
                 "edit_note" => (changed(call, Did::Edited), note_name(given(call, "path"))),
@@ -397,7 +398,9 @@ pub(super) fn diff_lines(call: &Call) -> Vec<String> {
 /// the same, as it came.
 fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
     let mut lines = match call.tool.as_str() {
-        "read_note" | "search" | "open_note" | "list_notes" | "move_note" | "delete_note" => Vec::new(),
+        "read_note" | "search" | "current_note" | "open_note" | "list_notes" | "move_note" | "delete_note" => {
+            Vec::new()
+        }
         "edit_note" | "create_note" => diff_lines(call),
         _ => fields(&call.parameters, ""),
     };
@@ -424,7 +427,7 @@ fn result(tool: &str, text: &str) -> Vec<String> {
     let laid_out = match (tool, &json) {
         ("list_notes", _) => Some(text.lines().map(listed).collect()),
         ("search", Some(found)) => found_notes(found),
-        ("open_note", Some(note)) => open_note(note),
+        ("current_note" | "open_note", Some(note)) => open_note(note),
         ("read_note", _) => Some(text.lines().map(as_read).collect()),
         _ => None,
     };

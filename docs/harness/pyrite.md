@@ -97,7 +97,7 @@ So nine tools, all built, which name the note they act on and never move the car
 |---|---|---|
 | `list_notes` | Read | folders and notes, by folder, tag or property |
 | `search` | Read | Pyrite's search, with its operators |
-| `open_note` | Read | the note on the screen, saved or not, and what is selected in it |
+| `current_note` (`open_note` until 2026-12-24) | Read | the note on the screen, saved or not, and what is selected in it |
 | `read_note` | Read | a note's lines, numbered; by range |
 | `links` | Read | a note's links, backlinks and near neighbours in the graph |
 | `edit_note` | Undoable | replaces one exact passage by another; refuses if it isn't there exactly once |
@@ -147,11 +147,11 @@ The specification had it in Ask mode, its edits stopping on their question. Buil
 | Out of date | a proposal is checked against the notes as they are now: when they changed so that it can't be made, its card says so and *Accept* is off |
 | Put back | what was accepted is put back from the dream's conversation (*Open a Conversation*), as any change |
 | What it may propose | to edit a note, create one, move or rename one. Not to delete: a list is read fast |
-| How many | five asked for, twelve at most: a person reads each |
+| How many | five asked for, twelve at most: a person reads each. One for a passage: another about the same is refused to the model, for only one of them could be made |
 | Kept | as the other conversations, `<when>_dream.jsonl` in the vault's `assistant/`; the last fifty are looked at for what waits |
 | Agents | `chat.dream`, `chat.review` (the list, with why one is out of date), `chat.decide` |
 
-**A small model** weighs the same things up without end when it is given names of notes to go and read (seen with `gemma4:12b`: seven minutes of thought, 46,000 characters, nothing proposed). So it is given their text, up to a third of what it holds, and asked not to think (`reasoning_effort: "none"`, which Ollama heeds; a server that refuses the word is asked again without): three proposals in nine seconds instead. Where it thinks all the same, it is stopped past 16,000 characters at once. The chat, where thinking helps, has a guard too: past 100,000 characters at once, the model is started again and asked not to; told so in words, it thought on. And what it reads after a proposal says *don't send it again, now propose a different change, or stop*: told only that it was noted, it proposed the same thing seventeen times.
+**A small model** weighs the same things up without end when it is given names of notes to go and read (seen with `gemma4:12b`: seven minutes of thought, 46,000 characters, nothing proposed). So it is given their text, up to a third of what it holds, and asked not to think (`reasoning_effort: "none"`, which Ollama heeds; a server that refuses the word is asked again without): three proposals in nine seconds instead. Where it thinks all the same, it is stopped past 16,000 characters at once. The chat, where thinking helps, has a guard too: past 100,000 characters at once, the model is started again and asked not to; told so in words, it thought on. And told only that its proposal was noted, it proposed the same thing seventeen times: the same call for the third time, nothing having changed, it is asked to answer without its tools, in the chat as well. A dream of a dozen notes then takes some ten seconds, and proposes one or two changes: some right and useful (the hall the town had agreed to, still to book in the concert's note), some idle (a list of tasks nobody asked for). That is what the review is for. `gemma4:26b` did no better on the same vault (three runs: two to five proposals, several idle, 34 to 64 s), nor did a first pass that lists the facts; left to think, `gemma4:12b` wrote 18,000 characters and proposed nothing.
 
 ### A dream that would begin by itself (not built: the owner's choice)
 
@@ -183,14 +183,14 @@ Built on 2026-12-24, on version 1 of the [Agent Client Protocol](https://agentcl
 | `/` commands | the vault's own, `/compact` and `/export` |
 | Left alone | the MCP servers the editor offers (connecting to one is the owner's decision); the editor's unsaved text of a note of the vault: Pyrite reads and writes the file |
 
-The code is `assistant/src/acp/`: the door translates and decides nothing, over the same `Talk` as the window's chat. It is written over JSON rather than on the protocol's library, which wants an asynchronous runtime; the tests read every message sent with the types that library publishes, and `apps/pyrite-cli/tests/acp.rs` is an editor of our own that drives the real program, with a model that hangs, or dies in the middle.
+The code is `assistant/src/acp/`: the door translates and decides nothing, over the same `Talk` as the window's chat. It is written over JSON rather than on the protocol's library, which wants an asynchronous runtime; its tests run a second time out of the workspace, where the types the protocol publishes read every message sent (`cargo test --manifest-path conformance/Cargo.toml`, to run when the door changes: the gate doesn't), and `apps/pyrite-cli/tests/acp.rs` is an editor of our own that drives the real program, with a model that hangs, or dies in the middle.
 
 ## Known limits
 
+- The model reads errors without the vault's place on the disk nor the person's folder, which often bears their name (`the_model_isnt_told_where_the_vault_is`); a note that holds such a path is sent as it is.
 - What came since the server last counted is estimated from its bytes, on the large side: a conversation may be summed up a little early.
 - A server that cuts the beginning is found out at the second call that should have grown: one answer or two may have missed the beginning before. It is found out again at each start of Pyrite, unless Settings › Assistant says how much the model holds.
 - The summary replaces what came before for the model: what it leaves out, the model can only find again in the notes.
-- Two proposals about the same passage of a note: the first accepted, the other can't be made any more, and says so.
 - In an editor, a note of the vault open there with unsaved text is read and written as its file is.
 - A note moved and put back goes back with its links, which lead where they did; one written in an unusual way (`[[note.md]]`) comes back written the usual one.
 

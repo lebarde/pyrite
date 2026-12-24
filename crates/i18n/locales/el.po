@@ -6642,3 +6642,7 @@ msgstr "πρότεινε αλλαγές στο {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "δεν άλλαξε το {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Αναμονή για την απάντησή σας…"

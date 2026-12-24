@@ -181,6 +181,7 @@ As built (`harness/src/context.rs`): past 80 % of what the model holds, a turn b
 | Limit | Default | Why |
 |---|---|---|
 | calls to the model in one turn | 20 | a model that turns in circles |
+| the same call in a turn, nothing changed since (built) | 3 times | it turns in circles: it is asked to answer without its tools |
 | thoughts in one call (built) | 100,000 characters | a model that weighs the same things up for ever: asked once not to think, then stopped |
 | tool calls in one answer | 16 | the same |
 | a tool's result | 20,000 characters | the context |

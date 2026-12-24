@@ -6636,3 +6636,7 @@ msgstr "lagði til breytingar á {notes}"
 #: crates/ui/src/chat/written.rs
 msgid "didn't change {notes}"
 msgstr "breytti ekki {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Bíður eftir svari þínu…"

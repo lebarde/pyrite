@@ -121,9 +121,18 @@ pub struct Style {
 /// What a module acts through. Everything it does is a command of Pyrite's, with its undo and its
 /// checks: there is no way around.
 pub trait Host {
-    /// The vault as it is now. Asking for it reads it: [`Host::settings`] is enough for who needs
-    /// only those.
+    /// Where the module is: the open note, the hour, its settings. The vault in it is empty: reading
+    /// twenty thousand notes is asked for by name ([`Host::vault`]).
     fn sight(&mut self) -> Sight;
+    /// The vault as it is now, read if it must be: a moment, on a large one, that the person waits for.
+    fn vault(&mut self) -> Arc<Vault>;
+    /// [`Host::sight`] with the vault in it.
+    fn whole_sight(&mut self) -> Sight {
+        let vault = self.vault();
+        Sight { vault, ..self.sight() }
+    }
+    /// The path of the note a link names, by its path or its name. It costs nothing.
+    fn find(&mut self, link: &str) -> Option<String>;
     /// The module's settings, each with its value or its default.
     fn settings(&mut self) -> Map<String, Value>;
     /// A note's text, as it is on the screen when it is open.

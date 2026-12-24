@@ -62,9 +62,9 @@ impl Module for Tags {
         if from == to {
             return Err(Refused::new("the tag is called so already"));
         }
-        let sight = host.sight();
+        let vault = host.vault();
         let has = |tags: &[String], t: &str| tags.iter().any(|x| is_in(x, t));
-        let notes = sight.vault.notes();
+        let notes = vault.notes();
         let merges = !from.eq_ignore_ascii_case(&to)
             && notes.iter().any(|n| n.tags.iter().any(|x| x.to_lowercase() == to.to_lowercase()));
         if merges && params.get("merge").and_then(Json::as_bool) != Some(true) {

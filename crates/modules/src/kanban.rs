@@ -9,7 +9,7 @@
 use std::ops::Range;
 
 use pyrite_extend::{
-    About, Action, Card, Changes, Command, Contributes, Host, Lane, Module, Param, ParamKind, Refused, Setting,
+    About, Action, Card, Changes, Command, Contributes, Host, Lane, Module, Note, Param, ParamKind, Refused, Setting,
     SettingKind, Sight, Widget, command_id, first_line,
 };
 use pyrite_i18n::tr;
@@ -263,7 +263,7 @@ impl Module for Kanban {
         let sight = host.sight();
         let note = sight.note.clone().ok_or("no board is open")?;
         let text = host.read(&note)?;
-        if !sight.vault.note(&note).is_some_and(|n| n.properties.contains_key(PROPERTY)) && !text.contains(PROPERTY) {
+        if !Note::of(&note, &text).properties.contains_key(PROPERTY) {
             return Err(Refused::new("the open note isn't a board"));
         }
         let mut board = Board::read(&text);

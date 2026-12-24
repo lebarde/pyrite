@@ -77,8 +77,8 @@ fn open(host: &mut dyn Host) -> Result<Json, Refused> {
     if note.is_empty() {
         return host.call("tools.openDailyNote", json!({}));
     }
-    match sight.vault.resolve(note, "") {
-        Some(n) => host.call("file.open", json!({"path": &*n.path})),
+    match host.find(note) {
+        Some(path) => host.call("file.open", json!({"path": path})),
         None => Err(Refused(format!("the homepage “{note}” isn't in the vault"))),
     }
 }

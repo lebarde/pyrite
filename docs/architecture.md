@@ -1,6 +1,6 @@
 # Pyrite architecture
 
-> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-12 · **Change:** minor (the terminal crate, L2) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-23 · **Last updated:** 2026-12-24 · **Change:** minor (the extensions: `value`, `extend`, `modules`) · **Target:** Obsidian 1.8.10
 
 How Pyrite is built today. Rules for working in the code are in [`AGENTS.md`](../AGENTS.md); the
 structural debts and the plan to pay them are in [`refactoring.md`](refactoring.md).
@@ -15,11 +15,14 @@ nothing below L6 depends on a UI toolkit; every crate is registered in `xtask/sr
 | L0 | `geom` | units, measurement parsing, clamping helpers |
 | L0 | `icon` | the application icon drawn from `assets/pyrite.svg`, and its files for the packages (PNG, ICO, ICNS) |
 | L0 | `build` | the build's identifier (its commit, `-dirty` when files were changed since), shown beside the version; the apps only depend on it, since it is built again whenever a source changes |
+| L0 | `value` | what queries compute with: numbers, texts, dates, lengths of time, and the formats of dates |
 | L1 | `model` | document model (`Arc`-shared blocks), edit primitives with checked positions |
 | L2 | `formats` | Markdown (lossless), native JSON and plain-text readers/writers (bytes in, bytes out) |
 | L2 | `style` | themes in a CSS subset: parser with diagnostics, property table, cascade over a style tree, the tree's vocabulary, cache ([theming.md](theming.md)) |
 | L2 | `terminal` | a terminal: the program in a pseudo-terminal and xterm's emulation (`alacritty_terminal`), the view read out as runs of cells; needs none of ours, below the engine, which keeps a terminal in a tab; never built for the web (`NATIVE_ONLY` in `xtask/src/layers.rs`) |
 | L3 | `render` | Markdown lines to styled runs: inline syntax, style nodes, Source / Live Preview / Reading |
+| L3 | `extend` | the contract of extensions: what a module says of itself, what it may ask, the widgets it draws, the vault as it sees it ([extensions.md](extensions.md)) |
+| L3 | `modules` | Pyrite's own extensions, turned on one by one; they know `extend` and nothing of the engine |
 | L4 | `engine` | `Session` (document, selection, undo, file, access, appearance, workspace, clipboard), command registry, vault index, catalog, I/O |
 | L4 | `harness` | the AI assistant, whatever the application and the model: conversation, permissions, the port an engine fits ([harness](harness/README.md)) |
 | L5 | `assistant` | the tools of the chat's assistant: list, search and read the vault's notes, read the open one |
@@ -106,6 +109,10 @@ caller's JSON into it (camelCase names, unknown fields refused) and the same dec
 its `Shape` (fields, JSON Schema, defaults, docs). `CommandSpec::new` takes `fn(&mut Session,
 P) -> CmdResult`; the summary `params`, `CommandSpec::schema`, the palette's form, MCP and the
 hostile test all come from the shape ([refactoring.md](refactoring.md), R3).
+
+## Extensions
+
+`engine::plugins` turns modules on and off: the registry is made again with their commands (`Session::run` treats them as any other), their settings are read from the vault, the events a command caused are told to them once it has ended. A module is one value for every session, without state: what it keeps, the session keeps. It sees the vault through `plugins::index`, read on a thread when a drawing asks for it, then only the notes whose stamp changed; `ui::widgets` paints the tree of widgets it answers, drawn on a thread too when the vault is large, and keeps it until what it was drawn from changes. An embedded drawing, a table's cell, a card: the Markdown in them is laid out by the note's own code (`ui::editor::page`). See [extensions.md](extensions.md).
 
 ## Testing and gates
 

@@ -57,8 +57,15 @@ impl Session {
 
 impl Host for Doing<'_> {
     fn sight(&mut self) -> Sight {
-        let vault = self.s.vault_now();
-        self.s.sight(self.loaded, self.s.open_note(), vault)
+        self.s.sight(self.loaded, self.s.open_note(), Arc::default())
+    }
+
+    fn vault(&mut self) -> Arc<pyrite_extend::Vault> {
+        self.s.vault_now()
+    }
+
+    fn find(&mut self, link: &str) -> Option<String> {
+        self.s.graph.resolve(link).map(|p| p.as_str().to_string())
     }
 
     fn settings(&mut self) -> Map<String, Value> {

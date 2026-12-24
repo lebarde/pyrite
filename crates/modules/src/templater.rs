@@ -497,7 +497,6 @@ impl Module for Templater {
 
     fn run(&self, name: &str, params: &Json, host: &mut dyn Host) -> Result<Json, Refused> {
         let sight = host.sight();
-        let open = sight.note.clone().and_then(|p| sight.vault.note(&p).cloned());
         let state = host.call("document.inspect", json!({}))?;
         let answers = params.get("answers").and_then(Json::as_object).cloned().unwrap_or_default();
         let template = match text_param(params, "template") {
@@ -505,22 +504,27 @@ impl Module for Templater {
             given => given,
         };
         if name == "insert" && template.is_empty() {
-            return Ok(asking(vec![which(host, &sight)?], json!({})));
+            return Ok(asking(vec![which(host)?], json!({})));
         }
         let source = if name == "insert" {
-            // By its path, its name, or its path in the templates' folder.
-            let inside = |n: &&Arc<Note>| n.path.trim_end_matches(".md").ends_with(&format!("/{template}"));
-            let found = sight.vault.resolve(template, "").or_else(|| sight.vault.notes().iter().find(inside));
+            let found = named(template, host);
             let found = found.ok_or_else(|| Refused(format!("no template “{template}” in the vault")))?;
-            host.read(&found.path)?
+            host.read(&found)?
         } else {
             let note = sight.note.as_deref().ok_or("the open note has no file yet")?;
             host.read(note)?
         };
+        // Only for who asks what no path says (a file's dates, another note): the whole vault is read.
+        let afar = ["tp.file.creation_date", "tp.file.last_modified_date", "tp.file.exists", "tp.file.include"];
+        let vault = if afar.iter().any(|f| source.contains(f)) { host.vault() } else { Arc::default() };
+        let sight = Sight { vault: Arc::clone(&vault), ..sight };
+        let open = sight.note.as_deref().and_then(|p| match vault.note(p) {
+            Some(n) => Some(Arc::clone(n)),
+            None => host.read(p).ok().map(|text| Arc::new(Note::of(p, &text))),
+        });
         let word = |key: &str| state.get(key).and_then(Json::as_str).unwrap_or("").to_string();
         let title = open.as_ref().map_or_else(|| word("title"), |n| n.name().to_string());
-        let vault = Arc::clone(&sight.vault);
-        let mut include = |link: &str| host.read(&vault.resolve(link, "")?.path).ok();
+        let mut include = |link: &str| host.find(link).and_then(|path| host.read(&path).ok());
         let mut f = Filling {
             sight: &sight,
             note: open.as_deref(),
@@ -552,13 +556,24 @@ impl Module for Templater {
     }
 }
 
+/// The template called so: by its path, its name, or its path in the templates' folder.
+fn named(template: &str, host: &mut dyn Host) -> Option<String> {
+    if let Some(path) = host.find(template) {
+        return Some(path);
+    }
+    let end = format!("/{template}");
+    let vault = host.vault();
+    let inside = |n: &&Arc<Note>| n.path.trim_end_matches(".md").ends_with(&end);
+    vault.notes().iter().find(inside).map(|n| n.path.to_string())
+}
+
 /// Which template: those of the folder the settings give the templates, else any note.
-fn which(host: &mut dyn Host, sight: &Sight) -> Result<Param, Refused> {
+fn which(host: &mut dyn Host) -> Result<Param, Refused> {
     let there = host.call("tools.insertTemplate", json!({})).unwrap_or_default();
     let named = |l: &Vec<Json>| l.iter().filter_map(|t| t.as_str().map(str::to_string)).collect();
     let mut of: Vec<String> = there.get("templates").and_then(Json::as_array).map(named).unwrap_or_default();
     if of.is_empty() {
-        of = sight.vault.notes().iter().map(|n| n.path.to_string()).collect();
+        of = host.vault().notes().iter().map(|n| n.path.to_string()).collect();
     }
     if of.is_empty() {
         return Err(Refused::new("the vault has no note to make a template of"));

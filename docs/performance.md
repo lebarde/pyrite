@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-12 · **Change:** minor (the terminal's frame benchmark) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-24 · **Change:** minor (the extensions) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -105,6 +105,20 @@ of the vault's tree bumped only when a file is made, moved or deleted would spar
 after switching tab, in `bench_frames_tabs`: the note typed into had just been saved.)
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
+
+## Extensions
+
+A note of three queries over the vault of 20,000 notes, twelve modules on, icons in the explorer and the calendar open (2026-12-24, `bench_frames_modules`, 24 threads, while other builds ran):
+
+| | |
+|---|---|
+| Reading the vault for the modules, all of it, on a thread | 48 ms |
+| A table of 500 rows; a list; 200 tasks by note, on a thread | 18, 16, 40 ms |
+| Frames meanwhile | 0.9 ms, 2.3 ms at most |
+| Idle, scrolling, typing | 0.6, 0.6, 0.5 ms |
+| The frame after a save (its note is read again, alone) | 10 ms |
+
+Nothing reads the vault until something asks it a question: opening notes, a calendar, a homepage with modules on doesn't (`opening_notes_reads_no_vault`). An idle window sleeps (`a_window_over_a_large_vault_goes_to_sleep`). The memory the modules' view of the vault takes is not measured.
 
 ## The engine: a command
 

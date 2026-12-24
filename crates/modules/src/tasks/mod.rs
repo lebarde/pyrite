@@ -114,7 +114,7 @@ impl Module for Tasks {
                 host.call("text.insert", json!({"text": new.join("\n")}))
             }
             "query" => {
-                let (_, found, count) = find(text_param(params, "query"), &sight)?;
+                let (_, found, count) = find(text_param(params, "query"), &host.whole_sight())?;
                 let row = |t: &Task| {
                     let date = |w: When| t.parts.date(w).and_then(Day::day).map(|d| date_text(d, false));
                     json!({

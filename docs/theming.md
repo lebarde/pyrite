@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (the chat's steps, what a turn cost) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-24 · **Change:** minor (what extensions draw) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -52,6 +52,13 @@ app (:root, .theme-light | .theme-dark | .is-mobile on a touch screen)
       span (.code-keyword .code-string .code-comment .code-number .code-literal
             .code-type .code-function .code-variable .code-property)  a token in a code block
       ::selection
+      span (.field-key .field-value .date .overdue .detail)         what an extension dresses in a line: a field, a date
+      widget (in a side panel too)                                  what an extension draws
+        th, td, li (.done), a (.from), button (.is-active :hover), hr
+        pill > span.field-key, progress > span.bar
+        cell (.is-selected .is-current .faint .strong :hover) > span.dot   a day of a calendar
+        lane, card (.is-selected :hover)                            a board
+        span (.faint .strong .error)
     hr.footnotes                                                    Reading view: the rule above the gathered footnotes
     figure (.image .note .missing)                                  an embed: picture, note, missing
     div.mermaid (.error)                                            a diagram in place of its code block
@@ -117,6 +124,8 @@ app (:root, .theme-light | .theme-dark | .is-mobile on a touch screen)
 - A selector naming anything else (`h7`, `li.urgent`, `sidebar:checked`) can never match: it is
   kept but reported as a **warning**. Tests check that the renderer and the UI only paint
   nodes of this vocabulary.
+
+- `body` is the root (`app`), as themes and snippets written for a page say it; the style settings (Settings › Extensions) put their classes on it.
 
 ## Variables
 

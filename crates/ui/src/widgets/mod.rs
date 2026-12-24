@@ -44,6 +44,18 @@ struct Tree {
     used: u64,
 }
 
+impl Tree {
+    /// Take its next version, if it is there.
+    fn catch_up(&mut self) {
+        let Some(rx) = &self.next else { return };
+        match rx.try_recv() {
+            Ok(widget) => (self.widget, self.next) = (Arc::new(widget), None),
+            Err(TryRecvError::Empty) => {}
+            Err(TryRecvError::Disconnected) => self.next = None,
+        }
+    }
+}
+
 /// What the modules drew, kept until what it was drawn from changes.
 #[derive(Default)]
 pub struct Drawings {
@@ -82,6 +94,8 @@ impl Drawings {
     /// Read the vault for the modules when one asked for it and it changed; take it once read. Asked
     /// at each frame: without a module on the screen, it is a question answered by no.
     pub fn follow(&mut self, ctx: &egui::Context, s: &mut Session) {
+        // Those that scrolled out of sight while they were drawn too.
+        self.trees.values_mut().for_each(Tree::catch_up);
         if let Some(rx) = &self.reading {
             match rx.try_recv() {
                 Ok(ready) => {
@@ -119,14 +133,8 @@ impl Drawings {
         let clock = self.clock;
         if let Some(tree) = self.trees.get_mut(&key) {
             tree.used = clock;
-            if let Some(rx) = &tree.next {
-                match rx.try_recv() {
-                    Ok(widget) => (tree.widget, tree.next) = (Arc::new(widget), None),
-                    Err(TryRecvError::Empty) => return Some(Arc::clone(&tree.widget)),
-                    Err(TryRecvError::Disconnected) => tree.next = None,
-                }
-            }
-            if tree.from == from {
+            tree.catch_up();
+            if tree.next.is_some() || tree.from == from {
                 return Some(Arc::clone(&tree.widget));
             }
         }

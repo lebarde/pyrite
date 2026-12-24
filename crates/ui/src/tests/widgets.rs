@@ -346,3 +346,34 @@ fn what_a_module_draws_loads_nothing_from_afar() {
     assert_eq!(h.state().editor.drawings.pictures_fetched(), 0);
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// The same over a vault large enough for its blocks to be drawn on another thread: they end, each
+/// once, and nothing moves after.
+#[test]
+fn a_window_over_a_large_vault_goes_to_sleep() {
+    let dir = fresh_dir("widget-large");
+    for i in 0..700 {
+        std::fs::write(dir.join(format!("N{i}.md")), format!("#book\n- [ ] task {i}\n")).unwrap();
+    }
+    let home = "```dataview\nLIST FROM #book LIMIT 3\n```\n\n```tasks\nnot done\nlimit 3\n```\n\n`= length(this.file.tasks)`\n\nend\n";
+    std::fs::write(dir.join("Home.md"), home).unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    s.run("file.open", &json!({"path": "Home.md"})).unwrap();
+    s.run("caret.docEnd", &json!({})).unwrap();
+    let mut h = Harness::builder().with_size(egui::vec2(900.0, 900.0)).build_ui_state(frame, App::new(s));
+    let start = std::time::Instant::now();
+    while (h.state().editor.drawings.at_work() || h.state().editor.drawings.drawn < 2) && start.elapsed().as_secs() < 20
+    {
+        h.step();
+        std::thread::sleep(std::time::Duration::from_millis(2));
+    }
+    assert!(!h.state().editor.drawings.at_work());
+    h.run();
+    let drawn = h.state().editor.drawings.drawn;
+    h.run_steps(5);
+    assert_eq!(h.state().editor.drawings.drawn, drawn);
+    let asks = h.output().viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
+    assert!(asks > std::time::Duration::from_secs(1), "{asks:?}");
+    let _ = std::fs::remove_dir_all(&dir);
+}

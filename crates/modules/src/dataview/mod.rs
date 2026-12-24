@@ -102,7 +102,7 @@ impl Module for Dataview {
     fn run(&self, name: &str, params: &Json, host: &mut dyn Host) -> Result<Json, Refused> {
         match name {
             "query" => {
-                let sight = host.sight();
+                let sight = host.whole_sight();
                 answer(text_param(params, "query"), &sight).map_err(Refused)
             }
             ticking::NAME => ticking::run(params, host),

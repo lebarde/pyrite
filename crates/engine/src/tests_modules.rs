@@ -261,3 +261,24 @@ fn a_task_ticked_in_the_open_note_is_one_step() {
     let e = v.s.run("ext.tasks.toggle", &json!({"note": "A.md", "line": 0, "text": "gone"})).unwrap_err().to_string();
     assert!(e.contains("isn't in the note any more"), "{e}");
 }
+
+/// The vault is read for who asks something of it, not because modules are on: on twenty thousand notes
+/// it is a moment the window would spend frozen.
+#[test]
+fn opening_notes_reads_no_vault() {
+    let mut v =
+        Vault::new("unread", "homepage", &[("Start.md", "- [ ] a 📅 2026-01-01\n"), ("T.md", "<% tp.file.title %>")]);
+    for id in ["calendar", "recent-files", "icons", "tag-tools", "templater", "actions", "style-settings"] {
+        v.run("plugins.setCorePlugin", json!({"plugin": id, "on": true}));
+    }
+    v.run("plugins.set", json!({"plugin": "homepage", "setting": "note", "value": "Start"}));
+    v.open();
+    v.run("ext.homepage.open", json!({}));
+    v.run("ext.calendar.month", json!({"by": 1}));
+    v.run("ext.tasks.toggleDone", json!({}));
+    v.run("ext.templater.insert", json!({"template": "T"}));
+    v.run("file.save", json!({}));
+    assert!(!v.s.plugins.index.is_ready());
+    v.run("ext.tasks.query", json!({"query": "done"}));
+    assert!(v.s.plugins.index.is_ready());
+}

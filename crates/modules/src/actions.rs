@@ -4,8 +4,8 @@
 //! owner couldn't.
 
 use pyrite_extend::{
-    About, Action, Changes, Command, Contributes, Host, Module, Param, ParamKind, Refused, Setting, SettingKind, Side,
-    Sight, Tone, ViewDecl, Widget, asking, command_id, first_line, is_name,
+    About, Action, Changes, Command, Contributes, Host, Module, Note, Param, ParamKind, Refused, Setting, SettingKind,
+    Side, Sight, Tone, ViewDecl, Widget, asking, command_id, first_line, is_name,
 };
 use pyrite_i18n::{fill, tr};
 use pyrite_model::line::{classify, heading_title};
@@ -134,7 +134,8 @@ impl Filling<'_> {
 
     fn said(&mut self, inner: &str) -> Option<String> {
         let (word, more) = inner.split_once(':').map_or((inner, ""), |(w, m)| (w, m));
-        let note = self.sight.note.as_deref().and_then(|n| self.sight.vault.note(n));
+        // (What its path says of it is all that is asked.)
+        let note = self.sight.note.as_deref().map(|n| Note::of(n, ""));
         // `DATE+7`, `DATE:format+7`.
         let (word, days) = match word.split_once('+') {
             Some((w, n)) => (w, n.trim().parse::<i64>().ok()?),
@@ -160,7 +161,7 @@ impl Filling<'_> {
                 date_format(format, &civil(at))
             }
             "SELECTED" => self.selected.to_string(),
-            "LINKCURRENT" => note.map_or(String::new(), |n| note_link(n)),
+            "LINKCURRENT" => note.map_or(String::new(), |n| note_link(&n)),
             "FILENAMECURRENT" => note.map_or(String::new(), |n| n.name().to_string()),
             "FOLDERCURRENT" => note.map_or(String::new(), |n| n.folder().to_string()),
             "TITLE" => self.title.to_string(),
@@ -422,11 +423,9 @@ fn perform(does: &Does, params: &Json, host: &mut dyn Host) -> Result<Json, Refu
             Ok(json!({"note": path}))
         }
         Does::Template { template, title, folder } => {
-            let source = sight
-                .vault
-                .resolve(template, "")
-                .ok_or_else(|| Refused(format!("no template “{template}” in the vault")))?;
-            let source = host.read(&source.path)?;
+            let source =
+                host.find(template).ok_or_else(|| Refused(format!("no template “{template}” in the vault")))?;
+            let source = host.read(&source)?;
             let title = f.fill(title);
             let folder = f.fill(folder);
             f.title = &title;

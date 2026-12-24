@@ -646,17 +646,29 @@ fn rename(s: &mut Session, v: Rename) -> CmdResult {
     };
 
     let relink = plan_relink(s, &from, v.update_links);
-    let new_path = io::rename_file(&s.access, &from, &to)?;
-    crate::vault::moved(s, &from, &new_path);
-    crate::recovery::moved(s, &from, &new_path);
-    if s.tab.path.as_ref() == Some(&from)
-        && let Some(file_name) = new_path.file_name().and_then(|n| n.to_str())
+    relocate(s, &from, &to, relink)
+}
+
+/// Move the file (or the folder) at `from` to `to`, and all that follows it: its place in the
+/// index, its File Recovery history, the tabs that show it, and the links to it as `relink` plans
+/// ([`plan_relink`], asked for before anything moves).
+pub(crate) fn relocate(
+    s: &mut Session,
+    from: &std::path::Path,
+    to: &std::path::Path,
+    relink: Option<(crate::relink::Before, bool)>,
+) -> CmdResult {
+    let moved = io::rename_file(&s.access, from, to)?;
+    crate::vault::moved(s, from, &moved);
+    crate::recovery::moved(s, from, &moved);
+    if s.tab.path.as_deref() == Some(from)
+        && let Some(file_name) = moved.file_name().and_then(|n| n.to_str())
     {
         s.tab.doc.title = file_name.strip_suffix(".md").unwrap_or(file_name).to_string();
     }
-    follow_move(s, &from, &new_path);
-    let mut answer = json!({"from": from, "to": new_path});
-    finish_relink(s, &from, relink, &new_path, &mut answer);
+    follow_move(s, from, &moved);
+    let mut answer = json!({"from": from, "to": moved});
+    finish_relink(s, from, relink, &moved, &mut answer);
     Ok(answer)
 }
 
@@ -676,11 +688,7 @@ fn duplicate(s: &mut Session, v: Duplicate) -> CmdResult {
     let rel = io::vault_relative(&root, &dest).ok_or_else(|| CmdError::Params("not a file of the vault".into()))?;
     let copied = io::copy_file(&s.access, &source, &dest)?;
     s.files_version = s.files_version.wrapping_add(1);
-    if let Some(note) = crate::vault::note_path(s, &copied) {
-        let text = io::read_text(&s.access, &copied, pyrite_model::MAX_DOC_BYTES)?;
-        s.graph.index_note(&note, &text);
-        crate::disk::indexed(s, &note, &copied);
-    }
+    crate::vault::added(s, &copied);
     Ok(json!({"path": rel}))
 }
 
@@ -787,7 +795,7 @@ impl VaultPathText {
 }
 
 /// Where a vault's deleted file goes.
-enum Bin {
+pub(crate) enum Bin {
     /// A folder: the vault's `.trash`, or a temporary vault's in the user's cache folder.
     Folder(PathBuf),
     /// The system's trash, at this root.
@@ -798,7 +806,7 @@ enum Bin {
 
 /// Where `target` goes, by the setting (a temporary vault writes nothing in its folder: its
 /// "vault" trash is in the user's cache folder); `None` outside a vault.
-fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdError> {
+pub(crate) fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdError> {
     let Some(root) = s.vault_root.as_ref().filter(|root| io::vault_relative(root, target).is_some()) else {
         return Ok(None);
     };
@@ -828,7 +836,7 @@ fn bin(s: &Session, target: &Path, permanent: bool) -> Result<Option<Bin>, CmdEr
 }
 
 /// Delete one file or folder: to the trash the setting names, or for good.
-fn delete_one(s: &mut Session, target: &Path, permanent: bool) -> CmdResult {
+pub(crate) fn delete_one(s: &mut Session, target: &Path, permanent: bool) -> CmdResult {
     s.access.check_write(target)?;
     let place = bin(s, target, permanent)?;
     // The index forgets it while its path still resolves; a folder's notes are read again after.
@@ -1276,13 +1284,7 @@ fn vault_move_file(s: &mut Session, v: Move) -> CmdResult {
     }
 
     let relink = plan_relink(s, &from, v.update_links);
-    let moved = io::rename_file(&s.access, &from, &to)?;
-    crate::vault::moved(s, &from, &moved);
-    crate::recovery::moved(s, &from, &moved);
-    follow_move(s, &from, &moved);
-    let mut answer = json!({"from": from, "to": moved});
-    finish_relink(s, &from, relink, &moved, &mut answer);
-    Ok(answer)
+    relocate(s, &from, &to, relink)
 }
 
 fn update_moved_links(s: &mut Session, v: UpdateMoved) -> CmdResult {

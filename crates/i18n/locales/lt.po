@@ -6370,14 +6370,15 @@ msgstr "Tik skaitymas"
 msgid "Refuse"
 msgstr "Atsisakyti"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistentas klausia prieš kiekvieną pakeitimą (Shift+Tab: kita veiksena)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: kita veiksena"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistentas atlieka pakeitimus, kuriuos galite atkurti, o prieš kitus klausia (Shift+Tab: kita veiksena)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistentas klausia prieš kiekvieną pakeitimą"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistentas skaito jūsų pastabas ir nieko nekeičia (Shift+Tab: kita veiksena)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistentas skaito jūsų pastabas ir nieko nekeičia"
 
 msgid "created {notes}"
 msgstr "sukūrė {notes}"
@@ -6505,3 +6506,211 @@ msgstr "Piešiamas žemėlapis… {n} %"
 
 msgid "Ask the map…"
 msgstr "Klauskite žemėlapio…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Perkelia {note} į {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Ištrina {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Nuorodos į ją, kurios pasikeis kartu: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Nuoroda į ją faile {file} lieka kokia buvo: ten rašote tik jūs"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ji keliauja į saugyklos šiukšlinę"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ji keliauja į sistemos šiukšlinę"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Ji ištrinama visam laikui"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Pastabos su nuoroda į ją: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} perkelta į {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} ištrinta"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "perkėlė {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "ištrynė {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Perkelti pastabą"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Ištrinti pastabą"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Atkurti ištrintą pastabą"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Apibendrinti pokalbį"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Sukurti pastabą iš pokalbio"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Nurodyti, kiek telpa į modelį"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Modelio talpa"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tūkstančiai žetonų, kurie telpa į pokalbio modelį; viršijus 80 %, pokalbio pradžia jam apibendrinama. 0: kaip sako jo serveris"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Nuo praėjusio karto nėra ko apibendrinti"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Apibendrina, kas pasakyta…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} iš {room} žetonų, kurie telpa į modelį. Viršijus 80 %, pradžia jam apibendrinama; spustelėjus tai padaroma dabar"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} žetonų. Nežinoma, kiek telpa į modelį: Nustatymai › Asistentas. Spustelėjus pokalbis jam apibendrinamas"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Kas pasakyta anksčiau, apibendrinta modeliui"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Pakeistos pastabos: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Sapnuoti apie tai, kas pasikeitė"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Peržiūrėti siūlomus pakeitimus"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Nuspręsti dėl siūlomo pakeitimo"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Peržiūrėtini pasiūlymai: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nėra ko peržiūrėti"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Grįžti į pokalbį"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Priimti"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Atsisakyti ir pasakyti kodėl"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Kodėl? Kitas sapnas sužinos"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Pastabos nuo tada pasikeitė: to padaryti nebegalima"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Nuo paskutinio sapno niekas nepasikeitė"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Siūlo: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, priimta"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, atsisakyta"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Seka pastabos {note} nuorodas"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sekė nuorodas: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistentas pats redaguoja ir kuria pastabas, o prieš perkeldamas ar ištrindamas klausia"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Veiksena"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modelis"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Pirmiausia pasirinkite asistento modelį programoje Pyrite: Nustatymai › Asistentas"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Ši komanda skirta Pyrite langui: jūsų redaktorius turi savų"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Pirmiausia atverkite saugyklą programoje Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "pasiūlė pakeitimus: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nepakeitė {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Laukiama jūsų atsakymo…"

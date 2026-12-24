@@ -31,7 +31,7 @@ const OFFERS_SHOWN: usize = 12;
 /// The form's fields.
 const FIELD_WIDTH: f32 = 320.0;
 /// A row's height, at least, and the gap between its parts.
-const ROW: f32 = 26.0;
+pub(crate) const ROW: f32 = 26.0;
 const GAP: f32 = 8.0;
 const ICON: f32 = 14.0;
 

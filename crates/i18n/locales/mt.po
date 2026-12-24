@@ -6383,14 +6383,15 @@ msgstr "Qari biss"
 msgid "Refuse"
 msgstr "Irrifjuta"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "L-assistent jistaqsi qabel kull bidla (Shift+Tab: il-modalità li jmiss)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: il-modalità li jmiss"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "L-assistent jagħmel il-bidliet li tista' treġġa' lura, u jistaqsi qabel l-oħrajn (Shift+Tab: il-modalità li jmiss)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "L-assistent jistaqsi qabel kull bidla"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "L-assistent jaqra n-noti tiegħek u ma jibdel xejn (Shift+Tab: il-modalità li jmiss)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "L-assistent jaqra n-noti tiegħek u ma jibdel xejn"
 
 msgid "created {notes}"
 msgstr "ħoloq {notes}"
@@ -6518,3 +6519,211 @@ msgstr "Qed titpinġa l-mappa… {n}%"
 
 msgid "Ask the map…"
 msgstr "Staqsi lill-mappa…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Imexxi {note} lejn {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Iħassar {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Links lejha li se jsegwuha: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Il-link lejha f’{file} jibqa’ kif inhu: hemmhekk tikteb int biss"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Tmur fl-iskart tal-kaxxaforti"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Tmur fl-iskart tas-sistema"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Titħassar għal dejjem"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Noti b’link lejha: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} imxiet lejn {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} tħassret"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "mexxa {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "ħassar {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Mexxi nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Ħassar nota"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Reġġa’ lura nota mħassra"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Agħmel sommarju tal-konverżazzjoni"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Agħmel nota mill-konverżazzjoni"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Issettja kemm jesa’ l-mudell"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Kemm jesa’ l-mudell"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Eluf ta’ tokens li jesa’ l-mudell taċ-chat; wara 80% minnhom, il-bidu tal-konverżazzjoni jinġabar fil-qosor għalih. 0: kif jgħid is-server tiegħu"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "M’hemm xejn x’jinġabar fil-qosor mill-aħħar darba"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Qed jiġbor fil-qosor dak li ntqal…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} mill-{room} token li jesa’ l-mudell. Wara 80%, il-bidu jinġabar fil-qosor għalih; klikk tagħmel dan issa"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Mhux magħruf kemm jesa’ l-mudell: Settings › Assistent. Klikk tiġbor il-konverżazzjoni fil-qosor għalih"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Dak li ntqal qabel huwa miġbur fil-qosor għall-mudell"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Noti mibdula: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Oħlom dwar dak li nbidel"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Irrevedi l-bidliet proposti"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Iddeċiedi dwar bidla proposta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Proposti x’jiġu riveduti: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "M’hemm xejn x’jiġi rivedut"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Lura għall-konverżazzjoni"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Aċċetta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Irrifjuta, u għid għaliex"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Għaliex? Il-ħolma li jmiss tkun taf"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "In-noti nbidlu minn dakinhar: dan ma jistax isir aktar"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Xejn ma nbidel mill-aħħar ħolma"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Jipproponi: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, aċċettat"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, irrifjutat"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Isegwi l-links ta’ {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "segwa l-links ta’ {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "L-assistent jeditja u joħloq noti waħdu, u jistaqsi qabel ma jmexxi jew iħassar waħda"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modalità"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Mudell"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "L-ewwel agħżel il-mudell tal-assistent f’Pyrite: Settings › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Dan il-kmand huwa għat-tieqa ta’ Pyrite: l-editur tiegħek għandu tiegħu"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "L-ewwel iftaħ kaxxaforti f’Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "ippropona bidliet f’{notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "ma bidilx {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Qed nistennew ir-risposta tiegħek…"

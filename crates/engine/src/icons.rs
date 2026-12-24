@@ -247,6 +247,7 @@ pub const ICONS: &[(&str, &str)] = &[
     // A sheet with a folded corner.
     ("new", "M6 3h8l4 4v14H6z M14 3v4h4"),
     // A hooked arrow; Redo is its mirror image.
+    ("moon", "M20 14C18.6 18 14.6 20.6 10.4 20C6 19.4 3 15.4 3.5 11C3.9 7.5 6.5 4.6 10 4C8.4 8.4 11 15 20 14z"),
     ("undo", "M9 7L5 11l4 4 M5 11h9C17 11 19 13 19 15.5C19 18 17 20 14 20h-3"),
     ("redo", "M15 7l4 4-4 4 M19 11h-9C7 11 5 13 5 15.5C5 18 7 20 10 20h3"),
     // An arrow running round a circle, back to its start.
@@ -743,6 +744,11 @@ pub fn for_command(id: &str) -> &'static str {
         "chat.setMode" | "chat.questions" | "chat.answer" | "chat.commands" => "chat",
         "chat.putBack" => "undo",
         "chat.history" => "history",
+        "chat.compact" => "fold",
+        "chat.dream" => "moon",
+        "chat.review" | "chat.decide" => "task-list",
+        "chat.makeNote" => "file-export",
+        "chat.setContext" => "chat",
         "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints"

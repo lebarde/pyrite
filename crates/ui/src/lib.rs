@@ -846,6 +846,10 @@ impl App {
             }
             Shows::MapField => {}
             Shows::ChatField => self.chat_opened(),
+            Shows::Proposals => {
+                self.run("workspace.showChat", json!({}));
+                self.chat.show_proposals();
+            }
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {
                     let html = answer.get("html").and_then(Value::as_str).map(String::from);

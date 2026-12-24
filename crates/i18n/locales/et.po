@@ -6356,14 +6356,15 @@ msgstr "Ainult lugemine"
 msgid "Refuse"
 msgstr "Keeldu"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Abiline küsib enne iga muudatust (Shift+Tab: järgmine režiim)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: järgmine režiim"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Abiline teeb muudatused, mida saad taastada, ja küsib enne teisi (Shift+Tab: järgmine režiim)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Abiline küsib enne iga muudatust"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Abiline loeb su märkmeid ega muuda midagi (Shift+Tab: järgmine režiim)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Abiline loeb su märkmeid ega muuda midagi"
 
 msgid "created {notes}"
 msgstr "lõi {notes}"
@@ -6491,3 +6492,211 @@ msgstr "Kaardi joonistamine… {n}%"
 
 msgid "Ask the map…"
 msgstr "Küsi kaardilt…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Teisaldab {note} asukohta {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Kustutab {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Lingid sellele, mis tulevad kaasa: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Link sellele failis {file} jääb nii, nagu on: sinna kirjutate ainult teie"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "See läheb hoidla prügikasti"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "See läheb süsteemi prügikasti"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "See kustutatakse jäädavalt"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Märkmed, mis sellele viitavad: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} teisaldatud asukohta {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} kustutatud"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "teisaldas {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "kustutas {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Teisalda märge"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Kustuta märge"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Taasta kustutatud märge"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Tee vestlusest kokkuvõte"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Tee vestlusest märge"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Määra, kui palju mudel mahutab"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Mudeli maht"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mitu tuhat tokenit vestluse mudel mahutab; pärast 80% täitumist tehakse vestluse algusest talle kokkuvõte. 0: nagu ütleb tema server"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Pärast eelmist korda pole midagi kokku võtta"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Teeb öeldust kokkuvõtet…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} tokenit {room}-st, mille mudel mahutab. Pärast 80% tehakse algusest talle kokkuvõte; klõps teeb seda kohe"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenit. Mudeli maht pole teada: Sätted › Assistent. Klõps teeb vestlusest talle kokkuvõtte"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Varem öeldu on mudeli jaoks kokku võetud"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Muudetud märkmed: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Näe und sellest, mis muutus"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Vaata pakutud muudatused üle"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Otsusta pakutud muudatuse üle"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Ettepanekuid ülevaatamiseks: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Pole midagi üle vaadata"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Tagasi vestlusse"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Nõustu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Keeldu ja ütle miks"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Miks? Järgmine unenägu saab teada"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Märkmed on vahepeal muutunud: seda ei saa enam teha"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Pärast viimast unenägu pole midagi muutunud"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Pakub: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, vastu võetud"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, tagasi lükatud"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Järgib märkme {note} linke"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "järgis linke: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Abiline muudab ja loob märkmeid ise ning küsib enne märkme teisaldamist või kustutamist"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Režiim"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Mudel"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Valige kõigepealt Pyrite’is abilise mudel: Sätted › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "See käsk on Pyrite’i akna jaoks: teie redaktoril on omad"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Avage kõigepealt Pyrite’is hoidla"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "pakkus muudatusi: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "ei muutnud: {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Ootab sinu vastust…"

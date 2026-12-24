@@ -6370,14 +6370,15 @@ msgstr "Doar citire"
 msgid "Refuse"
 msgstr "Refuză"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistentul întreabă înaintea fiecărei modificări (Shift+Tab: modul următor)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: modul următor"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistentul face modificările pe care le poți restabili și întreabă înaintea celorlalte (Shift+Tab: modul următor)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistentul întreabă înaintea fiecărei modificări"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistentul îți citește notițele și nu schimbă nimic (Shift+Tab: modul următor)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistentul îți citește notițele și nu schimbă nimic"
 
 msgid "created {notes}"
 msgstr "a creat {notes}"
@@ -6505,3 +6506,211 @@ msgstr "Se desenează harta… {n}%"
 
 msgid "Ask the map…"
 msgstr "Întreabă harta…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Mută {note} în {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Șterge {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Legături către ea care o vor urma: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Legătura către ea din {file} rămâne cum este: acolo scrieți doar dumneavoastră"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Ajunge în coșul de gunoi al seifului"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Ajunge în coșul de gunoi al sistemului"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Este ștearsă definitiv"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notițe cu legătură către ea: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} mutată în {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} ștearsă"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "a mutat {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "a șters {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Mută o notiță"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Șterge o notiță"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Restabilește o notiță ștearsă"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Rezumă conversația"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Fă o notiță din conversație"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Setează cât încape în model"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Capacitatea modelului"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mii de tokenuri care încap în modelul chatului; după 80 %, începutul conversației îi este rezumat. 0: cum spune serverul lui"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Nimic de rezumat de data trecută"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Rezumă ce s-a spus…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} din cele {room} tokenuri care încap în model. După 80 %, începutul îi este rezumat; un clic o face acum"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenuri. Nu se știe câte încap în model: Setări › Asistent. Un clic îi rezumă conversația"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Ce s-a spus înainte este rezumat pentru model"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Notițe modificate: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Visează la ce s-a schimbat"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Revizuiește modificările propuse"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Decide asupra unei modificări propuse"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Propuneri de revizuit: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nimic de revizuit"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Înapoi la conversație"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Acceptă"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Refuză și spune de ce"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "De ce? Următorul vis va afla"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Notițele s-au schimbat între timp: acest lucru nu mai este posibil"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Nimic nu s-a schimbat de la ultimul vis"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Propune: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, acceptat"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, refuzat"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Urmează legăturile din {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "a urmat legăturile din {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistentul editează și creează notițe singur și întreabă înainte de a muta sau șterge una"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mod"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Alegeți mai întâi modelul asistentului în Pyrite: Setări › Asistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Această comandă este pentru fereastra Pyrite: editorul dumneavoastră le are pe ale lui"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Deschideți mai întâi un seif în Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "a propus modificări la {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nu a modificat {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Se așteaptă răspunsul tău…"

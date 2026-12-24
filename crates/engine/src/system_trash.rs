@@ -112,6 +112,34 @@ fn freedesktop(access: &FileAccess, trash: &Path, from: &Path, name: &str) -> Re
     Err(CmdError::Failed(format!("the trash has no free name for {name}")))
 }
 
+/// Move the file named `name` in the trash `trash` back to `to`, which must be where it was: a
+/// program can't bring anything else out of the user's trash (`only_what_was_there_comes_back`).
+/// Refused on macOS, whose trash doesn't say where a file was.
+pub fn take_back(access: &FileAccess, trash: &Path, name: &str, to: &Path) -> Result<(), CmdError> {
+    let info_file = trash.join("info").join(format!("{name}.trashinfo"));
+    let info = crate::io::read_text(access, &info_file, MAX_INFO)
+        .map_err(|_| CmdError::Failed(format!("the trash doesn't say where `{name}` was")))?;
+    let was = info.lines().find_map(|l| l.strip_prefix("Path="));
+    if was != Some(encode_path(&as_put(access, to)).as_str()) {
+        return Err(CmdError::Failed(format!("`{name}` in the trash wasn't at {}", to.display())));
+    }
+    if let Some(dir) = to.parent() {
+        crate::io::ensure_folder(access, dir)?;
+    }
+    crate::io::move_path(access, &trash.join("files").join(name), to)?;
+    let _ = fs::remove_file(&info_file);
+    Ok(())
+}
+
+/// `p` as [`put`] wrote it, links followed, whether its folder is still there or not.
+fn as_put(access: &FileAccess, p: &Path) -> PathBuf {
+    let there = p.ancestors().skip(1).find_map(|a| Some((a, access.check_write(a).ok()?)));
+    there.and_then(|(a, full)| Some(full.join(p.strip_prefix(a).ok()?))).unwrap_or_else(|| p.to_path_buf())
+}
+
+/// Bytes of a `.trashinfo`, at most.
+const MAX_INFO: usize = 64 * 1024;
+
 /// An absolute path as the specification writes it: percent-encoded, `/` kept.
 fn encode_path(p: &Path) -> String {
     let text = p.to_string_lossy();
@@ -149,6 +177,25 @@ mod tests {
         let confined = FileAccess::confined(Some(&vault), Some(&vault)).unwrap();
         assert!(put(&confined, &trash, &vault.join("c.md")).is_err());
         assert!(vault.join("c.md").exists());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn only_what_was_there_comes_back() {
+        let dir = std::env::temp_dir().join(format!("pyrite-trash-back-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let (folder, trash) = (dir.join("vault/Choir"), dir.join("Trash"));
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("a.md"), "x").unwrap();
+        let access = FileAccess::Unrestricted;
+        put(&access, &trash, &folder.join("a.md")).unwrap();
+        assert!(take_back(&access, &trash, "a.md", &dir.join("vault/b.md")).is_err(), "it was elsewhere");
+        assert!(take_back(&access, &trash, "b.md", &folder.join("a.md")).is_err(), "nothing of that name");
+        // Its folder went too.
+        std::fs::remove_dir(&folder).unwrap();
+        take_back(&access, &trash, "a.md", &folder.join("a.md")).unwrap();
+        assert_eq!(std::fs::read_to_string(folder.join("a.md")).unwrap(), "x");
+        assert!(!trash.join("info/a.md.trashinfo").exists());
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

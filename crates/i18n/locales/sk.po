@@ -6368,14 +6368,15 @@ msgstr "Len čítanie"
 msgid "Refuse"
 msgstr "Odmietnuť"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistent sa pýta pred každou zmenou (Shift+Tab: ďalší režim)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: ďalší režim"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistent robí zmeny, ktoré môžete vrátiť, a pred ostatnými sa pýta (Shift+Tab: ďalší režim)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistent sa pýta pred každou zmenou"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistent číta vaše poznámky a nič nemení (Shift+Tab: ďalší režim)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistent číta vaše poznámky a nič nemení"
 
 msgid "created {notes}"
 msgstr "vytvoril {notes}"
@@ -6503,3 +6504,211 @@ msgstr "Kreslí sa mapa… {n} %"
 
 msgid "Ask the map…"
 msgstr "Opýtajte sa mapy…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Presúva {note} do {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Odstraňuje {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Odkazy na ňu, ktoré sa upravia: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Odkaz na ňu v {file} zostáva, aký je: tam píšete len vy"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Pôjde do koša trezoru"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Pôjde do systémového koša"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Odstráni sa natrvalo"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Poznámky, ktoré na ňu odkazujú: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Presunuté: {note} do {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Odstránené: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "presunul {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "odstránil {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Presunúť poznámku"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Odstrániť poznámku"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Vrátiť odstránenú poznámku"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Zhrnúť konverzáciu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Vytvoriť z konverzácie poznámku"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Nastaviť kapacitu modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Kapacita modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tisíce tokenov, ktoré model četu pojme; po 80 % sa mu začiatok konverzácie zhrnie. 0: ako hovorí jeho server"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Od minula nie je čo zhrnúť"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Zhŕňa, čo bolo povedané…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} z {room} tokenov, ktoré model pojme. Po 80 % sa mu začiatok zhrnie; kliknutie to urobí hneď"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenov. Koľko model pojme, nie je známe: Nastavenia › Asistent. Kliknutie mu konverzáciu zhrnie"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Čo bolo povedané predtým, je pre model zhrnuté"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Zmenené poznámky: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Snívať o tom, čo sa zmenilo"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Prejsť navrhnuté zmeny"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Rozhodnúť o navrhnutej zmene"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Návrhy na posúdenie: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nie je čo posudzovať"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Späť ku konverzácii"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Prijať"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Odmietnuť a povedať prečo"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Prečo? Ďalší sen sa to dozvie"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Poznámky sa odvtedy zmenili: toto sa už nedá urobiť"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Od posledného sna sa nič nezmenilo"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Navrhuje: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, prijaté"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, odmietnuté"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Sleduje odkazy poznámky {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sledoval odkazy: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistent poznámky sám upravuje a vytvára a pred presunutím alebo odstránením sa opýta"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Režim"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Najprv zvoľte v Pyrite model asistenta: Nastavenia › Asistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Tento príkaz je pre okno Pyrite: váš editor má svoje vlastné"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Najprv otvorte v Pyrite trezor"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "navrhol zmeny v {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nezmenil {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Čaká sa na vašu odpoveď…"

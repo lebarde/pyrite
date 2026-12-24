@@ -6,6 +6,8 @@
 //! A **connector** is a server that runs models, at an address that speaks OpenAI's format, with
 //! a key if it wants one. A **model** is named with its connector: `Ollama/gemma4:12b`. The
 //! settings and the chat's menu both show [`Chat::connectors`] and [`Chat::models`].
+//!
+//! The conversations kept in a vault are in [`crate::conversations`].
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -132,6 +134,25 @@ pub struct Question {
     pub tool: String,
     /// The note it would change, if it names one.
     pub path: Option<String>,
+    /// What it would do, as its tool says it before it runs.
+    pub shown: serde_json::Value,
+}
+
+/// A change a dream proposed, which waits for the person's yes or no.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Proposal {
+    /// The dream's conversation, for `chat.decide`.
+    pub dream: String,
+    /// The call's, for `chat.decide`.
+    pub id: String,
+    /// What it would use.
+    pub tool: String,
+    /// What it would give it: the note's path, the passages…
+    pub parameters: serde_json::Value,
+    /// What it would do, as its tool says it.
+    pub shown: serde_json::Value,
+    /// Why it can't be done any more, if so.
+    pub outdated: Option<String>,
 }
 
 /// What the file holds.
@@ -144,6 +165,9 @@ struct Setup {
     default: Option<String>,
     /// The mode conversations are in: the person's last choice.
     mode: ChatMode,
+    /// How many tokens a model holds, where the person said: its server may not, or be wrong.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    contexts: BTreeMap<String, u64>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -169,6 +193,15 @@ pub enum Request {
     PutBack(String),
     /// Go on with this kept conversation ([`Session::conversations`]).
     Resume(String),
+    /// Sum the conversation up for the model, minding this above all.
+    SumUp(String),
+    /// Make a note of the conversation, of this name.
+    MakeNote(Option<String>),
+    /// Look back on what changed and propose changes, minding this above all.
+    Dream(String),
+    /// Accept or refuse a change proposed.
+    #[allow(missing_docs)] // As `chat.decide`'s parameters.
+    Decide { dream: String, id: String, accept: bool, why: Option<String> },
 }
 
 /// What the engine knows of the chat. The conversation itself is the window's (`pyrite_harness` holds it):
@@ -187,6 +220,12 @@ pub struct Chat {
     pub questions: Vec<Question>,
     /// The calls whose change may be put back now (the window says so).
     pub put_back: Vec<String>,
+    /// The changes proposed that wait for the person (the window says so), the last dream's first.
+    pub proposals: Vec<Proposal>,
+    /// Tokens the conversation takes, more or less (the window says so).
+    pub held: u64,
+    /// Tokens the model can hold, if anybody knows (the window says so).
+    pub room: Option<u64>,
     setup: Setup,
     keys: BTreeMap<String, Key>,
     /// The model chosen for this conversation, rather than the default one.
@@ -207,115 +246,6 @@ impl Session {
     /// What the window's assistant must do, oldest first; taken.
     pub fn take_chat_requests(&mut self) -> Vec<Request> {
         std::mem::take(&mut self.chat.requests)
-    }
-
-    /// Where the vault's conversations are kept: its settings folder's `assistant/` (none for a
-    /// temporary vault).
-    fn conversations_dir(&self) -> Option<PathBuf> {
-        self.settings_dir().map(|d| d.join(CONVERSATIONS))
-    }
-
-    /// The vault's kept conversations, the last begun first.
-    pub fn conversations(&self) -> Vec<Kept> {
-        let Some(dir) = self.conversations_dir() else { return Vec::new() };
-        let files = io::list_files(&self.access, &dir, MAX_CONVERSATIONS).unwrap_or_default();
-        let mut kept: Vec<Kept> = files
-            .iter()
-            .filter_map(|(name, _)| name.strip_suffix(".jsonl").filter(|id| right_id(id)))
-            .filter_map(|id| {
-                let text = io::read_text(&self.access, &dir.join(format!("{id}.jsonl")), MAX_CONVERSATION).ok()?;
-                let head: Head = serde_json::from_str(text.lines().next()?).ok()?;
-                Some(Kept { id: id.to_string(), title: head.title, began: head.began })
-            })
-            .collect();
-        kept.sort_by(|a, b| b.id.cmp(&a.id));
-        kept
-    }
-
-    /// A kept conversation's lines, after its head: what the window wrote, one each.
-    pub fn read_conversation(&self, id: &str) -> Result<Vec<String>, CmdError> {
-        let file = self.conversation_file(id)?;
-        let text = io::read_text(&self.access, &file, MAX_CONVERSATION)?;
-        Ok(text.lines().skip(1).map(String::from).collect())
-    }
-
-    /// Keep a conversation: its title (what the person first said) and its lines, each one
-    /// line of JSON. A conversation too long to keep is kept no further.
-    pub fn keep_conversation(&self, id: &str, title: &str, lines: &[String]) -> Result<(), CmdError> {
-        let file = self.conversation_file(id)?;
-        let began = id.replace('_', " ");
-        let head = serde_json::to_string(&Head { title: one_line(title), began })
-            .map_err(|e| CmdError::Failed(e.to_string()))?;
-        let mut text = head;
-        for line in lines {
-            if line.contains('\n') {
-                return Err(CmdError::Failed("a record of the conversation isn't one line".into()));
-            }
-            text.push('\n');
-            text.push_str(line);
-        }
-        if text.len() > MAX_CONVERSATION {
-            return Err(CmdError::Failed("the conversation is too long to keep".into()));
-        }
-        if let Some(dir) = file.parent() {
-            io::ensure_folder(&self.access, dir)?;
-        }
-        io::write_text(&self.access, &file, &text)?;
-        Ok(())
-    }
-
-    fn conversation_file(&self, id: &str) -> Result<PathBuf, CmdError> {
-        if !right_id(id) {
-            return Err(CmdError::Params(format!("`{id}` isn't a conversation's id")));
-        }
-        let dir = self.conversations_dir().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
-        Ok(dir.join(format!("{id}.jsonl")))
-    }
-}
-
-/// The folder of the conversations, in the vault's settings folder.
-pub const CONVERSATIONS: &str = "assistant";
-/// Conversations listed, at most.
-const MAX_CONVERSATIONS: usize = 1_000;
-/// Bytes of one conversation kept.
-const MAX_CONVERSATION: usize = 16 * 1024 * 1024;
-/// Characters of a conversation's title.
-const MAX_TITLE: usize = 120;
-
-/// A kept conversation, as the list shows it.
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
-pub struct Kept {
-    /// When it began, as its file is named: `2026-12-21_10-30-12`.
-    pub id: String,
-    /// What the person said first.
-    pub title: String,
-    /// When it began, for a person to read.
-    pub began: String,
-}
-
-/// A conversation file's first line.
-#[derive(Serialize, Deserialize)]
-struct Head {
-    title: String,
-    began: String,
-}
-
-/// A new conversation's id: when it begins, to the second.
-pub fn new_conversation_id() -> String {
-    let t = crate::clock::now();
-    format!("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}", t.year, t.month, t.day, t.hour, t.minute, t.second)
-}
-
-/// An id names a file of the folder and nothing else.
-fn right_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 40 && id.chars().all(|c| c.is_ascii_digit() || c == '-' || c == '_')
-}
-
-fn one_line(text: &str) -> String {
-    let line = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    match line.char_indices().nth(MAX_TITLE) {
-        Some((end, _)) => format!("{}…", line.get(..end).unwrap_or_default()),
-        None => line,
     }
 }
 
@@ -372,7 +302,13 @@ impl Chat {
 
     /// The model the chat talks with, and how to reach it.
     pub fn model(&self) -> Option<Model> {
-        let (connector, name) = split(self.current()?)?;
+        self.reach(self.current()?)
+    }
+
+    /// How to reach `model` (`connector/name`), if it is one of the chat's.
+    pub fn reach(&self, model: &str) -> Option<Model> {
+        let there = self.setup.models.iter().any(|m| m == model);
+        let (connector, name) = split(model).filter(|_| there)?;
         Some(Model { server: self.server(connector)?, name: name.to_string() })
     }
 
@@ -444,6 +380,26 @@ impl Chat {
         Ok(())
     }
 
+    /// How many tokens the model the chat talks with holds, if the person said.
+    pub fn context(&self) -> Option<u64> {
+        self.context_of(self.current()?)
+    }
+
+    /// The same, for `model` (`connector/name`).
+    pub fn context_of(&self, model: &str) -> Option<u64> {
+        self.setup.contexts.get(model).copied()
+    }
+
+    /// Say it; `None`: as its server says.
+    pub(crate) fn set_context(&mut self, model: &str, tokens: Option<u64>) -> Result<(), CmdError> {
+        let mut setup = self.setup.clone();
+        match tokens {
+            Some(tokens) => drop(setup.contexts.insert(model.to_string(), tokens)),
+            None => drop(setup.contexts.remove(model)),
+        }
+        self.save(setup, self.keys.clone())
+    }
+
     /// The mode conversations are in.
     pub fn mode(&self) -> ChatMode {
         self.setup.mode
@@ -466,6 +422,8 @@ impl Chat {
     /// missing or too many, but never sent to another server.
     fn save(&mut self, mut setup: Setup, keys: BTreeMap<String, Key>) -> Result<(), CmdError> {
         setup.default = setup.default.filter(|d| setup.models.contains(d));
+        let models = &setup.models;
+        setup.contexts.retain(|model, _| models.contains(model));
         if let Some(folder) = &self.folder {
             if keys != self.keys {
                 io::write_secret(&folder.join(KEYS), &keys)?;

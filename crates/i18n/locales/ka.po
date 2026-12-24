@@ -6357,14 +6357,15 @@ msgstr "მხოლოდ კითხვა"
 msgid "Refuse"
 msgstr "უარყოფა"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "ასისტენტი ეკითხება ყოველი ცვლილების წინ (Shift+Tab: შემდეგი რეჟიმი)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: შემდეგი რეჟიმი"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "ასისტენტი აკეთებს ცვლილებებს, რომელთა დაბრუნებაც შეგიძლიათ, და დანარჩენების წინ ეკითხება (Shift+Tab: შემდეგი რეჟიმი)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "ასისტენტი ეკითხება ყოველი ცვლილების წინ"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "ასისტენტი კითხულობს თქვენს ჩანაწერებს და არაფერს ცვლის (Shift+Tab: შემდეგი რეჟიმი)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "ასისტენტი კითხულობს თქვენს ჩანაწერებს და არაფერს ცვლის"
 
 msgid "created {notes}"
 msgstr "შექმნა {notes}"
@@ -6492,3 +6493,211 @@ msgstr "რუკის ხატვა… {n}%"
 
 msgid "Ask the map…"
 msgstr "ჰკითხეთ რუკას…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} გადააქვს {place}-ში"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "შლის {note}-ს"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "ბმულები მასზე, რომლებიც გაჰყვება: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "ბმული მასზე ფაილში {file} უცვლელი რჩება: იქ მხოლოდ თქვენ წერთ"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "გადადის საცავის ნაგვის ყუთში"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "გადადის სისტემის ნაგვის ყუთში"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "სამუდამოდ იშლება"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "ჩანაწერები, რომლებიც მასზე მიუთითებს: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} გადატანილია {place}-ში"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} წაიშალა"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "გადაიტანა {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "წაშალა {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "ჩანაწერის გადატანა"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "ჩანაწერის წაშლა"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "წაშლილი ჩანაწერის დაბრუნება"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "საუბრის შეჯამება"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "საუბრიდან ჩანაწერის შექმნა"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "მოდელის ტევადობის მითითება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "მოდელის ტევადობა"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "ათასობით ტოკენი, რომელიც ჩატის მოდელში ეტევა; მათი 80%-ის შემდეგ საუბრის დასაწყისი მისთვის ჯამდება. 0: როგორც მისი სერვერი ამბობს"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "ბოლო ჯერის შემდეგ შესაჯამებელი არაფერია"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "ნათქვამს აჯამებს…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} მოდელში ჩატეული {room} ტოკენიდან. 80%-ის შემდეგ დასაწყისი მისთვის ჯამდება; დაწკაპუნება ამას ახლავე აკეთებს"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} ტოკენი. უცნობია, რამდენი ეტევა მოდელში: პარამეტრები › ასისტენტი. დაწკაპუნება მისთვის საუბარს აჯამებს"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "ადრე ნათქვამი მოდელისთვის შეჯამებულია"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "შეცვლილი ჩანაწერები: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "სიზმარი შეცვლილზე"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "შემოთავაზებული ცვლილებების განხილვა"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "გადაწყვეტილება შემოთავაზებულ ცვლილებაზე"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "განსახილველი წინადადებები: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "განსახილველი არაფერია"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "საუბარში დაბრუნება"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "მიღება"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "უარყოფა და მიზეზის თქმა"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "რატომ? შემდეგი სიზმარი შეიტყობს"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "ჩანაწერები მას შემდეგ შეიცვალა: ეს უკვე შეუძლებელია"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "ბოლო სიზმრის შემდეგ არაფერი შეცვლილა"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "გვთავაზობს: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, მიღებულია"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, უარყოფილია"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "მიჰყვება {note}-ის ბმულებს"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "გაჰყვა {notes}-ის ბმულებს"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "ასისტენტი თავად ცვლის და ქმნის ჩანაწერებს და გეკითხებათ, სანამ რომელიმეს გადაიტანს ან წაშლის"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "რეჟიმი"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "მოდელი"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "ჯერ აირჩიეთ ასისტენტის მოდელი Pyrite-ში: პარამეტრები › ასისტენტი"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "ეს ბრძანება Pyrite-ის ფანჯრისთვისაა: თქვენს რედაქტორს თავისი აქვს"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "ჯერ გახსენით საცავი Pyrite-ში"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "შესთავაზა ცვლილებები: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "არ შეცვალა {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "თქვენს პასუხს ელოდება…"

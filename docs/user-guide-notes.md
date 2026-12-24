@@ -1,12 +1,21 @@
 # Notes for the user guide
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects)
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects; the assistant's long conversations, dreams and editors)
 
 Pyrite has no guide for the public yet. This page gathers what that guide must say when it is written (the owner's requests), section by section. Write it in the users' words, not the code's; then this page can go.
 
 ## Home and End
 
 - Home and End go to the ends of the row the caret is on, as it shows on screen, not of the whole paragraph (owner's request, 2026-12-10). On a heading, a list item, a to-do or a quote, Home first goes to where the text starts, past the `#`, the bullet or the box; pressed again, to the very start of the line.
+
+## The assistant: long conversations, dreams, editors
+
+- The number beside the model's name says how full it is of the conversation. Past 80 %, its beginning is summed up for the model; `/compact`, and what to keep, does it now. Everything stays readable in the chat.
+- Ollama often runs a model with less room than the model could have, and cuts the beginning of what it is sent without saying so. Pyrite notices, after an answer or two that may have missed the beginning. Better: start Ollama with `OLLAMA_CONTEXT_LENGTH`, and write the same number in Settings › Assistant, *What the model holds*.
+- `/dream` proposes changes and makes none: they wait in *Proposals to review*. Refusing with a reason (« no new notes ») is how the next dream learns. What `/dream` reads (the notes edited and the conversations since the last one) goes to the model's server, as anything asked in the chat.
+- `/dream`, `/review`, `/compact` and `/export` are Pyrite's: a vault's own command of one of these names is hidden, and the list says so; rename it.
+- In Zed: `{ "agent_servers": { "Pyrite": { "type": "custom", "command": "pyrite-cli", "args": ["acp", "--vault", "/path/to/Notes"] } } }`. The model and its key are those set in Pyrite. The assistant sees the vault, not the project's files, but for what is attached to the message.
+- A note deleted by the assistant goes where Settings › Files and links › Deleted files says; when that is « permanently », there is no *Put back*, and its question says so.
 
 ## The assistant's instructions and commands
 

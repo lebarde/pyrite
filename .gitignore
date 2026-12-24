@@ -21,3 +21,6 @@ bugs/
 /result
 .trash
 .pyrite
+
+# `conformance/` is a workspace of its own, with its own build folder.
+/conformance/target

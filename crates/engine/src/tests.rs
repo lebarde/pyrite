@@ -710,7 +710,7 @@ fn command_traits_are_flags_matching_their_areas() {
             "file.share",
         ];
         // The notes' commands by path that write (`cmd::notes`).
-        let writes_a_note = ["note.edit", "note.create"].contains(&id);
+        let writes_a_note = ["note.edit", "note.create", "note.move", "note.delete", "note.restore"].contains(&id);
         let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id) || writes_a_note;
         assert_eq!(spec.touches_files, files, "{id}");
         assert_eq!(spec.moves_caret, id.starts_with("caret.") || id.starts_with("select."), "{id}");

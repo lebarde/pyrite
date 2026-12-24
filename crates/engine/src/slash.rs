@@ -36,12 +36,16 @@ const MAX_COMMANDS: usize = 200;
 const MAX_NAME: usize = 40;
 
 /// The names Pyrite keeps for itself: the command each one runs, and the parameter what follows
-/// the name goes in.
-pub const BUILT_IN: [(&str, &str, Option<&str>); 5] = [
+/// the name goes in. The first ones show when nothing more than the `/` is typed.
+pub const BUILT_IN: [(&str, &str, Option<&str>); 9] = [
+    ("new", "chat.new", None),
     ("model", "chat.setModel", Some("model")),
     ("mode", "chat.setMode", Some("mode")),
-    ("new", "chat.new", None),
     ("history", "chat.history", None),
+    ("compact", "chat.compact", Some("focus")),
+    ("export", "chat.makeNote", Some("name")),
+    ("dream", "chat.dream", Some("focus")),
+    ("review", "chat.review", None),
     ("stop", "chat.stop", None),
 ];
 
@@ -341,8 +345,8 @@ mod tests {
             std::fs::create_dir_all(dir.join(folder)).unwrap();
         }
         let front = "---\ndescription: Weekly review\nargument-hint: week\n---\n\nReview week $1.\n\nThen stop.\n";
-        std::fs::write(dir.join(".pyrite/commands/review.md"), front).unwrap();
-        std::fs::write(dir.join(".claude/commands/review.md"), "Claude's").unwrap();
+        std::fs::write(dir.join(".pyrite/commands/week.md"), front).unwrap();
+        std::fs::write(dir.join(".claude/commands/week.md"), "Claude's").unwrap();
         std::fs::write(dir.join(".claude/commands/fix.md"), "# Fix it\nAll of it.").unwrap();
         std::fs::write(dir.join("AGENTS.md"), "/fix Mine.\n\n/stop Mine too.").unwrap();
         let mut s = Session::new(Document::new());
@@ -351,8 +355,8 @@ mod tests {
         let commands = s.instructions().commands;
         let of = |name: &str| commands.iter().find(|c| c.name == name).unwrap();
         assert_eq!((of("fix").prompt.as_str(), of("fix").from.as_str()), ("Mine.", AGENTS));
-        assert_eq!(of("review").description, "Weekly review");
-        assert_eq!(s.typed_in_chat("/review 51"), Typed::Say("Review week 51.\n\nThen stop.".into()));
+        assert_eq!(of("week").description, "Weekly review");
+        assert_eq!(s.typed_in_chat("/week 51"), Typed::Say("Review week 51.\n\nThen stop.".into()));
         assert_eq!(s.typed_in_chat("/stop"), Typed::Run("chat.stop", json!({})));
         assert_eq!(s.typed_in_chat("/mode auto"), Typed::Run("chat.setMode", json!({"mode": "auto"})));
         for text in ["say /fix", "/nobody", "/etc/fstab", "/"] {
@@ -360,7 +364,7 @@ mod tests {
         }
         let names = |typed: &str| s.slash_commands(typed).into_iter().map(|o| o.name).collect::<Vec<_>>();
         assert_eq!(names("st"), ["stop", "history"], "the start of a name first");
-        assert_eq!(names("weekly"), ["review"], "by what is said of it");
+        assert_eq!(names("weekly"), ["week"], "by what is said of it");
         let hidden = s.slash_commands("stop");
         assert_eq!(hidden.first().and_then(|o| o.hides.as_deref()), Some(AGENTS));
         let _ = std::fs::remove_dir_all(&dir);

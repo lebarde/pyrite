@@ -14,6 +14,8 @@ const MAX_MESSAGE: usize = 100_000;
 const MAX_NAME: usize = 1_000;
 /// Characters of a connector's name.
 const MAX_CONNECTOR: usize = 60;
+/// Thousands of tokens a model may be said to hold.
+const MAX_THOUSANDS: usize = 10_000;
 /// The settings' ids of the connectors and the models.
 pub const CONNECTORS: &str = "connectors";
 /// The models', beside [`CONNECTORS`].
@@ -110,6 +112,30 @@ params! {
     }
 }
 
+params! {
+    pub struct SumUp {
+        /// what the summary must keep above all
+        focus: Option<String>,
+    }
+}
+
+params! {
+    pub struct MakeNote {
+        /// the note's name; absent: what the person said first
+        name: Option<String>,
+    }
+}
+
+params! {
+    pub struct SetContext {
+        /// thousands of tokens it holds; 0: as its server says
+        thousands: usize,
+        /// one of the chat's models; absent: the one the chat talks with
+        model: Option<String>,
+    }
+}
+
+#[allow(clippy::too_many_lines, reason = "a list: one entry per command")]
 pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("chat.send", "Send a Message", "Agents", send)
@@ -135,7 +161,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .when(available)
             .keeps_document(),
         CommandSpec::new("chat.questions", "The Assistant's Questions", "Agents", questions)
-            .note("the changes the assistant waits to make, oldest first, and the calls whose change may be put back")
+            .note("the changes the assistant waits to make, oldest first, each with what it would do (`shown`), and the calls whose change may be put back; `busy`: it is answering, or waits for an answer; `held`: tokens the conversation takes, of the `room` the model has, when it is known")
             .when(available)
             .not_in_palette()
             .keeps_document(),
@@ -156,6 +182,22 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .example(r#"{"id": "2026-12-21_10-30-12"}"#)
             .when(has_vault_and_assistant)
             .shows(Shows::Picks("id", List::Conversations))
+            .keeps_document(),
+        CommandSpec::new("chat.compact", "Sum Up the Conversation", "Agents", sum_up)
+            .note("for the model, which is told the summary from then on instead of what was said before; the conversation stays whole for the person. Pyrite does it by itself when the model is nearly full (`held` and `room`, `chat.questions`)")
+            .example(r#"{"focus": "the dates we agreed on"}"#)
+            .when(can_sum_up)
+            .keeps_document(),
+        CommandSpec::new("chat.makeNote", "Make a Note of the Conversation", "Agents", make_note)
+            .note("in the folder for new notes, opened in a new tab: what was said, and the notes it changed; not what the model thought, nor what its tools read")
+            .example(r#"{"name": "The spring concert"}"#)
+            .when(has_conversation)
+            .keeps_document(),
+        CommandSpec::new("chat.setContext", "Set How Much the Model Holds", "Agents", set_context)
+            .note("in thousands of tokens: past four fifths of it, the beginning of a conversation is summed up. Kept for the user")
+            .example(r#"{"thousands": 32}"#)
+            .when(available)
+            .not_in_palette()
             .keeps_document(),
         CommandSpec::new("chat.setModel", "Set the Chat's Model", "Agents", set_model)
             .note("the conversation goes on with it; the next one begins with the default model. Without `model`, answers the models to choose from")
@@ -199,6 +241,15 @@ pub(crate) fn available(s: &Session) -> Option<&'static str> {
     (!s.chat.available).then_some("this window has no assistant")
 }
 
+/// The model the chat talks with is free to sum up what was said.
+fn can_sum_up(s: &Session) -> Option<&'static str> {
+    can_send(s).or(has_conversation(s))
+}
+
+fn has_conversation(s: &Session) -> Option<&'static str> {
+    available(s).or((!s.chat.begun).then_some("nothing was said yet"))
+}
+
 fn asking(s: &Session) -> Option<&'static str> {
     available(s).or(s.chat.questions.is_empty().then_some("the assistant asks nothing"))
 }
@@ -214,7 +265,8 @@ fn set_mode(s: &mut Session, v: SetMode) -> CmdResult {
 }
 
 fn questions(s: &mut Session, _: NoParams) -> CmdResult {
-    Ok(json!({"mode": s.chat.mode().as_str(), "questions": s.chat.questions, "putBack": s.chat.put_back}))
+    Ok(json!({"busy": s.chat.busy, "mode": s.chat.mode().as_str(), "questions": s.chat.questions,
+        "putBack": s.chat.put_back, "held": s.chat.held, "room": s.chat.room}))
 }
 
 fn answer(s: &mut Session, v: AnswerQuestion) -> CmdResult {
@@ -257,7 +309,7 @@ fn answering(s: &Session) -> Option<&'static str> {
     available(s).or((!s.chat.busy).then_some("the assistant isn't answering"))
 }
 
-fn can_send(s: &Session) -> Option<&'static str> {
+pub(super) fn can_send(s: &Session) -> Option<&'static str> {
     available(s)
         .or(s.vault_root.is_none().then_some("open a vault first"))
         .or(s.chat.model().is_none().then_some("choose a model first"))
@@ -293,6 +345,33 @@ fn new_conversation(s: &mut Session, _: NoParams) -> CmdResult {
     s.chat.requests.push(Request::New);
     s.chat.begin_again();
     Ok(json!({"new": true}))
+}
+
+fn sum_up(s: &mut Session, v: SumUp) -> CmdResult {
+    let focus = v.focus.unwrap_or_default();
+    if focus.chars().count() > MAX_MESSAGE {
+        return Err(CmdError::Params(format!("`focus` has at most {MAX_MESSAGE} characters")));
+    }
+    s.chat.requests.push(Request::SumUp(focus));
+    Ok(json!({"summingUp": true}))
+}
+
+fn make_note(s: &mut Session, v: MakeNote) -> CmdResult {
+    let name = v.name.map(|n| n.trim().to_string()).filter(|n| !n.is_empty());
+    s.chat.requests.push(Request::MakeNote(name));
+    Ok(json!({"making": true}))
+}
+
+fn set_context(s: &mut Session, v: SetContext) -> CmdResult {
+    let current = || s.chat.models().into_iter().find(|m| m.current).map(|m| m.model);
+    let model = v.model.or_else(current).ok_or_else(|| CmdError::Disabled("choose a model first".into()))?;
+    known(s, &model)?;
+    if v.thousands > MAX_THOUSANDS {
+        return Err(CmdError::Params(format!("`thousands` is at most {MAX_THOUSANDS}")));
+    }
+    let tokens = u64::try_from(v.thousands).ok().filter(|n| *n > 0).map(|n| n.saturating_mul(1_000));
+    s.chat.set_context(&model, tokens)?;
+    Ok(json!({"model": model, "tokens": tokens}))
 }
 
 /// `text` is something to write on one line.
@@ -446,6 +525,28 @@ mod tests {
         assert_eq!((model.server.address.as_str(), model.name.as_str()), ("http://127.0.0.1:11434/v1", "m"));
     }
 
+    /// What a model holds is the model's, kept with it, and goes with it.
+    #[test]
+    fn a_models_room_is_kept_with_it() {
+        let mut s = session();
+        assert!(s.run("chat.setContext", &json!({"thousands": 32})).is_err(), "no model");
+        s.run("chat.setConnector", &json!({"name": "Home", "address": "http://127.0.0.1:1/v1"})).unwrap();
+        s.run("chat.addModel", &json!({"model": "Home/a"})).unwrap();
+        s.run("chat.setContext", &json!({"thousands": 32})).unwrap();
+        assert_eq!(s.chat.context(), Some(32_000));
+        s.run("chat.addModel", &json!({"model": "Home/b"})).unwrap();
+        s.run("chat.setModel", &json!({"model": "Home/b"})).unwrap();
+        assert_eq!(s.chat.context(), None);
+        assert!(s.run("chat.setContext", &json!({"thousands": 1_000_000})).is_err());
+        s.run("chat.removeModel", &json!({"model": "Home/a"})).unwrap();
+        s.run("chat.addModel", &json!({"model": "Home/a"})).unwrap();
+        s.run("chat.setModel", &json!({"model": "Home/a"})).unwrap();
+        assert_eq!(s.chat.context(), None, "another of the same name says nothing of it");
+        s.run("chat.setContext", &json!({"thousands": 8})).unwrap();
+        s.run("chat.setContext", &json!({"thousands": 0})).unwrap();
+        assert_eq!(s.chat.context(), None);
+    }
+
     #[test]
     fn what_is_wrong_changes_nothing() {
         let mut s = session();
@@ -496,7 +597,8 @@ mod tests {
         assert_eq!(mode(&mut s, json!({})), "plan");
         assert_eq!(mode(&mut s, json!({"mode": "ask"})), "ask");
         assert!(s.run("chat.answer", &json!({"answer": "allow"})).is_err(), "nothing asked");
-        s.chat.questions = vec![crate::chat::Question { id: "c1".into(), tool: "edit_note".into(), path: None }];
+        s.chat.questions =
+            vec![crate::chat::Question { id: "c1".into(), tool: "edit_note".into(), path: None, shown: Value::Null }];
         assert!(s.run("chat.answer", &json!({"answer": "allow", "id": "c2"})).is_err());
         assert_eq!(s.run("chat.answer", &json!({"answer": "refuse"})).unwrap()["id"], "c1");
         assert!(s.chat.questions.is_empty());

@@ -6366,14 +6366,15 @@ msgstr "Μόνο ανάγνωση"
 msgid "Refuse"
 msgstr "Άρνηση"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Ο βοηθός ρωτά πριν από κάθε αλλαγή (Shift+Tab: η επόμενη λειτουργία)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: η επόμενη λειτουργία"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Ο βοηθός κάνει τις αλλαγές που μπορείτε να επαναφέρετε και ρωτά πριν από τις άλλες (Shift+Tab: η επόμενη λειτουργία)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Ο βοηθός ρωτά πριν από κάθε αλλαγή"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν αλλάζει τίποτα (Shift+Tab: η επόμενη λειτουργία)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Ο βοηθός διαβάζει τις σημειώσεις σας και δεν αλλάζει τίποτα"
 
 msgid "created {notes}"
 msgstr "δημιούργησε {notes}"
@@ -6501,3 +6502,211 @@ msgstr "Σχεδίαση του χάρτη… {n}%"
 
 msgid "Ask the map…"
 msgstr "Ρωτήστε τον χάρτη…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Μετακινεί {note} στο {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Διαγράφει {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Σύνδεσμοι προς αυτήν που θα ακολουθήσουν: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Ο σύνδεσμος προς αυτήν στο {file} μένει ως έχει: εκεί γράφετε μόνο εσείς"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Πηγαίνει στον κάδο του θησαυροφυλακίου"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Πηγαίνει στον κάδο του συστήματος"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Διαγράφεται οριστικά"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Σημειώσεις με σύνδεσμο προς αυτήν: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Μετακινήθηκε: {note} στο {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Διαγράφηκε: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "μετακίνησε {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "διέγραψε {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Μετακίνηση σημείωσης"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Διαγραφή σημείωσης"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Επαναφορά διαγραμμένης σημείωσης"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Σύνοψη της συνομιλίας"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Σημείωση από τη συνομιλία"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Ορισμός χωρητικότητας του μοντέλου"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Χωρητικότητα του μοντέλου"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Χιλιάδες tokens που χωράει το μοντέλο της συνομιλίας· μετά το 80 % η αρχή της συνομιλίας συνοψίζεται γι’ αυτό. 0: όπως λέει ο διακομιστής του"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Τίποτα για σύνοψη από την τελευταία φορά"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Συνοψίζει όσα ειπώθηκαν…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} από τα {room} tokens που χωράει το μοντέλο. Μετά το 80 % η αρχή συνοψίζεται γι’ αυτό· ένα κλικ το κάνει τώρα"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokens. Δεν είναι γνωστό πόσα χωράει το μοντέλο: Ρυθμίσεις › Βοηθός. Ένα κλικ συνοψίζει τη συνομιλία γι’ αυτό"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Όσα ειπώθηκαν πριν έχουν συνοψιστεί για το μοντέλο"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Σημειώσεις που άλλαξαν: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Όνειρο για ό,τι άλλαξε"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Έλεγχος των προτεινόμενων αλλαγών"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Απόφαση για προτεινόμενη αλλαγή"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Προτάσεις προς έλεγχο: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Τίποτα προς έλεγχο"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Πίσω στη συνομιλία"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Αποδοχή"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Άρνηση, με αιτιολογία"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Γιατί; Θα το μάθει το επόμενο όνειρο"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Οι σημειώσεις άλλαξαν στο μεταξύ: αυτό δεν γίνεται πια"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Τίποτα δεν άλλαξε από το τελευταίο όνειρο"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Προτείνει: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, έγινε δεκτό"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, απορρίφθηκε"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Ακολουθεί τους συνδέσμους της {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "ακολούθησε τους συνδέσμους: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Ο βοηθός επεξεργάζεται και δημιουργεί σημειώσεις μόνος του και ρωτά πριν μετακινήσει ή διαγράψει μία"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Λειτουργία"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Μοντέλο"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Επιλέξτε πρώτα το μοντέλο του βοηθού στο Pyrite: Ρυθμίσεις › Βοηθός"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Αυτή η εντολή είναι για το παράθυρο του Pyrite: ο επεξεργαστής σας έχει τις δικές του"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Ανοίξτε πρώτα ένα θησαυροφυλάκιο στο Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "πρότεινε αλλαγές στο {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "δεν άλλαξε το {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Αναμονή για την απάντησή σας…"

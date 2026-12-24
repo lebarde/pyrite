@@ -166,6 +166,13 @@ pub const NODES: &[NodeDef] = &[
         "in the chat, what a turn cost, after its answer: the model, the time, the tokens read and written, their speed; in full when hovered",
     ),
     node(
+        "span",
+        &["chat-full", "is-high"],
+        &["hover"],
+        &["sidebar"],
+        "in the chat, beside the model's name, how full of the conversation it is; is-high once its beginning is about to be summed up; hover",
+    ),
+    node(
         "div",
         &["chat-change"],
         &[],

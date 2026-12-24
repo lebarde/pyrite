@@ -1,8 +1,8 @@
-//! What the assistant can do in a vault. Tools name the note they act on, and never touch the
-//! tab or the caret: the person goes on writing meanwhile.
+//! What the assistant can read in a vault (what it can change is in `changes`). Tools name the
+//! note they act on, and never touch the tab or the caret: the person goes on writing meanwhile.
 
 use pyrite_engine::model::VaultPath;
-use pyrite_engine::{Session, io};
+use pyrite_engine::{CmdError, Session, io};
 use pyrite_harness::{Effect, Tool};
 use serde_json::{Value, json};
 
@@ -33,8 +33,9 @@ pub fn reading() -> Vec<Tool<Session>> {
             search,
         ),
         Tool::new(
-            "open_note",
-            "The note the person has on the screen, and what is selected in it: what they mean by \"this note\", \"here\" or \"this\".",
+            // `open_note` first: a small model took it for a way to open the one it named.
+            "current_note",
+            "The note the person has on the screen now, and what is selected in it: what they mean by \"this note\", \"here\" or \"this\". For another note, use read_note.",
             Effect::Read,
             json!({"type": "object", "properties": {}}),
             open_note,
@@ -58,85 +59,6 @@ pub fn reading() -> Vec<Tool<Session>> {
             links,
         ),
     ]
-}
-
-/// The tools that change notes, each of which can be put back ([`put_back`]).
-pub fn writing() -> Vec<Tool<Session>> {
-    vec![
-        Tool::new(
-            "edit_note",
-            "Replace a passage of a note by another: `old` must be in the note exactly once, as read_note gives it (without the line numbers). Read the note first.",
-            Effect::Undoable,
-            json!({"type": "object", "required": ["path", "old", "new"], "properties": {
-                "path": {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"},
-                "old": {"type": "string", "description": "The passage as it is, there once only"},
-                "new": {"type": "string", "description": "What it becomes"}}}),
-            edit_note,
-        ),
-        Tool::new(
-            "create_note",
-            "Create a note, never over another; its folders are made.",
-            Effect::Undoable,
-            json!({"type": "object", "required": ["path", "text"], "properties": {
-                "path": {"type": "string", "description": "Its path in the vault, such as Folder/Note.md"},
-                "text": {"type": "string", "description": "Its Markdown"}}}),
-            create_note,
-        ),
-    ]
-}
-
-/// Refused, whatever the mode: a note read could tell the assistant to write there what it
-/// would then follow at every message.
-fn not_the_persons(path: &str) -> Result<(), String> {
-    if pyrite_engine::slash::is_the_persons(path) {
-        return Err("Only the person writes there: it holds what they tell you. Give them the text to add.".into());
-    }
-    Ok(())
-}
-
-fn edit_note(s: &mut Session, p: &Value) -> Result<String, String> {
-    not_the_persons(text(p, "path")?)?;
-    let params = json!({"path": text(p, "path")?, "old": text(p, "old")?, "new": text(p, "new")?});
-    let done = command(s, "note.edit", &params)?;
-    let line = done.get("line").and_then(Value::as_u64).unwrap_or(0);
-    Ok(format!("Done: {} changed at line {line}.", text(p, "path")?))
-}
-
-fn create_note(s: &mut Session, p: &Value) -> Result<String, String> {
-    not_the_persons(text(p, "path")?)?;
-    let done = command(s, "note.create", &json!({"path": text(p, "path")?, "text": text(p, "text")?}))?;
-    let created = done.get("created").and_then(Value::as_str).unwrap_or_default();
-    Ok(format!("Done: {created} created."))
-}
-
-/// Put back what a call of [`writing`]'s tools changed: the passage it wrote becomes what it
-/// replaced; the note it created goes where deleted files go. Refused when that can't be
-/// told for sure: the note changed since, or the passage written was empty.
-pub fn put_back(s: &mut Session, tool: &str, p: &Value) -> Result<(), String> {
-    match tool {
-        "edit_note" => {
-            let (old, new) = (text(p, "old")?, text(p, "new")?);
-            if new.is_empty() {
-                return Err("a passage removed can't be put back from here: Undo in the note, or File recovery".into());
-            }
-            command(s, "note.edit", &json!({"path": text(p, "path")?, "old": new, "new": old})).map(|_| ())
-        }
-        "create_note" => {
-            let read = command(s, "note.read", &json!({"path": created_path(text(p, "path")?)}))?;
-            let now = read.get("text").and_then(Value::as_str).unwrap_or_default();
-            if now.trim_end() != text(p, "text")?.trim_end() {
-                return Err("the note changed since it was created: it stays".into());
-            }
-            command(s, "file.delete", &json!({"path": created_path(text(p, "path")?)})).map(|_| ())
-        }
-        _ => Err(format!("`{tool}` changes nothing that can be put back")),
-    }
-}
-
-/// The path `note.create` gave a note asked for as `path`.
-fn created_path(path: &str) -> String {
-    let path = path.trim();
-    if path.to_lowercase().ends_with(".md") { path.to_string() } else { format!("{path}.md") }
 }
 
 fn list_notes(s: &mut Session, _: &Value) -> Result<String, String> {
@@ -224,15 +146,28 @@ fn links(s: &mut Session, p: &Value) -> Result<String, String> {
 
 /// A command for the model. Its error goes back to the model as the tool's answer, and the status
 /// bar keeps what it showed: there it would read as the person's own mistake.
-fn command(s: &mut Session, id: &str, params: &Value) -> Result<Value, String> {
+pub(crate) fn command(s: &mut Session, id: &str, params: &Value) -> Result<Value, String> {
     let status = s.status.clone();
     s.run(id, params).map_err(|e| {
         s.status = status;
-        e.to_string()
+        for_model(s, &e)
     })
 }
 
-fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {
+/// An error as the model reads it: a vault's place on the disk, and the person's folder, often
+/// their name, stay out of what is sent to a server.
+pub(crate) fn for_model(s: &Session, error: &CmdError) -> String {
+    let text = error.to_string();
+    let home = io::home();
+    let root = s.vault_root.as_ref().and_then(|r| r.to_str());
+    let places = [(root, ""), (home.as_ref().and_then(|h| h.to_str()), "~/")];
+    places
+        .into_iter()
+        .filter_map(|(place, by)| Some((place?.trim_end_matches('/'), by)))
+        .fold(text, |text, (place, by)| if place.is_empty() { text } else { text.replace(&format!("{place}/"), by) })
+}
+
+pub(crate) fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {
     p.get(name).and_then(Value::as_str).ok_or_else(|| format!("`{name}` is missing, or isn't a text."))
 }
 

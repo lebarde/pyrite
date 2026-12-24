@@ -6360,14 +6360,15 @@ msgstr "Vetëm lexim"
 msgid "Refuse"
 msgstr "Refuzo"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistenti pyet para çdo ndryshimi (Shift+Tab: modaliteti tjetër)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: modaliteti tjetër"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistenti bën ndryshimet që mund t'i rikthesh dhe pyet para të tjerave (Shift+Tab: modaliteti tjetër)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistenti pyet para çdo ndryshimi"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistenti lexon shënimet e tua dhe nuk ndryshon asgjë (Shift+Tab: modaliteti tjetër)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistenti lexon shënimet e tua dhe nuk ndryshon asgjë"
 
 msgid "created {notes}"
 msgstr "krijoi {notes}"
@@ -6495,3 +6496,211 @@ msgstr "Po vizatohet harta… {n}%"
 
 msgid "Ask the map…"
 msgstr "Pyet hartën…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Zhvendos {note} te {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Fshin {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Lidhje drejt tij që do ta ndjekin: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Lidhja drejt tij te {file} mbetet siç është: aty shkruani vetëm ju"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Shkon te koshi i kasafortës"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Shkon te koshi i sistemit"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Fshihet përgjithmonë"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Shënime që lidhen me të: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} u zhvendos te {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} u fshi"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "zhvendosi {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "fshiu {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Zhvendos një shënim"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Fshi një shënim"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Rikthe një shënim të fshirë"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Përmblidh bisedën"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Bëj një shënim nga biseda"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Cakto sa nxë modeli"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Sa nxë modeli"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mijëra tokenë që nxë modeli i bisedës; pas 80 % të tyre, fillimi i bisedës i përmblidhet. 0: siç thotë serveri i tij"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Asgjë për të përmbledhur që nga hera e fundit"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Po përmbledh çfarë u tha…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} nga {room} tokenë që nxë modeli. Pas 80 %, fillimi i përmblidhet; një klikim e bën tani"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenë. Nuk dihet sa nxë modeli: Rregullime › Asistent. Një klikim ia përmbledh bisedën"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Çfarë u tha më parë është përmbledhur për modelin"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Shënime të ndryshuara: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Ëndërro për atë që ndryshoi"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Shqyrto ndryshimet e propozuara"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Vendos për një ndryshim të propozuar"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Propozime për shqyrtim: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Asgjë për të shqyrtuar"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Kthehu te biseda"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Prano"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Refuzo dhe thuaj pse"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Pse? Ëndrra tjetër do ta dijë"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Shënimet kanë ndryshuar që atëherë: kjo nuk bëhet më"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Asgjë nuk ka ndryshuar që nga ëndrra e fundit"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Propozon: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, u pranua"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, u refuzua"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Ndjek lidhjet e {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "ndoqi lidhjet e {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistenti redakton dhe krijon vetë shënime, dhe pyet para se të zhvendosë ose të fshijë një"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modaliteti"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modeli"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Zgjidhni së pari modelin e asistentit në Pyrite: Rregullime › Asistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Kjo komandë është për dritaren e Pyrite: redaktori juaj ka të vetat"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Hapni së pari një kasafortë në Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "propozoi ndryshime te {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nuk ndryshoi {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Në pritje të përgjigjes suaj…"

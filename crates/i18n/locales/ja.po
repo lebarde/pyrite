@@ -6336,14 +6336,15 @@ msgstr "読み取りのみ"
 msgid "Refuse"
 msgstr "拒否"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "アシスタントは変更のたびに確認します（Shift+Tab：次のモード）"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab：次のモード"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "アシスタントは元に戻せる変更をそのまま行い、ほかは確認します（Shift+Tab：次のモード）"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "アシスタントは変更のたびに確認します"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "アシスタントはノートを読むだけで何も変更しません（Shift+Tab：次のモード）"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "アシスタントはノートを読むだけで何も変更しません"
 
 msgid "created {notes}"
 msgstr "{notes} を作成"
@@ -6471,3 +6472,211 @@ msgstr "地図を描画中… {n}%"
 
 msgid "Ask the map…"
 msgstr "地図に尋ねる…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} を {place} へ移動"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} を削除"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "追従するリンクの数：{n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file} 内のリンクはそのまま残ります。そこに書けるのはあなただけです"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "保管庫のゴミ箱に移動します"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "システムのゴミ箱に移動します"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "完全に削除されます"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "このノートにリンクしているノート：{notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} を {place} へ移動しました"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} を削除しました"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} を移動"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} を削除"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "ノートを移動"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "ノートを削除"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "削除したノートを元に戻す"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "会話を要約"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "会話からノートを作成"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "モデルの容量を設定"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "モデルの容量"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "チャットのモデルに収まるトークン数（千単位）。80% を超えると、会話の最初の部分がモデル向けに要約されます。0：サーバーの報告どおり"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "前回から要約するものはありません"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "これまでの内容を要約中…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "モデルに収まる {room} トークンのうち {held}。80% を超えると最初の部分が要約されます。クリックで今すぐ要約します"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} トークン。モデルの容量は不明です：設定 › アシスタント。クリックすると会話をモデル向けに要約します"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "これまでの内容はモデル向けに要約されています"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "変更したノート：{notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "変更点について夢を見る"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "提案された変更を確認"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "提案された変更を決定"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "確認待ちの提案：{n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "確認するものはありません"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "会話に戻る"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "承認"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "理由を伝えて拒否"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "なぜですか？次の夢に伝えられます"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "その後ノートが変更されたため、もう実行できません"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "前回の夢から変更はありません"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "提案：{change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}、承認済み"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}、拒否済み"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "{note} のリンクをたどる"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "{notes} のリンクをたどった"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "アシスタントは自分でノートを編集・作成し、移動や削除の前に確認します"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "モード"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "モデル"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "まず Pyrite でアシスタントのモデルを選んでください：設定 › アシスタント"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "このコマンドは Pyrite のウィンドウ用です。お使いのエディターには独自のものがあります"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "まず Pyrite で保管庫を開いてください"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "{notes} への変更を提案"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "{notes} は未変更"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "あなたの回答を待機中…"

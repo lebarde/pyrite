@@ -6402,14 +6402,15 @@ msgstr "Darllen yn unig"
 msgid "Refuse"
 msgstr "Gwrthod"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Mae'r cynorthwyydd yn gofyn cyn pob newid (Shift+Tab: y modd nesaf)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: y modd nesaf"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Mae'r cynorthwyydd yn gwneud y newidiadau y gallwch eu hadfer, ac yn gofyn cyn y lleill (Shift+Tab: y modd nesaf)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Mae'r cynorthwyydd yn gofyn cyn pob newid"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Mae'r cynorthwyydd yn darllen eich nodiadau ac yn newid dim (Shift+Tab: y modd nesaf)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Mae'r cynorthwyydd yn darllen eich nodiadau ac yn newid dim"
 
 msgid "created {notes}"
 msgstr "wedi creu {notes}"
@@ -6537,3 +6538,211 @@ msgstr "Yn llunio’r map… {n}%"
 
 msgid "Ask the map…"
 msgstr "Holwch y map…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Yn symud {note} i {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Yn dileu {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Dolenni iddo a fydd yn dilyn: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Mae’r ddolen iddo yn {file} yn aros fel y mae: dim ond chi sy’n ysgrifennu yno"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Mae’n mynd i fin sbwriel y coffr"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Mae’n mynd i fin sbwriel y system"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Mae’n cael ei ddileu am byth"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Nodiadau sy’n dolennu iddo: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Symudwyd {note} i {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Dilëwyd {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "wedi symud {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "wedi dileu {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Symud nodyn"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Dileu nodyn"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Adfer nodyn a ddilëwyd"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Crynhoi’r sgwrs"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Gwneud nodyn o’r sgwrs"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Gosod faint mae’r model yn ei ddal"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Faint mae’r model yn ei ddal"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Miloedd o docynnau mae model y sgwrs yn eu dal; ar ôl 80% ohonynt, crynhoir dechrau’r sgwrs iddo. 0: fel y dywed ei weinydd"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Dim byd i’w grynhoi ers y tro diwethaf"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Yn crynhoi’r hyn a ddywedwyd…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} o’r {room} tocyn mae’r model yn eu dal. Ar ôl 80%, crynhoir y dechrau iddo; mae clic yn ei wneud nawr"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tocyn. Ni wyddys faint mae’r model yn ei ddal: Gosodiadau › Cynorthwyydd. Mae clic yn crynhoi’r sgwrs iddo"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Mae’r hyn a ddywedwyd o’r blaen wedi’i grynhoi i’r model"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Nodiadau a newidiwyd: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Breuddwydio am yr hyn a newidiodd"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Adolygu’r newidiadau a gynigiwyd"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Penderfynu ar newid a gynigiwyd"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Cynigion i’w hadolygu: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Dim byd i’w adolygu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Yn ôl i’r sgwrs"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Derbyn"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Gwrthod, a dweud pam"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Pam? Caiff y freuddwyd nesaf wybod"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Newidiodd y nodiadau ers hynny: ni ellir gwneud hyn bellach"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ni newidiodd dim ers y freuddwyd ddiwethaf"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Yn cynnig: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, derbyniwyd"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, gwrthodwyd"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Yn dilyn dolenni {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "wedi dilyn dolenni {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Mae’r cynorthwyydd yn golygu ac yn creu nodiadau ei hun, ac yn gofyn cyn symud neu ddileu un"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modd"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Dewiswch fodel y cynorthwyydd yn Pyrite yn gyntaf: Gosodiadau › Cynorthwyydd"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Ar gyfer ffenestr Pyrite y mae’r gorchymyn hwn: mae gan eich golygydd ei rai ei hun"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Agorwch goffr yn Pyrite yn gyntaf"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "wedi cynnig newidiadau i {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "heb newid {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Yn aros am eich ateb…"

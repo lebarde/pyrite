@@ -6355,14 +6355,15 @@ msgstr "Bare lesing"
 msgid "Refuse"
 msgstr "Avslå"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Assistenten spør før hver endring (Shift+Tab: neste modus)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: neste modus"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Assistenten gjør endringene du kan sette tilbake, og spør før de andre (Shift+Tab: neste modus)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Assistenten spør før hver endring"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Assistenten leser notatene dine og endrer ingenting (Shift+Tab: neste modus)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Assistenten leser notatene dine og endrer ingenting"
 
 msgid "created {notes}"
 msgstr "opprettet {notes}"
@@ -6490,3 +6491,211 @@ msgstr "Tegner kartet… {n} %"
 
 msgid "Ask the map…"
 msgstr "Spør kartet…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Flytter {note} til {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Sletter {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Lenker til den som følger med: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Lenken til den i {file} blir som den er: der skriver bare du"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Den går i hvelvets papirkurv"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Den går i systemets papirkurv"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Den slettes for godt"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Notater som lenker til den: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} flyttet til {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} slettet"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "flyttet {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "slettet {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Flytt et notat"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Slett et notat"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Sett tilbake et slettet notat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Oppsummer samtalen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Lag et notat av samtalen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Angi hvor mye modellen rommer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Hva modellen rommer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tusener av tokener som chattens modell rommer; etter 80 % av dem oppsummeres begynnelsen av samtalen for den. 0: som tjeneren sier"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ingenting å oppsummere siden sist"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Oppsummerer det som er sagt…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} av de {room} tokenene modellen rommer. Etter 80 % oppsummeres begynnelsen for den; et klikk gjør det nå"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokener. Hvor mye modellen rommer, er ikke kjent: Innstillinger › Assistent. Et klikk oppsummerer samtalen for den"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Det som ble sagt før, er oppsummert for modellen"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Endrede notater: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Drøm om det som er endret"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Gå gjennom foreslåtte endringer"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Avgjør en foreslått endring"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Forslag til gjennomgang: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Ingenting å gå gjennom"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Tilbake til samtalen"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Godta"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Avslå, og si hvorfor"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Hvorfor? Neste drøm får vite det"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Notatene er endret siden: dette kan ikke gjøres lenger"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ingenting er endret siden forrige drøm"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Foreslår: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, godtatt"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, avslått"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Følger lenkene i {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "fulgte lenkene i {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Assistenten redigerer og oppretter notater selv, og spør før den flytter eller sletter et"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Modus"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modell"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Velg først assistentens modell i Pyrite: Innstillinger › Assistent"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Denne kommandoen er for Pyrite-vinduet: editoren din har sine egne"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Åpne først et hvelv i Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "foreslo endringer i {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "endret ikke {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Venter på svaret ditt…"

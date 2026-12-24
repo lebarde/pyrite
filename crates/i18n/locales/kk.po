@@ -6358,14 +6358,15 @@ msgstr "Тек оқу"
 msgid "Refuse"
 msgstr "Бас тарту"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Көмекші әр өзгеріс алдында сұрайды (Shift+Tab: келесі режим)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: келесі режим"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Көмекші қайтаруға болатын өзгерістерді жасайды, қалғандарының алдында сұрайды (Shift+Tab: келесі режим)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Көмекші әр өзгеріс алдында сұрайды"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Көмекші жазбаларыңызды оқиды және ештеңе өзгертпейді (Shift+Tab: келесі режим)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Көмекші жазбаларыңызды оқиды және ештеңе өзгертпейді"
 
 msgid "created {notes}"
 msgstr "{notes} жасады"
@@ -6493,3 +6494,211 @@ msgstr "Карта сызылуда… {n}%"
 
 msgid "Ask the map…"
 msgstr "Картадан сұраңыз…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "{note} жазбасын {place} орнына жылжытады"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "{note} жазбасын жояды"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Онымен бірге жаңаратын сілтемелер: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "{file} ішіндегі сілтеме сол күйі қалады: онда тек сіз жазасыз"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Қойманың қоқыс жәшігіне түседі"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Жүйенің қоқыс жәшігіне түседі"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Біржола жойылады"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Оған сілтейтін жазбалар: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} {place} орнына жылжытылды"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} жойылды"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "{notes} жылжытты"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "{notes} жойды"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Жазбаны жылжыту"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Жазбаны жою"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Жойылған жазбаны қайтару"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Әңгімені түйіндеу"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Әңгімеден жазба жасау"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Модельдің сыйымдылығын белгілеу"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Модельдің сыйымдылығы"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Чат моделіне сыятын токендер, мыңмен; олардың 80%-ынан кейін әңгіменің басы ол үшін түйінделеді. 0: сервері айтқандай"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Соңғы реттен бері түйіндейтін ештеңе жоқ"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Айтылғанды түйіндеуде…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "Модельге сыятын {room} токеннің {held}. 80%-дан кейін басы ол үшін түйінделеді; басу мұны қазір жасайды"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} токен. Модельге қанша сыятыны белгісіз: Баптаулар › Көмекші. Басу әңгімені ол үшін түйіндейді"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Бұрын айтылғандар модель үшін түйінделген"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Өзгертілген жазбалар: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Өзгергені туралы түс көру"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Ұсынылған өзгерістерді қарау"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Ұсынылған өзгеріс туралы шешім қабылдау"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Қаралатын ұсыныстар: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Қарайтын ештеңе жоқ"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Әңгімеге оралу"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Қабылдау"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Бас тарту және себебін айту"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Неге? Келесі түс біледі"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Жазбалар содан бері өзгерді: мұны енді жасау мүмкін емес"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Соңғы түстен бері ештеңе өзгерген жоқ"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Ұсынады: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, қабылданды"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, бас тартылды"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "{note} сілтемелерімен жүреді"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "{notes} сілтемелерімен жүрді"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Көмекші жазбаларды өзі өңдейді және жасайды, ал жылжытудан немесе жоюдан бұрын сұрайды"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Режим"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Модель"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Алдымен Pyrite ішінде көмекшінің моделін таңдаңыз: Баптаулар › Көмекші"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Бұл команда Pyrite терезесіне арналған: редакторыңыздың өз командалары бар"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Алдымен Pyrite ішінде қойма ашыңыз"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "{notes} үшін өзгерістер ұсынды"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "{notes} өзгертілмеді"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Жауабыңыз күтілуде…"

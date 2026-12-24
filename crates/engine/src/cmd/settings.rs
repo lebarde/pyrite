@@ -336,6 +336,7 @@ pub fn describe(s: &Session) -> Value {
         sections.push(json!({"id": "assistant", "label": "Assistant", "settings": [
             {"id": crate::cmd::chat::CONNECTORS, "label": "Connectors", "doc": "The servers that run the models. The assistant reads your notes: what it reads goes to the server of the model it talks with", "kind": "connectors", "connectors": s.chat.connectors(), "command": "chat.setConnector"},
             {"id": crate::cmd::chat::MODELS, "label": "Models", "doc": "Those the chat's menu offers. A conversation begins with the default one", "kind": "models", "models": s.chat.models(), "connectors": s.chat.connectors(), "command": "chat.setModel"},
+            {"id": "context", "label": "What the model holds", "doc": "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says", "kind": "number", "value": s.chat.context().unwrap_or(0) / 1_000, "min": 0, "max": 1_000, "command": "chat.setContext", "param": "thousands"},
         ]}));
     }
     // The attachments' folder, under the choice that needs one: a subfolder's name, or a folder.

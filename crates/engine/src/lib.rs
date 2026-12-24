@@ -65,6 +65,7 @@ pub mod chat;
 pub mod clock;
 pub mod cmd;
 pub mod completions;
+pub mod conversations;
 pub mod cursors;
 pub mod desktop;
 pub mod dictionaries;

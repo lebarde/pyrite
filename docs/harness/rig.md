@@ -1,6 +1,6 @@
 # Rig
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (adopted; behind an interface of ours)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-24 · **Change:** minor (a model asked not to think)
 
 [Rig](https://github.com/0xPlaygrounds/rig) 0.47.2 (MIT) runs the assistant's loop: ask the model, hear the tools it wants, give their results back. **Adopted by the owner on 2026-12-11**, on one condition: a single crate knows it, `pyrite-harness-rig` ([how](README.md#what-is-built)).
 
@@ -29,4 +29,5 @@ The version is exact (`=0.47.2`). Upgrade when there is something to gain: chang
 - **A model's hidden reasoning isn't kept** in the records. A hosted model that wants it back would lose it when a conversation is resumed; no conversation is yet.
 - **A panic in Rig** becomes a failure of the model, in the chat; the rest of Pyrite goes on.
 - **Rust 1.97.1** or later for the apps (the rest of Pyrite says 1.88).
+- **Not thinking** is asked with `reasoning_effort: "none"` (a dream, a summary, a model that only thinks); a request refused with it is sent again without.
 - **The web** has no engine: Rig compiles there, but the network remains to be written.

@@ -6348,14 +6348,15 @@ msgstr "Hanya baca"
 msgid "Refuse"
 msgstr "Tolak"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asisten bertanya sebelum setiap perubahan (Shift+Tab: mode berikutnya)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: mode berikutnya"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asisten membuat perubahan yang bisa Anda kembalikan, dan bertanya sebelum yang lain (Shift+Tab: mode berikutnya)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asisten bertanya sebelum setiap perubahan"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asisten membaca catatan Anda dan tidak mengubah apa pun (Shift+Tab: mode berikutnya)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asisten membaca catatan Anda dan tidak mengubah apa pun"
 
 msgid "created {notes}"
 msgstr "membuat {notes}"
@@ -6483,3 +6484,211 @@ msgstr "Menggambar peta… {n}%"
 
 msgid "Ask the map…"
 msgstr "Tanyakan pada peta…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Memindahkan {note} ke {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Menghapus {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Tautan ke catatan ini yang akan mengikuti: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Tautan di {file} tetap seperti adanya: hanya Anda yang menulis di sana"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Masuk ke tempat sampah brankas"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Masuk ke tempat sampah sistem"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Dihapus selamanya"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Catatan yang menautkannya: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} dipindahkan ke {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} dihapus"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "memindahkan {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "menghapus {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Pindahkan catatan"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Hapus catatan"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Kembalikan catatan yang dihapus"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Ringkas percakapan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Buat catatan dari percakapan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Atur kapasitas model"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Kapasitas model"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Ribuan token yang muat di model obrolan; lewat 80%-nya, awal percakapan diringkas untuknya. 0: sesuai kata servernya"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Tidak ada yang perlu diringkas sejak terakhir kali"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Meringkas yang telah dikatakan…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} dari {room} token yang muat di model. Lewat 80%, awalnya diringkas untuknya; klik melakukannya sekarang"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Kapasitas model tidak diketahui: Pengaturan › Asisten. Klik meringkas percakapan untuknya"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Yang dikatakan sebelumnya telah diringkas untuk model"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Catatan yang diubah: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Bermimpi tentang yang berubah"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Tinjau perubahan yang diusulkan"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Putuskan perubahan yang diusulkan"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Usulan untuk ditinjau: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Tidak ada yang perlu ditinjau"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Kembali ke percakapan"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Terima"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Tolak, dan katakan alasannya"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Mengapa? Mimpi berikutnya akan diberi tahu"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Catatan telah berubah sejak itu: ini tidak bisa dilakukan lagi"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Tidak ada yang berubah sejak mimpi terakhir"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Mengusulkan: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, diterima"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, ditolak"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Mengikuti tautan {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "mengikuti tautan {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asisten mengedit dan membuat catatan sendiri, dan bertanya sebelum memindahkan atau menghapusnya"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Mode"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Model"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Pilih dahulu model asisten di Pyrite: Pengaturan › Asisten"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Perintah ini untuk jendela Pyrite: editor Anda punya perintahnya sendiri"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Buka dahulu sebuah brankas di Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "mengusulkan perubahan pada {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "tidak mengubah {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Menunggu jawaban Anda…"

@@ -11,7 +11,7 @@ fn call(id: &str, tool: &str, parameters: Value) -> Record {
 }
 
 fn returned(id: &str, outcome: Outcome) -> Record {
-    Record::Returned(Returned { id: id.into(), outcome })
+    Record::Returned(Returned::new(id, outcome))
 }
 
 fn fold(fold: Fold, open: bool, failed: bool) -> Kind {
@@ -110,12 +110,18 @@ fn the_steps_are_summed_up() {
         call("z", "weather", json!({})),
     ];
     assert_eq!(
-        summary(records.iter()),
+        summary(records.iter(), &records),
         "Searched 2 times, read 2 notes, thought, read the open note, listed the notes, called weather, maps"
     );
-    assert_eq!(summary(records.iter().take(2)), "Searched for “concert”, read Spring");
+    assert_eq!(summary(records.iter().take(2), &records), "Searched for “concert”, read Spring");
     let long = call("s", "search", json!({"query": "word ".repeat(20)}));
-    assert_eq!(summary([long].iter()), format!("Searched for “{}…”", "word ".repeat(8).trim_end()));
+    assert_eq!(summary([long].iter(), &[]), format!("Searched for “{}…”", "word ".repeat(8).trim_end()));
+
+    // The person is asked: nothing is deleted yet.
+    let mut asked = vec![call("d", "delete_note", json!({"path": "Dune.md"}))];
+    assert_eq!(summary(asked.iter(), &asked), "Proposed changes to Dune");
+    asked.push(returned("d", Outcome::Done(String::new())));
+    assert_eq!(summary(asked.iter(), &asked), "Deleted Dune");
 }
 
 /// What a tool gave back reads as fits it, never as raw JSON.
@@ -166,6 +172,7 @@ fn what_a_turn_cost_is_said_on_a_line_and_in_full() {
         written: Some(312),
         waited: Duration::from_millis(8000),
         wrote: Duration::from_millis(6200),
+        held: None,
     };
     let (line, more) = said_of_spent(&spent);
     assert_eq!(line, "gemma4:12b · 14 s · 5820 → 312 tokens · 50 tokens/s");

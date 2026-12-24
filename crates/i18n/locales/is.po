@@ -6360,14 +6360,15 @@ msgstr "Aðeins lestur"
 msgid "Refuse"
 msgstr "Hafna"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Aðstoðarmaðurinn spyr fyrir hverja breytingu (Shift+Tab: næsti hamur)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: næsti hamur"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Aðstoðarmaðurinn gerir breytingarnar sem þú getur sett til baka og spyr fyrir hinar (Shift+Tab: næsti hamur)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Aðstoðarmaðurinn spyr fyrir hverja breytingu"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Aðstoðarmaðurinn les minnispunktana þína og breytir engu (Shift+Tab: næsti hamur)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Aðstoðarmaðurinn les minnispunktana þína og breytir engu"
 
 msgid "created {notes}"
 msgstr "bjó til {notes}"
@@ -6495,3 +6496,211 @@ msgstr "Teikna kortið… {n}%"
 
 msgid "Ask the map…"
 msgstr "Spyrðu kortið…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Færir {note} í {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Eyðir {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Tenglar í hana sem fylgja með: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Tengillinn í hana í {file} helst óbreyttur: þar skrifar þú ein(n)"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Hún fer í ruslafötu hvelfingarinnar"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Hún fer í ruslafötu kerfisins"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Henni er eytt endanlega"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Minnispunktar sem tengja í hana: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} færð í {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} eytt"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "færði {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "eyddi {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Færa minnispunkt"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Eyða minnispunkti"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Setja eyddan minnispunkt til baka"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Taka samtalið saman"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Gera minnispunkt úr samtalinu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Stilla hve mikið líkanið rúmar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Það sem líkanið rúmar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Þúsundir tóka sem líkan spjallsins rúmar; eftir 80% þeirra er upphaf samtals tekið saman fyrir það. 0: eins og þjónn þess segir"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ekkert að taka saman síðan síðast"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Tekur saman það sem var sagt…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} af þeim {room} tókum sem líkanið rúmar. Eftir 80% er upphafið tekið saman fyrir það; smellur gerir það núna"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tókar. Ekki er vitað hve mikið líkanið rúmar: Stillingar › Aðstoðarmaður. Smellur tekur samtalið saman fyrir það"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Það sem var sagt áður er tekið saman fyrir líkanið"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Breyttir minnispunktar: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Dreyma um það sem breyttist"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Fara yfir tillögur að breytingum"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Ákveða um tillögu að breytingu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Tillögur til yfirferðar: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Ekkert til yfirferðar"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Aftur í samtalið"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Samþykkja"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Hafna og segja hvers vegna"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Hvers vegna? Næsti draumur fær að vita það"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Minnispunktarnir hafa breyst síðan: þetta er ekki hægt lengur"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Ekkert hefur breyst síðan í síðasta draumi"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Leggur til: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, samþykkt"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, hafnað"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Fylgir tenglum í {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "fylgdi tenglum í {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Aðstoðarmaðurinn breytir og býr til minnispunkta sjálfur og spyr áður en hann færir eða eyðir þeim"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Hamur"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Líkan"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Veldu fyrst líkan aðstoðarmannsins í Pyrite: Stillingar › Aðstoðarmaður"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Þessi skipun er fyrir glugga Pyrite: ritillinn þinn á sínar eigin"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Opnaðu fyrst hvelfingu í Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "lagði til breytingar á {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "breytti ekki {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Bíður eftir svari þínu…"

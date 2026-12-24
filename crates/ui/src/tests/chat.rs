@@ -22,7 +22,9 @@ pub(super) fn window(name: &str, replies: Vec<Reply>) -> (std::path::PathBuf, Ha
 /// The same, the vault in the folder `dir`.
 pub(super) fn window_on(dir: &std::path::Path, replies: Vec<Reply>) -> Harness<'static, App> {
     std::fs::create_dir_all(dir.join("Choir")).unwrap();
-    std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
+    if !dir.join("Choir/Spring.md").exists() {
+        std::fs::write(dir.join("Choir/Spring.md"), "The concert is in May.").unwrap();
+    }
     let mut s = Session::new(Document::new());
     s.access = pyrite_engine::FileAccess::Unrestricted;
     s.run("vault.open", &json!({"path": dir})).unwrap();
@@ -456,10 +458,7 @@ fn a_change_is_asked_made_put_back_and_kept() {
     let edit = calls("edit_note", json!({"path": "Choir/Spring.md", "old": "May", "new": "June"}));
     let (dir, mut h) = window("change", vec![edit, says("Changed.")]);
     let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
-    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text("Move the concert to June");
-    settle(&mut h);
-    h.key_press(Key::Enter);
-    settle(&mut h);
+    say_and_settle(&mut h, "Move the concert to June");
     assert_eq!(h.state().session.chat.questions.len(), 1, "{:?}", h.state().chat.records());
     assert!(h.query_by_label("- May").is_some() && h.query_by_label("+ June").is_some(), "the change shows");
     assert_eq!(note(), "The concert is in May.");
@@ -483,6 +482,158 @@ fn a_change_is_asked_made_put_back_and_kept() {
     assert!(matches!(h.state().chat.records().last(), Some(Record::PutBack(_))), "it comes back whole");
     h.run_steps(30);
     h.run();
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A note deleted is asked with where it goes and what links to it, and without « always »;
+/// put back, it is where it was.
+#[test]
+fn a_note_deleted_is_asked_each_time_and_put_back() {
+    let delete = calls("delete_note", json!({"path": "Choir/Spring.md"}));
+    let (dir, mut h) = window("delete", vec![delete, says("Deleted.")]);
+    std::fs::write(dir.join("A note with a long name that links to it.md"), "[[Spring]]").unwrap();
+    h.state_mut().run("vault.refresh", json!({}));
+    h.state_mut().run("chat.setMode", json!({"mode": "auto"}));
+    say_and_settle(&mut h, "Delete the note about spring");
+    for label in ["Allow? Deletes Spring", "It goes to the vault's trash", "Allow", "Refuse"] {
+        assert!(h.query_by_label(label).is_some(), "{label}");
+    }
+    assert!(h.query_by_label_contains("Notes that link to it: A note with").is_some());
+    assert!(h.query_by_label_contains("Waiting for the model").is_none(), "it waits for the person");
+    assert!(h.query_by_label("Always in this conversation").is_none());
+    labelled(&mut h, "Allow");
+    assert!(!dir.join("Choir/Spring.md").exists());
+    labelled(&mut h, "Put back");
+    assert_eq!(std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap(), "The concert is in May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+fn say_and_settle(h: &mut Harness<'static, App>, text: &str) {
+    // A click elsewhere took the keyboard.
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().focus();
+    settle(h);
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text(text);
+    settle(h);
+    h.key_press(Key::Enter);
+    settle(h);
+}
+
+/// How full the model is shows beside its name; `/compact` sums the conversation up for it, which a
+/// line says and unfolds; `/export` makes a note of the whole, in a tab of its own.
+#[test]
+fn a_conversation_is_summed_up_and_made_a_note() {
+    let (dir, mut h) = window("long", vec![says("In May."), says("They asked when.")]);
+    assert!(h.query_by_label("1 k").is_none(), "nothing said, nothing to say");
+    h.state_mut().run("chat.setContext", json!({"thousands": 10}));
+    say(&mut h, "When is the concert?");
+    let held = h.state().session.chat.held;
+    assert_eq!(h.state().session.chat.room, Some(10_000));
+    let shown = format!("{}%", held / 100);
+    assert!(h.query_by_label(&shown).is_some(), "{shown}");
+    // The next answer of the script is the first one again: each conversation has its own.
+    say_and_settle(&mut h, "/compact the dates");
+    let summary = |r: &Record| matches!(r, Record::Compacted { .. });
+    assert!(h.state().chat.records().iter().any(summary), "{:?}", h.state().chat.records());
+    assert!(h.query_by_label("Summed up for the model").is_some());
+    let lines = h.state().chat.lines().len();
+    labelled(&mut h, "Summed up for the model");
+    assert_eq!(h.state().chat.lines().len(), lines + 1, "what the model is told");
+    say_and_settle(&mut h, "/compact");
+    assert_eq!(h.state().chat.records().iter().filter(|r| summary(r)).count(), 1, "nothing was said since");
+
+    say_and_settle(&mut h, "/export The concert");
+    let s = &h.state().session;
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("The concert.md")), "{:?}", s.status);
+    assert_eq!(s.tab.doc.plain_text(), "> When is the concert?\n\nIn May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A dream proposes and changes nothing; the chat says how many wait, and the list has the change,
+/// why, and the answers. Refused with a reason, accepted, and after a restart: the vault has what
+/// was accepted, and put back from its conversation.
+#[test]
+fn what_a_dream_proposes_is_reviewed_in_the_chat() {
+    let edit = json!({"path": "Choir/Spring.md", "old": "May", "new": "June", "why": "You said June"});
+    let create = json!({"path": "Choir/June", "text": "A new note", "why": "A place for it"});
+    let replies = vec![calls("edit_note", edit).and_calls("create_note", create), says("Two changes.")];
+    let (dir, mut h) = window("dream", replies.clone());
+    let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
+    h.state_mut().run("chat.setMode", json!({"mode": "auto"}));
+    say_and_settle(&mut h, "/dream");
+    assert_eq!(h.state().session.chat.proposals.len(), 2, "{:?}", h.state().chat.records());
+    assert_eq!(note(), "The concert is in May.");
+    assert!(h.query_by_label("Proposes: Edits Spring").is_some());
+
+    // Another day.
+    drop(h);
+    let mut h = window_on(&dir, Vec::new());
+    labelled(&mut h, "Proposals to review: 2");
+    for label in ["Edits Spring", "You said June", "- May", "+ June", "Creates June", "+ A new note"] {
+        assert!(h.query_by_label(label).is_some(), "{label}");
+    }
+    // The first card's first button has the keyboard: Enter accepts it.
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    assert_eq!(note(), "The concert is in June.");
+    assert_eq!(h.state().session.chat.proposals.len(), 1);
+    labelled(&mut h, "Refuse, and say why");
+    h.event(egui::Event::Text("no new notes".into()));
+    settle(&mut h);
+    h.key_press(Key::Enter);
+    settle(&mut h);
+    let told = pyrite_harness::Decision::Refused(Some("no new notes".into()));
+    let lines = h.state().session.read_conversation(&h.state().session.dreams()[0]).unwrap();
+    let decided = |r: &Record| matches!(r, Record::Decided { decision, .. } if *decision == told);
+    assert!(pyrite_assistant::records_of(&lines).iter().any(decided), "{lines:?}");
+    assert!(h.query_by_label("Nothing to review").is_some());
+    assert!(!dir.join("Choir/June.md").exists());
+
+    let dream = h.state().session.dreams().first().cloned().unwrap();
+    h.key_press(Key::Escape);
+    settle(&mut h);
+    h.state_mut().run("chat.history", json!({"id": dream}));
+    settle(&mut h);
+    assert!(h.query_by_label("Creates June, refused").is_some());
+    labelled(&mut h, "Put back");
+    assert_eq!(note(), "The concert is in May.");
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// What is typed to say why one change is refused goes there, and decides on no other: a space
+/// would press the button that has the keyboard. A key held decides on one card.
+#[test]
+fn a_reason_typed_accepts_nothing_else() {
+    let edit = |old: &str| calls("edit_note", json!({"path": "Choir/Spring.md", "old": old, "new": "x", "why": "why"}));
+    let replies = vec![edit("The"), edit("concert"), edit("May"), says("Three.")];
+    let (dir, mut h) = window("reason", replies);
+    let note = || std::fs::read_to_string(dir.join("Choir/Spring.md")).unwrap();
+    say_and_settle(&mut h, "/dream");
+    labelled(&mut h, "Proposals to review: 3");
+    let first = h.query_all_by_label("Refuse, and say why").next().unwrap().rect().center();
+    click(&mut h, first);
+    settle(&mut h);
+    for _ in 0..3 {
+        h.key_down(Key::Space);
+        h.event(egui::Event::Text(" ".into()));
+        settle(&mut h);
+        h.key_up(Key::Space);
+        settle(&mut h);
+    }
+    assert_eq!((h.state().session.chat.proposals.len(), note().as_str()), (3, "The concert is in May."));
+    h.key_press(Key::Escape);
+    settle(&mut h);
+
+    // Enter, held: one card.
+    h.state_mut().run("chat.review", json!({}));
+    settle(&mut h);
+    h.key_down(Key::Enter);
+    settle(&mut h);
+    for _ in 0..5 {
+        let (key, modifiers) = (Key::Enter, egui::Modifiers::NONE);
+        h.event(egui::Event::Key { key, physical_key: None, pressed: true, repeat: true, modifiers });
+        settle(&mut h);
+    }
+    assert_eq!(h.state().session.chat.proposals.len(), 2, "{}", note());
     std::fs::remove_dir_all(dir).unwrap();
 }
 

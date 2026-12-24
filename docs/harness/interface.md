@@ -1,6 +1,6 @@
 # Longe: the Rust interface
 
-> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-11 · **Change:** major (first version)
+> **Last reviewed:** 2026-12-11 · **Last updated:** 2026-12-24 · **Change:** minor (what was built of it, beside what was specified)
 
 The normative part of the [specification](README.md). Names marked † were tried in a throw-away sketch of about 210 lines on 2026-12-11: its nine tests pass, and the same source compiles for `wasm32-unknown-unknown`. The rest is design.
 
@@ -102,7 +102,7 @@ Fn(&mut S, P) -> Result<Value, String>
 .preview(|s: &S, p: &EditNote| Preview::Diff { path, before, after })
 ```
 
-What the person is shown before saying yes: `Diff`, `Text`, or by default the tool's name and its parameters. The preview takes `&S`, so it can't change anything. It is computed again at the moment of the answer: if it differs, the person is asked again.
+What the person is shown before saying yes: `Diff`, `Text`, or by default the tool's name and its parameters. The preview takes `&S`, so it can't change anything. It is computed again at the moment of the answer: if it differs, the person is asked again. As built (`Tool::previewing`), the preview is JSON of the application's, and may say why the call can't be done: then nobody is asked, and the model reads why.
 
 ### Text from elsewhere
 
@@ -115,12 +115,13 @@ A result carries a `Trust` †: `Own` (the application's words) or `Foreign` (a 
 | **Plan** | runs | refused | refused | refused |
 | **Ask** (default) | runs | asks | asks | asks |
 | **Auto** | runs | runs | asks | asks |
+| **Propose** (built) | runs | proposed | proposed | proposed |
 
-- `Answer::{Allow, AllowAlways, Refuse}` †. "Always" holds for one tool, in one conversation, and is forgotten when it is reopened.
+- `Answer::{Allow, AllowAlways, Refuse}` †. "Always" holds for one tool, in one conversation, and is forgotten when it is reopened. As built, it holds for `Undoable` tools only: what can't be undone, or leaves, is asked each time.
 - `Policy::rule(tool, verdict)` sets a tool apart. A `Refuse` always wins.
 - The list of tools sent to the model is the same in every mode: changing it would lose the model's cache, and a model can call a tool it wasn't given anyway. The refusal is in the core.
 
-**Nobody is there to answer? The question waits.** There is no "unattended" mode. A scheduled task that wants to edit a note in Ask mode stops on its question, the application saves the conversation, and the list of saved conversations with an open question **is** the review list. Dreaming, as the owner's note wants it (it proposes, it doesn't write), needs nothing more.
+**Nobody is there to answer? The question waits.** As built, a dream has a mode of its own, **Propose**: `Read` runs, everything else is noted for the person (`Outcome::Proposed`) and the turn goes on, so that several changes wait at once; each runs at the person's yes (`Assistant::accept`), a restart later if they like. The rest of this paragraph is the specification's. There is no "unattended" mode. A scheduled task that wants to edit a note in Ask mode stops on its question, the application saves the conversation, and the list of saved conversations with an open question **is** the review list. Dreaming, as the owner's note wants it (it proposes, it doesn't write), needs nothing more.
 
 ## Records
 
@@ -173,11 +174,15 @@ The application gives it; Longe doesn't go looking.
 
 Sent in this order, the oldest first, so that the beginning stays the same from one call to the next and the model's cache serves. When the conversation nears the model's limit, the oldest tool results are dropped, then the history is summed up (`Record::Compacted`); the records keep everything.
 
+As built (`harness/src/context.rs`): past 80 % of what the model holds, a turn begins with a summary, written by the same model, of all that came before the person's last message (or before an earlier one, while what follows takes less than a quarter of the room). The model is then told the summary and what follows it. In the middle of a turn, a tool's result that wouldn't fit is refused with the room there is, so that the model asks for less. How much a model holds comes from the application, else from its server (`Event::Holds`); and a server is believed on what it counts rather than on what it says: when its count of tokens stays where it was though more was sent, it cut the beginning without a word, and that count is all it takes. Seen on 2026-12-24: a server that said 131,072 for a model it ran with 65,536.
+
 ## Limits
 
 | Limit | Default | Why |
 |---|---|---|
 | calls to the model in one turn | 20 | a model that turns in circles |
+| the same call in a turn, nothing changed since (built) | 3 times | it turns in circles: it is asked to answer without its tools |
+| thoughts in one call (built) | 100,000 characters | a model that weighs the same things up for ever: asked once not to think, then stopped |
 | tool calls in one answer | 16 | the same |
 | a tool's result | 20,000 characters | the context |
 | one answer from the model | 4 MiB | memory |

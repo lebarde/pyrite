@@ -7,12 +7,11 @@ use std::collections::BTreeSet;
 use std::ops::Range;
 use std::time::Duration;
 
-use pyrite_harness::{Call, Failure, Outcome, Record, Spent};
+use pyrite_assistant::say::{MAX_SHOWN, given, note_name, one_line, place, title};
+use pyrite_assistant::{can_put_back, dream};
+use pyrite_harness::{Call, Decision, Failure, Outcome, Record, Returned, Spent};
 use pyrite_i18n::{fill, tr, trn};
 use serde_json::Value;
-
-/// Characters of a title, a search or an error shown on one line.
-const MAX_SHOWN: usize = 300;
 
 /// Characters of what was searched, in the line that sums up the steps: the line is short.
 const MAX_WORDS: usize = 40;
@@ -48,11 +47,14 @@ pub(super) enum Kind {
     Spent { more: String },
     /// A note the model changed by the call `id`: `may` it be put back now, or was it.
     Change { id: String, may: bool, back: bool },
+    /// A change the model proposed, which waits for the person or was refused; a click shows them
+    /// all.
+    Proposed,
 }
 
 /// The tools that change notes, which a line under the steps names, with a way to put back
 /// what they did.
-const CHANGES: [&str; 2] = ["edit_note", "create_note"];
+const CHANGES: [&str; 4] = ["edit_note", "create_note", "move_note", "delete_note"];
 
 /// The conversation as a note.
 #[derive(Debug, Default, PartialEq)]
@@ -91,8 +93,13 @@ pub(super) fn written(records: &[Record], open: &BTreeSet<Fold>, busy: bool) -> 
                 let (line, more) = said_of_spent(spent);
                 w.draw(Kind::Spent { more }, line);
             }
+            Record::Compacted { summary, .. } => w.summed_up(i, summary),
             // Steps, above; a change put back says so on its own line.
-            Record::Thought(_) | Record::Called(_) | Record::Returned(_) | Record::PutBack(_) => {}
+            Record::Thought(_)
+            | Record::Called(_)
+            | Record::Returned(_)
+            | Record::PutBack(_)
+            | Record::Decided { .. } => {}
         }
         w.blank();
         i = i.saturating_add(1);
@@ -155,20 +162,52 @@ impl Writer<'_> {
             if !CHANGES.contains(&call.tool.as_str()) {
                 continue;
             }
-            let done =
-                records.iter().any(|r| matches!(r, Record::Returned(r) if r.id == call.id && r.outcome.is_done()));
-            if !done {
+            let decision = dream::decision(records, &call.id);
+            if let Some(None | Some(Decision::Refused(_))) = decision {
+                let change = title(call);
+                let said = if decision == Some(None) { tr("Proposes: {change}") } else { tr("{change}, refused") };
+                self.draw(Kind::Proposed, fill(said, &[("change", &change)]));
                 continue;
             }
+            if let Some(Some(Decision::Accepted { back, .. })) = decision {
+                let returned = Returned { back: back.clone(), ..Returned::new(&call.id, Outcome::Done(String::new())) };
+                let put_back = records.iter().any(|r| matches!(r, Record::PutBack(id) if *id == call.id));
+                let may = !put_back && !self.busy && can_put_back(call, &returned);
+                let said = if put_back { tr("{change}, put back") } else { tr("{change}, accepted") };
+                let said = fill(said, &[("change", &title(call))]);
+                self.draw(Kind::Change { id: call.id.clone(), may, back: put_back }, said);
+                continue;
+            }
+            let returned = records.iter().find_map(|r| match r {
+                Record::Returned(r) if r.id == call.id && r.outcome.is_done() => Some(r),
+                _ => None,
+            });
+            let Some(returned) = returned else { continue };
             let back = records.iter().any(|r| matches!(r, Record::PutBack(id) if *id == call.id));
-            let note = note_name(text_of(call, "path"));
-            let said = if call.tool == "create_note" {
-                fill(tr("Created {note}"), &[("note", &note)])
-            } else {
-                fill(tr("Changed {note}"), &[("note", &note)])
+            let note = note_name(given(call, "path"));
+            let said = match call.tool.as_str() {
+                "create_note" => fill(tr("Created {note}"), &[("note", &note)]),
+                "move_note" => {
+                    fill(tr("Moved {note} to {place}"), &[("note", &note), ("place", &place(given(call, "to")))])
+                }
+                "delete_note" => fill(tr("Deleted {note}"), &[("note", &note)]),
+                _ => fill(tr("Changed {note}"), &[("note", &note)]),
             };
             let said = if back { fill(tr("{change}, put back"), &[("change", &said)]) } else { said };
-            self.draw(Kind::Change { id: call.id.clone(), may: !back && !self.busy, back }, said);
+            self.draw(
+                Kind::Change { id: call.id.clone(), may: !back && !self.busy && can_put_back(call, returned), back },
+                said,
+            );
+        }
+    }
+
+    /// What came before was summed up for the model: on a line, and unfolded, what it is told.
+    fn summed_up(&mut self, at: usize, summary: &str) {
+        let fold = Fold::Steps(at);
+        let open = self.open.contains(&fold);
+        self.draw(Kind::Fold { fold, open, failed: false }, tr("Summed up for the model").into());
+        if open {
+            self.quote(&summary.trim().lines().map(as_read).collect::<Vec<_>>());
         }
     }
 
@@ -186,7 +225,8 @@ impl Writer<'_> {
             .collect();
         let all = Fold::Steps(first);
         let open = self.open.contains(&all);
-        self.draw(Kind::Fold { fold: all, open, failed: false }, summary(steps.iter().map(|(_, r)| *r)));
+        let line = summary(steps.iter().map(|(_, r)| *r), self.records);
+        self.draw(Kind::Fold { fold: all, open, failed: false }, line);
         if !open {
             return;
         }
@@ -208,7 +248,7 @@ impl Writer<'_> {
                         _ => None,
                     });
                     let failed = returned.is_some_and(|o| !o.is_done());
-                    self.draw(Kind::Fold { fold, open, failed }, title_of(call));
+                    self.draw(Kind::Fold { fold, open, failed }, title(call));
                     if open {
                         self.quote(&call_body(call, returned));
                     }
@@ -236,27 +276,47 @@ enum Did {
     Searched,
     Read,
     ReadOpen,
+    Followed,
     Listed,
     Edited,
     Created,
+    Moved,
+    Deleted,
+    Proposed,
+    Tried,
     Called,
 }
 
 /// Steps on a line, as Claude Desktop sums them up: each kind of step in the order the model
 /// first took it, with what it was about when it took it once (`Thought, searched for
-/// “concert”, read 2 notes`).
-fn summary<'a>(steps: impl Iterator<Item = &'a Record>) -> String {
+/// “concert”, read 2 notes`). A change that wasn't made is said so.
+fn summary<'a>(steps: impl Iterator<Item = &'a Record>, records: &[Record]) -> String {
+    let changed = |call: &Call, did: Did| {
+        let returned = records.iter().find_map(|r| match r {
+            Record::Returned(r) if r.id == call.id => Some(&r.outcome),
+            _ => None,
+        });
+        match returned {
+            // Not yet: the person is asked.
+            Some(Outcome::Proposed) | None => Did::Proposed,
+            Some(Outcome::Failed(_) | Outcome::Refused | Outcome::Cancelled) => Did::Tried,
+            Some(Outcome::Done(_)) => did,
+        }
+    };
     let mut did: Vec<(Did, Vec<String>)> = Vec::new();
     for step in steps {
         let (kind, about) = match step {
             Record::Thought(_) => (Did::Thought, String::new()),
             Record::Called(call) => match call.tool.as_str() {
-                "search" => (Did::Searched, one_line(text_of(call, "query"), MAX_WORDS)),
-                "read_note" => (Did::Read, note_name(text_of(call, "path"))),
-                "open_note" => (Did::ReadOpen, String::new()),
+                "search" => (Did::Searched, one_line(given(call, "query"), MAX_WORDS)),
+                "read_note" => (Did::Read, note_name(given(call, "path"))),
+                "current_note" | "open_note" => (Did::ReadOpen, String::new()),
+                "links" => (Did::Followed, note_name(given(call, "path"))),
                 "list_notes" => (Did::Listed, String::new()),
-                "edit_note" => (Did::Edited, note_name(text_of(call, "path"))),
-                "create_note" => (Did::Created, note_name(text_of(call, "path"))),
+                "edit_note" => (changed(call, Did::Edited), note_name(given(call, "path"))),
+                "create_note" => (changed(call, Did::Created), note_name(given(call, "path"))),
+                "move_note" => (changed(call, Did::Moved), note_name(given(call, "path"))),
+                "delete_note" => (changed(call, Did::Deleted), note_name(given(call, "path"))),
                 tool => (Did::Called, one_line(tool, MAX_SHOWN)),
             },
             _ => continue,
@@ -290,10 +350,15 @@ fn said_of_steps(kind: Did, about: &[String]) -> String {
             fill(trn("read {n} note", "read {n} notes", notes as u64), &[("n", &notes)])
         }
         Did::ReadOpen => tr("read the open note").to_string(),
+        Did::Followed => fill(tr("followed the links of {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Listed => tr("listed the notes").to_string(),
         // The notes changed are named, however many: each matters.
         Did::Edited => fill(tr("edited {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Created => fill(tr("created {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Moved => fill(tr("moved {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Deleted => fill(tr("deleted {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Proposed => fill(tr("proposed changes to {notes}"), &[("notes", &distinct.join(", "))]),
+        Did::Tried => fill(tr("didn't change {notes}"), &[("notes", &distinct.join(", "))]),
         Did::Called => fill(tr("called {tool}"), &[("tool", &distinct.join(", "))]),
     }
 }
@@ -302,17 +367,6 @@ fn said_of_steps(kind: Did, about: &[String]) -> String {
 fn capitalized(text: &str) -> String {
     let mut chars = text.chars();
     chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default()
-}
-
-/// A text parameter of a call, or nothing.
-fn text_of<'a>(call: &'a Call, name: &str) -> &'a str {
-    call.parameters.get(name).and_then(Value::as_str).unwrap_or_default()
-}
-
-/// A note's name, from its path.
-fn note_name(path: &str) -> String {
-    let file = path.rsplit('/').next().unwrap_or(path);
-    one_line(file.strip_suffix(".md").unwrap_or(file), MAX_SHOWN)
 }
 
 /// A thought, on a line: its first words after the word for it, as a title rather than Markdown.
@@ -325,32 +379,11 @@ fn title_of_thought(text: &str) -> String {
     }
 }
 
-/// What a call does, on a line.
-pub(super) fn title_of_call(call: &Call) -> String {
-    title_of(call)
-}
-
-/// What a call does, on a line.
-fn title_of(call: &Call) -> String {
-    match call.tool.as_str() {
-        "read_note" => {
-            let path = text_of(call, "path");
-            fill(tr("Reads {note}"), &[("note", &one_line(path.strip_suffix(".md").unwrap_or(path), MAX_SHOWN))])
-        }
-        "search" => fill(tr("Searches for “{words}”"), &[("words", &one_line(text_of(call, "query"), MAX_SHOWN))]),
-        "open_note" => tr("Reads the open note").to_string(),
-        "list_notes" => tr("Lists the notes").to_string(),
-        "edit_note" => fill(tr("Edits {note}"), &[("note", &note_name(text_of(call, "path")))]),
-        "create_note" => fill(tr("Creates {note}"), &[("note", &note_name(text_of(call, "path")))]),
-        tool => one_line(tool, MAX_SHOWN),
-    }
-}
-
 /// A change as a block of differences: the lines it removes, then those it writes.
 pub(super) fn diff_lines(call: &Call) -> Vec<String> {
     let (old, new) = match call.tool.as_str() {
-        "edit_note" => (text_of(call, "old"), text_of(call, "new")),
-        "create_note" => ("", text_of(call, "text")),
+        "edit_note" => (given(call, "old"), given(call, "new")),
+        "create_note" => ("", given(call, "text")),
         _ => return Vec::new(),
     };
     let mut lines = vec!["```diff".to_string()];
@@ -365,7 +398,9 @@ pub(super) fn diff_lines(call: &Call) -> Vec<String> {
 /// the same, as it came.
 fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
     let mut lines = match call.tool.as_str() {
-        "read_note" | "search" | "open_note" | "list_notes" => Vec::new(),
+        "read_note" | "search" | "current_note" | "open_note" | "list_notes" | "move_note" | "delete_note" => {
+            Vec::new()
+        }
         "edit_note" | "create_note" => diff_lines(call),
         _ => fields(&call.parameters, ""),
     };
@@ -377,6 +412,8 @@ fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
             lines.extend(text.lines().map(escaped));
         }
         Some(Outcome::Refused) => lines.push(said(tr("Not allowed"))),
+        // Its line says what became of it.
+        Some(Outcome::Proposed) => {}
         Some(Outcome::Cancelled) => lines.push(said(tr("Cancelled before it ran"))),
         None => {}
     }
@@ -390,7 +427,7 @@ fn result(tool: &str, text: &str) -> Vec<String> {
     let laid_out = match (tool, &json) {
         ("list_notes", _) => Some(text.lines().map(listed).collect()),
         ("search", Some(found)) => found_notes(found),
-        ("open_note", Some(note)) => open_note(note),
+        ("current_note" | "open_note", Some(note)) => open_note(note),
         ("read_note", _) => Some(text.lines().map(as_read).collect()),
         _ => None,
     };
@@ -529,13 +566,6 @@ pub(super) fn duration(time: Duration) -> String {
 fn verbatim(text: &str) -> String {
     let sign = |c: char| if c == '`' { '\'' } else { c };
     format!("`{}`", one_line(text, MAX_SHOWN).chars().map(sign).collect::<String>().trim())
-}
-
-/// A text on one line, at most `max` characters of it.
-fn one_line(text: &str, max: usize) -> String {
-    let line: String = text.chars().take(max).map(|c| if c.is_whitespace() { ' ' } else { c }).collect();
-    let cut = text.chars().nth(max).is_some();
-    if cut { format!("{}…", line.trim_end()) } else { line }
 }
 
 /// A line of a note, or of what the model thought, to show in a quote: its Markdown as it is

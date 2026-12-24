@@ -6369,14 +6369,15 @@ msgstr "Tikai lasīšana"
 msgid "Refuse"
 msgstr "Atteikt"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Asistents jautā pirms katras izmaiņas (Shift+Tab: nākamais režīms)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: nākamais režīms"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Asistents veic izmaiņas, ko varat atjaunot, un jautā pirms pārējām (Shift+Tab: nākamais režīms)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Asistents jautā pirms katras izmaiņas"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Asistents lasa jūsu piezīmes un neko nemaina (Shift+Tab: nākamais režīms)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Asistents lasa jūsu piezīmes un neko nemaina"
 
 msgid "created {notes}"
 msgstr "izveidoja {notes}"
@@ -6504,3 +6505,211 @@ msgstr "Zīmē karti… {n}%"
 
 msgid "Ask the map…"
 msgstr "Jautājiet kartei…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Pārvieto {note} uz {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Dzēš {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Saites uz to, kas sekos līdzi: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Saite uz to failā {file} paliek, kāda ir: tur rakstāt tikai jūs"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Tā nonāk glabātavas atkritnē"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Tā nonāk sistēmas atkritnē"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Tā tiek dzēsta neatgriezeniski"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Piezīmes ar saiti uz to: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "{note} pārvietota uz {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "{note} dzēsta"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "pārvietoja {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "dzēsa {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Pārvietot piezīmi"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Dzēst piezīmi"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Atjaunot dzēstu piezīmi"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Apkopot sarunu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Izveidot piezīmi no sarunas"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Norādīt, cik ietilpst modelī"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Modeļa ietilpība"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tūkstoši marķieru, kas ietilpst tērzēšanas modelī; pēc 80 % sarunas sākums tam tiek apkopots. 0: kā saka tā serveris"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Kopš pagājušās reizes nav ko apkopot"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Apkopo teikto…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} no {room} marķieriem, kas ietilpst modelī. Pēc 80 % sākums tam tiek apkopots; klikšķis to izdara tūlīt"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} marķieri. Nav zināms, cik ietilpst modelī: Iestatījumi › Asistents. Klikšķis apkopo tam sarunu"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Iepriekš teiktais ir apkopots modelim"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Mainītās piezīmes: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Sapņot par to, kas mainījies"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Pārskatīt ierosinātās izmaiņas"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Izlemt par ierosinātu izmaiņu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Pārskatāmie ierosinājumi: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Nav ko pārskatīt"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Atpakaļ uz sarunu"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Pieņemt"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Atteikt un pateikt, kāpēc"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Kāpēc? Nākamais sapnis to uzzinās"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Piezīmes kopš tā laika ir mainījušās: to vairs nevar izdarīt"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Kopš pēdējā sapņa nekas nav mainījies"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Ierosina: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, pieņemts"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, atteikts"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Seko piezīmes {note} saitēm"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "sekoja saitēm: {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Asistents pats rediģē un izveido piezīmes un jautā, pirms kādu pārvieto vai dzēš"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Režīms"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Modelis"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Vispirms izvēlieties asistenta modeli programmā Pyrite: Iestatījumi › Asistents"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Šī komanda ir Pyrite logam: jūsu redaktoram ir savas"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Vispirms atveriet glabātuvi programmā Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "ierosināja izmaiņas: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "nemainīja {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Gaida jūsu atbildi…"

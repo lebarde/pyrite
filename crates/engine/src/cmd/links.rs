@@ -622,6 +622,19 @@ pub fn new_note_folder(s: &Session) -> String {
     folder_at(s, s.options.new_note_location, &s.options.new_note_folder)
 }
 
+/// A note yet to be made that `title` names, in the folder for new notes: what a name can't hold
+/// left out of it, cut to `max` characters, with a number when it is taken.
+pub fn free_note(s: &Session, title: &str, max: usize) -> Result<VaultPath, CmdError> {
+    let root = s.vault_root.as_ref().ok_or_else(|| CmdError::Disabled("no vault is open".into()))?;
+    let name: String = super::composer::note_name_from(title).chars().take(max).collect();
+    let name = if name.trim().is_empty() { s.options.new_note_name() } else { name.trim().to_string() };
+    let folder = new_note_folder(s);
+    let dir = if folder.is_empty() { root.clone() } else { root.join(VaultPath::new(&folder)?.as_str()) };
+    let file = crate::io::free_name(&dir, &name, "md");
+    let file = file.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    Ok(VaultPath::new(&if folder.is_empty() { file } else { format!("{folder}/{file}") })?)
+}
+
 /// The folder a location setting means (`""`: the vault's root): the one it names, or the open
 /// note's.
 pub fn folder_at(s: &Session, location: crate::options::NewNoteLocation, named: &str) -> String {

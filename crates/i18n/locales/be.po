@@ -6368,14 +6368,15 @@ msgstr "Толькі чытанне"
 msgid "Refuse"
 msgstr "Адмовіць"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "Памочнік пытаецца перад кожнай зменай (Shift+Tab — наступны рэжым)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab — наступны рэжым"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "Памочнік уносіць змены, якія можна вярнуць, і пытаецца перад астатнімі (Shift+Tab — наступны рэжым)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "Памочнік пытаецца перад кожнай зменай"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "Памочнік чытае вашы нататкі і нічога не мяняе (Shift+Tab — наступны рэжым)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "Памочнік чытае вашы нататкі і нічога не мяняе"
 
 msgid "created {notes}"
 msgstr "стварыў {notes}"
@@ -6503,3 +6504,211 @@ msgstr "Малюецца карта… {n} %"
 
 msgid "Ask the map…"
 msgstr "Спытайце ў карты…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "Перамяшчае {note} у {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "Выдаляе {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "Спасылкі на яе, якія абновяцца: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "Спасылка на яе ў {file} застаецца як ёсць: там пішаце толькі вы"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "Яна трапіць у сметніцу сховішча"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "Яна трапіць у сметніцу сістэмы"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "Яна выдаляецца назаўсёды"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "Нататкі, якія спасылаюцца на яе: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "Перамешчана: {note} у {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "Выдалена: {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "перамясціў {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "выдаліў {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "Перамясціць нататку"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "Выдаліць нататку"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "Вярнуць выдаленую нататку"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Падсумаваць размову"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Зрабіць нататку з размовы"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Задаць ёмістасць мадэлі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Ёмістасць мадэлі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Тысячы токенаў, якія змяшчае мадэль чата; пасля 80 % пачатак размовы для яе падсумоўваецца. 0: як кажа яе сервер"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "З мінулага разу няма чаго падсумоўваць"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Падсумоўвае сказанае…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} з {room} токенаў, якія змяшчае мадэль. Пасля 80 % пачатак для яе падсумоўваецца; націсканне робіць гэта зараз"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} токенаў. Колькі змяшчае мадэль, невядома: Налады › Памочнік. Націсканне падсумоўвае размову для яе"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Сказанае раней падсумавана для мадэлі"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Змененыя нататкі: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "Марыць пра тое, што змянілася"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "Прагледзець прапанаваныя змены"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "Вырашыць прапанаваную змену"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "Прапановы для прагляду: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "Няма чаго праглядаць"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "Назад да размовы"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "Прыняць"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "Адмовіць і сказаць чаму"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "Чаму? Наступная мроя пра гэта даведаецца"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "Нататкі з таго часу змяніліся: зрабіць гэта ўжо немагчыма"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "Нічога не змянілася з апошняй мроі"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "Прапануе: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}, прынята"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}, адмоўлена"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "Ідзе па спасылках {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "прайшоў па спасылках {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "Памочнік сам змяняе і стварае нататкі, а перад перамяшчэннем ці выдаленнем пытаецца"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "Рэжым"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "Мадэль"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "Спачатку выберыце мадэль памочніка ў Pyrite: Налады › Памочнік"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "Гэтая каманда для акна Pyrite: у вашага рэдактара ёсць свае"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "Спачатку адкрыйце сховішча ў Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "прапанаваў змены ў {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "не змяніў {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "Чаканне вашага адказу…"

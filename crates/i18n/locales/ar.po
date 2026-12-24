@@ -6388,14 +6388,15 @@ msgstr "قراءة فقط"
 msgid "Refuse"
 msgstr "رفض"
 
-msgid "The assistant asks before each change it makes (Shift+Tab: the next mode)"
-msgstr "يسأل المساعد قبل كل تعديل (Shift+Tab: الوضع التالي)"
+msgid "Shift+Tab: the next mode"
+msgstr "Shift+Tab: الوضع التالي"
 
-msgid "The assistant makes the changes you can put back, and asks before the others (Shift+Tab: the next mode)"
-msgstr "يجري المساعد التعديلات التي يمكنك إرجاعها، ويسأل قبل غيرها (Shift+Tab: الوضع التالي)"
+#: crates/assistant/src/say.rs
+msgid "The assistant asks before each change it makes"
+msgstr "يسأل المساعد قبل كل تعديل"
 
-msgid "The assistant reads your notes and changes nothing (Shift+Tab: the next mode)"
-msgstr "يقرأ المساعد ملاحظاتك ولا يغيّر شيئًا (Shift+Tab: الوضع التالي)"
+msgid "The assistant reads your notes and changes nothing"
+msgstr "يقرأ المساعد ملاحظاتك ولا يغيّر شيئًا"
 
 msgid "created {notes}"
 msgstr "أنشأ {notes}"
@@ -6523,3 +6524,211 @@ msgstr "جارٍ رسم الخريطة… {n}%"
 
 msgid "Ask the map…"
 msgstr "اسأل الخريطة…"
+
+#: crates/assistant/src/say.rs
+msgid "Moves {note} to {place}"
+msgstr "ينقل {note} إلى {place}"
+
+#: crates/assistant/src/say.rs
+msgid "Deletes {note}"
+msgstr "يحذف {note}"
+
+#: crates/assistant/src/say.rs
+msgid "Links to it that will follow: {n}"
+msgstr "الروابط إليها التي ستتبعها: {n}"
+
+#: crates/assistant/src/say.rs
+msgid "The link to it in {file} stays as it is: only you write there"
+msgstr "يبقى الرابط إليها في {file} كما هو: أنت وحدك تكتب فيه"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the vault's trash"
+msgstr "تذهب إلى سلة محذوفات الخزنة"
+
+#: crates/assistant/src/say.rs
+msgid "It goes to the system's trash"
+msgstr "تذهب إلى سلة محذوفات النظام"
+
+#: crates/assistant/src/say.rs
+msgid "It is deleted for good"
+msgstr "تُحذف نهائيًا"
+
+#: crates/assistant/src/say.rs
+msgid "Notes that link to it: {notes}"
+msgstr "الملاحظات التي ترتبط بها: {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Moved {note} to {place}"
+msgstr "نُقلت {note} إلى {place}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Deleted {note}"
+msgstr "حُذفت {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "moved {notes}"
+msgstr "نقل {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "deleted {notes}"
+msgstr "حذف {notes}"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Move a Note"
+msgstr "نقل ملاحظة"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Delete a Note"
+msgstr "حذف ملاحظة"
+
+#: crates/engine/src/cmd/note_files.rs
+msgid "Put Back a Deleted Note"
+msgstr "إرجاع ملاحظة محذوفة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "تلخيص المحادثة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "إنشاء ملاحظة من المحادثة"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "تحديد سعة النموذج"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "سعة النموذج"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "آلاف الرموز التي يسعها نموذج الدردشة؛ بعد 80% منها تُلخَّص له بداية المحادثة. 0: كما يقول خادمه"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "لا شيء جديد لتلخيصه منذ آخر مرة"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "يلخّص ما قيل…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} من {room} رمز يسعها النموذج. بعد 80% تُلخَّص له البداية؛ نقرة تفعل ذلك الآن"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} رمز. سعة النموذج غير معروفة: الإعدادات › المساعد. نقرة تلخّص له المحادثة"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "ما قيل من قبل ملخَّص للنموذج"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "الملاحظات التي تغيّرت: {notes}"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Dream about What Changed"
+msgstr "الحلم بما تغيّر"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Review the Changes Proposed"
+msgstr "مراجعة التغييرات المقترحة"
+
+#: crates/engine/src/cmd/dream.rs
+msgid "Decide on a Change Proposed"
+msgstr "البتّ في تغيير مقترح"
+
+#: crates/ui/src/chat/review.rs
+msgid "Proposals to review: {n}"
+msgstr "اقتراحات للمراجعة: {n}"
+
+#: crates/ui/src/chat/review.rs
+msgid "Nothing to review"
+msgstr "لا شيء للمراجعة"
+
+#: crates/ui/src/chat/review.rs
+msgid "Back to the conversation"
+msgstr "العودة إلى المحادثة"
+
+#: crates/ui/src/chat/review.rs
+msgid "Accept"
+msgstr "قبول"
+
+#: crates/ui/src/chat/review.rs
+msgid "Refuse, and say why"
+msgstr "رفض مع ذكر السبب"
+
+#: crates/ui/src/chat/review.rs
+msgid "Why? The next dream is told"
+msgstr "لماذا؟ سيُخبَر الحلم التالي"
+
+#: crates/ui/src/chat/review.rs
+msgid "The notes changed since: this can't be done any more"
+msgstr "تغيّرت الملاحظات منذئذ: لم يعد هذا ممكنًا"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing changed since the last dream"
+msgstr "لم يتغيّر شيء منذ الحلم الأخير"
+
+#: crates/ui/src/chat/written.rs
+msgid "Proposes: {change}"
+msgstr "يقترح: {change}"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, accepted"
+msgstr "{change}، قُبِل"
+
+#: crates/ui/src/chat/written.rs
+msgid "{change}, refused"
+msgstr "{change}، رُفِض"
+
+#: crates/assistant/src/say.rs
+msgid "Follows the links of {note}"
+msgstr "يتبع روابط {note}"
+
+#: crates/ui/src/chat/written.rs
+msgid "followed the links of {notes}"
+msgstr "تتبّع روابط {notes}"
+
+#: crates/assistant/src/say.rs
+msgid "The assistant edits and creates notes by itself, and asks before moving or deleting one"
+msgstr "يعدّل المساعد الملاحظات وينشئها بنفسه، ويسأل قبل نقل ملاحظة أو حذفها"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Mode"
+msgstr "الوضع"
+
+#: crates/assistant/src/acp/wire.rs
+msgid "Model"
+msgstr "النموذج"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "Choose the assistant's model in Pyrite first: Settings › Assistant"
+msgstr "اختر أولًا نموذج المساعد في Pyrite: الإعدادات › المساعد"
+
+#: crates/assistant/src/acp/mod.rs
+msgid "This command is for Pyrite's window: your editor has its own"
+msgstr "هذا الأمر لنافذة Pyrite: لمحررك أوامره"
+
+#: apps/pyrite-cli/src/acp.rs
+msgid "Open a vault in Pyrite first"
+msgstr "افتح أولًا خزنة في Pyrite"
+
+#: crates/ui/src/chat/written.rs
+msgid "proposed changes to {notes}"
+msgstr "اقترح تغييرات على {notes}"
+
+#: crates/ui/src/chat/written.rs
+msgid "didn't change {notes}"
+msgstr "لم يغيّر {notes}"
+
+#: crates/ui/src/chat/page.rs
+msgid "Waiting for your answer…"
+msgstr "في انتظار إجابتك…"

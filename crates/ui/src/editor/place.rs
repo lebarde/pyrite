@@ -115,6 +115,8 @@ struct Beneath {
 enum Figure {
     Diagram(Arc<crate::mermaid::Drawn>),
     Query(Arc<crate::query_block::Results>),
+    /// What a module draws; `true`: only why it can't.
+    Widget(Arc<crate::widgets::Shot>, bool),
 }
 
 impl Figure {
@@ -123,6 +125,7 @@ impl Figure {
         match self {
             Figure::Diagram(d) => d.is_error(),
             Figure::Query(q) => q.is_error(),
+            Figure::Widget(_, error) => *error,
         }
     }
 
@@ -131,6 +134,7 @@ impl Figure {
         match self {
             Figure::Diagram(d) => crate::embeds::Shown::Diagram(d, width),
             Figure::Query(q) => crate::embeds::Shown::Query(q, width),
+            Figure::Widget(shot, _) => crate::embeds::Shown::Widget(shot),
         }
     }
 }
@@ -167,16 +171,19 @@ impl Note<'_> {
 impl Editor {
     /// The note's structure, made again only when the note (or the view mode) changed, and
     /// not even then when only plain lines changed; `true`: it may have changed.
-    pub(super) fn structure_of(&mut self, doc: &Document, mode: Mode) -> (Structure, bool) {
-        match self.structure.take() {
+    pub(super) fn structure_of(&mut self, s: &Session, doc: &Document, mode: Mode) -> (Structure, bool) {
+        let version = s.plugins.version;
+        let nested = self.nested;
+        let made = || Structure::with_modules(doc, mode, version, |info| !nested && s.draws_block(info));
+        match self.structure.take().filter(|st| st.drawn_by() == version) {
             Some(st) if st.current(doc, mode) => (st, false),
             Some(mut st) => {
                 if !st.follow(doc, mode) {
-                    st = Structure::new(doc, mode);
+                    st = made();
                 }
                 (st, true)
             }
-            None => (Structure::new(doc, mode), true),
+            None => (made(), true),
         }
     }
 
@@ -383,7 +390,8 @@ impl Editor {
         let at = &need.map_or(*at, |need| at.widened(need));
         let reveal = note.reveal(i, block, kind, info.active);
         let tex = info.math.map_or("", |m| st.tex(m));
-        let line = Showing { block, kind, tex, mode, active: info.active, reveal, notes: st.notes.as_ref() };
+        let dressers = Some(s).filter(|s| s.dresses_lines());
+        let line = Showing { block, kind, tex, mode, active: info.active, reveal, notes: st.notes.as_ref(), dressers };
         let dir = self.way(note, i, block, kind, info.table.filter(|_| cols.is_some()));
         let room = Room { lead: joined.map_or(0.0, |(lead, _)| lead), wrap: at.wrap, cols, dir };
         let l = self.layout(ui, look, block, &line, &room);
@@ -447,6 +455,15 @@ impl Editor {
             FenceKind::Base => {
                 let source = crate::query_block::BaseSource::Yaml(&source);
                 Figure::Query(self.queries.base(ui, look, note.s, source, None, width))
+            }
+            FenceKind::Extension => {
+                let info = note.st.drawn_info(fence, note.view.doc);
+                let subject = pyrite_engine::plugins::Subject::Block { info, source };
+                let at = note.view.path.and_then(|p| pyrite_engine::vault::note_path(note.s, p));
+                let at = at.map(|p| Arc::from(p.as_str()));
+                let widget = self.drawings.tree(ui.ctx(), note.s, subject, at)?;
+                let laid = self.drawings.laid(ui, look, note.s, EDITOR, &widget, (width, false));
+                Figure::Widget(Arc::new(laid.shot()), widget.is_error())
             }
         })
     }

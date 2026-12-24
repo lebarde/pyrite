@@ -31,6 +31,7 @@ mod touch;
 mod transition;
 mod vaults;
 mod vim;
+mod widgets;
 mod window;
 
 use crate::*;

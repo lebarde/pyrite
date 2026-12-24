@@ -6428,3 +6428,422 @@ msgstr "(ნაგულისხმევი)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "გახსენით საცავი და აქ ყოველი ჩანაწერი ვარსკვლავად იქცევა, ყოველი ბმული კი ორს შორის ხაზად: თქვენი ცოდნის ცოცხალი რუკა, რომელზეც მისი ძაფების მიყოლებით იხეტიალებთ."
+
+msgid "Add a card"
+msgstr "ბარათის დამატება"
+
+msgid "Add a column"
+msgstr "სვეტის დამატება"
+
+msgid "Added to {name}"
+msgstr "დაემატა: {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "საქაღალდის ხატულა მის ჩანაწერებზეც ვრცელდება"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "თვე მარჯვენა პანელში, წერტილით იმ დღეებზე, რომლებსაც დღიური ჩანაწერი აქვთ"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "მოქმედება თქვენი საკუთარი ბრძანებაა: ღილაკს იღებს აქ: პარამეტრები › კლავიატურის მალსახმობები"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "ცარიელი მოთხოვნა: დაწერეთ LIST, TABLE, TASK ან CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "თქვენი არჩეული ხატულა ან ემოჯი ფაილის ან საქაღალდის წინ"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "ჩანაწერი, რომელსაც ღილაკით უბრუნდებით და რომელზეც საცავი იხსნება"
+
+msgid "Archive the card"
+msgstr "ბარათის დაარქივება"
+
+msgid "Ask before making a day's note"
+msgstr "კითხვა დღის ჩანაწერის შექმნამდე"
+
+msgid "Asking the vault…"
+msgstr "საცავს ეკითხება…"
+
+msgid "At top"
+msgstr "ზემოთ"
+
+msgid "A value"
+msgstr "მნიშვნელობა"
+
+msgid "Calendar"
+msgstr "კალენდარი"
+
+msgid "Change a style setting"
+msgstr "სტილის პარამეტრის შეცვლა"
+
+msgid "Change the calendar's month"
+msgstr "კალენდრის თვის შეცვლა"
+
+msgid "Choose an icon"
+msgstr "ხატულის არჩევა"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "თქვენი საკუთარი ბრძანებები: სტრიქონის დამატება ჩანაწერში, ჩანაწერის შექმნა შაბლონიდან, მაკროს გაშვება"
+
+msgid "Date and time format"
+msgstr "თარიღისა და დროის ფორმატი"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "თარიღიანი და განმეორებადი ამოცანები და tasks ბლოკები, რომლებიც მათ მთელი საცავიდან ჩამოთვლის"
+
+msgid "Delete the card"
+msgstr "ბარათის წაშლა"
+
+msgid "Delete the column"
+msgstr "სვეტის წაშლა"
+
+msgid "Doing"
+msgstr "მიმდინარე"
+
+msgid "Done"
+msgstr "მზადაა"
+
+msgid "Draw with an Extension"
+msgstr "დახატვა გაფართოებით"
+
+msgid "Edit the card"
+msgstr "ბარათის რედაქტირება"
+
+msgid "Extensions"
+msgstr "გაფართოებები"
+
+msgid "File icons"
+msgstr "ფაილების ხატულები"
+
+msgid "Forget the recent files"
+msgstr "ბოლო ფაილების დავიწყება"
+
+msgid "Group"
+msgstr "ჯგუფი"
+
+msgid "Highest priority"
+msgstr "უმაღლესი პრიორიტეტი"
+
+msgid "High priority"
+msgstr "მაღალი პრიორიტეტი"
+
+msgid "Medium priority"
+msgstr "საშუალო პრიორიტეტი"
+
+msgid "Normal priority"
+msgstr "ჩვეულებრივი პრიორიტეტი"
+
+msgid "Low priority"
+msgstr "დაბალი პრიორიტეტი"
+
+msgid "Lowest priority"
+msgstr "უდაბლესი პრიორიტეტი"
+
+msgid "Homepage"
+msgstr "მთავარი გვერდი"
+
+msgid "How many files"
+msgstr "რამდენი ფაილი"
+
+msgid "Insert a Templater template"
+msgstr "Templater-ის შაბლონის ჩასმა"
+
+msgid "Invalid date"
+msgstr "არასწორი თარიღი"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "მისი გზა საცავში, მაგალითად სახლი ან ჩანაწერები/დასაწყისი; ცარიელი: დღევანდელი დღიური ჩანაწერი"
+
+msgid "Kanban boards"
+msgstr "კანბან-დაფები"
+
+msgid "Lane"
+msgstr "სვეტი"
+
+msgid "List Extensions"
+msgstr "გაფართოებების ჩამოთვლა"
+
+msgid "List tasks"
+msgstr "ამოცანების ჩამოთვლა"
+
+msgid "Make the note of {date}"
+msgstr "{date} დღის ჩანაწერის შექმნა"
+
+msgid "Move a card"
+msgstr "ბარათის გადატანა"
+
+msgid "Move the column"
+msgstr "სვეტის გადატანა"
+
+msgid "Move the column left"
+msgstr "სვეტის მარცხნივ გადატანა"
+
+msgid "Move the column right"
+msgstr "სვეტის მარჯვნივ გადატანა"
+
+msgid "Move to {name}"
+msgstr "გადატანა: {name}"
+
+msgid "New action: add a line to a note"
+msgstr "ახალი მოქმედება: სტრიქონის დამატება ჩანაწერში"
+
+msgid "New action: make a note from a template"
+msgstr "ახალი მოქმედება: ჩანაწერის შექმნა შაბლონიდან"
+
+msgid "New action: the macro just recorded"
+msgstr "ახალი მოქმედება: ახლახან ჩაწერილი მაკრო"
+
+msgid "New cards go first"
+msgstr "ახალი ბარათები თავში მიდის"
+
+msgid "New Kanban board"
+msgstr "ახალი კანბან-დაფა"
+
+msgid "Previous month"
+msgstr "წინა თვე"
+
+msgid "Next month"
+msgstr "შემდეგი თვე"
+
+msgid "No date"
+msgstr "თარიღის გარეშე"
+
+msgid "No tags"
+msgstr "ჭდეების გარეშე"
+
+msgid "Note"
+msgstr "ჩანაწერი"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban მოდულით შექმნილი ჩანაწერები, ნაჩვენები დაფებად, რომელთა ბარათები თაგვით გადააქვთ"
+
+msgid "Nothing found"
+msgstr "ვერაფერი მოიძებნა"
+
+msgid "Not recurring"
+msgstr "არ მეორდება"
+
+msgid "Recurring"
+msgstr "მეორდება"
+
+msgid "Open a day's note"
+msgstr "დღის ჩანაწერის გახსნა"
+
+msgid "Open a Note at a Line"
+msgstr "ჩანაწერის გახსნა სტრიქონზე"
+
+msgid "Open it with the vault"
+msgstr "მისი გახსნა საცავთან ერთად"
+
+msgid "Open the homepage"
+msgstr "მთავარი გვერდის გახსნა"
+
+msgid "Put a recurring task's next one below it"
+msgstr "განმეორებადი ამოცანის შემდეგი მის ქვემოთ"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite სკრიპტებს არ უშვებს: ეს სტრიქონები გამოტოვებულია: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "მოთხოვნები საცავზე dataview ბლოკებში და ველები, დაწერილი გასაღები:: მნიშვნელობა"
+
+msgid "Query the vault"
+msgstr "საცავის გამოკითხვა"
+
+msgid "Quick actions"
+msgstr "სწრაფი მოქმედებები"
+
+msgid "Reading the vault…"
+msgstr "საცავი იკითხება…"
+
+msgid "Read the icon property"
+msgstr "თვისების icon წაკითხვა"
+
+msgid "Recent files"
+msgstr "ბოლო ფაილები"
+
+msgid "Remove an action"
+msgstr "მოქმედების მოცილება"
+
+msgid "Remove its icon"
+msgstr "მისი ხატულის მოცილება"
+
+msgid "Rename the column"
+msgstr "სვეტის გადარქმევა"
+
+msgid "Rename the tag"
+msgstr "ჭდის გადარქმევა"
+
+msgid "Replace the templates in the open note"
+msgstr "შაბლონების ჩანაცვლება გახსნილ ჩანაწერში"
+
+msgid "Reset the style settings"
+msgstr "სტილის პარამეტრების დაბრუნება"
+
+msgid "Set an Extension's Setting"
+msgstr "გაფართოების პარამეტრის შეცვლა"
+
+msgid "Show the calendar"
+msgstr "კალენდრის ჩვენება"
+
+msgid "Show the recent files"
+msgstr "ბოლო ფაილების ჩვენება"
+
+msgid "Show the style settings"
+msgstr "სტილის პარამეტრების ჩვენება"
+
+msgid "Show the weeks' numbers"
+msgstr "კვირების ნომრების ჩვენება"
+
+msgid "Show your actions"
+msgstr "თქვენი მოქმედებების ჩვენება"
+
+msgid "Style settings"
+msgstr "სტილის პარამეტრები"
+
+msgid "Tag"
+msgstr "ჭდე"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "ჭდეები, გადარქმეული და გაერთიანებული ყველა ჩანაწერში ერთდროულად"
+
+msgid "Tag tools"
+msgstr "ჭდეების ხელსაწყოები"
+
+msgid "Tasks"
+msgstr "ამოცანები"
+
+msgid "Template"
+msgstr "შაბლონი"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater მოდულისთვის დაწერილი შაბლონები, მათი JavaScript-ის გარეშე: თარიღები, სათაურები, კითხვები"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition მოდულის ad-note ბლოკები, ნაჩვენები გამოკვეთილ ბლოკებად"
+
+msgid "The note has no heading “{name}”"
+msgstr "ჩანაწერს არ აქვს სათაური „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "ბოლოს გახსნილი ჩანაწერები, ჩამოთვლილი მარცხენა პანელში"
+
+msgid "The notes you open will be listed here"
+msgstr "თქვენ მიერ გახსნილი ჩანაწერები აქ ჩამოითვლება"
+
+msgid "There is a note “{name}” already"
+msgstr "ჩანაწერი „{name}“ უკვე არსებობს"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "ჭდე #{tag} უკვე არსებობს: მონიშნეთ გაერთიანება, რომ ერთი გახდეს. მერე მათი გარჩევა შეუძლებელი იქნება."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "პარამეტრები, რომლებსაც თემები და ფრაგმენტები თავიანთ CSS-ში აცხადებენ, მარჯვენა პანელში"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "გამოყენებული თემა და ფრაგმენტები არცერთ პარამეტრს არ აცხადებს"
+
+msgid "Tick a listed task"
+msgstr "ჩამოთვლილი ამოცანის მონიშვნა"
+
+msgid "Tick the card"
+msgstr "ბარათის მონიშვნა"
+
+msgid "Title"
+msgstr "სათაური"
+
+msgid "To do"
+msgstr "გასაკეთებელი"
+
+msgid "Toggle the task done"
+msgstr "ამოცანის გადართვა შესრულებულსა და შეუსრულებელს შორის"
+
+msgid "Weeks start on Monday"
+msgstr "კვირა იწყება ორშაბათს"
+
+msgid "Write a Note"
+msgstr "ჩანაწერის დაწერა"
+
+msgid "Write the day a task is done"
+msgstr "დღის ჩაწერა, როცა ამოცანა შესრულდა"
+
+msgid "Today"
+msgstr "დღეს"
+
+msgid "January"
+msgstr "იანვარი"
+
+msgid "February"
+msgstr "თებერვალი"
+
+msgid "March"
+msgstr "მარტი"
+
+msgid "April"
+msgstr "აპრილი"
+
+msgid "May"
+msgstr "მაისი"
+
+msgid "June"
+msgstr "ივნისი"
+
+msgid "July"
+msgstr "ივლისი"
+
+msgid "August"
+msgstr "აგვისტო"
+
+msgid "September"
+msgstr "სექტემბერი"
+
+msgid "October"
+msgstr "ოქტომბერი"
+
+msgid "November"
+msgstr "ნოემბერი"
+
+msgid "December"
+msgstr "დეკემბერი"
+
+msgid "Monday"
+msgstr "ორშაბათი"
+
+msgid "Tuesday"
+msgstr "სამშაბათი"
+
+msgid "Wednesday"
+msgstr "ოთხშაბათი"
+
+msgid "Thursday"
+msgstr "ხუთშაბათი"
+
+msgid "Friday"
+msgstr "პარასკევი"
+
+msgid "Saturday"
+msgstr "შაბათი"
+
+msgid "Sunday"
+msgstr "კვირა"
+
+msgid "{month} {year}"
+msgstr "{month}, {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "პარამეტრები › გაფართოებები"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} ამოცანა"
+msgstr[1] "{n} ამოცანა"

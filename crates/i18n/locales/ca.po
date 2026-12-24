@@ -6433,3 +6433,422 @@ msgstr "(per defecte)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Obre una caixa forta i cada nota esdevé aquí una estrella, cada enllaç una línia entre dues: un mapa viu del que saps, per passejar-hi seguint-ne els fils."
+
+msgid "Add a card"
+msgstr "Afegeix una targeta"
+
+msgid "Add a column"
+msgstr "Afegeix una columna"
+
+msgid "Added to {name}"
+msgstr "Afegit a {name}"
+
+msgid "Admonitions"
+msgstr "Admonicions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "La icona d’una carpeta val per a les seves notes"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Un mes al tauler dret, amb un punt als dies que tenen nota diària"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Una acció és una ordre vostra: rep una tecla a Configuració › Dreceres de teclat"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Una consulta buida: escriviu LIST, TABLE, TASK o CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Una icona o un emoji a la vostra elecció davant d’un fitxer o d’una carpeta"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Una nota on tornar amb una tecla, i amb la qual obrir la caixa forta"
+
+msgid "Archive the card"
+msgstr "Arxiva la targeta"
+
+msgid "Ask before making a day's note"
+msgstr "Pregunta abans de crear la nota d’un dia"
+
+msgid "Asking the vault…"
+msgstr "S’està consultant la caixa forta…"
+
+msgid "At top"
+msgstr "A dalt"
+
+msgid "A value"
+msgstr "Un valor"
+
+msgid "Calendar"
+msgstr "Calendari"
+
+msgid "Change a style setting"
+msgstr "Canvia un paràmetre d’estil"
+
+msgid "Change the calendar's month"
+msgstr "Canvia el mes del calendari"
+
+msgid "Choose an icon"
+msgstr "Tria una icona"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Ordres vostres: afegir una línia a una nota, crear una nota a partir d’una plantilla, executar una macro"
+
+msgid "Date and time format"
+msgstr "Format de data i hora"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Tasques amb data i recurrents, i els blocs tasks que les llisten de tota la caixa forta"
+
+msgid "Delete the card"
+msgstr "Suprimeix la targeta"
+
+msgid "Delete the column"
+msgstr "Suprimeix la columna"
+
+msgid "Doing"
+msgstr "En curs"
+
+msgid "Done"
+msgstr "Fet"
+
+msgid "Draw with an Extension"
+msgstr "Dibuixa amb una extensió"
+
+msgid "Edit the card"
+msgstr "Edita la targeta"
+
+msgid "Extensions"
+msgstr "Extensions"
+
+msgid "File icons"
+msgstr "Icones de fitxers"
+
+msgid "Forget the recent files"
+msgstr "Oblida els fitxers recents"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Highest priority"
+msgstr "Prioritat màxima"
+
+msgid "High priority"
+msgstr "Prioritat alta"
+
+msgid "Medium priority"
+msgstr "Prioritat mitjana"
+
+msgid "Normal priority"
+msgstr "Prioritat normal"
+
+msgid "Low priority"
+msgstr "Prioritat baixa"
+
+msgid "Lowest priority"
+msgstr "Prioritat mínima"
+
+msgid "Homepage"
+msgstr "Pàgina d’inici"
+
+msgid "How many files"
+msgstr "Quants fitxers"
+
+msgid "Insert a Templater template"
+msgstr "Insereix una plantilla de Templater"
+
+msgid "Invalid date"
+msgstr "Data no vàlida"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "El seu camí a la caixa forta, com ara Inici o Notes/Principi; buit: la nota diària d’avui"
+
+msgid "Kanban boards"
+msgstr "Taulers Kanban"
+
+msgid "Lane"
+msgstr "Columna"
+
+msgid "List Extensions"
+msgstr "Llista les extensions"
+
+msgid "List tasks"
+msgstr "Llista les tasques"
+
+msgid "Make the note of {date}"
+msgstr "Crea la nota del {date}"
+
+msgid "Move a card"
+msgstr "Mou una targeta"
+
+msgid "Move the column"
+msgstr "Mou la columna"
+
+msgid "Move the column left"
+msgstr "Mou la columna a l’esquerra"
+
+msgid "Move the column right"
+msgstr "Mou la columna a la dreta"
+
+msgid "Move to {name}"
+msgstr "Mou a {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Acció nova: afegir una línia a una nota"
+
+msgid "New action: make a note from a template"
+msgstr "Acció nova: crear una nota a partir d’una plantilla"
+
+msgid "New action: the macro just recorded"
+msgstr "Acció nova: la macro acabada d’enregistrar"
+
+msgid "New cards go first"
+msgstr "Les targetes noves van primer"
+
+msgid "New Kanban board"
+msgstr "Tauler Kanban nou"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Next month"
+msgstr "Mes següent"
+
+msgid "No date"
+msgstr "Sense data"
+
+msgid "No tags"
+msgstr "Sense etiquetes"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Notes fetes amb el connector Kanban, mostrades com a taulers les targetes dels quals es mouen amb el ratolí"
+
+msgid "Nothing found"
+msgstr "No s’ha trobat res"
+
+msgid "Not recurring"
+msgstr "No recurrent"
+
+msgid "Recurring"
+msgstr "Recurrent"
+
+msgid "Open a day's note"
+msgstr "Obre la nota d’un dia"
+
+msgid "Open a Note at a Line"
+msgstr "Obre una nota en una línia"
+
+msgid "Open it with the vault"
+msgstr "Obre-la amb la caixa forta"
+
+msgid "Open the homepage"
+msgstr "Obre la pàgina d’inici"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Posa a sota la següent d’una tasca recurrent"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "El Pyrite no executa cap script: aquestes línies s’ometen: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Consultes sobre la caixa forta, en blocs dataview, i camps escrits clau:: valor"
+
+msgid "Query the vault"
+msgstr "Consulta la caixa forta"
+
+msgid "Quick actions"
+msgstr "Accions ràpides"
+
+msgid "Reading the vault…"
+msgstr "S’està llegint la caixa forta…"
+
+msgid "Read the icon property"
+msgstr "Llegeix la propietat icon"
+
+msgid "Recent files"
+msgstr "Fitxers recents"
+
+msgid "Remove an action"
+msgstr "Treu una acció"
+
+msgid "Remove its icon"
+msgstr "Treu la seva icona"
+
+msgid "Rename the column"
+msgstr "Canvia el nom de la columna"
+
+msgid "Rename the tag"
+msgstr "Canvia el nom de l’etiqueta"
+
+msgid "Replace the templates in the open note"
+msgstr "Substitueix les plantilles de la nota oberta"
+
+msgid "Reset the style settings"
+msgstr "Restableix els paràmetres d’estil"
+
+msgid "Set an Extension's Setting"
+msgstr "Canvia un paràmetre d’una extensió"
+
+msgid "Show the calendar"
+msgstr "Mostra el calendari"
+
+msgid "Show the recent files"
+msgstr "Mostra els fitxers recents"
+
+msgid "Show the style settings"
+msgstr "Mostra els paràmetres d’estil"
+
+msgid "Show the weeks' numbers"
+msgstr "Mostra els números de setmana"
+
+msgid "Show your actions"
+msgstr "Mostra les vostres accions"
+
+msgid "Style settings"
+msgstr "Paràmetres d’estil"
+
+msgid "Tag"
+msgstr "Etiqueta"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Etiquetes reanomenades i fusionades a totes les notes alhora"
+
+msgid "Tag tools"
+msgstr "Eines d’etiquetes"
+
+msgid "Tasks"
+msgstr "Tasques"
+
+msgid "Template"
+msgstr "Plantilla"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Plantilles escrites per al connector Templater, sense el seu JavaScript: dates, títols, preguntes"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Els blocs ad-note del connector Admonition, mostrats com a requadres"
+
+msgid "The note has no heading “{name}”"
+msgstr "La nota no té cap encapçalament «{name}»"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Les notes obertes darrerament, llistades al tauler esquerre"
+
+msgid "The notes you open will be listed here"
+msgstr "Les notes que obriu es llistaran aquí"
+
+msgid "There is a note “{name}” already"
+msgstr "Ja hi ha una nota «{name}»"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Ja hi ha una etiqueta #{tag}: marqueu Fusiona per fer-ne una de sola. Després no es podran distingir."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Els paràmetres que els temes i els fragments declaren al seu CSS, al tauler dret"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "El tema i els fragments en ús no declaren cap paràmetre"
+
+msgid "Tick a listed task"
+msgstr "Marca una tasca llistada"
+
+msgid "Tick the card"
+msgstr "Marca la targeta"
+
+msgid "Title"
+msgstr "Títol"
+
+msgid "To do"
+msgstr "Per fer"
+
+msgid "Toggle the task done"
+msgstr "Marca o desmarca la tasca com a feta"
+
+msgid "Weeks start on Monday"
+msgstr "Les setmanes comencen en dilluns"
+
+msgid "Write a Note"
+msgstr "Escriu una nota"
+
+msgid "Write the day a task is done"
+msgstr "Escriu el dia en què es fa una tasca"
+
+msgid "Today"
+msgstr "Avui"
+
+msgid "January"
+msgstr "gener"
+
+msgid "February"
+msgstr "febrer"
+
+msgid "March"
+msgstr "març"
+
+msgid "April"
+msgstr "abril"
+
+msgid "May"
+msgstr "maig"
+
+msgid "June"
+msgstr "juny"
+
+msgid "July"
+msgstr "juliol"
+
+msgid "August"
+msgstr "agost"
+
+msgid "September"
+msgstr "setembre"
+
+msgid "October"
+msgstr "octubre"
+
+msgid "November"
+msgstr "novembre"
+
+msgid "December"
+msgstr "desembre"
+
+msgid "Monday"
+msgstr "dilluns"
+
+msgid "Tuesday"
+msgstr "dimarts"
+
+msgid "Wednesday"
+msgstr "dimecres"
+
+msgid "Thursday"
+msgstr "dijous"
+
+msgid "Friday"
+msgstr "divendres"
+
+msgid "Saturday"
+msgstr "dissabte"
+
+msgid "Sunday"
+msgstr "diumenge"
+
+msgid "{month} {year}"
+msgstr "{month} del {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Configuració › Extensions"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tasca"
+msgstr[1] "{n} tasques"

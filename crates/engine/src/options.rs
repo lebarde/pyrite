@@ -400,8 +400,11 @@ pub struct Options {
     /// Starting took longer than [`SLOW_STARTUP`]: the status bar says how long (Obsidian's
     /// "Slow startup alert", off).
     pub slow_startup_alert: bool,
-    /// The core plugins turned off, by id ([`crate::plugins`]); every other one is on.
+    /// The plugins turned off, by id ([`crate::plugins`]), among those that are on at first.
     pub disabled_plugins: Vec<String>,
+    /// The modules turned on, by id, among those that are off at first.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub enabled_plugins: Vec<String>,
     /// How a new tab shows its note.
     pub new_tab_mode: NewTabMode,
     /// Whether pictures from the internet load.
@@ -524,6 +527,7 @@ impl Default for Options {
             preview_without_mod: vec!["reading".into()],
             slow_startup_alert: false,
             disabled_plugins: Vec::new(),
+            enabled_plugins: Vec::new(),
             new_tab_mode: NewTabMode::Editing,
             remote_pictures: crate::remote::RemotePictures::Ask,
             auto_pair_brackets: true,

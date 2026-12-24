@@ -6465,3 +6465,425 @@ msgstr "(réamhshocrú)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Oscail cruinneachán agus déantar réalta de gach nóta anseo, agus líne idir dhá cheann de gach nasc: léarscáil bheo dá bhfuil ar eolas agat, le siúl tríthi ag leanúint a snáitheanna."
+
+msgid "Add a card"
+msgstr "Cuir cárta leis"
+
+msgid "Add a column"
+msgstr "Cuir colún leis"
+
+msgid "Added to {name}"
+msgstr "Curtha le {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Baineann deilbhín fillteáin lena nótaí freisin"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mí sa phainéal ar dheis, le ponc ar na laethanta a bhfuil nóta laethúil acu"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Is ordú de do chuid féin é gníomh: faigheann sé eochair in Socruithe › Aicearraí méarchláir"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Iarratas folamh: scríobh LIST, TABLE, TASK nó CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Deilbhín nó emoji de do rogha roimh chomhad nó fillteán"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Nóta le filleadh air le heochair, agus ar a n-osclaítear an cruinneachán"
+
+msgid "Archive the card"
+msgstr "Cuir an cárta sa chartlann"
+
+msgid "Ask before making a day's note"
+msgstr "Fiafraigh sula ndéantar nóta lae"
+
+msgid "Asking the vault…"
+msgstr "Ag ceistiú an chruinneacháin…"
+
+msgid "At top"
+msgstr "Ag an mbarr"
+
+msgid "A value"
+msgstr "Luach"
+
+msgid "Calendar"
+msgstr "Féilire"
+
+msgid "Change a style setting"
+msgstr "Athraigh socrú stíle"
+
+msgid "Change the calendar's month"
+msgstr "Athraigh mí an fhéilire"
+
+msgid "Choose an icon"
+msgstr "Roghnaigh deilbhín"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Orduithe de do chuid féin: líne a chur le nóta, nóta a dhéanamh ó theimpléad, macra a rith"
+
+msgid "Date and time format"
+msgstr "Formáid dáta agus ama"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Tascanna le dáta agus tascanna athfhillteacha, agus na bloic tasks a liostaíonn iad ón gcruinneachán ar fad"
+
+msgid "Delete the card"
+msgstr "Scrios an cárta"
+
+msgid "Delete the column"
+msgstr "Scrios an colún"
+
+msgid "Doing"
+msgstr "Ar siúl"
+
+msgid "Done"
+msgstr "Déanta"
+
+msgid "Draw with an Extension"
+msgstr "Tarraing le síneadh"
+
+msgid "Edit the card"
+msgstr "Cuir an cárta in eagar"
+
+msgid "Extensions"
+msgstr "Sínte"
+
+msgid "File icons"
+msgstr "Deilbhíní comhad"
+
+msgid "Forget the recent files"
+msgstr "Déan dearmad ar na comhaid is déanaí"
+
+msgid "Group"
+msgstr "Grúpa"
+
+msgid "Highest priority"
+msgstr "An tosaíocht is airde"
+
+msgid "High priority"
+msgstr "Tosaíocht ard"
+
+msgid "Medium priority"
+msgstr "Tosaíocht mheánach"
+
+msgid "Normal priority"
+msgstr "Gnáth-thosaíocht"
+
+msgid "Low priority"
+msgstr "Tosaíocht íseal"
+
+msgid "Lowest priority"
+msgstr "An tosaíocht is ísle"
+
+msgid "Homepage"
+msgstr "Leathanach baile"
+
+msgid "How many files"
+msgstr "Cé mhéad comhad"
+
+msgid "Insert a Templater template"
+msgstr "Cuir teimpléad Templater isteach"
+
+msgid "Invalid date"
+msgstr "Dáta neamhbhailí"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "A chosán sa chruinneachán, mar shampla Baile nó Nótaí/Tús; folamh: nóta laethúil an lae inniu"
+
+msgid "Kanban boards"
+msgstr "Cláir Kanban"
+
+msgid "Lane"
+msgstr "Colún"
+
+msgid "List Extensions"
+msgstr "Liostaigh na sínte"
+
+msgid "List tasks"
+msgstr "Liostaigh na tascanna"
+
+msgid "Make the note of {date}"
+msgstr "Déan nóta {date}"
+
+msgid "Move a card"
+msgstr "Bog cárta"
+
+msgid "Move the column"
+msgstr "Bog an colún"
+
+msgid "Move the column left"
+msgstr "Bog an colún ar chlé"
+
+msgid "Move the column right"
+msgstr "Bog an colún ar dheis"
+
+msgid "Move to {name}"
+msgstr "Bog go {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Gníomh nua: cuir líne le nóta"
+
+msgid "New action: make a note from a template"
+msgstr "Gníomh nua: déan nóta ó theimpléad"
+
+msgid "New action: the macro just recorded"
+msgstr "Gníomh nua: an macra atá díreach taifeadta"
+
+msgid "New cards go first"
+msgstr "Téann cártaí nua ar dtús"
+
+msgid "New Kanban board"
+msgstr "Clár Kanban nua"
+
+msgid "Previous month"
+msgstr "An mhí roimhe"
+
+msgid "Next month"
+msgstr "An mhí seo chugainn"
+
+msgid "No date"
+msgstr "Gan dáta"
+
+msgid "No tags"
+msgstr "Gan chlibeanna"
+
+msgid "Note"
+msgstr "Nóta"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Nótaí an bhreiseáin Kanban, léirithe mar chláir a mbogtar a gcártaí leis an luch"
+
+msgid "Nothing found"
+msgstr "Níor aimsíodh faic"
+
+msgid "Not recurring"
+msgstr "Ní athfhillteach"
+
+msgid "Recurring"
+msgstr "Athfhillteach"
+
+msgid "Open a day's note"
+msgstr "Oscail nóta lae"
+
+msgid "Open a Note at a Line"
+msgstr "Oscail nóta ag líne"
+
+msgid "Open it with the vault"
+msgstr "Oscail é leis an gcruinneachán"
+
+msgid "Open the homepage"
+msgstr "Oscail an leathanach baile"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Cuir an chéad cheann eile de thasc athfhillteach faoina bhun"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Ní ritheann Pyrite aon script: fágtar na línte seo ar lár: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Iarratais ar an gcruinneachán, i mbloic dataview, agus réimsí scríofa eochair:: luach"
+
+msgid "Query the vault"
+msgstr "Ceistigh an cruinneachán"
+
+msgid "Quick actions"
+msgstr "Gníomhartha tapa"
+
+msgid "Reading the vault…"
+msgstr "Ag léamh an chruinneacháin…"
+
+msgid "Read the icon property"
+msgstr "Léigh an t-airí icon"
+
+msgid "Recent files"
+msgstr "Comhaid is déanaí"
+
+msgid "Remove an action"
+msgstr "Bain gníomh"
+
+msgid "Remove its icon"
+msgstr "Bain a dheilbhín"
+
+msgid "Rename the column"
+msgstr "Athainmnigh an colún"
+
+msgid "Rename the tag"
+msgstr "Athainmnigh an chlib"
+
+msgid "Replace the templates in the open note"
+msgstr "Ionadaigh na teimpléid sa nóta oscailte"
+
+msgid "Reset the style settings"
+msgstr "Athshocraigh na socruithe stíle"
+
+msgid "Set an Extension's Setting"
+msgstr "Athraigh socrú sínidh"
+
+msgid "Show the calendar"
+msgstr "Taispeáin an féilire"
+
+msgid "Show the recent files"
+msgstr "Taispeáin na comhaid is déanaí"
+
+msgid "Show the style settings"
+msgstr "Taispeáin na socruithe stíle"
+
+msgid "Show the weeks' numbers"
+msgstr "Taispeáin uimhreacha na seachtainí"
+
+msgid "Show your actions"
+msgstr "Taispeáin do ghníomhartha"
+
+msgid "Style settings"
+msgstr "Socruithe stíle"
+
+msgid "Tag"
+msgstr "Clib"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Clibeanna athainmnithe agus cumasctha sna nótaí go léir in éineacht"
+
+msgid "Tag tools"
+msgstr "Uirlisí clibeanna"
+
+msgid "Tasks"
+msgstr "Tascanna"
+
+msgid "Template"
+msgstr "Teimpléad"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Teimpléid scríofa don bhreiseán Templater, gan a JavaScript: dátaí, teidil, ceisteanna"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Bloic ad-note an bhreiseáin Admonition, léirithe mar bhoscaí glaoite"
+
+msgid "The note has no heading “{name}”"
+msgstr "Níl aon cheannteideal “{name}” sa nóta"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Na nótaí a osclaíodh le déanaí, liostaithe sa phainéal ar chlé"
+
+msgid "The notes you open will be listed here"
+msgstr "Liostófar anseo na nótaí a osclaíonn tú"
+
+msgid "There is a note “{name}” already"
+msgstr "Tá nóta “{name}” ann cheana"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Tá clib #{tag} ann cheana: cuir tic le Cumaisc chun ceann amháin a dhéanamh díobh. Ní féidir idirdhealú eatarthu ina dhiaidh sin."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Na socruithe a dhearbhaíonn téamaí agus blúirí ina CSS, sa phainéal ar dheis"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Ní dhearbhaíonn an téama ná na blúirí in úsáid aon socrú"
+
+msgid "Tick a listed task"
+msgstr "Ticeáil tasc liostaithe"
+
+msgid "Tick the card"
+msgstr "Ticeáil an cárta"
+
+msgid "Title"
+msgstr "Teideal"
+
+msgid "To do"
+msgstr "Le déanamh"
+
+msgid "Toggle the task done"
+msgstr "Scoránaigh an tasc idir déanta agus gan déanamh"
+
+msgid "Weeks start on Monday"
+msgstr "Tosaíonn an tseachtain Dé Luain"
+
+msgid "Write a Note"
+msgstr "Scríobh nóta"
+
+msgid "Write the day a task is done"
+msgstr "Scríobh an lá a ndéantar tasc"
+
+msgid "Today"
+msgstr "Inniu"
+
+msgid "January"
+msgstr "Eanáir"
+
+msgid "February"
+msgstr "Feabhra"
+
+msgid "March"
+msgstr "Márta"
+
+msgid "April"
+msgstr "Aibreán"
+
+msgid "May"
+msgstr "Bealtaine"
+
+msgid "June"
+msgstr "Meitheamh"
+
+msgid "July"
+msgstr "Iúil"
+
+msgid "August"
+msgstr "Lúnasa"
+
+msgid "September"
+msgstr "Meán Fómhair"
+
+msgid "October"
+msgstr "Deireadh Fómhair"
+
+msgid "November"
+msgstr "Samhain"
+
+msgid "December"
+msgstr "Nollaig"
+
+msgid "Monday"
+msgstr "Dé Luain"
+
+msgid "Tuesday"
+msgstr "Dé Máirt"
+
+msgid "Wednesday"
+msgstr "Dé Céadaoin"
+
+msgid "Thursday"
+msgstr "Déardaoin"
+
+msgid "Friday"
+msgstr "Dé hAoine"
+
+msgid "Saturday"
+msgstr "Dé Sathairn"
+
+msgid "Sunday"
+msgstr "Dé Domhnaigh"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Socruithe › Sínte"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tasc"
+msgstr[1] "{n} thasc"
+msgstr[2] "{n} thasc"
+msgstr[3] "{n} dtasc"
+msgstr[4] "{n} tasc"

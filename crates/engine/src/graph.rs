@@ -79,12 +79,7 @@ pub struct NoteText {
 pub fn read_note(text: &str) -> NoteText {
     let properties = text_properties(text);
     let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
-    // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
-    for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
-        let items = value.items();
-        let words = items.iter().flat_map(|t| t.split_whitespace());
-        tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
-    }
+    tags.extend(pyrite_extend::property_tags(&properties));
     let wikilinks = pyrite_formats::wikilink_spans(text);
     let markdown_links = markdown_link_spans(text);
     let embeds = wikilinks

@@ -105,6 +105,8 @@ impl App {
         self.input(&ctx);
         self.keyboard_owner(&ctx);
         let asks = self.places(ui, &ctx);
+        // (Read for the next frame: the modules' own draw what they have meanwhile.)
+        self.editor.drawings.follow(&ctx, &mut self.session);
         self.refresh_suggestions();
         self.suggestions(&ctx);
         self.answer(asks);
@@ -631,6 +633,9 @@ impl App {
                 LeftView::Search => self.search.show(ui, look, s),
                 LeftView::Tags => self.tags_pane.show(ui, look, s),
                 LeftView::Bookmarks => self.bookmarks.show(ui, look, s),
+                LeftView::Extension(id) => {
+                    panels::extension(ui, look, s, &mut self.editor.drawings, shell::EXPLORER, id.0)
+                }
             };
             switch.or(view)
         })
@@ -734,6 +739,9 @@ impl App {
                 RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
                 RightView::Footnotes => panels::footnotes(ui, look, s),
                 RightView::Chat => self.chat.show(ui, look, s),
+                RightView::Extension(id) => {
+                    panels::extension(ui, look, s, &mut self.editor.drawings, shell::BACKLINKS, id.0)
+                }
                 RightView::LocalGraph => {
                     *graph_ask = self.side_graph.show_side(ui, look, s);
                     None
@@ -844,7 +852,8 @@ impl App {
         let ask = shown.inner;
         // Opening a note (or making one, which opens it) closes the drawer: the note is wanted.
         let opens =
-            matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::NewNote(_) | Ask::Find(..) | Ask::Caret(_)));
+            matches!(ask, Some(Ask::Open(_) | Ask::OpenInNewTab(_) | Ask::NewNote(_) | Ask::Find(..) | Ask::Caret(_)))
+                || matches!(&ask, Some(Ask::Widget(act, _)) if act.opens(&self.session));
         if opens {
             // A note opened shows itself; the keyboard waits for it to be touched.
             self.editor.touched = false;

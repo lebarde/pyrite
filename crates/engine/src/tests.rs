@@ -710,9 +710,10 @@ fn command_traits_are_flags_matching_their_areas() {
             "file.share",
         ];
         // The notes' commands by path that write (`cmd::notes`).
-        let writes_a_note = ["note.edit", "note.create"].contains(&id);
+        let writes_a_note = ["note.edit", "note.create", "note.write"].contains(&id);
         let files = (id.starts_with("file.") || id.starts_with("vault.")) && !read_only.contains(&id) || writes_a_note;
-        assert_eq!(spec.touches_files, files, "{id}");
+        // (A module's command says so itself, by what it declares it changes.)
+        assert!(spec.touches_files == files || id.starts_with(pyrite_extend::PREFIX), "{id}");
         assert_eq!(spec.moves_caret, id.starts_with("caret.") || id.starts_with("select."), "{id}");
         assert_eq!(spec.recordable, !id.starts_with("tools."), "{id}");
         assert_eq!(spec.joins_typing, id == "text.insert", "{id}");
@@ -775,6 +776,10 @@ fn every_text_the_window_shows_is_translated() {
     use pyrite_i18n::{Lang, tr_in};
     let mut s = Session::new(sample_document());
     s.chat.available = true;
+    // Every module on: its commands, its views and its settings show their texts too.
+    for l in crate::plugins::built_in() {
+        s.run("plugins.setCorePlugin", &serde_json::json!({"plugin": l.about.id, "on": true})).unwrap();
+    }
     let mut missing = Vec::new();
     let langs: Vec<Lang> = Lang::ALL.iter().copied().filter(|l| *l != Lang::En).collect();
     let mut check = |t: &str, what: &str| {
@@ -787,6 +792,25 @@ fn every_text_the_window_shows_is_translated() {
     for c in s.registry().all() {
         check(c.label, c.id);
         check(c.location, c.id);
+    }
+    // What a form asks for, for a module's command.
+    let asks = |c: &&crate::CommandSpec| {
+        c.id.starts_with(pyrite_extend::PREFIX) && c.shape.iter().any(|s| s.fields.iter().any(|f| f.required))
+    };
+    for c in s.registry().all().iter().filter(|c| c.palette).filter(asks) {
+        for f in c.shape.iter().flat_map(|shape| &shape.fields) {
+            // (As the form writes it: `atTop` is At top.)
+            let mut name: String = f
+                .name
+                .chars()
+                .map(|c| if c.is_uppercase() { format!(" {}", c.to_lowercase()) } else { c.into() })
+                .collect();
+            name.get_mut(..1).into_iter().for_each(str::make_ascii_uppercase);
+            check(&name, c.id);
+            for one in f.schema["enum"].as_array().into_iter().flatten() {
+                check(one.as_str().unwrap_or(""), c.id);
+            }
+        }
     }
     // Every context's hints: a sample of sessions in each.
     let mut contexts = vec![Session::new(sample_document())];

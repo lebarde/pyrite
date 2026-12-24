@@ -6431,3 +6431,422 @@ msgstr "(standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Öppna ett valv så blir varje anteckning en stjärna här, varje länk en linje mellan två av dem: en levande karta över det du vet, att vandra i genom att följa dess trådar."
+
+msgid "Add a card"
+msgstr "Lägg till ett kort"
+
+msgid "Add a column"
+msgstr "Lägg till en kolumn"
+
+msgid "Added to {name}"
+msgstr "Tillagt i {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "En mapps ikon gäller för dess anteckningar"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "En månad i högra panelen, med en prick på de dagar som har en dagsanteckning"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "En åtgärd är ett eget kommando: den får en tangent i Inställningar › Kortkommandon"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "En tom fråga: skriv LIST, TABLE, TASK eller CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "En ikon eller en emoji du väljer framför en fil eller en mapp"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "En anteckning att återvända till med en tangent, och som valvet öppnas på"
+
+msgid "Archive the card"
+msgstr "Arkivera kortet"
+
+msgid "Ask before making a day's note"
+msgstr "Fråga innan en dags anteckning skapas"
+
+msgid "Asking the vault…"
+msgstr "Valvet tillfrågas…"
+
+msgid "At top"
+msgstr "Överst"
+
+msgid "A value"
+msgstr "Ett värde"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Change a style setting"
+msgstr "Ändra en stilinställning"
+
+msgid "Change the calendar's month"
+msgstr "Ändra kalenderns månad"
+
+msgid "Choose an icon"
+msgstr "Välj en ikon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Egna kommandon: lägg till en rad i en anteckning, gör en anteckning av en mall, kör ett makro"
+
+msgid "Date and time format"
+msgstr "Format för datum och tid"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Uppgifter med datum och upprepning, och tasks-blocken som listar dem från hela valvet"
+
+msgid "Delete the card"
+msgstr "Ta bort kortet"
+
+msgid "Delete the column"
+msgstr "Ta bort kolumnen"
+
+msgid "Doing"
+msgstr "Pågår"
+
+msgid "Done"
+msgstr "Klart"
+
+msgid "Draw with an Extension"
+msgstr "Rita med ett tillägg"
+
+msgid "Edit the card"
+msgstr "Redigera kortet"
+
+msgid "Extensions"
+msgstr "Tillägg"
+
+msgid "File icons"
+msgstr "Filikoner"
+
+msgid "Forget the recent files"
+msgstr "Glöm de senaste filerna"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Highest priority"
+msgstr "Högsta prioritet"
+
+msgid "High priority"
+msgstr "Hög prioritet"
+
+msgid "Medium priority"
+msgstr "Medelhög prioritet"
+
+msgid "Normal priority"
+msgstr "Normal prioritet"
+
+msgid "Low priority"
+msgstr "Låg prioritet"
+
+msgid "Lowest priority"
+msgstr "Lägsta prioritet"
+
+msgid "Homepage"
+msgstr "Startsida"
+
+msgid "How many files"
+msgstr "Hur många filer"
+
+msgid "Insert a Templater template"
+msgstr "Infoga en Templater-mall"
+
+msgid "Invalid date"
+msgstr "Ogiltigt datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Dess sökväg i valvet, som Hem eller Anteckningar/Start; tomt: dagens dagsanteckning"
+
+msgid "Kanban boards"
+msgstr "Kanban-tavlor"
+
+msgid "Lane"
+msgstr "Kolumn"
+
+msgid "List Extensions"
+msgstr "Lista tilläggen"
+
+msgid "List tasks"
+msgstr "Lista uppgifterna"
+
+msgid "Make the note of {date}"
+msgstr "Skapa anteckningen för {date}"
+
+msgid "Move a card"
+msgstr "Flytta ett kort"
+
+msgid "Move the column"
+msgstr "Flytta kolumnen"
+
+msgid "Move the column left"
+msgstr "Flytta kolumnen åt vänster"
+
+msgid "Move the column right"
+msgstr "Flytta kolumnen åt höger"
+
+msgid "Move to {name}"
+msgstr "Flytta till {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ny åtgärd: lägg till en rad i en anteckning"
+
+msgid "New action: make a note from a template"
+msgstr "Ny åtgärd: gör en anteckning av en mall"
+
+msgid "New action: the macro just recorded"
+msgstr "Ny åtgärd: makrot som just spelades in"
+
+msgid "New cards go first"
+msgstr "Nya kort hamnar först"
+
+msgid "New Kanban board"
+msgstr "Ny Kanban-tavla"
+
+msgid "Previous month"
+msgstr "Föregående månad"
+
+msgid "Next month"
+msgstr "Nästa månad"
+
+msgid "No date"
+msgstr "Inget datum"
+
+msgid "No tags"
+msgstr "Inga taggar"
+
+msgid "Note"
+msgstr "Anteckning"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Anteckningar gjorda med tillägget Kanban, visade som tavlor vars kort flyttas med musen"
+
+msgid "Nothing found"
+msgstr "Inget hittades"
+
+msgid "Not recurring"
+msgstr "Upprepas inte"
+
+msgid "Recurring"
+msgstr "Upprepas"
+
+msgid "Open a day's note"
+msgstr "Öppna en dags anteckning"
+
+msgid "Open a Note at a Line"
+msgstr "Öppna en anteckning vid en rad"
+
+msgid "Open it with the vault"
+msgstr "Öppna den med valvet"
+
+msgid "Open the homepage"
+msgstr "Öppna startsidan"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Lägg nästa av en upprepad uppgift under den"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite kör inga skript: de här raderna utelämnas: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Frågor till valvet, i dataview-block, och fält skrivna nyckel:: värde"
+
+msgid "Query the vault"
+msgstr "Fråga valvet"
+
+msgid "Quick actions"
+msgstr "Snabbåtgärder"
+
+msgid "Reading the vault…"
+msgstr "Valvet läses…"
+
+msgid "Read the icon property"
+msgstr "Läs egenskapen icon"
+
+msgid "Recent files"
+msgstr "Senaste filer"
+
+msgid "Remove an action"
+msgstr "Ta bort en åtgärd"
+
+msgid "Remove its icon"
+msgstr "Ta bort dess ikon"
+
+msgid "Rename the column"
+msgstr "Byt namn på kolumnen"
+
+msgid "Rename the tag"
+msgstr "Byt namn på taggen"
+
+msgid "Replace the templates in the open note"
+msgstr "Ersätt mallarna i den öppna anteckningen"
+
+msgid "Reset the style settings"
+msgstr "Återställ stilinställningarna"
+
+msgid "Set an Extension's Setting"
+msgstr "Ändra ett tilläggs inställning"
+
+msgid "Show the calendar"
+msgstr "Visa kalendern"
+
+msgid "Show the recent files"
+msgstr "Visa de senaste filerna"
+
+msgid "Show the style settings"
+msgstr "Visa stilinställningarna"
+
+msgid "Show the weeks' numbers"
+msgstr "Visa veckonumren"
+
+msgid "Show your actions"
+msgstr "Visa dina åtgärder"
+
+msgid "Style settings"
+msgstr "Stilinställningar"
+
+msgid "Tag"
+msgstr "Tagg"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Taggar som byter namn och slås samman i alla anteckningar på en gång"
+
+msgid "Tag tools"
+msgstr "Taggverktyg"
+
+msgid "Tasks"
+msgstr "Uppgifter"
+
+msgid "Template"
+msgstr "Mall"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Mallar skrivna för tillägget Templater, utan deras JavaScript: datum, titlar, frågor"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Tillägget Admonitions ad-note-block, visade som infoblock"
+
+msgid "The note has no heading “{name}”"
+msgstr "Anteckningen har ingen rubrik ”{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "De senast öppnade anteckningarna, listade i vänstra panelen"
+
+msgid "The notes you open will be listed here"
+msgstr "Anteckningarna du öppnar listas här"
+
+msgid "There is a note “{name}” already"
+msgstr "Det finns redan en anteckning ”{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Det finns redan en tagg #{tag}: kryssa för Slå samman för att göra dem till en. Efteråt går de inte att skilja åt."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Inställningarna som teman och snuttar anger i sin CSS, i högra panelen"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Temat och snuttarna som används anger ingen inställning"
+
+msgid "Tick a listed task"
+msgstr "Bocka av en listad uppgift"
+
+msgid "Tick the card"
+msgstr "Bocka av kortet"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "To do"
+msgstr "Att göra"
+
+msgid "Toggle the task done"
+msgstr "Växla uppgiften mellan gjord och ogjord"
+
+msgid "Weeks start on Monday"
+msgstr "Veckan börjar på måndag"
+
+msgid "Write a Note"
+msgstr "Skriv en anteckning"
+
+msgid "Write the day a task is done"
+msgstr "Skriv dagen då en uppgift blir gjord"
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "January"
+msgstr "januari"
+
+msgid "February"
+msgstr "februari"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "juni"
+
+msgid "July"
+msgstr "juli"
+
+msgid "August"
+msgstr "augusti"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"
+
+msgid "Monday"
+msgstr "måndag"
+
+msgid "Tuesday"
+msgstr "tisdag"
+
+msgid "Wednesday"
+msgstr "onsdag"
+
+msgid "Thursday"
+msgstr "torsdag"
+
+msgid "Friday"
+msgstr "fredag"
+
+msgid "Saturday"
+msgstr "lördag"
+
+msgid "Sunday"
+msgstr "söndag"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Inställningar › Tillägg"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} uppgift"
+msgstr[1] "{n} uppgifter"

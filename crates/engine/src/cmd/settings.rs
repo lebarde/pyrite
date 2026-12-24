@@ -388,6 +388,7 @@ pub fn describe(s: &Session) -> Value {
         sections.push(toolbars_section(s));
         sections.push(palette_section(s));
         sections.push(plugins_section(s));
+        sections.push(crate::cmd::plugins::section(s));
         sections.push(snippets_section(s));
         sections.push(json!({"id": "hotkeys", "label": "Hotkeys", "settings": [
             {"id": "hotkeys", "label": "Hotkeys", "doc": "Click a command's keys to change them. Hotkeys are saved with the vault", "kind": "hotkeys"},

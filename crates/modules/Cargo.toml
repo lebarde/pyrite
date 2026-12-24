@@ -1,0 +1,24 @@
+[package]
+name = "pyrite-modules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L3: its own extensions, turned on one by one"
+
+[dependencies]
+pyrite-extend = { workspace = true }
+pyrite-formats = { workspace = true }
+pyrite-i18n = { workspace = true }
+pyrite-model = { workspace = true }
+pyrite-value = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+# Patterns in queries (pure Rust, MIT/Apache-2.0, the Rust project's; linear-time matching, so a
+# hostile pattern can't hang a query).
+regex = "1"
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

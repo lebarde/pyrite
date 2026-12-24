@@ -434,6 +434,8 @@ fn clear_history_asks_for_a_second_click() {
 #[test]
 fn the_hotkeys_are_filtered_by_their_keys() {
     let mut h = harness(no_properties());
+    // (Tall enough for every section of the settings to be in sight.)
+    h.set_size(egui::vec2(900.0, 720.0));
     h.state_mut().session.run("hotkeys.set", &json!({"command": "recovery.list", "key": "Mod+Alt+Shift+9"})).unwrap();
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
@@ -470,6 +472,7 @@ fn the_hotkeys_are_filtered_by_their_keys() {
 #[test]
 fn a_hotkey_is_chosen_in_the_settings() {
     let mut h = harness(no_properties());
+    h.set_size(egui::vec2(900.0, 720.0));
     h.state_mut().run("workspace.openSettings", json!({}));
     h.run();
     h.get_all_by_label("Hotkeys").next().unwrap().click();

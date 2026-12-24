@@ -6473,3 +6473,426 @@ msgstr "(rhagosodedig)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Agorwch goffr a daw pob nodyn yn seren yma, pob dolen yn llinell rhwng dwy ohonynt: map byw o’r hyn a wyddoch, i grwydro drwyddo gan ddilyn ei edefynnau."
+
+msgid "Add a card"
+msgstr "Ychwanegu cerdyn"
+
+msgid "Add a column"
+msgstr "Ychwanegu colofn"
+
+msgid "Added to {name}"
+msgstr "Ychwanegwyd at {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Mae eicon ffolder yn cyfrif am ei nodiadau"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mis yn y panel de, gyda dot ar y dyddiau sydd â nodyn dyddiol"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Gorchymyn o’ch eiddo chi yw gweithred: caiff fysell yn Gosodiadau › Bysellau brys"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Ymholiad gwag: ysgrifennwch LIST, TABLE, TASK neu CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Eicon neu emoji o’ch dewis o flaen ffeil neu ffolder"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Nodyn i ddychwelyd ato â bysell, ac i agor y coffr arno"
+
+msgid "Archive the card"
+msgstr "Archifo’r cerdyn"
+
+msgid "Ask before making a day's note"
+msgstr "Gofyn cyn creu nodyn diwrnod"
+
+msgid "Asking the vault…"
+msgstr "Yn holi’r coffr…"
+
+msgid "At top"
+msgstr "Ar y brig"
+
+msgid "A value"
+msgstr "Gwerth"
+
+msgid "Calendar"
+msgstr "Calendr"
+
+msgid "Change a style setting"
+msgstr "Newid gosodiad arddull"
+
+msgid "Change the calendar's month"
+msgstr "Newid mis y calendr"
+
+msgid "Choose an icon"
+msgstr "Dewis eicon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Eich gorchmynion eich hun: ychwanegu llinell at nodyn, creu nodyn o dempled, rhedeg macro"
+
+msgid "Date and time format"
+msgstr "Fformat dyddiad ac amser"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Tasgau â dyddiad a rhai sy’n ailadrodd, a’r blociau tasks sy’n eu rhestru o’r coffr cyfan"
+
+msgid "Delete the card"
+msgstr "Dileu’r cerdyn"
+
+msgid "Delete the column"
+msgstr "Dileu’r golofn"
+
+msgid "Doing"
+msgstr "Ar waith"
+
+msgid "Done"
+msgstr "Wedi’i wneud"
+
+msgid "Draw with an Extension"
+msgstr "Lluniadu gydag estyniad"
+
+msgid "Edit the card"
+msgstr "Golygu’r cerdyn"
+
+msgid "Extensions"
+msgstr "Estyniadau"
+
+msgid "File icons"
+msgstr "Eiconau ffeiliau"
+
+msgid "Forget the recent files"
+msgstr "Anghofio’r ffeiliau diweddar"
+
+msgid "Group"
+msgstr "Grŵp"
+
+msgid "Highest priority"
+msgstr "Blaenoriaeth uchaf"
+
+msgid "High priority"
+msgstr "Blaenoriaeth uchel"
+
+msgid "Medium priority"
+msgstr "Blaenoriaeth ganolig"
+
+msgid "Normal priority"
+msgstr "Blaenoriaeth arferol"
+
+msgid "Low priority"
+msgstr "Blaenoriaeth isel"
+
+msgid "Lowest priority"
+msgstr "Blaenoriaeth isaf"
+
+msgid "Homepage"
+msgstr "Tudalen gartref"
+
+msgid "How many files"
+msgstr "Faint o ffeiliau"
+
+msgid "Insert a Templater template"
+msgstr "Mewnosod templed Templater"
+
+msgid "Invalid date"
+msgstr "Dyddiad annilys"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Ei lwybr yn y coffr, fel Cartref neu Nodiadau/Dechrau; gwag: nodyn dyddiol heddiw"
+
+msgid "Kanban boards"
+msgstr "Byrddau Kanban"
+
+msgid "Lane"
+msgstr "Colofn"
+
+msgid "List Extensions"
+msgstr "Rhestru’r estyniadau"
+
+msgid "List tasks"
+msgstr "Rhestru’r tasgau"
+
+msgid "Make the note of {date}"
+msgstr "Creu nodyn {date}"
+
+msgid "Move a card"
+msgstr "Symud cerdyn"
+
+msgid "Move the column"
+msgstr "Symud y golofn"
+
+msgid "Move the column left"
+msgstr "Symud y golofn i’r chwith"
+
+msgid "Move the column right"
+msgstr "Symud y golofn i’r dde"
+
+msgid "Move to {name}"
+msgstr "Symud i {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Gweithred newydd: ychwanegu llinell at nodyn"
+
+msgid "New action: make a note from a template"
+msgstr "Gweithred newydd: creu nodyn o dempled"
+
+msgid "New action: the macro just recorded"
+msgstr "Gweithred newydd: y macro sydd newydd ei recordio"
+
+msgid "New cards go first"
+msgstr "Cardiau newydd sy’n mynd gyntaf"
+
+msgid "New Kanban board"
+msgstr "Bwrdd Kanban newydd"
+
+msgid "Previous month"
+msgstr "Mis blaenorol"
+
+msgid "Next month"
+msgstr "Mis nesaf"
+
+msgid "No date"
+msgstr "Dim dyddiad"
+
+msgid "No tags"
+msgstr "Dim tagiau"
+
+msgid "Note"
+msgstr "Nodyn"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Nodiadau’r ategyn Kanban, wedi’u dangos fel byrddau y symudir eu cardiau â’r llygoden"
+
+msgid "Nothing found"
+msgstr "Dim byd wedi’i ganfod"
+
+msgid "Not recurring"
+msgstr "Ddim yn ailadrodd"
+
+msgid "Recurring"
+msgstr "Yn ailadrodd"
+
+msgid "Open a day's note"
+msgstr "Agor nodyn diwrnod"
+
+msgid "Open a Note at a Line"
+msgstr "Agor nodyn wrth linell"
+
+msgid "Open it with the vault"
+msgstr "Ei agor gyda’r coffr"
+
+msgid "Open the homepage"
+msgstr "Agor y dudalen gartref"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Rhoi’r nesaf o dasg sy’n ailadrodd oddi tani"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Nid yw Pyrite yn rhedeg sgriptiau: gadewir y llinellau hyn allan: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Ymholiadau dros y coffr, mewn blociau dataview, a meysydd wedi’u hysgrifennu allwedd:: gwerth"
+
+msgid "Query the vault"
+msgstr "Holi’r coffr"
+
+msgid "Quick actions"
+msgstr "Gweithredoedd cyflym"
+
+msgid "Reading the vault…"
+msgstr "Yn darllen y coffr…"
+
+msgid "Read the icon property"
+msgstr "Darllen y briodwedd icon"
+
+msgid "Recent files"
+msgstr "Ffeiliau diweddar"
+
+msgid "Remove an action"
+msgstr "Tynnu gweithred"
+
+msgid "Remove its icon"
+msgstr "Tynnu ei eicon"
+
+msgid "Rename the column"
+msgstr "Ailenwi’r golofn"
+
+msgid "Rename the tag"
+msgstr "Ailenwi’r tag"
+
+msgid "Replace the templates in the open note"
+msgstr "Amnewid y templedi yn y nodyn agored"
+
+msgid "Reset the style settings"
+msgstr "Ailosod y gosodiadau arddull"
+
+msgid "Set an Extension's Setting"
+msgstr "Newid gosodiad estyniad"
+
+msgid "Show the calendar"
+msgstr "Dangos y calendr"
+
+msgid "Show the recent files"
+msgstr "Dangos y ffeiliau diweddar"
+
+msgid "Show the style settings"
+msgstr "Dangos y gosodiadau arddull"
+
+msgid "Show the weeks' numbers"
+msgstr "Dangos rhifau’r wythnosau"
+
+msgid "Show your actions"
+msgstr "Dangos eich gweithredoedd"
+
+msgid "Style settings"
+msgstr "Gosodiadau arddull"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tagiau wedi’u hailenwi a’u huno yn yr holl nodiadau ar unwaith"
+
+msgid "Tag tools"
+msgstr "Offer tagiau"
+
+msgid "Tasks"
+msgstr "Tasgau"
+
+msgid "Template"
+msgstr "Templed"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templedi a ysgrifennwyd ar gyfer yr ategyn Templater, heb eu JavaScript: dyddiadau, teitlau, cwestiynau"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Blociau ad-note yr ategyn Admonition, wedi’u dangos fel blychau amlygu"
+
+msgid "The note has no heading “{name}”"
+msgstr "Nid oes pennawd “{name}” yn y nodyn"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Y nodiadau a agorwyd yn ddiweddar, wedi’u rhestru yn y panel chwith"
+
+msgid "The notes you open will be listed here"
+msgstr "Rhestrir yma’r nodiadau a agorwch"
+
+msgid "There is a note “{name}” already"
+msgstr "Mae nodyn “{name}” eisoes"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Mae tag #{tag} eisoes: ticiwch Uno i’w gwneud yn un. Ni ellir eu gwahaniaethu wedyn."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Y gosodiadau y mae themâu a phytiau yn eu datgan yn eu CSS, yn y panel de"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Nid yw’r thema na’r pytiau a ddefnyddir yn datgan unrhyw osodiad"
+
+msgid "Tick a listed task"
+msgstr "Ticio tasg a restrwyd"
+
+msgid "Tick the card"
+msgstr "Ticio’r cerdyn"
+
+msgid "Title"
+msgstr "Teitl"
+
+msgid "To do"
+msgstr "I’w wneud"
+
+msgid "Toggle the task done"
+msgstr "Toglo’r dasg rhwng wedi’i gwneud a heb ei gwneud"
+
+msgid "Weeks start on Monday"
+msgstr "Mae’r wythnos yn dechrau ddydd Llun"
+
+msgid "Write a Note"
+msgstr "Ysgrifennu nodyn"
+
+msgid "Write the day a task is done"
+msgstr "Ysgrifennu’r diwrnod y gwneir tasg"
+
+msgid "Today"
+msgstr "Heddiw"
+
+msgid "January"
+msgstr "Ionawr"
+
+msgid "February"
+msgstr "Chwefror"
+
+msgid "March"
+msgstr "Mawrth"
+
+msgid "April"
+msgstr "Ebrill"
+
+msgid "May"
+msgstr "Mai"
+
+msgid "June"
+msgstr "Mehefin"
+
+msgid "July"
+msgstr "Gorffennaf"
+
+msgid "August"
+msgstr "Awst"
+
+msgid "September"
+msgstr "Medi"
+
+msgid "October"
+msgstr "Hydref"
+
+msgid "November"
+msgstr "Tachwedd"
+
+msgid "December"
+msgstr "Rhagfyr"
+
+msgid "Monday"
+msgstr "Dydd Llun"
+
+msgid "Tuesday"
+msgstr "Dydd Mawrth"
+
+msgid "Wednesday"
+msgstr "Dydd Mercher"
+
+msgid "Thursday"
+msgstr "Dydd Iau"
+
+msgid "Friday"
+msgstr "Dydd Gwener"
+
+msgid "Saturday"
+msgstr "Dydd Sadwrn"
+
+msgid "Sunday"
+msgstr "Dydd Sul"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Gosodiadau › Estyniadau"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tasg"
+msgstr[1] "{n} tasg"
+msgstr[2] "{n} tasg"
+msgstr[3] "{n} tasg"
+msgstr[4] "{n} tasg"
+msgstr[5] "{n} tasg"

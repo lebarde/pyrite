@@ -6431,3 +6431,422 @@ msgstr "(sjálfgefið)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Opnaðu hvelfingu og hver minnispunktur verður stjarna hér, hver tengill lína milli tveggja þeirra: lifandi kort af því sem þú veist, til að reika um með því að fylgja þráðum þess."
+
+msgid "Add a card"
+msgstr "Bæta við spjaldi"
+
+msgid "Add a column"
+msgstr "Bæta við dálki"
+
+msgid "Added to {name}"
+msgstr "Bætt við {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Tákn möppu gildir fyrir minnispunkta hennar"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mánuður í hægra spjaldinu, með punkti á þeim dögum sem eiga dagbókarfærslu"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Aðgerð er skipun eftir þig: hún fær lykil í Stillingar › Flýtilyklar"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tóm fyrirspurn: skrifaðu LIST, TABLE, TASK eða CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Tákn eða tjámerki að eigin vali á undan skrá eða möppu"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Minnispunktur til að snúa aftur til með einum lykli, og sem hvelfingin opnast á"
+
+msgid "Archive the card"
+msgstr "Setja spjaldið í geymslu"
+
+msgid "Ask before making a day's note"
+msgstr "Spyrja áður en færsla dags er búin til"
+
+msgid "Asking the vault…"
+msgstr "Spyr hvelfinguna…"
+
+msgid "At top"
+msgstr "Efst"
+
+msgid "A value"
+msgstr "Gildi"
+
+msgid "Calendar"
+msgstr "Dagatal"
+
+msgid "Change a style setting"
+msgstr "Breyta stílstillingu"
+
+msgid "Change the calendar's month"
+msgstr "Skipta um mánuð í dagatalinu"
+
+msgid "Choose an icon"
+msgstr "Velja tákn"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Þínar eigin skipanir: bæta línu við minnispunkt, búa til minnispunkt eftir sniðmáti, keyra fjölva"
+
+msgid "Date and time format"
+msgstr "Snið dagsetningar og tíma"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Verkefni með dagsetningu og endurtekningu, og tasks-blokkir sem telja þau upp úr allri hvelfingunni"
+
+msgid "Delete the card"
+msgstr "Eyða spjaldinu"
+
+msgid "Delete the column"
+msgstr "Eyða dálkinum"
+
+msgid "Doing"
+msgstr "Í vinnslu"
+
+msgid "Done"
+msgstr "Lokið"
+
+msgid "Draw with an Extension"
+msgstr "Teikna með viðbót"
+
+msgid "Edit the card"
+msgstr "Breyta spjaldinu"
+
+msgid "Extensions"
+msgstr "Viðbætur"
+
+msgid "File icons"
+msgstr "Skráatákn"
+
+msgid "Forget the recent files"
+msgstr "Gleyma nýlegum skrám"
+
+msgid "Group"
+msgstr "Hópur"
+
+msgid "Highest priority"
+msgstr "Hæsti forgangur"
+
+msgid "High priority"
+msgstr "Hár forgangur"
+
+msgid "Medium priority"
+msgstr "Miðlungs forgangur"
+
+msgid "Normal priority"
+msgstr "Venjulegur forgangur"
+
+msgid "Low priority"
+msgstr "Lágur forgangur"
+
+msgid "Lowest priority"
+msgstr "Lægsti forgangur"
+
+msgid "Homepage"
+msgstr "Heimasíða"
+
+msgid "How many files"
+msgstr "Hversu margar skrár"
+
+msgid "Insert a Templater template"
+msgstr "Setja inn Templater-sniðmát"
+
+msgid "Invalid date"
+msgstr "Ógild dagsetning"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Slóð hans í hvelfingunni, t.d. Heim eða Punktar/Byrjun; tómt: dagbókarfærsla dagsins"
+
+msgid "Kanban boards"
+msgstr "Kanban-töflur"
+
+msgid "Lane"
+msgstr "Dálkur"
+
+msgid "List Extensions"
+msgstr "Telja upp viðbæturnar"
+
+msgid "List tasks"
+msgstr "Telja upp verkefnin"
+
+msgid "Make the note of {date}"
+msgstr "Búa til færslu fyrir {date}"
+
+msgid "Move a card"
+msgstr "Færa spjald"
+
+msgid "Move the column"
+msgstr "Færa dálkinn"
+
+msgid "Move the column left"
+msgstr "Færa dálkinn til vinstri"
+
+msgid "Move the column right"
+msgstr "Færa dálkinn til hægri"
+
+msgid "Move to {name}"
+msgstr "Færa í {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ný aðgerð: bæta línu við minnispunkt"
+
+msgid "New action: make a note from a template"
+msgstr "Ný aðgerð: búa til minnispunkt eftir sniðmáti"
+
+msgid "New action: the macro just recorded"
+msgstr "Ný aðgerð: fjölvinn sem var rétt í þessu tekinn upp"
+
+msgid "New cards go first"
+msgstr "Ný spjöld fara fremst"
+
+msgid "New Kanban board"
+msgstr "Ný Kanban-tafla"
+
+msgid "Previous month"
+msgstr "Fyrri mánuður"
+
+msgid "Next month"
+msgstr "Næsti mánuður"
+
+msgid "No date"
+msgstr "Engin dagsetning"
+
+msgid "No tags"
+msgstr "Engin merki"
+
+msgid "Note"
+msgstr "Minnispunktur"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Minnispunktar gerðir með Kanban-viðbótinni, sýndir sem töflur þar sem spjöldin eru færð með músinni"
+
+msgid "Nothing found"
+msgstr "Ekkert fannst"
+
+msgid "Not recurring"
+msgstr "Endurtekur sig ekki"
+
+msgid "Recurring"
+msgstr "Endurtekur sig"
+
+msgid "Open a day's note"
+msgstr "Opna færslu dags"
+
+msgid "Open a Note at a Line"
+msgstr "Opna minnispunkt á línu"
+
+msgid "Open it with the vault"
+msgstr "Opna hann með hvelfingunni"
+
+msgid "Open the homepage"
+msgstr "Opna heimasíðuna"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Setja næsta skipti endurtekins verkefnis fyrir neðan"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite keyrir engar skriftur: þessum línum er sleppt: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Fyrirspurnir í hvelfinguna, í dataview-blokkum, og svið skrifuð lykill:: gildi"
+
+msgid "Query the vault"
+msgstr "Spyrja hvelfinguna"
+
+msgid "Quick actions"
+msgstr "Flýtiaðgerðir"
+
+msgid "Reading the vault…"
+msgstr "Les hvelfinguna…"
+
+msgid "Read the icon property"
+msgstr "Lesa eiginleikann icon"
+
+msgid "Recent files"
+msgstr "Nýlegar skrár"
+
+msgid "Remove an action"
+msgstr "Fjarlægja aðgerð"
+
+msgid "Remove its icon"
+msgstr "Fjarlægja tákn hennar"
+
+msgid "Rename the column"
+msgstr "Endurnefna dálkinn"
+
+msgid "Rename the tag"
+msgstr "Endurnefna merkið"
+
+msgid "Replace the templates in the open note"
+msgstr "Skipta út sniðmátunum í opna minnispunktinum"
+
+msgid "Reset the style settings"
+msgstr "Endurstilla stílstillingarnar"
+
+msgid "Set an Extension's Setting"
+msgstr "Breyta stillingu viðbótar"
+
+msgid "Show the calendar"
+msgstr "Sýna dagatalið"
+
+msgid "Show the recent files"
+msgstr "Sýna nýlegar skrár"
+
+msgid "Show the style settings"
+msgstr "Sýna stílstillingarnar"
+
+msgid "Show the weeks' numbers"
+msgstr "Sýna vikunúmerin"
+
+msgid "Show your actions"
+msgstr "Sýna aðgerðirnar þínar"
+
+msgid "Style settings"
+msgstr "Stílstillingar"
+
+msgid "Tag"
+msgstr "Merki"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Merki endurnefnd og sameinuð í öllum minnispunktum í einu"
+
+msgid "Tag tools"
+msgstr "Merkjaverkfæri"
+
+msgid "Tasks"
+msgstr "Verkefni"
+
+msgid "Template"
+msgstr "Sniðmát"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Sniðmát skrifuð fyrir Templater-viðbótina, án JavaScript þeirra: dagsetningar, titlar, spurningar"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "ad-note-blokkir Admonition-viðbótarinnar, sýndar sem áherslureitir"
+
+msgid "The note has no heading “{name}”"
+msgstr "Minnispunkturinn hefur enga fyrirsögn „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Síðast opnuðu minnispunktarnir, taldir upp í vinstra spjaldinu"
+
+msgid "The notes you open will be listed here"
+msgstr "Minnispunktarnir sem þú opnar verða taldir upp hér"
+
+msgid "There is a note “{name}” already"
+msgstr "Minnispunkturinn „{name}“ er þegar til"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Merkið #{tag} er þegar til: hakaðu við Sameina til að gera þau að einu. Eftir það verða þau ekki aðgreind."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Stillingarnar sem þemu og bútar lýsa í CSS sínu, í hægra spjaldinu"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Þemað og bútarnir í notkun lýsa engri stillingu"
+
+msgid "Tick a listed task"
+msgstr "Haka við verkefni á lista"
+
+msgid "Tick the card"
+msgstr "Haka við spjaldið"
+
+msgid "Title"
+msgstr "Titill"
+
+msgid "To do"
+msgstr "Ógert"
+
+msgid "Toggle the task done"
+msgstr "Víxla verkefninu milli gert og ógert"
+
+msgid "Weeks start on Monday"
+msgstr "Vikan hefst á mánudegi"
+
+msgid "Write a Note"
+msgstr "Skrifa minnispunkt"
+
+msgid "Write the day a task is done"
+msgstr "Skrifa daginn sem verkefni er lokið"
+
+msgid "Today"
+msgstr "Í dag"
+
+msgid "January"
+msgstr "janúar"
+
+msgid "February"
+msgstr "febrúar"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "apríl"
+
+msgid "May"
+msgstr "maí"
+
+msgid "June"
+msgstr "júní"
+
+msgid "July"
+msgstr "júlí"
+
+msgid "August"
+msgstr "ágúst"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "október"
+
+msgid "November"
+msgstr "nóvember"
+
+msgid "December"
+msgstr "desember"
+
+msgid "Monday"
+msgstr "mánudagur"
+
+msgid "Tuesday"
+msgstr "þriðjudagur"
+
+msgid "Wednesday"
+msgstr "miðvikudagur"
+
+msgid "Thursday"
+msgstr "fimmtudagur"
+
+msgid "Friday"
+msgstr "föstudagur"
+
+msgid "Saturday"
+msgstr "laugardagur"
+
+msgid "Sunday"
+msgstr "sunnudagur"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Stillingar › Viðbætur"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} verkefni"
+msgstr[1] "{n} verkefni"

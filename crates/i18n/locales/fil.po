@@ -6436,3 +6436,422 @@ msgstr "(default)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Magbukas ng vault at bawat tala ay magiging bituin dito, bawat link ay linya sa pagitan ng dalawa: isang buhay na mapa ng iyong nalalaman, na malilibot sa pagsunod sa mga hibla nito."
+
+msgid "Add a card"
+msgstr "Magdagdag ng card"
+
+msgid "Add a column"
+msgstr "Magdagdag ng column"
+
+msgid "Added to {name}"
+msgstr "Naidagdag sa {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Para rin sa mga tala nito ang icon ng folder"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Isang buwan sa kanang panel, may tuldok sa mga araw na may pang-araw-araw na tala"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Ang aksyon ay sarili mong command: binibigyan ito ng key sa Mga setting › Mga hotkey"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Walang laman na query: isulat ang LIST, TABLE, TASK o CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Icon o emoji na pinili mo sa unahan ng file o folder"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Talang babalikan gamit ang isang key, at kung saan magbubukas ang vault"
+
+msgid "Archive the card"
+msgstr "I-archive ang card"
+
+msgid "Ask before making a day's note"
+msgstr "Magtanong bago gumawa ng tala ng isang araw"
+
+msgid "Asking the vault…"
+msgstr "Tinatanong ang vault…"
+
+msgid "At top"
+msgstr "Sa itaas"
+
+msgid "A value"
+msgstr "Isang halaga"
+
+msgid "Calendar"
+msgstr "Kalendaryo"
+
+msgid "Change a style setting"
+msgstr "Baguhin ang isang setting ng istilo"
+
+msgid "Change the calendar's month"
+msgstr "Baguhin ang buwan ng kalendaryo"
+
+msgid "Choose an icon"
+msgstr "Pumili ng icon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Mga sarili mong command: magdagdag ng linya sa tala, gumawa ng tala mula sa template, magpatakbo ng macro"
+
+msgid "Date and time format"
+msgstr "Format ng petsa at oras"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Mga gawaing may petsa at umuulit, at ang mga block na tasks na naglilista ng mga ito mula sa buong vault"
+
+msgid "Delete the card"
+msgstr "Tanggalin ang card"
+
+msgid "Delete the column"
+msgstr "Tanggalin ang column"
+
+msgid "Doing"
+msgstr "Ginagawa"
+
+msgid "Done"
+msgstr "Tapos na"
+
+msgid "Draw with an Extension"
+msgstr "Gumuhit gamit ang extension"
+
+msgid "Edit the card"
+msgstr "I-edit ang card"
+
+msgid "Extensions"
+msgstr "Mga extension"
+
+msgid "File icons"
+msgstr "Mga icon ng file"
+
+msgid "Forget the recent files"
+msgstr "Kalimutan ang mga kamakailang file"
+
+msgid "Group"
+msgstr "Pangkat"
+
+msgid "Highest priority"
+msgstr "Pinakamataas na priyoridad"
+
+msgid "High priority"
+msgstr "Mataas na priyoridad"
+
+msgid "Medium priority"
+msgstr "Katamtamang priyoridad"
+
+msgid "Normal priority"
+msgstr "Karaniwang priyoridad"
+
+msgid "Low priority"
+msgstr "Mababang priyoridad"
+
+msgid "Lowest priority"
+msgstr "Pinakamababang priyoridad"
+
+msgid "Homepage"
+msgstr "Homepage"
+
+msgid "How many files"
+msgstr "Ilang file"
+
+msgid "Insert a Templater template"
+msgstr "Maglagay ng template ng Templater"
+
+msgid "Invalid date"
+msgstr "Di-wastong petsa"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Ang path nito sa vault, gaya ng Home o Mga Tala/Simula; walang laman: ang tala ngayong araw"
+
+msgid "Kanban boards"
+msgstr "Mga Kanban board"
+
+msgid "Lane"
+msgstr "Column"
+
+msgid "List Extensions"
+msgstr "Ilista ang mga extension"
+
+msgid "List tasks"
+msgstr "Ilista ang mga gawain"
+
+msgid "Make the note of {date}"
+msgstr "Gawin ang tala ng {date}"
+
+msgid "Move a card"
+msgstr "Ilipat ang isang card"
+
+msgid "Move the column"
+msgstr "Ilipat ang column"
+
+msgid "Move the column left"
+msgstr "Ilipat ang column sa kaliwa"
+
+msgid "Move the column right"
+msgstr "Ilipat ang column sa kanan"
+
+msgid "Move to {name}"
+msgstr "Ilipat sa {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Bagong aksyon: magdagdag ng linya sa tala"
+
+msgid "New action: make a note from a template"
+msgstr "Bagong aksyon: gumawa ng tala mula sa template"
+
+msgid "New action: the macro just recorded"
+msgstr "Bagong aksyon: ang macro na kare-record lang"
+
+msgid "New cards go first"
+msgstr "Nauuna ang mga bagong card"
+
+msgid "New Kanban board"
+msgstr "Bagong Kanban board"
+
+msgid "Previous month"
+msgstr "Nakaraang buwan"
+
+msgid "Next month"
+msgstr "Susunod na buwan"
+
+msgid "No date"
+msgstr "Walang petsa"
+
+msgid "No tags"
+msgstr "Walang tag"
+
+msgid "Note"
+msgstr "Tala"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Mga talang gawa ng plugin na Kanban, ipinapakita bilang mga board na inililipat ang mga card gamit ang mouse"
+
+msgid "Nothing found"
+msgstr "Walang nahanap"
+
+msgid "Not recurring"
+msgstr "Hindi umuulit"
+
+msgid "Recurring"
+msgstr "Umuulit"
+
+msgid "Open a day's note"
+msgstr "Buksan ang tala ng isang araw"
+
+msgid "Open a Note at a Line"
+msgstr "Buksan ang tala sa isang linya"
+
+msgid "Open it with the vault"
+msgstr "Buksan ito kasama ng vault"
+
+msgid "Open the homepage"
+msgstr "Buksan ang homepage"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Ilagay sa ibaba ang susunod ng umuulit na gawain"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Hindi nagpapatakbo ng script ang Pyrite: iniwan ang mga linyang ito: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Mga query sa vault, sa mga block na dataview, at mga field na isinulat na susi:: halaga"
+
+msgid "Query the vault"
+msgstr "Tanungin ang vault"
+
+msgid "Quick actions"
+msgstr "Mabibilis na aksyon"
+
+msgid "Reading the vault…"
+msgstr "Binabasa ang vault…"
+
+msgid "Read the icon property"
+msgstr "Basahin ang property na icon"
+
+msgid "Recent files"
+msgstr "Mga kamakailang file"
+
+msgid "Remove an action"
+msgstr "Alisin ang isang aksyon"
+
+msgid "Remove its icon"
+msgstr "Alisin ang icon nito"
+
+msgid "Rename the column"
+msgstr "Palitan ang pangalan ng column"
+
+msgid "Rename the tag"
+msgstr "Palitan ang pangalan ng tag"
+
+msgid "Replace the templates in the open note"
+msgstr "Palitan ang mga template sa bukas na tala"
+
+msgid "Reset the style settings"
+msgstr "I-reset ang mga setting ng istilo"
+
+msgid "Set an Extension's Setting"
+msgstr "Baguhin ang isang setting ng extension"
+
+msgid "Show the calendar"
+msgstr "Ipakita ang kalendaryo"
+
+msgid "Show the recent files"
+msgstr "Ipakita ang mga kamakailang file"
+
+msgid "Show the style settings"
+msgstr "Ipakita ang mga setting ng istilo"
+
+msgid "Show the weeks' numbers"
+msgstr "Ipakita ang mga bilang ng linggo"
+
+msgid "Show your actions"
+msgstr "Ipakita ang mga aksyon mo"
+
+msgid "Style settings"
+msgstr "Mga setting ng istilo"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Mga tag na pinapalitan ng pangalan at pinagsasama sa lahat ng tala nang sabay"
+
+msgid "Tag tools"
+msgstr "Mga kagamitan sa tag"
+
+msgid "Tasks"
+msgstr "Mga gawain"
+
+msgid "Template"
+msgstr "Template"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Mga template na isinulat para sa plugin na Templater, wala ang JavaScript nila: petsa, pamagat, tanong"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Ang mga block na ad-note ng plugin na Admonition, ipinapakita bilang mga callout"
+
+msgid "The note has no heading “{name}”"
+msgstr "Walang heading na “{name}” ang tala"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Ang mga talang binuksan kamakailan, nakalista sa kaliwang panel"
+
+msgid "The notes you open will be listed here"
+msgstr "Dito ililista ang mga talang bubuksan mo"
+
+msgid "There is a note “{name}” already"
+msgstr "Mayroon nang talang “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Mayroon nang tag na #{tag}: lagyan ng tsek ang Pagsamahin para maging isa sila. Hindi na sila mapagkakaiba pagkatapos."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Ang mga setting na idinedeklara ng mga tema at snippet sa CSS nila, sa kanang panel"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Walang idinedeklarang setting ang tema at mga snippet na ginagamit"
+
+msgid "Tick a listed task"
+msgstr "Lagyan ng tsek ang nakalistang gawain"
+
+msgid "Tick the card"
+msgstr "Lagyan ng tsek ang card"
+
+msgid "Title"
+msgstr "Pamagat"
+
+msgid "To do"
+msgstr "Gagawin"
+
+msgid "Toggle the task done"
+msgstr "Ilipat ang gawain sa tapos o hindi pa tapos"
+
+msgid "Weeks start on Monday"
+msgstr "Lunes ang simula ng linggo"
+
+msgid "Write a Note"
+msgstr "Magsulat ng tala"
+
+msgid "Write the day a task is done"
+msgstr "Isulat ang araw na natapos ang gawain"
+
+msgid "Today"
+msgstr "Ngayon"
+
+msgid "January"
+msgstr "Enero"
+
+msgid "February"
+msgstr "Pebrero"
+
+msgid "March"
+msgstr "Marso"
+
+msgid "April"
+msgstr "Abril"
+
+msgid "May"
+msgstr "Mayo"
+
+msgid "June"
+msgstr "Hunyo"
+
+msgid "July"
+msgstr "Hulyo"
+
+msgid "August"
+msgstr "Agosto"
+
+msgid "September"
+msgstr "Setyembre"
+
+msgid "October"
+msgstr "Oktubre"
+
+msgid "November"
+msgstr "Nobyembre"
+
+msgid "December"
+msgstr "Disyembre"
+
+msgid "Monday"
+msgstr "Lunes"
+
+msgid "Tuesday"
+msgstr "Martes"
+
+msgid "Wednesday"
+msgstr "Miyerkules"
+
+msgid "Thursday"
+msgstr "Huwebes"
+
+msgid "Friday"
+msgstr "Biyernes"
+
+msgid "Saturday"
+msgstr "Sabado"
+
+msgid "Sunday"
+msgstr "Linggo"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Mga setting › Mga extension"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} gawain"
+msgstr[1] "{n} na gawain"

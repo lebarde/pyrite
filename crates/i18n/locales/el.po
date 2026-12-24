@@ -6437,3 +6437,422 @@ msgstr "(προεπιλογή)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ανοίξτε ένα θησαυροφυλάκιο και κάθε σημείωση γίνεται εδώ ένα αστέρι, κάθε σύνδεσμος μια γραμμή ανάμεσα σε δύο: ένας ζωντανός χάρτης όσων γνωρίζετε, για να περιπλανηθείτε ακολουθώντας τα νήματά του."
+
+msgid "Add a card"
+msgstr "Προσθήκη κάρτας"
+
+msgid "Add a column"
+msgstr "Προσθήκη στήλης"
+
+msgid "Added to {name}"
+msgstr "Προστέθηκε στο {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Το εικονίδιο ενός φακέλου ισχύει και για τις σημειώσεις του"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Ένας μήνας στο δεξί πλαίσιο, με μια τελεία στις μέρες που έχουν ημερήσια σημείωση"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Μια ενέργεια είναι δική σας εντολή: παίρνει πλήκτρο στις Ρυθμίσεις › Συντομεύσεις πληκτρολογίου"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Κενό ερώτημα: γράψτε LIST, TABLE, TASK ή CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ένα εικονίδιο ή emoji της επιλογής σας πριν από ένα αρχείο ή έναν φάκελο"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Μια σημείωση στην οποία επιστρέφετε με ένα πλήκτρο και στην οποία ανοίγει το θησαυροφυλάκιο"
+
+msgid "Archive the card"
+msgstr "Αρχειοθέτηση της κάρτας"
+
+msgid "Ask before making a day's note"
+msgstr "Ερώτηση πριν δημιουργηθεί η σημείωση μιας μέρας"
+
+msgid "Asking the vault…"
+msgstr "Ερώτηση στο θησαυροφυλάκιο…"
+
+msgid "At top"
+msgstr "Στην κορυφή"
+
+msgid "A value"
+msgstr "Μια τιμή"
+
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
+msgid "Change a style setting"
+msgstr "Αλλαγή ρύθμισης στιλ"
+
+msgid "Change the calendar's month"
+msgstr "Αλλαγή μήνα του ημερολογίου"
+
+msgid "Choose an icon"
+msgstr "Επιλογή εικονιδίου"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Δικές σας εντολές: προσθήκη γραμμής σε σημείωση, δημιουργία σημείωσης από πρότυπο, εκτέλεση μακροεντολής"
+
+msgid "Date and time format"
+msgstr "Μορφή ημερομηνίας και ώρας"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Εργασίες με ημερομηνία και επαναλαμβανόμενες, και τα μπλοκ tasks που τις απαριθμούν από όλο το θησαυροφυλάκιο"
+
+msgid "Delete the card"
+msgstr "Διαγραφή της κάρτας"
+
+msgid "Delete the column"
+msgstr "Διαγραφή της στήλης"
+
+msgid "Doing"
+msgstr "Σε εξέλιξη"
+
+msgid "Done"
+msgstr "Έγινε"
+
+msgid "Draw with an Extension"
+msgstr "Σχεδίαση με επέκταση"
+
+msgid "Edit the card"
+msgstr "Επεξεργασία της κάρτας"
+
+msgid "Extensions"
+msgstr "Επεκτάσεις"
+
+msgid "File icons"
+msgstr "Εικονίδια αρχείων"
+
+msgid "Forget the recent files"
+msgstr "Διαγραφή της λίστας πρόσφατων αρχείων"
+
+msgid "Group"
+msgstr "Ομάδα"
+
+msgid "Highest priority"
+msgstr "Ύψιστη προτεραιότητα"
+
+msgid "High priority"
+msgstr "Υψηλή προτεραιότητα"
+
+msgid "Medium priority"
+msgstr "Μεσαία προτεραιότητα"
+
+msgid "Normal priority"
+msgstr "Κανονική προτεραιότητα"
+
+msgid "Low priority"
+msgstr "Χαμηλή προτεραιότητα"
+
+msgid "Lowest priority"
+msgstr "Ελάχιστη προτεραιότητα"
+
+msgid "Homepage"
+msgstr "Αρχική σελίδα"
+
+msgid "How many files"
+msgstr "Πόσα αρχεία"
+
+msgid "Insert a Templater template"
+msgstr "Εισαγωγή προτύπου Templater"
+
+msgid "Invalid date"
+msgstr "Μη έγκυρη ημερομηνία"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Η διαδρομή της στο θησαυροφυλάκιο, όπως Αρχική ή Σημειώσεις/Αρχή· κενό: η σημερινή ημερήσια σημείωση"
+
+msgid "Kanban boards"
+msgstr "Πίνακες Kanban"
+
+msgid "Lane"
+msgstr "Στήλη"
+
+msgid "List Extensions"
+msgstr "Λίστα επεκτάσεων"
+
+msgid "List tasks"
+msgstr "Λίστα εργασιών"
+
+msgid "Make the note of {date}"
+msgstr "Δημιουργία της σημείωσης για {date}"
+
+msgid "Move a card"
+msgstr "Μετακίνηση κάρτας"
+
+msgid "Move the column"
+msgstr "Μετακίνηση της στήλης"
+
+msgid "Move the column left"
+msgstr "Μετακίνηση της στήλης αριστερά"
+
+msgid "Move the column right"
+msgstr "Μετακίνηση της στήλης δεξιά"
+
+msgid "Move to {name}"
+msgstr "Μετακίνηση στο {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Νέα ενέργεια: προσθήκη γραμμής σε σημείωση"
+
+msgid "New action: make a note from a template"
+msgstr "Νέα ενέργεια: δημιουργία σημείωσης από πρότυπο"
+
+msgid "New action: the macro just recorded"
+msgstr "Νέα ενέργεια: η μακροεντολή που μόλις γράφτηκε"
+
+msgid "New cards go first"
+msgstr "Οι νέες κάρτες μπαίνουν πρώτες"
+
+msgid "New Kanban board"
+msgstr "Νέος πίνακας Kanban"
+
+msgid "Previous month"
+msgstr "Προηγούμενος μήνας"
+
+msgid "Next month"
+msgstr "Επόμενος μήνας"
+
+msgid "No date"
+msgstr "Χωρίς ημερομηνία"
+
+msgid "No tags"
+msgstr "Χωρίς ετικέτες"
+
+msgid "Note"
+msgstr "Σημείωση"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Σημειώσεις του πρόσθετου Kanban, ως πίνακες των οποίων οι κάρτες μετακινούνται με το ποντίκι"
+
+msgid "Nothing found"
+msgstr "Δεν βρέθηκε τίποτα"
+
+msgid "Not recurring"
+msgstr "Μη επαναλαμβανόμενη"
+
+msgid "Recurring"
+msgstr "Επαναλαμβανόμενη"
+
+msgid "Open a day's note"
+msgstr "Άνοιγμα της σημείωσης μιας μέρας"
+
+msgid "Open a Note at a Line"
+msgstr "Άνοιγμα σημείωσης σε γραμμή"
+
+msgid "Open it with the vault"
+msgstr "Άνοιγμα μαζί με το θησαυροφυλάκιο"
+
+msgid "Open the homepage"
+msgstr "Άνοιγμα της αρχικής σελίδας"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Η επόμενη μιας επαναλαμβανόμενης εργασίας από κάτω"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Το Pyrite δεν εκτελεί σενάρια: αυτές οι γραμμές παραλείπονται: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Ερωτήματα στο θησαυροφυλάκιο, σε μπλοκ dataview, και πεδία γραμμένα κλειδί:: τιμή"
+
+msgid "Query the vault"
+msgstr "Ερώτημα στο θησαυροφυλάκιο"
+
+msgid "Quick actions"
+msgstr "Γρήγορες ενέργειες"
+
+msgid "Reading the vault…"
+msgstr "Ανάγνωση του θησαυροφυλακίου…"
+
+msgid "Read the icon property"
+msgstr "Ανάγνωση της ιδιότητας icon"
+
+msgid "Recent files"
+msgstr "Πρόσφατα αρχεία"
+
+msgid "Remove an action"
+msgstr "Αφαίρεση ενέργειας"
+
+msgid "Remove its icon"
+msgstr "Αφαίρεση του εικονιδίου του"
+
+msgid "Rename the column"
+msgstr "Μετονομασία της στήλης"
+
+msgid "Rename the tag"
+msgstr "Μετονομασία της ετικέτας"
+
+msgid "Replace the templates in the open note"
+msgstr "Αντικατάσταση των προτύπων στην ανοιχτή σημείωση"
+
+msgid "Reset the style settings"
+msgstr "Επαναφορά των ρυθμίσεων στιλ"
+
+msgid "Set an Extension's Setting"
+msgstr "Αλλαγή ρύθμισης επέκτασης"
+
+msgid "Show the calendar"
+msgstr "Εμφάνιση του ημερολογίου"
+
+msgid "Show the recent files"
+msgstr "Εμφάνιση των πρόσφατων αρχείων"
+
+msgid "Show the style settings"
+msgstr "Εμφάνιση των ρυθμίσεων στιλ"
+
+msgid "Show the weeks' numbers"
+msgstr "Εμφάνιση των αριθμών εβδομάδας"
+
+msgid "Show your actions"
+msgstr "Εμφάνιση των ενεργειών σας"
+
+msgid "Style settings"
+msgstr "Ρυθμίσεις στιλ"
+
+msgid "Tag"
+msgstr "Ετικέτα"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Μετονομασία και συγχώνευση ετικετών σε όλες τις σημειώσεις μαζί"
+
+msgid "Tag tools"
+msgstr "Εργαλεία ετικετών"
+
+msgid "Tasks"
+msgstr "Εργασίες"
+
+msgid "Template"
+msgstr "Πρότυπο"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Πρότυπα γραμμένα για το πρόσθετο Templater, χωρίς τη JavaScript τους: ημερομηνίες, τίτλοι, ερωτήσεις"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Τα μπλοκ ad-note του πρόσθετου Admonition, ως πλαίσια"
+
+msgid "The note has no heading “{name}”"
+msgstr "Η σημείωση δεν έχει επικεφαλίδα «{name}»"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Οι σημειώσεις που άνοιξαν πρόσφατα, στο αριστερό πλαίσιο"
+
+msgid "The notes you open will be listed here"
+msgstr "Οι σημειώσεις που ανοίγετε θα εμφανίζονται εδώ"
+
+msgid "There is a note “{name}” already"
+msgstr "Υπάρχει ήδη σημείωση «{name}»"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Υπάρχει ήδη ετικέτα #{tag}: επιλέξτε Συγχώνευση για να γίνουν μία. Μετά δεν θα ξεχωρίζουν."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Οι ρυθμίσεις που δηλώνουν τα θέματα και τα αποσπάσματα στη CSS τους, στο δεξί πλαίσιο"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Το θέμα και τα αποσπάσματα σε χρήση δεν δηλώνουν καμία ρύθμιση"
+
+msgid "Tick a listed task"
+msgstr "Σημείωση εργασίας της λίστας ως ολοκληρωμένης"
+
+msgid "Tick the card"
+msgstr "Σημείωση της κάρτας ως ολοκληρωμένης"
+
+msgid "Title"
+msgstr "Τίτλος"
+
+msgid "To do"
+msgstr "Προς εκτέλεση"
+
+msgid "Toggle the task done"
+msgstr "Εναλλαγή της εργασίας μεταξύ ολοκληρωμένης και μη"
+
+msgid "Weeks start on Monday"
+msgstr "Οι εβδομάδες αρχίζουν τη Δευτέρα"
+
+msgid "Write a Note"
+msgstr "Σύνταξη σημείωσης"
+
+msgid "Write the day a task is done"
+msgstr "Εγγραφή της μέρας που ολοκληρώθηκε μια εργασία"
+
+msgid "Today"
+msgstr "Σήμερα"
+
+msgid "January"
+msgstr "Ιανουάριος"
+
+msgid "February"
+msgstr "Φεβρουάριος"
+
+msgid "March"
+msgstr "Μάρτιος"
+
+msgid "April"
+msgstr "Απρίλιος"
+
+msgid "May"
+msgstr "Μάιος"
+
+msgid "June"
+msgstr "Ιούνιος"
+
+msgid "July"
+msgstr "Ιούλιος"
+
+msgid "August"
+msgstr "Αύγουστος"
+
+msgid "September"
+msgstr "Σεπτέμβριος"
+
+msgid "October"
+msgstr "Οκτώβριος"
+
+msgid "November"
+msgstr "Νοέμβριος"
+
+msgid "December"
+msgstr "Δεκέμβριος"
+
+msgid "Monday"
+msgstr "Δευτέρα"
+
+msgid "Tuesday"
+msgstr "Τρίτη"
+
+msgid "Wednesday"
+msgstr "Τετάρτη"
+
+msgid "Thursday"
+msgstr "Πέμπτη"
+
+msgid "Friday"
+msgstr "Παρασκευή"
+
+msgid "Saturday"
+msgstr "Σάββατο"
+
+msgid "Sunday"
+msgstr "Κυριακή"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Ρυθμίσεις › Επεκτάσεις"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} εργασία"
+msgstr[1] "{n} εργασίες"

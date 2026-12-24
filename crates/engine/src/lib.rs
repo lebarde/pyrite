@@ -87,6 +87,7 @@ pub mod media;
 #[cfg(any(target_arch = "wasm32", test))]
 pub mod memfs;
 pub mod mermaid;
+pub mod names;
 pub mod options;
 pub mod panes;
 pub mod parallel;
@@ -124,6 +125,7 @@ use serde_json::Value;
 
 pub use graph::LinkGraph;
 pub use io::FileAccess;
+pub use pyrite_extend as extend;
 pub use pyrite_formats as formats;
 pub use pyrite_i18n as i18n;
 pub use pyrite_model as model;
@@ -177,7 +179,7 @@ pub type EnabledFn = fn(&Session) -> Option<&'static str>;
 /// How a command runs: its parameters already checked against its type (see `params`).
 pub type RunFn = Arc<dyn Fn(&mut Session, &Value) -> CmdResult + Send + Sync>;
 /// Checks parameters without running the command (examples, forms, recorded macros).
-pub type CheckFn = fn(&Value) -> Result<(), CmdError>;
+pub type CheckFn = Arc<dyn Fn(&Value) -> Result<(), CmdError> + Send + Sync>;
 
 /// A key a view gives a command, with the parameters it runs it with ([`CommandSpec::bindings`]):
 /// Escape closes the graph, `Mod+1` goes to the first tab. It works while the command is
@@ -285,7 +287,7 @@ impl CommandSpec {
         let mut spec = Self::raw(id, label, location, |_, _| Ok(Value::Null));
         spec.params = shape.summary("");
         spec.shape = Some(shape);
-        spec.check = params::validate::<P>;
+        spec.check = Arc::new(params::validate::<P>);
         spec.run = Arc::new(move |s: &mut Session, v: &Value| run(s, params::parse::<P>(v)?));
         spec
     }
@@ -306,7 +308,7 @@ impl CommandSpec {
             params: "{}".into(),
             note: "",
             shape: None,
-            check: any_params,
+            check: Arc::new(any_params),
             example: "{}",
             icon: "",
             mutates: true,
@@ -510,5 +512,9 @@ mod bench;
 mod tests;
 #[cfg(test)]
 mod tests_behavior;
+#[cfg(test)]
+mod tests_modules;
+#[cfg(test)]
+mod tests_plugins;
 #[cfg(test)]
 mod tests_terminal;

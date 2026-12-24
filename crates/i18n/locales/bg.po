@@ -6434,3 +6434,422 @@ msgstr "(по подразбиране)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Отворете хранилище и всяка бележка става звезда тук, а всяка връзка — линия между две от тях: жива карта на това, което знаете, по която да се разхождате, следвайки нишките ѝ."
+
+msgid "Add a card"
+msgstr "Добавяне на карта"
+
+msgid "Add a column"
+msgstr "Добавяне на колона"
+
+msgid "Added to {name}"
+msgstr "Добавено в {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Иконата на папката важи за бележките в нея"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Месец в десния панел, с точка на дните, които имат дневна бележка"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Действието е ваша собствена команда: клавиш получава в Настройки › Клавишни комбинации"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Празна заявка: напишете LIST, TABLE, TASK или CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Икона или емоджи по ваш избор пред файл или папка"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Бележка, към която се връщате с клавиш и на която се отваря хранилището"
+
+msgid "Archive the card"
+msgstr "Архивиране на картата"
+
+msgid "Ask before making a day's note"
+msgstr "Питане преди създаване на бележка за ден"
+
+msgid "Asking the vault…"
+msgstr "Запитване към хранилището…"
+
+msgid "At top"
+msgstr "Най-горе"
+
+msgid "A value"
+msgstr "Стойност"
+
+msgid "Calendar"
+msgstr "Календар"
+
+msgid "Change a style setting"
+msgstr "Промяна на настройка за стил"
+
+msgid "Change the calendar's month"
+msgstr "Промяна на месеца на календара"
+
+msgid "Choose an icon"
+msgstr "Избор на икона"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Ваши собствени команди: добавяне на ред към бележка, създаване на бележка от шаблон, изпълнение на макрос"
+
+msgid "Date and time format"
+msgstr "Формат на датата и часа"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Задачи с дата и повтарящи се задачи и блоковете tasks, които ги изброяват от цялото хранилище"
+
+msgid "Delete the card"
+msgstr "Изтриване на картата"
+
+msgid "Delete the column"
+msgstr "Изтриване на колоната"
+
+msgid "Doing"
+msgstr "В работа"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Draw with an Extension"
+msgstr "Чертане с разширение"
+
+msgid "Edit the card"
+msgstr "Редактиране на картата"
+
+msgid "Extensions"
+msgstr "Разширения"
+
+msgid "File icons"
+msgstr "Икони на файлове"
+
+msgid "Forget the recent files"
+msgstr "Забравяне на скорошните файлове"
+
+msgid "Group"
+msgstr "Група"
+
+msgid "Highest priority"
+msgstr "Най-висок приоритет"
+
+msgid "High priority"
+msgstr "Висок приоритет"
+
+msgid "Medium priority"
+msgstr "Среден приоритет"
+
+msgid "Normal priority"
+msgstr "Обикновен приоритет"
+
+msgid "Low priority"
+msgstr "Нисък приоритет"
+
+msgid "Lowest priority"
+msgstr "Най-нисък приоритет"
+
+msgid "Homepage"
+msgstr "Начална страница"
+
+msgid "How many files"
+msgstr "Колко файла"
+
+msgid "Insert a Templater template"
+msgstr "Вмъкване на шаблон на Templater"
+
+msgid "Invalid date"
+msgstr "Невалидна дата"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Пътят ѝ в хранилището, например Начало или Бележки/Старт; празно: днешната дневна бележка"
+
+msgid "Kanban boards"
+msgstr "Канбан табла"
+
+msgid "Lane"
+msgstr "Колона"
+
+msgid "List Extensions"
+msgstr "Списък на разширенията"
+
+msgid "List tasks"
+msgstr "Списък на задачите"
+
+msgid "Make the note of {date}"
+msgstr "Създаване на бележката за {date}"
+
+msgid "Move a card"
+msgstr "Преместване на карта"
+
+msgid "Move the column"
+msgstr "Преместване на колоната"
+
+msgid "Move the column left"
+msgstr "Преместване на колоната наляво"
+
+msgid "Move the column right"
+msgstr "Преместване на колоната надясно"
+
+msgid "Move to {name}"
+msgstr "Преместване в {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ново действие: добавяне на ред към бележка"
+
+msgid "New action: make a note from a template"
+msgstr "Ново действие: създаване на бележка от шаблон"
+
+msgid "New action: the macro just recorded"
+msgstr "Ново действие: току-що записаният макрос"
+
+msgid "New cards go first"
+msgstr "Новите карти отиват най-отпред"
+
+msgid "New Kanban board"
+msgstr "Ново канбан табло"
+
+msgid "Previous month"
+msgstr "Предишен месец"
+
+msgid "Next month"
+msgstr "Следващ месец"
+
+msgid "No date"
+msgstr "Без дата"
+
+msgid "No tags"
+msgstr "Без етикети"
+
+msgid "Note"
+msgstr "Бележка"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Бележки на добавката Kanban, показани като табла, чиито карти се местят с мишката"
+
+msgid "Nothing found"
+msgstr "Нищо не е намерено"
+
+msgid "Not recurring"
+msgstr "Не се повтаря"
+
+msgid "Recurring"
+msgstr "Повтаря се"
+
+msgid "Open a day's note"
+msgstr "Отваряне на бележка за ден"
+
+msgid "Open a Note at a Line"
+msgstr "Отваряне на бележка на ред"
+
+msgid "Open it with the vault"
+msgstr "Отваряне заедно с хранилището"
+
+msgid "Open the homepage"
+msgstr "Отваряне на началната страница"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Следващата повтаряща се задача да е отдолу"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite не изпълнява скриптове: тези редове са пропуснати: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Заявки към хранилището в блокове dataview и полета, записани ключ:: стойност"
+
+msgid "Query the vault"
+msgstr "Запитване към хранилището"
+
+msgid "Quick actions"
+msgstr "Бързи действия"
+
+msgid "Reading the vault…"
+msgstr "Четене на хранилището…"
+
+msgid "Read the icon property"
+msgstr "Четене на свойството icon"
+
+msgid "Recent files"
+msgstr "Скорошни файлове"
+
+msgid "Remove an action"
+msgstr "Премахване на действие"
+
+msgid "Remove its icon"
+msgstr "Премахване на иконата му"
+
+msgid "Rename the column"
+msgstr "Преименуване на колоната"
+
+msgid "Rename the tag"
+msgstr "Преименуване на етикета"
+
+msgid "Replace the templates in the open note"
+msgstr "Замяна на шаблоните в отворената бележка"
+
+msgid "Reset the style settings"
+msgstr "Възстановяване на настройките за стил"
+
+msgid "Set an Extension's Setting"
+msgstr "Промяна на настройка на разширение"
+
+msgid "Show the calendar"
+msgstr "Показване на календара"
+
+msgid "Show the recent files"
+msgstr "Показване на скорошните файлове"
+
+msgid "Show the style settings"
+msgstr "Показване на настройките за стил"
+
+msgid "Show the weeks' numbers"
+msgstr "Показване на номерата на седмиците"
+
+msgid "Show your actions"
+msgstr "Показване на вашите действия"
+
+msgid "Style settings"
+msgstr "Настройки за стил"
+
+msgid "Tag"
+msgstr "Етикет"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Етикети, преименувани и слети във всички бележки наведнъж"
+
+msgid "Tag tools"
+msgstr "Инструменти за етикети"
+
+msgid "Tasks"
+msgstr "Задачи"
+
+msgid "Template"
+msgstr "Шаблон"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Шаблони, писани за добавката Templater, без техния JavaScript: дати, заглавия, въпроси"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Блоковете ad-note на добавката Admonition, показани като изнесен текст"
+
+msgid "The note has no heading “{name}”"
+msgstr "Бележката няма заглавие „{name}“"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Последно отваряните бележки, изброени в левия панел"
+
+msgid "The notes you open will be listed here"
+msgstr "Тук ще бъдат изброени бележките, които отваряте"
+
+msgid "There is a note “{name}” already"
+msgstr "Вече има бележка „{name}“"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Вече има етикет #{tag}: отметнете Сливане, за да станат един. След това няма да могат да се различат."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Настройките, които темите и фрагментите обявяват в своя CSS, в десния панел"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Темата и използваните фрагменти не обявяват настройки"
+
+msgid "Tick a listed task"
+msgstr "Отмятане на задача от списък"
+
+msgid "Tick the card"
+msgstr "Отмятане на картата"
+
+msgid "Title"
+msgstr "Заглавие"
+
+msgid "To do"
+msgstr "За вършене"
+
+msgid "Toggle the task done"
+msgstr "Превключване на задачата между готова и неготова"
+
+msgid "Weeks start on Monday"
+msgstr "Седмицата започва в понеделник"
+
+msgid "Write a Note"
+msgstr "Писане на бележка"
+
+msgid "Write the day a task is done"
+msgstr "Записване на деня, в който задачата е готова"
+
+msgid "Today"
+msgstr "Днес"
+
+msgid "January"
+msgstr "януари"
+
+msgid "February"
+msgstr "февруари"
+
+msgid "March"
+msgstr "март"
+
+msgid "April"
+msgstr "април"
+
+msgid "May"
+msgstr "май"
+
+msgid "June"
+msgstr "юни"
+
+msgid "July"
+msgstr "юли"
+
+msgid "August"
+msgstr "август"
+
+msgid "September"
+msgstr "септември"
+
+msgid "October"
+msgstr "октомври"
+
+msgid "November"
+msgstr "ноември"
+
+msgid "December"
+msgstr "декември"
+
+msgid "Monday"
+msgstr "понеделник"
+
+msgid "Tuesday"
+msgstr "вторник"
+
+msgid "Wednesday"
+msgstr "сряда"
+
+msgid "Thursday"
+msgstr "четвъртък"
+
+msgid "Friday"
+msgstr "петък"
+
+msgid "Saturday"
+msgstr "събота"
+
+msgid "Sunday"
+msgstr "неделя"
+
+msgid "{month} {year}"
+msgstr "{month} {year} г."
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Настройки › Разширения"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} задача"
+msgstr[1] "{n} задачи"

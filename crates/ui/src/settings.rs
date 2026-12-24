@@ -86,6 +86,8 @@ const MARGIN: f32 = 20.0;
 const TOP: f32 = 60.0;
 /// The window's id (its title changes with the language).
 pub(crate) const WINDOW_ID: &str = "settings";
+/// The indent of the settings of something listed above them (an extension's).
+const WITHIN: f32 = 18.0;
 /// The column of sections.
 const SECTIONS_WIDTH: f32 = 160.0;
 /// Room left around the window on a phone, which it fills.
@@ -318,6 +320,9 @@ fn setting(
 ) {
     let it = Setting::read(set);
     ui.horizontal(|ui| {
+        if at(set, "within").as_bool() == Some(true) {
+            ui.add_space(WITHIN);
+        }
         ui.with_layout(crate::mirror::column(), |ui| it.name(ui, runs));
         ui.with_layout(crate::mirror::toward_end(egui::Align::Center), |ui| match it.kind() {
             Some("toggle") => it.toggle(ui, look, runs),

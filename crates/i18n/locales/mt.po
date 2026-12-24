@@ -6454,3 +6454,424 @@ msgstr "(default)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Iftaħ kaxxaforti u kull nota ssir stilla hawn, kull ħolqa linja bejn tnejn minnhom: mappa ħajja ta’ dak li taf, biex timxi fiha billi ssegwi l-ħjut tagħha."
+
+msgid "Add a card"
+msgstr "Żid karta"
+
+msgid "Add a column"
+msgstr "Żid kolonna"
+
+msgid "Added to {name}"
+msgstr "Miżjud ma’ {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "L-ikona ta’ folder tgħodd għan-noti tiegħu"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Xahar fil-pannell tal-lemin, b’tikka fuq il-jiem li għandhom nota tal-jum"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Azzjoni hija kmand tiegħek: tieħu tasta f’Settings › Hotkeys"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Tfittxija vojta: ikteb LIST, TABLE, TASK jew CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ikona jew emoji tal-għażla tiegħek quddiem fajl jew folder"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Nota li terġa’ lura għaliha b’tasta, u li fuqha tinfetaħ il-kaxxaforti"
+
+msgid "Archive the card"
+msgstr "Arkivja l-karta"
+
+msgid "Ask before making a day's note"
+msgstr "Staqsi qabel ma toħloq in-nota ta’ jum"
+
+msgid "Asking the vault…"
+msgstr "Qed tiġi mistoqsija l-kaxxaforti…"
+
+msgid "At top"
+msgstr "Fuq nett"
+
+msgid "A value"
+msgstr "Valur"
+
+msgid "Calendar"
+msgstr "Kalendarju"
+
+msgid "Change a style setting"
+msgstr "Ibdel setting tal-istil"
+
+msgid "Change the calendar's month"
+msgstr "Ibdel ix-xahar tal-kalendarju"
+
+msgid "Choose an icon"
+msgstr "Agħżel ikona"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Kmandi tiegħek: żid linja ma’ nota, oħloq nota minn mudell, ħaddem makro"
+
+msgid "Date and time format"
+msgstr "Format tad-data u l-ħin"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Kompiti bid-data u rikorrenti, u l-blokki tasks li jelenkawhom mill-kaxxaforti kollha"
+
+msgid "Delete the card"
+msgstr "Ħassar il-karta"
+
+msgid "Delete the column"
+msgstr "Ħassar il-kolonna"
+
+msgid "Doing"
+msgstr "Għaddej"
+
+msgid "Done"
+msgstr "Lest"
+
+msgid "Draw with an Extension"
+msgstr "Pinġi b’estensjoni"
+
+msgid "Edit the card"
+msgstr "Editja l-karta"
+
+msgid "Extensions"
+msgstr "Estensjonijiet"
+
+msgid "File icons"
+msgstr "Ikoni tal-fajls"
+
+msgid "Forget the recent files"
+msgstr "Insa l-fajls riċenti"
+
+msgid "Group"
+msgstr "Grupp"
+
+msgid "Highest priority"
+msgstr "L-ogħla prijorità"
+
+msgid "High priority"
+msgstr "Prijorità għolja"
+
+msgid "Medium priority"
+msgstr "Prijorità medja"
+
+msgid "Normal priority"
+msgstr "Prijorità normali"
+
+msgid "Low priority"
+msgstr "Prijorità baxxa"
+
+msgid "Lowest priority"
+msgstr "L-inqas prijorità"
+
+msgid "Homepage"
+msgstr "Paġna ewlenija"
+
+msgid "How many files"
+msgstr "Kemm-il fajl"
+
+msgid "Insert a Templater template"
+msgstr "Daħħal mudell Templater"
+
+msgid "Invalid date"
+msgstr "Data mhux valida"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Il-mogħdija tagħha fil-kaxxaforti, bħal Dar jew Noti/Bidu; vojta: in-nota tal-jum tal-lum"
+
+msgid "Kanban boards"
+msgstr "Bords Kanban"
+
+msgid "Lane"
+msgstr "Kolonna"
+
+msgid "List Extensions"
+msgstr "Elenka l-estensjonijiet"
+
+msgid "List tasks"
+msgstr "Elenka l-kompiti"
+
+msgid "Make the note of {date}"
+msgstr "Oħloq in-nota ta’ {date}"
+
+msgid "Move a card"
+msgstr "Mexxi karta"
+
+msgid "Move the column"
+msgstr "Mexxi l-kolonna"
+
+msgid "Move the column left"
+msgstr "Mexxi l-kolonna lejn ix-xellug"
+
+msgid "Move the column right"
+msgstr "Mexxi l-kolonna lejn il-lemin"
+
+msgid "Move to {name}"
+msgstr "Mexxi għal {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Azzjoni ġdida: żid linja ma’ nota"
+
+msgid "New action: make a note from a template"
+msgstr "Azzjoni ġdida: oħloq nota minn mudell"
+
+msgid "New action: the macro just recorded"
+msgstr "Azzjoni ġdida: il-makro li għadha kif ġiet irrekordjata"
+
+msgid "New cards go first"
+msgstr "Il-karti l-ġodda jmorru l-ewwel"
+
+msgid "New Kanban board"
+msgstr "Bord Kanban ġdid"
+
+msgid "Previous month"
+msgstr "Ix-xahar ta’ qabel"
+
+msgid "Next month"
+msgstr "Ix-xahar li jmiss"
+
+msgid "No date"
+msgstr "Bla data"
+
+msgid "No tags"
+msgstr "Bla tikketti"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Noti magħmula bil-plugin Kanban, murija bħala bords li l-karti tagħhom jitmexxew bil-maws"
+
+msgid "Nothing found"
+msgstr "Ma nstab xejn"
+
+msgid "Not recurring"
+msgstr "Mhux rikorrenti"
+
+msgid "Recurring"
+msgstr "Rikorrenti"
+
+msgid "Open a day's note"
+msgstr "Iftaħ in-nota ta’ jum"
+
+msgid "Open a Note at a Line"
+msgstr "Iftaħ nota f’linja"
+
+msgid "Open it with the vault"
+msgstr "Iftaħha mal-kaxxaforti"
+
+msgid "Open the homepage"
+msgstr "Iftaħ il-paġna ewlenija"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Poġġi li jmiss ta’ kompitu rikorrenti taħtu"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite ma jħaddem l-ebda skript: dawn il-linji tħallew barra: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Tfittxijiet fuq il-kaxxaforti, fi blokki dataview, u oqsma miktuba ċavetta:: valur"
+
+msgid "Query the vault"
+msgstr "Staqsi lill-kaxxaforti"
+
+msgid "Quick actions"
+msgstr "Azzjonijiet ta’ malajr"
+
+msgid "Reading the vault…"
+msgstr "Qed tinqara l-kaxxaforti…"
+
+msgid "Read the icon property"
+msgstr "Aqra l-proprjetà icon"
+
+msgid "Recent files"
+msgstr "Fajls riċenti"
+
+msgid "Remove an action"
+msgstr "Neħħi azzjoni"
+
+msgid "Remove its icon"
+msgstr "Neħħi l-ikona tiegħu"
+
+msgid "Rename the column"
+msgstr "Ibdel isem il-kolonna"
+
+msgid "Rename the tag"
+msgstr "Ibdel isem it-tikketta"
+
+msgid "Replace the templates in the open note"
+msgstr "Ibdel il-mudelli fin-nota miftuħa"
+
+msgid "Reset the style settings"
+msgstr "Irrisettja s-settings tal-istil"
+
+msgid "Set an Extension's Setting"
+msgstr "Ibdel setting ta’ estensjoni"
+
+msgid "Show the calendar"
+msgstr "Uri l-kalendarju"
+
+msgid "Show the recent files"
+msgstr "Uri l-fajls riċenti"
+
+msgid "Show the style settings"
+msgstr "Uri s-settings tal-istil"
+
+msgid "Show the weeks' numbers"
+msgstr "Uri n-numri tal-ġimgħat"
+
+msgid "Show your actions"
+msgstr "Uri l-azzjonijiet tiegħek"
+
+msgid "Style settings"
+msgstr "Settings tal-istil"
+
+msgid "Tag"
+msgstr "Tikketta"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tikketti b’isem ġdid u magħquda fin-noti kollha f’daqqa"
+
+msgid "Tag tools"
+msgstr "Għodod tat-tikketti"
+
+msgid "Tasks"
+msgstr "Kompiti"
+
+msgid "Template"
+msgstr "Mudell"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Mudelli miktuba għall-plugin Templater, mingħajr il-JavaScript tagħhom: dati, titli, mistoqsijiet"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Il-blokki ad-note tal-plugin Admonition, murija bħala kaxxi ta’ enfasi"
+
+msgid "The note has no heading “{name}”"
+msgstr "In-nota m’għandhiex intestatura “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "In-noti miftuħa dan l-aħħar, elenkati fil-pannell tax-xellug"
+
+msgid "The notes you open will be listed here"
+msgstr "In-noti li tiftaħ jiġu elenkati hawn"
+
+msgid "There is a note “{name}” already"
+msgstr "Diġà hemm nota “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Diġà hemm tikketta #{tag}: immarka Għaqqad biex issir waħda. Wara ma jkunux jistgħu jintgħarfu."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Is-settings li t-temi u s-snippets jiddikjaraw fis-CSS tagħhom, fil-pannell tal-lemin"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "It-tema u s-snippets li qed jintużaw ma jiddikjaraw l-ebda setting"
+
+msgid "Tick a listed task"
+msgstr "Immarka kompitu elenkat"
+
+msgid "Tick the card"
+msgstr "Immarka l-karta"
+
+msgid "Title"
+msgstr "Titlu"
+
+msgid "To do"
+msgstr "X’hemm x’isir"
+
+msgid "Toggle the task done"
+msgstr "Aqleb il-kompitu bejn magħmul u mhux magħmul"
+
+msgid "Weeks start on Monday"
+msgstr "Il-ġimgħat jibdew it-Tnejn"
+
+msgid "Write a Note"
+msgstr "Ikteb nota"
+
+msgid "Write the day a task is done"
+msgstr "Ikteb il-jum li fih isir kompitu"
+
+msgid "Today"
+msgstr "Illum"
+
+msgid "January"
+msgstr "Jannar"
+
+msgid "February"
+msgstr "Frar"
+
+msgid "March"
+msgstr "Marzu"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mejju"
+
+msgid "June"
+msgstr "Ġunju"
+
+msgid "July"
+msgstr "Lulju"
+
+msgid "August"
+msgstr "Awwissu"
+
+msgid "September"
+msgstr "Settembru"
+
+msgid "October"
+msgstr "Ottubru"
+
+msgid "November"
+msgstr "Novembru"
+
+msgid "December"
+msgstr "Diċembru"
+
+msgid "Monday"
+msgstr "It-Tnejn"
+
+msgid "Tuesday"
+msgstr "It-Tlieta"
+
+msgid "Wednesday"
+msgstr "L-Erbgħa"
+
+msgid "Thursday"
+msgstr "Il-Ħamis"
+
+msgid "Friday"
+msgstr "Il-Ġimgħa"
+
+msgid "Saturday"
+msgstr "Is-Sibt"
+
+msgid "Sunday"
+msgstr "Il-Ħadd"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Settings › Estensjonijiet"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} kompitu"
+msgstr[1] "{n} kompiti"
+msgstr[2] "{n} kompitu"
+msgstr[3] "{n} kompitu"

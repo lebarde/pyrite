@@ -6459,3 +6459,426 @@ msgstr "(افتراضي)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "افتح خزنة لتصبح كل ملاحظة نجمة هنا، وكل رابط خطًا بين نجمتين: خريطة حية لما تعرفه، تتجول فيها باتباع خيوطها."
+
+msgid "Add a card"
+msgstr "إضافة بطاقة"
+
+msgid "Add a column"
+msgstr "إضافة عمود"
+
+msgid "Added to {name}"
+msgstr "أُضيف إلى {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "أيقونة المجلد تسري على ملاحظاته"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "شهر في اللوحة اليمنى، مع نقطة على الأيام التي لها ملاحظة يومية"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "الإجراء أمر خاص بك: يحصل على مفتاح في الإعدادات › مفاتيح الاختصار"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "استعلام فارغ: اكتب LIST أو TABLE أو TASK أو CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "أيقونة أو رمز تعبيري من اختيارك أمام ملف أو مجلد"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "ملاحظة تعود إليها بمفتاح، وتُفتح الخزنة عليها"
+
+msgid "Archive the card"
+msgstr "أرشفة البطاقة"
+
+msgid "Ask before making a day's note"
+msgstr "السؤال قبل إنشاء ملاحظة يوم"
+
+msgid "Asking the vault…"
+msgstr "جارٍ الاستعلام من الخزنة…"
+
+msgid "At top"
+msgstr "في الأعلى"
+
+msgid "A value"
+msgstr "قيمة"
+
+msgid "Calendar"
+msgstr "التقويم"
+
+msgid "Change a style setting"
+msgstr "تغيير إعداد نمط"
+
+msgid "Change the calendar's month"
+msgstr "تغيير شهر التقويم"
+
+msgid "Choose an icon"
+msgstr "اختيار أيقونة"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "أوامر خاصة بك: إضافة سطر إلى ملاحظة، أو إنشاء ملاحظة من قالب، أو تشغيل ماكرو"
+
+msgid "Date and time format"
+msgstr "تنسيق التاريخ والوقت"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "المهام المؤرخة والمتكررة، وكتل tasks التي تسردها من الخزنة كلها"
+
+msgid "Delete the card"
+msgstr "حذف البطاقة"
+
+msgid "Delete the column"
+msgstr "حذف العمود"
+
+msgid "Doing"
+msgstr "قيد التنفيذ"
+
+msgid "Done"
+msgstr "تم"
+
+msgid "Draw with an Extension"
+msgstr "الرسم بإضافة"
+
+msgid "Edit the card"
+msgstr "تعديل البطاقة"
+
+msgid "Extensions"
+msgstr "الإضافات"
+
+msgid "File icons"
+msgstr "أيقونات الملفات"
+
+msgid "Forget the recent files"
+msgstr "نسيان الملفات الأخيرة"
+
+msgid "Group"
+msgstr "المجموعة"
+
+msgid "Highest priority"
+msgstr "الأولوية القصوى"
+
+msgid "High priority"
+msgstr "أولوية عالية"
+
+msgid "Medium priority"
+msgstr "أولوية متوسطة"
+
+msgid "Normal priority"
+msgstr "أولوية عادية"
+
+msgid "Low priority"
+msgstr "أولوية منخفضة"
+
+msgid "Lowest priority"
+msgstr "الأولوية الدنيا"
+
+msgid "Homepage"
+msgstr "الصفحة الرئيسية"
+
+msgid "How many files"
+msgstr "عدد الملفات"
+
+msgid "Insert a Templater template"
+msgstr "إدراج قالب Templater"
+
+msgid "Invalid date"
+msgstr "تاريخ غير صالح"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "مسارها في الخزنة، مثل الرئيسية أو ملاحظات/البداية؛ فارغ: ملاحظة اليوم"
+
+msgid "Kanban boards"
+msgstr "لوحات كانبان"
+
+msgid "Lane"
+msgstr "العمود"
+
+msgid "List Extensions"
+msgstr "سرد الإضافات"
+
+msgid "List tasks"
+msgstr "سرد المهام"
+
+msgid "Make the note of {date}"
+msgstr "إنشاء ملاحظة {date}"
+
+msgid "Move a card"
+msgstr "نقل بطاقة"
+
+msgid "Move the column"
+msgstr "نقل العمود"
+
+msgid "Move the column left"
+msgstr "نقل العمود إلى اليسار"
+
+msgid "Move the column right"
+msgstr "نقل العمود إلى اليمين"
+
+msgid "Move to {name}"
+msgstr "نقل إلى {name}"
+
+msgid "New action: add a line to a note"
+msgstr "إجراء جديد: إضافة سطر إلى ملاحظة"
+
+msgid "New action: make a note from a template"
+msgstr "إجراء جديد: إنشاء ملاحظة من قالب"
+
+msgid "New action: the macro just recorded"
+msgstr "إجراء جديد: الماكرو المسجل للتو"
+
+msgid "New cards go first"
+msgstr "البطاقات الجديدة توضع أولاً"
+
+msgid "New Kanban board"
+msgstr "لوحة كانبان جديدة"
+
+msgid "Previous month"
+msgstr "الشهر السابق"
+
+msgid "Next month"
+msgstr "الشهر التالي"
+
+msgid "No date"
+msgstr "بلا تاريخ"
+
+msgid "No tags"
+msgstr "بلا وسوم"
+
+msgid "Note"
+msgstr "ملاحظة"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "الملاحظات المنشأة بإضافة Kanban، معروضة كلوحات تُنقل بطاقاتها بالفأرة"
+
+msgid "Nothing found"
+msgstr "لم يُعثر على شيء"
+
+msgid "Not recurring"
+msgstr "غير متكررة"
+
+msgid "Recurring"
+msgstr "متكررة"
+
+msgid "Open a day's note"
+msgstr "فتح ملاحظة يوم"
+
+msgid "Open a Note at a Line"
+msgstr "فتح ملاحظة عند سطر"
+
+msgid "Open it with the vault"
+msgstr "فتحها مع الخزنة"
+
+msgid "Open the homepage"
+msgstr "فتح الصفحة الرئيسية"
+
+msgid "Put a recurring task's next one below it"
+msgstr "وضع التكرار التالي للمهمة تحتها"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "لا يشغّل Pyrite أي نص برمجي: تُركت هذه الأسطر: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "استعلامات على الخزنة في كتل dataview، وحقول تُكتب مفتاح:: قيمة"
+
+msgid "Query the vault"
+msgstr "الاستعلام من الخزنة"
+
+msgid "Quick actions"
+msgstr "إجراءات سريعة"
+
+msgid "Reading the vault…"
+msgstr "جارٍ قراءة الخزنة…"
+
+msgid "Read the icon property"
+msgstr "قراءة الخاصية icon"
+
+msgid "Recent files"
+msgstr "الملفات الأخيرة"
+
+msgid "Remove an action"
+msgstr "إزالة إجراء"
+
+msgid "Remove its icon"
+msgstr "إزالة أيقونته"
+
+msgid "Rename the column"
+msgstr "إعادة تسمية العمود"
+
+msgid "Rename the tag"
+msgstr "إعادة تسمية الوسم"
+
+msgid "Replace the templates in the open note"
+msgstr "استبدال القوالب في الملاحظة المفتوحة"
+
+msgid "Reset the style settings"
+msgstr "إعادة ضبط إعدادات النمط"
+
+msgid "Set an Extension's Setting"
+msgstr "تغيير إعداد إضافة"
+
+msgid "Show the calendar"
+msgstr "إظهار التقويم"
+
+msgid "Show the recent files"
+msgstr "إظهار الملفات الأخيرة"
+
+msgid "Show the style settings"
+msgstr "إظهار إعدادات النمط"
+
+msgid "Show the weeks' numbers"
+msgstr "إظهار أرقام الأسابيع"
+
+msgid "Show your actions"
+msgstr "إظهار إجراءاتك"
+
+msgid "Style settings"
+msgstr "إعدادات النمط"
+
+msgid "Tag"
+msgstr "وسم"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "إعادة تسمية الوسوم ودمجها في كل الملاحظات دفعة واحدة"
+
+msgid "Tag tools"
+msgstr "أدوات الوسوم"
+
+msgid "Tasks"
+msgstr "المهام"
+
+msgid "Template"
+msgstr "قالب"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "قوالب مكتوبة لإضافة Templater، دون JavaScript الخاص بها: تواريخ وعناوين وأسئلة"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "كتل ad-note من إضافة Admonition، معروضة كتنبيهات"
+
+msgid "The note has no heading “{name}”"
+msgstr "ليس في الملاحظة عنوان “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "الملاحظات المفتوحة مؤخرًا، مسرودة في اللوحة اليسرى"
+
+msgid "The notes you open will be listed here"
+msgstr "ستُسرد هنا الملاحظات التي تفتحها"
+
+msgid "There is a note “{name}” already"
+msgstr "توجد ملاحظة “{name}” بالفعل"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "يوجد وسم #{tag} بالفعل: حدّد دمج لجعلهما وسمًا واحدًا. لا يمكن التمييز بينهما بعد ذلك."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "الإعدادات التي تعلنها السمات والمقتطفات في CSS الخاص بها، في اللوحة اليمنى"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "السمة والمقتطفات المستخدمة لا تعلن أي إعداد"
+
+msgid "Tick a listed task"
+msgstr "تأشير مهمة مسرودة"
+
+msgid "Tick the card"
+msgstr "تأشير البطاقة"
+
+msgid "Title"
+msgstr "العنوان"
+
+msgid "To do"
+msgstr "للتنفيذ"
+
+msgid "Toggle the task done"
+msgstr "تبديل المهمة بين منجزة وغير منجزة"
+
+msgid "Weeks start on Monday"
+msgstr "تبدأ الأسابيع يوم الاثنين"
+
+msgid "Write a Note"
+msgstr "كتابة ملاحظة"
+
+msgid "Write the day a task is done"
+msgstr "كتابة اليوم الذي تُنجز فيه المهمة"
+
+msgid "Today"
+msgstr "اليوم"
+
+msgid "January"
+msgstr "يناير"
+
+msgid "February"
+msgstr "فبراير"
+
+msgid "March"
+msgstr "مارس"
+
+msgid "April"
+msgstr "أبريل"
+
+msgid "May"
+msgstr "مايو"
+
+msgid "June"
+msgstr "يونيو"
+
+msgid "July"
+msgstr "يوليو"
+
+msgid "August"
+msgstr "أغسطس"
+
+msgid "September"
+msgstr "سبتمبر"
+
+msgid "October"
+msgstr "أكتوبر"
+
+msgid "November"
+msgstr "نوفمبر"
+
+msgid "December"
+msgstr "ديسمبر"
+
+msgid "Monday"
+msgstr "الاثنين"
+
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+msgid "Thursday"
+msgstr "الخميس"
+
+msgid "Friday"
+msgstr "الجمعة"
+
+msgid "Saturday"
+msgstr "السبت"
+
+msgid "Sunday"
+msgstr "الأحد"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "الإعدادات › الإضافات"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} مهمة"
+msgstr[1] "{n} مهمة"
+msgstr[2] "{n} مهمتان"
+msgstr[3] "{n} مهام"
+msgstr[4] "{n} مهمة"
+msgstr[5] "{n} مهمة"

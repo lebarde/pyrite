@@ -28,6 +28,13 @@ pub struct Disk {
     pub conflict: Option<PathBuf>,
 }
 
+impl Disk {
+    /// The stamp a note had when it was indexed (`None`: it couldn't be read).
+    pub(crate) fn stamp_of(&self, note: &VaultPath) -> Option<FileStamp> {
+        self.notes.get(note).copied()
+    }
+}
+
 /// Pyrite just read or wrote `path` for a tab: remember its stamp.
 pub(crate) fn seen(s: &mut Session, path: &Path) {
     match io::stamp(&s.access, path) {
@@ -45,6 +52,7 @@ pub(crate) fn indexed(s: &mut Session, note: &VaultPath, path: &Path) {
         Some(st) => s.disk.notes.insert(note.clone(), st),
         None => s.disk.notes.remove(note),
     };
+    s.happened(pyrite_extend::Event::NoteSaved { note: note.to_string() });
 }
 
 /// The note left the index.

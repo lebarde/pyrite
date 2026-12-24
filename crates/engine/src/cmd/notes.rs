@@ -97,12 +97,12 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
     ]
 }
 
-fn has_vault(s: &Session) -> Option<&'static str> {
+pub(super) fn has_vault(s: &Session) -> Option<&'static str> {
     if s.vault_root.is_some() { None } else { Some("open a vault first") }
 }
 
 /// The note `path` names, which must be one of the vault's.
-fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
+pub(crate) fn note(s: &Session, path: &str) -> Result<VaultPath, CmdError> {
     let note = VaultPath::new(path.trim())?;
     if s.graph.contains(&note) {
         Ok(note)
@@ -117,7 +117,7 @@ fn in_active_tab(s: &Session, note: &VaultPath) -> bool {
 }
 
 /// The note's Markdown as Pyrite has it: the active tab's, saved or not, else its file's.
-fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
+pub(crate) fn text_of(s: &Session, note: &VaultPath) -> Result<String, CmdError> {
     if in_active_tab(s, note) {
         return crate::recovery::text_of(&s.tab.doc)
             .ok_or_else(|| CmdError::Failed(format!("couldn't write {} as Markdown", note.as_str())));

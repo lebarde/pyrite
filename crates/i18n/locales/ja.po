@@ -6407,3 +6407,421 @@ msgstr "（既定）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "保管庫を開くと、ノートはここで星になり、リンクは星と星を結ぶ線になります。あなたが知っていることの生きた地図を、糸をたどりながら歩けます。"
+
+msgid "Add a card"
+msgstr "カードを追加"
+
+msgid "Add a column"
+msgstr "列を追加"
+
+msgid "Added to {name}"
+msgstr "{name} に追加しました"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "フォルダーのアイコンを中のノートにも使う"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "右パネルに月を表示し、デイリーノートのある日に点を付けます"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "アクションは自分だけのコマンドです。キーは「設定 › ホットキー」で割り当てます"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "クエリが空です。LIST、TABLE、TASK、CALENDAR のいずれかを書いてください"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "ファイルやフォルダーの前に、好きなアイコンや絵文字を付けます"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "キーひとつで戻れるノート。保管庫を開くときにも表示します"
+
+msgid "Archive the card"
+msgstr "カードをアーカイブ"
+
+msgid "Ask before making a day's note"
+msgstr "その日のノートを作る前に確認する"
+
+msgid "Asking the vault…"
+msgstr "保管庫に問い合わせ中…"
+
+msgid "At top"
+msgstr "先頭に"
+
+msgid "A value"
+msgstr "値"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Change a style setting"
+msgstr "スタイル設定を変更"
+
+msgid "Change the calendar's month"
+msgstr "カレンダーの月を変更"
+
+msgid "Choose an icon"
+msgstr "アイコンを選択"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "自分だけのコマンド：ノートに行を追加、テンプレートからノートを作成、マクロを実行"
+
+msgid "Date and time format"
+msgstr "日付と時刻の形式"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "日付付きタスクと繰り返しタスク、保管庫全体からそれらを一覧にする tasks ブロック"
+
+msgid "Delete the card"
+msgstr "カードを削除"
+
+msgid "Delete the column"
+msgstr "列を削除"
+
+msgid "Doing"
+msgstr "進行中"
+
+msgid "Done"
+msgstr "完了"
+
+msgid "Draw with an Extension"
+msgstr "拡張機能で描画"
+
+msgid "Edit the card"
+msgstr "カードを編集"
+
+msgid "Extensions"
+msgstr "拡張機能"
+
+msgid "File icons"
+msgstr "ファイルアイコン"
+
+msgid "Forget the recent files"
+msgstr "最近のファイルを消去"
+
+msgid "Group"
+msgstr "グループ"
+
+msgid "Highest priority"
+msgstr "最高の優先度"
+
+msgid "High priority"
+msgstr "高い優先度"
+
+msgid "Medium priority"
+msgstr "中程度の優先度"
+
+msgid "Normal priority"
+msgstr "通常の優先度"
+
+msgid "Low priority"
+msgstr "低い優先度"
+
+msgid "Lowest priority"
+msgstr "最低の優先度"
+
+msgid "Homepage"
+msgstr "ホームページ"
+
+msgid "How many files"
+msgstr "ファイルの数"
+
+msgid "Insert a Templater template"
+msgstr "Templater テンプレートを挿入"
+
+msgid "Invalid date"
+msgstr "無効な日付"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "保管庫内のパス（例：ホーム、ノート/開始）。空欄なら今日のデイリーノート"
+
+msgid "Kanban boards"
+msgstr "カンバンボード"
+
+msgid "Lane"
+msgstr "列"
+
+msgid "List Extensions"
+msgstr "拡張機能を一覧表示"
+
+msgid "List tasks"
+msgstr "タスクを一覧表示"
+
+msgid "Make the note of {date}"
+msgstr "{date} のノートを作成"
+
+msgid "Move a card"
+msgstr "カードを移動"
+
+msgid "Move the column"
+msgstr "列を移動"
+
+msgid "Move the column left"
+msgstr "列を左へ移動"
+
+msgid "Move the column right"
+msgstr "列を右へ移動"
+
+msgid "Move to {name}"
+msgstr "{name} へ移動"
+
+msgid "New action: add a line to a note"
+msgstr "新しいアクション：ノートに行を追加"
+
+msgid "New action: make a note from a template"
+msgstr "新しいアクション：テンプレートからノートを作成"
+
+msgid "New action: the macro just recorded"
+msgstr "新しいアクション：今記録したマクロ"
+
+msgid "New cards go first"
+msgstr "新しいカードを先頭に置く"
+
+msgid "New Kanban board"
+msgstr "新規カンバンボード"
+
+msgid "Previous month"
+msgstr "前の月"
+
+msgid "Next month"
+msgstr "次の月"
+
+msgid "No date"
+msgstr "日付なし"
+
+msgid "No tags"
+msgstr "タグなし"
+
+msgid "Note"
+msgstr "ノート"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban プラグインのノートを、マウスでカードを動かせるボードとして表示します"
+
+msgid "Nothing found"
+msgstr "何も見つかりません"
+
+msgid "Not recurring"
+msgstr "繰り返しなし"
+
+msgid "Recurring"
+msgstr "繰り返し"
+
+msgid "Open a day's note"
+msgstr "ある日のノートを開く"
+
+msgid "Open a Note at a Line"
+msgstr "ノートを指定行で開く"
+
+msgid "Open it with the vault"
+msgstr "保管庫と一緒に開く"
+
+msgid "Open the homepage"
+msgstr "ホームページを開く"
+
+msgid "Put a recurring task's next one below it"
+msgstr "繰り返しタスクの次回分を下に置く"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite はスクリプトを実行しません。次の行は省かれました：{lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "dataview ブロックによる保管庫のクエリと、キー:: 値 と書かれたフィールド"
+
+msgid "Query the vault"
+msgstr "保管庫に問い合わせ"
+
+msgid "Quick actions"
+msgstr "クイックアクション"
+
+msgid "Reading the vault…"
+msgstr "保管庫を読み込み中…"
+
+msgid "Read the icon property"
+msgstr "icon プロパティを読む"
+
+msgid "Recent files"
+msgstr "最近のファイル"
+
+msgid "Remove an action"
+msgstr "アクションを削除"
+
+msgid "Remove its icon"
+msgstr "アイコンを外す"
+
+msgid "Rename the column"
+msgstr "列の名前を変更"
+
+msgid "Rename the tag"
+msgstr "タグの名前を変更"
+
+msgid "Replace the templates in the open note"
+msgstr "開いているノートのテンプレートを置き換え"
+
+msgid "Reset the style settings"
+msgstr "スタイル設定をリセット"
+
+msgid "Set an Extension's Setting"
+msgstr "拡張機能の設定を変更"
+
+msgid "Show the calendar"
+msgstr "カレンダーを表示"
+
+msgid "Show the recent files"
+msgstr "最近のファイルを表示"
+
+msgid "Show the style settings"
+msgstr "スタイル設定を表示"
+
+msgid "Show the weeks' numbers"
+msgstr "週番号を表示"
+
+msgid "Show your actions"
+msgstr "アクションを表示"
+
+msgid "Style settings"
+msgstr "スタイル設定"
+
+msgid "Tag"
+msgstr "タグ"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "すべてのノートのタグを一度に名前変更・結合します"
+
+msgid "Tag tools"
+msgstr "タグツール"
+
+msgid "Tasks"
+msgstr "タスク"
+
+msgid "Template"
+msgstr "テンプレート"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater プラグイン用のテンプレート（JavaScript は除く）：日付、タイトル、質問"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition プラグインの ad-note ブロックをコールアウトとして表示します"
+
+msgid "The note has no heading “{name}”"
+msgstr "ノートに見出し「{name}」がありません"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "最近開いたノートを左パネルに一覧表示します"
+
+msgid "The notes you open will be listed here"
+msgstr "開いたノートがここに表示されます"
+
+msgid "There is a note “{name}” already"
+msgstr "ノート「{name}」は既にあります"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "タグ #{tag} は既にあります。1 つにするには「結合」にチェックを入れてください。その後は区別できなくなります。"
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "テーマやスニペットが CSS で宣言する設定を右パネルに表示します"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "使用中のテーマとスニペットは設定を宣言していません"
+
+msgid "Tick a listed task"
+msgstr "一覧のタスクにチェックを入れる"
+
+msgid "Tick the card"
+msgstr "カードにチェックを入れる"
+
+msgid "Title"
+msgstr "タイトル"
+
+msgid "To do"
+msgstr "未着手"
+
+msgid "Toggle the task done"
+msgstr "タスクの完了を切り替え"
+
+msgid "Weeks start on Monday"
+msgstr "週を月曜日から始める"
+
+msgid "Write a Note"
+msgstr "ノートを書く"
+
+msgid "Write the day a task is done"
+msgstr "タスクを完了した日を書く"
+
+msgid "Today"
+msgstr "今日"
+
+msgid "January"
+msgstr "1月"
+
+msgid "February"
+msgstr "2月"
+
+msgid "March"
+msgstr "3月"
+
+msgid "April"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "June"
+msgstr "6月"
+
+msgid "July"
+msgstr "7月"
+
+msgid "August"
+msgstr "8月"
+
+msgid "September"
+msgstr "9月"
+
+msgid "October"
+msgstr "10月"
+
+msgid "November"
+msgstr "11月"
+
+msgid "December"
+msgstr "12月"
+
+msgid "Monday"
+msgstr "月曜日"
+
+msgid "Tuesday"
+msgstr "火曜日"
+
+msgid "Wednesday"
+msgstr "水曜日"
+
+msgid "Thursday"
+msgstr "木曜日"
+
+msgid "Friday"
+msgstr "金曜日"
+
+msgid "Saturday"
+msgstr "土曜日"
+
+msgid "Sunday"
+msgstr "日曜日"
+
+msgid "{month} {year}"
+msgstr "{year}年{month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "設定 › 拡張機能"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "タスク {n} 件"

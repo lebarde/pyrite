@@ -6433,3 +6433,422 @@ msgstr "(lehenetsia)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ireki kutxa gotor bat, eta ohar bakoitza izar bihurtzen da hemen, esteka bakoitza biren arteko lerro: dakizunaren mapa bizia, bere hariei jarraituz ibiltzeko."
+
+msgid "Add a card"
+msgstr "Gehitu txartel bat"
+
+msgid "Add a column"
+msgstr "Gehitu zutabe bat"
+
+msgid "Added to {name}"
+msgstr "{name}(e)ra gehituta"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Karpeta baten ikonoak bere oharretarako balio du"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Hilabete bat eskuineko panelean, puntu batekin eguneroko oharra duten egunetan"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Ekintza bat zure komando bat da: tekla bat jasotzen du hemen: Ezarpenak › Teklatuko lasterbideak"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Kontsulta hutsa: idatzi LIST, TABLE, TASK edo CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Zuk aukeratutako ikono edo emoji bat fitxategi edo karpeta baten aurrean"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Tekla batekin itzultzeko ohar bat, eta kutxa gotorra irekitzekoa"
+
+msgid "Archive the card"
+msgstr "Artxibatu txartela"
+
+msgid "Ask before making a day's note"
+msgstr "Galdetu egun baten oharra sortu aurretik"
+
+msgid "Asking the vault…"
+msgstr "Kutxa gotorra kontsultatzen…"
+
+msgid "At top"
+msgstr "Goian"
+
+msgid "A value"
+msgstr "Balio bat"
+
+msgid "Calendar"
+msgstr "Egutegia"
+
+msgid "Change a style setting"
+msgstr "Aldatu estilo-ezarpen bat"
+
+msgid "Change the calendar's month"
+msgstr "Aldatu egutegiaren hilabetea"
+
+msgid "Choose an icon"
+msgstr "Aukeratu ikono bat"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Zure komandoak: gehitu lerro bat ohar bati, sortu ohar bat txantiloi batetik, exekutatu makro bat"
+
+msgid "Date and time format"
+msgstr "Dataren eta orduaren formatua"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Datadun zereginak eta errepikakorrak, eta kutxa gotor osotik zerrendatzen dituzten tasks blokeak"
+
+msgid "Delete the card"
+msgstr "Ezabatu txartela"
+
+msgid "Delete the column"
+msgstr "Ezabatu zutabea"
+
+msgid "Doing"
+msgstr "Egiten"
+
+msgid "Done"
+msgstr "Eginda"
+
+msgid "Draw with an Extension"
+msgstr "Marraztu hedapen batekin"
+
+msgid "Edit the card"
+msgstr "Editatu txartela"
+
+msgid "Extensions"
+msgstr "Hedapenak"
+
+msgid "File icons"
+msgstr "Fitxategien ikonoak"
+
+msgid "Forget the recent files"
+msgstr "Ahaztu azken fitxategiak"
+
+msgid "Group"
+msgstr "Taldea"
+
+msgid "Highest priority"
+msgstr "Lehentasun gorena"
+
+msgid "High priority"
+msgstr "Lehentasun handia"
+
+msgid "Medium priority"
+msgstr "Lehentasun ertaina"
+
+msgid "Normal priority"
+msgstr "Lehentasun arrunta"
+
+msgid "Low priority"
+msgstr "Lehentasun txikia"
+
+msgid "Lowest priority"
+msgstr "Lehentasun txikiena"
+
+msgid "Homepage"
+msgstr "Hasierako orria"
+
+msgid "How many files"
+msgstr "Zenbat fitxategi"
+
+msgid "Insert a Templater template"
+msgstr "Txertatu Templater txantiloi bat"
+
+msgid "Invalid date"
+msgstr "Data baliogabea"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Bere bidea kutxa gotorrean, hala nola Hasiera edo Oharrak/Lehena; hutsik: gaurko eguneroko oharra"
+
+msgid "Kanban boards"
+msgstr "Kanban taulak"
+
+msgid "Lane"
+msgstr "Zutabea"
+
+msgid "List Extensions"
+msgstr "Zerrendatu hedapenak"
+
+msgid "List tasks"
+msgstr "Zerrendatu zereginak"
+
+msgid "Make the note of {date}"
+msgstr "Sortu {date} eguneko oharra"
+
+msgid "Move a card"
+msgstr "Mugitu txartel bat"
+
+msgid "Move the column"
+msgstr "Mugitu zutabea"
+
+msgid "Move the column left"
+msgstr "Mugitu zutabea ezkerrera"
+
+msgid "Move the column right"
+msgstr "Mugitu zutabea eskuinera"
+
+msgid "Move to {name}"
+msgstr "Eraman hona: {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ekintza berria: gehitu lerro bat ohar bati"
+
+msgid "New action: make a note from a template"
+msgstr "Ekintza berria: sortu ohar bat txantiloi batetik"
+
+msgid "New action: the macro just recorded"
+msgstr "Ekintza berria: grabatu berri den makroa"
+
+msgid "New cards go first"
+msgstr "Txartel berriak lehenik doaz"
+
+msgid "New Kanban board"
+msgstr "Kanban taula berria"
+
+msgid "Previous month"
+msgstr "Aurreko hilabetea"
+
+msgid "Next month"
+msgstr "Hurrengo hilabetea"
+
+msgid "No date"
+msgstr "Datarik gabe"
+
+msgid "No tags"
+msgstr "Etiketarik gabe"
+
+msgid "Note"
+msgstr "Oharra"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban pluginarekin egindako oharrak, txartelak saguarekin mugitzen diren taula gisa erakutsita"
+
+msgid "Nothing found"
+msgstr "Ez da ezer aurkitu"
+
+msgid "Not recurring"
+msgstr "Ez errepikakorra"
+
+msgid "Recurring"
+msgstr "Errepikakorra"
+
+msgid "Open a day's note"
+msgstr "Ireki egun baten oharra"
+
+msgid "Open a Note at a Line"
+msgstr "Ireki ohar bat lerro batean"
+
+msgid "Open it with the vault"
+msgstr "Ireki kutxa gotorrarekin batera"
+
+msgid "Open the homepage"
+msgstr "Ireki hasierako orria"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Jarri zeregin errepikakor baten hurrengoa azpian"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyritek ez du scriptik exekutatzen: lerro hauek kanpoan utzi dira: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Kutxa gotorrari buruzko kontsultak, dataview blokeetan, eta gakoa:: balioa idatzitako eremuak"
+
+msgid "Query the vault"
+msgstr "Kontsultatu kutxa gotorra"
+
+msgid "Quick actions"
+msgstr "Ekintza azkarrak"
+
+msgid "Reading the vault…"
+msgstr "Kutxa gotorra irakurtzen…"
+
+msgid "Read the icon property"
+msgstr "Irakurri icon propietatea"
+
+msgid "Recent files"
+msgstr "Azken fitxategiak"
+
+msgid "Remove an action"
+msgstr "Kendu ekintza bat"
+
+msgid "Remove its icon"
+msgstr "Kendu bere ikonoa"
+
+msgid "Rename the column"
+msgstr "Aldatu zutabearen izena"
+
+msgid "Rename the tag"
+msgstr "Aldatu etiketaren izena"
+
+msgid "Replace the templates in the open note"
+msgstr "Ordeztu irekitako oharreko txantiloiak"
+
+msgid "Reset the style settings"
+msgstr "Berrezarri estilo-ezarpenak"
+
+msgid "Set an Extension's Setting"
+msgstr "Aldatu hedapen baten ezarpen bat"
+
+msgid "Show the calendar"
+msgstr "Erakutsi egutegia"
+
+msgid "Show the recent files"
+msgstr "Erakutsi azken fitxategiak"
+
+msgid "Show the style settings"
+msgstr "Erakutsi estilo-ezarpenak"
+
+msgid "Show the weeks' numbers"
+msgstr "Erakutsi asteen zenbakiak"
+
+msgid "Show your actions"
+msgstr "Erakutsi zure ekintzak"
+
+msgid "Style settings"
+msgstr "Estilo-ezarpenak"
+
+msgid "Tag"
+msgstr "Etiketa"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Etiketak ohar guztietan batera berrizendatu eta batuta"
+
+msgid "Tag tools"
+msgstr "Etiketen tresnak"
+
+msgid "Tasks"
+msgstr "Zereginak"
+
+msgid "Template"
+msgstr "Txantiloia"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater pluginerako idatzitako txantiloiak, haien JavaScript gabe: datak, izenburuak, galderak"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition pluginaren ad-note blokeak, oharpen-koadro gisa erakutsita"
+
+msgid "The note has no heading “{name}”"
+msgstr "Oharrak ez du «{name}» izenbururik"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Azkenaldian irekitako oharrak, ezkerreko panelean zerrendatuta"
+
+msgid "The notes you open will be listed here"
+msgstr "Irekitzen dituzun oharrak hemen zerrendatuko dira"
+
+msgid "There is a note “{name}” already"
+msgstr "Badago lehendik «{name}» oharra"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Badago lehendik #{tag} etiketa: markatu Batu biak bakarra egiteko. Gero ezingo dira bereizi."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Gaiek eta zatiek beren CSSan adierazten dituzten ezarpenak, eskuineko panelean"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Erabiltzen diren gaiak eta zatiek ez dute ezarpenik adierazten"
+
+msgid "Tick a listed task"
+msgstr "Markatu zerrendako zeregin bat"
+
+msgid "Tick the card"
+msgstr "Markatu txartela"
+
+msgid "Title"
+msgstr "Izenburua"
+
+msgid "To do"
+msgstr "Egiteko"
+
+msgid "Toggle the task done"
+msgstr "Txandakatu zeregina egina eta egin gabearen artean"
+
+msgid "Weeks start on Monday"
+msgstr "Asteak astelehenean hasten dira"
+
+msgid "Write a Note"
+msgstr "Idatzi ohar bat"
+
+msgid "Write the day a task is done"
+msgstr "Idatzi zeregin bat egin den eguna"
+
+msgid "Today"
+msgstr "Gaur"
+
+msgid "January"
+msgstr "urtarrila"
+
+msgid "February"
+msgstr "otsaila"
+
+msgid "March"
+msgstr "martxoa"
+
+msgid "April"
+msgstr "apirila"
+
+msgid "May"
+msgstr "maiatza"
+
+msgid "June"
+msgstr "ekaina"
+
+msgid "July"
+msgstr "uztaila"
+
+msgid "August"
+msgstr "abuztua"
+
+msgid "September"
+msgstr "iraila"
+
+msgid "October"
+msgstr "urria"
+
+msgid "November"
+msgstr "azaroa"
+
+msgid "December"
+msgstr "abendua"
+
+msgid "Monday"
+msgstr "astelehena"
+
+msgid "Tuesday"
+msgstr "asteartea"
+
+msgid "Wednesday"
+msgstr "asteazkena"
+
+msgid "Thursday"
+msgstr "osteguna"
+
+msgid "Friday"
+msgstr "ostirala"
+
+msgid "Saturday"
+msgstr "larunbata"
+
+msgid "Sunday"
+msgstr "igandea"
+
+msgid "{month} {year}"
+msgstr "{year}(e)ko {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Ezarpenak › Hedapenak"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} zeregin"
+msgstr[1] "{n} zeregin"

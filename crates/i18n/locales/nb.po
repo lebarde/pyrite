@@ -6426,3 +6426,422 @@ msgstr "(standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Åpne et hvelv, og hvert notat blir en stjerne her, hver lenke en linje mellom to av dem: et levende kart over det du vet, til å vandre i ved å følge trådene."
+
+msgid "Add a card"
+msgstr "Legg til et kort"
+
+msgid "Add a column"
+msgstr "Legg til en kolonne"
+
+msgid "Added to {name}"
+msgstr "Lagt til i {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikonet til en mappe gjelder for notatene i den"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "En måned i høyre panel, med en prikk på dagene som har et dagsnotat"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "En handling er en kommando du lager selv: den får en tast i Innstillinger › Hurtigtaster"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "En tom spørring: skriv LIST, TABLE, TASK eller CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Et ikon eller en emoji du velger foran en fil eller en mappe"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Et notat å komme tilbake til med en tast, og som hvelvet åpnes på"
+
+msgid "Archive the card"
+msgstr "Arkiver kortet"
+
+msgid "Ask before making a day's note"
+msgstr "Spør før notatet for en dag lages"
+
+msgid "Asking the vault…"
+msgstr "Spør hvelvet…"
+
+msgid "At top"
+msgstr "Øverst"
+
+msgid "A value"
+msgstr "En verdi"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Change a style setting"
+msgstr "Endre en stilinnstilling"
+
+msgid "Change the calendar's month"
+msgstr "Endre måneden i kalenderen"
+
+msgid "Choose an icon"
+msgstr "Velg et ikon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Dine egne kommandoer: legg en linje til et notat, lag et notat fra en mal, kjør en makro"
+
+msgid "Date and time format"
+msgstr "Format for dato og tid"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Oppgaver med dato og gjentakelse, og tasks-blokkene som lister dem fra hele hvelvet"
+
+msgid "Delete the card"
+msgstr "Slett kortet"
+
+msgid "Delete the column"
+msgstr "Slett kolonnen"
+
+msgid "Doing"
+msgstr "Pågår"
+
+msgid "Done"
+msgstr "Ferdig"
+
+msgid "Draw with an Extension"
+msgstr "Tegn med en utvidelse"
+
+msgid "Edit the card"
+msgstr "Rediger kortet"
+
+msgid "Extensions"
+msgstr "Utvidelser"
+
+msgid "File icons"
+msgstr "Filikoner"
+
+msgid "Forget the recent files"
+msgstr "Glem de siste filene"
+
+msgid "Group"
+msgstr "Gruppe"
+
+msgid "Highest priority"
+msgstr "Høyeste prioritet"
+
+msgid "High priority"
+msgstr "Høy prioritet"
+
+msgid "Medium priority"
+msgstr "Middels prioritet"
+
+msgid "Normal priority"
+msgstr "Normal prioritet"
+
+msgid "Low priority"
+msgstr "Lav prioritet"
+
+msgid "Lowest priority"
+msgstr "Laveste prioritet"
+
+msgid "Homepage"
+msgstr "Startside"
+
+msgid "How many files"
+msgstr "Hvor mange filer"
+
+msgid "Insert a Templater template"
+msgstr "Sett inn en Templater-mal"
+
+msgid "Invalid date"
+msgstr "Ugyldig dato"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Banen i hvelvet, som Hjem eller Notater/Start; tom: dagens dagsnotat"
+
+msgid "Kanban boards"
+msgstr "Kanban-tavler"
+
+msgid "Lane"
+msgstr "Kolonne"
+
+msgid "List Extensions"
+msgstr "List opp utvidelsene"
+
+msgid "List tasks"
+msgstr "List opp oppgavene"
+
+msgid "Make the note of {date}"
+msgstr "Lag notatet for {date}"
+
+msgid "Move a card"
+msgstr "Flytt et kort"
+
+msgid "Move the column"
+msgstr "Flytt kolonnen"
+
+msgid "Move the column left"
+msgstr "Flytt kolonnen til venstre"
+
+msgid "Move the column right"
+msgstr "Flytt kolonnen til høyre"
+
+msgid "Move to {name}"
+msgstr "Flytt til {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Ny handling: legg en linje til et notat"
+
+msgid "New action: make a note from a template"
+msgstr "Ny handling: lag et notat fra en mal"
+
+msgid "New action: the macro just recorded"
+msgstr "Ny handling: makroen som nettopp ble tatt opp"
+
+msgid "New cards go first"
+msgstr "Nye kort kommer først"
+
+msgid "New Kanban board"
+msgstr "Ny Kanban-tavle"
+
+msgid "Previous month"
+msgstr "Forrige måned"
+
+msgid "Next month"
+msgstr "Neste måned"
+
+msgid "No date"
+msgstr "Ingen dato"
+
+msgid "No tags"
+msgstr "Ingen tagger"
+
+msgid "Note"
+msgstr "Notat"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Notater laget med Kanban-tillegget, vist som tavler der kortene flyttes med musen"
+
+msgid "Nothing found"
+msgstr "Ingenting funnet"
+
+msgid "Not recurring"
+msgstr "Gjentas ikke"
+
+msgid "Recurring"
+msgstr "Gjentas"
+
+msgid "Open a day's note"
+msgstr "Åpne notatet for en dag"
+
+msgid "Open a Note at a Line"
+msgstr "Åpne et notat på en linje"
+
+msgid "Open it with the vault"
+msgstr "Åpne det sammen med hvelvet"
+
+msgid "Open the homepage"
+msgstr "Åpne startsiden"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Legg den neste av en gjentatt oppgave under den"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite kjører ingen skript: disse linjene er utelatt: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Spørringer i hvelvet, i dataview-blokker, og felt skrevet nøkkel:: verdi"
+
+msgid "Query the vault"
+msgstr "Spør hvelvet"
+
+msgid "Quick actions"
+msgstr "Hurtighandlinger"
+
+msgid "Reading the vault…"
+msgstr "Leser hvelvet…"
+
+msgid "Read the icon property"
+msgstr "Les egenskapen icon"
+
+msgid "Recent files"
+msgstr "Siste filer"
+
+msgid "Remove an action"
+msgstr "Fjern en handling"
+
+msgid "Remove its icon"
+msgstr "Fjern ikonet"
+
+msgid "Rename the column"
+msgstr "Gi kolonnen nytt navn"
+
+msgid "Rename the tag"
+msgstr "Gi taggen nytt navn"
+
+msgid "Replace the templates in the open note"
+msgstr "Erstatt malene i det åpne notatet"
+
+msgid "Reset the style settings"
+msgstr "Tilbakestill stilinnstillingene"
+
+msgid "Set an Extension's Setting"
+msgstr "Endre en innstilling for en utvidelse"
+
+msgid "Show the calendar"
+msgstr "Vis kalenderen"
+
+msgid "Show the recent files"
+msgstr "Vis de siste filene"
+
+msgid "Show the style settings"
+msgstr "Vis stilinnstillingene"
+
+msgid "Show the weeks' numbers"
+msgstr "Vis ukenumrene"
+
+msgid "Show your actions"
+msgstr "Vis handlingene dine"
+
+msgid "Style settings"
+msgstr "Stilinnstillinger"
+
+msgid "Tag"
+msgstr "Tagg"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tagger som får nytt navn og flettes i alle notatene på én gang"
+
+msgid "Tag tools"
+msgstr "Taggverktøy"
+
+msgid "Tasks"
+msgstr "Oppgaver"
+
+msgid "Template"
+msgstr "Mal"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Maler skrevet for Templater-tillegget, uten JavaScript-koden: datoer, titler, spørsmål"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "ad-note-blokkene til Admonition-tillegget, vist som infobokser"
+
+msgid "The note has no heading “{name}”"
+msgstr "Notatet har ingen overskrift «{name}»"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "De sist åpnede notatene, listet i venstre panel"
+
+msgid "The notes you open will be listed here"
+msgstr "Notatene du åpner, listes her"
+
+msgid "There is a note “{name}” already"
+msgstr "Det finnes allerede et notat «{name}»"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Det finnes allerede en tagg #{tag}: kryss av for Flett for å gjøre dem til én. Etterpå kan de ikke skilles."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Innstillingene som temaer og snutter oppgir i CSS-en sin, i høyre panel"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Temaet og snuttene som er i bruk, oppgir ingen innstilling"
+
+msgid "Tick a listed task"
+msgstr "Kryss av en oppgave i en liste"
+
+msgid "Tick the card"
+msgstr "Kryss av kortet"
+
+msgid "Title"
+msgstr "Tittel"
+
+msgid "To do"
+msgstr "Å gjøre"
+
+msgid "Toggle the task done"
+msgstr "Bytt oppgaven mellom gjort og ikke gjort"
+
+msgid "Weeks start on Monday"
+msgstr "Uken begynner på mandag"
+
+msgid "Write a Note"
+msgstr "Skriv et notat"
+
+msgid "Write the day a task is done"
+msgstr "Skriv dagen en oppgave blir gjort"
+
+msgid "Today"
+msgstr "I dag"
+
+msgid "January"
+msgstr "januar"
+
+msgid "February"
+msgstr "februar"
+
+msgid "March"
+msgstr "mars"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "juni"
+
+msgid "July"
+msgstr "juli"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "september"
+
+msgid "October"
+msgstr "oktober"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "desember"
+
+msgid "Monday"
+msgstr "mandag"
+
+msgid "Tuesday"
+msgstr "tirsdag"
+
+msgid "Wednesday"
+msgstr "onsdag"
+
+msgid "Thursday"
+msgstr "torsdag"
+
+msgid "Friday"
+msgstr "fredag"
+
+msgid "Saturday"
+msgstr "lørdag"
+
+msgid "Sunday"
+msgstr "søndag"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Innstillinger › Utvidelser"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} oppgave"
+msgstr[1] "{n} oppgaver"

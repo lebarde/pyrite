@@ -1,0 +1,20 @@
+[package]
+name = "pyrite-extend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L3: what an extension is and what it may ask of Pyrite (the contract)"
+
+[dependencies]
+pyrite-formats = { workspace = true }
+pyrite-model = { workspace = true }
+pyrite-value = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

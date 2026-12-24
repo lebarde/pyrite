@@ -42,6 +42,10 @@ pub const TABLE: &[(&str, Class)] = &[
     ("terminal", Class::Layer(2)),
     // L3: rendering and export back ends (styled runs; later HTML, PDF)
     ("render", Class::Layer(3)),
+    // what an extension is and may ask for, and Pyrite's own modules, which know nothing else of
+    // it: below the engine, so that a module can only reach it through the contract
+    ("extend", Class::Layer(3)),
+    ("modules", Class::Layer(3)),
     // L4: the engine: session, undo, command registry, catalog, I/O dispatch
     ("engine", Class::Layer(4)),
     // the assistant's conversation, whatever runs the model; on the engine's layer so that
@@ -64,7 +68,7 @@ pub const TABLE: &[(&str, Class)] = &[
 ];
 
 /// Allowed orderings *inside* one layer: in each chain, a later crate may use an earlier one.
-pub const INTRA_LAYER_ORDER: &[&[&str]] = &[];
+pub const INTRA_LAYER_ORDER: &[&[&str]] = &[&["extend", "modules"]];
 
 /// External crates that are a UI toolkit or windowing dependency (`*` = prefix).
 pub const UI_CRATES: &[&str] =

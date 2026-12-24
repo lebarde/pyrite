@@ -327,6 +327,25 @@ pub fn show<R>(popup: egui::Popup<'_>, content: impl FnOnce(&mut egui::Ui) -> R)
     Some(shown)
 }
 
+/// The rows of the modules' commands in a context menu, about `what` (a file's path, a tag), after a
+/// line of their own; what the one chosen asks.
+pub(crate) fn extensions(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    menu: pyrite_engine::extend::Menu,
+    what: &str,
+) -> Option<crate::shell::Ask> {
+    let ids = pyrite_engine::cmd::plugins::in_menu(s, menu);
+    if ids.is_empty() {
+        return None;
+    }
+    ui.separator();
+    let chosen = ids.into_iter().filter(|id| command(ui, look, s, id, None)).last()?;
+    let action = pyrite_engine::extend::Action::new(chosen, json!({menu.param(): what}));
+    Some(crate::shell::Ask::Widget(crate::widgets::Act::Run(action), false))
+}
+
 /// A command a menu chose, with its parameters.
 type Chosen = Option<(&'static str, serde_json::Value)>;
 

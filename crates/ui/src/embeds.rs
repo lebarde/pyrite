@@ -43,6 +43,8 @@ pub enum Shown {
     Diagram(Arc<crate::mermaid::Drawn>, f32),
     /// An embedded search's notes, within this width.
     Query(Arc<crate::query_block::Results>, f32),
+    /// What a module draws: what of it is in view.
+    Widget(Arc<crate::widgets::Shot>),
     /// A sound's bar, within this width.
     Sound(Arc<crate::sound::Bar>, f32),
     /// A video's screen and bar, within this width.
@@ -61,6 +63,7 @@ impl Shown {
             }
             Shown::Diagram(d, width) => d.size(*width),
             Shown::Query(q, width) => q.size(*width),
+            Shown::Widget(shot) => shot.size,
             Shown::Sound(_, width) => crate::sound::Bar::size(*width),
             Shown::Video(_, width) => crate::sound::video_size(*width),
         }

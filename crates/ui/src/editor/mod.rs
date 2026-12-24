@@ -13,6 +13,7 @@ mod handles;
 mod heights;
 mod hit;
 mod layout;
+mod page;
 mod paint;
 mod pieces;
 mod place;
@@ -26,6 +27,7 @@ mod structure;
 mod touch;
 mod ways;
 
+pub use page::Written;
 pub use paint::{markdown_job, snippet_job};
 
 use std::collections::HashMap;
@@ -117,6 +119,8 @@ pub enum Action {
     OpenNote(String, bool),
     /// A command chosen in the editor's context menu, with its parameters.
     Run(&'static str, serde_json::Value),
+    /// What a module drew was clicked: what that does; `true`: in a new tab.
+    Widget(crate::widgets::Act, bool),
     /// A misspelled word chosen in the menu: put this one in its place.
     ReplaceWord(Selection, String),
 }
@@ -205,6 +209,10 @@ pub struct Editor {
     diagrams: crate::mermaid::Diagrams,
     /// Embedded searches, laid out.
     queries: crate::query_block::Queries,
+    /// What the modules draw, in the notes and beside them.
+    pub drawings: crate::widgets::Drawings,
+    /// It lays out what a module drew ([`Editor::for_pages`]).
+    nested: bool,
     /// The inline title being edited: its field, its text.
     title: (Option<egui::Id>, String),
     /// Why a character typed in the title was left out (shown under it while it has the focus).
@@ -376,7 +384,7 @@ impl Editor {
         self.laid_out = 0;
         self.cache.values_mut().for_each(|c| c.used = false);
         self.measured.values_mut().for_each(|m| m.used = false);
-        let (st, rebuilt) = self.structure_of(view.doc, mode);
+        let (st, rebuilt) = self.structure_of(s, view.doc, mode);
         self.ways.follow(view.doc);
         let note = Note { s, st: &st, view, mode };
         // Each tab keeps its own scroll position; a finger scrolls it as a phone's lists.

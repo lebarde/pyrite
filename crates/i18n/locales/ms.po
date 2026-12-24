@@ -6417,3 +6417,421 @@ msgstr "(lalai)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Buka brankas dan setiap nota menjadi bintang di sini, setiap pautan menjadi garis antara dua bintang: peta hidup tentang apa yang anda tahu, untuk dijelajahi dengan mengikuti benangnya."
+
+msgid "Add a card"
+msgstr "Tambah kad"
+
+msgid "Add a column"
+msgstr "Tambah lajur"
+
+msgid "Added to {name}"
+msgstr "Ditambah pada {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikon folder terpakai untuk nota di dalamnya"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Satu bulan di panel kanan, dengan titik pada hari yang ada nota harian"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Tindakan ialah arahan anda sendiri: kekuncinya diberi di Tetapan › Pintasan papan kekunci"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Pertanyaan kosong: tulis LIST, TABLE, TASK atau CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ikon atau emoji pilihan anda di hadapan fail atau folder"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Nota untuk kembali dengan satu kekunci, dan tempat brankas dibuka"
+
+msgid "Archive the card"
+msgstr "Arkibkan kad"
+
+msgid "Ask before making a day's note"
+msgstr "Tanya sebelum membuat nota suatu hari"
+
+msgid "Asking the vault…"
+msgstr "Menanya brankas…"
+
+msgid "At top"
+msgstr "Di atas"
+
+msgid "A value"
+msgstr "Nilai"
+
+msgid "Calendar"
+msgstr "Kalendar"
+
+msgid "Change a style setting"
+msgstr "Ubah tetapan gaya"
+
+msgid "Change the calendar's month"
+msgstr "Tukar bulan kalendar"
+
+msgid "Choose an icon"
+msgstr "Pilih ikon"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Arahan anda sendiri: tambah baris pada nota, buat nota daripada templat, jalankan makro"
+
+msgid "Date and time format"
+msgstr "Format tarikh dan masa"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Tugas bertarikh dan berulang, serta blok tasks yang menyenaraikannya daripada seluruh brankas"
+
+msgid "Delete the card"
+msgstr "Padam kad"
+
+msgid "Delete the column"
+msgstr "Padam lajur"
+
+msgid "Doing"
+msgstr "Sedang dibuat"
+
+msgid "Done"
+msgstr "Selesai"
+
+msgid "Draw with an Extension"
+msgstr "Lukis dengan sambungan"
+
+msgid "Edit the card"
+msgstr "Sunting kad"
+
+msgid "Extensions"
+msgstr "Sambungan"
+
+msgid "File icons"
+msgstr "Ikon fail"
+
+msgid "Forget the recent files"
+msgstr "Lupakan fail terkini"
+
+msgid "Group"
+msgstr "Kumpulan"
+
+msgid "Highest priority"
+msgstr "Keutamaan tertinggi"
+
+msgid "High priority"
+msgstr "Keutamaan tinggi"
+
+msgid "Medium priority"
+msgstr "Keutamaan sederhana"
+
+msgid "Normal priority"
+msgstr "Keutamaan biasa"
+
+msgid "Low priority"
+msgstr "Keutamaan rendah"
+
+msgid "Lowest priority"
+msgstr "Keutamaan terendah"
+
+msgid "Homepage"
+msgstr "Laman utama"
+
+msgid "How many files"
+msgstr "Berapa banyak fail"
+
+msgid "Insert a Templater template"
+msgstr "Sisipkan templat Templater"
+
+msgid "Invalid date"
+msgstr "Tarikh tidak sah"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Laluannya dalam brankas, seperti Utama atau Nota/Mula; kosong: nota harian hari ini"
+
+msgid "Kanban boards"
+msgstr "Papan Kanban"
+
+msgid "Lane"
+msgstr "Lajur"
+
+msgid "List Extensions"
+msgstr "Senaraikan sambungan"
+
+msgid "List tasks"
+msgstr "Senaraikan tugas"
+
+msgid "Make the note of {date}"
+msgstr "Buat nota {date}"
+
+msgid "Move a card"
+msgstr "Alihkan kad"
+
+msgid "Move the column"
+msgstr "Alihkan lajur"
+
+msgid "Move the column left"
+msgstr "Alihkan lajur ke kiri"
+
+msgid "Move the column right"
+msgstr "Alihkan lajur ke kanan"
+
+msgid "Move to {name}"
+msgstr "Alihkan ke {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Tindakan baharu: tambah baris pada nota"
+
+msgid "New action: make a note from a template"
+msgstr "Tindakan baharu: buat nota daripada templat"
+
+msgid "New action: the macro just recorded"
+msgstr "Tindakan baharu: makro yang baru dirakam"
+
+msgid "New cards go first"
+msgstr "Kad baharu diletakkan dahulu"
+
+msgid "New Kanban board"
+msgstr "Papan Kanban baharu"
+
+msgid "Previous month"
+msgstr "Bulan sebelumnya"
+
+msgid "Next month"
+msgstr "Bulan berikutnya"
+
+msgid "No date"
+msgstr "Tiada tarikh"
+
+msgid "No tags"
+msgstr "Tiada tag"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Nota yang dibuat dengan pemalam Kanban, dipaparkan sebagai papan yang kadnya dialihkan dengan tetikus"
+
+msgid "Nothing found"
+msgstr "Tiada apa-apa ditemui"
+
+msgid "Not recurring"
+msgstr "Tidak berulang"
+
+msgid "Recurring"
+msgstr "Berulang"
+
+msgid "Open a day's note"
+msgstr "Buka nota suatu hari"
+
+msgid "Open a Note at a Line"
+msgstr "Buka nota pada suatu baris"
+
+msgid "Open it with the vault"
+msgstr "Buka bersama brankas"
+
+msgid "Open the homepage"
+msgstr "Buka laman utama"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Letakkan tugas berulang yang seterusnya di bawahnya"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite tidak menjalankan skrip: baris ini ditinggalkan: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Pertanyaan atas brankas dalam blok dataview, dan medan yang ditulis kunci:: nilai"
+
+msgid "Query the vault"
+msgstr "Tanya brankas"
+
+msgid "Quick actions"
+msgstr "Tindakan pantas"
+
+msgid "Reading the vault…"
+msgstr "Membaca brankas…"
+
+msgid "Read the icon property"
+msgstr "Baca sifat icon"
+
+msgid "Recent files"
+msgstr "Fail terkini"
+
+msgid "Remove an action"
+msgstr "Buang tindakan"
+
+msgid "Remove its icon"
+msgstr "Buang ikonnya"
+
+msgid "Rename the column"
+msgstr "Namakan semula lajur"
+
+msgid "Rename the tag"
+msgstr "Namakan semula tag"
+
+msgid "Replace the templates in the open note"
+msgstr "Gantikan templat dalam nota yang terbuka"
+
+msgid "Reset the style settings"
+msgstr "Tetapkan semula tetapan gaya"
+
+msgid "Set an Extension's Setting"
+msgstr "Ubah tetapan sambungan"
+
+msgid "Show the calendar"
+msgstr "Paparkan kalendar"
+
+msgid "Show the recent files"
+msgstr "Paparkan fail terkini"
+
+msgid "Show the style settings"
+msgstr "Paparkan tetapan gaya"
+
+msgid "Show the weeks' numbers"
+msgstr "Paparkan nombor minggu"
+
+msgid "Show your actions"
+msgstr "Paparkan tindakan anda"
+
+msgid "Style settings"
+msgstr "Tetapan gaya"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Tag dinamakan semula dan digabungkan dalam semua nota sekali gus"
+
+msgid "Tag tools"
+msgstr "Alat tag"
+
+msgid "Tasks"
+msgstr "Tugas"
+
+msgid "Template"
+msgstr "Templat"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templat yang ditulis untuk pemalam Templater, tanpa JavaScriptnya: tarikh, tajuk, soalan"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Blok ad-note pemalam Admonition, dipaparkan sebagai kotak keterangan"
+
+msgid "The note has no heading “{name}”"
+msgstr "Nota ini tiada tajuk “{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Nota yang dibuka baru-baru ini, disenaraikan di panel kiri"
+
+msgid "The notes you open will be listed here"
+msgstr "Nota yang anda buka akan disenaraikan di sini"
+
+msgid "There is a note “{name}” already"
+msgstr "Sudah ada nota “{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Sudah ada tag #{tag}: tandakan Gabungkan untuk menjadikannya satu. Selepas itu ia tidak dapat dibezakan lagi."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Tetapan yang diisytiharkan tema dan petikan dalam CSSnya, di panel kanan"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema dan petikan yang digunakan tidak mengisytiharkan sebarang tetapan"
+
+msgid "Tick a listed task"
+msgstr "Tandakan tugas dalam senarai"
+
+msgid "Tick the card"
+msgstr "Tandakan kad"
+
+msgid "Title"
+msgstr "Tajuk"
+
+msgid "To do"
+msgstr "Untuk dibuat"
+
+msgid "Toggle the task done"
+msgstr "Togol tugas antara siap dan belum"
+
+msgid "Weeks start on Monday"
+msgstr "Minggu bermula pada hari Isnin"
+
+msgid "Write a Note"
+msgstr "Tulis nota"
+
+msgid "Write the day a task is done"
+msgstr "Tulis hari tugas disiapkan"
+
+msgid "Today"
+msgstr "Hari ini"
+
+msgid "January"
+msgstr "Januari"
+
+msgid "February"
+msgstr "Februari"
+
+msgid "March"
+msgstr "Mac"
+
+msgid "April"
+msgstr "April"
+
+msgid "May"
+msgstr "Mei"
+
+msgid "June"
+msgstr "Jun"
+
+msgid "July"
+msgstr "Julai"
+
+msgid "August"
+msgstr "Ogos"
+
+msgid "September"
+msgstr "September"
+
+msgid "October"
+msgstr "Oktober"
+
+msgid "November"
+msgstr "November"
+
+msgid "December"
+msgstr "Disember"
+
+msgid "Monday"
+msgstr "Isnin"
+
+msgid "Tuesday"
+msgstr "Selasa"
+
+msgid "Wednesday"
+msgstr "Rabu"
+
+msgid "Thursday"
+msgstr "Khamis"
+
+msgid "Friday"
+msgstr "Jumaat"
+
+msgid "Saturday"
+msgstr "Sabtu"
+
+msgid "Sunday"
+msgstr "Ahad"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Tetapan › Sambungan"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tugas"

@@ -6427,3 +6427,422 @@ msgstr "(standart)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Bir anbar açın: hər qeyd burada bir ulduza, hər keçid iki ulduz arasında bir xəttə çevrilir. Bildiklərinizin canlı xəritəsi, saplarını izləyərək gəzmək üçün."
+
+msgid "Add a card"
+msgstr "Kart əlavə et"
+
+msgid "Add a column"
+msgstr "Sütun əlavə et"
+
+msgid "Added to {name}"
+msgstr "{name} qeydinə əlavə edildi"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Qovluğun ikonu onun qeydlərinə də aiddir"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Sağ paneldə bir ay, gündəlik qeydi olan günlərdə nöqtə ilə"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Əməl sizin öz əmrinizdir: düyməsini Ayarlar › Klaviatura qısayolları bölməsində alır"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Boş sorğu: LIST, TABLE, TASK və ya CALENDAR yazın"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Faylın və ya qovluğun qarşısında seçdiyiniz ikon və ya emoji"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Bir düymə ilə qayıdılan və anbarın açıldığı qeyd"
+
+msgid "Archive the card"
+msgstr "Kartı arxivləşdir"
+
+msgid "Ask before making a day's note"
+msgstr "Günün qeydini yaratmazdan əvvəl soruş"
+
+msgid "Asking the vault…"
+msgstr "Anbar sorğulanır…"
+
+msgid "At top"
+msgstr "Yuxarıda"
+
+msgid "A value"
+msgstr "Dəyər"
+
+msgid "Calendar"
+msgstr "Təqvim"
+
+msgid "Change a style setting"
+msgstr "Üslub ayarını dəyiş"
+
+msgid "Change the calendar's month"
+msgstr "Təqvimin ayını dəyiş"
+
+msgid "Choose an icon"
+msgstr "İkon seç"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Öz əmrləriniz: qeydə sətir əlavə et, şablondan qeyd yarat, makro işlət"
+
+msgid "Date and time format"
+msgstr "Tarix və saat formatı"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Tarixli və təkrarlanan tapşırıqlar, və onları bütün anbardan sadalayan tasks blokları"
+
+msgid "Delete the card"
+msgstr "Kartı sil"
+
+msgid "Delete the column"
+msgstr "Sütunu sil"
+
+msgid "Doing"
+msgstr "İcrada"
+
+msgid "Done"
+msgstr "Hazırdır"
+
+msgid "Draw with an Extension"
+msgstr "Uzantı ilə çək"
+
+msgid "Edit the card"
+msgstr "Kartı redaktə et"
+
+msgid "Extensions"
+msgstr "Uzantılar"
+
+msgid "File icons"
+msgstr "Fayl ikonları"
+
+msgid "Forget the recent files"
+msgstr "Son faylları unut"
+
+msgid "Group"
+msgstr "Qrup"
+
+msgid "Highest priority"
+msgstr "Ən yüksək prioritet"
+
+msgid "High priority"
+msgstr "Yüksək prioritet"
+
+msgid "Medium priority"
+msgstr "Orta prioritet"
+
+msgid "Normal priority"
+msgstr "Adi prioritet"
+
+msgid "Low priority"
+msgstr "Aşağı prioritet"
+
+msgid "Lowest priority"
+msgstr "Ən aşağı prioritet"
+
+msgid "Homepage"
+msgstr "Ana səhifə"
+
+msgid "How many files"
+msgstr "Neçə fayl"
+
+msgid "Insert a Templater template"
+msgstr "Templater şablonu əlavə et"
+
+msgid "Invalid date"
+msgstr "Yanlış tarix"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Onun anbardakı yolu, məsələn Ev və ya Qeydlər/Başlanğıc; boş: bugünkü gündəlik qeyd"
+
+msgid "Kanban boards"
+msgstr "Kanban lövhələri"
+
+msgid "Lane"
+msgstr "Sütun"
+
+msgid "List Extensions"
+msgstr "Uzantıları sadala"
+
+msgid "List tasks"
+msgstr "Tapşırıqları sadala"
+
+msgid "Make the note of {date}"
+msgstr "{date} gününün qeydini yarat"
+
+msgid "Move a card"
+msgstr "Kartı köçür"
+
+msgid "Move the column"
+msgstr "Sütunu köçür"
+
+msgid "Move the column left"
+msgstr "Sütunu sola köçür"
+
+msgid "Move the column right"
+msgstr "Sütunu sağa köçür"
+
+msgid "Move to {name}"
+msgstr "{name} sütununa köçür"
+
+msgid "New action: add a line to a note"
+msgstr "Yeni əməl: qeydə sətir əlavə et"
+
+msgid "New action: make a note from a template"
+msgstr "Yeni əməl: şablondan qeyd yarat"
+
+msgid "New action: the macro just recorded"
+msgstr "Yeni əməl: indicə yazılmış makro"
+
+msgid "New cards go first"
+msgstr "Yeni kartlar əvvələ qoyulur"
+
+msgid "New Kanban board"
+msgstr "Yeni kanban lövhəsi"
+
+msgid "Previous month"
+msgstr "Əvvəlki ay"
+
+msgid "Next month"
+msgstr "Növbəti ay"
+
+msgid "No date"
+msgstr "Tarixsiz"
+
+msgid "No tags"
+msgstr "Teqsiz"
+
+msgid "Note"
+msgstr "Qeyd"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban plagini ilə yaradılmış, kartları siçanla köçürülən lövhə kimi göstərilən qeydlər"
+
+msgid "Nothing found"
+msgstr "Heç nə tapılmadı"
+
+msgid "Not recurring"
+msgstr "Təkrarlanmır"
+
+msgid "Recurring"
+msgstr "Təkrarlanır"
+
+msgid "Open a day's note"
+msgstr "Günün qeydini aç"
+
+msgid "Open a Note at a Line"
+msgstr "Qeydi sətirdə aç"
+
+msgid "Open it with the vault"
+msgstr "Onu anbarla birlikdə aç"
+
+msgid "Open the homepage"
+msgstr "Ana səhifəni aç"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Təkrarlanan tapşırığın növbətisini altına qoy"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite skript işlətmir: bu sətirlər buraxılıb: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "dataview bloklarında anbar üzrə sorğular və açar:: dəyər kimi yazılan sahələr"
+
+msgid "Query the vault"
+msgstr "Anbarı sorğula"
+
+msgid "Quick actions"
+msgstr "Cəld əməllər"
+
+msgid "Reading the vault…"
+msgstr "Anbar oxunur…"
+
+msgid "Read the icon property"
+msgstr "icon xassəsini oxu"
+
+msgid "Recent files"
+msgstr "Son fayllar"
+
+msgid "Remove an action"
+msgstr "Əməli götür"
+
+msgid "Remove its icon"
+msgstr "İkonunu götür"
+
+msgid "Rename the column"
+msgstr "Sütunun adını dəyiş"
+
+msgid "Rename the tag"
+msgstr "Teqin adını dəyiş"
+
+msgid "Replace the templates in the open note"
+msgstr "Açıq qeyddəki şablonları əvəz et"
+
+msgid "Reset the style settings"
+msgstr "Üslub ayarlarını sıfırla"
+
+msgid "Set an Extension's Setting"
+msgstr "Uzantının ayarını dəyiş"
+
+msgid "Show the calendar"
+msgstr "Təqvimi göstər"
+
+msgid "Show the recent files"
+msgstr "Son faylları göstər"
+
+msgid "Show the style settings"
+msgstr "Üslub ayarlarını göstər"
+
+msgid "Show the weeks' numbers"
+msgstr "Həftə nömrələrini göstər"
+
+msgid "Show your actions"
+msgstr "Əməllərinizi göstər"
+
+msgid "Style settings"
+msgstr "Üslub ayarları"
+
+msgid "Tag"
+msgstr "Teq"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Bütün qeydlərdə bir dəfəyə adı dəyişilən və birləşdirilən teqlər"
+
+msgid "Tag tools"
+msgstr "Teq alətləri"
+
+msgid "Tasks"
+msgstr "Tapşırıqlar"
+
+msgid "Template"
+msgstr "Şablon"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater plagini üçün yazılmış şablonlar, JavaScript olmadan: tarixlər, başlıqlar, suallar"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition plagininin ad-note blokları, vurğu qutusu kimi"
+
+msgid "The note has no heading “{name}”"
+msgstr "Qeyddə “{name}” başlığı yoxdur"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Son açılan qeydlər, sol paneldə sadalanır"
+
+msgid "The notes you open will be listed here"
+msgstr "Açdığınız qeydlər burada sadalanacaq"
+
+msgid "There is a note “{name}” already"
+msgstr "“{name}” qeydi artıq var"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "#{tag} teqi artıq var: onları birləşdirmək üçün Birləşdir seçin. Sonra onları ayırd etmək olmayacaq."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Mövzuların və fraqmentlərin öz CSS-ində bildirdiyi ayarlar, sağ paneldə"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "İstifadə olunan mövzu və fraqmentlər heç bir ayar bildirmir"
+
+msgid "Tick a listed task"
+msgstr "Siyahıdakı tapşırığı işarələ"
+
+msgid "Tick the card"
+msgstr "Kartı işarələ"
+
+msgid "Title"
+msgstr "Başlıq"
+
+msgid "To do"
+msgstr "Ediləcək"
+
+msgid "Toggle the task done"
+msgstr "Tapşırığı edilmiş və ya edilməmiş et"
+
+msgid "Weeks start on Monday"
+msgstr "Həftələr bazar ertəsi başlayır"
+
+msgid "Write a Note"
+msgstr "Qeyd yaz"
+
+msgid "Write the day a task is done"
+msgstr "Tapşırığın edildiyi günü yaz"
+
+msgid "Today"
+msgstr "Bu gün"
+
+msgid "January"
+msgstr "yanvar"
+
+msgid "February"
+msgstr "fevral"
+
+msgid "March"
+msgstr "mart"
+
+msgid "April"
+msgstr "aprel"
+
+msgid "May"
+msgstr "may"
+
+msgid "June"
+msgstr "iyun"
+
+msgid "July"
+msgstr "iyul"
+
+msgid "August"
+msgstr "avqust"
+
+msgid "September"
+msgstr "sentyabr"
+
+msgid "October"
+msgstr "oktyabr"
+
+msgid "November"
+msgstr "noyabr"
+
+msgid "December"
+msgstr "dekabr"
+
+msgid "Monday"
+msgstr "bazar ertəsi"
+
+msgid "Tuesday"
+msgstr "çərşənbə axşamı"
+
+msgid "Wednesday"
+msgstr "çərşənbə"
+
+msgid "Thursday"
+msgstr "cümə axşamı"
+
+msgid "Friday"
+msgstr "cümə"
+
+msgid "Saturday"
+msgstr "şənbə"
+
+msgid "Sunday"
+msgstr "bazar"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Ayarlar › Uzantılar"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} tapşırıq"
+msgstr[1] "{n} tapşırıq"

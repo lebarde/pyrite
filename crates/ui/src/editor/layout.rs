@@ -7,6 +7,7 @@ use std::ops::Range;
 use std::sync::Arc;
 
 use egui::{Galley, Pos2, Rect, Vec2};
+use pyrite_engine::Session;
 use pyrite_engine::model::line::Direction;
 use pyrite_engine::model::{Block, Document};
 use pyrite_engine::render::footnote::Footnotes;
@@ -137,6 +138,8 @@ struct LayoutKey {
     pub(super) notes: u64,
     /// The line goes right to left ([`super::ways`]).
     pub(super) rtl: bool,
+    /// What the modules that dress lines go by: they, their settings, the day (`None`: none does).
+    dressed: Option<(u64, u64, i64)>,
 }
 
 /// Measured cell widths of a table row, by block (same rules as [`Cached`]).
@@ -438,6 +441,8 @@ impl Editor {
             fonts: look.fonts_key(),
             kind: line.kind,
             cols: at.cols.map_or(0, Columns::key),
+            // (The vault too: a line may ask something of it. It moves when a note is saved.)
+            dressed: line.dressers.map(Session::drawn_from),
         };
         let addr = Arc::as_ptr(block) as usize;
         if let Some(c) = self.cache.get_mut(&addr)

@@ -486,6 +486,8 @@ static VERSION: AtomicU64 = AtomicU64::new(1);
 pub struct Theme {
     sheets: Vec<(String, Arc<Stylesheet>)>,
     scheme: Scheme,
+    /// Classes the root carries besides those its painter gives it ([`Theme::with_root_classes`]).
+    root_classes: Vec<String>,
     version: u64,
     /// The `@keyframes` of the scheme by name: of two with one name, the later (in a later
     /// sheet, or later in one), as in CSS.
@@ -507,7 +509,15 @@ impl Theme {
                 keyframes.insert(k.name.clone(), k.clone());
             }
         }
-        Theme { sheets, scheme, version: VERSION.fetch_add(1, Ordering::Relaxed), keyframes }
+        let version = VERSION.fetch_add(1, Ordering::Relaxed);
+        Theme { sheets, scheme, root_classes: Vec::new(), version, keyframes }
+    }
+
+    /// The same theme, whose root carries these classes too: what a rule such as `.wide-lines
+    /// editor` waits for, a style the user switches on.
+    pub fn with_root_classes(mut self, classes: &[String]) -> Theme {
+        self.root_classes = classes.to_vec();
+        self
     }
 
     /// The scheme it answers for.
@@ -546,6 +556,16 @@ impl Theme {
 
     /// The style of `path`'s last node, given its parent's style.
     fn cascade(&self, path: &[Node<'_>], parent: &ComputedStyle, root_size: f32) -> ComputedStyle {
+        let (mut classes, mut classed) = (Vec::new(), Vec::new());
+        let path = match path.split_first().filter(|_| !self.root_classes.is_empty()) {
+            None => path,
+            Some((root, rest)) => {
+                classes.extend(root.classes.iter().copied().chain(self.root_classes.iter().map(String::as_str)));
+                classed.push(Node { classes: &classes, ..*root });
+                classed.extend_from_slice(rest);
+                &classed
+            }
+        };
         let mut decls: Vec<(bool, (u16, u16), usize, &Declaration)> = Vec::new();
         let mut order = 0usize;
         for (_, sheet) in &self.sheets {

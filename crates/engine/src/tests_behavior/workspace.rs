@@ -1052,7 +1052,9 @@ fn a_core_plugin_turned_off_takes_its_commands() {
     let (dir, mut s) = temp_vault("core-plugins");
     let r = s.run("plugins.setCorePlugin", &json!({})).unwrap();
     assert!(r["plugins"].as_array().unwrap().contains(&json!("daily-notes")));
-    assert!(r["on"].as_array().unwrap().iter().all(|on| on == &json!(true)));
+    // (The modules come after them, on or not.)
+    let core = crate::plugins::CORE_PLUGINS.len();
+    assert!(r["on"].as_array().unwrap().iter().take(core).all(|on| on == &json!(true)));
     assert_eq!(s.run("plugins.setCorePlugin", &json!({"plugin": "daily-notes"})).unwrap()["on"], json!(false));
     let e = s.run("tools.openDailyNote", &json!({})).unwrap_err().to_string();
     assert!(e.contains(crate::plugins::OFF), "{e}");

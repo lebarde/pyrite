@@ -6429,3 +6429,422 @@ msgstr "(әдепкі)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Қойманы ашыңыз: әр жазба мұнда жұлдызға, әр сілтеме екі жұлдыздың арасындағы сызыққа айналады. Білетініңіздің тірі картасы, жіптерін қуалап аралауға арналған."
+
+msgid "Add a card"
+msgstr "Карточка қосу"
+
+msgid "Add a column"
+msgstr "Баған қосу"
+
+msgid "Added to {name}"
+msgstr "{name} жазбасына қосылды"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Бума белгішесі оның жазбаларына да қолданылады"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Оң жақ панельдегі ай, күнделік жазбасы бар күндерде нүкте тұрады"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Әрекет — өз командаңыз: пернесін Баптаулар › Жылдам пернелер бөлімінде алады"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Бос сұрау: LIST, TABLE, TASK немесе CALENDAR деп жазыңыз"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Файлдың немесе буманың алдындағы таңдаған белгіше не эмодзи"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Пернемен қайтып келетін және қойма сонда ашылатын жазба"
+
+msgid "Archive the card"
+msgstr "Карточканы мұрағаттау"
+
+msgid "Ask before making a day's note"
+msgstr "Күн жазбасын жасамас бұрын сұрау"
+
+msgid "Asking the vault…"
+msgstr "Қоймадан сұралуда…"
+
+msgid "At top"
+msgstr "Жоғарыда"
+
+msgid "A value"
+msgstr "Мән"
+
+msgid "Calendar"
+msgstr "Күнтізбе"
+
+msgid "Change a style setting"
+msgstr "Стиль баптауын өзгерту"
+
+msgid "Change the calendar's month"
+msgstr "Күнтізбенің айын өзгерту"
+
+msgid "Choose an icon"
+msgstr "Белгіше таңдау"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Өз командаларыңыз: жазбаға жол қосу, үлгіден жазба жасау, макросты іске қосу"
+
+msgid "Date and time format"
+msgstr "Күн мен уақыт пішімі"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Күні бар және қайталанатын тапсырмалар және оларды бүкіл қоймадан тізетін tasks блоктары"
+
+msgid "Delete the card"
+msgstr "Карточканы жою"
+
+msgid "Delete the column"
+msgstr "Бағанды жою"
+
+msgid "Doing"
+msgstr "Орындалуда"
+
+msgid "Done"
+msgstr "Дайын"
+
+msgid "Draw with an Extension"
+msgstr "Кеңейтіммен салу"
+
+msgid "Edit the card"
+msgstr "Карточканы өңдеу"
+
+msgid "Extensions"
+msgstr "Кеңейтімдер"
+
+msgid "File icons"
+msgstr "Файл белгішелері"
+
+msgid "Forget the recent files"
+msgstr "Соңғы файлдарды ұмыту"
+
+msgid "Group"
+msgstr "Топ"
+
+msgid "Highest priority"
+msgstr "Ең жоғары басымдық"
+
+msgid "High priority"
+msgstr "Жоғары басымдық"
+
+msgid "Medium priority"
+msgstr "Орташа басымдық"
+
+msgid "Normal priority"
+msgstr "Қалыпты басымдық"
+
+msgid "Low priority"
+msgstr "Төмен басымдық"
+
+msgid "Lowest priority"
+msgstr "Ең төмен басымдық"
+
+msgid "Homepage"
+msgstr "Басты бет"
+
+msgid "How many files"
+msgstr "Қанша файл"
+
+msgid "Insert a Templater template"
+msgstr "Templater үлгісін кірістіру"
+
+msgid "Invalid date"
+msgstr "Жарамсыз күн"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Оның қоймадағы жолы, мысалы Үй немесе Жазбалар/Бастау; бос: бүгінгі күнделік жазба"
+
+msgid "Kanban boards"
+msgstr "Канбан тақталары"
+
+msgid "Lane"
+msgstr "Баған"
+
+msgid "List Extensions"
+msgstr "Кеңейтімдерді тізу"
+
+msgid "List tasks"
+msgstr "Тапсырмаларды тізу"
+
+msgid "Make the note of {date}"
+msgstr "{date} күнінің жазбасын жасау"
+
+msgid "Move a card"
+msgstr "Карточканы жылжыту"
+
+msgid "Move the column"
+msgstr "Бағанды жылжыту"
+
+msgid "Move the column left"
+msgstr "Бағанды солға жылжыту"
+
+msgid "Move the column right"
+msgstr "Бағанды оңға жылжыту"
+
+msgid "Move to {name}"
+msgstr "{name} бағанына жылжыту"
+
+msgid "New action: add a line to a note"
+msgstr "Жаңа әрекет: жазбаға жол қосу"
+
+msgid "New action: make a note from a template"
+msgstr "Жаңа әрекет: үлгіден жазба жасау"
+
+msgid "New action: the macro just recorded"
+msgstr "Жаңа әрекет: жаңа ғана жазылған макрос"
+
+msgid "New cards go first"
+msgstr "Жаңа карточкалар басына қойылады"
+
+msgid "New Kanban board"
+msgstr "Жаңа канбан тақтасы"
+
+msgid "Previous month"
+msgstr "Алдыңғы ай"
+
+msgid "Next month"
+msgstr "Келесі ай"
+
+msgid "No date"
+msgstr "Күні жоқ"
+
+msgid "No tags"
+msgstr "Тегі жоқ"
+
+msgid "Note"
+msgstr "Жазба"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban плагинімен жасалған, карточкалары тінтуірмен жылжытылатын тақта болып көрсетілетін жазбалар"
+
+msgid "Nothing found"
+msgstr "Ештеңе табылмады"
+
+msgid "Not recurring"
+msgstr "Қайталанбайды"
+
+msgid "Recurring"
+msgstr "Қайталанады"
+
+msgid "Open a day's note"
+msgstr "Күн жазбасын ашу"
+
+msgid "Open a Note at a Line"
+msgstr "Жазбаны жолда ашу"
+
+msgid "Open it with the vault"
+msgstr "Оны қоймамен бірге ашу"
+
+msgid "Open the homepage"
+msgstr "Басты бетті ашу"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Қайталанатын тапсырманың келесісін астына қою"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite скрипт орындамайды: мына жолдар қалдырылды: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "dataview блоктарындағы қойма бойынша сұраулар және кілт:: мән түрінде жазылған өрістер"
+
+msgid "Query the vault"
+msgstr "Қоймадан сұрау"
+
+msgid "Quick actions"
+msgstr "Жылдам әрекеттер"
+
+msgid "Reading the vault…"
+msgstr "Қойма оқылуда…"
+
+msgid "Read the icon property"
+msgstr "icon қасиетін оқу"
+
+msgid "Recent files"
+msgstr "Соңғы файлдар"
+
+msgid "Remove an action"
+msgstr "Әрекетті алып тастау"
+
+msgid "Remove its icon"
+msgstr "Белгішесін алып тастау"
+
+msgid "Rename the column"
+msgstr "Бағанның атын өзгерту"
+
+msgid "Rename the tag"
+msgstr "Тегтің атын өзгерту"
+
+msgid "Replace the templates in the open note"
+msgstr "Ашық жазбадағы үлгілерді ауыстыру"
+
+msgid "Reset the style settings"
+msgstr "Стиль баптауларын қалпына келтіру"
+
+msgid "Set an Extension's Setting"
+msgstr "Кеңейтім баптауын өзгерту"
+
+msgid "Show the calendar"
+msgstr "Күнтізбені көрсету"
+
+msgid "Show the recent files"
+msgstr "Соңғы файлдарды көрсету"
+
+msgid "Show the style settings"
+msgstr "Стиль баптауларын көрсету"
+
+msgid "Show the weeks' numbers"
+msgstr "Апта нөмірлерін көрсету"
+
+msgid "Show your actions"
+msgstr "Әрекеттеріңізді көрсету"
+
+msgid "Style settings"
+msgstr "Стиль баптаулары"
+
+msgid "Tag"
+msgstr "Тег"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Барлық жазбада бірден аты өзгеретін және біріктірілетін тегтер"
+
+msgid "Tag tools"
+msgstr "Тег құралдары"
+
+msgid "Tasks"
+msgstr "Тапсырмалар"
+
+msgid "Template"
+msgstr "Үлгі"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater плагиніне жазылған үлгілер, JavaScript-сіз: күндер, тақырыптар, сұрақтар"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition плагинінің ad-note блоктары, ескерту блогы болып көрсетіледі"
+
+msgid "The note has no heading “{name}”"
+msgstr "Жазбада «{name}» тақырыбы жоқ"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Соңғы ашылған жазбалар, сол жақ панельде"
+
+msgid "The notes you open will be listed here"
+msgstr "Ашқан жазбаларыңыз осында тізіледі"
+
+msgid "There is a note “{name}” already"
+msgstr "«{name}» жазбасы бұрыннан бар"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "#{tag} тегі бұрыннан бар: оларды бір ету үшін Біріктіру дегенді белгілеңіз. Кейін оларды ажырату мүмкін болмайды."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Тақырыптар мен үзінділер өз CSS-інде жариялайтын баптаулар, оң жақ панельде"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Қолданыстағы тақырып пен үзінділер ешқандай баптау жарияламайды"
+
+msgid "Tick a listed task"
+msgstr "Тізімдегі тапсырманы белгілеу"
+
+msgid "Tick the card"
+msgstr "Карточканы белгілеу"
+
+msgid "Title"
+msgstr "Атауы"
+
+msgid "To do"
+msgstr "Істеу керек"
+
+msgid "Toggle the task done"
+msgstr "Тапсырманы орындалған не орындалмаған ету"
+
+msgid "Weeks start on Monday"
+msgstr "Апта дүйсенбіден басталады"
+
+msgid "Write a Note"
+msgstr "Жазба жазу"
+
+msgid "Write the day a task is done"
+msgstr "Тапсырма орындалған күнді жазу"
+
+msgid "Today"
+msgstr "Бүгін"
+
+msgid "January"
+msgstr "Қаңтар"
+
+msgid "February"
+msgstr "Ақпан"
+
+msgid "March"
+msgstr "Наурыз"
+
+msgid "April"
+msgstr "Сәуір"
+
+msgid "May"
+msgstr "Мамыр"
+
+msgid "June"
+msgstr "Маусым"
+
+msgid "July"
+msgstr "Шілде"
+
+msgid "August"
+msgstr "Тамыз"
+
+msgid "September"
+msgstr "Қыркүйек"
+
+msgid "October"
+msgstr "Қазан"
+
+msgid "November"
+msgstr "Қараша"
+
+msgid "December"
+msgstr "Желтоқсан"
+
+msgid "Monday"
+msgstr "дүйсенбі"
+
+msgid "Tuesday"
+msgstr "сейсенбі"
+
+msgid "Wednesday"
+msgstr "сәрсенбі"
+
+msgid "Thursday"
+msgstr "бейсенбі"
+
+msgid "Friday"
+msgstr "жұма"
+
+msgid "Saturday"
+msgstr "сенбі"
+
+msgid "Sunday"
+msgstr "жексенбі"
+
+msgid "{month} {year}"
+msgstr "{year} ж. {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Баптаулар › Кеңейтімдер"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} тапсырма"
+msgstr[1] "{n} тапсырма"

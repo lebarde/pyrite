@@ -3,6 +3,7 @@
 
 use std::path::Path;
 
+use pyrite_extend::Event;
 use pyrite_formats::Format;
 use pyrite_model::VaultPath;
 use serde_json::{Value, json};
@@ -72,6 +73,7 @@ pub fn removed(s: &mut Session, p: &Path) {
     if let Some(note) = note_path(s, p) {
         s.graph.remove_note(&note);
         crate::disk::unindexed(s, &note);
+        s.happened(Event::NoteDeleted { note: note.to_string() });
     }
 }
 
@@ -82,6 +84,7 @@ pub fn moved(s: &mut Session, from: &Path, to: &Path) {
         && let (Some(a), Some(b)) = (io::vault_relative(&root, from), io::vault_relative(&root, to))
     {
         crate::bookmarks::moved(s, &a, &b);
+        s.happened(Event::NoteRenamed { from: a, to: b });
     }
     if io::is_folder(&s.access, to) {
         reindex(s);

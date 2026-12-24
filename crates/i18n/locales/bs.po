@@ -6441,3 +6441,423 @@ msgstr "(zadano)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Otvorite trezor i svaka bilješka ovdje postaje zvijezda, a svaka veza linija između dvije: živa mapa onoga što znate, kojom lutate prateći njene niti."
+
+msgid "Add a card"
+msgstr "Dodaj karticu"
+
+msgid "Add a column"
+msgstr "Dodaj kolonu"
+
+msgid "Added to {name}"
+msgstr "Dodano u {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Ikona foldera vrijedi za njegove bilješke"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Mjesec u desnoj ploči, s tačkom na danima koji imaju dnevnu bilješku"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "Radnja je vaša vlastita komanda: tipku dobija u Postavke › Prečice na tastaturi"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Prazan upit: napišite LIST, TABLE, TASK ili CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Ikona ili emoji po vašem izboru ispred datoteke ili foldera"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Bilješka kojoj se vraćate tipkom i na kojoj se otvara trezor"
+
+msgid "Archive the card"
+msgstr "Arhiviraj karticu"
+
+msgid "Ask before making a day's note"
+msgstr "Pitaj prije pravljenja bilješke dana"
+
+msgid "Asking the vault…"
+msgstr "Ispituje se trezor…"
+
+msgid "At top"
+msgstr "Na vrhu"
+
+msgid "A value"
+msgstr "Vrijednost"
+
+msgid "Calendar"
+msgstr "Kalendar"
+
+msgid "Change a style setting"
+msgstr "Promijeni postavku stila"
+
+msgid "Change the calendar's month"
+msgstr "Promijeni mjesec kalendara"
+
+msgid "Choose an icon"
+msgstr "Odaberi ikonu"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Vaše vlastite komande: dodaj red bilješci, napravi bilješku iz predloška, pokreni makro"
+
+msgid "Date and time format"
+msgstr "Oblik datuma i vremena"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Zadaci s datumom i ponavljajući zadaci te blokovi tasks koji ih popisuju iz cijelog trezora"
+
+msgid "Delete the card"
+msgstr "Izbriši karticu"
+
+msgid "Delete the column"
+msgstr "Izbriši kolonu"
+
+msgid "Doing"
+msgstr "U toku"
+
+msgid "Done"
+msgstr "Gotovo"
+
+msgid "Draw with an Extension"
+msgstr "Crtaj proširenjem"
+
+msgid "Edit the card"
+msgstr "Uredi karticu"
+
+msgid "Extensions"
+msgstr "Proširenja"
+
+msgid "File icons"
+msgstr "Ikone datoteka"
+
+msgid "Forget the recent files"
+msgstr "Zaboravi nedavne datoteke"
+
+msgid "Group"
+msgstr "Grupa"
+
+msgid "Highest priority"
+msgstr "Najviši prioritet"
+
+msgid "High priority"
+msgstr "Visok prioritet"
+
+msgid "Medium priority"
+msgstr "Srednji prioritet"
+
+msgid "Normal priority"
+msgstr "Uobičajen prioritet"
+
+msgid "Low priority"
+msgstr "Nizak prioritet"
+
+msgid "Lowest priority"
+msgstr "Najniži prioritet"
+
+msgid "Homepage"
+msgstr "Početna stranica"
+
+msgid "How many files"
+msgstr "Koliko datoteka"
+
+msgid "Insert a Templater template"
+msgstr "Umetni Templater predložak"
+
+msgid "Invalid date"
+msgstr "Nevažeći datum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Njena putanja u trezoru, na primjer Dom ili Bilješke/Početak; prazno: današnja dnevna bilješka"
+
+msgid "Kanban boards"
+msgstr "Kanban ploče"
+
+msgid "Lane"
+msgstr "Kolona"
+
+msgid "List Extensions"
+msgstr "Popiši proširenja"
+
+msgid "List tasks"
+msgstr "Popiši zadatke"
+
+msgid "Make the note of {date}"
+msgstr "Napravi bilješku za {date}"
+
+msgid "Move a card"
+msgstr "Premjesti karticu"
+
+msgid "Move the column"
+msgstr "Premjesti kolonu"
+
+msgid "Move the column left"
+msgstr "Premjesti kolonu ulijevo"
+
+msgid "Move the column right"
+msgstr "Premjesti kolonu udesno"
+
+msgid "Move to {name}"
+msgstr "Premjesti u {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Nova radnja: dodaj red bilješci"
+
+msgid "New action: make a note from a template"
+msgstr "Nova radnja: napravi bilješku iz predloška"
+
+msgid "New action: the macro just recorded"
+msgstr "Nova radnja: upravo snimljeni makro"
+
+msgid "New cards go first"
+msgstr "Nove kartice idu na početak"
+
+msgid "New Kanban board"
+msgstr "Nova Kanban ploča"
+
+msgid "Previous month"
+msgstr "Prethodni mjesec"
+
+msgid "Next month"
+msgstr "Sljedeći mjesec"
+
+msgid "No date"
+msgstr "Bez datuma"
+
+msgid "No tags"
+msgstr "Bez oznaka"
+
+msgid "Note"
+msgstr "Bilješka"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Bilješke dodatka Kanban, prikazane kao ploče čije se kartice pomjeraju mišem"
+
+msgid "Nothing found"
+msgstr "Ništa nije pronađeno"
+
+msgid "Not recurring"
+msgstr "Ne ponavlja se"
+
+msgid "Recurring"
+msgstr "Ponavlja se"
+
+msgid "Open a day's note"
+msgstr "Otvori bilješku dana"
+
+msgid "Open a Note at a Line"
+msgstr "Otvori bilješku na redu"
+
+msgid "Open it with the vault"
+msgstr "Otvori je s trezorom"
+
+msgid "Open the homepage"
+msgstr "Otvori početnu stranicu"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Stavi sljedeći ponavljajući zadatak ispod"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite ne pokreće skripte: ovi redovi su izostavljeni: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Upiti nad trezorom u blokovima dataview i polja zapisana ključ:: vrijednost"
+
+msgid "Query the vault"
+msgstr "Postavi upit trezoru"
+
+msgid "Quick actions"
+msgstr "Brze radnje"
+
+msgid "Reading the vault…"
+msgstr "Čitanje trezora…"
+
+msgid "Read the icon property"
+msgstr "Čitaj svojstvo icon"
+
+msgid "Recent files"
+msgstr "Nedavne datoteke"
+
+msgid "Remove an action"
+msgstr "Ukloni radnju"
+
+msgid "Remove its icon"
+msgstr "Ukloni njenu ikonu"
+
+msgid "Rename the column"
+msgstr "Preimenuj kolonu"
+
+msgid "Rename the tag"
+msgstr "Preimenuj oznaku"
+
+msgid "Replace the templates in the open note"
+msgstr "Zamijeni predloške u otvorenoj bilješci"
+
+msgid "Reset the style settings"
+msgstr "Vrati postavke stila"
+
+msgid "Set an Extension's Setting"
+msgstr "Promijeni postavku proširenja"
+
+msgid "Show the calendar"
+msgstr "Prikaži kalendar"
+
+msgid "Show the recent files"
+msgstr "Prikaži nedavne datoteke"
+
+msgid "Show the style settings"
+msgstr "Prikaži postavke stila"
+
+msgid "Show the weeks' numbers"
+msgstr "Prikaži brojeve sedmica"
+
+msgid "Show your actions"
+msgstr "Prikaži vaše radnje"
+
+msgid "Style settings"
+msgstr "Postavke stila"
+
+msgid "Tag"
+msgstr "Oznaka"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Oznake preimenovane i spojene u svim bilješkama odjednom"
+
+msgid "Tag tools"
+msgstr "Alati za oznake"
+
+msgid "Tasks"
+msgstr "Zadaci"
+
+msgid "Template"
+msgstr "Predložak"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Predlošci napisani za dodatak Templater, bez njihovog JavaScripta: datumi, naslovi, pitanja"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Blokovi ad-note dodatka Admonition, prikazani kao oblačići"
+
+msgid "The note has no heading “{name}”"
+msgstr "Bilješka nema naslov „{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Nedavno otvorene bilješke, popisane u lijevoj ploči"
+
+msgid "The notes you open will be listed here"
+msgstr "Ovdje će biti popisane bilješke koje otvorite"
+
+msgid "There is a note “{name}” already"
+msgstr "Bilješka „{name}” već postoji"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Oznaka #{tag} već postoji: označite Spoji da od njih nastane jedna. Poslije se više neće moći razlikovati."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Postavke koje teme i isječci navode u svom CSS-u, u desnoj ploči"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema i isječci u upotrebi ne navode nijednu postavku"
+
+msgid "Tick a listed task"
+msgstr "Označi zadatak s popisa"
+
+msgid "Tick the card"
+msgstr "Označi karticu"
+
+msgid "Title"
+msgstr "Naslov"
+
+msgid "To do"
+msgstr "Za uraditi"
+
+msgid "Toggle the task done"
+msgstr "Prebaci zadatak između gotovog i nedovršenog"
+
+msgid "Weeks start on Monday"
+msgstr "Sedmica počinje ponedjeljkom"
+
+msgid "Write a Note"
+msgstr "Napiši bilješku"
+
+msgid "Write the day a task is done"
+msgstr "Zapiši dan kad je zadatak gotov"
+
+msgid "Today"
+msgstr "Danas"
+
+msgid "January"
+msgstr "januar"
+
+msgid "February"
+msgstr "februar"
+
+msgid "March"
+msgstr "mart"
+
+msgid "April"
+msgstr "april"
+
+msgid "May"
+msgstr "maj"
+
+msgid "June"
+msgstr "juni"
+
+msgid "July"
+msgstr "juli"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "septembar"
+
+msgid "October"
+msgstr "oktobar"
+
+msgid "November"
+msgstr "novembar"
+
+msgid "December"
+msgstr "decembar"
+
+msgid "Monday"
+msgstr "ponedjeljak"
+
+msgid "Tuesday"
+msgstr "utorak"
+
+msgid "Wednesday"
+msgstr "srijeda"
+
+msgid "Thursday"
+msgstr "četvrtak"
+
+msgid "Friday"
+msgstr "petak"
+
+msgid "Saturday"
+msgstr "subota"
+
+msgid "Sunday"
+msgstr "nedjelja"
+
+msgid "{month} {year}"
+msgstr "{month} {year}."
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Postavke › Proširenja"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} zadatak"
+msgstr[1] "{n} zadatka"
+msgstr[2] "{n} zadataka"

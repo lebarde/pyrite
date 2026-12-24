@@ -478,32 +478,38 @@ fn set_time_format(s: &mut Session, v: TimeFormat) -> CmdResult {
 }
 
 fn set_core_plugin(s: &mut Session, v: CorePluginSwitch) -> CmdResult {
-    use crate::plugins::{CORE_PLUGINS, by_id, is_on};
+    use crate::plugins::{all, by_id, is_on};
     let Some(id) = v.plugin else {
-        let ids: Vec<&str> = CORE_PLUGINS.iter().map(|p| p.id).collect();
-        let labels: Vec<&str> = CORE_PLUGINS.iter().map(|p| p.name).collect();
-        let on: Vec<bool> = CORE_PLUGINS.iter().map(|p| is_on(s, p.id)).collect();
+        let ids: Vec<&str> = all(s).map(|(id, ..)| id).collect();
+        let labels: Vec<&str> = all(s).map(|(_, name, _)| name).collect();
+        let on: Vec<bool> = all(s).map(|(id, ..)| is_on(s, id)).collect();
         return Ok(json!({"plugins": ids, "labels": labels, "on": on}));
     };
-    let plugin = by_id(&id)
-        .ok_or_else(|| CmdError::Params(format!("no core plugin `{}`", id.chars().take(60).collect::<String>())))?;
-    let was_on = is_on(s, plugin.id);
-    let on = v.on.unwrap_or(!was_on);
-    let off = &mut s.options.disabled_plugins;
-    off.retain(|d| d != plugin.id);
-    if !on {
-        off.push(plugin.id.to_string());
-        off.sort();
+    if !all(s).any(|(known, ..)| known == id) {
+        return Err(CmdError::Params(format!("no plugin `{}`", id.chars().take(60).collect::<String>())));
     }
+    let id = id.as_str();
+    let was_on = is_on(s, id);
+    let on = v.on.unwrap_or(!was_on);
+    // On at first, it is listed when off; off at first, when on.
+    s.options.disabled_plugins.retain(|d| d != id);
+    s.options.enabled_plugins.retain(|d| d != id);
+    if is_on(s, id) != on {
+        let list = if on { &mut s.options.enabled_plugins } else { &mut s.options.disabled_plugins };
+        list.push(id.to_string());
+        list.sort();
+    }
+    s.follow_plugins();
     // Turned on, it adds its ribbon button, as in Obsidian (the user may hide it again).
     if on
         && !was_on
-        && let Some(button) = crate::plugins::ribbon_button(plugin.id)
+        && by_id(id).is_some()
+        && let Some(button) = crate::plugins::ribbon_button(id)
         && !s.appearance.ribbon_items.iter().any(|b| b == button)
     {
         s.run("appearance.setRibbon", &json!({"button": button}))?;
     }
-    done(s, json!({"plugin": plugin.id, "on": on}))
+    done(s, json!({"plugin": id, "on": on}))
 }
 
 fn set_kept_cursor(s: &mut Session, v: KeptCursor) -> CmdResult {

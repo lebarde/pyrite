@@ -13,6 +13,8 @@ rust-version = "1.88"
 [workspace.dependencies]
 # internal crates, one per layer (see xtask/src/layers.rs)
 pyrite-value = { path = "crates/value" }
+pyrite-extend = { path = "crates/extend" }
+pyrite-modules = { path = "crates/modules" }
 pyrite-geom = { path = "crates/geom" }
 pyrite-i18n = { path = "crates/i18n" }
 pyrite-icon = { path = "crates/icon" }

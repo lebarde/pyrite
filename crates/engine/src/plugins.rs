@@ -1,8 +1,30 @@
-//! Core plugins (Obsidian's Settings › Core plugins): the parts of Pyrite one can turn off, each
-//! with the commands it brings. A plugin turned off takes its commands with it: they can't run
-//! (`Session::run`), the palette, menus and buttons show them off with the reason
-//! ([`crate::Session::why_off`]). Every plugin is on by default; the ones turned off are kept
-//! with the vault (`options.json`, `disabledPlugins`).
+//! Plugins, as the settings list them: the parts of Pyrite one can turn off, and the modules one can
+//! turn on. One list, one switch (`plugins.setCorePlugin`), two natures:
+//!
+//! - **The core plugins** (Obsidian's Settings › Core plugins) are written in the engine and the
+//!   window. One turned off takes its commands with it: they can't run (`Session::run`), the
+//!   palette, menus and buttons show them off with the reason ([`crate::Session::why_off`]). Each
+//!   is on by default; the ones turned off are kept with the vault (`options.json`,
+//!   `disabledPlugins`).
+//! - **The modules** (`loaded`) are written against a contract ([`pyrite_extend`]) and reach
+//!   Pyrite only through it. One turned off is not there at all: its commands aren't in the
+//!   registry, nothing of it runs. Those the user turned on are kept too (`enabledPlugins`).
+//!
+//! What a module draws is made in `drawing`, what it reads of the vault in `index`, what it is
+//! told in `events`, what it may do in `host`.
+
+mod drawing;
+mod events;
+mod host;
+mod index;
+mod loaded;
+
+pub use drawing::{Drawing, Subject, language_of};
+pub use index::{Job, Ready};
+pub(crate) use loaded::at_first;
+pub use loaded::{FOLDER, LOCATION, Loaded, Plugins, built_in, shape_of};
+
+use std::sync::Arc;
 
 use crate::Session;
 
@@ -192,9 +214,24 @@ pub fn by_id(id: &str) -> Option<&'static CorePlugin> {
     CORE_PLUGINS.iter().find(|p| p.id == id)
 }
 
-/// Whether the plugin `id` is on in this session.
+/// Whether the plugin or the module `id` is on in this session: what the user chose, else what it
+/// is at first.
 pub fn is_on(s: &Session, id: &str) -> bool {
-    !s.options.disabled_plugins.iter().any(|d| d == id)
+    let chosen = |list: &[String]| list.iter().any(|d| d == id);
+    let at_first = by_id(id).is_some() || built_in().iter().any(|l| l.about.id == id && l.about.on);
+    if at_first { !chosen(&s.options.disabled_plugins) } else { chosen(&s.options.enabled_plugins) }
+}
+
+/// Every module, on or not: those that come with Pyrite, then the others.
+pub fn modules(s: &Session) -> impl Iterator<Item = &Arc<Loaded>> {
+    built_in().iter().chain(&s.plugins.installed)
+}
+
+/// Every plugin and module: its id, its name, what it does; the core ones first, each by name.
+pub fn all(s: &Session) -> impl Iterator<Item = (&str, &str, &str)> {
+    let core = CORE_PLUGINS.iter().map(|p| (p.id, p.name, p.doc));
+    let modules = modules(s);
+    core.chain(modules.map(|l| (l.about.id.as_str(), l.about.name.as_str(), l.about.description.as_str())))
 }
 
 /// Whether `command` belongs to a plugin turned off.

@@ -5,9 +5,10 @@
 use std::sync::Arc;
 
 use egui::{Align2, Color32, FontId, Key, Modifiers, Sense, vec2};
+use pyrite_engine::extend::{Param, ParamKind};
 use pyrite_engine::shows::Shows;
 use pyrite_engine::style::{ComputedStyle, Node, State};
-use pyrite_i18n::{fill, tr};
+use pyrite_i18n::{Lang, fill, tr};
 use serde_json::{Value, json};
 
 use crate::dock::{Mode, modes};
@@ -34,6 +35,9 @@ pub(crate) struct Palette {
     pub(crate) reveal: bool,
     /// A command that needs parameters: its id and the form being filled.
     pub(crate) params: Option<(&'static str, Vec<params::Field>)>,
+    /// What the form's command runs with besides its fields, which go into it; `true`: under
+    /// `answers`, as a module that asked a question waits for them.
+    pub(crate) base: Option<(Value, bool)>,
     /// The form's first field took the keyboard.
     pub(crate) form_focused: bool,
     pub(crate) error: Option<String>,
@@ -249,6 +253,48 @@ impl App {
         self.palette = Some(Palette { params: Some((id, form)), ..Palette::default() });
     }
 
+    /// Ask for the parameters `asked` of command `id` only, the others being given: each starts with
+    /// what `params` says of it.
+    pub(crate) fn ask_some(&mut self, id: &'static str, params: &Value, asked: &[String]) {
+        let mut form = self.form_of(id, &params.to_string());
+        form.retain(|f| asked.contains(&f.name));
+        // One asked for is asked for: left empty, the command says what is wrong.
+        form.iter_mut().for_each(|f| f.required = true);
+        let base = Some((params.clone(), false));
+        self.palette = Some(Palette { params: Some((id, form)), base, ..Palette::default() });
+    }
+
+    /// Ask what a module's command answered it must know first (`pyrite_engine::extend::asking`),
+    /// then run it again. `false`: it asked nothing.
+    pub(crate) fn ask_questions(&mut self, id: &'static str, answer: &Value) -> bool {
+        let asked = answer.get("ask").and_then(|a| serde_json::from_value::<Vec<_>>(a.clone()).ok());
+        let Some(questions) = asked.filter(|q: &Vec<Param>| !q.is_empty()) else { return false };
+        let base = answer.get("params").cloned().unwrap_or_else(|| json!({}));
+        // One thing to choose: a list to choose from, as the templates'.
+        if let [Param { name, kind: ParamKind::Choice(of), .. }] = questions.as_slice() {
+            let mut given = base.get("answers").and_then(Value::as_object).cloned().unwrap_or_default();
+            let mut option = |one: &String| {
+                given.insert(name.clone(), json!(one));
+                (one.clone(), json!({"answers": given}))
+            };
+            let choices = Choices {
+                command: id,
+                param: "",
+                hint: self.session.registry().get(id).map_or("", |s| s.label),
+                items: of.clone(),
+                options: of.iter().map(&mut option).collect(),
+                base,
+                folders: false,
+            };
+            self.palette = Some(Palette { choices: Some(choices), ..Palette::default() });
+            return true;
+        }
+        let shape = pyrite_engine::plugins::shape_of(&questions);
+        let form = params::form(&shape, &Value::Null);
+        self.palette = Some(Palette { params: Some((id, form)), base: Some((base, true)), ..Palette::default() });
+        true
+    }
+
     /// What the palette lists for command `id` rather than a form: a setting's options as the
     /// settings dialog shows them (`appearance.setScheme`: Light, Dark, System), or the list a
     /// menu or a bar offers (`format.heading`: the levels). `None` when there is none.
@@ -321,6 +367,26 @@ impl App {
             folders: false,
             options,
         })
+    }
+
+    /// The form a command of the palette asks with: filled from its example, which shows what it takes.
+    /// A module's starts empty, without what only an agent gives (its `answers`): what it asks for,
+    /// its descriptions say.
+    fn form_of(&self, id: &str, given: &str) -> Vec<params::Field> {
+        if !id.starts_with(pyrite_engine::extend::PREFIX) {
+            return self.form(id, given);
+        }
+        let mut form = self.form(id, given);
+        form.retain(|f| f.kind != params::Kind::Json);
+        // (What is said of each is for an agent: a person is shown it in their language, or not.)
+        let lang = pyrite_i18n::language();
+        for f in &mut form {
+            f.shown = tr(&f.shown).to_string();
+            if lang != Lang::En {
+                f.note = pyrite_i18n::tr_in(lang, None, &f.note).unwrap_or_default().to_string();
+            }
+        }
+        form
     }
 
     /// The parameter form of a command, filled from `json`.
@@ -964,7 +1030,13 @@ impl App {
                         return true;
                     }
                     // Ask for the parameters, starting from the command's example.
-                    pal.params = Some((id, self.form(id, item.example)));
+                    pal.params = Some((
+                        id,
+                        self.form_of(
+                            id,
+                            if id.starts_with(pyrite_engine::extend::PREFIX) { "{}" } else { item.example },
+                        ),
+                    ));
                     pal.error = None;
                     return true;
                 }
@@ -1037,7 +1109,10 @@ impl App {
             return true;
         }
         let params = match params::params(form) {
-            Ok(v) => v,
+            Ok(v) => match &pal.base {
+                Some((base, answers)) => with_base(base, v, *answers),
+                None => v,
+            },
             Err(e) => {
                 pal.error = Some(e);
                 return true;
@@ -1057,9 +1132,25 @@ impl App {
     }
 }
 
+/// A form's `fields` put in the parameters `base`, or under their `answers`.
+fn with_base(base: &Value, fields: Value, answers: bool) -> Value {
+    let mut all = base.as_object().cloned().unwrap_or_default();
+    match fields {
+        // Those given before stay: one question may lead to another.
+        Value::Object(fields) if answers => {
+            let mut given = all.get("answers").and_then(Value::as_object).cloned().unwrap_or_default();
+            given.extend(fields);
+            all.insert("answers".into(), Value::Object(given));
+        }
+        Value::Object(fields) => all.extend(fields),
+        _ => {}
+    }
+    Value::Object(all)
+}
+
 /// A parameter's name in a command's form, and that it may be left out.
 fn param_name(f: &params::Field) -> String {
-    let name = params::label(&f.name);
+    let name = f.shown.clone();
     if f.required { name } else { fill(tr("{name} (optional)"), &[("name", &name)]) }
 }
 
@@ -1086,6 +1177,14 @@ fn param_field(ui: &mut egui::Ui, f: &mut params::Field, i: usize, width: f32) -
                 }
             })
             .response
+        }
+        params::Kind::Lines => {
+            // Enter runs the command, as in the other fields: Shift+Enter makes a line.
+            let edit = egui::TextEdit::multiline(&mut f.value)
+                .desired_width(width)
+                .desired_rows(3)
+                .return_key(egui::KeyboardShortcut::new(Modifiers::SHIFT, Key::Enter));
+            ui.add(crate::mirror::field(edit))
         }
         kind => {
             let mono = matches!(kind, params::Kind::Json | params::Kind::Path);

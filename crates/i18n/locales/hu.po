@@ -6432,3 +6432,422 @@ msgstr "(alapértelmezett)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Nyiss meg egy széfet, és minden jegyzet csillag lesz itt, minden hivatkozás vonal kettő között: élő térkép arról, amit tudsz, amelyet a szálait követve járhatsz be."
+
+msgid "Add a card"
+msgstr "Kártya hozzáadása"
+
+msgid "Add a column"
+msgstr "Oszlop hozzáadása"
+
+msgid "Added to {name}"
+msgstr "Hozzáadva: {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Egy mappa ikonja a jegyzeteire is érvényes"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "Egy hónap a jobb oldali panelen, ponttal azokon a napokon, amelyeknek van napi jegyzetük"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "A művelet a saját parancsa: billentyűt itt kap: Beállítások › Billentyűparancsok"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "Üres lekérdezés: írjon LIST, TABLE, TASK vagy CALENDAR szót"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "Tetszőleges ikon vagy emodzsi egy fájl vagy mappa előtt"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "Egy jegyzet, amelyhez egy billentyűvel lehet visszatérni, és amelyen a széf megnyílik"
+
+msgid "Archive the card"
+msgstr "Kártya archiválása"
+
+msgid "Ask before making a day's note"
+msgstr "Kérdezzen, mielőtt egy nap jegyzetét létrehozza"
+
+msgid "Asking the vault…"
+msgstr "A széf lekérdezése…"
+
+msgid "At top"
+msgstr "Legfelülre"
+
+msgid "A value"
+msgstr "Egy érték"
+
+msgid "Calendar"
+msgstr "Naptár"
+
+msgid "Change a style setting"
+msgstr "Stílusbeállítás módosítása"
+
+msgid "Change the calendar's month"
+msgstr "A naptár hónapjának váltása"
+
+msgid "Choose an icon"
+msgstr "Ikon választása"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Saját parancsok: sor hozzáadása egy jegyzethez, jegyzet készítése sablonból, makró futtatása"
+
+msgid "Date and time format"
+msgstr "Dátum és idő formátuma"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Dátummal ellátott és ismétlődő feladatok, és a tasks blokkok, amelyek az egész széfből felsorolják őket"
+
+msgid "Delete the card"
+msgstr "Kártya törlése"
+
+msgid "Delete the column"
+msgstr "Oszlop törlése"
+
+msgid "Doing"
+msgstr "Folyamatban"
+
+msgid "Done"
+msgstr "Kész"
+
+msgid "Draw with an Extension"
+msgstr "Rajzolás egy kiterjesztéssel"
+
+msgid "Edit the card"
+msgstr "Kártya szerkesztése"
+
+msgid "Extensions"
+msgstr "Kiterjesztések"
+
+msgid "File icons"
+msgstr "Fájlikonok"
+
+msgid "Forget the recent files"
+msgstr "A legutóbbi fájlok elfelejtése"
+
+msgid "Group"
+msgstr "Csoport"
+
+msgid "Highest priority"
+msgstr "Legmagasabb prioritás"
+
+msgid "High priority"
+msgstr "Magas prioritás"
+
+msgid "Medium priority"
+msgstr "Közepes prioritás"
+
+msgid "Normal priority"
+msgstr "Normál prioritás"
+
+msgid "Low priority"
+msgstr "Alacsony prioritás"
+
+msgid "Lowest priority"
+msgstr "Legalacsonyabb prioritás"
+
+msgid "Homepage"
+msgstr "Kezdőlap"
+
+msgid "How many files"
+msgstr "Hány fájl"
+
+msgid "Insert a Templater template"
+msgstr "Templater-sablon beszúrása"
+
+msgid "Invalid date"
+msgstr "Érvénytelen dátum"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Az útvonala a széfben, például Otthon vagy Jegyzetek/Kezdet; üresen: a mai napi jegyzet"
+
+msgid "Kanban boards"
+msgstr "Kanban-táblák"
+
+msgid "Lane"
+msgstr "Oszlop"
+
+msgid "List Extensions"
+msgstr "Kiterjesztések felsorolása"
+
+msgid "List tasks"
+msgstr "Feladatok felsorolása"
+
+msgid "Make the note of {date}"
+msgstr "A(z) {date} jegyzet létrehozása"
+
+msgid "Move a card"
+msgstr "Kártya áthelyezése"
+
+msgid "Move the column"
+msgstr "Oszlop áthelyezése"
+
+msgid "Move the column left"
+msgstr "Oszlop mozgatása balra"
+
+msgid "Move the column right"
+msgstr "Oszlop mozgatása jobbra"
+
+msgid "Move to {name}"
+msgstr "Áthelyezés ide: {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Új művelet: sor hozzáadása egy jegyzethez"
+
+msgid "New action: make a note from a template"
+msgstr "Új művelet: jegyzet készítése sablonból"
+
+msgid "New action: the macro just recorded"
+msgstr "Új művelet: az imént felvett makró"
+
+msgid "New cards go first"
+msgstr "Az új kártyák kerülnek előre"
+
+msgid "New Kanban board"
+msgstr "Új Kanban-tábla"
+
+msgid "Previous month"
+msgstr "Előző hónap"
+
+msgid "Next month"
+msgstr "Következő hónap"
+
+msgid "No date"
+msgstr "Nincs dátum"
+
+msgid "No tags"
+msgstr "Nincs címke"
+
+msgid "Note"
+msgstr "Jegyzet"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "A Kanban bővítmény jegyzetei táblaként, amelyek kártyái egérrel mozgathatók"
+
+msgid "Nothing found"
+msgstr "Nincs találat"
+
+msgid "Not recurring"
+msgstr "Nem ismétlődő"
+
+msgid "Recurring"
+msgstr "Ismétlődő"
+
+msgid "Open a day's note"
+msgstr "Egy nap jegyzetének megnyitása"
+
+msgid "Open a Note at a Line"
+msgstr "Jegyzet megnyitása egy sornál"
+
+msgid "Open it with the vault"
+msgstr "Megnyitás a széffel együtt"
+
+msgid "Open the homepage"
+msgstr "Kezdőlap megnyitása"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Az ismétlődő feladat következője kerüljön alá"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "A Pyrite nem futtat szkriptet: ezek a sorok kimaradtak: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Lekérdezések a széfben, dataview blokkokban, és kulcs:: érték alakban írt mezők"
+
+msgid "Query the vault"
+msgstr "A széf lekérdezése"
+
+msgid "Quick actions"
+msgstr "Gyors műveletek"
+
+msgid "Reading the vault…"
+msgstr "A széf olvasása…"
+
+msgid "Read the icon property"
+msgstr "Az icon tulajdonság olvasása"
+
+msgid "Recent files"
+msgstr "Legutóbbi fájlok"
+
+msgid "Remove an action"
+msgstr "Művelet eltávolítása"
+
+msgid "Remove its icon"
+msgstr "Ikonjának eltávolítása"
+
+msgid "Rename the column"
+msgstr "Oszlop átnevezése"
+
+msgid "Rename the tag"
+msgstr "Címke átnevezése"
+
+msgid "Replace the templates in the open note"
+msgstr "A megnyitott jegyzet sablonjainak behelyettesítése"
+
+msgid "Reset the style settings"
+msgstr "Stílusbeállítások visszaállítása"
+
+msgid "Set an Extension's Setting"
+msgstr "Kiterjesztés beállításának módosítása"
+
+msgid "Show the calendar"
+msgstr "Naptár megjelenítése"
+
+msgid "Show the recent files"
+msgstr "Legutóbbi fájlok megjelenítése"
+
+msgid "Show the style settings"
+msgstr "Stílusbeállítások megjelenítése"
+
+msgid "Show the weeks' numbers"
+msgstr "A hetek számának megjelenítése"
+
+msgid "Show your actions"
+msgstr "Saját műveletek megjelenítése"
+
+msgid "Style settings"
+msgstr "Stílusbeállítások"
+
+msgid "Tag"
+msgstr "Címke"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Címkék átnevezése és egyesítése az összes jegyzetben egyszerre"
+
+msgid "Tag tools"
+msgstr "Címkeeszközök"
+
+msgid "Tasks"
+msgstr "Feladatok"
+
+msgid "Template"
+msgstr "Sablon"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "A Templater bővítményhez írt sablonok a JavaScriptjük nélkül: dátumok, címek, kérdések"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Az Admonition bővítmény ad-note blokkjai kiemelt dobozként"
+
+msgid "The note has no heading “{name}”"
+msgstr "A jegyzetben nincs „{name}” címsor"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "A legutóbb megnyitott jegyzetek a bal oldali panelen"
+
+msgid "The notes you open will be listed here"
+msgstr "Itt jelennek meg a megnyitott jegyzetek"
+
+msgid "There is a note “{name}” already"
+msgstr "Már van „{name}” jegyzet"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Már van #{tag} címke: jelölje be az Egyesítés lehetőséget, hogy egy legyen belőlük. Utána már nem lehet őket megkülönböztetni."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "A témák és a kódrészletek CSS-ében megadott beállítások a jobb oldali panelen"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "A használt téma és kódrészletek nem adnak meg beállítást"
+
+msgid "Tick a listed task"
+msgstr "Felsorolt feladat kipipálása"
+
+msgid "Tick the card"
+msgstr "Kártya kipipálása"
+
+msgid "Title"
+msgstr "Cím"
+
+msgid "To do"
+msgstr "Teendő"
+
+msgid "Toggle the task done"
+msgstr "Feladat váltása kész és nem kész között"
+
+msgid "Weeks start on Monday"
+msgstr "A hét hétfőn kezdődik"
+
+msgid "Write a Note"
+msgstr "Jegyzet írása"
+
+msgid "Write the day a task is done"
+msgstr "A nap beírása, amikor egy feladat elkészült"
+
+msgid "Today"
+msgstr "Ma"
+
+msgid "January"
+msgstr "január"
+
+msgid "February"
+msgstr "február"
+
+msgid "March"
+msgstr "március"
+
+msgid "April"
+msgstr "április"
+
+msgid "May"
+msgstr "május"
+
+msgid "June"
+msgstr "június"
+
+msgid "July"
+msgstr "július"
+
+msgid "August"
+msgstr "augusztus"
+
+msgid "September"
+msgstr "szeptember"
+
+msgid "October"
+msgstr "október"
+
+msgid "November"
+msgstr "november"
+
+msgid "December"
+msgstr "december"
+
+msgid "Monday"
+msgstr "hétfő"
+
+msgid "Tuesday"
+msgstr "kedd"
+
+msgid "Wednesday"
+msgstr "szerda"
+
+msgid "Thursday"
+msgstr "csütörtök"
+
+msgid "Friday"
+msgstr "péntek"
+
+msgid "Saturday"
+msgstr "szombat"
+
+msgid "Sunday"
+msgstr "vasárnap"
+
+msgid "{month} {year}"
+msgstr "{year}. {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Beállítások › Kiterjesztések"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} feladat"
+msgstr[1] "{n} feladat"

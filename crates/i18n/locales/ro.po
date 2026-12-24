@@ -6441,3 +6441,423 @@ msgstr "(implicit)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Deschide un seif și fiecare notă devine aici o stea, fiecare legătură o linie între două dintre ele: o hartă vie a ceea ce știi, prin care să te plimbi urmându-i firele."
+
+msgid "Add a card"
+msgstr "Adaugă un card"
+
+msgid "Add a column"
+msgstr "Adaugă o coloană"
+
+msgid "Added to {name}"
+msgstr "Adăugat în {name}"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "Pictograma unui dosar este valabilă pentru notele lui"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "O lună în panoul din dreapta, cu un punct pe zilele care au o notă zilnică"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "O acțiune este o comandă a ta: primește o tastă în Setări › Comenzi rapide de la tastatură"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "O interogare goală: scrie LIST, TABLE, TASK sau CALENDAR"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "O pictogramă sau un emoji la alegere înaintea unui fișier sau a unui dosar"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "O notă la care să revii cu o tastă și pe care să se deschidă seiful"
+
+msgid "Archive the card"
+msgstr "Arhivează cardul"
+
+msgid "Ask before making a day's note"
+msgstr "Întreabă înainte de a crea nota unei zile"
+
+msgid "Asking the vault…"
+msgstr "Se interoghează seiful…"
+
+msgid "At top"
+msgstr "Sus"
+
+msgid "A value"
+msgstr "O valoare"
+
+msgid "Calendar"
+msgstr "Calendar"
+
+msgid "Change a style setting"
+msgstr "Schimbă o setare de stil"
+
+msgid "Change the calendar's month"
+msgstr "Schimbă luna calendarului"
+
+msgid "Choose an icon"
+msgstr "Alege o pictogramă"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "Comenzi ale tale: adaugă un rând într-o notă, creează o notă dintr-un șablon, rulează un macro"
+
+msgid "Date and time format"
+msgstr "Formatul datei și al orei"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "Sarcini cu dată și recurente, și blocurile tasks care le listează din tot seiful"
+
+msgid "Delete the card"
+msgstr "Șterge cardul"
+
+msgid "Delete the column"
+msgstr "Șterge coloana"
+
+msgid "Doing"
+msgstr "În lucru"
+
+msgid "Done"
+msgstr "Gata"
+
+msgid "Draw with an Extension"
+msgstr "Desenează cu o extensie"
+
+msgid "Edit the card"
+msgstr "Editează cardul"
+
+msgid "Extensions"
+msgstr "Extensii"
+
+msgid "File icons"
+msgstr "Pictograme de fișiere"
+
+msgid "Forget the recent files"
+msgstr "Uită fișierele recente"
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "Highest priority"
+msgstr "Prioritate maximă"
+
+msgid "High priority"
+msgstr "Prioritate ridicată"
+
+msgid "Medium priority"
+msgstr "Prioritate medie"
+
+msgid "Normal priority"
+msgstr "Prioritate normală"
+
+msgid "Low priority"
+msgstr "Prioritate scăzută"
+
+msgid "Lowest priority"
+msgstr "Prioritate minimă"
+
+msgid "Homepage"
+msgstr "Pagină de pornire"
+
+msgid "How many files"
+msgstr "Câte fișiere"
+
+msgid "Insert a Templater template"
+msgstr "Inserează un șablon Templater"
+
+msgid "Invalid date"
+msgstr "Dată nevalidă"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "Calea ei în seif, precum Acasă sau Note/Început; gol: nota zilnică de azi"
+
+msgid "Kanban boards"
+msgstr "Table Kanban"
+
+msgid "Lane"
+msgstr "Coloană"
+
+msgid "List Extensions"
+msgstr "Listează extensiile"
+
+msgid "List tasks"
+msgstr "Listează sarcinile"
+
+msgid "Make the note of {date}"
+msgstr "Creează nota din {date}"
+
+msgid "Move a card"
+msgstr "Mută un card"
+
+msgid "Move the column"
+msgstr "Mută coloana"
+
+msgid "Move the column left"
+msgstr "Mută coloana la stânga"
+
+msgid "Move the column right"
+msgstr "Mută coloana la dreapta"
+
+msgid "Move to {name}"
+msgstr "Mută în {name}"
+
+msgid "New action: add a line to a note"
+msgstr "Acțiune nouă: adaugă un rând într-o notă"
+
+msgid "New action: make a note from a template"
+msgstr "Acțiune nouă: creează o notă dintr-un șablon"
+
+msgid "New action: the macro just recorded"
+msgstr "Acțiune nouă: macroul tocmai înregistrat"
+
+msgid "New cards go first"
+msgstr "Cardurile noi merg primele"
+
+msgid "New Kanban board"
+msgstr "Tablă Kanban nouă"
+
+msgid "Previous month"
+msgstr "Luna anterioară"
+
+msgid "Next month"
+msgstr "Luna următoare"
+
+msgid "No date"
+msgstr "Fără dată"
+
+msgid "No tags"
+msgstr "Fără etichete"
+
+msgid "Note"
+msgstr "Notă"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Note făcute cu pluginul Kanban, afișate ca table ale căror carduri se mută cu mouse-ul"
+
+msgid "Nothing found"
+msgstr "Nu s-a găsit nimic"
+
+msgid "Not recurring"
+msgstr "Nerecurentă"
+
+msgid "Recurring"
+msgstr "Recurentă"
+
+msgid "Open a day's note"
+msgstr "Deschide nota unei zile"
+
+msgid "Open a Note at a Line"
+msgstr "Deschide o notă la un rând"
+
+msgid "Open it with the vault"
+msgstr "Deschide-o odată cu seiful"
+
+msgid "Open the homepage"
+msgstr "Deschide pagina de pornire"
+
+msgid "Put a recurring task's next one below it"
+msgstr "Pune dedesubt următoarea unei sarcini recurente"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite nu rulează scripturi: aceste rânduri sunt omise: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "Interogări asupra seifului, în blocuri dataview, și câmpuri scrise cheie:: valoare"
+
+msgid "Query the vault"
+msgstr "Interoghează seiful"
+
+msgid "Quick actions"
+msgstr "Acțiuni rapide"
+
+msgid "Reading the vault…"
+msgstr "Se citește seiful…"
+
+msgid "Read the icon property"
+msgstr "Citește proprietatea icon"
+
+msgid "Recent files"
+msgstr "Fișiere recente"
+
+msgid "Remove an action"
+msgstr "Elimină o acțiune"
+
+msgid "Remove its icon"
+msgstr "Elimină pictograma"
+
+msgid "Rename the column"
+msgstr "Redenumește coloana"
+
+msgid "Rename the tag"
+msgstr "Redenumește eticheta"
+
+msgid "Replace the templates in the open note"
+msgstr "Înlocuiește șabloanele din nota deschisă"
+
+msgid "Reset the style settings"
+msgstr "Resetează setările de stil"
+
+msgid "Set an Extension's Setting"
+msgstr "Schimbă o setare a unei extensii"
+
+msgid "Show the calendar"
+msgstr "Arată calendarul"
+
+msgid "Show the recent files"
+msgstr "Arată fișierele recente"
+
+msgid "Show the style settings"
+msgstr "Arată setările de stil"
+
+msgid "Show the weeks' numbers"
+msgstr "Arată numerele săptămânilor"
+
+msgid "Show your actions"
+msgstr "Arată acțiunile tale"
+
+msgid "Style settings"
+msgstr "Setări de stil"
+
+msgid "Tag"
+msgstr "Etichetă"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "Etichete redenumite și îmbinate în toate notele deodată"
+
+msgid "Tag tools"
+msgstr "Instrumente pentru etichete"
+
+msgid "Tasks"
+msgstr "Sarcini"
+
+msgid "Template"
+msgstr "Șablon"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Șabloane scrise pentru pluginul Templater, fără JavaScript-ul lor: date, titluri, întrebări"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Blocurile ad-note ale pluginului Admonition, afișate ca niște casete"
+
+msgid "The note has no heading “{name}”"
+msgstr "Nota nu are niciun titlu „{name}”"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "Notele deschise recent, listate în panoul din stânga"
+
+msgid "The notes you open will be listed here"
+msgstr "Notele pe care le deschizi vor fi listate aici"
+
+msgid "There is a note “{name}” already"
+msgstr "Există deja o notă „{name}”"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "Există deja o etichetă #{tag}: bifează Îmbină ca să faci una singură. După aceea nu mai pot fi deosebite."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "Setările pe care temele și fragmentele le declară în CSS-ul lor, în panoul din dreapta"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "Tema și fragmentele folosite nu declară nicio setare"
+
+msgid "Tick a listed task"
+msgstr "Bifează o sarcină listată"
+
+msgid "Tick the card"
+msgstr "Bifează cardul"
+
+msgid "Title"
+msgstr "Titlu"
+
+msgid "To do"
+msgstr "De făcut"
+
+msgid "Toggle the task done"
+msgstr "Comută sarcina între făcută și nefăcută"
+
+msgid "Weeks start on Monday"
+msgstr "Săptămânile încep lunea"
+
+msgid "Write a Note"
+msgstr "Scrie o notă"
+
+msgid "Write the day a task is done"
+msgstr "Scrie ziua în care o sarcină este făcută"
+
+msgid "Today"
+msgstr "Astăzi"
+
+msgid "January"
+msgstr "ianuarie"
+
+msgid "February"
+msgstr "februarie"
+
+msgid "March"
+msgstr "martie"
+
+msgid "April"
+msgstr "aprilie"
+
+msgid "May"
+msgstr "mai"
+
+msgid "June"
+msgstr "iunie"
+
+msgid "July"
+msgstr "iulie"
+
+msgid "August"
+msgstr "august"
+
+msgid "September"
+msgstr "septembrie"
+
+msgid "October"
+msgstr "octombrie"
+
+msgid "November"
+msgstr "noiembrie"
+
+msgid "December"
+msgstr "decembrie"
+
+msgid "Monday"
+msgstr "luni"
+
+msgid "Tuesday"
+msgstr "marți"
+
+msgid "Wednesday"
+msgstr "miercuri"
+
+msgid "Thursday"
+msgstr "joi"
+
+msgid "Friday"
+msgstr "vineri"
+
+msgid "Saturday"
+msgstr "sâmbătă"
+
+msgid "Sunday"
+msgstr "duminică"
+
+msgid "{month} {year}"
+msgstr "{month} {year}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "Setări › Extensii"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "{n} sarcină"
+msgstr[1] "{n} sarcini"
+msgstr[2] "{n} de sarcini"

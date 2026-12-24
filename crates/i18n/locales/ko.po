@@ -6406,3 +6406,421 @@ msgstr "(기본)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "보관함을 열면 모든 노트가 여기서 별이 되고, 모든 링크가 두 별을 잇는 선이 됩니다. 실을 따라 거닐 수 있는, 당신이 아는 것의 살아 있는 지도입니다."
+
+msgid "Add a card"
+msgstr "카드 추가"
+
+msgid "Add a column"
+msgstr "열 추가"
+
+msgid "Added to {name}"
+msgstr "{name}에 추가됨"
+
+msgid "Admonitions"
+msgstr "Admonitions"
+
+msgid "A folder's icon goes for its notes"
+msgstr "폴더 아이콘을 그 안의 노트에도 사용"
+
+msgid "A month in the right panel, with a dot on the days that have a daily note"
+msgstr "오른쪽 패널의 달력, 일일 노트가 있는 날에 점 표시"
+
+msgid "An action is a command of your own: it gets a key in Settings › Hotkeys"
+msgstr "작업은 나만의 명령입니다. 키는 설정 › 단축키에서 지정합니다"
+
+msgid "An empty query: write LIST, TABLE, TASK or CALENDAR"
+msgstr "빈 쿼리: LIST, TABLE, TASK 또는 CALENDAR를 쓰세요"
+
+msgid "An icon or an emoji of your choice before a file or a folder"
+msgstr "파일이나 폴더 앞에 원하는 아이콘 또는 이모지"
+
+msgid "A note to come back to with a key, and to open the vault on"
+msgstr "키 하나로 돌아오고 보관함을 열 때 보이는 노트"
+
+msgid "Archive the card"
+msgstr "카드 보관"
+
+msgid "Ask before making a day's note"
+msgstr "그날의 노트를 만들기 전에 묻기"
+
+msgid "Asking the vault…"
+msgstr "보관함에 질의하는 중…"
+
+msgid "At top"
+msgstr "맨 위에"
+
+msgid "A value"
+msgstr "값"
+
+msgid "Calendar"
+msgstr "달력"
+
+msgid "Change a style setting"
+msgstr "스타일 설정 변경"
+
+msgid "Change the calendar's month"
+msgstr "달력의 달 변경"
+
+msgid "Choose an icon"
+msgstr "아이콘 선택"
+
+msgid "Commands of your own: add a line to a note, make a note from a template, run a macro"
+msgstr "나만의 명령: 노트에 줄 추가, 템플릿으로 노트 만들기, 매크로 실행"
+
+msgid "Date and time format"
+msgstr "날짜와 시간 형식"
+
+msgid "Dated and recurring tasks, and the tasks blocks that list them from the whole vault"
+msgstr "날짜가 있는 할 일과 반복되는 할 일, 그리고 보관함 전체에서 이를 나열하는 tasks 블록"
+
+msgid "Delete the card"
+msgstr "카드 삭제"
+
+msgid "Delete the column"
+msgstr "열 삭제"
+
+msgid "Doing"
+msgstr "진행 중"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "Draw with an Extension"
+msgstr "확장 기능으로 그리기"
+
+msgid "Edit the card"
+msgstr "카드 편집"
+
+msgid "Extensions"
+msgstr "확장 기능"
+
+msgid "File icons"
+msgstr "파일 아이콘"
+
+msgid "Forget the recent files"
+msgstr "최근 파일 지우기"
+
+msgid "Group"
+msgstr "그룹"
+
+msgid "Highest priority"
+msgstr "가장 높은 우선순위"
+
+msgid "High priority"
+msgstr "높은 우선순위"
+
+msgid "Medium priority"
+msgstr "중간 우선순위"
+
+msgid "Normal priority"
+msgstr "보통 우선순위"
+
+msgid "Low priority"
+msgstr "낮은 우선순위"
+
+msgid "Lowest priority"
+msgstr "가장 낮은 우선순위"
+
+msgid "Homepage"
+msgstr "홈페이지"
+
+msgid "How many files"
+msgstr "파일 수"
+
+msgid "Insert a Templater template"
+msgstr "Templater 템플릿 삽입"
+
+msgid "Invalid date"
+msgstr "잘못된 날짜"
+
+msgid "Its path in the vault, such as Home or Notes/Start; empty: today's daily note"
+msgstr "보관함 안의 경로(예: 홈, 노트/시작). 비우면 오늘의 일일 노트"
+
+msgid "Kanban boards"
+msgstr "칸반 보드"
+
+msgid "Lane"
+msgstr "열"
+
+msgid "List Extensions"
+msgstr "확장 기능 나열"
+
+msgid "List tasks"
+msgstr "할 일 나열"
+
+msgid "Make the note of {date}"
+msgstr "{date} 노트 만들기"
+
+msgid "Move a card"
+msgstr "카드 이동"
+
+msgid "Move the column"
+msgstr "열 이동"
+
+msgid "Move the column left"
+msgstr "열을 왼쪽으로 이동"
+
+msgid "Move the column right"
+msgstr "열을 오른쪽으로 이동"
+
+msgid "Move to {name}"
+msgstr "{name}(으)로 이동"
+
+msgid "New action: add a line to a note"
+msgstr "새 작업: 노트에 줄 추가"
+
+msgid "New action: make a note from a template"
+msgstr "새 작업: 템플릿으로 노트 만들기"
+
+msgid "New action: the macro just recorded"
+msgstr "새 작업: 방금 녹화한 매크로"
+
+msgid "New cards go first"
+msgstr "새 카드를 맨 앞에 놓기"
+
+msgid "New Kanban board"
+msgstr "새 칸반 보드"
+
+msgid "Previous month"
+msgstr "이전 달"
+
+msgid "Next month"
+msgstr "다음 달"
+
+msgid "No date"
+msgstr "날짜 없음"
+
+msgid "No tags"
+msgstr "태그 없음"
+
+msgid "Note"
+msgstr "노트"
+
+msgid "Notes made by the Kanban plugin, shown as boards whose cards are moved with the mouse"
+msgstr "Kanban 플러그인으로 만든 노트를 마우스로 카드를 옮기는 보드로 표시"
+
+msgid "Nothing found"
+msgstr "찾은 것이 없음"
+
+msgid "Not recurring"
+msgstr "반복 안 함"
+
+msgid "Recurring"
+msgstr "반복"
+
+msgid "Open a day's note"
+msgstr "특정 날의 노트 열기"
+
+msgid "Open a Note at a Line"
+msgstr "노트를 특정 줄에서 열기"
+
+msgid "Open it with the vault"
+msgstr "보관함과 함께 열기"
+
+msgid "Open the homepage"
+msgstr "홈페이지 열기"
+
+msgid "Put a recurring task's next one below it"
+msgstr "반복되는 할 일의 다음 회차를 아래에 놓기"
+
+msgid "Pyrite runs no script: these lines are left out: {lines}"
+msgstr "Pyrite는 스크립트를 실행하지 않습니다. 다음 줄은 제외되었습니다: {lines}"
+
+msgid "Queries over the vault, in dataview blocks, and fields written key:: value"
+msgstr "dataview 블록의 보관함 쿼리와 키:: 값 형태로 쓴 필드"
+
+msgid "Query the vault"
+msgstr "보관함에 질의"
+
+msgid "Quick actions"
+msgstr "빠른 작업"
+
+msgid "Reading the vault…"
+msgstr "보관함을 읽는 중…"
+
+msgid "Read the icon property"
+msgstr "icon 속성 읽기"
+
+msgid "Recent files"
+msgstr "최근 파일"
+
+msgid "Remove an action"
+msgstr "작업 제거"
+
+msgid "Remove its icon"
+msgstr "아이콘 제거"
+
+msgid "Rename the column"
+msgstr "열 이름 바꾸기"
+
+msgid "Rename the tag"
+msgstr "태그 이름 바꾸기"
+
+msgid "Replace the templates in the open note"
+msgstr "열린 노트의 템플릿 바꾸기"
+
+msgid "Reset the style settings"
+msgstr "스타일 설정 초기화"
+
+msgid "Set an Extension's Setting"
+msgstr "확장 기능의 설정 변경"
+
+msgid "Show the calendar"
+msgstr "달력 표시"
+
+msgid "Show the recent files"
+msgstr "최근 파일 표시"
+
+msgid "Show the style settings"
+msgstr "스타일 설정 표시"
+
+msgid "Show the weeks' numbers"
+msgstr "주 번호 표시"
+
+msgid "Show your actions"
+msgstr "내 작업 표시"
+
+msgid "Style settings"
+msgstr "스타일 설정"
+
+msgid "Tag"
+msgstr "태그"
+
+msgid "Tags renamed and merged in all the notes at once"
+msgstr "모든 노트에서 태그 이름을 한꺼번에 바꾸고 병합"
+
+msgid "Tag tools"
+msgstr "태그 도구"
+
+msgid "Tasks"
+msgstr "할 일"
+
+msgid "Template"
+msgstr "템플릿"
+
+msgid "Templates written for the Templater plugin, without their JavaScript: dates, titles, questions"
+msgstr "Templater 플러그인용 템플릿, JavaScript 제외: 날짜, 제목, 질문"
+
+msgid "The Admonition plugin's ad-note blocks, shown as callouts"
+msgstr "Admonition 플러그인의 ad-note 블록을 콜아웃으로 표시"
+
+msgid "The note has no heading “{name}”"
+msgstr "노트에 “{name}” 제목이 없습니다"
+
+msgid "The notes opened lately, listed in the left panel"
+msgstr "최근에 연 노트를 왼쪽 패널에 나열"
+
+msgid "The notes you open will be listed here"
+msgstr "여는 노트가 여기에 나열됩니다"
+
+msgid "There is a note “{name}” already"
+msgstr "“{name}” 노트가 이미 있습니다"
+
+msgid "There is a tag #{tag} already: tick Merge to make them one. That can't be told apart again."
+msgstr "#{tag} 태그가 이미 있습니다. 하나로 만들려면 병합을 선택하세요. 그 후에는 구분할 수 없습니다."
+
+msgid "The settings that themes and snippets declare in their CSS, in the right panel"
+msgstr "테마와 스니펫이 CSS에서 선언하는 설정을 오른쪽 패널에 표시"
+
+msgid "The theme and the snippets in use declare no setting"
+msgstr "사용 중인 테마와 스니펫이 선언한 설정이 없습니다"
+
+msgid "Tick a listed task"
+msgstr "나열된 할 일 체크"
+
+msgid "Tick the card"
+msgstr "카드 체크"
+
+msgid "Title"
+msgstr "제목"
+
+msgid "To do"
+msgstr "할 일"
+
+msgid "Toggle the task done"
+msgstr "할 일의 완료 여부 전환"
+
+msgid "Weeks start on Monday"
+msgstr "한 주를 월요일부터 시작"
+
+msgid "Write a Note"
+msgstr "노트 쓰기"
+
+msgid "Write the day a task is done"
+msgstr "할 일을 마친 날 쓰기"
+
+msgid "Today"
+msgstr "오늘"
+
+msgid "January"
+msgstr "1월"
+
+msgid "February"
+msgstr "2월"
+
+msgid "March"
+msgstr "3월"
+
+msgid "April"
+msgstr "4월"
+
+msgid "May"
+msgstr "5월"
+
+msgid "June"
+msgstr "6월"
+
+msgid "July"
+msgstr "7월"
+
+msgid "August"
+msgstr "8월"
+
+msgid "September"
+msgstr "9월"
+
+msgid "October"
+msgstr "10월"
+
+msgid "November"
+msgstr "11월"
+
+msgid "December"
+msgstr "12월"
+
+msgid "Monday"
+msgstr "월요일"
+
+msgid "Tuesday"
+msgstr "화요일"
+
+msgid "Wednesday"
+msgstr "수요일"
+
+msgid "Thursday"
+msgstr "목요일"
+
+msgid "Friday"
+msgstr "금요일"
+
+msgid "Saturday"
+msgstr "토요일"
+
+msgid "Sunday"
+msgstr "일요일"
+
+msgid "{month} {year}"
+msgstr "{year}년 {month}"
+
+msgid "Dataview"
+msgstr "Dataview"
+
+msgid "Templater"
+msgstr "Templater"
+
+msgid "Settings › Extensions"
+msgstr "설정 › 확장 기능"
+
+msgid "{n} task"
+msgid_plural "{n} tasks"
+msgstr[0] "할 일 {n}개"

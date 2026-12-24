@@ -919,6 +919,8 @@ pub enum FenceKind {
     Query,
     /// A base (`bases`), its YAML in the fence.
     Base,
+    /// A block a module draws.
+    Extension,
 }
 
 /// What a fence's info string names, if it is shown as something else than code.
@@ -936,12 +938,19 @@ fn kind_of(open_line: &str) -> Option<FenceKind> {
     }
 }
 
-/// The fences of a document that show as something else than code.
-pub fn drawn_fences(doc: &Document) -> Vec<Fence> {
+/// What a fence's first line says after its marks: its language, then what follows it.
+pub fn fence_info(open_line: &str) -> &str {
+    open_line.trim_start().trim_start_matches(['`', '~']).trim()
+}
+
+/// The fences of a document that show as something else than code: those Pyrite draws, and those
+/// `extends` says a module does (given [`fence_info`]).
+pub fn drawn_fences(doc: &Document, extends: impl Fn(&str) -> bool) -> Vec<Fence> {
     doc.fences()
         .into_iter()
         .filter_map(|f| {
-            let kind = kind_of(&doc.block(f.open())?.text)?;
+            let open = &doc.block(f.open())?.text;
+            let kind = kind_of(open).or_else(|| extends(fence_info(open)).then_some(FenceKind::Extension))?;
             Some(Fence { kind, body: f.body(), blocks: f.lines })
         })
         .collect()
@@ -949,7 +958,7 @@ pub fn drawn_fences(doc: &Document) -> Vec<Fence> {
 
 /// The Mermaid fences of a document.
 pub fn fences(doc: &Document) -> Vec<Fence> {
-    drawn_fences(doc).into_iter().filter(|f| f.kind == FenceKind::Diagram).collect()
+    drawn_fences(doc, |_| false).into_iter().filter(|f| f.kind == FenceKind::Diagram).collect()
 }
 
 #[cfg(test)]

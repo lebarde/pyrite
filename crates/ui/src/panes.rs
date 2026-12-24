@@ -130,6 +130,9 @@ impl App {
             return (None, self.empty_tab(ui));
         }
         let room = ui.max_rect();
+        if self.own_view(ui) {
+            return (None, None);
+        }
         if let Some(action) = self.editor.show(ui, &mut self.look, &self.session) {
             self.act(ctx, action);
         }
@@ -137,6 +140,38 @@ impl App {
             self.swipe.pull_room = Some(room);
         }
         (None, None)
+    }
+
+    /// The view of its own a module gives the open note (a board), in the place of its text; Source
+    /// mode shows the text. Whether there is one.
+    fn own_view(&mut self, ui: &mut egui::Ui) -> bool {
+        use pyrite_engine::extend::Widget;
+        let s = &self.session;
+        if s.appearance.mode == pyrite_engine::render::Mode::Source || s.note_view().is_none() {
+            return false;
+        }
+        let Some(note) = s.open_note() else { return false };
+        // The note's text is written again only when it changed.
+        let text = self.own_text.get(&s.tab.doc);
+        let subject = pyrite_engine::plugins::Subject::Note { text };
+        let Some(widget) = self.editor.drawings.tree(ui.ctx(), s, subject, Some(note)) else { return false };
+        let style = self.look.style(&[editor::EDITOR]);
+        let (drawings, look) = (&mut self.editor.drawings, &mut self.look);
+        let frame = egui::Frame::NONE.fill(look::tint(style.background, &style));
+        let asked = frame.show(ui, |ui| match &*widget {
+            Widget::Board { lanes, moves } => {
+                ui.add_space(12.0);
+                drawings.board(ui, look, s, editor::EDITOR, lanes, moves)
+            }
+            _ => {
+                let area = egui::ScrollArea::vertical().id_salt(("own-view", s.tab_id())).auto_shrink([false, false]);
+                crate::kinetic::show(ui, area, |ui| drawings.show(ui, look, s, editor::EDITOR, &widget)).inner
+            }
+        });
+        if let Some((act, new_tab)) = asked.inner {
+            self.widget_ask(act, new_tab);
+        }
+        true
     }
 
     /// A part of the pane tree in `ui`'s room: a pane, or panes side by side (or one over the
@@ -325,7 +360,9 @@ impl App {
         let note = self.session.tab.graph_view.is_none()
             && self.session.tab.canvas.is_none()
             && self.session.tab.base.is_none()
-            && self.session.tab.media.is_none();
+            && self.session.tab.media.is_none()
+            // A note a module shows its own way (a board) has no text to format.
+            && self.session.note_view().is_none();
         let reading = a.mode == pyrite_engine::render::Mode::Reading;
         if !a.format_bar || !note || reading || self.shows_empty_tab() {
             return;

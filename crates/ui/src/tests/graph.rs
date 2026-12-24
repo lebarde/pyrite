@@ -277,3 +277,107 @@ fn the_graph_views_settings_act_on_it() {
     assert!(h.query_by_label("Node size").is_some());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Our own notes, of known subjects (`crates/atlas/src/tests`), in a vault.
+fn told_vault(name: &str) -> (std::path::PathBuf, Session) {
+    let dir = fresh_dir(name);
+    for note in include_str!("../../../atlas/src/tests/notes_en.txt").split("=== ").skip(1) {
+        let (head, body) = note.split_once('\n').unwrap();
+        std::fs::write(dir.join(format!("{}.md", head.split_once(" | ").unwrap().1)), body).unwrap();
+    }
+    std::fs::write(dir.join("Links.md"), "[[Slugs]] [[Pizza night]] [[Nobody wrote it]]").unwrap();
+    let mut s = Session::new(pyrite_engine::model::Document::new());
+    s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
+    (dir, s)
+}
+
+/// Frames until `ready`, the map being drawn on its own thread.
+fn wait_for(h: &mut Harness<'static, App>, ready: impl Fn(&App) -> bool) {
+    for _ in 0..500 {
+        h.run_steps(1);
+        if ready(h.state()) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("not ready after five seconds");
+}
+
+fn place_of(h: &Harness<'static, App>, id: &str) -> egui::Pos2 {
+    h.state().graph.screen_pos(id).unwrap_or_else(|| panic!("{id} isn't drawn"))
+}
+
+/// The graph laid out by subject: the dots glide to the map and rest there, a dot isn't one's to move, a
+/// question is answered, `M` goes back to the links, and the window sleeps when nothing moves.
+#[test]
+fn the_graph_goes_on_the_map_and_back() {
+    let (dir, s) = told_vault("onmap");
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("graph.openMap", json!({}));
+    wait_for(&mut h, |a| a.graph.on_map());
+    h.run_steps(400);
+    assert!(!h.state().graph.moving());
+    let near = |h: &Harness<'static, App>, a: &str, b: &str| place_of(h, a).distance(place_of(h, b));
+    assert!(near(&h, "Sunday loaf.md", "Pizza night.md") < near(&h, "Sunday loaf.md", "Slugs.md"));
+    // What isn't a note is by those that name it.
+    assert!(near(&h, "Nobody wrote it", "Links.md") < 60.0);
+    // A drag from a dot moves the whole map, the dot with it.
+    let (a, b) = (place_of(&h, "Slugs.md"), place_of(&h, "Pizza night.md"));
+    drag(&mut h, a, a + egui::vec2(40.0, 30.0));
+    let moved = place_of(&h, "Slugs.md") - a;
+    assert!(moved.length() > 10.0 && (place_of(&h, "Pizza night.md") - b - moved).length() < 0.5, "{moved:?}");
+    // A question typed in its field.
+    h.state_mut().run("map.search", json!({}));
+    h.run_steps(3);
+    h.event(egui::Event::Text("planets in the telescope".into()));
+    wait_for(&mut h, |a| a.session.vault_map.question.is_some());
+    let near: Vec<String> =
+        h.state().session.vault_map.question.as_ref().unwrap().near.iter().map(|n| n.0.clone()).collect();
+    assert!(near.contains(&"First night with the telescope.md".to_string()), "{near:?}");
+    assert!(h.state().look.unknown.is_empty(), "{:?}", h.state().look.unknown);
+    // Nothing moves: no frame is asked for any more (`try_run` says when frames never end).
+    assert!(h.try_run().is_ok(), "the window sleeps");
+    // Back to the links, by its key.
+    h.ctx.memory_mut(|m| m.stop_text_input());
+    h.run_steps(2);
+    h.key_press(Key::M);
+    h.run_steps(3);
+    assert!(!h.state().graph.on_map() && h.state().graph.moving());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The related notes, in the right panel: why each is there, and a link to it written at a click.
+#[test]
+fn related_notes_are_linked_at_a_click() {
+    let (dir, mut s) = told_vault("related");
+    s.run("file.open", &json!({"path": "Sunday loaf.md"})).unwrap();
+    let mut h = harness(s);
+    h.run();
+    h.state_mut().run("workspace.showRelated", json!({}));
+    wait_for(&mut h, |a| pyrite_engine::vault_map::shown(&a.session).is_some());
+    h.run_steps(5);
+    h.get_by_label("Not linked yet");
+    let first = h.get_all_by_label("Link").next().unwrap();
+    first.click();
+    h.run_steps(5);
+    let text = h.state().session.tab.doc.plain_text();
+    assert!(text.starts_with("[["), "{text}");
+    let linked = text.split_once("[[").unwrap().1.split_once("]]").unwrap().0.to_string();
+    let bread = [
+        "Sourdough starter",
+        "Oven temperature",
+        "Rye and spelt",
+        "Baker's percentages",
+        "Why the crumb was dense",
+        "Pizza night",
+    ];
+    assert!(bread.contains(&linked.as_str()), "{linked}");
+    h.state_mut().run("file.save", json!({}));
+    wait_for(&mut h, |a| {
+        a.session.graph.backlinks(&pyrite_engine::model::VaultPath::new(&format!("{linked}.md")).unwrap()).len() == 1
+    });
+    h.run_steps(10);
+    h.get_by_label("Linked");
+    let _ = std::fs::remove_dir_all(&dir);
+}

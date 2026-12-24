@@ -6433,3 +6433,67 @@ msgstr "(lehenetsia)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ireki kutxa gotor bat, eta ohar bakoitza izar bihurtzen da hemen, esteka bakoitza biren arteko lerro: dakizunaren mapa bizia, bere hariei jarraituz ibiltzeko."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Ireki gaien mapa"
+
+msgid "Graph Layout"
+msgstr "Grafoaren diseinua"
+
+msgid "Toggle Links / Subjects"
+msgstr "Txandakatu estekak / gaiak"
+
+msgid "Search on the Map"
+msgstr "Bilatu mapan"
+
+msgid "Regions of the Map"
+msgstr "Maparen eskualdeak"
+
+msgid "Redraw the Map"
+msgstr "Marraztu mapa berriro"
+
+msgid "Related Notes"
+msgstr "Antzeko oharrak"
+
+msgid "Show Related Notes"
+msgstr "Erakutsi antzeko oharrak"
+
+msgid "Notes Without Vectors"
+msgstr "Bektorerik gabeko oharrak"
+
+msgid "Give Notes Their Vectors"
+msgstr "Eman oharrei beren bektoreak"
+
+msgid "Map Source"
+msgstr "Maparen iturburua"
+
+msgid "By links"
+msgstr "Esteken arabera"
+
+msgid "By subject"
+msgstr "Gaiaren arabera"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Beren esteken arabera, edo diotenaren arabera: kutxa gotorreko gaien mapa bat, gailu honetan egina"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "kutxa gotorrak ohar gehiegi ditu gailu honetan mapa bat egiteko"
+
+msgid "Reading the vault…"
+msgstr "Kutxa gotorra irakurtzen…"
+
+msgid "Not linked yet"
+msgstr "Oraindik estekatu gabe"
+
+msgid "Linked"
+msgstr "Estekatuta"
+
+msgid "No other note speaks of the same things"
+msgstr "Beste ohar batek ere ez du gauza berez hitz egiten"
+
+msgid "Drawing the map… {n} %"
+msgstr "Mapa marrazten… % {n}"
+
+msgid "Ask the map…"
+msgstr "Galdetu mapari…"

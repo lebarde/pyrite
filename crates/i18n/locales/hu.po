@@ -6432,3 +6432,67 @@ msgstr "(alapértelmezett)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Nyiss meg egy széfet, és minden jegyzet csillag lesz itt, minden hivatkozás vonal kettő között: élő térkép arról, amit tudsz, amelyet a szálait követve járhatsz be."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Témák térképének megnyitása"
+
+msgid "Graph Layout"
+msgstr "A gráf elrendezése"
+
+msgid "Toggle Links / Subjects"
+msgstr "Váltás: hivatkozások / témák"
+
+msgid "Search on the Map"
+msgstr "Keresés a térképen"
+
+msgid "Regions of the Map"
+msgstr "A térkép régiói"
+
+msgid "Redraw the Map"
+msgstr "Térkép újrarajzolása"
+
+msgid "Related Notes"
+msgstr "Rokon jegyzetek"
+
+msgid "Show Related Notes"
+msgstr "Rokon jegyzetek megjelenítése"
+
+msgid "Notes Without Vectors"
+msgstr "Vektor nélküli jegyzetek"
+
+msgid "Give Notes Their Vectors"
+msgstr "Vektorok megadása a jegyzetekhez"
+
+msgid "Map Source"
+msgstr "A térkép forrása"
+
+msgid "By links"
+msgstr "Hivatkozások szerint"
+
+msgid "By subject"
+msgstr "Téma szerint"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "A hivatkozásaik szerint, vagy aszerint, amit mondanak: a széf témáinak térképe, ezen az eszközön készítve"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "a széfben túl sok jegyzet van egy térképhez ezen az eszközön"
+
+msgid "Reading the vault…"
+msgstr "A széf olvasása…"
+
+msgid "Not linked yet"
+msgstr "Még nincs hivatkozva"
+
+msgid "Linked"
+msgstr "Hivatkozva"
+
+msgid "No other note speaks of the same things"
+msgstr "Nincs más jegyzet, amely ugyanarról szólna"
+
+msgid "Drawing the map… {n} %"
+msgstr "A térkép rajzolása… {n}%"
+
+msgid "Ask the map…"
+msgstr "Kérdezd a térképet…"

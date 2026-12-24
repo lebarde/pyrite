@@ -6465,3 +6465,67 @@ msgstr "(réamhshocrú)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Oscail cruinneachán agus déantar réalta de gach nóta anseo, agus líne idir dhá cheann de gach nasc: léarscáil bheo dá bhfuil ar eolas agat, le siúl tríthi ag leanúint a snáitheanna."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Oscail léarscáil na n-ábhar"
+
+msgid "Graph Layout"
+msgstr "Leagan amach an ghraif"
+
+msgid "Toggle Links / Subjects"
+msgstr "Scoránaigh naisc / ábhair"
+
+msgid "Search on the Map"
+msgstr "Cuardaigh ar an léarscáil"
+
+msgid "Regions of the Map"
+msgstr "Réigiúin na léarscáile"
+
+msgid "Redraw the Map"
+msgstr "Atarraing an léarscáil"
+
+msgid "Related Notes"
+msgstr "Nótaí gaolmhara"
+
+msgid "Show Related Notes"
+msgstr "Taispeáin nótaí gaolmhara"
+
+msgid "Notes Without Vectors"
+msgstr "Nótaí gan veicteoirí"
+
+msgid "Give Notes Their Vectors"
+msgstr "Tabhair a veicteoirí do na nótaí"
+
+msgid "Map Source"
+msgstr "Foinse na léarscáile"
+
+msgid "By links"
+msgstr "De réir nasc"
+
+msgid "By subject"
+msgstr "De réir ábhair"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "De réir a nasc, nó de réir a ndeir siad: léarscáil d’ábhair an chruinneacháin, déanta ar an ngléas seo"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "tá an iomarca nótaí sa chruinneachán le haghaidh léarscáile ar an ngléas seo"
+
+msgid "Reading the vault…"
+msgstr "An cruinneachán á léamh…"
+
+msgid "Not linked yet"
+msgstr "Gan nascadh fós"
+
+msgid "Linked"
+msgstr "Nasctha"
+
+msgid "No other note speaks of the same things"
+msgstr "Níl aon nóta eile ag caint faoi na rudaí céanna"
+
+msgid "Drawing the map… {n} %"
+msgstr "An léarscáil á tarraingt… {n}%"
+
+msgid "Ask the map…"
+msgstr "Cuir ceist ar an léarscáil…"

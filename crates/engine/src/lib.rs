@@ -113,6 +113,7 @@ pub mod system_trash;
 pub mod tabs;
 pub mod terminal;
 pub mod vault;
+pub mod vault_map;
 pub mod window;
 pub mod windows;
 
@@ -123,6 +124,7 @@ use serde_json::Value;
 
 pub use graph::LinkGraph;
 pub use io::FileAccess;
+pub use pyrite_atlas as atlas;
 pub use pyrite_formats as formats;
 pub use pyrite_geom::parallel;
 pub use pyrite_i18n as i18n;

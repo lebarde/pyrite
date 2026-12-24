@@ -6431,3 +6431,67 @@ msgstr "(sjálfgefið)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Opnaðu hvelfingu og hver minnispunktur verður stjarna hér, hver tengill lína milli tveggja þeirra: lifandi kort af því sem þú veist, til að reika um með því að fylgja þráðum þess."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Opna efniskortið"
+
+msgid "Graph Layout"
+msgstr "Uppsetning grafsins"
+
+msgid "Toggle Links / Subjects"
+msgstr "Víxla tenglum / efni"
+
+msgid "Search on the Map"
+msgstr "Leita á kortinu"
+
+msgid "Regions of the Map"
+msgstr "Svæði kortsins"
+
+msgid "Redraw the Map"
+msgstr "Teikna kortið aftur"
+
+msgid "Related Notes"
+msgstr "Skyldir minnispunktar"
+
+msgid "Show Related Notes"
+msgstr "Sýna skylda minnispunkta"
+
+msgid "Notes Without Vectors"
+msgstr "Minnispunktar án vigra"
+
+msgid "Give Notes Their Vectors"
+msgstr "Gefa minnispunktum vigra sína"
+
+msgid "Map Source"
+msgstr "Uppruni kortsins"
+
+msgid "By links"
+msgstr "Eftir tenglum"
+
+msgid "By subject"
+msgstr "Eftir efni"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Eftir tenglum þeirra eða eftir því sem þeir segja: kort af efni hvelfingarinnar, unnið í þessu tæki"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "hvelfingin hefur of marga minnispunkta fyrir kort í þessu tæki"
+
+msgid "Reading the vault…"
+msgstr "Les hvelfinguna…"
+
+msgid "Not linked yet"
+msgstr "Ekki enn tengdir"
+
+msgid "Linked"
+msgstr "Tengdir"
+
+msgid "No other note speaks of the same things"
+msgstr "Enginn annar minnispunktur fjallar um það sama"
+
+msgid "Drawing the map… {n} %"
+msgstr "Teikna kortið… {n}%"
+
+msgid "Ask the map…"
+msgstr "Spyrðu kortið…"

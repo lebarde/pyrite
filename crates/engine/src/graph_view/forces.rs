@@ -76,6 +76,12 @@ impl Layout {
         Layout { x, y, vx: vec![0.0; n], vy: vec![0.0; n], alpha: 1.0, ..Layout::default() }
     }
 
+    /// Dots that have their places and stay there.
+    pub fn settled_at(x: Vec<f32>, y: Vec<f32>) -> Self {
+        let n = x.len().min(y.len());
+        Layout { x, y, vx: vec![0.0; n], vy: vec![0.0; n], ..Layout::default() }
+    }
+
     /// A layout for `data` that keeps the dots `old` already placed (by id) where they were;
     /// new dots start next to a placed neighbour. It is warmed up just enough to make room.
     pub fn carry(old: &Layout, old_data: &GraphData, data: &GraphData) -> Self {

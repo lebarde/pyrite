@@ -1,6 +1,6 @@
 # Notes for the user guide
 
-> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-10 · **Change:** minor (Home and End)
+> **Last reviewed:** 2026-11-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects)
 
 Pyrite has no guide for the public yet. This page gathers what that guide must say when it is written (the owner's requests), section by section. Write it in the users' words, not the code's; then this page can go.
 
@@ -11,6 +11,13 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 ## The assistant's instructions and commands
 
 - `AGENTS.md` at the vault's root tells the assistant how to behave in this vault. A line there that starts with `/name` defines a command of the chat, up to the next blank line; suggest a section « Commands » for them (owner's requests, 2026-12-21). The example and the rules: [harness/pyrite.md](harness/pyrite.md#the-vaults-instructions-and-its-commands).
+
+## The map of subjects
+
+- The map reads the words of your notes, on your device, and nothing else: it doesn't know what they mean. Notes that say the same things in the same words are near; the same subject in two languages may make two regions, until some notes mix them.
+- It needs notes: with a handful for each subject it is a rough sketch, with twenty or more it is reliable. A clear title, headings and tags help it.
+- It changes as little as it can: a note you edit moves only if its subject did. *Redraw the Map* starts afresh. Another device draws its own: the same regions, not in the same places.
+- Related Notes, in the right panel, is its everyday use: what you already wrote on this, that you haven't linked yet.
 
 ## Links
 

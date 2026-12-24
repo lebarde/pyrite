@@ -6427,3 +6427,67 @@ msgstr "(vaikimisi)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ava hoidla ja igast märkmest saab siin täht, igast lingist joon kahe tähe vahel: elav kaart sellest, mida sa tead, kus rännata selle niite pidi."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Ava teemakaart"
+
+msgid "Graph Layout"
+msgstr "Graafi paigutus"
+
+msgid "Toggle Links / Subjects"
+msgstr "Lülita lingid / teemad"
+
+msgid "Search on the Map"
+msgstr "Otsi kaardil"
+
+msgid "Regions of the Map"
+msgstr "Kaardi piirkonnad"
+
+msgid "Redraw the Map"
+msgstr "Joonista kaart uuesti"
+
+msgid "Related Notes"
+msgstr "Lähedased märkmed"
+
+msgid "Show Related Notes"
+msgstr "Näita lähedasi märkmeid"
+
+msgid "Notes Without Vectors"
+msgstr "Vektoriteta märkmed"
+
+msgid "Give Notes Their Vectors"
+msgstr "Anna märkmetele nende vektorid"
+
+msgid "Map Source"
+msgstr "Kaardi allikas"
+
+msgid "By links"
+msgstr "Linkide järgi"
+
+msgid "By subject"
+msgstr "Teema järgi"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Nende linkide järgi või selle järgi, mida nad ütlevad: hoidla teemade kaart, koostatud selles seadmes"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "hoidlas on selle seadme kaardi jaoks liiga palju märkmeid"
+
+msgid "Reading the vault…"
+msgstr "Hoidla lugemine…"
+
+msgid "Not linked yet"
+msgstr "Veel linkimata"
+
+msgid "Linked"
+msgstr "Lingitud"
+
+msgid "No other note speaks of the same things"
+msgstr "Ükski teine märge ei räägi samadest asjadest"
+
+msgid "Drawing the map… {n} %"
+msgstr "Kaardi joonistamine… {n}%"
+
+msgid "Ask the map…"
+msgstr "Küsi kaardilt…"

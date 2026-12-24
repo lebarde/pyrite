@@ -11,10 +11,16 @@
 //! commands (`graph.zoomIn`, `graph.zoomOut`, `graph.zoomToFit`: Mod+=, Mod+-, Mod+0, or +, -
 //! and 0 over the graph) ease the view in and out.
 //!
+//! Laid out by subject (`graph.openMap`, `M` over the graph), the dots lie on the vault's map
+//! (`crate::lands`) and stay there: a dot dragged would no longer say what its note does, so a drag
+//! moves the view. The dots glide from one layout to the other, so that the eye follows them.
+//!
 //! Without a vault, the view shows what it will be: a constellation drawn in code, and a
 //! button to open a vault.
 
-use pyrite_engine::graph_view::settings::{self, ColorGroup, GraphSettings};
+use pyrite_engine::atlas::Atlas;
+use pyrite_engine::graph_view::settings::{self, ColorGroup, GraphLayout, GraphSettings};
+use pyrite_engine::vault_map;
 use pyrite_i18n::tr;
 use std::sync::Arc;
 
@@ -24,6 +30,7 @@ use pyrite_engine::graph_view::{self, GraphData, GraphLook, GraphQuery, Layout, 
 use pyrite_engine::style::{ComputedStyle, Node, State};
 use serde_json::{Value, json};
 
+use crate::lands::{self, MapStyles};
 use crate::lines::LineBatch;
 use crate::look::{Look, color, paint_box, tint};
 
@@ -61,6 +68,12 @@ const ARROW_ZOOM: f32 = 0.4;
 const ARROW_SIZE: f32 = 7.0;
 /// How warm a change of the forces makes the simulation.
 const REHEAT: f32 = 0.5;
+/// Seconds the dots take from one layout to the other.
+const GLIDE: f32 = 0.8;
+/// On the map the dots are close together: their labels wait for this much more zoom.
+const MAP_LABELS: f32 = 1.1;
+/// Seconds without a letter typed before the map answers.
+const ASK_PAUSE: f64 = 0.3;
 /// The filters' panel, over the graph's top right corner: its width, and its margin from the
 /// graph's edges.
 const CONTROLS_WIDTH: f32 = 210.0;
@@ -69,6 +82,9 @@ const CONTROLS_MARGIN: f32 = 12.0;
 const CONTROLS_ROOM: f32 = 250.0;
 /// The least height the settings' sections get.
 const SETTINGS_MIN: f32 = 80.0;
+
+/// The question's field.
+const QUESTION: &str = "graph-question";
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Drag {
@@ -111,6 +127,45 @@ pub struct GraphPane {
     pub film: Option<crate::film::Film>,
     /// The tab and serial number of the last time-lapse started.
     film_seen: Option<(u64, u64)>,
+    /// The map the dots lie on, when they are laid out by subject.
+    map: Option<OnMap>,
+    /// The dots on their way to another layout.
+    glide: Option<Glide>,
+    /// How far along the map being drawn is, 0 to 1 (the window says).
+    pub drawing: Option<f32>,
+    /// The question's field, and when it changed if it wasn't asked yet.
+    asking: (String, Option<f64>),
+    /// The question's field takes the keyboard once it shows.
+    focus_question: bool,
+}
+
+/// [`OnMap::version`] once the dots are others than those it was made for.
+const REBUILT: u64 = u64::MAX;
+
+/// The map under the dots.
+struct OnMap {
+    map: Arc<Atlas>,
+    /// The session's number for it.
+    version: u64,
+    /// The box around each region's land.
+    bounds: Vec<Rect>,
+    /// Each dot's region's colour.
+    hues: Vec<Option<u8>>,
+    /// The regions' names as last painted.
+    names: Vec<lands::Spot>,
+    /// The question the view last went to, and which dots answer it.
+    seen: Option<String>,
+    answers: Vec<bool>,
+}
+
+/// The dots going from where they were to where they are to be.
+struct Glide {
+    from: Vec<(f32, f32)>,
+    to: Vec<(f32, f32)>,
+    /// 0 at the start, 1 there.
+    at: f32,
+    /// The lands come into view meanwhile: the dots were laid out by their links.
+    unveils: bool,
 }
 
 impl Default for GraphPane {
@@ -135,6 +190,11 @@ impl Default for GraphPane {
             zoom_goal: None,
             film: None,
             film_seen: None,
+            map: None,
+            glide: None,
+            drawing: None,
+            asking: (String::new(), None),
+            focus_question: false,
         }
     }
 }
@@ -150,13 +210,14 @@ struct Styles {
 }
 
 impl Styles {
-    fn read(look: &mut Look) -> Self {
+    fn read(look: &mut Look, on_map: bool) -> Self {
+        let graph = if on_map { lands::MAP } else { GRAPH };
         Styles {
-            graph: look.style(&[GRAPH]),
-            link: look.style(&[GRAPH, Node::new("link")]),
-            link_active: look.style(&[GRAPH, Node::with("link", &["is-active"])]),
-            nodes: graph_view::NODE_CLASSES.iter().map(|c| look.style(&[GRAPH, Node::with("node", c)])).collect(),
-            hover: look.style(&[GRAPH, Node::new("node").state(State::HOVER)]),
+            graph: look.style(&[graph]),
+            link: look.style(&[graph, Node::new("link")]),
+            link_active: look.style(&[graph, Node::with("link", &["is-active"])]),
+            nodes: graph_view::NODE_CLASSES.iter().map(|c| look.style(&[graph, Node::with("node", c)])).collect(),
+            hover: look.style(&[graph, Node::new("node").state(State::HOVER)]),
         }
     }
 
@@ -176,6 +237,10 @@ struct Scene<'a> {
     /// The time-lapse's frame, when one plays.
     film: Option<&'a crate::film::Frame>,
     settings: &'a GraphSettings,
+    /// The map's styles, when the dots lie on it.
+    map: Option<&'a MapStyles>,
+    /// The dots that answer the question asked of the map.
+    answers: &'a [bool],
     /// The dots the focus lights up ([`GraphPane::near_focus`]).
     near: Vec<bool>,
     /// How much of their colour the other dots keep.
@@ -229,9 +294,14 @@ impl GraphPane {
         Some(self.to_screen(self.rect, *self.layout.x.get(i)?, *self.layout.y.get(i)?))
     }
 
-    /// Whether the simulation is still moving.
+    /// Whether the dots are still moving.
     pub fn moving(&self) -> bool {
-        !self.layout.settled()
+        !self.layout.settled() || self.glide.is_some()
+    }
+
+    /// Whether they lie on the vault's map.
+    pub fn on_map(&self) -> bool {
+        self.map.is_some()
     }
 
     /// Rebuild the graph when the vault's links or the filters changed; the dots already shown
@@ -250,10 +320,89 @@ impl GraphPane {
             pyrite_engine::cmd::graph_settings::colour_nodes(s, &mut self.data);
             self.coloured = Some((s.files_version, groups.clone()));
         }
+        self.follow_map(s);
         let forces = s.options.graph.forces();
         if self.layout.forces != forces {
             self.layout.forces = forces;
-            self.layout.reheat(REHEAT);
+            if self.map.is_none() {
+                self.layout.reheat(REHEAT);
+            }
+        }
+    }
+
+    /// Lay the dots on the vault's map, or take them off it, as the setting says; again when either
+    /// changed.
+    fn follow_map(&mut self, s: &Session) {
+        let wanted = !self.side && s.options.graph.layout == GraphLayout::Subjects;
+        let map = if wanted { vault_map::shown(s) } else { None };
+        let Some(map) = map else {
+            if self.map.take().is_some() {
+                // The links take over, from where the dots are.
+                self.glide = None;
+                self.layout.reheat(1.0);
+                self.follow = true;
+            }
+            return;
+        };
+        let version = s.vault_map.version;
+        let dots = self.data.nodes.len();
+        if self.map.as_ref().is_some_and(|m| m.version == version && m.hues.len() == dots) {
+            return;
+        }
+        let goal = graph_view::on_map(&self.data, &map);
+        let to: Vec<(f32, f32)> = goal.x.iter().copied().zip(goal.y.iter().copied()).collect();
+        let from: Vec<(f32, f32)> = self.layout.x.iter().copied().zip(self.layout.y.iter().copied()).collect();
+        // The filters changed the dots: they are at once where the map has them.
+        let is_first = self.map.is_none();
+        let same_dots = self.map.as_ref().is_none_or(|m| m.version != REBUILT) && from.len() == dots;
+        let forces = self.layout.forces;
+        self.layout = goal;
+        self.layout.forces = forces;
+        self.glide = None;
+        if same_dots && from != to && self.key.is_some() {
+            self.glide = Some(Glide { from, to, at: 0.0, unveils: is_first });
+            self.glide_on(0.0);
+        }
+        let hue = |r: Option<u16>| map.regions.get(usize::from(r?)).map(|r| r.hue);
+        let hues = graph_view::regions(&self.data, &map).into_iter().map(hue).collect();
+        let seen = self.map.take().and_then(|m| m.seen);
+        let answers = answers(&self.data, s);
+        self.map = Some(OnMap { bounds: lands::bounds(&map), version, hues, names: Vec::new(), seen, answers, map });
+        self.follow |= is_first;
+    }
+
+    /// Move the dots on by `dt` seconds towards their layout; whether they are still going.
+    fn glide_on(&mut self, dt: f32) -> bool {
+        let Some(g) = &mut self.glide else { return false };
+        g.at = (g.at + dt / GLIDE).min(1.0);
+        let t = g.at * g.at * (3.0 - 2.0 * g.at);
+        let step = |a: &(f32, f32), b: &(f32, f32)| (a.0 + (b.0 - a.0) * t, a.1 + (b.1 - a.1) * t);
+        (self.layout.x, self.layout.y) = g.from.iter().zip(&g.to).map(|(a, b)| step(a, b)).unzip();
+        if g.at >= 1.0 {
+            self.glide = None;
+        }
+        self.glide.is_some()
+    }
+
+    /// How much of the map shows while the dots come to it.
+    fn lands_shown(&self) -> f32 {
+        self.glide.as_ref().filter(|g| g.unveils).map_or(1.0, |g| g.at)
+    }
+
+    /// The view goes to the question asked last, once.
+    fn go_to_question(&mut self, s: &Session, r: Rect) {
+        let Some(m) = &mut self.map else { return };
+        let text = s.vault_map.question.as_ref().map(|q| q.text.clone());
+        if m.seen == text {
+            return;
+        }
+        m.seen = text;
+        m.answers = answers(&self.data, s);
+        let Some(q) = &s.vault_map.question else { return };
+        let at = vec2(q.spot.at.0, q.spot.at.1);
+        if !r.shrink(80.0).contains(r.center() + (at - self.center) * self.zoom) {
+            self.center = at;
+            self.follow = false;
         }
     }
 
@@ -277,6 +426,10 @@ impl GraphPane {
         self.search.clone_from(&key.1.search);
         self.data = data;
         self.key = Some(key);
+        // (The dots are others: the map is asked again where they go.)
+        if let Some(m) = &mut self.map {
+            m.version = REBUILT;
+        }
         self.hover = None;
         self.focused = None;
         self.drag = None;
@@ -422,7 +575,8 @@ impl GraphPane {
             // has moved a few points, often off a small dot by then (owner's bug, 2026-12-14).
             let origin = ui.input(|i| i.pointer.press_origin());
             let under = origin.map_or(self.hover, |p| self.hit(r, sizes, p));
-            self.drag = Some(under.map_or(Drag::Pan, Drag::Node));
+            // (On the map a dot's place says what its note does: it isn't one's to change.)
+            self.drag = Some(under.filter(|_| self.map.is_none()).map_or(Drag::Pan, Drag::Node));
         }
         match self.drag {
             Some(Drag::Node(i)) if resp.dragged() => {
@@ -470,12 +624,26 @@ impl GraphPane {
             return None;
         }
         let new_tab = crate::shell::opens(resp)?;
+        if self.hover.is_none() {
+            self.show_region(resp.interact_pointer_pos()?);
+        }
         let n = self.hover.and_then(|i| self.data.nodes.get(i))?;
         match n.kind {
             NodeKind::Note => Some(GraphAsk::Open(n.id.clone(), new_tab)),
             NodeKind::Unresolved => Some(GraphAsk::Follow(n.id.clone(), new_tab)),
             NodeKind::Tag => None,
         }
+    }
+
+    /// A click on a region's name shows the region whole.
+    fn show_region(&mut self, p: Pos2) {
+        let Some(m) = &self.map else { return };
+        let named = m.names.iter().find(|(rect, _)| rect.contains(p));
+        let Some(land) = named.and_then(|(_, i)| m.bounds.get(*i)).filter(|b| b.is_positive()) else { return };
+        let zoom = (self.rect.width() / land.width()).min(self.rect.height() / land.height()) * 0.8;
+        self.center = land.center().to_vec2();
+        self.zoom_goal = Some(zoom.clamp(ZOOM.0, ZOOM.1));
+        self.follow = false;
     }
 
     fn show_graph(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<GraphAsk> {
@@ -486,9 +654,11 @@ impl GraphPane {
             self.film_asked(s);
         }
         let filming = self.film.is_some();
-        let st = Styles::read(look);
+        let map_styles = self.map.is_some().then(|| MapStyles::read(look));
+        let st = Styles::read(look, map_styles.is_some());
         let r = ui.available_rect_before_wrap();
         self.rect = r;
+        self.go_to_question(s, r);
         let resp = ui.allocate_rect(r, Sense::click_and_drag());
         let painter = ui.painter().with_clip_rect(r);
         paint_box(&painter, r, &st.graph);
@@ -522,7 +692,12 @@ impl GraphPane {
         let mut font = look.font(&st.graph);
         font.size = (font.size * self.zoom.sqrt().clamp(0.8, 1.6)).clamp(6.0, 40.0);
         let frame = self.film_frame(ui, dt);
-        self.paint(&painter, r, &st, &base, current_i, font, frame.as_ref(), &s.options.graph);
+        let scene = self.scene(r, &st, map_styles.as_ref(), &base, current_i, frame.as_ref(), s);
+        let names = self.paint(&painter, &scene, font, s);
+        if let Some(m) = &mut self.map {
+            m.names = names;
+        }
+        self.paint_progress(&painter, look, r, s);
         self.film_controls(ui, look, r);
         if self.hover.is_some() {
             ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
@@ -542,6 +717,9 @@ impl GraphPane {
     fn advance(&mut self, ui: &egui::Ui, r: Rect, filming: bool, dt: f32) {
         // A tick per frame (two for small graphs, which settle quicker); the time-lapse plays
         // on the settled picture.
+        if self.glide_on(dt) {
+            ui.ctx().request_repaint();
+        }
         if !self.layout.settled() && !filming {
             let ticks = if self.data.nodes.len() < 2000 { 2 } else { 1 };
             for _ in 0..ticks {
@@ -627,7 +805,7 @@ impl GraphPane {
             }
             None => {
                 let mut ask = None;
-                for id in ["graph.timelapse", "graph.zoomIn", "graph.zoomOut", "graph.zoomToFit"] {
+                for id in BACKGROUND_MENU {
                     if crate::menu::command(ui, look, s, id, None) {
                         ask = Some(GraphAsk::Run(id, json!({})));
                     }
@@ -640,31 +818,73 @@ impl GraphPane {
         }
     }
 
-    fn paint(
-        &self,
-        painter: &egui::Painter,
+    /// What this frame's picture is painted from.
+    fn scene<'a>(
+        &'a self,
         r: Rect,
-        st: &Styles,
-        base: &[f32],
+        st: &'a Styles,
+        map: Option<&'a MapStyles>,
+        base: &'a [f32],
         current: Option<usize>,
-        font: egui::FontId,
-        film: Option<&crate::film::Frame>,
-        settings: &GraphSettings,
-    ) {
-        let scene = Scene {
-            r,
-            st,
-            base,
-            current,
-            film,
-            settings,
-            near: self.near_focus(),
-            dim: 1.0 - (1.0 - DIM) * self.focus,
-            view: r.expand(40.0),
+        film: Option<&'a crate::film::Frame>,
+        s: &'a Session,
+    ) -> Scene<'a> {
+        let near = self.near_focus();
+        let dim = 1.0 - (1.0 - DIM) * self.focus;
+        let answers = self.map.as_ref().map_or(&[][..], |m| &m.answers);
+        Scene { r, st, base, current, film, settings: &s.options.graph, map, answers, near, dim, view: r.expand(40.0) }
+    }
+
+    /// The picture; where the regions' names are.
+    fn paint(&self, painter: &egui::Painter, scene: &Scene, font: egui::FontId, s: &Session) -> Vec<lands::Spot> {
+        let on_map = self.map.as_ref().zip(scene.map);
+        let view = lands::View { rect: scene.r, center: self.center, zoom: self.zoom };
+        let question = s.vault_map.question.as_ref();
+        if let Some((m, st)) = on_map {
+            lands::paint(painter, st, &m.map, &m.bounds, view, self.lands_shown());
+            if let Some(q) = question {
+                lands::disc(painter, st, q, view);
+            }
+        }
+        self.paint_lines(painter, scene);
+        let mut labels = self.paint_dots(painter, scene);
+        let mut names = Vec::new();
+        if let Some((m, st)) = on_map {
+            let mut room = lands::Room::default();
+            if let Some(q) = question {
+                lands::asked(painter, st, q, view, &mut room);
+            }
+            names = lands::names(painter, st, &m.map, view, self.lands_shown(), &mut room);
+            // The dots stand close together: a label that would cover another waits for more zoom.
+            labels.sort_by(|a, b| {
+                (b.hovered, b.alpha).partial_cmp(&(a.hovered, a.alpha)).unwrap_or(std::cmp::Ordering::Equal)
+            });
+            labels.retain(|l| {
+                let size = painter.layout_no_wrap(l.text.to_string(), font.clone(), egui::Color32::WHITE).size();
+                room.take(Rect::from_min_size(l.at - vec2(size.x / 2.0, 0.0), size)) || l.hovered
+            });
+        }
+        paint_labels(painter, scene.st, font, labels);
+        names
+    }
+
+    /// A word at the foot of the graph while its map is drawn, or why there is none.
+    fn paint_progress(&self, painter: &egui::Painter, look: &mut Look, r: Rect, s: &Session) {
+        if self.side || s.options.graph.layout != GraphLayout::Subjects {
+            return;
+        }
+        let text = match (self.drawing, vault_map::refused(s)) {
+            (_, Some(reason)) => tr(reason).to_string(),
+            (Some(at), _) if self.map.is_none() => {
+                let percent = (at * 100.0).round();
+                pyrite_i18n::fill(tr("Drawing the map… {n} %"), &[("n", &percent)])
+            }
+            _ => return,
         };
-        self.paint_lines(painter, &scene);
-        let labels = self.paint_dots(painter, &scene);
-        paint_labels(painter, st, font, labels);
+        let style = look.style(&[GRAPH]);
+        let galley = painter.layout_no_wrap(text, look.font(&style), tint(style.color, &style));
+        let at = pos2(r.center().x - galley.size().x / 2.0, r.bottom() - 28.0);
+        painter.galley(at, galley, tint(style.color, &style));
     }
 
     /// Which dots the focused one lights up: itself and its neighbours (none when no dot is).
@@ -766,6 +986,14 @@ impl GraphPane {
             if let Some([r, g, b]) = n.color.filter(|_| !is_current && !hovered) {
                 fill = egui::Color32::from_rgb(r, g, b);
             }
+            if n.color.is_none()
+                && !is_current
+                && !hovered
+                && let Some(c) = self.region_ink(scene, i)
+            {
+                fill = c;
+            }
+            let answers = scene.answers.get(i) == Some(&true);
             if self.focused.is_some() && !scene.lit(i) {
                 fill = fill.gamma_multiply(scene.dim);
             }
@@ -775,7 +1003,10 @@ impl GraphPane {
             }
             crate::film::paint_glow(painter, p, radius, glow, tint(st.link_active.border_color.top, &st.link_active));
             painter.circle_filled(p, radius, fill);
-            let alpha = self.label_alpha(scene, i, n.degree, hovered || is_current, glow);
+            if let Some(st) = scene.map.filter(|_| answers) {
+                painter.circle_stroke(p, radius + 2.5, st.answer());
+            }
+            let alpha = self.label_alpha(scene, i, n.degree, hovered || is_current || answers, glow);
             if alpha > 0.02 {
                 labels.push(Label { at: p + vec2(0.0, radius + 2.0), text: n.label.as_str(), alpha, hovered });
             }
@@ -783,12 +1014,28 @@ impl GraphPane {
         labels
     }
 
+    /// On the map, a note's dot has its region's colour (a colour group's goes first); one alone in its kind,
+    /// the theme's.
+    fn region_ink(&self, scene: &Scene, i: usize) -> Option<egui::Color32> {
+        if self.data.nodes.get(i)?.kind != NodeKind::Note {
+            return None;
+        }
+        let (m, st) = self.map.as_ref().zip(scene.map)?;
+        let Some(hue) = m.hues.get(i).copied().flatten() else {
+            return scene.st.nodes.first().map(|s| tint(s.background, s));
+        };
+        st.regions.get(usize::from(hue)).map(|s| tint(s.border_color.top, s))
+    }
+
     /// How much a dot's label shows: more as the view comes closer, and for the dots of more
     /// links; fully on the open note and under the pointer (`marked`), with a dot's glow or the
     /// focus's light when they are stronger, and dimmed with the dots out of the focus.
     fn label_alpha(&self, scene: &Scene, i: usize, degree: u32, marked: bool, glow: f32) -> f32 {
-        let grown = GraphLook::radius(1.0, degree);
-        let alpha = ((self.zoom * grown - LABEL_ZOOM + scene.settings.text_fade) / LABEL_FADE).clamp(0.0, 1.0);
+        // (On the map, where the dots are close, the zoom alone counts.)
+        let on_map = scene.map.is_some();
+        let grown = if on_map { 1.0 } else { GraphLook::radius(1.0, degree) };
+        let least = if on_map { LABEL_ZOOM + MAP_LABELS } else { LABEL_ZOOM };
+        let alpha = ((self.zoom * grown - least + scene.settings.text_fade) / LABEL_FADE).clamp(0.0, 1.0);
         if marked {
             1.0
         } else if glow > 0.0 {
@@ -810,7 +1057,8 @@ impl GraphPane {
         let (mut missing, mut tags) = (false, false);
         for n in &self.data.nodes {
             match n.kind {
-                NodeKind::Note if n.group > 0 && n.color.is_none() => {
+                // (On the map the dots have their regions' colours, which are named on it.)
+                NodeKind::Note if n.group > 0 && n.color.is_none() && self.map.is_none() => {
                     if let Some((top, _)) = n.id.split_once('/') {
                         folders.entry(n.group).or_default().insert(top);
                     }
@@ -831,6 +1079,39 @@ impl GraphPane {
             out.push((2, tr("Tags").to_string()));
         }
         out
+    }
+
+    /// Have the question's field take the keyboard (`map.search` without a question).
+    pub(crate) fn focus_question(&mut self) {
+        self.focus_question = true;
+    }
+
+    /// The question asked of the map: answered once typing pauses, or at once with Enter; emptied, it goes.
+    fn question_field(&mut self, ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
+        // Asked elsewhere (the palette, an agent): the field says it.
+        let asked = s.vault_map.question.as_ref().map(|q| q.text.as_str());
+        if let (None, Some(text)) = (self.asking.1, asked)
+            && !ui.memory(|m| m.has_focus(egui::Id::new(QUESTION)))
+        {
+            self.asking.0 = text.to_string();
+        }
+        let edit = crate::mirror::field(egui::TextEdit::singleline(&mut self.asking.0));
+        let field = ui.add(edit.id(egui::Id::new(QUESTION)).hint_text(tr("Ask the map…")));
+        if std::mem::take(&mut self.focus_question) {
+            field.request_focus();
+        }
+        let now = ui.input(|i| i.time);
+        if field.changed() {
+            self.asking.1 = Some(now);
+        }
+        let since = self.asking.1?;
+        let entered = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+        if now - since < ASK_PAUSE && !entered {
+            ui.ctx().request_repaint_after(std::time::Duration::from_secs_f64(ASK_PAUSE));
+            return None;
+        }
+        self.asking.1 = None;
+        Some(GraphAsk::Run("map.search", json!({"query": self.asking.0})))
     }
 
     /// The filters, over the top right corner of the graph: the commands they run.
@@ -864,6 +1145,10 @@ impl GraphPane {
                         ask = Some(GraphAsk::Run("graph.openLocal", json!({})));
                     }
                 });
+                ask = layout_row(ui, s).or(ask.take());
+                if self.map.is_some() {
+                    ask = self.question_field(ui, s).or(ask.take());
+                }
                 let edit =
                     crate::mirror::field(egui::TextEdit::singleline(&mut self.search)).hint_text(tr("Filter by path…"));
                 if ui.add(edit).changed() {
@@ -886,7 +1171,10 @@ impl GraphPane {
                     }
                 }
                 ui.horizontal(|ui| {
-                    if ui.button(tr("Replay")).on_hover_text(tr("Unfold the graph again")).clicked() {
+                    // (The dots of the map don't unfold: they are where they are.)
+                    if self.map.is_none()
+                        && ui.button(tr("Replay")).on_hover_text(tr("Unfold the graph again")).clicked()
+                    {
                         self.replay();
                     }
                     for id in ["graph.timelapse", "graph.zoomOut", "graph.zoomIn", "graph.zoomToFit"] {
@@ -902,7 +1190,9 @@ impl GraphPane {
                     |ui| {
                         ask = groups_section(ui, s).or(ask.take());
                         ask = display_section(ui, look, s).or(ask.take());
-                        ask = forces_section(ui, s).or(ask.take());
+                        if self.map.is_none() {
+                            ask = forces_section(ui, s).or(ask.take());
+                        }
                     },
                 );
                 let (n, l) = (self.data.nodes.len(), self.data.links.len());
@@ -914,7 +1204,7 @@ impl GraphPane {
                 if !legend.is_empty() {
                     ui.separator();
                 }
-                let st = Styles::read(look);
+                let st = Styles::read(look, self.map.is_some());
                 for (style, name) in legend {
                     ui.horizontal(|ui| {
                         let side = hint.font_size;
@@ -930,6 +1220,30 @@ impl GraphPane {
         });
         ask
     }
+}
+
+/// Which dots answer the question asked of the map (none when none was).
+fn answers(data: &GraphData, s: &Session) -> Vec<bool> {
+    let Some(q) = &s.vault_map.question else { return Vec::new() };
+    data.nodes.iter().map(|n| q.near.iter().any(|(path, _)| *path == n.id)).collect()
+}
+
+/// By their links, or by what the notes say: the two ways to lay them out.
+fn layout_row(ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
+    let now = s.options.graph.layout;
+    let refused = vault_map::refused(s);
+    let mut ask = None;
+    ui.horizontal(|ui| {
+        for (label, layout) in [(tr("By links"), GraphLayout::Links), (tr("By subject"), GraphLayout::Subjects)] {
+            let can = refused.is_none() || layout == GraphLayout::Links;
+            let button = ui.add_enabled(can, egui::Button::selectable(now == layout, label));
+            let button = button.on_disabled_hover_text(tr(refused.unwrap_or_default()));
+            if button.clicked() && now != layout {
+                ask = Some(GraphAsk::Run("graph.setLayout", json!({"layout": layout.as_str()})));
+            }
+        }
+    });
+    ask
 }
 
 /// A row with a switch at its end, showing `on`: what a click on it or on its name makes it.
@@ -1041,8 +1355,19 @@ fn forces_section(ui: &mut egui::Ui, s: &Session) -> Option<GraphAsk> {
     ask
 }
 
+/// The commands of the background's menu.
+const BACKGROUND_MENU: [&str; 7] = [
+    "graph.toggleLayout",
+    "map.search",
+    "map.redraw",
+    "graph.timelapse",
+    "graph.zoomIn",
+    "graph.zoomOut",
+    "graph.zoomToFit",
+];
+
 /// Where a label's halo is drawn around it (eight copies, one point away).
-const HALO: [(f32, f32); 8] =
+pub(crate) const HALO: [(f32, f32); 8] =
     [(-1.0, 0.0), (1.0, 0.0), (0.0, -1.0), (0.0, 1.0), (-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)];
 
 /// A small button with a command's icon (its label and shortcut on hover).

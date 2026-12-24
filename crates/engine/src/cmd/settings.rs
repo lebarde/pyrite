@@ -102,6 +102,10 @@ pub fn describe(s: &Session) -> Value {
     .into_iter()
     .map(|(v, l)| (v.to_string(), l.to_string(), json!({"location": v})))
     .collect();
+    let graph_layouts = [("links", "By links"), ("subjects", "By subject")]
+        .into_iter()
+        .map(|(v, l)| (v.to_string(), l.to_string(), json!({"layout": v})))
+        .collect();
     let link_formats = [
         ("shortest", "Shortest path when possible"),
         ("relative", "Relative path from the note"),
@@ -301,6 +305,7 @@ pub fn describe(s: &Session) -> Value {
         ]},
         {"id": "graph", "label": "Graph", "settings": [
             {"id": "localGraphDepth", "label": "Local graph depth", "doc": "How many links away from the open note the graph button reaches", "kind": "number", "value": o.local_graph_depth, "min": 1, "max": crate::graph_view::MAX_DEPTH, "command": "graph.setLocalDepth", "param": "depth"},
+            choice("graphLayout", "Layout", "By their links, or by what they say: a map of the vault's subjects, worked out on this device", o.graph.layout.as_str(), "graph.setLayout", graph_layouts),
         ]},
         {"id": "appearance", "label": "Appearance", "settings": [
             choice("scheme", "Base color scheme", "Light, dark, or as the system is", a.scheme_mode.as_str(), "appearance.setScheme", schemes),

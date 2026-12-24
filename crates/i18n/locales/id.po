@@ -6419,3 +6419,67 @@ msgstr "(bawaan)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Buka sebuah brankas dan setiap catatan menjadi bintang di sini, setiap tautan menjadi garis di antara dua bintang: peta hidup dari yang Anda ketahui, untuk dijelajahi dengan mengikuti benang-benangnya."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Buka peta topik"
+
+msgid "Graph Layout"
+msgstr "Tata letak grafik"
+
+msgid "Toggle Links / Subjects"
+msgstr "Beralih tautan / topik"
+
+msgid "Search on the Map"
+msgstr "Cari di peta"
+
+msgid "Regions of the Map"
+msgstr "Wilayah peta"
+
+msgid "Redraw the Map"
+msgstr "Gambar ulang peta"
+
+msgid "Related Notes"
+msgstr "Catatan terkait"
+
+msgid "Show Related Notes"
+msgstr "Tampilkan catatan terkait"
+
+msgid "Notes Without Vectors"
+msgstr "Catatan tanpa vektor"
+
+msgid "Give Notes Their Vectors"
+msgstr "Berikan vektor pada catatan"
+
+msgid "Map Source"
+msgstr "Sumber peta"
+
+msgid "By links"
+msgstr "Menurut tautan"
+
+msgid "By subject"
+msgstr "Menurut topik"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Menurut tautannya, atau menurut isinya: peta topik brankas, disusun di perangkat ini"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "brankas memiliki terlalu banyak catatan untuk peta di perangkat ini"
+
+msgid "Reading the vault…"
+msgstr "Membaca brankas…"
+
+msgid "Not linked yet"
+msgstr "Belum tertaut"
+
+msgid "Linked"
+msgstr "Tertaut"
+
+msgid "No other note speaks of the same things"
+msgstr "Tidak ada catatan lain yang membahas hal yang sama"
+
+msgid "Drawing the map… {n} %"
+msgstr "Menggambar peta… {n}%"
+
+msgid "Ask the map…"
+msgstr "Tanyakan pada peta…"

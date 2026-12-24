@@ -6434,3 +6434,67 @@ msgstr "(oletus)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Avaa holvi, niin jokaisesta muistiinpanosta tulee täällä tähti ja jokaisesta linkistä viiva kahden välille: elävä kartta siitä, mitä tiedät, kuljettavaksi sen lankoja seuraten."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Avaa aihekartta"
+
+msgid "Graph Layout"
+msgstr "Graafin asettelu"
+
+msgid "Toggle Links / Subjects"
+msgstr "Vaihda linkit / aiheet"
+
+msgid "Search on the Map"
+msgstr "Etsi kartalta"
+
+msgid "Regions of the Map"
+msgstr "Kartan alueet"
+
+msgid "Redraw the Map"
+msgstr "Piirrä kartta uudelleen"
+
+msgid "Related Notes"
+msgstr "Läheiset muistiinpanot"
+
+msgid "Show Related Notes"
+msgstr "Näytä läheiset muistiinpanot"
+
+msgid "Notes Without Vectors"
+msgstr "Muistiinpanot ilman vektoreita"
+
+msgid "Give Notes Their Vectors"
+msgstr "Anna muistiinpanoille niiden vektorit"
+
+msgid "Map Source"
+msgstr "Kartan lähde"
+
+msgid "By links"
+msgstr "Linkkien mukaan"
+
+msgid "By subject"
+msgstr "Aiheen mukaan"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Linkkiensä mukaan tai sen mukaan, mitä ne sanovat: holvin aiheiden kartta, laadittu tällä laitteella"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "holvissa on liikaa muistiinpanoja karttaa varten tällä laitteella"
+
+msgid "Reading the vault…"
+msgstr "Luetaan holvia…"
+
+msgid "Not linked yet"
+msgstr "Ei vielä linkitetty"
+
+msgid "Linked"
+msgstr "Linkitetty"
+
+msgid "No other note speaks of the same things"
+msgstr "Mikään muu muistiinpano ei puhu samoista asioista"
+
+msgid "Drawing the map… {n} %"
+msgstr "Piirretään karttaa… {n} %"
+
+msgid "Ask the map…"
+msgstr "Kysy kartalta…"

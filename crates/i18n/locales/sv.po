@@ -6431,3 +6431,67 @@ msgstr "(standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Öppna ett valv så blir varje anteckning en stjärna här, varje länk en linje mellan två av dem: en levande karta över det du vet, att vandra i genom att följa dess trådar."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Öppna ämneskartan"
+
+msgid "Graph Layout"
+msgstr "Grafens layout"
+
+msgid "Toggle Links / Subjects"
+msgstr "Växla länkar / ämnen"
+
+msgid "Search on the Map"
+msgstr "Sök på kartan"
+
+msgid "Regions of the Map"
+msgstr "Kartans områden"
+
+msgid "Redraw the Map"
+msgstr "Rita om kartan"
+
+msgid "Related Notes"
+msgstr "Besläktade anteckningar"
+
+msgid "Show Related Notes"
+msgstr "Visa besläktade anteckningar"
+
+msgid "Notes Without Vectors"
+msgstr "Anteckningar utan vektorer"
+
+msgid "Give Notes Their Vectors"
+msgstr "Ge anteckningarna deras vektorer"
+
+msgid "Map Source"
+msgstr "Kartans källa"
+
+msgid "By links"
+msgstr "Efter länkar"
+
+msgid "By subject"
+msgstr "Efter ämne"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Efter sina länkar, eller efter vad de säger: en karta över valvets ämnen, framtagen på den här enheten"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "valvet har för många anteckningar för en karta på den här enheten"
+
+msgid "Reading the vault…"
+msgstr "Läser valvet…"
+
+msgid "Not linked yet"
+msgstr "Ännu inte länkade"
+
+msgid "Linked"
+msgstr "Länkade"
+
+msgid "No other note speaks of the same things"
+msgstr "Ingen annan anteckning handlar om samma saker"
+
+msgid "Drawing the map… {n} %"
+msgstr "Ritar kartan… {n} %"
+
+msgid "Ask the map…"
+msgstr "Fråga kartan…"

@@ -1,6 +1,6 @@
 # Pyrite roadmap
 
-> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-18 · **Change:** minor (version 0.8.3, beta) · **Target:** Obsidian 1.15.1
+> **Last reviewed:** 2026-11-09 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects) · **Target:** Obsidian 1.15.1
 
 **Stage: beta** (version 0.8.3 on 2026-12-18, fixes for Android after 0.8.2 on 2026-12-17, 0.8.1 and 0.8.0 on 2026-12-16, the owner's calls, by platform: beta on Linux and Android; Windows and macOS beta, built and tested by the CI but not yet tried by hand; iOS and iPadOS a preview, checked in the simulator, an unsigned `.ipa` to install yourself. Before: alpha, 0.7.6 on 2026-12-15, 0.7.5 and 0.7.4 the same day; 0.7.3 on 2026-12-14, 0.7.2 on 2026-12-12, 0.7.1 the same day; 0.7.0 on 2026-12-11; 0.6.0 validated on 2026-11-12; 0.5.0 reached on 2026-11-04).
 
@@ -51,6 +51,7 @@ Done: the skeleton and vault model (M0, M1), Markdown editing and rendering (M2)
 | R | Refactoring ([refactoring.md](docs/refactoring.md), #23): long functions, crate boundaries, explanations | R1–R6, R8 and R9 done, R7 under way | ~12 h |
 | P | The widened catalog (#25–#31, [inventory](docs/obsidian-inventory.md)) | under way (#26, #27 but for Vim and the rest of the URI scheme; #28 and #29 done; #31 but for playing sounds and videos and selecting a PDF's text) | ~150 h |
 | B | Bases (#24) | done on 2026-11-10 (the map view waits: map tiles need the network, the owner's call) | — |
+| C | The map of subjects ([semantic-map.md](docs/semantic-map.md)), scheduled by the owner on 2026-12-24 | the map without a model done on 2026-12-24; a model's vectors wait for the owner's choice of their source | — |
 | X | Extensions and the Obsidian plugin bridge ([extensions.md](docs/extensions.md), #14) | designed | ~465 h |
 
 ## Numbers (2026-11-10)
@@ -77,3 +78,4 @@ Measured by a tool that can be re-run. Never present an estimate as a measuremen
 | [`docs/code`](docs/code/Start%20here.md), [`architecture.md`](docs/architecture.md) | how the code is built |
 | [`docs/refactoring.md`](docs/refactoring.md), [`performance.md`](docs/performance.md) | the code's health |
 | [`docs/theming.md`](docs/theming.md), [`mcp.md`](docs/mcp.md), [`control-protocol.md`](docs/control-protocol.md), [`extensions.md`](docs/extensions.md), [`harness/`](docs/harness/README.md) | references and designs |
+| [`docs/semantic-map.md`](docs/semantic-map.md) | the map of subjects: how it is made, how good it is, what the owner has to choose |

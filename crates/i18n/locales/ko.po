@@ -6406,3 +6406,67 @@ msgstr "(기본)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "보관함을 열면 모든 노트가 여기서 별이 되고, 모든 링크가 두 별을 잇는 선이 됩니다. 실을 따라 거닐 수 있는, 당신이 아는 것의 살아 있는 지도입니다."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "주제 지도 열기"
+
+msgid "Graph Layout"
+msgstr "그래프 배치"
+
+msgid "Toggle Links / Subjects"
+msgstr "링크 / 주제 전환"
+
+msgid "Search on the Map"
+msgstr "지도에서 검색"
+
+msgid "Regions of the Map"
+msgstr "지도의 영역"
+
+msgid "Redraw the Map"
+msgstr "지도 다시 그리기"
+
+msgid "Related Notes"
+msgstr "관련 노트"
+
+msgid "Show Related Notes"
+msgstr "관련 노트 표시"
+
+msgid "Notes Without Vectors"
+msgstr "벡터가 없는 노트"
+
+msgid "Give Notes Their Vectors"
+msgstr "노트에 벡터 부여"
+
+msgid "Map Source"
+msgstr "지도의 출처"
+
+msgid "By links"
+msgstr "링크별"
+
+msgid "By subject"
+msgstr "주제별"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "링크에 따라, 또는 내용에 따라: 이 기기에서 만드는 보관함 주제 지도"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "이 기기에서 지도를 그리기에는 보관함의 노트가 너무 많습니다"
+
+msgid "Reading the vault…"
+msgstr "보관함을 읽는 중…"
+
+msgid "Not linked yet"
+msgstr "아직 연결되지 않음"
+
+msgid "Linked"
+msgstr "연결됨"
+
+msgid "No other note speaks of the same things"
+msgstr "같은 내용을 다루는 다른 노트가 없습니다"
+
+msgid "Drawing the map… {n} %"
+msgstr "지도를 그리는 중… {n}%"
+
+msgid "Ask the map…"
+msgstr "지도에 물어보세요…"

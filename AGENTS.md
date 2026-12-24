@@ -72,6 +72,7 @@ Pyrite is meant to reach many people and to last (owner's rule, 2026-11-04). Its
 | L0 | `geom`, `i18n` | units, measurements, pure helpers; the user's language (catalogs, lookups) |
 | L1 | `model` | document (blocks = Markdown source lines), positions, vault paths, edit primitives, line classification |
 | L2 | `formats`, `style`, `math`, `mermaid` | Markdown (CommonMark/GFM), wikilinks `[[...]]`, YAML frontmatter; CSS themes on a style tree; a small TeX; Mermaid's diagrams without a browser (both re-exported by `render`) |
+| L2 | `atlas` | the map of subjects: texts laid out by what they say, in named regions with coasts ([`docs/semantic-map.md`](docs/semantic-map.md)); no file, no window, no network; the same bits everywhere |
 | L2 | `terminal` | a terminal: the program it runs in a pseudo-terminal, xterm's emulation (over `alacritty_terminal`), its screen read out for a window; not built for the web (`NATIVE_ONLY`) |
 | L3 | `render` | Markdown lines to styled runs (inline syntax, Live Preview); later export back ends |
 | L4 | `engine` | Session, vault index (link graph), undo, **command registry**, appearance, catalog, safe I/O |

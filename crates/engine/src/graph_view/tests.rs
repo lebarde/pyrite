@@ -140,7 +140,7 @@ fn the_svg_draws_every_dot_and_line() {
     let mut l = Layout::new(d.nodes.len());
     l.settle(&d, 400);
     let appearance = crate::appearance::Appearance::default();
-    let svg = svg(&d, &l, &graph_look(appearance.theme()), Some("Home.md"), 800.0);
+    let svg = svg(&d, &l, &graph_look(appearance.theme(), false), Some("Home.md"), 800.0);
     assert!(svg.starts_with("<svg"));
     assert_eq!(svg.matches("<circle").count(), d.nodes.len());
     assert_eq!(svg.matches("<line").count(), d.links.len());

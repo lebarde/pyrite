@@ -142,6 +142,57 @@ pub fn vault(count: usize, lines: usize, links: usize, seed: u64) -> Vec<(String
     (0..count).map(|i| (note_path(i, count), note(i, count, lines, links, &mut rng))).collect()
 }
 
+/// Subjects of [`told_vault`], and words each has of its own, and words all share.
+const SUBJECTS: usize = 40;
+const OWN_WORDS: usize = 400;
+const SHARED_WORDS: usize = 5000;
+
+/// The `k`th word of a language that doesn't exist: pronounceable, and never another's.
+fn invented(k: usize) -> String {
+    const HEADS: [&str; 12] = ["b", "d", "f", "g", "l", "m", "n", "p", "r", "s", "t", "v"];
+    const TAILS: [&str; 5] = ["a", "e", "i", "o", "u"];
+    let mut left = k + 60;
+    let mut out = String::new();
+    while left > 0 {
+        out.push_str(HEADS.get(left % 12).copied().unwrap_or("k"));
+        left /= 12;
+        out.push_str(TAILS.get(left % 5).copied().unwrap_or("a"));
+        left /= 5;
+    }
+    out
+}
+
+/// A number under `n`, small ones the more often, as words come in a language (Zipf's law).
+fn often_small(n: usize, rng: &mut Rng) -> usize {
+    let at = rng.below(1_000_000) as f64 / 1e6;
+    ((n as f64).powf(at) - 1.0) as usize
+}
+
+/// A vault for the map: `count` notes of 60 to 300 words, each on one of forty subjects of unlike sizes,
+/// a third of its words that subject's own, the others everybody's; two links to notes around it, one of ten
+/// anywhere. ([`vault`]'s twenty-four words would make one subject of all.)
+pub fn told_vault(count: usize, seed: u64) -> Vec<(String, String)> {
+    let mut rng = Rng::new(seed);
+    let mut out = Vec::with_capacity(count);
+    for i in 0..count {
+        let subject = often_small(SUBJECTS, &mut rng);
+        let mut text = String::new();
+        for k in 0..60 + rng.below(240) {
+            let word = if rng.below(3) == 0 {
+                SHARED_WORDS + subject * OWN_WORDS + often_small(OWN_WORDS, &mut rng)
+            } else {
+                often_small(SHARED_WORDS, &mut rng)
+            };
+            text.push_str(&invented(word));
+            text.push(if k % 14 == 13 { '\n' } else { ' ' });
+        }
+        let near = if rng.below(10) == 0 { rng.below(count) } else { (i + 1 + rng.below(20)) % count };
+        let _ = writeln!(text, "\n[[{}]] [[{}]]", note_name(near), note_name((i + 7) % count));
+        out.push((note_path(i, count), text));
+    }
+    out
+}
+
 /// One huge note of about `lines` lines, mixing every kind of line (its links name notes of a
 /// vault of `count` notes).
 pub fn huge_note(lines: usize, count: usize, seed: u64) -> String {
@@ -251,6 +302,28 @@ pub mod bench {
     /// The big vault, read only.
     pub fn big_vault() -> Result<PathBuf, CmdError> {
         big_vault_named("")
+    }
+
+    /// A vault of `count` notes on known subjects ([`super::told_vault`]), its folder.
+    pub fn told_vault(count: usize) -> Result<PathBuf, CmdError> {
+        fixture(&format!("told-{count}"), |dir| {
+            for (path, text) in super::told_vault(count, 5) {
+                io::write_text(&FileAccess::Unrestricted, &dir.join(path), &text)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// The most memory this process has held since [`forget_peak`], in megabytes (Linux; elsewhere 0).
+    pub fn peak_mb() -> f64 {
+        let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
+        let line = status.lines().find_map(|l| l.strip_prefix("VmHWM:"));
+        line.and_then(|l| l.trim().trim_end_matches(" kB").parse::<f64>().ok()).map_or(0.0, |kb| kb / 1024.0)
+    }
+
+    /// Count the peak from now on.
+    pub fn forget_peak() {
+        let _ = std::fs::write("/proc/self/clear_refs", "5");
     }
 
     /// A note of about `lines` lines (`Huge.md`), its file.

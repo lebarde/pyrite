@@ -6436,3 +6436,67 @@ msgstr "(default)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Magbukas ng vault at bawat tala ay magiging bituin dito, bawat link ay linya sa pagitan ng dalawa: isang buhay na mapa ng iyong nalalaman, na malilibot sa pagsunod sa mga hibla nito."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Buksan ang mapa ng mga paksa"
+
+msgid "Graph Layout"
+msgstr "Ayos ng graph"
+
+msgid "Toggle Links / Subjects"
+msgstr "Magpalit: mga link / paksa"
+
+msgid "Search on the Map"
+msgstr "Maghanap sa mapa"
+
+msgid "Regions of the Map"
+msgstr "Mga rehiyon ng mapa"
+
+msgid "Redraw the Map"
+msgstr "Iguhit muli ang mapa"
+
+msgid "Related Notes"
+msgstr "Mga kaugnay na tala"
+
+msgid "Show Related Notes"
+msgstr "Ipakita ang mga kaugnay na tala"
+
+msgid "Notes Without Vectors"
+msgstr "Mga talang walang vector"
+
+msgid "Give Notes Their Vectors"
+msgstr "Ibigay sa mga tala ang kanilang vector"
+
+msgid "Map Source"
+msgstr "Pinagmulan ng mapa"
+
+msgid "By links"
+msgstr "Ayon sa mga link"
+
+msgid "By subject"
+msgstr "Ayon sa paksa"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Ayon sa kanilang mga link, o ayon sa sinasabi nila: isang mapa ng mga paksa ng vault, ginawa sa device na ito"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "masyadong maraming tala ang vault para sa mapa sa device na ito"
+
+msgid "Reading the vault…"
+msgstr "Binabasa ang vault…"
+
+msgid "Not linked yet"
+msgstr "Hindi pa naka-link"
+
+msgid "Linked"
+msgstr "Naka-link"
+
+msgid "No other note speaks of the same things"
+msgstr "Walang ibang talang tungkol sa parehong mga bagay"
+
+msgid "Drawing the map… {n} %"
+msgstr "Iginuguhit ang mapa… {n}%"
+
+msgid "Ask the map…"
+msgstr "Tanungin ang mapa…"

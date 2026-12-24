@@ -6432,3 +6432,67 @@ msgstr "(стандардно)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Отворете трезор и секоја белешка тука станува ѕвезда, секоја врска линија меѓу две: жива карта на она што го знаете, низ која се шета следејќи ги нејзините нишки."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Отвори карта на темите"
+
+msgid "Graph Layout"
+msgstr "Распоред на графот"
+
+msgid "Toggle Links / Subjects"
+msgstr "Префрли врски / теми"
+
+msgid "Search on the Map"
+msgstr "Барај на картата"
+
+msgid "Regions of the Map"
+msgstr "Области на картата"
+
+msgid "Redraw the Map"
+msgstr "Нацртај ја картата одново"
+
+msgid "Related Notes"
+msgstr "Блиски белешки"
+
+msgid "Show Related Notes"
+msgstr "Прикажи ги блиските белешки"
+
+msgid "Notes Without Vectors"
+msgstr "Белешки без вектори"
+
+msgid "Give Notes Their Vectors"
+msgstr "Дај им на белешките нивни вектори"
+
+msgid "Map Source"
+msgstr "Извор на картата"
+
+msgid "By links"
+msgstr "По врски"
+
+msgid "By subject"
+msgstr "По теми"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Според нивните врски или според тоа што го кажуваат: карта на темите од трезорот, изработена на овој уред"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "трезорот има премногу белешки за карта на овој уред"
+
+msgid "Reading the vault…"
+msgstr "Се чита трезорот…"
+
+msgid "Not linked yet"
+msgstr "Сѐ уште неповрзани"
+
+msgid "Linked"
+msgstr "Поврзани"
+
+msgid "No other note speaks of the same things"
+msgstr "Ниедна друга белешка не зборува за истите нешта"
+
+msgid "Drawing the map… {n} %"
+msgstr "Се црта картата… {n}%"
+
+msgid "Ask the map…"
+msgstr "Прашајте ја картата…"

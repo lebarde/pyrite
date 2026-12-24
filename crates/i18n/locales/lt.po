@@ -6441,3 +6441,67 @@ msgstr "(numatytoji)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Atverkite saugyklą, ir kiekvienas užrašas čia taps žvaigžde, kiekviena nuoroda – linija tarp dviejų: gyvas to, ką žinote, žemėlapis, po kurį galima klajoti sekant jo gijomis."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Atverti temų žemėlapį"
+
+msgid "Graph Layout"
+msgstr "Grafo išdėstymas"
+
+msgid "Toggle Links / Subjects"
+msgstr "Perjungti nuorodas / temas"
+
+msgid "Search on the Map"
+msgstr "Ieškoti žemėlapyje"
+
+msgid "Regions of the Map"
+msgstr "Žemėlapio sritys"
+
+msgid "Redraw the Map"
+msgstr "Perpiešti žemėlapį"
+
+msgid "Related Notes"
+msgstr "Artimos pastabos"
+
+msgid "Show Related Notes"
+msgstr "Rodyti artimas pastabas"
+
+msgid "Notes Without Vectors"
+msgstr "Pastabos be vektorių"
+
+msgid "Give Notes Their Vectors"
+msgstr "Suteikti pastaboms jų vektorius"
+
+msgid "Map Source"
+msgstr "Žemėlapio šaltinis"
+
+msgid "By links"
+msgstr "Pagal nuorodas"
+
+msgid "By subject"
+msgstr "Pagal temas"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Pagal jų nuorodas arba pagal tai, ką jos sako: saugyklos temų žemėlapis, sudarytas šiame įrenginyje"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "saugykloje per daug pastabų žemėlapiui šiame įrenginyje"
+
+msgid "Reading the vault…"
+msgstr "Skaitoma saugykla…"
+
+msgid "Not linked yet"
+msgstr "Dar nesusietos"
+
+msgid "Linked"
+msgstr "Susietos"
+
+msgid "No other note speaks of the same things"
+msgstr "Jokia kita pastaba nekalba apie tą patį"
+
+msgid "Drawing the map… {n} %"
+msgstr "Piešiamas žemėlapis… {n} %"
+
+msgid "Ask the map…"
+msgstr "Klauskite žemėlapio…"

@@ -41,6 +41,7 @@ pub mod layout;
 pub mod layouts;
 pub mod lines;
 pub mod links;
+pub mod map;
 pub mod marks;
 pub mod media;
 pub mod mentions;
@@ -103,6 +104,7 @@ pub fn registry() -> Registry {
     v.extend(media::specs());
     v.extend(pictures::specs());
     v.extend(graph_settings::specs());
+    v.extend(map::specs());
     v.extend(spell::specs());
     v.extend(cursors::specs());
     v.extend(preview::specs());

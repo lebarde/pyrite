@@ -34,6 +34,8 @@ pub const TABLE: &[(&str, Class)] = &[
     // a small TeX, and Mermaid's diagrams: subjects of their own, re-exported by `render`
     ("math", Class::Layer(2)),
     ("mermaid", Class::Layer(2)),
+    // texts laid out on a map by what they say: numbers in, places and names out, no file, no window
+    ("atlas", Class::Layer(2)),
     ("style", Class::Layer(2)),
     // a terminal and the program it runs (a pseudo-terminal): a subject of its own, which needs
     // none of ours; below the engine, which keeps a terminal in a tab (NATIVE_ONLY: no web)

@@ -6454,3 +6454,67 @@ msgstr "(default)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Iftaħ kaxxaforti u kull nota ssir stilla hawn, kull ħolqa linja bejn tnejn minnhom: mappa ħajja ta’ dak li taf, biex timxi fiha billi ssegwi l-ħjut tagħha."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Iftaħ il-mappa tas-suġġetti"
+
+msgid "Graph Layout"
+msgstr "Tqassim tal-graff"
+
+msgid "Toggle Links / Subjects"
+msgstr "Aqleb links / suġġetti"
+
+msgid "Search on the Map"
+msgstr "Fittex fuq il-mappa"
+
+msgid "Regions of the Map"
+msgstr "Reġjuni tal-mappa"
+
+msgid "Redraw the Map"
+msgstr "Erġa’ pinġi l-mappa"
+
+msgid "Related Notes"
+msgstr "Noti relatati"
+
+msgid "Show Related Notes"
+msgstr "Uri n-noti relatati"
+
+msgid "Notes Without Vectors"
+msgstr "Noti mingħajr vetturi"
+
+msgid "Give Notes Their Vectors"
+msgstr "Agħti lin-noti l-vetturi tagħhom"
+
+msgid "Map Source"
+msgstr "Sors tal-mappa"
+
+msgid "By links"
+msgstr "Skont il-links"
+
+msgid "By subject"
+msgstr "Skont is-suġġett"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Skont il-links tagħhom, jew skont dak li jgħidu: mappa tas-suġġetti tal-kaxxaforti, maħduma fuq dan l-apparat"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "il-kaxxaforti għandha wisq noti għal mappa fuq dan l-apparat"
+
+msgid "Reading the vault…"
+msgstr "Qed tinqara l-kaxxaforti…"
+
+msgid "Not linked yet"
+msgstr "Għadhom mhux marbuta"
+
+msgid "Linked"
+msgstr "Marbuta"
+
+msgid "No other note speaks of the same things"
+msgstr "L-ebda nota oħra ma titkellem fuq l-istess affarijiet"
+
+msgid "Drawing the map… {n} %"
+msgstr "Qed titpinġa l-mappa… {n}%"
+
+msgid "Ask the map…"
+msgstr "Staqsi lill-mappa…"

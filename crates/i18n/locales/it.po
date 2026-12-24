@@ -6531,3 +6531,67 @@ msgstr "(predefinito)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Apri una cassaforte e ogni nota diventa qui una stella, ogni collegamento una linea tra due di esse: una mappa viva di ciò che sai, da percorrere seguendone i fili."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Apri la mappa degli argomenti"
+
+msgid "Graph Layout"
+msgstr "Disposizione del grafo"
+
+msgid "Toggle Links / Subjects"
+msgstr "Alterna collegamenti / argomenti"
+
+msgid "Search on the Map"
+msgstr "Cerca sulla mappa"
+
+msgid "Regions of the Map"
+msgstr "Regioni della mappa"
+
+msgid "Redraw the Map"
+msgstr "Ridisegna la mappa"
+
+msgid "Related Notes"
+msgstr "Note affini"
+
+msgid "Show Related Notes"
+msgstr "Mostra le note affini"
+
+msgid "Notes Without Vectors"
+msgstr "Note senza vettori"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dai alle note i loro vettori"
+
+msgid "Map Source"
+msgstr "Fonte della mappa"
+
+msgid "By links"
+msgstr "Per collegamenti"
+
+msgid "By subject"
+msgstr "Per argomenti"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Secondo i loro collegamenti, o secondo ciò che dicono: una mappa degli argomenti della cassaforte, elaborata su questo dispositivo"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "la cassaforte ha troppe note per una mappa su questo dispositivo"
+
+msgid "Reading the vault…"
+msgstr "Lettura della cassaforte…"
+
+msgid "Not linked yet"
+msgstr "Non ancora collegate"
+
+msgid "Linked"
+msgstr "Collegate"
+
+msgid "No other note speaks of the same things"
+msgstr "Nessun’altra nota parla delle stesse cose"
+
+msgid "Drawing the map… {n} %"
+msgstr "Disegno della mappa… {n}%"
+
+msgid "Ask the map…"
+msgstr "Chiedi alla mappa…"

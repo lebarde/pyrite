@@ -6439,3 +6439,67 @@ msgstr "(типово)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Відкрийте сховище, і кожна нотатка стане тут зіркою, а кожне посилання — лінією між двома з них: жива карта того, що ви знаєте, якою можна блукати, йдучи за її нитками."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Відкрити карту тем"
+
+msgid "Graph Layout"
+msgstr "Розташування графа"
+
+msgid "Toggle Links / Subjects"
+msgstr "Перемкнути посилання / теми"
+
+msgid "Search on the Map"
+msgstr "Шукати на карті"
+
+msgid "Regions of the Map"
+msgstr "Області карти"
+
+msgid "Redraw the Map"
+msgstr "Перемалювати карту"
+
+msgid "Related Notes"
+msgstr "Близькі нотатки"
+
+msgid "Show Related Notes"
+msgstr "Показати близькі нотатки"
+
+msgid "Notes Without Vectors"
+msgstr "Нотатки без векторів"
+
+msgid "Give Notes Their Vectors"
+msgstr "Дати нотаткам їхні вектори"
+
+msgid "Map Source"
+msgstr "Джерело карти"
+
+msgid "By links"
+msgstr "За посиланнями"
+
+msgid "By subject"
+msgstr "За темами"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "За їхніми посиланнями або за тим, про що вони: карта тем сховища, складена на цьому пристрої"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "у сховищі забагато нотаток для карти на цьому пристрої"
+
+msgid "Reading the vault…"
+msgstr "Читання сховища…"
+
+msgid "Not linked yet"
+msgstr "Ще не пов’язані"
+
+msgid "Linked"
+msgstr "Пов’язані"
+
+msgid "No other note speaks of the same things"
+msgstr "Жодна інша нотатка не говорить про те саме"
+
+msgid "Drawing the map… {n} %"
+msgstr "Малюється карта… {n} %"
+
+msgid "Ask the map…"
+msgstr "Запитайте в карти…"

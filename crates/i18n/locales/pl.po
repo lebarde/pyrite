@@ -6439,3 +6439,67 @@ msgstr "(domyślne)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Otwórz sejf, a każda notatka stanie się tu gwiazdą, każdy link linią między dwiema z nich: żywa mapa tego, co wiesz, po której można wędrować, idąc za jej nićmi."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Otwórz mapę tematów"
+
+msgid "Graph Layout"
+msgstr "Układ grafu"
+
+msgid "Toggle Links / Subjects"
+msgstr "Przełącz linki / tematy"
+
+msgid "Search on the Map"
+msgstr "Szukaj na mapie"
+
+msgid "Regions of the Map"
+msgstr "Regiony mapy"
+
+msgid "Redraw the Map"
+msgstr "Narysuj mapę od nowa"
+
+msgid "Related Notes"
+msgstr "Pokrewne notatki"
+
+msgid "Show Related Notes"
+msgstr "Pokaż pokrewne notatki"
+
+msgid "Notes Without Vectors"
+msgstr "Notatki bez wektorów"
+
+msgid "Give Notes Their Vectors"
+msgstr "Nadaj notatkom ich wektory"
+
+msgid "Map Source"
+msgstr "Źródło mapy"
+
+msgid "By links"
+msgstr "Według linków"
+
+msgid "By subject"
+msgstr "Według tematów"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Według ich linków albo według tego, co mówią: mapa tematów sejfu, opracowana na tym urządzeniu"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "sejf ma zbyt wiele notatek na mapę na tym urządzeniu"
+
+msgid "Reading the vault…"
+msgstr "Czytanie sejfu…"
+
+msgid "Not linked yet"
+msgstr "Jeszcze niepowiązane"
+
+msgid "Linked"
+msgstr "Powiązane"
+
+msgid "No other note speaks of the same things"
+msgstr "Żadna inna notatka nie mówi o tym samym"
+
+msgid "Drawing the map… {n} %"
+msgstr "Rysowanie mapy… {n}%"
+
+msgid "Ask the map…"
+msgstr "Zapytaj mapę…"

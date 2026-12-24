@@ -6427,3 +6427,67 @@ msgstr "(standart)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Bir anbar açın: hər qeyd burada bir ulduza, hər keçid iki ulduz arasında bir xəttə çevrilir. Bildiklərinizin canlı xəritəsi, saplarını izləyərək gəzmək üçün."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Mövzu xəritəsini aç"
+
+msgid "Graph Layout"
+msgstr "Qrafın düzülüşü"
+
+msgid "Toggle Links / Subjects"
+msgstr "Keçidlər / mövzular arasında keç"
+
+msgid "Search on the Map"
+msgstr "Xəritədə axtar"
+
+msgid "Regions of the Map"
+msgstr "Xəritənin bölgələri"
+
+msgid "Redraw the Map"
+msgstr "Xəritəni yenidən çək"
+
+msgid "Related Notes"
+msgstr "Yaxın qeydlər"
+
+msgid "Show Related Notes"
+msgstr "Yaxın qeydləri göstər"
+
+msgid "Notes Without Vectors"
+msgstr "Vektorsuz qeydlər"
+
+msgid "Give Notes Their Vectors"
+msgstr "Qeydlərə vektorlarını ver"
+
+msgid "Map Source"
+msgstr "Xəritənin mənbəyi"
+
+msgid "By links"
+msgstr "Keçidlərə görə"
+
+msgid "By subject"
+msgstr "Mövzuya görə"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Keçidlərinə görə və ya dediklərinə görə: anbarın mövzularının bu cihazda hazırlanan xəritəsi"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "anbarda bu cihazda xəritə üçün həddən çox qeyd var"
+
+msgid "Reading the vault…"
+msgstr "Anbar oxunur…"
+
+msgid "Not linked yet"
+msgstr "Hələ bağlanmayıb"
+
+msgid "Linked"
+msgstr "Bağlanıb"
+
+msgid "No other note speaks of the same things"
+msgstr "Başqa heç bir qeyd eyni şeylərdən danışmır"
+
+msgid "Drawing the map… {n} %"
+msgstr "Xəritə çəkilir… {n}%"
+
+msgid "Ask the map…"
+msgstr "Xəritədən soruşun…"

@@ -968,6 +968,7 @@ fn vault_open(s: &mut Session, v: OpenVault) -> CmdResult {
     }
     if s.vault_root.as_ref() != Some(&resolved) {
         s.explorer = crate::cmd::explorer::Explorer::default();
+        crate::vault_map::forget(s);
     }
     s.vault_root = Some(resolved.clone());
     let temporary = v.temporary == Some(true);

@@ -82,7 +82,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("graph.resetSettings", "Reset Graph Settings", place, reset)
-            .note("forces and display; the colour groups stay")
+            .note("forces and display; the colour groups and the layout stay")
             .when(need_vault)
             .keeps_document(),
         CommandSpec::new("graph.addGroup", "New Colour Group", place, add_group)
@@ -104,7 +104,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
 }
 
 /// Save the vault's options if asked; the answer: the settings now.
-fn answer(s: &Session, save: bool) -> CmdResult {
+pub(crate) fn answer(s: &Session, save: bool) -> CmdResult {
     let report = if save { s.options.save(&s.access, s.settings_dir().as_deref()) } else { Value::Null };
     let graph = serde_json::to_value(&s.options.graph).map_err(|e| CmdError::Failed(e.to_string()))?;
     Ok(json!({"graph": graph, "settings": report}))
@@ -140,8 +140,9 @@ fn set_display(s: &mut Session, v: Display) -> CmdResult {
 }
 
 fn reset(s: &mut Session, _: NoParams) -> CmdResult {
-    let groups = std::mem::take(&mut s.options.graph.groups);
-    s.options.graph = GraphSettings { groups, ..GraphSettings::default() };
+    let kept = std::mem::take(&mut s.options.graph);
+    let GraphSettings { groups, layout, vectors, .. } = kept;
+    s.options.graph = GraphSettings { groups, layout, vectors, ..GraphSettings::default() };
     answer(s, true)
 }
 

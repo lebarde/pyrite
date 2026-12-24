@@ -489,6 +489,7 @@ pub const ICONS: &[(&str, &str)] = &[
          M16 3.5v.5 M19 5.5v.5 M20.5 8.5v.5",
     ),
     // A folded map: a base's map view.
+    ("related", "M3 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0 M9 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"),
     ("map", "M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15 M15 6v15"),
     ("globe", "M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0 M3 12h18 M12 3C9 6 9 18 12 21 M12 3C15 6 15 18 12 21"),
     ("terminal", "M4 17l6-5-6-5 M12 19h8"),
@@ -864,6 +865,12 @@ pub fn for_command(id: &str) -> &'static str {
         "format.unfoldAll" => "unfold-all",
         "graph.open" | "graph.openLocal" => "graph",
         "graph.openGlobal" => "globe",
+        "graph.openMap" | "graph.setLayout" | "graph.toggleLayout" | "map.regions" | "map.redraw" | "map.setSource" => {
+            "map"
+        }
+        "map.search" => "search",
+        "map.missingVectors" | "map.giveVectors" => "braces",
+        "link.related" | "workspace.showRelated" => "related",
         "graph.close" => "x",
         "graph.zoomIn" => "zoom-in",
         "graph.zoomOut" => "zoom-out",

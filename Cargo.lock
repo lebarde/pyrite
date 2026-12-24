@@ -3389,6 +3389,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "pyrite-atlas"
+version = "0.8.3"
+dependencies = [
+ "libm",
+ "proptest",
+ "pyrite-geom",
+ "unicode-normalization",
+]
+
+[[package]]
 name = "pyrite-build"
 version = "0.8.3"
 
@@ -3412,6 +3422,7 @@ dependencies = [
  "image",
  "js-sys",
  "miniz_oxide 0.8.9",
+ "pyrite-atlas",
  "pyrite-formats",
  "pyrite-geom",
  "pyrite-i18n",

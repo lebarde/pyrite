@@ -11,7 +11,9 @@
 use egui::{Event, Modifiers, MouseWheelUnit, Pos2, RawInput, Rect, TouchPhase, pos2, vec2};
 use pyrite_engine::Session;
 use pyrite_engine::model::Document;
-use pyrite_engine::synthetic::bench::{Samples, big_vault, canvas_vault, huge_note_file, notes, sized, spoil};
+use pyrite_engine::synthetic::bench::{
+    Samples, big_vault, canvas_vault, huge_note_file, notes, sized, spoil, told_vault,
+};
 use pyrite_engine::synthetic::note_path;
 use serde_json::{Value, json};
 
@@ -221,6 +223,28 @@ fn bench_frames_vault() {
     w.frames(8, |i| typed(if i % 2 == 0 { "n" } else { "1" }))
         .report(&format!("quick switcher: keystroke frame ({n} notes)"), FRAME * 2.0);
     w.frames(20, |_| Vec::new()).report(&format!("quick switcher: idle frame ({n} notes)"), FRAME);
+}
+
+/// The graph on the map of 20,000 notes: at rest, all in view, zoomed in among the notes, and with a question.
+#[test]
+#[ignore]
+fn bench_frames_map() {
+    let count = sized(20_000);
+    let mut s = session();
+    s.run("vault.open", &json!({"path": told_vault(count).unwrap()})).unwrap();
+    // Drawn before: these are the window's frames.
+    s.run("map.search", &json!({"query": "nothing"})).unwrap();
+    s.run("graph.openMap", &json!({})).unwrap();
+    let mut w = Window::new(s);
+    w.frames(3, |_| Vec::new()).report(&format!("map: first 3 frames ({count} notes)"), 3.0 * 200.0);
+    w.frames(70, |_| Vec::new());
+    w.frames(30, |_| Vec::new()).report(&format!("map: frame at rest, all in view ({count} notes)"), FRAME);
+    w.frames(20, |_| wheel(60.0)).report(&format!("map: frame zooming in ({count} notes)"), FRAME);
+    w.frames(20, |_| wheel(120.0)).report(&format!("map: frame among the notes ({count} notes)"), FRAME);
+    w.frames(40, |_| wheel(-120.0)).report(&format!("map: frame zooming out ({count} notes)"), FRAME);
+    w.app.run("graph.toggleLayout", json!({}));
+    w.app.run("graph.toggleLayout", json!({}));
+    w.frames(20, |_| Vec::new()).report(&format!("map: dots gliding to it ({count} notes)"), FRAME);
 }
 
 #[test]

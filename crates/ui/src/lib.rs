@@ -44,10 +44,12 @@ pub mod graph;
 pub mod icons;
 mod in_view;
 mod kinetic;
+mod lands;
 mod lightbox;
 mod lines;
 pub mod look;
 pub mod map;
+mod map_work;
 pub mod media;
 pub mod menu;
 pub mod mermaid;
@@ -59,6 +61,7 @@ pub mod params;
 pub mod props;
 pub mod query_block;
 pub mod record;
+mod related;
 mod remote;
 mod rows;
 pub mod settings;
@@ -157,6 +160,12 @@ pub struct App {
     /// The page preview of a link.
     preview: preview::Preview,
     outgoing: shell::Outgoing,
+    /// The notes that speak of the same things as the open one.
+    related: related::Related,
+    /// The vault's map being drawn on a thread of its own.
+    drawing: Option<map_work::Drawing>,
+    /// The links' version for which drawing it failed: not tried again until they change.
+    map_given_up: Option<u64>,
     properties: panels::PropertiesPane,
     /// The graph view's picture and simulation (shown while `Session::graph_view` is set).
     pub graph: graph::GraphPane,
@@ -376,6 +385,9 @@ impl App {
     #[allow(clippy::too_many_lines, reason = "the first value of each field")]
     pub fn new(session: Session) -> Self {
         let look = Look::new(std::sync::Arc::clone(session.appearance.theme()));
+        let mut session = session;
+        // Its thread is the person's: a map takes seconds (on the web there is no other).
+        session.vault_map.background = !cfg!(target_arch = "wasm32");
         let mut app = App {
             session,
             look,
@@ -393,6 +405,9 @@ impl App {
             export_pdf: None,
             export_choices: Default::default(),
             outgoing: shell::Outgoing::default(),
+            related: related::Related::default(),
+            drawing: None,
+            map_given_up: None,
             properties: panels::PropertiesPane::default(),
             graph: graph::GraphPane::default(),
             board: canvas::CanvasPane::default(),
@@ -825,6 +840,11 @@ impl App {
             Shows::History => self.history = Some(History::new(answer)),
             Shows::VaultPicker => self.browse(params.get("path").and_then(Value::as_str).map(String::from)),
             Shows::SearchField => self.search.focus(),
+            Shows::MapField if params.get("query").is_none() => {
+                self.run("graph.openMap", json!({}));
+                self.graph.focus_question();
+            }
+            Shows::MapField => {}
             Shows::ChatField => self.chat_opened(),
             Shows::Clipboard => {
                 if let Some(text) = answer.get("text").and_then(Value::as_str) {

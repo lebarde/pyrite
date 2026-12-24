@@ -6430,3 +6430,67 @@ msgstr "(predeterminado)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Abre unha caixa forte e cada nota convértese aquí nunha estrela, cada ligazón nunha liña entre dúas: un mapa vivo do que sabes, para percorrelo seguindo os seus fíos."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Abrir o mapa de temas"
+
+msgid "Graph Layout"
+msgstr "Disposición do grafo"
+
+msgid "Toggle Links / Subjects"
+msgstr "Alternar ligazóns / temas"
+
+msgid "Search on the Map"
+msgstr "Buscar no mapa"
+
+msgid "Regions of the Map"
+msgstr "Rexións do mapa"
+
+msgid "Redraw the Map"
+msgstr "Volver debuxar o mapa"
+
+msgid "Related Notes"
+msgstr "Notas afíns"
+
+msgid "Show Related Notes"
+msgstr "Amosar as notas afíns"
+
+msgid "Notes Without Vectors"
+msgstr "Notas sen vectores"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dar ás notas os seus vectores"
+
+msgid "Map Source"
+msgstr "Orixe do mapa"
+
+msgid "By links"
+msgstr "Por ligazóns"
+
+msgid "By subject"
+msgstr "Por temas"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Segundo as súas ligazóns, ou segundo o que din: un mapa dos temas da caixa forte, elaborado neste dispositivo"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "a caixa forte ten demasiadas notas para un mapa neste dispositivo"
+
+msgid "Reading the vault…"
+msgstr "Lendo a caixa forte…"
+
+msgid "Not linked yet"
+msgstr "Aínda sen ligar"
+
+msgid "Linked"
+msgstr "Ligadas"
+
+msgid "No other note speaks of the same things"
+msgstr "Ningunha outra nota fala das mesmas cousas"
+
+msgid "Drawing the map… {n} %"
+msgstr "Debuxando o mapa… {n} %"
+
+msgid "Ask the map…"
+msgstr "Pregúntalle ao mapa…"

@@ -28,6 +28,13 @@ pub struct Disk {
     pub conflict: Option<PathBuf>,
 }
 
+impl Disk {
+    /// What the file of `note` was when the index read it.
+    pub(crate) fn stamp_of(&self, note: &VaultPath) -> Option<FileStamp> {
+        self.notes.get(note).copied()
+    }
+}
+
 /// Pyrite just read or wrote `path` for a tab: remember its stamp.
 pub(crate) fn seen(s: &mut Session, path: &Path) {
     match io::stamp(&s.access, path) {

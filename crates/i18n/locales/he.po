@@ -6426,3 +6426,67 @@ msgstr "(ברירת מחדל)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "פתחו כספת וכל פתק יהפוך כאן לכוכב, כל קישור לקו בין שניים מהם: מפה חיה של מה שאתם יודעים, לשוטט בה בעקבות חוטיה."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "פתיחת מפת הנושאים"
+
+msgid "Graph Layout"
+msgstr "פריסת הגרף"
+
+msgid "Toggle Links / Subjects"
+msgstr "מעבר בין קישורים / נושאים"
+
+msgid "Search on the Map"
+msgstr "חיפוש במפה"
+
+msgid "Regions of the Map"
+msgstr "אזורי המפה"
+
+msgid "Redraw the Map"
+msgstr "ציור המפה מחדש"
+
+msgid "Related Notes"
+msgstr "פתקים קרובים"
+
+msgid "Show Related Notes"
+msgstr "הצגת פתקים קרובים"
+
+msgid "Notes Without Vectors"
+msgstr "פתקים ללא וקטורים"
+
+msgid "Give Notes Their Vectors"
+msgstr "מתן וקטורים לפתקים"
+
+msgid "Map Source"
+msgstr "מקור המפה"
+
+msgid "By links"
+msgstr "לפי קישורים"
+
+msgid "By subject"
+msgstr "לפי נושא"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "לפי הקישורים שלהם, או לפי מה שהם אומרים: מפה של נושאי הכספת, שנערכת במכשיר זה"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "בכספת יש יותר מדי פתקים למפה במכשיר זה"
+
+msgid "Reading the vault…"
+msgstr "קורא את הכספת…"
+
+msgid "Not linked yet"
+msgstr "עדיין לא מקושרים"
+
+msgid "Linked"
+msgstr "מקושרים"
+
+msgid "No other note speaks of the same things"
+msgstr "אין פתק אחר שמדבר על אותם דברים"
+
+msgid "Drawing the map… {n} %"
+msgstr "מצייר את המפה… {n}%"
+
+msgid "Ask the map…"
+msgstr "שאלו את המפה…"

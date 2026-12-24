@@ -17,8 +17,8 @@ const PATH_FILE: &str = ".path";
 /// Largest snapshot read back, in bytes.
 const MAX_BYTES: usize = pyrite_model::MAX_DOC_BYTES;
 
-/// FNV-1a: a stable name for a file's snapshot folder.
-fn hash(text: &str) -> u64 {
+/// FNV-1a: a stable name for a file's snapshot folder, for what the cache keeps of a vault.
+pub(crate) fn hash(text: &str) -> u64 {
     text.bytes().fold(0xcbf2_9ce4_8422_2325u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3))
 }
 

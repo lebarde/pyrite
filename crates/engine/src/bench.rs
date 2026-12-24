@@ -12,7 +12,10 @@ use pyrite_model::Document;
 use serde_json::{Value, json};
 
 use crate::Session;
-use crate::synthetic::bench::{Samples, big_vault, big_vault_named, canvas_vault, huge_note_file, notes, sized, spoil};
+use crate::synthetic::bench::{
+    Samples, big_vault, big_vault_named, canvas_vault, forget_peak, huge_note_file, notes, peak_mb, sized, spoil,
+    told_vault,
+};
 use crate::synthetic::{self, note_name};
 
 fn session() -> Session {
@@ -132,6 +135,57 @@ fn bench_graph() {
         tick.time(|| layout.tick(&g));
     }
     tick.report(&format!("graph tick ({} dots, {} links)", g.nodes.len(), g.links.len()), 16.0);
+}
+
+/// The map of the vault: from nothing, found again in the cache, after a note changed, and what is asked of it.
+/// Each size in a line of its own, with the memory it took at most beside the budget's.
+#[test]
+#[ignore]
+fn bench_map() {
+    let cache = std::env::temp_dir().join("pyrite-bench/maps");
+    for count in [1_000, 5_000, 20_000].map(sized) {
+        let dir = told_vault(count).unwrap();
+        let _ = std::fs::remove_dir_all(&cache);
+        let open = || {
+            let mut s = session();
+            s.maps = Some(cache.clone());
+            run(&mut s, "vault.open", json!({"path": dir}));
+            s
+        };
+        let mut s = open();
+        let (mut whole, mut again, mut edited, mut asked) = Default::default();
+        forget_peak();
+        let before = peak_mb();
+        Samples::time(&mut whole, || crate::vault_map::current(&mut s).unwrap());
+        println!("the map of {count} notes: {:.0} MB more at its peak", peak_mb() - before);
+        Samples::report(&whole, &format!("map drawn from nothing ({count} notes)"), 10_000.0);
+        for _ in 0..3 {
+            let mut s = open();
+            Samples::time(&mut again, || crate::vault_map::current(&mut s).unwrap());
+        }
+        Samples::report(&again, &format!("map found in the cache ({count} notes)"), 500.0);
+        let note = s.graph.notes().nth(count / 2).unwrap().clone();
+        let text = std::fs::read_to_string(dir.join(note.as_str())).unwrap();
+        for i in 0..5 {
+            std::fs::write(dir.join(note.as_str()), format!("{text}\nedited {i}")).unwrap();
+            run(&mut s, "vault.refresh", json!({}));
+            Samples::time(&mut edited, || crate::vault_map::current(&mut s).unwrap());
+        }
+        std::fs::write(dir.join(note.as_str()), &text).unwrap();
+        Samples::report(&edited, &format!("map after an edit ({count} notes)"), 200.0);
+        for _ in 0..5 {
+            Samples::time(&mut asked, || run(&mut s, "link.related", json!({"path": note.as_str()})));
+        }
+        Samples::report(&asked, &format!("link.related ({count} notes)"), 16.0);
+        let bytes: u64 = std::fs::read_dir(&cache)
+            .unwrap()
+            .flatten()
+            .flat_map(|d| std::fs::read_dir(d.path()).unwrap())
+            .flatten()
+            .map(|f| f.metadata().unwrap().len())
+            .sum();
+        println!("kept in {:.1} MB", bytes as f64 / 1e6);
+    }
 }
 
 /// A note of `lines` lines, opened from a file (as people meet one: a log, an export).

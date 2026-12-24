@@ -292,7 +292,8 @@ fn back_and_forward_are_keys_and_buttons() {
 
 /// The middle button on a link opens its note in a new tab, the tab clicked in keeping its own;
 /// Alt+Left and Alt+Right walk back and forth through the notes a tab showed, as in a web
-/// browser (the owner's requests, 2026-12-21).
+/// browser (the owner's requests, 2026-12-21). On a Mac, Option and an arrow move by words: there the
+/// keys are ⌘⌥ and the arrow, which work everywhere.
 #[test]
 fn the_middle_button_opens_a_new_tab_and_alt_arrows_walk_the_tab() {
     let dir = fresh_dir("middle");
@@ -326,11 +327,12 @@ fn the_middle_button_opens_a_new_tab_and_alt_arrows_walk_the_tab() {
 
     h.state_mut().run("file.open", json!({"path": "C.md"}));
     h.run();
-    h.key_press_modifiers(Modifiers::ALT, Key::ArrowLeft);
+    let keys = if cfg!(target_os = "macos") { Modifiers::ALT | Modifiers::COMMAND } else { Modifiers::ALT };
+    h.key_press_modifiers(keys, Key::ArrowLeft);
     h.run();
-    assert_eq!(name(&h).as_deref(), Some("A"), "Alt+Left: back");
-    h.key_press_modifiers(Modifiers::ALT, Key::ArrowRight);
+    assert_eq!(name(&h).as_deref(), Some("A"), "back");
+    h.key_press_modifiers(keys, Key::ArrowRight);
     h.run();
-    assert_eq!(name(&h).as_deref(), Some("C"), "Alt+Right: forward");
+    assert_eq!(name(&h).as_deref(), Some("C"), "forward");
     let _ = std::fs::remove_dir_all(&dir);
 }

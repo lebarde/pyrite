@@ -3519,7 +3519,6 @@ name = "pyrite-model"
 version = "0.8.3"
 dependencies = [
  "proptest",
- "pyrite-geom",
  "serde",
  "serde_json",
  "thiserror 2.0.21",

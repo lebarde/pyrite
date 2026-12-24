@@ -106,7 +106,7 @@ mod tests {
             s.status = "no vault to open".into();
             s.open_first_vault(&folder);
             assert_eq!(s.status, "");
-            assert_eq!(s.tab.path.as_deref(), Some(note.canonicalize().unwrap().as_path()));
+            assert_eq!(s.tab.path.as_deref(), Some(crate::fsys::canonicalize(&note).unwrap().as_path()));
             assert!(text.is_empty() || s.tab.doc.plain_text() == text);
         }
         let _ = std::fs::remove_dir_all(&folder);

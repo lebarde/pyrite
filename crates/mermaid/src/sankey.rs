@@ -51,8 +51,7 @@ pub fn parse(lines: &[(usize, String)]) -> Result<Sankey, Error> {
     for (n, t) in lines.iter().filter(|(_, t)| !t.is_empty()).skip(1) {
         last = *n;
         let f = fields(t);
-        let ([a, b, v], true) =
-            (f.as_slice().first_chunk::<3>().map_or([""; 3], |[a, b, v]| [a.as_str(), b, v]), f.len() == 3)
+        let ([a, b, v], true) = (f.first_chunk::<3>().map_or([""; 3], |[a, b, v]| [a.as_str(), b, v]), f.len() == 3)
         else {
             return Err(Error::new(*n, "a flow is `source,target,value`"));
         };

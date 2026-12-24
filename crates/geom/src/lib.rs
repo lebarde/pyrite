@@ -1,8 +1,12 @@
-//! L0: units and measurements. No workspace dependency.
+//! L0: units and measurements, and work shared out between the cores ([`parallel`]), crowds
+//! of dots ([`quadtree`]). No workspace dependency.
 //!
 //! Every number that reaches the model from outside (a file, a command parameter, a control
 //! request) goes through these helpers: parsed with an error, never assumed finite, clamped to a
 //! sane range.
+
+pub mod parallel;
+pub mod quadtree;
 
 /// Points per inch (the internal unit is the typographic point).
 pub const PT_PER_INCH: f64 = 72.0;

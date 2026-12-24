@@ -6407,3 +6407,67 @@ msgstr "（既定）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "保管庫を開くと、ノートはここで星になり、リンクは星と星を結ぶ線になります。あなたが知っていることの生きた地図を、糸をたどりながら歩けます。"
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "話題の地図を開く"
+
+msgid "Graph Layout"
+msgstr "グラフの配置"
+
+msgid "Toggle Links / Subjects"
+msgstr "リンク／話題を切り替え"
+
+msgid "Search on the Map"
+msgstr "地図上で検索"
+
+msgid "Regions of the Map"
+msgstr "地図の領域"
+
+msgid "Redraw the Map"
+msgstr "地図を描き直す"
+
+msgid "Related Notes"
+msgstr "関連するノート"
+
+msgid "Show Related Notes"
+msgstr "関連するノートを表示"
+
+msgid "Notes Without Vectors"
+msgstr "ベクトルのないノート"
+
+msgid "Give Notes Their Vectors"
+msgstr "ノートにベクトルを与える"
+
+msgid "Map Source"
+msgstr "地図の元データ"
+
+msgid "By links"
+msgstr "リンク別"
+
+msgid "By subject"
+msgstr "話題別"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "リンクによる配置、または内容による配置：この端末で作られる、保管庫の話題の地図"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "この端末で地図にするには保管庫のノートが多すぎます"
+
+msgid "Reading the vault…"
+msgstr "保管庫を読み込み中…"
+
+msgid "Not linked yet"
+msgstr "まだリンクなし"
+
+msgid "Linked"
+msgstr "リンク済み"
+
+msgid "No other note speaks of the same things"
+msgstr "同じ話題のノートはほかにありません"
+
+msgid "Drawing the map… {n} %"
+msgstr "地図を描画中… {n}%"
+
+msgid "Ask the map…"
+msgstr "地図に尋ねる…"

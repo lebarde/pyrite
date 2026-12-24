@@ -1,6 +1,6 @@
 # Theming Pyrite with CSS
 
-> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-11 · **Change:** minor (the chat's steps, what a turn cost) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-10-20 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects: region, question, graph.is-map) · **Target:** Obsidian 1.8.10
 
 Pyrite is themed with a subset of CSS. There is no DOM: the painter (the desktop UI, an export,
 an agent) describes where it paints as a path of **style nodes** and asks the theme for the
@@ -31,8 +31,8 @@ app (:root, .theme-light | .theme-dark | .is-mobile on a touch screen)
   navbar (.floating .docked) > button (:hover :active :disabled)  a phone's navigation: a pill over the note, or a bar
   canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
                                                                   a canvas board
-  graph > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover)
-                                                                  the graph view
+  graph (.is-map) > link (.is-active), node (.is-active .unresolved .tag .group-1….group-6 :hover),
+                    region (.hue-1….hue-8 .part), question        the graph view, and its map
   palette > input, item (.is-selected :hover :disabled) > kbd, span.location, span.match
   popover                                                         a link's page preview
   editor > span.misspelled                                       the wavy line under a misspelled word
@@ -98,6 +98,12 @@ app (:root, .theme-light | .theme-dark | .is-mobile on a touch screen)
   grows with its links) and `link` (a line: its border's width and colour). Notes in a
   top-level folder get `.group-1` to `.group-6` (one per folder, in order), coloured by
   `--graph-1` to `--graph-6`; the same nodes colour `graph.exportSvg`.
+- Laid out by subject, the graph is `graph.is-map`, its background the sea (`--map-sea`). Each region is a
+  `region` of one of eight hues, never that of its neighbours if it can be helped: `background` is its land, its top
+  `border` its coast (whose colour its notes' dots have), `color` and the font its name's; `.part` is
+  the name of a smaller subject in it. The built-in theme mixes them from `--graph-1` to
+  `--graph-8`. `question` is what was asked of the map: `background` the middle of a disc that
+  fades out, `border` the ring around its place and around the notes that answer.
 - A context menu is `menu`; each row is an `item` with its command's icon (drawn in the row's
   colour), `.title` for the heading (what the menu acts on), `.detail` for a line about it (a
   file's dates), `.danger` for what deletes (`--text-error`), `:disabled` for a command that

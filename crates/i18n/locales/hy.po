@@ -6431,3 +6431,67 @@ msgstr "(լռելյայն)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Բացեք պահոց, և այստեղ ամեն նշում կդառնա աստղ, ամեն հղում՝ գիծ դրանցից երկուսի միջև․ ձեր իմացածի կենդանի քարտեզ, որով կարող եք թափառել՝ հետևելով նրա թելերին։"
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Բացել թեմաների քարտեզը"
+
+msgid "Graph Layout"
+msgstr "Գրաֆի դասավորությունը"
+
+msgid "Toggle Links / Subjects"
+msgstr "Փոխարկել հղումներ / թեմաներ"
+
+msgid "Search on the Map"
+msgstr "Որոնել քարտեզում"
+
+msgid "Regions of the Map"
+msgstr "Քարտեզի շրջանները"
+
+msgid "Redraw the Map"
+msgstr "Վերագծել քարտեզը"
+
+msgid "Related Notes"
+msgstr "Մոտ նշումներ"
+
+msgid "Show Related Notes"
+msgstr "Ցույց տալ մոտ նշումները"
+
+msgid "Notes Without Vectors"
+msgstr "Նշումներ առանց վեկտորների"
+
+msgid "Give Notes Their Vectors"
+msgstr "Տալ նշումներին իրենց վեկտորները"
+
+msgid "Map Source"
+msgstr "Քարտեզի աղբյուրը"
+
+msgid "By links"
+msgstr "Ըստ հղումների"
+
+msgid "By subject"
+msgstr "Ըստ թեմաների"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Ըստ իրենց հղումների կամ ըստ ասածի՝ պահոցի թեմաների քարտեզ, կազմված այս սարքում"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "պահոցը չափազանց շատ նշումներ ունի այս սարքում քարտեզի համար"
+
+msgid "Reading the vault…"
+msgstr "Պահոցի ընթերցում…"
+
+msgid "Not linked yet"
+msgstr "Դեռ չկապված"
+
+msgid "Linked"
+msgstr "Կապված"
+
+msgid "No other note speaks of the same things"
+msgstr "Ոչ մի այլ նշում նույն բաների մասին չի խոսում"
+
+msgid "Drawing the map… {n} %"
+msgstr "Քարտեզի գծում… {n}%"
+
+msgid "Ask the map…"
+msgstr "Հարցրեք քարտեզին…"

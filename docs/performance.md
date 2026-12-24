@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-12 · **Change:** minor (the terminal's frame benchmark) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -106,6 +106,10 @@ after switching tab, in `bench_frames_tabs`: the note typed into had just been s
 
 Right-to-left text (2026-11-20): the egui plugin that puts every painted text in its order (`ui::bidi`) costs 0.02 to 0.04 ms a frame, measured with and without it on the same build (the note of 200,000 lines idle: 1.143 and 1.165 ms; typing: 9.67 and 9.76 ms; the file explorer idle: 1.30 and 1.22 ms, noise). These runs are slower than the 2026-11-10 column on this machine with or without it: not from this change.
 
+The map of subjects (2026-12-24, other work running on the machine; `bench_frames_map`, 20,000 notes and
+40,000 links): 3.8 ms a frame with everything in view, zooming or gliding, 1.8 among the notes. It has
+no simulation, and its lands are one mesh.
+
 ## The engine: a command
 
 | Command | Before | 2026-10-23 | 2026-11-10 |
@@ -125,6 +129,11 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
 | `file.save`, 200,000 lines, atomic | 9.5 ms | 8.6 ms | 10–19 ms (varies from run to run: the disk) |
 | `file.exportPdf`, 10,000 lines | 167 ms | 177 ms | 182 ms |
 | `canvas.moveCard`, 10,000 cards (saved) | 5.3 ms | 5.3 ms | 5.5–11 ms (varies with the disk; the version before as much) |
+
+The map of subjects (`bench_map`, 2026-12-24; budgets 10 s from nothing, 0.2 s after an edit): 20,000
+notes drawn from nothing in 7.7 s (37 s on one core, 258 MB at the peak), found in the cache in 58 ms,
+brought up to date after an edit in 46 ms, `link.related` 6 ms. The other sizes:
+[semantic-map.md](semantic-map.md#what-it-costs).
 
 ## What was found and fixed
 
@@ -148,7 +157,7 @@ Right-to-left text (2026-11-20): the egui plugin that puts every painted text in
    for typing to pause.
 7. **`search.global`, `nav.quickSwitcher` and `link.mentions` walked the disk** for the list of
    notes, and the search built a map of every tag of the vault at every call: the index knows
-   both. Reading the notes is shared out between the cores (`engine::parallel`), in batches,
+   both. Reading the notes is shared out between the cores (`geom::parallel`), in batches,
    the results in the vault's order (the same answer on one core and on sixteen).
 8. **The graph's repulsion** allocated a stack per dot and ran on one core: one stack per
    thread, the dots shared out between the cores (bit-identical results).

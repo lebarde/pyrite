@@ -6441,3 +6441,67 @@ msgstr "(implicit)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Deschide un seif și fiecare notă devine aici o stea, fiecare legătură o linie între două dintre ele: o hartă vie a ceea ce știi, prin care să te plimbi urmându-i firele."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Deschide harta subiectelor"
+
+msgid "Graph Layout"
+msgstr "Aspectul grafului"
+
+msgid "Toggle Links / Subjects"
+msgstr "Comută legături / subiecte"
+
+msgid "Search on the Map"
+msgstr "Caută pe hartă"
+
+msgid "Regions of the Map"
+msgstr "Regiunile hărții"
+
+msgid "Redraw the Map"
+msgstr "Redesenează harta"
+
+msgid "Related Notes"
+msgstr "Note înrudite"
+
+msgid "Show Related Notes"
+msgstr "Afișează notele înrudite"
+
+msgid "Notes Without Vectors"
+msgstr "Note fără vectori"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dă notelor vectorii lor"
+
+msgid "Map Source"
+msgstr "Sursa hărții"
+
+msgid "By links"
+msgstr "După legături"
+
+msgid "By subject"
+msgstr "După subiect"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "După legăturile lor sau după ceea ce spun: o hartă a subiectelor seifului, întocmită pe acest dispozitiv"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "seiful are prea multe note pentru o hartă pe acest dispozitiv"
+
+msgid "Reading the vault…"
+msgstr "Se citește seiful…"
+
+msgid "Not linked yet"
+msgstr "Încă nelegate"
+
+msgid "Linked"
+msgstr "Legate"
+
+msgid "No other note speaks of the same things"
+msgstr "Nicio altă notă nu vorbește despre aceleași lucruri"
+
+msgid "Drawing the map… {n} %"
+msgstr "Se desenează harta… {n}%"
+
+msgid "Ask the map…"
+msgstr "Întreabă harta…"

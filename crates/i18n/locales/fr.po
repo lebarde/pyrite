@@ -6533,3 +6533,67 @@ msgstr "(par défaut)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ouvrez un coffre : chaque note devient ici une étoile, chaque lien un trait entre deux d’entre elles. Une carte vivante de ce que vous savez, où se promener en suivant ses fils."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Ouvrir la carte des sujets"
+
+msgid "Graph Layout"
+msgstr "Disposition du graphe"
+
+msgid "Toggle Links / Subjects"
+msgstr "Basculer liens / sujets"
+
+msgid "Search on the Map"
+msgstr "Chercher sur la carte"
+
+msgid "Regions of the Map"
+msgstr "Régions de la carte"
+
+msgid "Redraw the Map"
+msgstr "Redessiner la carte"
+
+msgid "Related Notes"
+msgstr "Notes proches"
+
+msgid "Show Related Notes"
+msgstr "Afficher les notes proches"
+
+msgid "Notes Without Vectors"
+msgstr "Notes sans vecteurs"
+
+msgid "Give Notes Their Vectors"
+msgstr "Donner leurs vecteurs aux notes"
+
+msgid "Map Source"
+msgstr "Source de la carte"
+
+msgid "By links"
+msgstr "Par liens"
+
+msgid "By subject"
+msgstr "Par sujets"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Selon leurs liens, ou selon ce qu’elles disent : une carte des sujets du coffre, établie sur cet appareil"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "le coffre a trop de notes pour une carte sur cet appareil"
+
+msgid "Reading the vault…"
+msgstr "Lecture du coffre…"
+
+msgid "Not linked yet"
+msgstr "Pas encore liées"
+
+msgid "Linked"
+msgstr "Liées"
+
+msgid "No other note speaks of the same things"
+msgstr "Aucune autre note ne parle des mêmes choses"
+
+msgid "Drawing the map… {n} %"
+msgstr "Dessin de la carte… {n} %"
+
+msgid "Ask the map…"
+msgstr "Interroger la carte…"

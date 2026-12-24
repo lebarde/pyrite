@@ -6459,3 +6459,67 @@ msgstr "(افتراضي)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "افتح خزنة لتصبح كل ملاحظة نجمة هنا، وكل رابط خطًا بين نجمتين: خريطة حية لما تعرفه، تتجول فيها باتباع خيوطها."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "فتح خريطة المواضيع"
+
+msgid "Graph Layout"
+msgstr "تخطيط الرسم البياني"
+
+msgid "Toggle Links / Subjects"
+msgstr "التبديل بين الروابط والمواضيع"
+
+msgid "Search on the Map"
+msgstr "البحث في الخريطة"
+
+msgid "Regions of the Map"
+msgstr "مناطق الخريطة"
+
+msgid "Redraw the Map"
+msgstr "إعادة رسم الخريطة"
+
+msgid "Related Notes"
+msgstr "ملاحظات قريبة"
+
+msgid "Show Related Notes"
+msgstr "إظهار الملاحظات القريبة"
+
+msgid "Notes Without Vectors"
+msgstr "ملاحظات بلا متجهات"
+
+msgid "Give Notes Their Vectors"
+msgstr "إعطاء الملاحظات متجهاتها"
+
+msgid "Map Source"
+msgstr "مصدر الخريطة"
+
+msgid "By links"
+msgstr "حسب الروابط"
+
+msgid "By subject"
+msgstr "حسب الموضوع"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "حسب روابطها، أو حسب ما تقوله: خريطة لمواضيع الخزنة تُعدّ على هذا الجهاز"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "في الخزنة ملاحظات أكثر من أن تُرسم لها خريطة على هذا الجهاز"
+
+msgid "Reading the vault…"
+msgstr "جارٍ قراءة الخزنة…"
+
+msgid "Not linked yet"
+msgstr "غير مرتبطة بعد"
+
+msgid "Linked"
+msgstr "مرتبطة"
+
+msgid "No other note speaks of the same things"
+msgstr "لا توجد ملاحظة أخرى تتحدث عن الأمور نفسها"
+
+msgid "Drawing the map… {n} %"
+msgstr "جارٍ رسم الخريطة… {n}%"
+
+msgid "Ask the map…"
+msgstr "اسأل الخريطة…"

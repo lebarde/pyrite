@@ -6428,3 +6428,67 @@ msgstr "(varsayılan)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Bir kasa açın; her not burada bir yıldıza, her bağlantı ikisi arasında bir çizgiye dönüşür: bildiklerinizin, ipliklerini izleyerek dolaşacağınız canlı bir haritası."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Konu haritasını aç"
+
+msgid "Graph Layout"
+msgstr "Grafik düzeni"
+
+msgid "Toggle Links / Subjects"
+msgstr "Bağlantılar / konular arasında geçiş yap"
+
+msgid "Search on the Map"
+msgstr "Haritada ara"
+
+msgid "Regions of the Map"
+msgstr "Haritanın bölgeleri"
+
+msgid "Redraw the Map"
+msgstr "Haritayı yeniden çiz"
+
+msgid "Related Notes"
+msgstr "Yakın notlar"
+
+msgid "Show Related Notes"
+msgstr "Yakın notları göster"
+
+msgid "Notes Without Vectors"
+msgstr "Vektörü olmayan notlar"
+
+msgid "Give Notes Their Vectors"
+msgstr "Notlara vektörlerini ver"
+
+msgid "Map Source"
+msgstr "Harita kaynağı"
+
+msgid "By links"
+msgstr "Bağlantılara göre"
+
+msgid "By subject"
+msgstr "Konuya göre"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Bağlantılarına göre ya da söylediklerine göre: kasadaki konuların bu aygıtta hazırlanan haritası"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "kasada bu aygıtta harita için çok fazla not var"
+
+msgid "Reading the vault…"
+msgstr "Kasa okunuyor…"
+
+msgid "Not linked yet"
+msgstr "Henüz bağlanmamış"
+
+msgid "Linked"
+msgstr "Bağlanmış"
+
+msgid "No other note speaks of the same things"
+msgstr "Başka hiçbir not aynı şeylerden söz etmiyor"
+
+msgid "Drawing the map… {n} %"
+msgstr "Harita çiziliyor… %{n}"
+
+msgid "Ask the map…"
+msgstr "Haritaya sorun…"

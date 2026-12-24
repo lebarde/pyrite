@@ -238,7 +238,7 @@ pub(crate) fn opens(resp: &egui::Response) -> Option<bool> {
 
 /// A click on a note opens it, as [`opens`] says. Hovered, its
 /// preview shows as Settings › Page preview says for `source`.
-fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String, source: &'static str) -> Option<Ask> {
+pub(crate) fn open_ask(ui: &egui::Ui, resp: &egui::Response, path: String, source: &'static str) -> Option<Ask> {
     if resp.hovered() {
         crate::preview::hovering(ui.ctx(), path.clone(), resp.rect, source);
     }
@@ -722,7 +722,7 @@ fn mention_list(s: &mut Session, path: &str, unlinked: bool, key: &str) -> Vec<s
         .unwrap_or_default()
 }
 
-fn split_name(path: &str) -> (String, String) {
+pub(crate) fn split_name(path: &str) -> (String, String) {
     let (folder, name) = pyrite_engine::model::split_folder(path);
     // A note's name, or a canvas's (among the backlinks).
     let name = name.strip_suffix(".md").or_else(|| name.strip_suffix(".canvas")).unwrap_or(name);

@@ -6436,3 +6436,67 @@ msgstr "(Standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Maacht en Tresor op, an all Notiz gëtt hei e Stär, all Link eng Linn tëscht zwee dovun: eng lieweg Kaart vun deem, wat Dir wësst, fir duerch ze wanderen an hire Fiedem nozegoen."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "D’Theemekaart opmaachen"
+
+msgid "Graph Layout"
+msgstr "Uerdnung vum Graf"
+
+msgid "Toggle Links / Subjects"
+msgstr "Linken / Theemen ëmschalten"
+
+msgid "Search on the Map"
+msgstr "Op der Kaart sichen"
+
+msgid "Regions of the Map"
+msgstr "Regioune vun der Kaart"
+
+msgid "Redraw the Map"
+msgstr "D’Kaart nei zeechnen"
+
+msgid "Related Notes"
+msgstr "Verwandt Notizen"
+
+msgid "Show Related Notes"
+msgstr "Verwandt Notizen uweisen"
+
+msgid "Notes Without Vectors"
+msgstr "Notizen ouni Vecteuren"
+
+msgid "Give Notes Their Vectors"
+msgstr "Den Notizen hir Vecteure ginn"
+
+msgid "Map Source"
+msgstr "Quell vun der Kaart"
+
+msgid "By links"
+msgstr "No Linken"
+
+msgid "By subject"
+msgstr "No Theemen"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "No hire Linken, oder no deem, wat si soen: eng Kaart vun den Theeme vum Tresor, op dësem Apparat erstallt"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "den Tresor huet ze vill Notize fir eng Kaart op dësem Apparat"
+
+msgid "Reading the vault…"
+msgstr "Den Tresor gëtt gelies…"
+
+msgid "Not linked yet"
+msgstr "Nach net verlinkt"
+
+msgid "Linked"
+msgstr "Verlinkt"
+
+msgid "No other note speaks of the same things"
+msgstr "Keng aner Notiz schwätzt vun de selwechte Saachen"
+
+msgid "Drawing the map… {n} %"
+msgstr "D’Kaart gëtt gezeechent… {n} %"
+
+msgid "Ask the map…"
+msgstr "Frot d’Kaart…"

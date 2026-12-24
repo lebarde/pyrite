@@ -6429,3 +6429,67 @@ msgstr "(әдепкі)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Қойманы ашыңыз: әр жазба мұнда жұлдызға, әр сілтеме екі жұлдыздың арасындағы сызыққа айналады. Білетініңіздің тірі картасы, жіптерін қуалап аралауға арналған."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Тақырыптар картасын ашу"
+
+msgid "Graph Layout"
+msgstr "Графтың орналасуы"
+
+msgid "Toggle Links / Subjects"
+msgstr "Сілтемелер / тақырыптарды ауыстыру"
+
+msgid "Search on the Map"
+msgstr "Картадан іздеу"
+
+msgid "Regions of the Map"
+msgstr "Картаның аймақтары"
+
+msgid "Redraw the Map"
+msgstr "Картаны қайта сызу"
+
+msgid "Related Notes"
+msgstr "Жақын жазбалар"
+
+msgid "Show Related Notes"
+msgstr "Жақын жазбаларды көрсету"
+
+msgid "Notes Without Vectors"
+msgstr "Векторсыз жазбалар"
+
+msgid "Give Notes Their Vectors"
+msgstr "Жазбаларға векторларын беру"
+
+msgid "Map Source"
+msgstr "Картаның дереккөзі"
+
+msgid "By links"
+msgstr "Сілтемелер бойынша"
+
+msgid "By subject"
+msgstr "Тақырып бойынша"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Сілтемелері бойынша немесе айтқаны бойынша: осы құрылғыда жасалған қойма тақырыптарының картасы"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "қоймада осы құрылғыдағы карта үшін жазба тым көп"
+
+msgid "Reading the vault…"
+msgstr "Қойма оқылуда…"
+
+msgid "Not linked yet"
+msgstr "Әлі байланыстырылмаған"
+
+msgid "Linked"
+msgstr "Байланыстырылған"
+
+msgid "No other note speaks of the same things"
+msgstr "Басқа бірде-бір жазба дәл осы туралы айтпайды"
+
+msgid "Drawing the map… {n} %"
+msgstr "Карта сызылуда… {n}%"
+
+msgid "Ask the map…"
+msgstr "Картадан сұраңыз…"

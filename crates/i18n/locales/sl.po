@@ -6449,3 +6449,67 @@ msgstr "(privzeto)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Odprite trezor in vsak zapisek postane tukaj zvezda, vsaka povezava črta med dvema: živ zemljevid tega, kar veste, po katerem lahko tavate, sledeč njegovim nitim."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Odpri zemljevid tem"
+
+msgid "Graph Layout"
+msgstr "Postavitev grafa"
+
+msgid "Toggle Links / Subjects"
+msgstr "Preklopi povezave / teme"
+
+msgid "Search on the Map"
+msgstr "Išči na zemljevidu"
+
+msgid "Regions of the Map"
+msgstr "Območja zemljevida"
+
+msgid "Redraw the Map"
+msgstr "Znova nariši zemljevid"
+
+msgid "Related Notes"
+msgstr "Sorodni zapiski"
+
+msgid "Show Related Notes"
+msgstr "Pokaži sorodne zapiske"
+
+msgid "Notes Without Vectors"
+msgstr "Zapiski brez vektorjev"
+
+msgid "Give Notes Their Vectors"
+msgstr "Daj zapiskom njihove vektorje"
+
+msgid "Map Source"
+msgstr "Vir zemljevida"
+
+msgid "By links"
+msgstr "Po povezavah"
+
+msgid "By subject"
+msgstr "Po temah"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Po njihovih povezavah ali po tem, kar povedo: zemljevid tem trezorja, izdelan v tej napravi"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "trezor ima preveč zapiskov za zemljevid v tej napravi"
+
+msgid "Reading the vault…"
+msgstr "Branje trezorja…"
+
+msgid "Not linked yet"
+msgstr "Še nepovezani"
+
+msgid "Linked"
+msgstr "Povezani"
+
+msgid "No other note speaks of the same things"
+msgstr "Noben drug zapisek ne govori o istih stvareh"
+
+msgid "Drawing the map… {n} %"
+msgstr "Risanje zemljevida… {n} %"
+
+msgid "Ask the map…"
+msgstr "Vprašajte zemljevid…"

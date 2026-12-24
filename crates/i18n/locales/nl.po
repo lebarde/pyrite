@@ -6433,3 +6433,67 @@ msgstr "(standaard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Open een kluis en elke notitie wordt hier een ster, elke koppeling een lijn tussen twee ervan: een levende kaart van wat je weet, om doorheen te dwalen langs haar draden."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Onderwerpenkaart openen"
+
+msgid "Graph Layout"
+msgstr "Indeling van de grafiek"
+
+msgid "Toggle Links / Subjects"
+msgstr "Wisselen tussen links / onderwerpen"
+
+msgid "Search on the Map"
+msgstr "Zoeken op de kaart"
+
+msgid "Regions of the Map"
+msgstr "Gebieden van de kaart"
+
+msgid "Redraw the Map"
+msgstr "Kaart opnieuw tekenen"
+
+msgid "Related Notes"
+msgstr "Verwante notities"
+
+msgid "Show Related Notes"
+msgstr "Verwante notities tonen"
+
+msgid "Notes Without Vectors"
+msgstr "Notities zonder vectoren"
+
+msgid "Give Notes Their Vectors"
+msgstr "Notities hun vectoren geven"
+
+msgid "Map Source"
+msgstr "Bron van de kaart"
+
+msgid "By links"
+msgstr "Op links"
+
+msgid "By subject"
+msgstr "Op onderwerp"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Naar hun links, of naar wat ze zeggen: een kaart van de onderwerpen van de kluis, op dit apparaat gemaakt"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "de kluis heeft te veel notities voor een kaart op dit apparaat"
+
+msgid "Reading the vault…"
+msgstr "Kluis lezen…"
+
+msgid "Not linked yet"
+msgstr "Nog niet gekoppeld"
+
+msgid "Linked"
+msgstr "Gekoppeld"
+
+msgid "No other note speaks of the same things"
+msgstr "Geen andere notitie gaat over hetzelfde"
+
+msgid "Drawing the map… {n} %"
+msgstr "Kaart tekenen… {n}%"
+
+msgid "Ask the map…"
+msgstr "Vraag het de kaart…"

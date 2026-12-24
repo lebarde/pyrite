@@ -66,7 +66,7 @@ Now the long part: open each file, find its links, tags, headings and properties
 let read = crate::parallel::map(&notes, &|note: &&VaultPath| {
 ```
 
-[`map`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs) cuts the list into as many parts as the computer has cores, sixteen at most, reads them side by side, and gives the answers back in the order of the list. It is allowed because [`read_note`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs) needs only the text it is given: it doesn't look at the index, nor at the other notes ([Sharing the work](../Notions/Sharing%20the%20work.md)). That is why it says that *Shop* names *Baker*, and not which note that is. It can't know.
+[`map`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs) cuts the list into as many parts as the computer has cores, sixteen at most, reads them side by side, and gives the answers back in the order of the list. It is allowed because [`read_note`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs) needs only the text it is given: it doesn't look at the index, nor at the other notes ([Sharing the work](../Notions/Sharing%20the%20work.md)). That is why it says that *Shop* names *Baker*, and not which note that is. It can't know.
 
 A file that can't be read is still a note: it has a name, so links to it lead somewhere.
 
@@ -140,5 +140,5 @@ Then break something. In `add_note` (`crates/engine/src/graph.rs`), take away th
 - [`an_unreadable_folder_leaves_the_vault_readable`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/io.rs): step 3
 - [`confinement_refuses_paths_outside_the_roots`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/io.rs): the guard of step 2
 - [`indexing_thousands_of_notes_is_fast`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/graph.rs): step 4, born from the vault that took minutes
-- [`results_keep_the_order_of_the_items`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs): step 5
+- [`results_keep_the_order_of_the_items`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs): step 5
 - [`refresh_follows_outside_changes`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/disk.rs): step 8

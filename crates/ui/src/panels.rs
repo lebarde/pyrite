@@ -18,7 +18,7 @@ use crate::shell::{Ask, BACKLINKS, EXPLORER, row};
 const BUTTON_GAP: f32 = 4.0;
 /// A panel's view button, and the least it shrinks to before its row wraps.
 const BUTTON_SIDE: f32 = 26.0;
-const BUTTON_SIDE_LEAST: f32 = 22.0;
+const BUTTON_SIDE_LEAST: f32 = 21.0;
 
 /// The view buttons of a panel: (command, icon, active).
 pub fn switcher(
@@ -29,7 +29,7 @@ pub fn switcher(
     views: &[(&'static str, bool)],
 ) -> Option<Ask> {
     let mut ask = None;
-    // A little smaller rather than one button alone on a second row (the right panel's seven
+    // A little smaller rather than one button alone on a second row (the right panel's eight
     // at its narrowest); a finger's size is kept (`Look::target`).
     let n = views.len().max(1) as f32;
     let side = ((ui.available_width() + BUTTON_GAP) / n - BUTTON_GAP).clamp(BUTTON_SIDE_LEAST, BUTTON_SIDE);
@@ -120,6 +120,7 @@ pub fn right_switcher(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option
         ("workspace.showOutline", v == RightView::Outline),
         ("workspace.showProperties", v == RightView::Properties),
         ("workspace.showOutgoing", v == RightView::Outgoing),
+        ("workspace.showRelated", v == RightView::Related),
         ("workspace.showLocalGraph", v == RightView::LocalGraph),
         ("workspace.showFootnotes", v == RightView::Footnotes),
         ("workspace.showChat", v == RightView::Chat),

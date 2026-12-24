@@ -18,7 +18,7 @@ std::thread::scope(|scope| {
 Two habits do the rest in Pyrite:
 
 - **Share out what depends on nothing.** Reading a note needs only its text: a thousand notes can be read in any order. Putting them in the index changes the index, so one worker does it, afterwards. Most of the time is in the first part.
-- **Give the answers back in order.** [`parallel::map`](https://github.com/lebarde/pyrite/blob/main/crates/engine/src/parallel.rs) returns its results in the order of the input, whichever thread finished first. The same vault gives the same index on one core and on sixteen, and a bug seen on one machine is seen on the others.
+- **Give the answers back in order.** [`parallel::map`](https://github.com/lebarde/pyrite/blob/main/crates/geom/src/parallel.rs) returns its results in the order of the input, whichever thread finished first. The same vault gives the same index on one core and on sixteen, and a bug seen on one machine is seen on the others.
 
 Below 64 items it doesn't bother: starting a thread costs more than reading a few notes. And in a browser, where Pyrite has no threads, the same function does the work alone.
 

@@ -6428,3 +6428,67 @@ msgstr "(ნაგულისხმევი)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "გახსენით საცავი და აქ ყოველი ჩანაწერი ვარსკვლავად იქცევა, ყოველი ბმული კი ორს შორის ხაზად: თქვენი ცოდნის ცოცხალი რუკა, რომელზეც მისი ძაფების მიყოლებით იხეტიალებთ."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "თემების რუკის გახსნა"
+
+msgid "Graph Layout"
+msgstr "გრაფის განლაგება"
+
+msgid "Toggle Links / Subjects"
+msgstr "ბმულებზე / თემებზე გადართვა"
+
+msgid "Search on the Map"
+msgstr "რუკაზე ძებნა"
+
+msgid "Regions of the Map"
+msgstr "რუკის რეგიონები"
+
+msgid "Redraw the Map"
+msgstr "რუკის ხელახლა დახატვა"
+
+msgid "Related Notes"
+msgstr "ახლობელი ჩანაწერები"
+
+msgid "Show Related Notes"
+msgstr "ახლობელი ჩანაწერების ჩვენება"
+
+msgid "Notes Without Vectors"
+msgstr "ჩანაწერები ვექტორების გარეშე"
+
+msgid "Give Notes Their Vectors"
+msgstr "ჩანაწერებისთვის ვექტორების მიცემა"
+
+msgid "Map Source"
+msgstr "რუკის წყარო"
+
+msgid "By links"
+msgstr "ბმულების მიხედვით"
+
+msgid "By subject"
+msgstr "თემების მიხედვით"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "მათი ბმულების მიხედვით, ან იმის მიხედვით, რასაც ამბობენ: საცავის თემების რუკა, შედგენილი ამ მოწყობილობაზე"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "საცავს ძალიან ბევრი ჩანაწერი აქვს ამ მოწყობილობაზე რუკისთვის"
+
+msgid "Reading the vault…"
+msgstr "საცავის კითხვა…"
+
+msgid "Not linked yet"
+msgstr "ჯერ დაუკავშირებელი"
+
+msgid "Linked"
+msgstr "დაკავშირებული"
+
+msgid "No other note speaks of the same things"
+msgstr "სხვა არცერთი ჩანაწერი არ საუბრობს იმავეზე"
+
+msgid "Drawing the map… {n} %"
+msgstr "რუკის ხატვა… {n}%"
+
+msgid "Ask the map…"
+msgstr "ჰკითხეთ რუკას…"

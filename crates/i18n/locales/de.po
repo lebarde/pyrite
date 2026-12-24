@@ -6536,3 +6536,67 @@ msgstr "(Standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Öffne einen Tresor, und jede Notiz wird hier ein Stern, jeder Link eine Linie zwischen zweien: eine lebendige Karte dessen, was du weißt, durch die du ihren Fäden folgend wandern kannst."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Themenkarte öffnen"
+
+msgid "Graph Layout"
+msgstr "Anordnung des Graphen"
+
+msgid "Toggle Links / Subjects"
+msgstr "Links / Themen umschalten"
+
+msgid "Search on the Map"
+msgstr "Auf der Karte suchen"
+
+msgid "Regions of the Map"
+msgstr "Regionen der Karte"
+
+msgid "Redraw the Map"
+msgstr "Karte neu zeichnen"
+
+msgid "Related Notes"
+msgstr "Verwandte Notizen"
+
+msgid "Show Related Notes"
+msgstr "Verwandte Notizen anzeigen"
+
+msgid "Notes Without Vectors"
+msgstr "Notizen ohne Vektoren"
+
+msgid "Give Notes Their Vectors"
+msgstr "Notizen ihre Vektoren geben"
+
+msgid "Map Source"
+msgstr "Quelle der Karte"
+
+msgid "By links"
+msgstr "Nach Links"
+
+msgid "By subject"
+msgstr "Nach Themen"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Nach ihren Links oder nach dem, was sie sagen: eine Karte der Themen des Tresors, auf diesem Gerät erstellt"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "der Tresor hat zu viele Notizen für eine Karte auf diesem Gerät"
+
+msgid "Reading the vault…"
+msgstr "Tresor wird gelesen…"
+
+msgid "Not linked yet"
+msgstr "Noch nicht verlinkt"
+
+msgid "Linked"
+msgstr "Verlinkt"
+
+msgid "No other note speaks of the same things"
+msgstr "Keine andere Notiz spricht von denselben Dingen"
+
+msgid "Drawing the map… {n} %"
+msgstr "Karte wird gezeichnet… {n} %"
+
+msgid "Ask the map…"
+msgstr "Frag die Karte…"

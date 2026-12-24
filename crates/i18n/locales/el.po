@@ -6437,3 +6437,67 @@ msgstr "(προεπιλογή)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Ανοίξτε ένα θησαυροφυλάκιο και κάθε σημείωση γίνεται εδώ ένα αστέρι, κάθε σύνδεσμος μια γραμμή ανάμεσα σε δύο: ένας ζωντανός χάρτης όσων γνωρίζετε, για να περιπλανηθείτε ακολουθώντας τα νήματά του."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Άνοιγμα χάρτη θεμάτων"
+
+msgid "Graph Layout"
+msgstr "Διάταξη γράφου"
+
+msgid "Toggle Links / Subjects"
+msgstr "Εναλλαγή συνδέσμων / θεμάτων"
+
+msgid "Search on the Map"
+msgstr "Αναζήτηση στον χάρτη"
+
+msgid "Regions of the Map"
+msgstr "Περιοχές του χάρτη"
+
+msgid "Redraw the Map"
+msgstr "Νέα σχεδίαση του χάρτη"
+
+msgid "Related Notes"
+msgstr "Συγγενικές σημειώσεις"
+
+msgid "Show Related Notes"
+msgstr "Εμφάνιση συγγενικών σημειώσεων"
+
+msgid "Notes Without Vectors"
+msgstr "Σημειώσεις χωρίς διανύσματα"
+
+msgid "Give Notes Their Vectors"
+msgstr "Απόδοση διανυσμάτων στις σημειώσεις"
+
+msgid "Map Source"
+msgstr "Πηγή του χάρτη"
+
+msgid "By links"
+msgstr "Κατά συνδέσμους"
+
+msgid "By subject"
+msgstr "Κατά θέμα"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Κατά τους συνδέσμους τους ή κατά όσα λένε: ένας χάρτης των θεμάτων του θησαυροφυλακίου, φτιαγμένος σε αυτή τη συσκευή"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "το θησαυροφυλάκιο έχει πάρα πολλές σημειώσεις για χάρτη σε αυτή τη συσκευή"
+
+msgid "Reading the vault…"
+msgstr "Ανάγνωση του θησαυροφυλακίου…"
+
+msgid "Not linked yet"
+msgstr "Δεν έχουν συνδεθεί ακόμη"
+
+msgid "Linked"
+msgstr "Συνδεδεμένες"
+
+msgid "No other note speaks of the same things"
+msgstr "Καμία άλλη σημείωση δεν μιλά για τα ίδια πράγματα"
+
+msgid "Drawing the map… {n} %"
+msgstr "Σχεδίαση του χάρτη… {n}%"
+
+msgid "Ask the map…"
+msgstr "Ρωτήστε τον χάρτη…"

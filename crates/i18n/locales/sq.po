@@ -6431,3 +6431,67 @@ msgstr "(parazgjedhje)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Hapni një kasafortë dhe çdo shënim bëhet këtu një yll, çdo lidhje një vijë mes dy prej tyre: një hartë e gjallë e asaj që dini, për të shëtitur duke ndjekur fijet e saj."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Hap hartën e temave"
+
+msgid "Graph Layout"
+msgstr "Paraqitja e grafit"
+
+msgid "Toggle Links / Subjects"
+msgstr "Kalo te lidhjet / temat"
+
+msgid "Search on the Map"
+msgstr "Kërko në hartë"
+
+msgid "Regions of the Map"
+msgstr "Rajonet e hartës"
+
+msgid "Redraw the Map"
+msgstr "Rivizato hartën"
+
+msgid "Related Notes"
+msgstr "Shënime të afërta"
+
+msgid "Show Related Notes"
+msgstr "Shfaq shënimet e afërta"
+
+msgid "Notes Without Vectors"
+msgstr "Shënime pa vektorë"
+
+msgid "Give Notes Their Vectors"
+msgstr "Jepu shënimeve vektorët e tyre"
+
+msgid "Map Source"
+msgstr "Burimi i hartës"
+
+msgid "By links"
+msgstr "Sipas lidhjeve"
+
+msgid "By subject"
+msgstr "Sipas temës"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Sipas lidhjeve të tyre, ose sipas asaj që thonë: një hartë e temave të kasafortës, e përpunuar në këtë pajisje"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "kasaforta ka tepër shënime për një hartë në këtë pajisje"
+
+msgid "Reading the vault…"
+msgstr "Po lexohet kasaforta…"
+
+msgid "Not linked yet"
+msgstr "Ende të palidhura"
+
+msgid "Linked"
+msgstr "Të lidhura"
+
+msgid "No other note speaks of the same things"
+msgstr "Asnjë shënim tjetër nuk flet për të njëjtat gjëra"
+
+msgid "Drawing the map… {n} %"
+msgstr "Po vizatohet harta… {n}%"
+
+msgid "Ask the map…"
+msgstr "Pyet hartën…"

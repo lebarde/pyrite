@@ -6425,3 +6425,67 @@ msgstr "(standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Åbn en boks, og hver note bliver en stjerne her, hvert link en linje mellem to af dem: et levende kort over det, du ved, som du kan vandre igennem ved at følge dets tråde."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Åbn emnekortet"
+
+msgid "Graph Layout"
+msgstr "Grafens layout"
+
+msgid "Toggle Links / Subjects"
+msgstr "Skift mellem links / emner"
+
+msgid "Search on the Map"
+msgstr "Søg på kortet"
+
+msgid "Regions of the Map"
+msgstr "Kortets områder"
+
+msgid "Redraw the Map"
+msgstr "Tegn kortet igen"
+
+msgid "Related Notes"
+msgstr "Beslægtede noter"
+
+msgid "Show Related Notes"
+msgstr "Vis beslægtede noter"
+
+msgid "Notes Without Vectors"
+msgstr "Noter uden vektorer"
+
+msgid "Give Notes Their Vectors"
+msgstr "Giv noterne deres vektorer"
+
+msgid "Map Source"
+msgstr "Kortets kilde"
+
+msgid "By links"
+msgstr "Efter links"
+
+msgid "By subject"
+msgstr "Efter emne"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Efter deres links eller efter det, de siger: et kort over boksens emner, udarbejdet på denne enhed"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "boksen har for mange noter til et kort på denne enhed"
+
+msgid "Reading the vault…"
+msgstr "Læser boksen…"
+
+msgid "Not linked yet"
+msgstr "Endnu ikke linket"
+
+msgid "Linked"
+msgstr "Linket"
+
+msgid "No other note speaks of the same things"
+msgstr "Ingen anden note handler om det samme"
+
+msgid "Drawing the map… {n} %"
+msgstr "Tegner kortet… {n} %"
+
+msgid "Ask the map…"
+msgstr "Spørg kortet…"

@@ -6433,3 +6433,67 @@ msgstr "(per defecte)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Obre una caixa forta i cada nota esdevé aquí una estrella, cada enllaç una línia entre dues: un mapa viu del que saps, per passejar-hi seguint-ne els fils."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Obre el mapa de temes"
+
+msgid "Graph Layout"
+msgstr "Disposició del graf"
+
+msgid "Toggle Links / Subjects"
+msgstr "Commuta enllaços / temes"
+
+msgid "Search on the Map"
+msgstr "Cerca al mapa"
+
+msgid "Regions of the Map"
+msgstr "Regions del mapa"
+
+msgid "Redraw the Map"
+msgstr "Torna a dibuixar el mapa"
+
+msgid "Related Notes"
+msgstr "Notes afins"
+
+msgid "Show Related Notes"
+msgstr "Mostra les notes afins"
+
+msgid "Notes Without Vectors"
+msgstr "Notes sense vectors"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dona els seus vectors a les notes"
+
+msgid "Map Source"
+msgstr "Origen del mapa"
+
+msgid "By links"
+msgstr "Per enllaços"
+
+msgid "By subject"
+msgstr "Per temes"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Segons els seus enllaços, o segons el que diuen: un mapa dels temes de la caixa forta, elaborat en aquest dispositiu"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "la caixa forta té massa notes per a un mapa en aquest dispositiu"
+
+msgid "Reading the vault…"
+msgstr "S’està llegint la caixa forta…"
+
+msgid "Not linked yet"
+msgstr "Encara no enllaçades"
+
+msgid "Linked"
+msgstr "Enllaçades"
+
+msgid "No other note speaks of the same things"
+msgstr "Cap altra nota parla de les mateixes coses"
+
+msgid "Drawing the map… {n} %"
+msgstr "S’està dibuixant el mapa… {n} %"
+
+msgid "Ask the map…"
+msgstr "Pregunta al mapa…"

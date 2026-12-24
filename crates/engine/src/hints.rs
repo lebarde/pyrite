@@ -12,6 +12,7 @@ use serde::Serialize;
 
 use crate::Session;
 use crate::cmd::graph::CycleView;
+use crate::graph_view::settings::GraphLayout;
 use crate::render::Mode;
 
 /// One hint: the keys to press, what they do.
@@ -140,6 +141,14 @@ pub fn hints(s: &Session) -> Vec<Hint> {
     shown
 }
 
+/// How `M` lays the graph out: the other way than now.
+fn other_layout(s: &Session) -> &'static str {
+    match s.options.graph.layout {
+        GraphLayout::Links => "By subject",
+        GraphLayout::Subjects => "By links",
+    }
+}
+
 /// Every hint of a context, whether its command has a shortcut or not.
 fn wanted(s: &Session) -> Vec<Wanted> {
     let (next_view, previous_view) = (cycle_label(s, true), cycle_label(s, false));
@@ -170,6 +179,7 @@ fn wanted(s: &Session) -> Vec<Wanted> {
         Context::Graph { .. } => &[
             (Ok("graph.cycleNext"), next_view),
             (Ok("graph.cyclePrevious"), previous_view),
+            (Err("M"), other_layout(s)),
             (Ok("graph.zoomIn"), "Zoom in"),
             (Ok("graph.zoomOut"), "Zoom out"),
             (Ok("graph.zoomToFit"), "Fit"),

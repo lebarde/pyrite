@@ -13,6 +13,16 @@ pub const MAX_QUERY: usize = 1000;
 /// The colours new groups take in turn.
 pub const GROUP_COLORS: [&str; 6] = ["#c0623e", "#3e7fbf", "#8b5fbf", "#b8902a", "#3e9f6a", "#c0456e"];
 
+crate::choice! {
+    /// How the graph lays the notes out.
+    pub enum GraphLayout default Links {
+        /// by their links: those linked are drawn together
+        Links = "links",
+        /// by what they say: a map, whose regions are the vault's subjects
+        Subjects = "subjects",
+    }
+}
+
 /// A search and the colour of the notes it finds.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ColorGroup {
@@ -57,6 +67,10 @@ pub struct GraphSettings {
     pub text_fade: f32,
     /// Arrows on links, from the note that links to the note linked.
     pub arrows: bool,
+    /// How the notes are laid out.
+    pub layout: GraphLayout,
+    /// The model whose vectors the map is drawn from (`map.setSource`); empty: the notes' own words.
+    pub vectors: String,
     /// The colours, the first that fits being taken.
     pub groups: Vec<ColorGroup>,
 }
@@ -73,6 +87,8 @@ impl Default for GraphSettings {
             link_width: 1.0,
             text_fade: 0.0,
             arrows: false,
+            layout: GraphLayout::default(),
+            vectors: String::new(),
             groups: Vec::new(),
         }
     }
@@ -112,6 +128,9 @@ impl GraphSettings {
         self.text_fade = within(self.text_fade, TEXT_FADE, d.text_fade);
         self.groups.retain(|g| is_color(&g.color) && g.query.len() <= MAX_QUERY);
         self.groups.truncate(MAX_GROUPS);
+        if self.vectors.len() > MAX_QUERY {
+            self.vectors.clear();
+        }
         self
     }
 

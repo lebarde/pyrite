@@ -6405,3 +6405,67 @@ msgstr "（預設）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "開啟一個儲存庫，每則筆記都會在這裡變成一顆星，每個連結都會成為兩顆星之間的連線：一張關於你所知之事的活地圖，循著絲線漫遊其中。"
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "開啟主題地圖"
+
+msgid "Graph Layout"
+msgstr "關係圖版面配置"
+
+msgid "Toggle Links / Subjects"
+msgstr "切換連結／主題"
+
+msgid "Search on the Map"
+msgstr "在地圖上搜尋"
+
+msgid "Regions of the Map"
+msgstr "地圖的區域"
+
+msgid "Redraw the Map"
+msgstr "重新繪製地圖"
+
+msgid "Related Notes"
+msgstr "相關筆記"
+
+msgid "Show Related Notes"
+msgstr "顯示相關筆記"
+
+msgid "Notes Without Vectors"
+msgstr "沒有向量的筆記"
+
+msgid "Give Notes Their Vectors"
+msgstr "為筆記提供向量"
+
+msgid "Map Source"
+msgstr "地圖的資料來源"
+
+msgid "By links"
+msgstr "依連結"
+
+msgid "By subject"
+msgstr "依主題"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "依連結排列，或依內容排列：在此裝置上產生的儲存庫主題地圖"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "儲存庫中的筆記太多，無法在此裝置上繪製地圖"
+
+msgid "Reading the vault…"
+msgstr "正在讀取儲存庫…"
+
+msgid "Not linked yet"
+msgstr "尚未連結"
+
+msgid "Linked"
+msgstr "已連結"
+
+msgid "No other note speaks of the same things"
+msgstr "沒有其他筆記談到相同的內容"
+
+msgid "Drawing the map… {n} %"
+msgstr "正在繪製地圖… {n}%"
+
+msgid "Ask the map…"
+msgstr "向地圖提問…"

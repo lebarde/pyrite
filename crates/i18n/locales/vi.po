@@ -6415,3 +6415,67 @@ msgstr "(mặc định)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Mở một kho và mỗi ghi chú sẽ thành một ngôi sao ở đây, mỗi liên kết là một đường nối hai ngôi sao: tấm bản đồ sống động về những gì bạn biết, để dạo bước theo từng sợi dây của nó."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Mở bản đồ chủ đề"
+
+msgid "Graph Layout"
+msgstr "Bố cục đồ thị"
+
+msgid "Toggle Links / Subjects"
+msgstr "Chuyển liên kết / chủ đề"
+
+msgid "Search on the Map"
+msgstr "Tìm trên bản đồ"
+
+msgid "Regions of the Map"
+msgstr "Các vùng của bản đồ"
+
+msgid "Redraw the Map"
+msgstr "Vẽ lại bản đồ"
+
+msgid "Related Notes"
+msgstr "Ghi chú liên quan"
+
+msgid "Show Related Notes"
+msgstr "Hiện ghi chú liên quan"
+
+msgid "Notes Without Vectors"
+msgstr "Ghi chú chưa có vectơ"
+
+msgid "Give Notes Their Vectors"
+msgstr "Gán vectơ cho ghi chú"
+
+msgid "Map Source"
+msgstr "Nguồn của bản đồ"
+
+msgid "By links"
+msgstr "Theo liên kết"
+
+msgid "By subject"
+msgstr "Theo chủ đề"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Theo liên kết của chúng, hoặc theo nội dung: bản đồ các chủ đề của kho, được lập trên thiết bị này"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "kho có quá nhiều ghi chú để vẽ bản đồ trên thiết bị này"
+
+msgid "Reading the vault…"
+msgstr "Đang đọc kho…"
+
+msgid "Not linked yet"
+msgstr "Chưa liên kết"
+
+msgid "Linked"
+msgstr "Đã liên kết"
+
+msgid "No other note speaks of the same things"
+msgstr "Không có ghi chú nào khác nói về cùng nội dung"
+
+msgid "Drawing the map… {n} %"
+msgstr "Đang vẽ bản đồ… {n}%"
+
+msgid "Ask the map…"
+msgstr "Hỏi bản đồ…"

@@ -6438,3 +6438,67 @@ msgstr "(výchozí)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Otevřete trezor a každá poznámka se tu stane hvězdou, každý odkaz čárou mezi dvěma z nich: živá mapa toho, co víte, kterou můžete procházet po jejích vláknech."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Otevřít mapu témat"
+
+msgid "Graph Layout"
+msgstr "Rozvržení grafu"
+
+msgid "Toggle Links / Subjects"
+msgstr "Přepnout odkazy / témata"
+
+msgid "Search on the Map"
+msgstr "Hledat na mapě"
+
+msgid "Regions of the Map"
+msgstr "Oblasti mapy"
+
+msgid "Redraw the Map"
+msgstr "Překreslit mapu"
+
+msgid "Related Notes"
+msgstr "Příbuzné poznámky"
+
+msgid "Show Related Notes"
+msgstr "Zobrazit příbuzné poznámky"
+
+msgid "Notes Without Vectors"
+msgstr "Poznámky bez vektorů"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dát poznámkám jejich vektory"
+
+msgid "Map Source"
+msgstr "Zdroj mapy"
+
+msgid "By links"
+msgstr "Podle odkazů"
+
+msgid "By subject"
+msgstr "Podle témat"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Podle jejich odkazů, nebo podle toho, co říkají: mapa témat trezoru, sestavená na tomto zařízení"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "trezor má příliš mnoho poznámek pro mapu na tomto zařízení"
+
+msgid "Reading the vault…"
+msgstr "Čte se trezor…"
+
+msgid "Not linked yet"
+msgstr "Zatím nepropojené"
+
+msgid "Linked"
+msgstr "Propojené"
+
+msgid "No other note speaks of the same things"
+msgstr "Žádná jiná poznámka nemluví o tomtéž"
+
+msgid "Drawing the map… {n} %"
+msgstr "Kreslí se mapa… {n} %"
+
+msgid "Ask the map…"
+msgstr "Zeptejte se mapy…"

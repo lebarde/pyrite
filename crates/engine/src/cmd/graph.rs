@@ -3,10 +3,14 @@
 //! (`graph.exportSvg`).
 
 use std::path::PathBuf;
+use std::sync::Arc;
 
+use pyrite_atlas::Atlas;
+use pyrite_model::VaultPath;
 use serde::Serialize;
 use serde_json::{Value, json};
 
+use crate::graph_view::settings::GraphLayout;
 use crate::graph_view::{self, GraphData, GraphQuery, Layout, MAX_DEPTH, SETTLE_TICKS};
 use crate::params::{FilePath, NoParams};
 use crate::{Binding, CmdError, CmdResult, CommandSpec, Session, io, params};
@@ -90,6 +94,8 @@ params! {
         search: Option<String>,
         /// Positions x, y.
         layout: Option<bool> = true,
+        /// Laid out by subject, on the vault's map, with its regions (default: as the graph view is).
+        map: Option<bool>,
         /// Layout steps, at most 2000.
         ticks: Option<usize> = 300,
     }
@@ -105,6 +111,8 @@ params! {
         animate: Option<bool>,
         /// The time-lapse's length.
         seconds: Option<f64> = 12,
+        /// Laid out by subject, on the vault's map, with its regions (default: as the graph view is).
+        map: Option<bool>,
         /// A local graph around this note.
         note: Option<String>,
         /// How far a local graph reaches, 1 to 5.
@@ -236,6 +244,13 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .example(r#"{"width": 800}"#)
             .keeps_document(),
     ]
+}
+
+/// The note a command is about: the one `given`, else the active one.
+pub(crate) fn active_or(s: &Session, given: Option<&str>) -> Result<VaultPath, CmdError> {
+    let path = given.map(str::to_string).or_else(|| active_note(s));
+    let path = path.ok_or_else(|| CmdError::Params("`path` is required when no vault note is open".into()))?;
+    s.graph.resolve(&path).cloned().ok_or_else(|| CmdError::Params(format!("no note `{path}` in the vault")))
 }
 
 /// The active note's vault path, if it is a note of the open vault.
@@ -433,14 +448,25 @@ fn close(s: &mut Session, _: NoParams) -> CmdResult {
     Ok(json!({"view": null}))
 }
 
-/// The graph a `graph.data` or `graph.exportSvg` call asks for, laid out when `layout`.
+/// A graph a command asks for.
+struct Asked {
+    query: GraphQuery,
+    data: GraphData,
+    layout: Option<Layout>,
+    /// The map it is laid out on, when it is by subject.
+    map: Option<Arc<Atlas>>,
+}
+
+/// The graph a `graph.data` or `graph.exportSvg` call asks for, laid out when `layout`; `map`: by subject
+/// (`None`: as the vault's setting says, when it can have a map).
 fn asked(
-    s: &Session,
+    s: &mut Session,
     note: Option<&str>,
     v: &Filters,
     ticks: Option<usize>,
     layout: bool,
-) -> Result<(GraphQuery, GraphData, Option<Layout>), CmdError> {
+    map: Option<bool>,
+) -> Result<Asked, CmdError> {
     let mut q = filters(s.graph_query().unwrap_or_default(), v)?;
     q.excluded.clone_from(&s.options.excluded);
     if let Some(note) = note {
@@ -450,18 +476,26 @@ fn asked(
     let mut d = graph_view::build(&s.graph, &q);
     crate::cmd::graph_settings::colour_nodes(s, &mut d);
     if !layout {
-        return Ok((q, d, None));
+        return Ok(Asked { query: q, data: d, layout: None, map: None });
+    }
+    let by_setting = s.options.graph.layout == GraphLayout::Subjects && crate::vault_map::refused(s).is_none();
+    if map.unwrap_or(by_setting) {
+        let map = crate::vault_map::current(s)?;
+        let l = graph_view::on_map(&d, &map);
+        return Ok(Asked { query: q, data: d, layout: Some(l), map: Some(map) });
     }
     let ticks = ticks.unwrap_or(SETTLE_TICKS).min(MAX_TICKS);
     let mut l = Layout::new(d.nodes.len());
     l.forces = s.options.graph.forces();
     l.settle(&d, ticks);
-    Ok((q, d, Some(l)))
+    Ok(Asked { query: q, data: d, layout: Some(l), map: None })
 }
 
 fn data(s: &mut Session, v: Data) -> CmdResult {
     let layout = v.layout.unwrap_or(true);
-    let (q, d, l) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), v.ticks, layout)?;
+    let asked = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), v.ticks, layout, v.map)?;
+    let Asked { query: q, data: d, layout: l, map } = asked;
+    let regions = map.as_ref().map(|m| graph_view::regions(&d, m)).unwrap_or_default();
     let nodes: Vec<Value> = d
         .nodes
         .iter()
@@ -472,16 +506,23 @@ fn data(s: &mut Session, v: Data) -> CmdResult {
                 let round = |x: Option<&f32>| x.map(|x| (f64::from(*x) * 10.0).round() / 10.0);
                 o.insert("x".into(), json!(round(l.x.get(i))));
                 o.insert("y".into(), json!(round(l.y.get(i))));
+                if map.is_some() {
+                    o.insert("region".into(), json!(regions.get(i).copied().flatten()));
+                }
             }
             o
         })
         .collect();
-    Ok(json!({
+    let mut out = json!({
         "query": q,
         "nodes": nodes,
         "links": d.links,
         "truncated": d.truncated,
-    }))
+    });
+    if let Some((map, o)) = map.zip(out.as_object_mut()) {
+        o.insert("regions".into(), super::map::told_regions(&map));
+    }
+    Ok(out)
 }
 
 /// Each dot's date: a note's `created` or `date` property, else its file's (seconds since
@@ -512,7 +553,7 @@ fn day(secs: i64) -> String {
 }
 
 fn timelapse(s: &mut Session, v: Timelapse) -> CmdResult {
-    let (_, d, _) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, false)?;
+    let d = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, false, None)?.data;
     let t = graph_view::timeline(&d, &births(s, &d));
     if let Some(view) = s.tab.graph_view.as_mut() {
         view.timelapse = view.timelapse.wrapping_add(1);
@@ -540,9 +581,10 @@ fn timelapse(s: &mut Session, v: Timelapse) -> CmdResult {
 
 fn export_svg(s: &mut Session, v: ExportSvg) -> CmdResult {
     let width = v.width.filter(|w| w.is_finite()).unwrap_or(1200.0).clamp(64.0, 16_384.0) as f32;
-    let (q, d, l) = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, true)?;
+    let asked = asked(s, v.note.as_deref(), &filters_of!(v, v.depth), None, true, v.map)?;
+    let Asked { query: q, data: d, layout: l, map } = asked;
     let l = l.unwrap_or_default();
-    let mut look = graph_view::graph_look(s.appearance.theme());
+    let mut look = graph_view::graph_look(s.appearance.theme(), map.is_some());
     look.node_size = s.options.graph.node_size;
     look.link_width = s.options.graph.link_width;
     let current = q.center.clone().or_else(|| active_note(s));
@@ -552,7 +594,8 @@ fn export_svg(s: &mut Session, v: ExportSvg) -> CmdResult {
     } else {
         None
     };
-    let svg = graph_view::svg_animated(&d, &l, &look, current.as_deref(), width, film.as_ref().map(|(t, s)| (t, *s)));
+    let film = film.as_ref().map(|(t, s)| (t, *s));
+    let svg = graph_view::svg_animated(&d, &l, &look, current.as_deref(), width, film, map.as_deref());
     let Some(path) = v.path.as_deref() else {
         return Ok(json!({"svg": svg, "nodes": d.nodes.len(), "links": d.links.len()}));
     };

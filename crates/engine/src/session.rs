@@ -90,6 +90,8 @@ pub enum RightView {
     LocalGraph,
     /// The open note's footnotes.
     Footnotes,
+    /// The notes that speak of the same things as the open one.
+    Related,
     /// The chat with the assistant.
     Chat,
 }
@@ -255,6 +257,11 @@ pub struct Session {
     pub habits: crate::habits::Habits,
     /// Their file (`commands.json` in the user's cache folder), when this session keeps them.
     commands_file: Option<PathBuf>,
+    /// Where the vaults' maps are kept (`maps/` in the user's cache folder, [`crate::vault_map`]), when
+    /// this session keeps them ([`Session::keep_snapshots`]). `None` (the default): drawn each time.
+    pub maps: Option<PathBuf>,
+    /// The vault's map: its notes laid out by what they say.
+    pub vault_map: crate::vault_map::VaultMap,
     /// The user's language choice's file (`cmd::language`), when the binary keeps it.
     pub language_file: Option<PathBuf>,
     /// `auto` or a language's code (`fr`).
@@ -385,6 +392,8 @@ impl Session {
             sandbox: None,
             habits: Default::default(),
             commands_file: None,
+            maps: None,
+            vault_map: crate::vault_map::VaultMap::default(),
             language_file: None,
             language_choice: "auto".into(),
             system_language: None,
@@ -467,9 +476,10 @@ impl Session {
         }
     }
 
-    /// Keep snapshots of the notes as they are saved (File recovery), and a temporary vault's
-    /// deleted files, in the user's cache folder (the app and the CLI do).
+    /// Keep snapshots of the notes as they are saved (File recovery), a temporary vault's
+    /// deleted files and the vaults' maps, in the user's cache folder (the app and the CLI do).
     pub fn keep_snapshots(&mut self) {
+        self.maps = crate::io::cache_dir().map(|d| d.join(crate::vault_map::DIR));
         self.snapshots = crate::io::cache_dir().map(|d| d.join(crate::recovery::DIR));
         self.trash = crate::io::cache_dir().map(|d| d.join(crate::cmd::file::TEMPORARY_TRASH));
         self.system_trash = crate::system_trash::home_trash();

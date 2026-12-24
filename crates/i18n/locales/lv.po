@@ -6440,3 +6440,67 @@ msgstr "(noklusējums)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Atveriet glabātuvi, un katra piezīme šeit kļūst par zvaigzni, katra saite – par līniju starp divām: dzīva karte tam, ko zināt, pa kuru klīst, sekojot tās pavedieniem."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Atvērt tematu karti"
+
+msgid "Graph Layout"
+msgstr "Grafa izkārtojums"
+
+msgid "Toggle Links / Subjects"
+msgstr "Pārslēgt saites / tematus"
+
+msgid "Search on the Map"
+msgstr "Meklēt kartē"
+
+msgid "Regions of the Map"
+msgstr "Kartes apgabali"
+
+msgid "Redraw the Map"
+msgstr "Pārzīmēt karti"
+
+msgid "Related Notes"
+msgstr "Tuvas piezīmes"
+
+msgid "Show Related Notes"
+msgstr "Rādīt tuvās piezīmes"
+
+msgid "Notes Without Vectors"
+msgstr "Piezīmes bez vektoriem"
+
+msgid "Give Notes Their Vectors"
+msgstr "Piešķirt piezīmēm to vektorus"
+
+msgid "Map Source"
+msgstr "Kartes avots"
+
+msgid "By links"
+msgstr "Pēc saitēm"
+
+msgid "By subject"
+msgstr "Pēc tematiem"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Pēc to saitēm vai pēc tā, ko tās saka: glabātuves tematu karte, sastādīta šajā ierīcē"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "glabātuvē ir pārāk daudz piezīmju kartei šajā ierīcē"
+
+msgid "Reading the vault…"
+msgstr "Lasa glabātuvi…"
+
+msgid "Not linked yet"
+msgstr "Vēl nav saistītas"
+
+msgid "Linked"
+msgstr "Saistītas"
+
+msgid "No other note speaks of the same things"
+msgstr "Neviena cita piezīme nerunā par to pašu"
+
+msgid "Drawing the map… {n} %"
+msgstr "Zīmē karti… {n}%"
+
+msgid "Ask the map…"
+msgstr "Jautājiet kartei…"

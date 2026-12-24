@@ -1,0 +1,21 @@
+[package]
+name = "pyrite-atlas"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pyrite L2: texts laid out on a map by what they say: words weighed, reduced to a few dimensions, placed, gathered in named regions with coasts; no file, no window, no network"
+
+[dependencies]
+pyrite-geom = { workspace = true }
+# Accents told from their letters (UAX #15; already the engine's: MIT/Apache-2.0, unicode-rs).
+unicode-normalization = "0.1"
+# `ln`, `exp`, `sin` and `cos` that give the same bits on every machine: the standard library's come
+# from the system's own, which differ in the last digit, and a map made twice must be the same map
+# (pure Rust, MIT, the Rust project's; already in the tree).
+libm = "0.2"
+
+[dev-dependencies]
+proptest = { workspace = true }
+
+[lints]
+workspace = true

@@ -6426,3 +6426,67 @@ msgstr "(standard)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Åpne et hvelv, og hvert notat blir en stjerne her, hver lenke en linje mellom to av dem: et levende kart over det du vet, til å vandre i ved å følge trådene."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Åpne emnekartet"
+
+msgid "Graph Layout"
+msgstr "Grafens oppsett"
+
+msgid "Toggle Links / Subjects"
+msgstr "Bytt mellom lenker / emner"
+
+msgid "Search on the Map"
+msgstr "Søk på kartet"
+
+msgid "Regions of the Map"
+msgstr "Kartets områder"
+
+msgid "Redraw the Map"
+msgstr "Tegn kartet på nytt"
+
+msgid "Related Notes"
+msgstr "Beslektede notater"
+
+msgid "Show Related Notes"
+msgstr "Vis beslektede notater"
+
+msgid "Notes Without Vectors"
+msgstr "Notater uten vektorer"
+
+msgid "Give Notes Their Vectors"
+msgstr "Gi notatene vektorene deres"
+
+msgid "Map Source"
+msgstr "Kartets kilde"
+
+msgid "By links"
+msgstr "Etter lenker"
+
+msgid "By subject"
+msgstr "Etter emne"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Etter lenkene deres, eller etter det de sier: et kart over hvelvets emner, laget på denne enheten"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "hvelvet har for mange notater til et kart på denne enheten"
+
+msgid "Reading the vault…"
+msgstr "Leser hvelvet…"
+
+msgid "Not linked yet"
+msgstr "Ikke lenket ennå"
+
+msgid "Linked"
+msgstr "Lenket"
+
+msgid "No other note speaks of the same things"
+msgstr "Ingen andre notater handler om det samme"
+
+msgid "Drawing the map… {n} %"
+msgstr "Tegner kartet… {n} %"
+
+msgid "Ask the map…"
+msgstr "Spør kartet…"

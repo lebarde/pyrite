@@ -6530,3 +6530,67 @@ msgstr "(predeterminado)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Abre una bóveda y cada nota se convierte aquí en una estrella, cada enlace en una línea entre dos: un mapa vivo de lo que sabes, para recorrerlo siguiendo sus hilos."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Abrir el mapa de temas"
+
+msgid "Graph Layout"
+msgstr "Disposición del grafo"
+
+msgid "Toggle Links / Subjects"
+msgstr "Alternar enlaces / temas"
+
+msgid "Search on the Map"
+msgstr "Buscar en el mapa"
+
+msgid "Regions of the Map"
+msgstr "Regiones del mapa"
+
+msgid "Redraw the Map"
+msgstr "Volver a dibujar el mapa"
+
+msgid "Related Notes"
+msgstr "Notas afines"
+
+msgid "Show Related Notes"
+msgstr "Mostrar las notas afines"
+
+msgid "Notes Without Vectors"
+msgstr "Notas sin vectores"
+
+msgid "Give Notes Their Vectors"
+msgstr "Dar sus vectores a las notas"
+
+msgid "Map Source"
+msgstr "Origen del mapa"
+
+msgid "By links"
+msgstr "Por enlaces"
+
+msgid "By subject"
+msgstr "Por temas"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Según sus enlaces, o según lo que dicen: un mapa de los temas de la bóveda, elaborado en este dispositivo"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "la bóveda tiene demasiadas notas para un mapa en este dispositivo"
+
+msgid "Reading the vault…"
+msgstr "Leyendo la bóveda…"
+
+msgid "Not linked yet"
+msgstr "Aún sin enlazar"
+
+msgid "Linked"
+msgstr "Enlazadas"
+
+msgid "No other note speaks of the same things"
+msgstr "Ninguna otra nota habla de lo mismo"
+
+msgid "Drawing the map… {n} %"
+msgstr "Dibujando el mapa… {n} %"
+
+msgid "Ask the map…"
+msgstr "Pregunta al mapa…"

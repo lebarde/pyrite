@@ -140,6 +140,7 @@ impl App {
             self.field_shortcuts(ctx);
         }
         self.window_request(ctx);
+        self.draw_map(ctx);
         self.resize_edges(ctx);
         self.swipe(ctx);
         self.quick_font_size(ctx);
@@ -732,6 +733,7 @@ impl App {
                 },
                 RightView::Properties => self.properties.show(ui, look, s),
                 RightView::Outgoing => self.outgoing.show(ui, look, s, current.as_deref()),
+                RightView::Related => self.related.show(ui, look, s, current.as_deref()),
                 RightView::Footnotes => panels::footnotes(ui, look, s),
                 RightView::Chat => self.chat.show(ui, look, s),
                 RightView::LocalGraph => {

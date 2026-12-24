@@ -29,6 +29,8 @@ pub enum Shows {
     VaultPicker,
     /// The search pane takes the keyboard.
     SearchField,
+    /// Run without a `query`, the map opens with its question's field taking the keyboard.
+    MapField,
     /// The chat's field takes the keyboard.
     ChatField,
     /// The answer's `text` goes to the system clipboard.

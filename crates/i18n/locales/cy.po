@@ -6473,3 +6473,67 @@ msgstr "(rhagosodedig)"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "Agorwch goffr a daw pob nodyn yn seren yma, pob dolen yn llinell rhwng dwy ohonynt: map byw o’r hyn a wyddoch, i grwydro drwyddo gan ddilyn ei edefynnau."
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "Agor map y pynciau"
+
+msgid "Graph Layout"
+msgstr "Cynllun y graff"
+
+msgid "Toggle Links / Subjects"
+msgstr "Toglo dolenni / pynciau"
+
+msgid "Search on the Map"
+msgstr "Chwilio ar y map"
+
+msgid "Regions of the Map"
+msgstr "Rhanbarthau’r map"
+
+msgid "Redraw the Map"
+msgstr "Ail-lunio’r map"
+
+msgid "Related Notes"
+msgstr "Nodiadau cysylltiedig"
+
+msgid "Show Related Notes"
+msgstr "Dangos nodiadau cysylltiedig"
+
+msgid "Notes Without Vectors"
+msgstr "Nodiadau heb fectorau"
+
+msgid "Give Notes Their Vectors"
+msgstr "Rhoi eu fectorau i’r nodiadau"
+
+msgid "Map Source"
+msgstr "Ffynhonnell y map"
+
+msgid "By links"
+msgstr "Yn ôl dolenni"
+
+msgid "By subject"
+msgstr "Yn ôl pwnc"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "Yn ôl eu dolenni, neu yn ôl yr hyn a ddywedant: map o bynciau’r coffr, wedi’i lunio ar y ddyfais hon"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "mae gan y coffr ormod o nodiadau i gael map ar y ddyfais hon"
+
+msgid "Reading the vault…"
+msgstr "Yn darllen y coffr…"
+
+msgid "Not linked yet"
+msgstr "Heb eu cysylltu eto"
+
+msgid "Linked"
+msgstr "Wedi’u cysylltu"
+
+msgid "No other note speaks of the same things"
+msgstr "Nid oes nodyn arall yn sôn am yr un pethau"
+
+msgid "Drawing the map… {n} %"
+msgstr "Yn llunio’r map… {n}%"
+
+msgid "Ask the map…"
+msgstr "Holwch y map…"

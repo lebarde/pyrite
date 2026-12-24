@@ -6405,3 +6405,67 @@ msgstr "（默认）"
 
 msgid "Open a vault and every note becomes a star here, every link a line between two of them: a living map of what you know, to wander through by following its threads."
 msgstr "打开一个仓库，每篇笔记都会在这里变成一颗星，每个链接都会成为两颗星之间的连线：一张关于你所知之事的活地图，循着丝线漫游其中。"
+
+# The vault's map (crates/engine/src/cmd/map.rs, crates/ui/src/{graph,related}.rs)
+msgid "Open Map of Subjects"
+msgstr "打开主题地图"
+
+msgid "Graph Layout"
+msgstr "关系图布局"
+
+msgid "Toggle Links / Subjects"
+msgstr "切换链接／主题"
+
+msgid "Search on the Map"
+msgstr "在地图上搜索"
+
+msgid "Regions of the Map"
+msgstr "地图的区域"
+
+msgid "Redraw the Map"
+msgstr "重新绘制地图"
+
+msgid "Related Notes"
+msgstr "相关笔记"
+
+msgid "Show Related Notes"
+msgstr "显示相关笔记"
+
+msgid "Notes Without Vectors"
+msgstr "没有向量的笔记"
+
+msgid "Give Notes Their Vectors"
+msgstr "为笔记提供向量"
+
+msgid "Map Source"
+msgstr "地图的数据来源"
+
+msgid "By links"
+msgstr "按链接"
+
+msgid "By subject"
+msgstr "按主题"
+
+msgid "By their links, or by what they say: a map of the vault's subjects, worked out on this device"
+msgstr "按链接排列，或按内容排列：在此设备上生成的仓库主题地图"
+
+msgid "the vault has too many notes for a map on this device"
+msgstr "仓库中的笔记太多，无法在此设备上绘制地图"
+
+msgid "Reading the vault…"
+msgstr "正在读取仓库…"
+
+msgid "Not linked yet"
+msgstr "尚未链接"
+
+msgid "Linked"
+msgstr "已链接"
+
+msgid "No other note speaks of the same things"
+msgstr "没有其他笔记谈到相同的内容"
+
+msgid "Drawing the map… {n} %"
+msgstr "正在绘制地图… {n}%"
+
+msgid "Ask the map…"
+msgstr "向地图提问…"

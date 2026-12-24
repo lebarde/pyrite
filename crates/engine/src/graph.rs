@@ -75,9 +75,8 @@ pub struct NoteText {
     tags: BTreeSet<String>,
 }
 
-/// Read a note's text for the index ([`LinkGraph::index_read`]).
-pub fn read_note(text: &str) -> NoteText {
-    let properties = text_properties(text);
+/// A note's tags, without their `#`: those written in its text, and those of its properties.
+pub(crate) fn tags_in(text: &str, properties: &BTreeMap<String, pyrite_model::PropValue>) -> BTreeSet<String> {
     let mut tags: BTreeSet<String> = extract_tags(text).into_iter().collect();
     // `tags: a, b` and `tags: a b` both list two tags, in Obsidian too.
     for value in ["tags", "tag"].into_iter().filter_map(|k| properties.get(k)) {
@@ -85,6 +84,13 @@ pub fn read_note(text: &str) -> NoteText {
         let words = items.iter().flat_map(|t| t.split_whitespace());
         tags.extend(words.map(|t| t.strip_prefix('#').unwrap_or(t).to_string()).filter(|t| !t.is_empty()));
     }
+    tags
+}
+
+/// Read a note's text for the index ([`LinkGraph::index_read`]).
+pub fn read_note(text: &str) -> NoteText {
+    let properties = text_properties(text);
+    let tags = tags_in(text, &properties);
     let wikilinks = pyrite_formats::wikilink_spans(text);
     let markdown_links = markdown_link_spans(text);
     let embeds = wikilinks
@@ -173,6 +179,11 @@ impl LinkGraph {
     /// Every note the graph knows.
     pub fn notes(&self) -> impl Iterator<Item = &VaultPath> {
         self.notes.iter()
+    }
+
+    /// How many notes the graph knows.
+    pub fn note_count(&self) -> usize {
+        self.notes.len()
     }
 
     /// The notes whose properties include `name`, in no particular order.

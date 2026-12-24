@@ -8,6 +8,7 @@
 //! quadtree, O(n log n)), links pull like springs, a weak gravity keeps islands on screen.
 
 mod forces;
+mod on_map;
 pub mod settings;
 mod svg;
 #[cfg(test)]
@@ -15,7 +16,8 @@ mod tests;
 mod timelapse;
 
 pub use forces::{ALPHA_MIN, Forces, Layout};
-pub use svg::{GraphLook, NODE_CLASSES, graph_look, node_look, svg, svg_animated};
+pub use on_map::{on_map, regions};
+pub use svg::{GraphLook, NODE_CLASSES, REGION_CLASSES, graph_classes, graph_look, node_look, svg, svg_animated};
 pub use timelapse::{Timeline, date_from_frontmatter, timeline};
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
@@ -289,12 +291,3 @@ fn keep_only(data: GraphData, keep: &BTreeSet<usize>) -> GraphData {
         .unzip();
     GraphData { nodes, links, ways, truncated: data.truncated }
 }
-
-// ---------------------------------------------------------------------------------------------
-// The time-lapse: the vault growing, note after note
-
-// ---------------------------------------------------------------------------------------------
-// The force simulation
-
-// ---------------------------------------------------------------------------------------------
-// SVG

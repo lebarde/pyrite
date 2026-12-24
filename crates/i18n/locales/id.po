@@ -7177,3 +7177,40 @@ msgstr "Model membaca catatan: {n} dari {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Pengaturan › Embedding"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Bermimpi sendiri"
+
+msgid "What the Assistant Remembers"
+msgstr "Yang diingat asisten"
+
+msgid "Have the Assistant Remember"
+msgstr "Buat asisten mengingat"
+
+msgid "Have the Assistant Forget"
+msgstr "Buat asisten melupakan"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Di brankas ini, sekali sehari, saat Pyrite tidak disentuh selama sepuluh menit, asisten meninjau yang berubah dan mengusulkan perubahan untuk ditinjau; ia tidak melakukan satu pun. Teks catatan dan percakapan ini dikirim ke {model}, di {address}, tanpa bertanya setiap kali"
+
+msgid "Memory"
+msgstr "Ingatan"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Yang diingat asisten di brankas ini: ia mengusulkan satu baris, Anda menerimanya atau tidak, dan semuanya disampaikan kepadanya pada setiap pesan"
+
+msgid "Remembers: {fact}"
+msgstr "Mengingat: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Menggantikan: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Asisten telah bermimpi."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Yang diingat asisten di brankas ini, satu baris untuk setiap hal. Yang ditulisnya sudah Anda terima: ubah, hapus, tambahkan milik Anda."
+
+msgid "its memory"
+msgstr "ingatannya"

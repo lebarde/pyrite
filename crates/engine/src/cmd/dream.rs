@@ -1,6 +1,8 @@
 //! The assistant's dream ([`crate::chat`]): it looks back on what changed in the vault and proposes
 //! changes to the notes, which the person accepts or refuses one by one, that day or another
-//! (`chat.dream`, `chat.review`, `chat.decide`). The dream itself is the window's.
+//! (`chat.dream`, `chat.review`, `chat.decide`), or begins it by itself once a day where they asked for it
+//! (`chat.setDreaming`); and what it remembers ([`crate::memory`]: `chat.memory`, `chat.remember`,
+//! `chat.forget`). The dream itself is the window's.
 
 use serde_json::json;
 
@@ -42,6 +44,32 @@ params! {
     }
 }
 
+params! {
+    pub struct Dreaming {
+        /// absent: answers whether it is
+        on: Option<bool>,
+        /// must be true to have it on: the text of the notes and conversations of each day goes to the server of the
+        /// chat's model, without a question each time
+        accept_sending: Option<bool>,
+    }
+}
+
+params! {
+    pub struct Remember {
+        /// one short sentence, 300 characters at most
+        fact: String,
+        /// what is remembered and this replaces, word for word
+        instead: Option<String>,
+    }
+}
+
+params! {
+    pub struct Fact {
+        /// what is remembered, word for word
+        fact: String,
+    }
+}
+
 pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("chat.dream", "Dream about What Changed", "Agents", dream)
@@ -61,7 +89,83 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .when(available)
             .not_in_palette()
             .keeps_document(),
+        CommandSpec::new("chat.setDreaming", "Dream by Itself", "Agents", set_dreaming)
+            .note("in this vault, once a day, when the window was left alone for ten minutes: the same dream, with the model the chat has now, which gets the text of the notes and conversations changed since the last one. It proposes, and changes nothing")
+            .example(r#"{"on": true, "acceptSending": true}"#)
+            .when(can_dream)
+            .shows(Shows::SettingsAt(DREAMING))
+            .keeps_document(),
+        CommandSpec::new("chat.memory", "What the Assistant Remembers", "Agents", memory)
+            .note("a note of the vault's settings folder, a line for each thing, told to the assistant with every message; yours to change")
+            .when(has_vault)
+            .keeps_document(),
+        CommandSpec::new("chat.remember", "Have the Assistant Remember", "Agents", remember)
+            .example(r#"{"fact": "Marta is the choir's pianist"}"#)
+            .when(has_vault)
+            .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("chat.forget", "Have the Assistant Forget", "Agents", forget)
+            .example(r#"{"fact": "Marta is the choir's pianist"}"#)
+            .when(has_vault)
+            .not_in_palette()
+            .keeps_document(),
     ]
+}
+
+/// The settings' id of the dream that begins by itself.
+pub const DREAMING: &str = "dreaming";
+
+fn has_vault(s: &Session) -> Option<&'static str> {
+    s.settings_dir().is_none().then_some("open a vault first")
+}
+
+/// Something is there to dream about, and to dream with.
+fn can_dream(s: &Session) -> Option<&'static str> {
+    available(s).or(has_vault(s)).or(s.chat.model().is_none().then_some("choose a model first"))
+}
+
+fn set_dreaming(s: &mut Session, v: Dreaming) -> CmdResult {
+    let root = s.vault_root.clone().ok_or_else(|| CmdError::Disabled("open a vault first".into()))?;
+    let Some(on) = v.on else {
+        let model = s.chat.dreams_about(&root);
+        return Ok(json!({"on": model.is_some(), "model": model}));
+    };
+    if on && v.accept_sending != Some(true) {
+        let why = "the model's server gets the day's notes without a question each time: `acceptSending` must be true";
+        return Err(CmdError::Params(why.into()));
+    }
+    let model = s.chat.current().filter(|_| on).cloned();
+    s.chat.set_dreaming(&root, model.as_deref())?;
+    Ok(json!({"on": on, "model": model}))
+}
+
+fn memory(s: &mut Session, _: NoParams) -> CmdResult {
+    let file = s.make_memory()?;
+    s.run("file.open", &json!({"path": file.to_string_lossy()}))
+}
+
+fn remember(s: &mut Session, v: Remember) -> CmdResult {
+    s.remember(&v.fact, v.instead.as_deref())?;
+    Ok(json!({"remembered": s.remembered()}))
+}
+
+fn forget(s: &mut Session, v: Fact) -> CmdResult {
+    s.forget(&v.fact)?;
+    Ok(json!({"remembered": s.remembered()}))
+}
+
+/// The setting (`chat.setDreaming`), once there is a model: its words say where the notes go, so that turning it on is
+/// the yes.
+pub(super) fn setting(s: &Session) -> Option<serde_json::Value> {
+    let root = s.vault_root.as_ref().filter(|_| can_dream(s).is_none())?;
+    let agreed = s.chat.dreams_about(root);
+    let model = agreed.or(s.chat.current().map(String::as_str)).and_then(|m| s.chat.reach(m))?;
+    Some(json!({
+        "id": DREAMING, "label": "Dream by Itself", "kind": "toggle", "value": agreed.is_some(),
+        "doc": "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time",
+        "fills": {"model": model.name, "address": model.server.address},
+        "command": "chat.setDreaming", "param": "on", "params": {"acceptSending": true},
+    }))
 }
 
 fn short(text: Option<String>, name: &str) -> Result<Option<String>, CmdError> {

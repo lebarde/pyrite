@@ -599,6 +599,47 @@ fn what_a_dream_proposes_is_reviewed_in_the_chat() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
+/// Asked for in the settings, a dream begins by itself when the window is left alone, beside the conversation, and
+/// once a day; what it proposes waits with the others.
+#[test]
+fn a_dream_begins_by_itself_when_the_window_is_left_alone() {
+    let edit = json!({"path": "Choir/Spring.md", "old": "May", "new": "June", "why": "You said June"});
+    let fact = json!({"fact": "Marta is the pianist", "why": "You said it"});
+    let replies = vec![calls("edit_note", edit).and_calls("remember", fact), says("Two changes.")];
+    let (dir, mut h) = window("night", replies);
+    let dreams = |h: &Harness<'static, App>| h.state().session.dreams().len();
+    h.state_mut().chat.leave_alone();
+    settle(&mut h);
+    assert_eq!(dreams(&h), 0, "nobody asked for it");
+    h.state_mut().run("chat.setDreaming", json!({}));
+    settle(&mut h);
+    assert!(h.query_all_by_label_contains("goes to test, at http://127.0.0.1:1/v1").next().is_some());
+    labelled(&mut h, "Dream by Itself");
+    h.key_press(Key::Escape);
+    settle(&mut h);
+    assert_eq!(dreams(&h), 0, "somebody is there");
+    h.state_mut().chat.leave_alone();
+    settle(&mut h);
+    assert_eq!(dreams(&h), 1);
+    assert!(h.state().chat.records().is_empty(), "the conversation shown is the person's");
+    assert_eq!(h.state().session.chat.proposals.len(), 2);
+    assert!(h.state().session.status.contains("dreamt"), "{}", h.state().session.status);
+    h.state_mut().chat.leave_alone();
+    settle(&mut h);
+    assert_eq!(dreams(&h), 1, "once a day");
+    // What it proposed to remember is accepted, and shows.
+    labelled(&mut h, "Proposals to review: 2");
+    assert!(h.query_by_label("Remembers: Marta is the pianist").is_some());
+    let accept = h.query_all_by_label("Accept").last().unwrap().rect().center();
+    click(&mut h, accept);
+    settle(&mut h);
+    assert_eq!(h.state().session.remembered(), ["Marta is the pianist"]);
+    labelled(&mut h, "Back to the conversation");
+    labelled(&mut h, "Remembers: 1");
+    assert!(h.state().session.tab.doc.plain_text().contains("- Marta is the pianist"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
 /// What is typed to say why one change is refused goes there, and decides on no other: a space
 /// would press the button that has the keyboard. A key held decides on one card.
 #[test]

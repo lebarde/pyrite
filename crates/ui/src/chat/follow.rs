@@ -23,7 +23,7 @@ pub(super) struct Shown {
     told: Option<(usize, usize, bool)>,
 }
 
-/// What the changes proposed that wait depend on: the vault, what the dream open now has said, and
+/// What the changes proposed that wait, and what is remembered, depend on: the vault, what was said, and
 /// the vault's files while the list shows, for a note changed makes a proposal out of date.
 pub(super) type Waits = (Option<PathBuf>, usize, u64);
 
@@ -34,6 +34,11 @@ impl App {
         s.chat.available = self.connect.is_some();
         let requests = s.take_chat_requests();
         let Some(connect) = &self.connect else { return };
+        // The person comes back to the chat: the model is theirs.
+        let speaks = requests.iter().any(|r| matches!(r, Request::Send { .. } | Request::Dream(_)));
+        if self.chat.night.follow(ctx, s, connect, speaks) {
+            self.chat.waits = None;
+        }
         let Some(model) = s.chat.model() else { return };
         let mode = s.chat.mode();
         let pane = &mut self.chat;
@@ -69,12 +74,17 @@ impl App {
             tell(s, talk);
         }
         s.chat.room = talk.assistant().context();
-        let dreamt = if talk.is_dream() { talk.records().len() } else { 0 };
+        // (Also what it remembers, which a call accepted changes: the records say so.)
+        let said = talk.records().len();
         let files = if pane.review.is_open() { s.files_version } else { 0 };
-        let waits = Some((s.vault_root.clone(), dreamt, files));
+        let waits = Some((s.vault_root.clone(), said, files));
         if pane.waits != waits {
             pane.waits = waits;
-            s.chat.proposals = dream::waiting(s, Some(talk)).into_iter().map(proposal).collect();
+            // Those of a dream under way wait for its end: its file is still being written.
+            let under_way = |p: &dream::Proposal| pane.night.id() == Some(p.dream.as_str());
+            let waiting = dream::waiting(s, Some(talk)).into_iter().filter(|p| !under_way(p));
+            s.chat.proposals = waiting.map(proposal).collect();
+            s.chat.remembers = s.remembered().len();
         }
     }
 }

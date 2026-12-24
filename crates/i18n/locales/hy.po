@@ -7193,3 +7193,40 @@ msgstr "Մոդելը կարդում է նշումները՝ {n} / {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Կարգավորումներ › Ներդրումներ"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Երազել ինքնուրույն"
+
+msgid "What the Assistant Remembers"
+msgstr "Ինչ է հիշում օգնականը"
+
+msgid "Have the Assistant Remember"
+msgstr "Թող օգնականը հիշի"
+
+msgid "Have the Assistant Forget"
+msgstr "Թող օգնականը մոռանա"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Այս պահոցում օրը մեկ անգամ, երբ Pyrite-ին տասը րոպե ոչ ոք չի դիպչել, օգնականը հետ է նայում փոխվածին և առաջարկում դիտարկելիք փոփոխություններ. ոչ մեկը չի անում։ Այս նշումների և զրույցների տեքստը գնում է {model}, {address}, առանց ամեն անգամ հարցնելու"
+
+msgid "Memory"
+msgstr "Հիշողություն"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Ինչ է հիշում օգնականն այս պահոցում. նա տող է առաջարկում, դուք ընդունում եք կամ ոչ, և դրանք ասվում են նրան ամեն հաղորդագրության հետ"
+
+msgid "Remembers: {fact}"
+msgstr "Հիշում է. {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Սրա փոխարեն. {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Օգնականը երազ տեսավ։"
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Ինչ է հիշում օգնականն այս պահոցում, մեկ տող ամեն բանի համար։ Նրա գրածները դուք ընդունել եք. փոխեք, հեռացրեք, ավելացրեք ձերը։"
+
+msgid "its memory"
+msgstr "իր հիշողությունը"

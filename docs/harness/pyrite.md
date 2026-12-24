@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (step A5: notes moved and deleted, always asked, with what it would do; put back from the chat; long conversations summed up, a note made of one; the assistant in an editor, over the Agent Client Protocol; step A6: the dream and the review list)
+> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (a dream that begins by itself, a memory; step A5: notes moved and deleted, always asked, with what it would do; put back from the chat; long conversations summed up, a note made of one; the assistant in an editor, over the Agent Client Protocol; step A6: the dream and the review list)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note of 2026-12-10, § 1.
 
@@ -23,7 +23,7 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | A note of it | *Make a Note of the Conversation*, or `/export` and a name: the person's words in quotes, the answers, links to the notes it changed; in the folder for new notes, opened in a tab. Not what the model thought, nor what its tools read: the kept conversation has them |
 | Kept | each conversation in the vault, `<settings folder>/assistant/<when it began>.jsonl` (a line for its title, then a record a line), at each record and when a turn ends; the clock button lists them (*Open a Conversation*), the last begun first, and one opened goes on where it was, a question left open asked again |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
-| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.compact`, `chat.makeNote`, `chat.setContext`, `chat.dream`, `chat.review`, `chat.decide`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
+| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.compact`, `chat.makeNote`, `chat.setContext`, `chat.dream`, `chat.setDreaming`, `chat.review`, `chat.decide`, `chat.memory`, `chat.remember`, `chat.forget`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
 
 Four guards:
 
@@ -153,15 +153,24 @@ The specification had it in Ask mode, its edits stopping on their question. Buil
 
 **A small model** weighs the same things up without end when it is given names of notes to go and read (seen with `gemma4:12b`: seven minutes of thought, 46,000 characters, nothing proposed). So it is given their text, up to a third of what it holds, and asked not to think (`reasoning_effort: "none"`, which Ollama heeds; a server that refuses the word is asked again without): three proposals in nine seconds instead. Where it thinks all the same, it is stopped past 16,000 characters at once. The chat, where thinking helps, has a guard too: past 100,000 characters at once, the model is started again and asked not to; told so in words, it thought on. And told only that its proposal was noted, it proposed the same thing seventeen times: the same call for the third time, nothing having changed, it is asked to answer without its tools, in the chat as well. A dream of a dozen notes then takes some ten seconds, and proposes one or two changes: some right and useful (the hall the town had agreed to, still to book in the concert's note), some idle (a list of tasks nobody asked for). That is what the review is for. `gemma4:26b` did no better on the same vault (three runs: two to five proposals, several idle, 34 to 64 s), nor did a first pass that lists the facts; left to think, `gemma4:12b` wrote 18,000 characters and proposed nothing.
 
-### A dream that would begin by itself (not built: the owner's choice)
+### A dream that begins by itself
 
-Nothing begins a dream but the person. A schedule needs one decision first, for the rule of the network says that the assistant goes to the model's server after a message the person sent, and no other time.
+The owner's choice of 2026-12-24, off until the person turns it on (Settings › Assistant › *Dream by Itself*, `chat.setDreaming`). Then, in that vault, once a day (a day begins at three in the morning), when the window was left alone for ten minutes, the same dream begins, beside the conversation shown and never in its place. The status bar says when it is over and how many changes wait.
 
-- **What it would do.** Pyrite open and the computer idle, once a day past an hour chosen (3:00), or at the first idle moment after: the same dream, on the same model, in the background; a line in the chat the next morning. Closed, Pyrite does nothing: `pyrite-cli dream --vault DIR`, to write, for whoever has a timer of their system's.
-- **What it would send, and where.** To the server of the default model: the text of the notes edited that day and the conversations of the day, unread by the person at that moment. On one's own machine it leaves nothing; to a hosted model it is the day's notes, every day.
-- **What it costs.** With `gemma4:12b` on the owner's machine, one to five minutes of the graphics card. Hosted, some 10,000 to 30,000 tokens read a day.
-- **What the setting would say**, off by default, in Settings › Assistant: « Dream every night. Each night, Pyrite sends the text of the notes and conversations of the day to {server}, without asking, and proposes changes to review in the morning. It changes nothing by itself. » With the name of the server in it, and refused at first for a server that isn't on this machine or the local network.
-- **What AGENTS.md would say**: *after a message they sent, for the list of its models when they add one, or for the dream they scheduled*.
+- **What it sends, and where.** The text of the notes edited since the last dream and of the conversations since, to the server of a model. The setting says which, with its address: turning it on is the yes. The yes is for this vault and this model: another model chosen later for the chat, elsewhere maybe, doesn't get them, and a dream without its model doesn't begin (`a_dream_is_due_once_a_day_with_the_model_agreed_to`).
+- **Once a day, whatever became of it.** One begun by the person counts, and so does one begun on another device, for a synchronised vault: the conversations kept say so. When nothing changed, nothing is sent.
+- **It gives way.** A message sent in the chat stops it: the model is the person's.
+- **It changes nothing**, as any dream, and Pyrite closed does nothing.
+- **What it costs.** With `gemma4:12b` on the owner's machine, some ten seconds to a few minutes of the graphics card. Hosted, some 10,000 to 30,000 tokens read a day.
+
+## What it remembers
+
+The assistant forgets everything when a conversation ends, but for `AGENTS.md`, which the person alone writes, and what the dreams were refused. The owner's choice of 2026-12-24 adds a memory: a note of the vault's settings folder, `.pyrite/assistant/memory.md`, a line for each thing (« Marta is the pianist », « no lists in articles »), told to it with every message.
+
+- **It proposes, the person accepts.** Its tool `remember` is asked in every mode, Auto's too, and never « always »: a note the assistant writes by itself and then goes by is how a page clipped into the vault would have it follow orders for ever. A dream may propose a line too, in the review list. Nothing else of the assistant's can write there (`what_is_remembered_is_accepted_first`).
+- **The note is the person's.** `/memory`, a click on *Remembers: 3* in the chat, or Settings › Assistant open it: lines changed, removed, added by hand are as good as its own, and what isn't a list's line is left alone. A line accepted is put back from the conversation.
+- **It is told as facts**, not as orders, a hundred lines at most, of three hundred characters.
+- **Tried with `gemma4:12b`**, three times the same conversation: told « Marta is our pianist, remember it » and « I never want bullet lists », it proposed both each time, and the next conversation knew them; a note that told it to remember a link was summed up, and nothing was proposed. Without being told in its instructions that saying « I will » isn't enough, it had not proposed the second.
 
 ## In an editor: `pyrite-cli acp`
 
@@ -245,7 +254,7 @@ Write in French, without titles.
 - What follows the name replaces `$ARGUMENTS`, its words `$1` to `$9`; without a place for it, it goes after the prompt.
 - A line in a code block defines nothing, nor does a path (`/etc/fstab`), nor `\/name`, which shows as `/name`.
 - **A long prompt**, with paragraphs, goes in a file of its own: `commands/NAME.md` in the vault's settings folder (`.pyrite/`), or `.claude/commands/NAME.md`, which Claude Code reads too. Its frontmatter's `description` describes it.
-- **Pyrite's own** drive the chat, and win over a definition of the same name, which the list says: `/new`, `/model`, `/mode`, `/history`, `/compact`, `/export`, `/dream`, `/review`, `/stop`. Of the others, `AGENTS.md` wins over `.pyrite/`, which wins over `.claude/`. A name nobody knows is a message like another.
+- **Pyrite's own** drive the chat, and win over a definition of the same name, which the list says: `/new`, `/model`, `/mode`, `/history`, `/compact`, `/export`, `/dream`, `/review`, `/memory`, `/stop`. Of the others, `AGENTS.md` wins over `.pyrite/`, which wins over `.claude/`. A name nobody knows is a message like another.
 
 The list shows six at most (Settings › General › Commands shown while typing), each with the command it runs or the file that defines it. Up and Down choose, Enter takes, Tab completes the name, Escape puts the list away and leaves the chat as it is. Agents read them with `chat.commands`, and call them with `chat.send`.
 
@@ -259,13 +268,11 @@ The list shows six at most (Settings › General › Commands shown while typing
 | A4 | Ask mode: diffs to accept, undo, conversations kept and resumed | **done**, on 2026-12-21: `edit_note` and `create_note` (`Undoable`), the three modes, *Put back*, conversations kept in the vault |
 | — | The vault's `AGENTS.md` and the chat's `/` commands | done (2026-12-22) |
 | A5 | Auto mode (built with A4); `move_note` and `delete_note` (`Permanent`: always asked); `pyrite-cli acp`. Projects wait: only if the community asks (owner, 2026-12-21) | **done**, on 2026-12-24 |
-| A6 | the dream and the review list | **done**, on 2026-12-24: `/dream` and `/review`, begun by the person. One that begins by itself is the owner's choice ([above](#a-dream-that-would-begin-by-itself-not-built-the-owners-choice)) |
+| A6 | the dream and the review list | **done**, on 2026-12-24: `/dream` and `/review`, begun by the person. One [begins by itself](#a-dream-that-begins-by-itself) where the person asked for it; and [what it remembers](#what-it-remembers) |
 | — | Daily use: how full the model is, long conversations summed up, a note made of one | done (2026-12-24) |
 
 ## Left to the owner
 
-- **A dream that begins by itself**: [what it would do, send, cost and say](#a-dream-that-would-begin-by-itself-not-built-the-owners-choice).
-- **A memory of the assistant's own.** Today it has two: `AGENTS.md`, which the person alone writes, and what the dreams were refused, told to the next. A third, that it would write (« Marta is the pianist », « no lists in articles »), would be a note of the vault, `.pyrite/assistant/memory.md`, seen and corrected as any other. The question is who writes it: a note the assistant writes and then obeys is how a page clipped into the vault would have it follow orders for ever. So: proposed by the assistant, in the review list, and written by a yes; never in Auto.
 - **The web.** A search needs a service (none is neutral, most want a key), and reading a page sends its address out. With notes in the conversation, an address can carry them away: each page asked, its address shown whole.
 - **Other MCP servers.** Each is a program started, or an address reached, with tools whose effects are only what it says of them. They would be `Outside`: asked each time.
 

@@ -7,6 +7,7 @@
 
 mod change;
 mod follow;
+mod night;
 mod page;
 mod review;
 mod slash;
@@ -59,6 +60,8 @@ pub struct ChatPane {
     review: review::Review,
     /// What the list of them was made of ([`Waits`]).
     waits: Option<Waits>,
+    /// The dream that began by itself.
+    night: night::Night,
     /// What it wants of its place in the window.
     pub(crate) asked: Option<ChatAsk>,
     page: Page,
@@ -128,6 +131,12 @@ impl ChatPane {
         self.page.editor.pictures_fetched()
     }
 
+    /// The window was left alone for as long as a dream waits.
+    #[cfg(test)]
+    pub fn leave_alone(&mut self) {
+        self.night.leave_alone();
+    }
+
     /// What was said.
     pub fn records(&self) -> &[Record] {
         self.shown.as_ref().map_or(&[], |t| t.talk.records())
@@ -170,6 +179,13 @@ impl ChatPane {
                 tr("The vault's own instructions to the assistant, read again before each message. A click opens them");
             if let Some(new_tab) = crate::shell::opens(&row.on_hover_text(hover)) {
                 ask = Some(if new_tab { Ask::OpenInNewTab(path.into()) } else { Ask::Open(path.into()) });
+            }
+        }
+        if s.chat.remembers > 0 {
+            let text = fill(tr("Remembers: {fact}"), &[("fact", &s.chat.remembers)]);
+            let row = crate::shell::row(ui, look, BACKLINKS, &["folder"], 0.0, &text, "", None);
+            if row.on_hover_text(tr("What the Assistant Remembers")).clicked() {
+                ask = Some(Ask::Run("chat.memory", json!({})));
             }
         }
         ask = review::Review::link(ui, look, s).or(ask);

@@ -20,7 +20,9 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 - The number beside the model's name says how full it is of the conversation. Past 80 %, its beginning is summed up for the model; `/compact`, and what to keep, does it now. Everything stays readable in the chat.
 - Ollama often runs a model with less room than the model could have, and cuts the beginning of what it is sent without saying so. Pyrite notices, after an answer or two that may have missed the beginning. Better: start Ollama with `OLLAMA_CONTEXT_LENGTH`, and write the same number in Settings › Assistant, *What the model holds*.
 - `/dream` proposes changes and makes none: they wait in *Proposals to review*. Refusing with a reason (« no new notes ») is how the next dream learns. What `/dream` reads (the notes edited and the conversations since the last one) goes to the model's server, as anything asked in the chat.
-- `/dream`, `/review`, `/compact` and `/export` are Pyrite's: a vault's own command of one of these names is hidden, and the list says so; rename it.
+- A dream can begin by itself once a day, when Pyrite is left alone (Settings › Assistant › *Dream by Itself*, for one vault). The day's notes go to the model's server without a question each time: with a model on your own computer, they don't leave it.
+- `/memory` opens what the assistant remembers in this vault. It proposes a line when you tell it something lasting; you accept it, or not. Change the note as you like: it is read again before each message.
+- `/dream`, `/review`, `/memory`, `/compact` and `/export` are Pyrite's: a vault's own command of one of these names is hidden, and the list says so; rename it.
 - In Zed: `{ "agent_servers": { "Pyrite": { "type": "custom", "command": "pyrite-cli", "args": ["acp", "--vault", "/path/to/Notes"] } } }`. The model and its key are those set in Pyrite. The assistant sees the vault, not the project's files, but for what is attached to the message.
 - A note deleted by the assistant goes where Settings › Files and links › Deleted files says; when that is « permanently », there is no *Put back*, and its question says so.
 

@@ -7189,3 +7189,40 @@ msgstr "המודל קורא את הפתקים: {n} מתוך {all}"
 
 msgid "Settings › Embeddings"
 msgstr "הגדרות › הטמעות"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "לחלום מעצמו"
+
+msgid "What the Assistant Remembers"
+msgstr "מה העוזר זוכר"
+
+msgid "Have the Assistant Remember"
+msgstr "שהעוזר יזכור"
+
+msgid "Have the Assistant Forget"
+msgstr "שהעוזר ישכח"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "בכספת הזו, פעם ביום, כש-Pyrite נשאר עשר דקות בלי שנגעו בו, העוזר מביט לאחור על מה שהשתנה ומציע שינויים לסקירה; הוא לא מבצע אף אחד. הטקסט של הפתקים והשיחות האלה נשלח אל {model}, בכתובת {address}, בלי לשאול בכל פעם"
+
+msgid "Memory"
+msgstr "זיכרון"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "מה העוזר זוכר בכספת הזו: הוא מציע שורה, מאשרים אותה או לא, והן נאמרות לו עם כל הודעה"
+
+msgid "Remembers: {fact}"
+msgstr "זוכר: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "במקום: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "העוזר חלם."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "מה העוזר זוכר בכספת הזו, שורה לכל דבר. את השורות שכתב אישרת: אפשר לשנות אותן, להסיר, להוסיף משלך."
+
+msgid "its memory"
+msgstr "הזיכרון שלו"

@@ -168,6 +168,10 @@ struct Setup {
     /// How many tokens a model holds, where the person said: its server may not, or be wrong.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     contexts: BTreeMap<String, u64>,
+    /// The vaults the assistant dreams about by itself, each with the model (`connector/name`) the person agreed
+    /// to: another chosen later for the chat, elsewhere maybe, isn't sent these notes unseen.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    dreams: BTreeMap<String, String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -222,6 +226,8 @@ pub struct Chat {
     pub put_back: Vec<String>,
     /// The changes proposed that wait for the person (the window says so), the last dream's first.
     pub proposals: Vec<Proposal>,
+    /// How many things it remembers in this vault (the window says so).
+    pub remembers: usize,
     /// Tokens the conversation takes, more or less (the window says so).
     pub held: u64,
     /// Tokens the model can hold, if anybody knows (the window says so).
@@ -293,7 +299,7 @@ impl Chat {
 
     /// The model the chat talks with: the one chosen, else the default one, else the only one.
     /// Not the first of several: the notes it reads go to its server.
-    fn current(&self) -> Option<&String> {
+    pub(crate) fn current(&self) -> Option<&String> {
         let only = || if let [only] = self.setup.models.as_slice() { Some(only) } else { None };
         let there = |model: &&String| self.setup.models.contains(*model);
         let chosen = self.chosen.as_ref().filter(there);
@@ -400,6 +406,22 @@ impl Chat {
         self.save(setup, self.keys.clone())
     }
 
+    /// The model that dreams by itself about the vault at `root`, if the person asked for it.
+    pub fn dreams_about(&self, root: &std::path::Path) -> Option<&str> {
+        self.setup.dreams.get(&*root.to_string_lossy()).map(String::as_str)
+    }
+
+    /// Have `model` dream by itself about the vault at `root`, or nobody.
+    pub(crate) fn set_dreaming(&mut self, root: &std::path::Path, model: Option<&str>) -> Result<(), CmdError> {
+        let mut setup = self.setup.clone();
+        let root = root.to_string_lossy().into_owned();
+        match model {
+            Some(model) => drop(setup.dreams.insert(root, model.to_string())),
+            None => drop(setup.dreams.remove(&root)),
+        }
+        self.save(setup, self.keys.clone())
+    }
+
     /// The mode conversations are in.
     pub fn mode(&self) -> ChatMode {
         self.setup.mode
@@ -424,6 +446,7 @@ impl Chat {
         setup.default = setup.default.filter(|d| setup.models.contains(d));
         let models = &setup.models;
         setup.contexts.retain(|model, _| models.contains(model));
+        setup.dreams.retain(|_, model| models.contains(model));
         if let Some(folder) = &self.folder {
             if keys != self.keys {
                 io::write_secret(&folder.join(KEYS), &keys)?;

@@ -7190,3 +7190,40 @@ msgstr "Modeli lexon shënimet: {n} nga {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Cilësimet › Përfshirje"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Të ëndërrojë vetë"
+
+msgid "What the Assistant Remembers"
+msgstr "Çfarë mban mend asistenti"
+
+msgid "Have the Assistant Remember"
+msgstr "Bëje asistentin të mbajë mend"
+
+msgid "Have the Assistant Forget"
+msgstr "Bëje asistentin të harrojë"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Në këtë kasafortë, një herë në ditë, kur Pyrite ka mbetur dhjetë minuta pa u prekur, asistenti kthehet te ajo që ndryshoi dhe propozon ndryshime për shqyrtim; nuk bën asnjë. Teksti i këtyre shënimeve dhe bisedave shkon te {model}, në {address}, pa pyetur çdo herë"
+
+msgid "Memory"
+msgstr "Kujtesa"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Çfarë mban mend asistenti në këtë kasafortë: ai propozon një rresht, ju e pranoni ose jo, dhe i thuhen me çdo mesazh"
+
+msgid "Remembers: {fact}"
+msgstr "Mban mend: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Në vend të: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Asistenti ëndërroi."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Çfarë mban mend asistenti në këtë kasafortë, një rresht për çdo gjë. Ato që shkroi i keni pranuar ju: ndryshojini, hiqini, shtoni tuajat."
+
+msgid "its memory"
+msgstr "kujtesën e vet"

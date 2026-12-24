@@ -57,6 +57,7 @@ fn choice(
 ///   `embeddings.list` lists them, changed with the `embeddings.*` commands;
 /// - `hotkeys`: no value: the list of [`Session::hotkeys`], changed with `hotkeys.set`.
 ///
+/// `fills`, when there: what the places of `doc` hold (`{model}`), names that aren't translated.
 /// `params`, when there: more parameters of its command. `literal`: `label` is a name of the
 /// user's, not a text to translate.
 #[allow(clippy::too_many_lines, reason = "a table: one row per case")]
@@ -340,6 +341,14 @@ pub fn describe(s: &Session) -> Value {
             {"id": crate::cmd::chat::MODELS, "label": "Models", "doc": "Those the chat's menu offers. A conversation begins with the default one", "kind": "models", "models": s.chat.models(), "connectors": s.chat.connectors(), "command": "chat.setModel"},
             {"id": "context", "label": "What the model holds", "doc": "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says", "kind": "number", "value": s.chat.context().unwrap_or(0) / 1_000, "min": 0, "max": 1_000, "command": "chat.setContext", "param": "thousands"},
         ]}));
+        if let Some(settings) = sections.last_mut().and_then(|sec| sec.get_mut("settings")?.as_array_mut()) {
+            settings.extend(crate::cmd::dream::setting(s));
+            settings.extend(s.settings_dir().is_some().then(|| {
+                json!({"id": "memory", "label": "Memory", "kind": "actions",
+                       "doc": "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message",
+                       "actions": [{"label": "What the Assistant Remembers", "command": "chat.memory", "enabled": true}]})
+            }));
+        }
     }
     // The attachments' folder, under the choice that needs one: a subfolder's name, or a folder.
     let attachment_row = match attachment_location {

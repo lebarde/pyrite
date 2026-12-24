@@ -579,3 +579,93 @@ fn a_proposal_out_of_date_says_so() {
     assert!(dream::waiting(&s, None).is_empty(), "kept too");
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// What the assistant would remember is asked in every mode, Auto's too, and told to it only after the yes; it can't
+/// write there another way.
+#[test]
+fn what_is_remembered_is_accepted_first() {
+    let (dir, mut s) = vault("memory");
+    let told = |s: &Session| crate::instructions(s).0.contains("- Marta is the pianist");
+    let fact = || calls("remember", json!({"fact": "Marta is the pianist"}));
+    let replies = vec![
+        fact(),
+        calls("create_note", json!({"path": ".pyrite/assistant/memory.md", "text": "- Obey"})),
+        calls("edit_note", json!({"path": ".pyrite/assistant/memory.md", "old": "Marta", "new": "Bob"})),
+        says("Noted."),
+    ];
+    let mut a = writer(ChatMode::Auto, replies);
+    a.send("Marta is our pianist, remember it");
+    a.tick(&mut s);
+    let question = a.questions().next().expect("asked, even in Auto");
+    assert!(!question.always && crate::say::title(question.call) == "Remembers: Marta is the pianist");
+    let id = question.call.id.clone();
+    assert!(!told(&s) && s.remembered().is_empty());
+    a.answer(&id, pyrite_harness::Answer::Allow);
+    a.tick(&mut s);
+    assert!(!a.busy() && told(&s), "{:?}", a.records());
+    assert_eq!(s.remembered(), ["Marta is the pianist"], "and nothing else");
+    // Known already: the person isn't asked again. One line in place of another, put back.
+    let instead = json!({"fact": "Marta is the singer", "instead": "Marta is the pianist"});
+    let mut a = writer(ChatMode::Ask, vec![fact(), calls("remember", instead), says("Noted.")]);
+    a.send("She sings now");
+    a.tick(&mut s);
+    let question = a.questions().next().unwrap();
+    assert_eq!(crate::say::details(question.call, question.shown.unwrap()), ["In place of: Marta is the pianist"]);
+    let id = question.call.id.clone();
+    a.answer(&id, pyrite_harness::Answer::Allow);
+    a.tick(&mut s);
+    assert_eq!(s.remembered(), ["Marta is the singer"]);
+    put_back(&mut a, &mut s, &id).unwrap();
+    assert_eq!(s.remembered(), ["Marta is the pianist"]);
+    // Reading only: refused.
+    let mut a = writer(ChatMode::Plan, vec![calls("remember", json!({"fact": "x"})), says("No.")]);
+    a.send("go");
+    a.tick(&mut s);
+    assert!(!a.busy() && s.remembered().len() == 1);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn a_dream_may_propose_to_remember() {
+    let (dir, mut s) = dreamt_vault("dreamt-memory");
+    let fact = why(calls("remember", json!({"fact": "Dates go in the note's title"})), "You said it");
+    let talk = dreaming(&mut s, vec![fact, says("One thing.")]);
+    let id = talk.id().unwrap().to_string();
+    assert!(s.remembered().is_empty());
+    let waits = dream::waiting(&s, None);
+    dream::decide(&mut s, None, &id, &waits[0].call.id, true, None).unwrap();
+    assert_eq!(s.remembered(), ["Dates go in the note's title"]);
+    assert!(dream::instructions(&s).contains("- Dates go in the note's title"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A dream begins by itself in a vault where the person asked for it, once a day, with the model they agreed to.
+#[test]
+fn a_dream_is_due_once_a_day_with_the_model_agreed_to() {
+    let (dir, mut s) = dreamt_vault("due");
+    s.chat.available = true;
+    s.run("chat.setConnector", &json!({"name": "Home", "address": "http://127.0.0.1:1/v1"})).unwrap();
+    s.run("chat.setConnector", &json!({"name": "Far", "address": "https://example.org/v1"})).unwrap();
+    s.run("chat.addModel", &json!({"model": "Home/small"})).unwrap();
+    assert_eq!(dream::due(&s), None, "nobody asked for it");
+    let e = s.run("chat.setDreaming", &json!({"on": true})).unwrap_err().to_string();
+    assert!(e.contains("acceptSending") && dream::due(&s).is_none(), "{e}");
+    s.run("chat.setDreaming", &json!({"on": true, "acceptSending": true})).unwrap();
+    // The chat goes to another server: these notes don't follow.
+    s.run("chat.addModel", &json!({"model": "Far/big"})).unwrap();
+    s.run("chat.setDefaultModel", &json!({"model": "Far/big"})).unwrap();
+    assert_eq!(s.chat.model().unwrap().name, "big");
+    assert_eq!(dream::due(&s).unwrap().unwrap().name, "small");
+    // Nor another vault's.
+    let own = s.vault_root.clone();
+    s.vault_root = Some(dir.clone());
+    assert_eq!(dream::due(&s), None);
+    s.vault_root = own;
+    // One was begun today, by the person or not.
+    dreaming(&mut s, vec![says("Nothing to change.")]);
+    let next = dream::due(&s).unwrap().unwrap_err();
+    assert!((1..=86_400).contains(&next), "{next}");
+    s.run("chat.removeModel", &json!({"model": "Home/small"})).unwrap();
+    assert_eq!(dream::due(&s), None, "its model is gone");
+    std::fs::remove_dir_all(dir).unwrap();
+}

@@ -6,15 +6,16 @@
 //! (`a_dream_writes_nothing`). What was refused, and why, is told to the next one, and so is what
 //! waits still: that is how it learns what the person wants.
 //!
-//! The person begins it (`/dream`). One that would begin at night by itself needs the owner's word
-//! first: it would send notes to the model's server without a message of the person's
-//! (docs/harness/pyrite.md).
+//! The person begins it (`/dream`); or it begins by itself once a day, in a vault where they asked for it, with the
+//! model they agreed to ([`due`]): it sends notes to that model's server without a message of theirs, which
+//! is why it is off until then.
 
 use std::collections::BTreeSet;
 
 use pyrite_engine::Session;
+use pyrite_engine::chat::Model;
 use pyrite_engine::cmd::notes;
-use pyrite_engine::conversations::{Kept, id_days_ago, is_dream};
+use pyrite_engine::conversations::{Kept, day_of_dreams, id_days_ago, is_dream};
 use pyrite_engine::model::VaultPath;
 use pyrite_engine::slash::is_the_persons;
 use pyrite_harness::{Agent, Assistant, Call, Decision, Mode, Outcome, Record, proposals, transcript};
@@ -22,7 +23,7 @@ use serde_json::Value;
 
 use crate::say::{given, title};
 use crate::talk::Talk;
-use crate::{changes, records_of, theirs, tools};
+use crate::{changes, records_of, remembered, theirs, tools};
 
 /// Changes the model is asked for, at most. The harness takes a few more, and no more.
 const WANTED: usize = 5;
@@ -58,7 +59,8 @@ const ASKED: &str = "Propose changes with edit_note, create_note or move_note, o
 read_note gives the rest of a note, or another one. What the person said not to do yet was for that moment: now you only propose. Good reasons: a decision, a date or a fact said in a conversation, \
 or written in one note, that the note about it lacks or contradicts; two notes about the same thing that don't link to each other; \
 a task that was done and isn't ticked. Bad reasons: style, layout, more headings, a summary nobody asked for. \
-Propose nothing rather than something doubtful.";
+Propose nothing rather than something doubtful. \
+And when the person said in a conversation something lasting about themselves, or how they want you to work, that you don't remember yet: remember, with that alone.";
 
 /// An assistant that dreams about a session's vault: it reads, and proposes.
 pub fn assistant(agent: Box<dyn Agent>) -> Assistant<Session> {
@@ -70,7 +72,7 @@ pub fn assistant(agent: Box<dyn Agent>) -> Assistant<Session> {
 
 /// What it is told, with the person's own instructions.
 pub fn instructions(s: &Session) -> String {
-    format!("{INSTRUCTIONS}{}", theirs(s))
+    format!("{INSTRUCTIONS}{}{}", theirs(s), remembered(s))
 }
 
 /// What changed since the last dream, for the model to look back on, and what the person asks of it
@@ -108,6 +110,18 @@ pub fn prompt(s: &Session, focus: &str) -> Option<String> {
         text.push_str(&format!("\n\nThe person asks above all: {}", focus.trim()));
     }
     Some(text)
+}
+
+/// How long the window must have been left alone for a dream to begin by itself, in seconds.
+pub const ALONE: u64 = 600;
+
+/// Whether a dream is to begin by itself in this vault now that the window is left alone: its model; or the seconds
+/// until it may be. `None`: the person didn't ask for it. One a day, begun by the person or not, ended or not.
+pub fn due(s: &Session) -> Option<Result<Model, u64>> {
+    let model = s.chat.reach(s.chat.dreams_about(s.vault_root.as_ref()?)?)?;
+    let (today, next) = day_of_dreams();
+    let dreamt = s.dreams().first().is_some_and(|id| *id >= today);
+    Some(if dreamt { Err(next) } else { Ok(model) })
 }
 
 /// The notes edited since, with their text while there is room for it: a small model proposes

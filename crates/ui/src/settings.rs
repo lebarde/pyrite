@@ -416,7 +416,10 @@ impl<'a> Setting<'a> {
             self.run(runs, self.set_to(json!(!self.value.as_bool().unwrap_or(false))));
         }
         if let Some(doc) = at(self.set, "doc").as_str().filter(|d| !d.is_empty()) {
-            ui.weak(tr(doc));
+            let named = at(self.set, "fills").as_object().into_iter().flatten();
+            let fills: Vec<(&str, &str)> = named.map(|(k, v)| (k.as_str(), v.as_str().unwrap_or(""))).collect();
+            let fills: Vec<(&str, &dyn std::fmt::Display)> = fills.iter().map(|(k, v)| (*k, v as _)).collect();
+            ui.weak(pyrite_i18n::fill(tr(doc), &fills));
         }
     }
 

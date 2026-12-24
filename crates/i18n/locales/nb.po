@@ -7185,3 +7185,40 @@ msgstr "Modellen leser notatene: {n} av {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Innstillinger › Innbygginger"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Drøm av seg selv"
+
+msgid "What the Assistant Remembers"
+msgstr "Hva assistenten husker"
+
+msgid "Have the Assistant Remember"
+msgstr "La assistenten huske"
+
+msgid "Have the Assistant Forget"
+msgstr "La assistenten glemme"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "I dette hvelvet ser assistenten én gang om dagen, når Pyrite har vært urørt i ti minutter, tilbake på det som er endret og foreslår endringer til gjennomgang; den gjør ingen. Teksten i disse notatene og samtalene går til {model}, på {address}, uten å spørre hver gang"
+
+msgid "Memory"
+msgstr "Minne"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Hva assistenten husker i dette hvelvet: den foreslår en linje, du godtar den eller ikke, og de sies til den med hver melding"
+
+msgid "Remembers: {fact}"
+msgstr "Husker: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "I stedet for: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Assistenten har drømt."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Hva assistenten husker i dette hvelvet, en linje for hver ting. Du har godtatt dem den skrev: endre dem, fjern dem, legg til dine egne."
+
+msgid "its memory"
+msgstr "minnet sitt"

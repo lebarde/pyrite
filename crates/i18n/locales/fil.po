@@ -7195,3 +7195,40 @@ msgstr "Binabasa ng modelo ang mga tala: {n} sa {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Mga setting › Mga embedding"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Kusang managinip"
+
+msgid "What the Assistant Remembers"
+msgstr "Ang natatandaan ng assistant"
+
+msgid "Have the Assistant Remember"
+msgstr "Ipatanda sa assistant"
+
+msgid "Have the Assistant Forget"
+msgstr "Ipalimot sa assistant"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Sa vault na ito, minsan sa isang araw, kapag sampung minutong hindi nagalaw ang Pyrite, binabalikan ng assistant ang mga nabago at nagmumungkahi ng mga pagbabagong susuriin; wala itong ginagawa sa mga iyon. Pupunta ang teksto ng mga tala at usapang ito sa {model}, sa {address}, nang hindi nagtatanong sa bawat pagkakataon"
+
+msgid "Memory"
+msgstr "Memorya"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Ang natatandaan ng assistant sa vault na ito: nagmumungkahi ito ng isang linya, tatanggapin mo o hindi, at sinasabi ang mga ito rito sa bawat mensahe"
+
+msgid "Remembers: {fact}"
+msgstr "Tinatandaan: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Kapalit ng: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Nanaginip ang assistant."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Ang natatandaan ng assistant sa vault na ito, isang linya sa bawat bagay. Tinanggap mo ang mga isinulat nito: baguhin, alisin, dagdagan ng sa iyo."
+
+msgid "its memory"
+msgstr "ang memorya nito"

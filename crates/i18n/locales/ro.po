@@ -7201,3 +7201,40 @@ msgstr "Modelul citește notele: {n} din {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Setări › Embeddinguri"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Visează de la sine"
+
+msgid "What the Assistant Remembers"
+msgstr "Ce ține minte asistentul"
+
+msgid "Have the Assistant Remember"
+msgstr "Fă asistentul să țină minte"
+
+msgid "Have the Assistant Forget"
+msgstr "Fă asistentul să uite"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "În acest seif, o dată pe zi, când Pyrite a stat zece minute neatins, asistentul revine la ce s-a schimbat și propune modificări de revizuit; nu face niciuna. Textul acestor note și conversații merge la {model}, la {address}, fără să întrebe de fiecare dată"
+
+msgid "Memory"
+msgstr "Memorie"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Ce ține minte asistentul în acest seif: propune un rând, dumneavoastră îl acceptați sau nu, și îi sunt spuse cu fiecare mesaj"
+
+msgid "Remembers: {fact}"
+msgstr "Ține minte: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "În loc de: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Asistentul a visat."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Ce ține minte asistentul în acest seif, un rând pentru fiecare lucru. Le-ați acceptat pe cele scrise de el: schimbați-le, ștergeți-le, adăugați-le pe ale dumneavoastră."
+
+msgid "its memory"
+msgstr "memoria sa"

@@ -7163,3 +7163,40 @@ msgstr "模型正在閱讀筆記：{n} / {all}"
 
 msgid "Settings › Embeddings"
 msgstr "設定 › 嵌入"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "自行做夢"
+
+msgid "What the Assistant Remembers"
+msgstr "助理記住的內容"
+
+msgid "Have the Assistant Remember"
+msgstr "讓助理記住"
+
+msgid "Have the Assistant Forget"
+msgstr "讓助理忘記"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "在此儲存庫中，每天一次，當 Pyrite 十分鐘無人觸碰時，助理會回顧變更並提出待檢視的修改；它自己不做任何修改。這些筆記和對話的文字會傳送到 {address} 的 {model}，不再逐次詢問"
+
+msgid "Memory"
+msgstr "記憶"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "助理在此儲存庫中記住的內容：它提出一行，由你決定是否接受，每則訊息都會告訴它這些內容"
+
+msgid "Remembers: {fact}"
+msgstr "記住：{fact}"
+
+msgid "In place of: {fact}"
+msgstr "取代：{fact}"
+
+msgid "The assistant dreamt."
+msgstr "助理做了夢。"
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "助理在此儲存庫中記住的內容，每件事一行。它寫下的都經你接受：可以修改、刪除，也可以加入你自己的。"
+
+msgid "its memory"
+msgstr "它的記憶"

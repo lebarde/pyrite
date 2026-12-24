@@ -105,7 +105,7 @@ impl Review {
         let mut ask = None;
         let card = change::Card { title: say::title(&call), details: &details, call: &call, height: LINES_HEIGHT };
         let title = card.show(ui, look, |ui, look| ask = self.answers(ui, look, p));
-        if title.clicked() && !matches!(p.tool.as_str(), "create_note") {
+        if title.clicked() && !matches!(p.tool.as_str(), "create_note" | "remember") {
             return Some(Ask::Open(say::given(&call, "path").to_string()));
         }
         ask

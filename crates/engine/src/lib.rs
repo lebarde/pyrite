@@ -88,6 +88,7 @@ pub mod log;
 pub mod media;
 #[cfg(any(target_arch = "wasm32", test))]
 pub mod memfs;
+pub mod memory;
 pub mod mermaid;
 pub mod names;
 pub mod options;

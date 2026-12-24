@@ -7215,3 +7215,40 @@ msgstr "Il-mudell qed jaqra n-noti: {n} minn {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Settings › Embeddings"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Joħlom waħdu"
+
+msgid "What the Assistant Remembers"
+msgstr "X’jiftakar l-assistent"
+
+msgid "Have the Assistant Remember"
+msgstr "Ġiegħel lill-assistent jiftakar"
+
+msgid "Have the Assistant Forget"
+msgstr "Ġiegħel lill-assistent jinsa"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "F’din il-kaxxaforti, darba kuljum, meta Pyrite jibqa’ għaxar minuti mingħajr ma jintmess, l-assistent iħares lura lejn dak li nbidel u jipproponi bidliet x’jiġu riveduti; ma jagħmel l-ebda waħda. It-test ta’ dawn in-noti u l-konversazzjonijiet imur għand {model}, f’{address}, mingħajr ma jistaqsi kull darba"
+
+msgid "Memory"
+msgstr "Memorja"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "X’jiftakar l-assistent f’din il-kaxxaforti: jipproponi linja, int taċċettaha jew le, u jingħadulu ma’ kull messaġġ"
+
+msgid "Remembers: {fact}"
+msgstr "Jiftakar: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Minflok: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "L-assistent ħolom."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "X’jiftakar l-assistent f’din il-kaxxaforti, linja għal kull ħaġa. Dawk li kiteb aċċettajthom int: ibdilhom, neħħihom, żid tiegħek."
+
+msgid "its memory"
+msgstr "il-memorja tiegħu"

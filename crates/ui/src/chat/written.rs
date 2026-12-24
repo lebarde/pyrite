@@ -52,9 +52,9 @@ pub(super) enum Kind {
     Proposed,
 }
 
-/// The tools that change notes, which a line under the steps names, with a way to put back
-/// what they did.
-const CHANGES: [&str; 4] = ["edit_note", "create_note", "move_note", "delete_note"];
+/// The tools that change notes, or what the assistant remembers, which a line under the steps names, with a way to
+/// put back what they did.
+const CHANGES: [&str; 5] = ["edit_note", "create_note", "move_note", "delete_note", "remember"];
 
 /// The conversation as a note.
 #[derive(Debug, Default, PartialEq)]
@@ -191,6 +191,7 @@ impl Writer<'_> {
                     fill(tr("Moved {note} to {place}"), &[("note", &note), ("place", &place(given(call, "to")))])
                 }
                 "delete_note" => fill(tr("Deleted {note}"), &[("note", &note)]),
+                "remember" => title(call),
                 _ => fill(tr("Changed {note}"), &[("note", &note)]),
             };
             let said = if back { fill(tr("{change}, put back"), &[("change", &said)]) } else { said };
@@ -317,6 +318,7 @@ fn summary<'a>(steps: impl Iterator<Item = &'a Record>, records: &[Record]) -> S
                 "create_note" => (changed(call, Did::Created), note_name(given(call, "path"))),
                 "move_note" => (changed(call, Did::Moved), note_name(given(call, "path"))),
                 "delete_note" => (changed(call, Did::Deleted), note_name(given(call, "path"))),
+                "remember" => (changed(call, Did::Edited), tr("its memory").to_string()),
                 tool => (Did::Called, one_line(tool, MAX_SHOWN)),
             },
             _ => continue,
@@ -398,9 +400,8 @@ pub(super) fn diff_lines(call: &Call) -> Vec<String> {
 /// the same, as it came.
 fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
     let mut lines = match call.tool.as_str() {
-        "read_note" | "search" | "current_note" | "open_note" | "list_notes" | "move_note" | "delete_note" => {
-            Vec::new()
-        }
+        "read_note" | "search" | "current_note" | "open_note" | "list_notes" | "move_note" | "delete_note"
+        | "remember" => Vec::new(),
         "edit_note" | "create_note" => diff_lines(call),
         _ => fields(&call.parameters, ""),
     };

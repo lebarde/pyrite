@@ -7199,3 +7199,40 @@ msgstr "Model czyta notatki: {n} z {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Ustawienia › Osadzenia"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Śnij samodzielnie"
+
+msgid "What the Assistant Remembers"
+msgstr "Co pamięta asystent"
+
+msgid "Have the Assistant Remember"
+msgstr "Niech asystent zapamięta"
+
+msgid "Have the Assistant Forget"
+msgstr "Niech asystent zapomni"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "W tym sejfie raz dziennie, gdy Pyrite nie był dotykany przez dziesięć minut, asystent wraca do tego, co się zmieniło, i proponuje zmiany do przejrzenia; żadnej nie wprowadza. Tekst tych notatek i rozmów trafia do {model}, pod {address}, bez pytania za każdym razem"
+
+msgid "Memory"
+msgstr "Pamięć"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Co asystent pamięta w tym sejfie: proponuje wiersz, Ty go przyjmujesz lub nie, a są mu one podawane z każdą wiadomością"
+
+msgid "Remembers: {fact}"
+msgstr "Pamięta: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Zamiast: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Asystent śnił."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Co asystent pamięta w tym sejfie, po wierszu na każdą rzecz. Te, które napisał, zostały przez Ciebie przyjęte: zmieniaj je, usuwaj, dodawaj własne."
+
+msgid "its memory"
+msgstr "swoją pamięć"

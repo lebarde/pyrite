@@ -33,6 +33,7 @@ pub fn title(call: &Call) -> String {
         "create_note" => fill(tr("Creates {note}"), &[("note", &note())]),
         "move_note" => fill(tr("Moves {note} to {place}"), &[("note", &note()), ("place", &place(given(call, "to")))]),
         "delete_note" => fill(tr("Deletes {note}"), &[("note", &note())]),
+        "remember" => fill(tr("Remembers: {fact}"), &[("fact", &one_line(given(call, "fact"), MAX_SHOWN))]),
         tool => one_line(tool, MAX_SHOWN),
     }
 }
@@ -43,6 +44,10 @@ pub fn details(call: &Call, shown: &Value) -> Vec<String> {
     match call.tool.as_str() {
         "move_note" => moving(shown),
         "delete_note" => deleting(shown),
+        "remember" => {
+            let before = shown.get("instead").and_then(Value::as_str);
+            before.map(|b| fill(tr("In place of: {fact}"), &[("fact", &b)])).into_iter().collect()
+        }
         _ => Vec::new(),
     }
 }

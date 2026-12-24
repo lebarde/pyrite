@@ -37,7 +37,7 @@ const MAX_NAME: usize = 40;
 
 /// The names Pyrite keeps for itself: the command each one runs, and the parameter what follows
 /// the name goes in. The first ones show when nothing more than the `/` is typed.
-pub const BUILT_IN: [(&str, &str, Option<&str>); 9] = [
+pub const BUILT_IN: [(&str, &str, Option<&str>); 10] = [
     ("new", "chat.new", None),
     ("model", "chat.setModel", Some("model")),
     ("mode", "chat.setMode", Some("mode")),
@@ -46,6 +46,7 @@ pub const BUILT_IN: [(&str, &str, Option<&str>); 9] = [
     ("export", "chat.makeNote", Some("name")),
     ("dream", "chat.dream", Some("focus")),
     ("review", "chat.review", None),
+    ("memory", "chat.memory", None),
     ("stop", "chat.stop", None),
 ];
 
@@ -363,7 +364,7 @@ mod tests {
             assert_eq!(s.typed_in_chat(text), Typed::Text, "{text}");
         }
         let names = |typed: &str| s.slash_commands(typed).into_iter().map(|o| o.name).collect::<Vec<_>>();
-        assert_eq!(names("st"), ["stop", "history"], "the start of a name first");
+        assert_eq!(names("st"), ["stop", "history", "memory"], "the start of a name first, then what is said of it");
         assert_eq!(names("weekly"), ["week"], "by what is said of it");
         let hidden = s.slash_commands("stop");
         assert_eq!(hidden.first().and_then(|o| o.hides.as_deref()), Some(AGENTS));

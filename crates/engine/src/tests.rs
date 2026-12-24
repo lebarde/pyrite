@@ -846,7 +846,12 @@ fn every_text_the_window_shows_is_translated() {
     names.extend(Lang::ALL.iter().map(|l| l.name()));
     // (The system's fonts go by their own names.)
     names.extend(crate::system_fonts::families().iter().map(|f| f.name.as_str()));
+    // In a vault, with a model: the assistant's settings show whole.
+    s.vault_root = Some(nowhere);
+    s.run("chat.setConnector", &serde_json::json!({"name": "Home", "address": "http://127.0.0.1:1/v1"})).unwrap();
+    s.run("chat.addModel", &serde_json::json!({"model": "Home/small"})).unwrap();
     let desc = crate::cmd::settings::describe(&s);
+    assert!(desc.to_string().contains("chat.setDreaming"));
     for sec in desc["sections"].as_array().into_iter().flatten() {
         check(sec["label"].as_str().unwrap_or(""), "section");
         for set in sec["settings"].as_array().into_iter().flatten() {

@@ -7210,3 +7210,40 @@ msgstr "Model bere zapiske: {n} od {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Nastavitve › Vložitve"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Sanjaj sam od sebe"
+
+msgid "What the Assistant Remembers"
+msgstr "Kaj si pomočnik zapomni"
+
+msgid "Have the Assistant Remember"
+msgstr "Naj si pomočnik zapomni"
+
+msgid "Have the Assistant Forget"
+msgstr "Naj pomočnik pozabi"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "V tem trezorju se pomočnik enkrat na dan, ko se Pyrita deset minut nihče ne dotakne, ozre na to, kar se je spremenilo, in predlaga spremembe za pregled; nobene ne naredi. Besedilo teh zapiskov in pogovorov gre v {model}, na {address}, brez vprašanja vsakič"
+
+msgid "Memory"
+msgstr "Spomin"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Kaj si pomočnik zapomni v tem trezorju: predlaga vrstico, vi jo sprejmete ali ne, in povedo se mu z vsakim sporočilom"
+
+msgid "Remembers: {fact}"
+msgstr "Zapomni si: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Namesto: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Pomočnik je sanjal."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Kaj si pomočnik zapomni v tem trezorju, vrstica za vsako stvar. Tiste, ki jih je napisal, ste sprejeli: spremenite jih, odstranite, dodajte svoje."
+
+msgid "its memory"
+msgstr "svoj spomin"

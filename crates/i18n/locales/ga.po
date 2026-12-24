@@ -7230,3 +7230,40 @@ msgstr "Tá an tsamhail ag léamh na nótaí: {n} as {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Socruithe › Leabuithe"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Taibhreamh uaidh féin"
+
+msgid "What the Assistant Remembers"
+msgstr "A gcuimhníonn an cúntóir air"
+
+msgid "Have the Assistant Remember"
+msgstr "Cuir i gcuimhne don chúntóir"
+
+msgid "Have the Assistant Forget"
+msgstr "Lig don chúntóir dearmad a dhéanamh"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Sa chruinneachán seo, uair sa lá, nuair a fágadh Pyrite deich nóiméad gan teagmháil, féachann an cúntóir siar ar ar athraigh agus molann sé athruithe le hathbhreithniú; ní dhéanann sé ceann ar bith. Téann téacs na nótaí agus na gcomhráite seo chuig {model}, ag {address}, gan fiafraí gach uair"
+
+msgid "Memory"
+msgstr "Cuimhne"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "A gcuimhníonn an cúntóir air sa chruinneachán seo: molann sé líne, glacann tú léi nó ní ghlacann, agus insítear dó iad le gach teachtaireacht"
+
+msgid "Remembers: {fact}"
+msgstr "Cuimhníonn ar: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "In ionad: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Bhí taibhreamh ag an gcúntóir."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "A gcuimhníonn an cúntóir air sa chruinneachán seo, líne do gach rud. Ghlac tú leo siúd a scríobh sé: athraigh iad, bain iad, cuir do chuid féin leis."
+
+msgid "its memory"
+msgstr "a chuimhne"

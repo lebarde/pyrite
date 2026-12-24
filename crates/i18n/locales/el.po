@@ -7196,3 +7196,40 @@ msgstr "Το μοντέλο διαβάζει τις σημειώσεις: {n} α
 
 msgid "Settings › Embeddings"
 msgstr "Ρυθμίσεις › Ενσωματώσεις"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Να ονειρεύεται μόνος του"
+
+msgid "What the Assistant Remembers"
+msgstr "Τι θυμάται ο βοηθός"
+
+msgid "Have the Assistant Remember"
+msgstr "Να το θυμάται ο βοηθός"
+
+msgid "Have the Assistant Forget"
+msgstr "Να το ξεχάσει ο βοηθός"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Σε αυτό το θησαυροφυλάκιο, μία φορά την ημέρα, όταν το Pyrite μείνει δέκα λεπτά ανέγγιχτο, ο βοηθός ξανακοιτά ό,τι άλλαξε και προτείνει αλλαγές προς έλεγχο· δεν κάνει καμία. Το κείμενο αυτών των σημειώσεων και συνομιλιών πηγαίνει στο {model}, στο {address}, χωρίς ερώτηση κάθε φορά"
+
+msgid "Memory"
+msgstr "Μνήμη"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Τι θυμάται ο βοηθός σε αυτό το θησαυροφυλάκιο: προτείνει μια γραμμή, την αποδέχεστε ή όχι, και του λέγονται με κάθε μήνυμα"
+
+msgid "Remembers: {fact}"
+msgstr "Θυμάται: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Στη θέση του: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Ο βοηθός ονειρεύτηκε."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Τι θυμάται ο βοηθός σε αυτό το θησαυροφυλάκιο, μια γραμμή για κάθε πράγμα. Όσες έγραψε τις αποδεχτήκατε: αλλάξτε τις, αφαιρέστε τις, προσθέστε δικές σας."
+
+msgid "its memory"
+msgstr "τη μνήμη του"

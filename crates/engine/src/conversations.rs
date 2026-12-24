@@ -78,6 +78,18 @@ fn id_at(secs: i64) -> String {
     format!("{:04}-{:02}-{:02}_{:02}-{:02}-{:02}", t.year, t.month, t.day, t.hour, t.minute, t.second)
 }
 
+/// The hour a day of dreams begins at: what was written past midnight is still of the day before.
+const DAY_BEGINS: i64 = 3;
+
+/// The id of a conversation that would have begun when this day of dreams did, and the seconds to the next one.
+pub fn day_of_dreams() -> (String, u64) {
+    let now = i64::try_from(crate::clock::seconds()).unwrap_or(0);
+    let t = crate::clock::local(now);
+    let clock = i64::from(t.hour) * 3_600 + i64::from(t.minute) * 60 + i64::from(t.second);
+    let since = (clock - DAY_BEGINS * 3_600).rem_euclid(86_400);
+    (id_at(now.saturating_sub(since)), u64::try_from(86_400 - since).unwrap_or(0))
+}
+
 impl Session {
     /// Where the vault's conversations are kept: its settings folder's `assistant/` (none for a
     /// temporary vault).

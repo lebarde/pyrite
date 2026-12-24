@@ -7191,3 +7191,40 @@ msgstr "Моделот ги чита белешките: {n} од {all}"
 
 msgid "Settings › Embeddings"
 msgstr "Поставки › Вградувања"
+
+# What the assistant remembers, and its dream that begins by itself (crates/engine/src/cmd/dream.rs, crates/assistant/src/say.rs)
+msgid "Dream by Itself"
+msgstr "Сонувај сам од себе"
+
+msgid "What the Assistant Remembers"
+msgstr "Што памети асистентот"
+
+msgid "Have the Assistant Remember"
+msgstr "Нека асистентот запамети"
+
+msgid "Have the Assistant Forget"
+msgstr "Нека асистентот заборави"
+
+msgid "In this vault, once a day, when Pyrite was left alone for ten minutes, the assistant looks back on what changed and proposes changes to review; it makes none. The text of these notes and conversations goes to {model}, at {address}, without asking each time"
+msgstr "Во овој трезор, еднаш дневно, кога Pyrite десет минути никој не го допрел, асистентот се навраќа на тоа што се смени и предлага измени за преглед; не прави ниедна. Текстот на овие белешки и разговори оди до {model}, на {address}, без прашање секојпат"
+
+msgid "Memory"
+msgstr "Меморија"
+
+msgid "What the assistant remembers in this vault: it proposes a line, you accept it or not, and it is told them with every message"
+msgstr "Што памети асистентот во овој трезор: предлага ред, вие го прифаќате или не, и му се кажуваат со секоја порака"
+
+msgid "Remembers: {fact}"
+msgstr "Памети: {fact}"
+
+msgid "In place of: {fact}"
+msgstr "Наместо: {fact}"
+
+msgid "The assistant dreamt."
+msgstr "Асистентот сонуваше."
+
+msgid "What the assistant remembers in this vault, a line for each thing. You accepted those it wrote: change them, remove them, add yours."
+msgstr "Што памети асистентот во овој трезор, по ред за секоја работа. Оние што ги напиша ги прифативте: менувајте ги, отстранете ги, додајте свои."
+
+msgid "its memory"
+msgstr "својата меморија"

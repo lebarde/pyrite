@@ -6487,3 +6487,51 @@ msgstr "Qeydi sil"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Silinmiş qeydi geri qaytar"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Söhbəti xülasə et"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Söhbətdən qeyd yarat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Modelin tutumunu təyin et"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Modelin tutumu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Söhbət modelinin tutduğu tokenlər, minlə; onların 80%-indən sonra söhbətin əvvəli onun üçün xülasə edilir. 0: serverinin dediyi kimi"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Son dəfədən bəri xülasə ediləcək bir şey yoxdur"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Deyilənlər xülasə edilir…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "Modelin tutduğu {room} tokendən {held}. 80%-dən sonra əvvəli onun üçün xülasə edilir; klik bunu indi edir"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Modelin nə qədər tutduğu məlum deyil: Parametrlər › Köməkçi. Klik söhbəti onun üçün xülasə edir"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Əvvəl deyilənlər model üçün xülasə edilib"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Dəyişdirilmiş qeydlər: {notes}"

@@ -12,13 +12,13 @@ use std::collections::BTreeSet;
 use std::path::PathBuf;
 
 use egui::{Key, KeyboardShortcut, Modifiers};
-use pyrite_assistant::say;
+use pyrite_assistant::{Talk, said, say};
 use pyrite_engine::Session;
 use pyrite_engine::chat::ChatMode;
 use pyrite_engine::chat::{Model, Request};
 use pyrite_engine::model::Document;
 use pyrite_engine::style::{ComputedStyle, Node, State};
-use pyrite_harness::{Agent, Assistant, Record};
+use pyrite_harness::{Agent, Record};
 use pyrite_i18n::{fill, tr};
 use serde_json::json;
 
@@ -37,6 +37,8 @@ const CHAT_TAB: u64 = u64::MAX - 1;
 const FIELD_ROWS: usize = 3;
 /// The width of the models' menu.
 const MENU_WIDTH: f32 = 340.0;
+/// The room a button that opens a list needs to say anything, at least.
+const CHOOSER: f32 = 90.0;
 /// The id of the field.
 const FIELD: &str = "chat-field";
 /// The height of the lines a question shows of a change, at most: more scroll.
@@ -48,8 +50,7 @@ pub type Connect = Box<dyn Fn(&Model, &egui::Context) -> Box<dyn Agent>>;
 /// The chat's pane: the conversation shown, and the message being written.
 #[derive(Default)]
 pub struct ChatPane {
-    /// The conversation, with the model and the vault it is about.
-    talk: Option<Talk>,
+    shown: Option<Shown>,
     /// What the person is writing.
     draft: String,
     /// The commands offered for the `/name` being typed.
@@ -71,29 +72,14 @@ pub(crate) enum ChatAsk {
     Leave,
 }
 
-struct Talk {
-    assistant: Assistant<Session>,
+/// The conversation shown, with the model and the vault it is about.
+struct Shown {
+    talk: Talk,
     model: Model,
     vault: Option<PathBuf>,
-    /// Its id once something was said: the file it is kept in.
-    id: Option<String>,
-    /// What was kept of it last: its records' count, and whether a turn was under way.
-    kept: (usize, bool),
-}
-
-impl Talk {
-    /// Keep the conversation in the vault when it has more to keep: at each record, and when
-    /// a turn ends (the last one grows while the model speaks).
-    fn keep(&mut self, s: &mut Session) {
-        let records = self.assistant.records();
-        let now = (records.len(), self.assistant.busy());
-        let Some(id) = self.id.as_deref().filter(|_| now != self.kept && !records.is_empty()) else { return };
-        let title = records.iter().find_map(said);
-        if let Err(e) = s.keep_conversation(id, title.unwrap_or_default(), &pyrite_assistant::kept_lines(records)) {
-            pyrite_engine::log::debug(&format!("the conversation isn't kept: {e}"));
-        }
-        self.kept = now;
-    }
+    /// What the session was told last of it ([`tell`]): its records, the last one's length, and
+    /// whether a turn is under way.
+    told: Option<(usize, usize, bool)>,
 }
 
 impl App {
@@ -104,75 +90,86 @@ impl App {
         let requests = s.take_chat_requests();
         let Some(connect) = &self.connect else { return };
         let Some(model) = s.chat.model() else { return };
-        let pane = &mut self.chat;
         let mode = s.chat.mode();
-        if !pane.talk.as_ref().is_some_and(|t| t.model == model && t.vault == s.vault_root) {
-            let mut assistant = pyrite_assistant::assistant(connect(&model, ctx), mode);
-            let (mut id, mut kept) = (None, (0, false));
+        let pane = &mut self.chat;
+        if !pane.shown.as_ref().is_some_and(|t| t.model == model && t.vault == s.vault_root) {
+            let agent = connect(&model, ctx);
             // Another model goes on with the conversation; another vault begins one.
-            if let Some(old) = pane.talk.take().filter(|t| t.vault == s.vault_root) {
-                (id, kept) = (old.id, old.kept);
-                let mut old = old.assistant;
-                old.stop();
-                assistant.restore(old.records().to_vec());
-            }
+            let talk = match pane.shown.take().filter(|t| t.vault == s.vault_root) {
+                Some(old) => old.talk.go_on_with(agent, mode),
+                None => Talk::new(agent, mode),
+            };
             s.chat.instructed = pyrite_assistant::instructions(s).1;
-            pane.talk = Some(Talk { assistant, model, vault: s.vault_root.clone(), id, kept });
+            pane.shown = Some(Shown { talk, model, vault: s.vault_root.clone(), told: None });
         }
-        let Some(talk) = &mut pane.talk else { return };
-        talk.assistant.mode = pyrite_assistant::mode_of(mode);
+        let Some(Shown { talk, model, told, .. }) = &mut pane.shown else { return };
+        if !requests.is_empty() {
+            *told = None;
+        }
+        let agent = || connect(model, ctx);
+        talk.set_mode(mode);
         for request in requests {
-            match request {
-                Request::Send { text, typed } => {
-                    talk.id.get_or_insert_with(pyrite_engine::chat::new_conversation_id);
-                    let (told, theirs) = pyrite_assistant::instructions(s);
-                    s.chat.instructed = theirs;
-                    talk.assistant.instruct(told);
-                    match typed {
-                        Some(typed) => talk.assistant.send_command(&typed, &text),
-                        None => talk.assistant.send(&text),
-                    }
-                }
-                Request::Stop => talk.assistant.stop(),
-                Request::New => {
-                    talk.assistant.restore(Vec::new());
-                    (talk.id, talk.kept) = (None, (0, false));
-                }
-                Request::Answer(Some(id), answer) => talk.assistant.answer(&id, harness_answer(answer)),
-                Request::Answer(None, _) => {}
-                Request::PutBack(id) => {
-                    if let Err(why) = pyrite_assistant::put_back(&mut talk.assistant, s, &id) {
-                        s.status = fill(tr("Not put back: {why}"), &[("why", &why)]);
-                    }
-                }
-                Request::Resume(id) => match s.read_conversation(&id) {
-                    Ok(lines) => {
-                        let records = pyrite_assistant::records_of(&lines);
-                        talk.kept = (records.len(), false);
-                        talk.assistant.restore(records);
-                        talk.id = Some(id);
-                    }
-                    Err(e) => s.status = e.to_string(),
-                },
+            if let Err(why) = asked(s, talk, request, &agent) {
+                s.status = why;
             }
         }
-        talk.assistant.tick(s);
-        talk.keep(s);
-        s.chat.busy = talk.assistant.busy();
-        s.chat.begun = !talk.assistant.records().is_empty();
-        s.chat.questions = talk.assistant.questions().map(question).collect();
-        let records = talk.assistant.records();
-        let calls = records.iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.as_str()) } else { None });
-        let back = calls.filter(|id| pyrite_assistant::may_put_back(&talk.assistant, id));
-        s.chat.put_back = back.map(String::from).collect();
+        talk.set_context(s.chat.context());
+        talk.tick(s);
+        let now = Some((talk.records().len(), last_length(talk.records()), talk.assistant().busy()));
+        if *told != now {
+            *told = now;
+            tell(s, talk);
+        }
+        s.chat.room = talk.assistant().context();
     }
 }
 
-/// What the person typed, if this is it.
-fn said(record: &Record) -> Option<&str> {
-    match record {
-        Record::User(text) | Record::Command { typed: text, .. } => Some(text),
-        _ => None,
+/// Do what the person asked of the conversation `talk`, or make it another one; the error is for
+/// them. `agent` reaches the model.
+fn asked(s: &mut Session, talk: &mut Talk, request: Request, agent: &dyn Fn() -> Box<dyn Agent>) -> Result<(), String> {
+    match request {
+        Request::Send { text, typed } => {
+            s.chat.instructed = pyrite_assistant::instructions(s).1;
+            talk.send(s, &text, typed.as_deref());
+        }
+        Request::Stop => talk.stop(),
+        Request::New => *talk = Talk::new(agent(), s.chat.mode()),
+        Request::Answer(Some(id), answer) => talk.answer(&id, harness_answer(answer)),
+        Request::Answer(None, _) => {}
+        Request::PutBack(id) => {
+            talk.put_back(s, &id).map_err(|why| fill(tr("Not put back: {why}"), &[("why", &why)]))?;
+        }
+        Request::Resume(id) => *talk = Talk::open(s, agent(), s.chat.mode(), &id)?,
+        Request::SumUp(focus) => {
+            if !talk.sum_up(&focus) {
+                return Err(tr("Nothing to sum up since the last time").to_string());
+            }
+        }
+        Request::MakeNote(name) => {
+            let path = pyrite_assistant::note::make(s, talk.records(), name.as_deref())?;
+            s.run("file.open", &json!({"path": path, "newTab": true})).map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(())
+}
+
+/// Where the conversation is, for the commands and the agents.
+fn tell(s: &mut Session, talk: &Talk) {
+    let assistant = talk.assistant();
+    s.chat.busy = assistant.busy();
+    s.chat.begun = !talk.records().is_empty();
+    s.chat.questions = assistant.questions().map(question).collect();
+    let calls =
+        talk.records().iter().filter_map(|r| if let Record::Called(c) = r { Some(c.id.as_str()) } else { None });
+    s.chat.put_back = calls.filter(|id| talk.may_put_back(id)).map(String::from).collect();
+    s.chat.held = assistant.held();
+}
+
+/// The length of the last thing said, which grows while the model speaks.
+fn last_length(records: &[Record]) -> usize {
+    match records.last() {
+        Some(Record::Assistant(text) | Record::Thought(text)) => text.len(),
+        _ => 0,
     }
 }
 
@@ -265,7 +262,7 @@ impl ChatPane {
 
     /// What was said.
     pub fn records(&self) -> &[Record] {
-        self.talk.as_ref().map_or(&[], |t| t.assistant.records())
+        self.shown.as_ref().map_or(&[], |t| t.talk.records())
     }
 
     /// Show it; what the person asks of the rest of the window comes back.
@@ -301,8 +298,10 @@ impl ChatPane {
                 ask = Some(if new_tab { Ask::OpenInNewTab(path.into()) } else { Ask::Open(path.into()) });
             }
         }
-        let records = self.talk.as_ref().map_or(&[][..], |t| t.assistant.records());
-        self.page.show(ui, look, s, records, s.chat.busy).or(ask)
+        let records = self.shown.as_ref().map_or(&[][..], |t| t.talk.records());
+        let summing_up = self.shown.as_ref().is_some_and(|t| t.talk.assistant().summing_up());
+        let doing = if summing_up { Some(tr("Summing up what was said…")) } else { doing(records) };
+        self.page.show(ui, look, s, records, doing).or(ask)
     }
 
     /// Before there is a model: what the assistant is, and where to set one.
@@ -388,7 +387,7 @@ impl ChatPane {
     /// removes and writes, and the person's answers. The theme styles it (`.chat-question`,
     /// `.chat-removed`, `.chat-added`).
     fn question(&mut self, ui: &mut egui::Ui, look: &mut Look) -> Option<Ask> {
-        let asked = self.talk.as_ref()?.assistant.questions().next()?;
+        let asked = self.shown.as_ref()?.talk.assistant().questions().next()?;
         let (call, always) = (asked.call.clone(), asked.always);
         let details = asked.shown.map(|shown| say::details(&call, shown)).unwrap_or_default();
         let boxed = look.style(&[BACKLINKS, Node::with("div", &["chat-question"])]);
@@ -452,7 +451,8 @@ impl ChatPane {
         }
         let enter = self.field(ui, look);
         ui.add_space(4.0);
-        ui.horizontal(|ui| {
+        // On two rows in a narrow panel.
+        ui.horizontal_wrapped(|ui| {
             let mut button = |id: &str| {
                 let Some(spec) = s.registry().get(id) else { return false };
                 icon_button(ui, look, BACKLINKS, spec.icon, tr(spec.label), s.shortcut(spec), None).clicked()
@@ -476,6 +476,7 @@ impl ChatPane {
                 ask = Some(Ask::Run("chat.setMode", json!({})));
             }
             ask = self.model_menu(ui, look, s).or(ask.take());
+            ask = fullness(ui, look, s).or(ask.take());
         });
         ask
     }
@@ -546,6 +547,49 @@ impl ChatPane {
     }
 }
 
+/// How full of the conversation the model is, once something was said; a click sums it up.
+/// The theme styles it (`.chat-full`, `.is-high` once it is about to be summed up).
+fn fullness(ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    if !s.chat.begun {
+        return None;
+    }
+    let held = s.chat.held;
+    let (text, hover, high) = match s.chat.room {
+        Some(room) => {
+            let part = held.saturating_mul(100) / room.max(1);
+            let hover = fill(
+                tr(
+                    "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now",
+                ),
+                &[("held", &held), ("room", &room)],
+            );
+            (fill(tr("{n}%"), &[("n", &part)]), hover, part >= 80)
+        }
+        None => {
+            let hover = fill(
+                tr(
+                    "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it",
+                ),
+                &[("held", &held)],
+            );
+            (format!("{} k", held.div_ceil(1_000)), hover, false)
+        }
+    };
+    let classes: &[&str] = if high { &["chat-full", "is-high"] } else { &["chat-full"] };
+    let path = |state| [BACKLINKS, Node::with("span", classes).state(state)];
+    let rest = look.style(&path(0));
+    let galley = ui.painter().layout_no_wrap(text.clone(), look.font(&rest), color(rest.color));
+    let size = galley.size() + crate::look::inset(&rest).sum();
+    let size = egui::vec2(size.x, size.y.max(look.target(crate::models::ROW)));
+    let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+    let style = look.style_of(resp.id, &path(if resp.hovered() { State::HOVER } else { 0 }));
+    let at = egui::Align2::CENTER_CENTER.align_size_within_rect(galley.size(), rect).min;
+    ui.painter().galley_with_override_text_color(at, galley, color(style.color));
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, &text));
+    let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(hover);
+    resp.clicked().then(|| Ask::Run("chat.compact", json!({})))
+}
+
 /// The caret of the chat's field goes after `text`, what it holds.
 fn caret_to_end(ctx: &egui::Context, text: &str) {
     let id = egui::Id::new(FIELD);
@@ -564,6 +608,9 @@ fn chooser(ui: &mut egui::Ui, look: &mut Look, text: &str, hover: &str) -> egui:
     let rest = look.style(&path(0));
     let inset = crate::look::inset(&rest);
     let mut job = egui::text::LayoutJob::simple_singleline(text.to_string(), look.font(&rest), color(rest.color));
+    if ui.available_width() < CHOOSER {
+        ui.end_row();
+    }
     let room = (ui.available_width() - inset.sum().x - ARROW - 4.0).max(0.0);
     job.wrap = egui::text::TextWrapping::truncate_at_width(room);
     let name = ui.painter().layout_job(job);
@@ -622,13 +669,18 @@ struct Page {
 }
 
 impl Page {
-    fn show(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session, records: &[Record], busy: bool) -> Option<Ask> {
+    /// `doing`: what the model does, while it says nothing.
+    fn show(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        records: &[Record],
+        doing: Option<&str>,
+    ) -> Option<Ask> {
+        let busy = s.chat.busy;
         // Records are only added, and the last one grows; a new conversation has fewer.
-        let last = match records.last() {
-            Some(Record::Assistant(text) | Record::Thought(text)) => text.len(),
-            _ => 0,
-        };
-        let key = Some((records.len(), last, busy));
+        let key = Some((records.len(), last_length(records), busy));
         if self.key.is_some_and(|(n, ..)| records.len() < n) {
             self.open.clear();
         }
@@ -675,7 +727,7 @@ impl Page {
             None => {}
         }
         let elapsed = self.began.map(|began| now - began);
-        self.waiting(ui, look, area, doing(records), elapsed);
+        self.waiting(ui, look, area, doing, elapsed);
         match action? {
             Action::FollowLink(at, new_tab) => {
                 let block = self.doc.block(at.block)?;

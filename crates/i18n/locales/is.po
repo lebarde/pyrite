@@ -6491,3 +6491,51 @@ msgstr "Eyða minnispunkti"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Setja eyddan minnispunkt til baka"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Taka samtalið saman"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Gera minnispunkt úr samtalinu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Stilla hve mikið líkanið rúmar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Það sem líkanið rúmar"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Þúsundir tóka sem líkan spjallsins rúmar; eftir 80% þeirra er upphaf samtals tekið saman fyrir það. 0: eins og þjónn þess segir"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ekkert að taka saman síðan síðast"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Tekur saman það sem var sagt…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} af þeim {room} tókum sem líkanið rúmar. Eftir 80% er upphafið tekið saman fyrir það; smellur gerir það núna"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tókar. Ekki er vitað hve mikið líkanið rúmar: Stillingar › Aðstoðarmaður. Smellur tekur samtalið saman fyrir það"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Það sem var sagt áður er tekið saman fyrir líkanið"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Breyttir minnispunktar: {notes}"

@@ -173,6 +173,8 @@ The application gives it; Longe doesn't go looking.
 
 Sent in this order, the oldest first, so that the beginning stays the same from one call to the next and the model's cache serves. When the conversation nears the model's limit, the oldest tool results are dropped, then the history is summed up (`Record::Compacted`); the records keep everything.
 
+As built (`harness/src/context.rs`): past 80 % of what the model holds, a turn begins with a summary, written by the same model, of all that came before the person's last message (or before an earlier one, while what follows takes less than a quarter of the room). The model is then told the summary and what follows it. In the middle of a turn, a tool's result that wouldn't fit is refused with the room there is, so that the model asks for less. How much a model holds comes from the application, else from its server (`Event::Holds`); and a server is believed on what it counts rather than on what it says: when its count of tokens stays where it was though more was sent, it cut the beginning without a word, and that count is all it takes. Seen on 2026-12-24: a server that said 131,072 for a model it ran with 65,536.
+
 ## Limits
 
 | Limit | Default | Why |

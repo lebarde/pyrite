@@ -11,7 +11,7 @@
  *     tabbar > tab (.is-active :hover) > button, tabbar > button
  *     sidebar (.explorer | .backlinks) > h2, input (.plain :focus), button (.is-active :hover), item (.folder .note .action .is-active .is-selected .is-drop-target :hover) > span.hint
  *     sidebar.backlinks > div.chat-waiting > span.chat-waiting-icon (.wait-star .wait-crystal .wait-ring .wait-dots), span.chat-waiting-label, span.chat-waiting-time
- *     sidebar.backlinks > div.chat-steps (:hover), div.chat-step (.is-failed :hover) > span.chat-fold; div.chat-spent;
+ *     sidebar.backlinks > div.chat-steps (:hover), div.chat-step (.is-failed :hover) > span.chat-fold; div.chat-spent; span.chat-full (.is-high :hover);
  *     div.chat-change > span.chat-put-back (:hover); div.chat-question > span.chat-removed, span.chat-added
  *     statusbar > kbd, span.hint (shortcut hints), span.recording (the audio recorder)
  *     canvas > card (.text .file .link .group .color-1….color-6 .is-selected :hover), arrow (.is-selected)
@@ -278,6 +278,10 @@ div.chat-step { padding-left: 16px; }
 div.chat-step.is-failed { color: color-mix(in srgb, var(--text-error) 70%, var(--text-muted)); }
 span.chat-fold { color: var(--text-faint); font-size: 12px; }
 div.chat-spent { color: var(--text-faint); font-size: 0.85em; }
+/* How full of the conversation the model is, beside its name. */
+span.chat-full { color: var(--text-faint); font-size: 0.85em; padding: 0 6px; }
+span.chat-full.is-high { color: var(--accent); }
+span.chat-full:hover { color: var(--text); }
 /* A change the assistant made: the note, and a way to put it back; one it asks to make,
  * boxed above the field, its lines removed and written. */
 div.chat-change { color: var(--text-muted); }

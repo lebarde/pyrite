@@ -90,8 +90,13 @@ pub(super) fn written(records: &[Record], open: &BTreeSet<Fold>, busy: bool) -> 
                 let (line, more) = said_of_spent(spent);
                 w.draw(Kind::Spent { more }, line);
             }
+            Record::Compacted { summary, .. } => w.summed_up(i, summary),
             // Steps, above; a change put back says so on its own line.
-            Record::Thought(_) | Record::Called(_) | Record::Returned(_) | Record::PutBack(_) => {}
+            Record::Thought(_)
+            | Record::Called(_)
+            | Record::Returned(_)
+            | Record::PutBack(_)
+            | Record::Decided { .. } => {}
         }
         w.blank();
         i = i.saturating_add(1);
@@ -174,6 +179,16 @@ impl Writer<'_> {
                 Kind::Change { id: call.id.clone(), may: !back && !self.busy && can_put_back(call, returned), back },
                 said,
             );
+        }
+    }
+
+    /// What came before was summed up for the model: on a line, and unfolded, what it is told.
+    fn summed_up(&mut self, at: usize, summary: &str) {
+        let fold = Fold::Steps(at);
+        let open = self.open.contains(&fold);
+        self.draw(Kind::Fold { fold, open, failed: false }, tr("Summed up for the model").into());
+        if open {
+            self.quote(&summary.trim().lines().map(as_read).collect::<Vec<_>>());
         }
     }
 
@@ -356,6 +371,7 @@ fn call_body(call: &Call, returned: Option<&Outcome>) -> Vec<String> {
             lines.extend(text.lines().map(escaped));
         }
         Some(Outcome::Refused) => lines.push(said(tr("Not allowed"))),
+        Some(Outcome::Proposed) => {}
         Some(Outcome::Cancelled) => lines.push(said(tr("Cancelled before it ran"))),
         None => {}
     }

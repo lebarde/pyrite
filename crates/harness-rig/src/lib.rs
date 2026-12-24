@@ -50,6 +50,10 @@ pub struct RigAgent {
     wake: Wake,
     turn: Option<Running>,
     events: VecDeque<Event>,
+    /// Its server's address and key, until it was asked how much the model holds: with the first
+    /// turn, not before, for nothing goes there that the person didn't ask for.
+    unasked: Option<(String, Option<String>)>,
+    holds: Option<Receiver<Option<u64>>>,
 }
 
 impl RigAgent {
@@ -60,7 +64,26 @@ impl RigAgent {
     pub fn open_ai(address: &str, key: Option<&str>, model: &str, wake: impl Fn() + Send + Sync + 'static) -> Self {
         let client = OpenAIConfig::new(key.unwrap_or("none")).with_base_url(address).connect(http::Ureq::new());
         let (name, wake) = (model.to_string(), Arc::new(wake));
-        RigAgent { model: client.chat(model).erase(), name, wake, turn: None, events: VecDeque::new() }
+        let unasked = Some((address.to_string(), key.map(String::from)));
+        let model = client.chat(model).erase();
+        RigAgent { model, name, wake, turn: None, events: VecDeque::new(), unasked, holds: None }
+    }
+
+    fn ask_what_it_holds(&mut self) {
+        if let Some((address, key)) = self.unasked.take() {
+            let wake = Arc::clone(&self.wake);
+            self.holds = Some(offered::holds(&address, key.as_deref(), &self.name, move || wake()));
+        }
+    }
+
+    /// What its server answered, once.
+    fn heard_what_it_holds(&mut self) -> Option<Event> {
+        let answer = match self.holds.as_ref()?.try_recv() {
+            Err(TryRecvError::Empty) => return None,
+            answer => answer.ok().flatten(),
+        };
+        self.holds = None;
+        answer.map(Event::Holds)
     }
 
     /// One step further; `false` when there is nothing to do but wait.
@@ -159,10 +182,14 @@ impl RigAgent {
 impl Agent for RigAgent {
     fn start(&mut self, turn: Turn<'_>) {
         self.stop();
+        self.ask_what_it_holds();
         self.attempt(|agent| agent.begin(&turn));
     }
 
     fn poll(&mut self) -> Option<Event> {
+        if let Some(event) = self.heard_what_it_holds() {
+            return Some(event);
+        }
         while self.events.is_empty() && self.attempt(Self::advance) == Some(true) {}
         self.events.pop_front()
     }
@@ -253,6 +280,7 @@ fn spent(model: &str, reply: &CompletionResponse, took: Took) -> Spent {
         written: reply.usage.output_tokens,
         waited: took.waited,
         wrote: took.wrote,
+        held: None,
     }
 }
 

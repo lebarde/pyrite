@@ -742,6 +742,9 @@ pub fn for_command(id: &str) -> &'static str {
         "chat.setMode" | "chat.questions" | "chat.answer" | "chat.commands" => "chat",
         "chat.putBack" => "undo",
         "chat.history" => "history",
+        "chat.compact" => "fold",
+        "chat.makeNote" => "file-export",
+        "chat.setContext" => "chat",
         "editor.contextMenu" => "commands",
         "appearance.toggleFormatBar" | "appearance.setFormatBar" => "formatbar",
         "appearance.toggleHints"

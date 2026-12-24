@@ -6491,3 +6491,51 @@ msgstr "Fshi një shënim"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Rikthe një shënim të fshirë"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Përmblidh bisedën"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Bëj një shënim nga biseda"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Cakto sa nxë modeli"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Sa nxë modeli"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mijëra tokenë që nxë modeli i bisedës; pas 80 % të tyre, fillimi i bisedës i përmblidhet. 0: siç thotë serveri i tij"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Asgjë për të përmbledhur që nga hera e fundit"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Po përmbledh çfarë u tha…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} nga {room} tokenë që nxë modeli. Pas 80 %, fillimi i përmblidhet; një klikim e bën tani"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenë. Nuk dihet sa nxë modeli: Rregullime › Asistent. Një klikim ia përmbledh bisedën"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Çfarë u tha më parë është përmbledhur për modelin"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Shënime të ndryshuara: {notes}"

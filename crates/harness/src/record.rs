@@ -36,6 +36,29 @@ pub enum Record {
     /// The person put back what this call (its id) changed, between two turns. The model is
     /// told with the person's next message.
     PutBack(String),
+    /// What came before was summed up, for the model only: it is told this, and no longer the
+    /// records before the `tail` ones just before this one.
+    #[allow(missing_docs)] // The variant's doc tells both.
+    Compacted { summary: String, tail: usize },
+    /// What the person decided of the change this call proposed ([`Outcome::Proposed`]). The model
+    /// is told with their next message.
+    #[allow(missing_docs)] // The variant's doc tells both.
+    Decided { id: String, decision: Decision },
+}
+
+/// The person's answer to a change proposed.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum Decision {
+    /// Made, at their word: what the tool did, and what puts it back ([`Returned::back`]).
+    #[allow(missing_docs)] // The variant's doc tells both.
+    Accepted {
+        text: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        back: Option<Value>,
+    },
+    /// No, and why if they said it.
+    Refused(Option<String>),
 }
 
 /// A tool the model asks for.
@@ -78,6 +101,8 @@ pub enum Outcome {
     Failed(String),
     /// The person, or the mode, said no.
     Refused,
+    /// Not done: noted for the person, who decides later ([`Record::Decided`]).
+    Proposed,
     /// The turn was stopped before it ran.
     Cancelled,
 }
@@ -88,6 +113,9 @@ impl Outcome {
         match self {
             Outcome::Done(text) | Outcome::Failed(text) => text,
             Outcome::Refused => "The person, or the mode, doesn't allow this. Don't look for another way to do it.",
+            Outcome::Proposed => {
+                "Noted: the person will decide later. It isn't done, and nothing has changed. Go on with your next proposal, or finish."
+            }
             Outcome::Cancelled => "Cancelled before it ran.",
         }
     }
@@ -115,6 +143,9 @@ pub struct Spent {
     pub waited: Duration,
     /// From its first word to its last.
     pub wrote: Duration,
+    /// Tokens the conversation takes since the last of these calls: what it read, and wrote.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub held: Option<u64>,
 }
 
 impl Spent {
@@ -128,6 +159,7 @@ impl Spent {
             written: sum(self.written, more.written),
             waited: self.waited.saturating_add(more.waited),
             wrote: self.wrote.saturating_add(more.wrote),
+            held: more.held.or(self.held),
         }
     }
 }

@@ -6467,3 +6467,51 @@ msgstr "ノートを削除"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "削除したノートを元に戻す"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "会話を要約"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "会話からノートを作成"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "モデルの容量を設定"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "モデルの容量"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "チャットのモデルに収まるトークン数（千単位）。80% を超えると、会話の最初の部分がモデル向けに要約されます。0：サーバーの報告どおり"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "前回から要約するものはありません"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "これまでの内容を要約中…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "モデルに収まる {room} トークンのうち {held}。80% を超えると最初の部分が要約されます。クリックで今すぐ要約します"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} トークン。モデルの容量は不明です：設定 › アシスタント。クリックすると会話をモデル向けに要約します"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "これまでの内容はモデル向けに要約されています"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "変更したノート：{notes}"

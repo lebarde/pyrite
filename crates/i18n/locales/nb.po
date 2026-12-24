@@ -6486,3 +6486,51 @@ msgstr "Slett et notat"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Sett tilbake et slettet notat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Oppsummer samtalen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Lag et notat av samtalen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Angi hvor mye modellen rommer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Hva modellen rommer"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tusener av tokener som chattens modell rommer; etter 80 % av dem oppsummeres begynnelsen av samtalen for den. 0: som tjeneren sier"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ingenting å oppsummere siden sist"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Oppsummerer det som er sagt…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} av de {room} tokenene modellen rommer. Etter 80 % oppsummeres begynnelsen for den; et klikk gjør det nå"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokener. Hvor mye modellen rommer, er ikke kjent: Innstillinger › Assistent. Et klikk oppsummerer samtalen for den"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Det som ble sagt før, er oppsummert for modellen"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Endrede notater: {notes}"

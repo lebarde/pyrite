@@ -6544,11 +6544,11 @@ msgstr "Supprime {note}"
 
 #: crates/assistant/src/say.rs
 msgid "Links to it that will follow: {n}"
-msgstr "Liens vers elle qui suivront : {n}"
+msgstr "Liens vers elle qui suivront : {n}"
 
 #: crates/assistant/src/say.rs
 msgid "The link to it in {file} stays as it is: only you write there"
-msgstr "Le lien vers elle dans {file} reste tel quel : vous seul y écrivez"
+msgstr "Le lien vers elle dans {file} reste tel quel : vous seul y écrivez"
 
 #: crates/assistant/src/say.rs
 msgid "It goes to the vault's trash"
@@ -6564,7 +6564,7 @@ msgstr "Elle est supprimée définitivement"
 
 #: crates/assistant/src/say.rs
 msgid "Notes that link to it: {notes}"
-msgstr "Notes qui ont un lien vers elle : {notes}"
+msgstr "Notes qui ont un lien vers elle : {notes}"
 
 #: crates/ui/src/chat/written.rs
 msgid "Moved {note} to {place}"
@@ -6593,3 +6593,51 @@ msgstr "Supprimer une note"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Remettre une note supprimée"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Résumer la conversation"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Faire une note de la conversation"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Indiquer ce que le modèle peut contenir"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Capacité du modèle"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Milliers de jetons que contient le modèle du chat ; au-delà de 80 %, le début d’une conversation lui est résumé. 0 : ce que dit son serveur"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Rien à résumer depuis la dernière fois"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Résume ce qui a été dit…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} jetons sur les {room} que contient le modèle. Au-delà de 80 %, le début lui est résumé ; un clic le fait maintenant"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} jetons. On ne sait pas combien en contient le modèle : Réglages › Assistant. Un clic lui résume la conversation"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Ce qui a été dit avant est résumé pour le modèle"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Notes modifiées : {notes}"

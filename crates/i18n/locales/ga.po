@@ -6525,3 +6525,51 @@ msgstr "Scrios nóta"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Cuir nóta scriosta ar ais"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Déan achoimre ar an gcomhrá"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Déan nóta den chomhrá"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Socraigh a bhfuil slí dó sa tsamhail"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Toilleadh na samhla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mílte comhartha a bhfuil slí dóibh i samhail an chomhrá; thar 80% díobh, déantar achoimre ar thús an chomhrá di. 0: mar a deir a freastalaí"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Níl aon rud le hachoimriú ón uair dheireanach"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Ag achoimriú a ndúradh…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} as an {room} comhartha a bhfuil slí dóibh sa tsamhail. Thar 80%, déantar achoimre ar an tús di; déanann cliceáil anois é"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} comhartha. Ní fios toilleadh na samhla: Socruithe › Cúntóir. Déanann cliceáil achoimre ar an gcomhrá di"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Tá achoimre déanta don tsamhail ar a ndúradh roimhe"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Nótaí a athraíodh: {notes}"

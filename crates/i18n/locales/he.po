@@ -6486,3 +6486,51 @@ msgstr "מחיקת פתק"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "החזרת פתק שנמחק"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "סיכום השיחה"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "יצירת פתק מהשיחה"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "קביעת הקיבולת של המודל"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "הקיבולת של המודל"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "אלפי הטוקנים שהמודל של הצ'אט מכיל; אחרי 80% מהם, תחילת השיחה מסוכמת עבורו. 0: לפי מה שהשרת שלו אומר"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "אין מה לסכם מאז הפעם האחרונה"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "מסכם את מה שנאמר…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} מתוך {room} הטוקנים שהמודל מכיל. אחרי 80%, ההתחלה מסוכמת עבורו; לחיצה עושה זאת עכשיו"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} טוקנים. לא ידוע כמה המודל מכיל: הגדרות › עוזר. לחיצה מסכמת עבורו את השיחה"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "מה שנאמר קודם מסוכם עבור המודל"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "פתקים ששונו: {notes}"

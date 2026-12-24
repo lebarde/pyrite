@@ -6496,3 +6496,51 @@ msgstr "Eng Notiz läschen"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Eng geläscht Notiz zrécksetzen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "D’Gespréich zesummefaassen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Eng Notiz aus dem Gespréich maachen"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Uginn, wéi vill an de Modell passt"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Wat an de Modell passt"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Dausende vun Token, déi an de Chat-Modell passen; no 80 % dovun gëtt him den Ufank vum Gespréich zesummegefaasst. 0: wéi säi Server seet"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Näischt zesummenzefaassen zanter dem leschte Mol"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Faasst zesummen, wat gesot gouf…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} vun den {room} Token, déi an de Modell passen. No 80 % gëtt him den Ufank zesummegefaasst; e Klick mécht et elo"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} Token. Et ass net gewosst, wéi vill an de Modell passt: Astellungen › Assistent. E Klick faasst him d’Gespréich zesummen"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Wat virdru gesot gouf, ass fir de Modell zesummegefaasst"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Geännert Notizen: {notes}"

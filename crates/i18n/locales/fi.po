@@ -6494,3 +6494,51 @@ msgstr "Poista muistiinpano"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Palauta poistettu muistiinpano"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Tiivistä keskustelu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Tee keskustelusta muistiinpano"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Aseta, paljonko malliin mahtuu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Mallin kapasiteetti"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tuhansia tokeneita, jotka keskustelun malliin mahtuu; kun niistä on käytetty 80 %, keskustelun alku tiivistetään sille. 0: kuten sen palvelin kertoo"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ei mitään tiivistettävää viime kerran jälkeen"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Tiivistää puhuttua…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} / {room} tokenia, jotka malliin mahtuu. Kun 80 % ylittyy, alku tiivistetään sille; napsautus tekee sen nyt"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenia. Mallin kapasiteettia ei tiedetä: Asetukset › Avustaja. Napsautus tiivistää keskustelun sille"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Aiemmin puhuttu on tiivistetty mallille"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Muutetut muistiinpanot: {notes}"

@@ -70,7 +70,7 @@ params! {
 pub(crate) fn specs() -> Vec<CommandSpec> {
     vec![
         CommandSpec::new("note.move", "Move a Note", "File", move_note)
-            .icon("folder")
+            .icon("folder-move")
             .note("moves or renames it, never over another; its folders are made, and the links to it follow, but in AGENTS.md, which only the person writes (`linksKept`); `links` counts them, and `notes` those they are in (a link that names the note alone may need no change); `preview` tells all this without moving anything")
             .example(r#"{"path": "Projects/Plan.md", "to": "Archive/Plan.md"}"#)
             .when(has_vault)

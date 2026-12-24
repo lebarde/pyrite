@@ -36,12 +36,14 @@ const MAX_COMMANDS: usize = 200;
 const MAX_NAME: usize = 40;
 
 /// The names Pyrite keeps for itself: the command each one runs, and the parameter what follows
-/// the name goes in.
-pub const BUILT_IN: [(&str, &str, Option<&str>); 5] = [
+/// the name goes in. The first ones show when nothing more than the `/` is typed.
+pub const BUILT_IN: [(&str, &str, Option<&str>); 7] = [
+    ("new", "chat.new", None),
     ("model", "chat.setModel", Some("model")),
     ("mode", "chat.setMode", Some("mode")),
-    ("new", "chat.new", None),
     ("history", "chat.history", None),
+    ("compact", "chat.compact", Some("focus")),
+    ("export", "chat.makeNote", Some("name")),
     ("stop", "chat.stop", None),
 ];
 

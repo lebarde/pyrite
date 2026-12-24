@@ -1,6 +1,6 @@
 # The chat in Pyrite
 
-> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (step A5: notes moved and deleted, always asked, with what it would do; put back from the chat)
+> **Last reviewed:** 2026-12-24 · **Last updated:** 2026-12-24 · **Change:** minor (step A5: notes moved and deleted, always asked, with what it would do; put back from the chat; long conversations summed up, a note made of one)
 
 What the assistant does in Pyrite, and where its code is. The [harness](README.md) itself is elsewhere; the interface wanted in the end (two widths, `Tab`, `Escape`) is described in the owner's note of 2026-12-10, § 1.
 
@@ -19,9 +19,11 @@ What the assistant does in Pyrite, and where its code is. The [harness](README.m
 | Its mode | the button beside the model, or Shift+Tab in the field, goes round *Reads only* (`plan`: changes are refused), *Asks first* (`ask`, the default: each change waits for the person) and *Auto* (`auto`: notes edited and created without asking; moved and deleted, asked still); kept for the user (`assistant.json`) |
 | A change asked | boxed above the field: what it does, the lines it removes and writes, how many links follow a note moved, where a note deleted goes and which notes link to it; then *Allow*, *Always in this conversation* (that tool; not offered for a note moved or deleted, asked each time in every mode), *Refuse* (the model is told not to look for another way). A change that can't be made (a passage that isn't there, a path taken) isn't asked: the model is told why. One that would now do something else than what was shown is asked again |
 | A change made | a line under the steps names the note, with *Put back*: the passage written becomes the one replaced, a note created goes where deleted files go, a note moved goes back with the links to it, a note deleted comes out of the trash (nothing is offered when the settings delete for good). Refused when that isn't sure (a note changed since, a place taken). The model is told with the person's next message |
+| How full the model is | beside its name, in hundredths of what it holds; hovered, in tokens. Past 80 %, the beginning is summed up for the model before it answers, by the model itself; a line says so and unfolds what it is told. The person still reads the whole. A click there, or `/compact` (with what to keep above all), does it at once. The number comes from the model's server when it says one (asked with the first message), else from Settings › Assistant, *What the model holds*; nothing is shown but the tokens when nobody knows. A server that holds less than it says is found out by its own count ([interface.md](interface.md#context)) |
+| A note of it | *Make a Note of the Conversation*, or `/export` and a name: the person's words in quotes, the answers, links to the notes it changed; in the folder for new notes, opened in a tab. Not what the model thought, nor what its tools read: the kept conversation has them |
 | Kept | each conversation in the vault, `<settings folder>/assistant/<when it began>.jsonl` (a line for its title, then a record a line), at each record and when a turn ends; the clock button lists them (*Open a Conversation*), the last begun first, and one opened goes on where it was, a question left open asked again |
 | Leave it | Escape: the keyboard goes back to the note, the panel to its usual width, the conversation staying in it |
-| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
+| Commands | `workspace.showChat`, `chat.send`, `chat.stop`, `chat.new`, `chat.setMode`, `chat.questions`, `chat.answer`, `chat.putBack`, `chat.history`, `chat.compact`, `chat.makeNote`, `chat.setContext`, `chat.setModel`, `chat.setDefaultModel`, `chat.setConnector`, `chat.removeConnector`, `chat.addModel`, `chat.removeModel` |
 
 Four guards:
 
@@ -183,7 +185,7 @@ Write in French, without titles.
 - What follows the name replaces `$ARGUMENTS`, its words `$1` to `$9`; without a place for it, it goes after the prompt.
 - A line in a code block defines nothing, nor does a path (`/etc/fstab`), nor `\/name`, which shows as `/name`.
 - **A long prompt**, with paragraphs, goes in a file of its own: `commands/NAME.md` in the vault's settings folder (`.pyrite/`), or `.claude/commands/NAME.md`, which Claude Code reads too. Its frontmatter's `description` describes it.
-- **Pyrite's own** drive the chat, and win over a definition of the same name, which the list says: `/model`, `/mode`, `/new`, `/history`, `/stop`. Of the others, `AGENTS.md` wins over `.pyrite/`, which wins over `.claude/`. A name nobody knows is a message like another.
+- **Pyrite's own** drive the chat, and win over a definition of the same name, which the list says: `/new`, `/model`, `/mode`, `/history`, `/compact`, `/export`, `/stop`. Of the others, `AGENTS.md` wins over `.pyrite/`, which wins over `.claude/`. A name nobody knows is a message like another.
 
 The list shows six at most (Settings › General › Commands shown while typing), each with the command it runs or the file that defines it. Up and Down choose, Enter takes, Tab completes the name, Escape puts the list away and leaves the chat as it is. Agents read them with `chat.commands`, and call them with `chat.send`.
 
@@ -201,4 +203,4 @@ The list shows six at most (Settings › General › Commands shown while typing
 
 ## Left to the owner
 
-From the note's section 7: the network is settled (yes), and the dream's rule is in the design. Conversations are kept as proposed, in the vault's settings folder (`.pyrite/assistant/`, one file of JSON lines each), so that they follow the vault from one device to the next (the owner said go on 2026-12-21; to move elsewhere if they'd rather not). Still open: a command that makes a note of one.
+From the note's section 7: the network is settled (yes), and the dream's rule is in the design. Conversations are kept as proposed, in the vault's settings folder (`.pyrite/assistant/`, one file of JSON lines each), so that they follow the vault from one device to the next (the owner said go on 2026-12-21; to move elsewhere if they'd rather not). A command makes a note of one since 2026-12-24 (`/export`).

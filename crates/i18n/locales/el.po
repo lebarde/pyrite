@@ -6497,3 +6497,51 @@ msgstr "Διαγραφή σημείωσης"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Επαναφορά διαγραμμένης σημείωσης"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Σύνοψη της συνομιλίας"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Σημείωση από τη συνομιλία"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Ορισμός χωρητικότητας του μοντέλου"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Χωρητικότητα του μοντέλου"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Χιλιάδες tokens που χωράει το μοντέλο της συνομιλίας· μετά το 80 % η αρχή της συνομιλίας συνοψίζεται γι’ αυτό. 0: όπως λέει ο διακομιστής του"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Τίποτα για σύνοψη από την τελευταία φορά"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Συνοψίζει όσα ειπώθηκαν…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} από τα {room} tokens που χωράει το μοντέλο. Μετά το 80 % η αρχή συνοψίζεται γι’ αυτό· ένα κλικ το κάνει τώρα"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokens. Δεν είναι γνωστό πόσα χωράει το μοντέλο: Ρυθμίσεις › Βοηθός. Ένα κλικ συνοψίζει τη συνομιλία γι’ αυτό"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Όσα ειπώθηκαν πριν έχουν συνοψιστεί για το μοντέλο"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Σημειώσεις που άλλαξαν: {notes}"

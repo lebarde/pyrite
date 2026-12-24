@@ -6,7 +6,7 @@ use serde_json::json;
 
 use pyrite_engine::chat::ChatMode;
 
-use crate::{assistant, kept_lines, put_back, reader, records_of};
+use crate::{Talk, assistant, changes, kept_lines, reader, records_of};
 
 /// A vault of two notes, beside a file that isn't in it.
 fn vault(name: &str) -> (std::path::PathBuf, Session) {
@@ -152,6 +152,13 @@ fn writer(mode: ChatMode, replies: Vec<Reply>) -> pyrite_harness::Assistant<Sess
     let mut a = assistant(Box::new(Script::new(replies)), mode);
     a.send("go");
     a
+}
+
+fn put_back(a: &mut pyrite_harness::Assistant<Session>, s: &mut Session, id: &str) -> Result<(), String> {
+    let (call, returned) = a.may_put_back(id).ok_or("nothing to put back")?;
+    changes::put_back(s, &call.clone(), &returned)?;
+    a.put_back(id);
+    Ok(())
 }
 
 fn edit(old: &str, new: &str) -> Reply {
@@ -325,7 +332,8 @@ fn what_is_deleted_for_good_isnt_offered_back() {
     a.answer("call-1", pyrite_harness::Answer::Allow);
     a.tick(&mut s);
     assert_eq!(file(&dir, "Choir/Spring.md"), None);
-    assert!(!crate::may_put_back(&a, "call-1") && put_back(&mut a, &mut s, "call-1").is_err());
+    let (call, returned) = a.may_put_back("call-1").unwrap();
+    assert!(!changes::can_put_back(call, &returned) && put_back(&mut a, &mut s, "call-1").is_err());
     std::fs::remove_dir_all(dir).unwrap();
 }
 
@@ -362,5 +370,56 @@ fn a_change_that_cant_be_made_isnt_asked() {
     assert_eq!(failed.len(), 9, "{failed:?}");
     assert!(failed[1].contains("did you mean `Choir/Spring.md`?"), "{failed:?}");
     assert_eq!(file(&dir, "AGENTS.md").as_deref(), Some("Be kind."));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A conversation is kept as it goes, summed up for the model and whole for the person; another
+/// model goes on with it, and so does another day.
+#[test]
+fn a_talk_is_kept_and_gone_on_with() {
+    let (dir, mut s) = vault("talk");
+    let mut talk = Talk::new(Box::new(Script::new([says("In May."), says("They asked when.")])), ChatMode::Ask);
+    assert!(talk.id().is_none(), "nothing said, nothing kept");
+    talk.send(&s, "When is the concert?", None);
+    talk.tick(&mut s);
+    assert!(talk.sum_up(""));
+    talk.tick(&mut s);
+    let kept = s.conversations();
+    assert_eq!((kept.len(), kept[0].title.as_str()), (1, "When is the concert?"));
+    let id = talk.id().unwrap().to_string();
+    let mut talk = talk.go_on_with(Box::new(Script::new([says("Yes.")])), ChatMode::Ask);
+    talk.send(&s, "the prompt", Some("/sure"));
+    talk.tick(&mut s);
+    let records = talk.records().to_vec();
+    assert!(records.iter().any(|r| matches!(r, Record::Compacted { summary, .. } if summary == "They asked when.")));
+    assert_eq!(records.iter().filter(|r| matches!(r, Record::Assistant(_))).count(), 2);
+    let back = Talk::open(&s, Box::new(Script::default()), ChatMode::Ask, &id).unwrap();
+    assert_eq!((back.records(), back.id()), (records.as_slice(), Some(id.as_str())));
+    assert_eq!(s.conversations().len(), 1, "the same file");
+    assert!(Talk::open(&s, Box::new(Script::default()), ChatMode::Ask, "../x").is_err());
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// A note of what was said: the person's words, the answers, the notes changed that weren't put
+/// back; never over another note.
+#[test]
+fn a_conversation_becomes_a_note() {
+    let (dir, mut s) = vault("note");
+    let create = calls("create_note", json!({"path": "Ideas", "text": "x"})).after_thinking("Hm.");
+    let replies = vec![edit("May", "June"), create, says("Both **done**: [[Ideas]].")];
+    let mut talk = Talk::new(Box::new(Script::new(replies)), ChatMode::Auto);
+    talk.send(&s, "June: is it possible?\nAnd a note", None);
+    talk.tick(&mut s);
+    talk.put_back(&mut s, "call-2").unwrap();
+    let path = crate::note::make(&mut s, talk.records(), None).unwrap();
+    assert_eq!(path, "June is it possible.md");
+    let text = file(&dir, &path).unwrap();
+    assert_eq!(
+        text,
+        "> June: is it possible?\n> And a note\n\nBoth **done**: [[Ideas]].\n\nNotes changed: [[Spring]]\n"
+    );
+    assert_eq!(crate::note::make(&mut s, talk.records(), Some("Ju/ne")).unwrap(), "Ju ne.md");
+    assert_eq!(crate::note::make(&mut s, talk.records(), Some("Ju/ne")).unwrap(), "Ju ne 1.md");
+    assert!(crate::note::make(&mut s, &[], None).is_err(), "nothing was said");
     std::fs::remove_dir_all(dir).unwrap();
 }

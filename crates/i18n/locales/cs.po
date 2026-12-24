@@ -6498,3 +6498,51 @@ msgstr "Smazat poznámku"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Vrátit smazanou poznámku"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Shrnout konverzaci"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Vytvořit z konverzace poznámku"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Nastavit kapacitu modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Kapacita modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tisíce tokenů, které model chatu pojme; po 80 % se mu začátek konverzace shrne. 0: jak říká jeho server"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Od minula není co shrnout"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Shrnuje, co bylo řečeno…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} z {room} tokenů, které model pojme. Po 80 % se mu začátek shrne; kliknutí to udělá hned"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenů. Kolik model pojme, není známo: Nastavení › Asistent. Kliknutí mu konverzaci shrne"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Co bylo řečeno dříve, je pro model shrnuto"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Změněné poznámky: {notes}"

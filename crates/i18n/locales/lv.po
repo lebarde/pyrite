@@ -6500,3 +6500,51 @@ msgstr "Dzēst piezīmi"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Atjaunot dzēstu piezīmi"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Apkopot sarunu"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Izveidot piezīmi no sarunas"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Norādīt, cik ietilpst modelī"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Modeļa ietilpība"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tūkstoši marķieru, kas ietilpst tērzēšanas modelī; pēc 80 % sarunas sākums tam tiek apkopots. 0: kā saka tā serveris"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Kopš pagājušās reizes nav ko apkopot"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Apkopo teikto…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} no {room} marķieriem, kas ietilpst modelī. Pēc 80 % sākums tam tiek apkopots; klikšķis to izdara tūlīt"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} marķieri. Nav zināms, cik ietilpst modelī: Iestatījumi › Asistents. Klikšķis apkopo tam sarunu"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Iepriekš teiktais ir apkopots modelim"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Mainītās piezīmes: {notes}"

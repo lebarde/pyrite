@@ -124,7 +124,7 @@ fn has_heading_above(s: &Session) -> Option<&'static str> {
 
 /// A heading's text as a note's name: what a name can't hold, and what a link can't (`# ^ [ ]`),
 /// becomes a space.
-fn note_name_from(heading: &str) -> String {
+pub(crate) fn note_name_from(heading: &str) -> String {
     let cleaned: String = heading
         .chars()
         .map(

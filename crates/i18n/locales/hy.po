@@ -6491,3 +6491,51 @@ msgstr "Ջնջել նշումը"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Վերադարձնել ջնջված նշումը"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Ամփոփել զրույցը"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Նշում ստեղծել զրույցից"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Նշել մոդելի տարողությունը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Մոդելի տարողությունը"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Հազարավոր տոկեններ, որոնք տեղավորվում են զրույցի մոդելում. դրանց 80 %-ից հետո զրույցի սկիզբը ամփոփվում է նրա համար։ 0՝ ինչպես ասում է իր սերվերը"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Վերջին անգամից հետո ամփոփելու բան չկա"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Ամփոփում է ասվածը…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} տոկեն մոդելում տեղավորվող {room}-ից։ 80 %-ից հետո սկիզբը ամփոփվում է նրա համար. սեղմումը դա անում է հիմա"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} տոկեն։ Հայտնի չէ, թե որքան է տեղավորում մոդելը՝ Կարգավորումներ › Օգնական։ Սեղմումը ամփոփում է զրույցը նրա համար"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Նախկինում ասվածը ամփոփված է մոդելի համար"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Փոփոխված նշումներ. {notes}"

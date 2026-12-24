@@ -6493,3 +6493,51 @@ msgstr "Ezabatu ohar bat"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Leheneratu ezabatutako ohar bat"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Laburtu elkarrizketa"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Egin ohar bat elkarrizketatik"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Zehaztu ereduari zenbat sartzen zaion"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Ereduaren edukiera"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Txataren ereduari sartzen zaizkion milaka token; % 80tik gora, elkarrizketaren hasiera laburtzen zaio. 0: bere zerbitzariak dioena"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Ez dago laburtzeko ezer azken alditik"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Esandakoa laburtzen…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "Ereduari sartzen zaizkion {room} tokenetatik {held}. % 80tik gora, hasiera laburtzen zaio; klik batek orain egiten du"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Ez da ezagutzen ereduari zenbat sartzen zaion: Ezarpenak › Laguntzailea. Klik batek elkarrizketa laburtzen dio"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "% {n}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Lehen esandakoa ereduarentzat laburtuta dago"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Aldatutako oharrak: {notes}"

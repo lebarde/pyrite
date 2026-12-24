@@ -6499,3 +6499,51 @@ msgstr "Выдаліць нататку"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Вярнуць выдаленую нататку"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Падсумаваць размову"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Зрабіць нататку з размовы"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Задаць ёмістасць мадэлі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Ёмістасць мадэлі"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Тысячы токенаў, якія змяшчае мадэль чата; пасля 80 % пачатак размовы для яе падсумоўваецца. 0: як кажа яе сервер"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "З мінулага разу няма чаго падсумоўваць"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Падсумоўвае сказанае…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} з {room} токенаў, якія змяшчае мадэль. Пасля 80 % пачатак для яе падсумоўваецца; націсканне робіць гэта зараз"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} токенаў. Колькі змяшчае мадэль, невядома: Налады › Памочнік. Націсканне падсумоўвае размову для яе"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Сказанае раней падсумавана для мадэлі"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Змененыя нататкі: {notes}"

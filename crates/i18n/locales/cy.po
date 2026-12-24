@@ -6533,3 +6533,51 @@ msgstr "Dileu nodyn"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Adfer nodyn a ddilëwyd"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Crynhoi’r sgwrs"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Gwneud nodyn o’r sgwrs"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Gosod faint mae’r model yn ei ddal"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Faint mae’r model yn ei ddal"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Miloedd o docynnau mae model y sgwrs yn eu dal; ar ôl 80% ohonynt, crynhoir dechrau’r sgwrs iddo. 0: fel y dywed ei weinydd"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Dim byd i’w grynhoi ers y tro diwethaf"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Yn crynhoi’r hyn a ddywedwyd…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} o’r {room} tocyn mae’r model yn eu dal. Ar ôl 80%, crynhoir y dechrau iddo; mae clic yn ei wneud nawr"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tocyn. Ni wyddys faint mae’r model yn ei ddal: Gosodiadau › Cynorthwyydd. Mae clic yn crynhoi’r sgwrs iddo"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Mae’r hyn a ddywedwyd o’r blaen wedi’i grynhoi i’r model"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Nodiadau a newidiwyd: {notes}"

@@ -6500,3 +6500,51 @@ msgstr "Избриши белешку"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Врати избрисану белешку"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Сажми разговор"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Направи белешку од разговора"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Подеси колико модел прима"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Капацитет модела"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Хиљаде токена које модел за ћаскање прима; после 80 % почетак разговора се за њега сажима. 0: како каже његов сервер"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Нема шта да се сажме од прошлог пута"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Сажима речено…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} од {room} токена које модел прима. После 80 % почетак се за њега сажима; клик то ради сада"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} токена. Не зна се колико модел прима: Подешавања › Помоћник. Клик му сажима разговор"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Раније речено је сажето за модел"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Промењене белешке: {notes}"

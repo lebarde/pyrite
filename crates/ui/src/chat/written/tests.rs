@@ -166,6 +166,7 @@ fn what_a_turn_cost_is_said_on_a_line_and_in_full() {
         written: Some(312),
         waited: Duration::from_millis(8000),
         wrote: Duration::from_millis(6200),
+        held: None,
     };
     let (line, more) = said_of_spent(&spent);
     assert_eq!(line, "gemma4:12b · 14 s · 5820 → 312 tokens · 50 tokens/s");

@@ -506,10 +506,43 @@ fn a_note_deleted_is_asked_each_time_and_put_back() {
 }
 
 fn say_and_settle(h: &mut Harness<'static, App>, text: &str) {
+    // A click elsewhere took the keyboard.
+    h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().focus();
+    settle(h);
     h.get_all_by_role(egui::accesskit::Role::MultilineTextInput).last().unwrap().type_text(text);
     settle(h);
     h.key_press(Key::Enter);
     settle(h);
+}
+
+/// How full the model is shows beside its name; `/compact` sums the conversation up for it, which a
+/// line says and unfolds; `/export` makes a note of the whole, in a tab of its own.
+#[test]
+fn a_conversation_is_summed_up_and_made_a_note() {
+    let (dir, mut h) = window("long", vec![says("In May."), says("They asked when.")]);
+    assert!(h.query_by_label("1 k").is_none(), "nothing said, nothing to say");
+    h.state_mut().run("chat.setContext", json!({"thousands": 10}));
+    say(&mut h, "When is the concert?");
+    let held = h.state().session.chat.held;
+    assert_eq!(h.state().session.chat.room, Some(10_000));
+    let shown = format!("{}%", held / 100);
+    assert!(h.query_by_label(&shown).is_some(), "{shown}");
+    // The next answer of the script is the first one again: each conversation has its own.
+    say_and_settle(&mut h, "/compact the dates");
+    let summary = |r: &Record| matches!(r, Record::Compacted { .. });
+    assert!(h.state().chat.records().iter().any(summary), "{:?}", h.state().chat.records());
+    assert!(h.query_by_label("Summed up for the model").is_some());
+    let lines = h.state().chat.lines().len();
+    labelled(&mut h, "Summed up for the model");
+    assert_eq!(h.state().chat.lines().len(), lines + 1, "what the model is told");
+    say_and_settle(&mut h, "/compact");
+    assert_eq!(h.state().chat.records().iter().filter(|r| summary(r)).count(), 1, "nothing was said since");
+
+    say_and_settle(&mut h, "/export The concert");
+    let s = &h.state().session;
+    assert!(s.tab.path.as_ref().is_some_and(|p| p.ends_with("The concert.md")), "{:?}", s.status);
+    assert_eq!(s.tab.doc.plain_text(), "> When is the concert?\n\nIn May.");
+    std::fs::remove_dir_all(dir).unwrap();
 }
 
 /// Shift+Tab in the field goes round the modes; the button says the mode.

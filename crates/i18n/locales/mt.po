@@ -6514,3 +6514,51 @@ msgstr "Ħassar nota"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Reġġa’ lura nota mħassra"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Agħmel sommarju tal-konverżazzjoni"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Agħmel nota mill-konverżazzjoni"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Issettja kemm jesa’ l-mudell"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Kemm jesa’ l-mudell"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Eluf ta’ tokens li jesa’ l-mudell taċ-chat; wara 80% minnhom, il-bidu tal-konverżazzjoni jinġabar fil-qosor għalih. 0: kif jgħid is-server tiegħu"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "M’hemm xejn x’jinġabar fil-qosor mill-aħħar darba"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Qed jiġbor fil-qosor dak li ntqal…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} mill-{room} token li jesa’ l-mudell. Wara 80%, il-bidu jinġabar fil-qosor għalih; klikk tagħmel dan issa"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Mhux magħruf kemm jesa’ l-mudell: Settings › Assistent. Klikk tiġbor il-konverżazzjoni fil-qosor għalih"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Dak li ntqal qabel huwa miġbur fil-qosor għall-mudell"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Noti mibdula: {notes}"

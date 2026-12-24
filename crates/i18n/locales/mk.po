@@ -6492,3 +6492,51 @@ msgstr "Избриши белешка"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Врати избришана белешка"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Резимирај го разговорот"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Направи белешка од разговорот"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Постави колку собира моделот"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Капацитет на моделот"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Илјадници токени што ги собира моделот за разговор; по 80 % почетокот на разговорот му се резимира. 0: како што вели неговиот сервер"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Нема што да се резимира од последниот пат"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Го резимира кажаното…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} од {room} токени што ги собира моделот. По 80 % почетокот му се резимира; клик го прави тоа сега"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} токени. Не се знае колку собира моделот: Поставки › Асистент. Клик му го резимира разговорот"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Претходно кажаното е резимирано за моделот"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Променети белешки: {notes}"

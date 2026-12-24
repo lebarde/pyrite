@@ -6499,3 +6499,51 @@ msgstr "Usuń notatkę"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Przywróć usuniętą notatkę"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Streść rozmowę"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Utwórz notatkę z rozmowy"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Określ pojemność modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Pojemność modelu"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Tysiące tokenów, które mieści model czatu; po przekroczeniu 80% początek rozmowy jest dla niego streszczany. 0: jak podaje jego serwer"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Od ostatniego razu nie ma czego streszczać"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Streszcza to, co powiedziano…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} z {room} tokenów, które mieści model. Po przekroczeniu 80% początek jest dla niego streszczany; kliknięcie robi to teraz"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenów. Nie wiadomo, ile mieści model: Ustawienia › Asystent. Kliknięcie streszcza dla niego rozmowę"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "To, co powiedziano wcześniej, jest streszczone dla modelu"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Zmienione notatki: {notes}"

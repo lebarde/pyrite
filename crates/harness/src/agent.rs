@@ -40,7 +40,8 @@ pub struct Turn<'a> {
     /// permission that says no, with a sentence the model understands.
     pub tools: &'a [ToolSpec],
     /// The conversation so far. It ends on what the person said, or on the results of the calls
-    /// a saved conversation had left open; every call in it has its result.
+    /// a saved conversation had left open; every call in it has its result. It may begin with a
+    /// [`Record::Compacted`], which stands for all that came before.
     pub records: &'a [Record],
 }
 
@@ -67,6 +68,8 @@ pub enum Event {
     Call(Call),
     /// What a call to the model cost, once it has answered, when the engine knows.
     Spent(Spent),
+    /// How many tokens the model can hold, as its server says, when the engine asks it.
+    Holds(u64),
     /// The turn is over.
     Done,
     /// The turn is over, badly.

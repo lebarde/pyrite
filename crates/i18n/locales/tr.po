@@ -6488,3 +6488,51 @@ msgstr "Not sil"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Silinen notu geri al"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Sohbeti özetle"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Sohbetten not oluştur"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Modelin kapasitesini ayarla"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Modelin kapasitesi"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Sohbet modelinin aldığı belirteçler, bin olarak; %80’inden sonra sohbetin başı onun için özetlenir. 0: sunucusunun dediği gibi"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Son seferden beri özetlenecek bir şey yok"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Söylenenleri özetliyor…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "Modelin aldığı {room} belirteçten {held}. %80’den sonra başı onun için özetlenir; bir tıklama bunu şimdi yapar"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} belirteç. Modelin ne kadar aldığı bilinmiyor: Ayarlar › Asistan. Bir tıklama sohbeti onun için özetler"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "%{n}"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Önceden söylenenler model için özetlendi"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Değiştirilen notlar: {notes}"

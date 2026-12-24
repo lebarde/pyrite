@@ -6465,3 +6465,51 @@ msgstr "删除笔记"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "恢复已删除的笔记"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "总结对话"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "将对话做成笔记"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "设置模型容量"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "模型容量"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "聊天模型能容纳的词元数（千）；超过 80% 后，会为它总结对话的开头。0：以其服务器所说为准"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "自上次以来没有可总结的内容"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "正在总结已说的内容…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "模型可容纳 {room} 个词元，已用 {held} 个。超过 80% 后会为它总结开头；点击可立即总结"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} 个词元。模型容量未知：设置 › 助手。点击可为它总结对话"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "之前的内容已为模型总结"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "已更改的笔记：{notes}"

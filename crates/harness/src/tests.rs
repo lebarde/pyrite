@@ -2,7 +2,8 @@ use serde_json::{Value, json};
 
 use crate::testing::{Script, calls, check, says};
 use crate::{
-    Agent, Answer, Assistant, Call, Effect, Event, Failure, Mode, Outcome, Record, Returned, Spent, Tool, Turn,
+    Agent, Answer, Assistant, Call, Decision, Effect, Event, Failure, Mode, Outcome, Record, Returned, Spent, Tool,
+    Turn,
 };
 
 #[test]
@@ -66,6 +67,45 @@ fn a_yes_is_for_one_call() {
     a.answer("same", Answer::Allow);
     a.tick(&mut state);
     assert_eq!((state.as_slice(), a.questions().count()), ([1].as_slice(), 1));
+}
+
+/// A server that begins its ids again at each turn: each call keeps its own result, so that the
+/// change put back is the one that was meant. The engine hears of its own ids.
+#[test]
+fn each_call_has_an_id_of_its_own() {
+    struct Again(std::rc::Rc<std::cell::RefCell<Vec<String>>>, bool);
+    impl Agent for Again {
+        fn start(&mut self, _: Turn<'_>) {
+            self.1 = true;
+        }
+        fn poll(&mut self) -> Option<Event> {
+            let call = || Event::Call(Call { id: "0".into(), tool: "add".into(), parameters: json!({"title": "a"}) });
+            std::mem::take(&mut self.1).then(call)
+        }
+        fn result(&mut self, returned: &Returned) {
+            self.0.borrow_mut().push(returned.id.clone());
+        }
+        fn stop(&mut self) {}
+    }
+    let heard = std::rc::Rc::default();
+    let add = |n: &mut u64, _: &Value| {
+        *n += 1;
+        Ok(format!("{n}"))
+    };
+    let tools = vec![Tool::new("add", "", Effect::Read, json!({}), add)];
+    let mut a = Assistant::new("", tools, Box::new(Again(std::rc::Rc::clone(&heard), false)));
+    for _ in 0..3 {
+        a.send("go");
+        a.tick(&mut 0);
+        a.stop();
+    }
+    let ids: Vec<&str> = a
+        .records()
+        .iter()
+        .filter_map(|r| if let Record::Returned(r) = r { Some(r.id.as_str()) } else { None })
+        .collect();
+    assert_eq!(ids, ["0", "0-2", "0-3"]);
+    assert_eq!(*heard.borrow(), ["0", "0", "0"]);
 }
 
 #[test]
@@ -226,4 +266,259 @@ fn what_cant_be_done_isnt_asked() {
     a.tick(&mut list);
     failed(&a, "a is there already");
     assert_eq!(list.len(), 1);
+}
+
+/// Nobody is there: whatever the model sends, nothing is done. What it proposed waits, a restart
+/// included, and runs once, when the person accepts it.
+#[test]
+fn what_is_proposed_isnt_done() {
+    let title = |t: &str| json!({"title": t});
+    let replies = vec![
+        calls("add", title("a"))
+            .and_calls("add", title("a"))
+            .and_calls("add", title("there"))
+            .and_calls("add", json!({})),
+        calls("add", title("b")),
+        says("Two proposals."),
+    ];
+    let mut a = adds(replies, Mode::Propose);
+    let mut list = vec!["there".to_string()];
+    a.tick(&mut list);
+    assert_eq!((list.len(), a.busy(), a.questions().count()), (1, false, 0), "nothing is done, nor asked");
+    let ids = |a: &Assistant<Vec<String>>| a.proposals().map(|c| c.id.clone()).collect::<Vec<_>>();
+    assert_eq!(ids(&a), ["call-1", "call-5"], "not twice, nor what can't be done: {:?}", a.records());
+
+    let saved = serde_json::to_string(a.records()).unwrap();
+    let mut a = Assistant::new("", vec![adding()], Box::new(Script::default()));
+    a.restore(serde_json::from_str(&saved).unwrap());
+    a.tick(&mut list);
+    assert_eq!((list.len(), a.busy()), (1, false), "reopening does nothing either");
+    assert_eq!(a.preview("call-1", &list), Ok(json!({"after": 1})));
+    a.accept("call-1", &mut list).unwrap();
+    assert_eq!(list, ["there", "a"]);
+    assert!(a.accept("call-1", &mut list).is_err() && a.refuse("call-1", None).is_err(), "once");
+    a.refuse("call-5", Some("not now".into())).unwrap();
+    assert!(a.accept("call-5", &mut list).is_err(), "refused");
+    assert_eq!((list.len(), ids(&a).len()), (2, 0));
+    let refused = Record::Decided { id: "call-5".into(), decision: Decision::Refused(Some("not now".into())) };
+    assert_eq!(a.records().last(), Some(&refused));
+    assert!(a.may_put_back("call-1").is_some() && a.may_put_back("call-5").is_none());
+}
+
+/// A proposal that can't be made any more waits still, and says why.
+#[test]
+fn a_proposal_may_be_out_of_date() {
+    let mut a = adds(vec![calls("add", json!({"title": "a"})), says("One.")], Mode::Propose);
+    let mut list = Vec::new();
+    a.tick(&mut list);
+    list.push("a".to_string());
+    assert_eq!(a.accept("call-1", &mut list), Err("a is there already".into()));
+    assert_eq!((list.len(), a.proposals().count()), (1, 1));
+}
+
+#[test]
+fn proposals_are_few() {
+    let many =
+        (0..30).fold(crate::testing::Reply::default(), |r, n| r.and_calls("add", json!({"title": n.to_string()})));
+    let mut a = adds(vec![many, says("Many.")], Mode::Propose);
+    a.tick(&mut Vec::new());
+    assert_eq!(a.proposals().count(), crate::MAX_PROPOSALS);
+}
+
+/// An engine whose model holds `room` tokens: it counts what it is sent, four bytes a token, and
+/// remembers it. `cuts`: past its room it takes the end only, and says nothing.
+struct Counts {
+    replies: std::collections::VecDeque<crate::testing::Reply>,
+    events: std::collections::VecDeque<Event>,
+    sent: u64,
+    cuts: u64,
+    waiting: usize,
+    n: usize,
+    seen: std::rc::Rc<std::cell::RefCell<Vec<(String, Vec<Record>)>>>,
+}
+
+impl Counts {
+    fn next(&mut self) {
+        let reply = self.replies.pop_front().unwrap_or_else(|| says("ok"));
+        let written = reply.text.len() as u64 / 4;
+        self.events.push_back(Event::Said(reply.text));
+        self.waiting = reply.calls.len();
+        for (tool, parameters) in reply.calls {
+            self.n += 1;
+            self.events.push_back(Event::Call(Call { id: format!("call-{}", self.n), tool, parameters }));
+        }
+        let read = Some(self.sent.min(self.cuts));
+        self.sent += written;
+        self.events.push_back(Event::Spent(Spent { calls: 1, read, written: Some(written), ..Spent::default() }));
+        if self.waiting == 0 {
+            self.events.push_back(Event::Done);
+        }
+    }
+}
+
+impl Agent for Counts {
+    fn start(&mut self, turn: Turn<'_>) {
+        self.events.clear();
+        self.seen.borrow_mut().push((turn.instructions.to_string(), turn.records.to_vec()));
+        self.sent = (serde_json::to_string(turn.records).unwrap().len() / 4) as u64;
+        self.next();
+    }
+    fn poll(&mut self) -> Option<Event> {
+        self.events.pop_front()
+    }
+    fn result(&mut self, returned: &Returned) {
+        self.sent += returned.outcome.for_model().len() as u64 / 4;
+        self.waiting -= 1;
+        if self.waiting == 0 {
+            self.next();
+        }
+    }
+    fn stop(&mut self) {
+        self.events.clear();
+    }
+}
+
+type Seen = std::rc::Rc<std::cell::RefCell<Vec<(String, Vec<Record>)>>>;
+
+/// A conversation with a model that counts, and a tool that reads as many letters as asked.
+fn counted(replies: Vec<crate::testing::Reply>, cuts: u64) -> (Assistant<()>, Seen) {
+    let seen = Seen::default();
+    let agent = Counts {
+        replies: replies.into(),
+        events: Default::default(),
+        sent: 0,
+        cuts,
+        waiting: 0,
+        n: 0,
+        seen: std::rc::Rc::clone(&seen),
+    };
+    let read = |(): &mut (), p: &Value| Ok("x".repeat(p["letters"].as_u64().unwrap_or(0) as usize));
+    let tool = Tool::new("read", "", Effect::Read, json!({}), read);
+    (Assistant::new("Be brief.", vec![tool], Box::new(agent)), seen)
+}
+
+/// Past four fifths of what the model holds, what came before the person's last message is summed
+/// up first; the records keep it all, and a restart changes nothing.
+#[test]
+fn a_long_conversation_is_summed_up() {
+    let long = |n: u64| says(&format!("{n}{}", "y".repeat(2_000)));
+    let (mut a, seen) = counted(vec![long(1), long(2), says("They spoke of y."), says("Fine.")], u64::MAX);
+    a.set_context(Some(1_200));
+    for message in ["one", "two", "three"] {
+        a.send(message);
+        a.tick(&mut ());
+        assert!(!a.busy());
+    }
+    let records = a.records().to_vec();
+    let summary = Record::Compacted { summary: "They spoke of y.".into(), tail: 1 };
+    let at = records.iter().position(|r| *r == summary).expect("summed up");
+    assert_eq!(records[at - 1], Record::User("three".into()), "after what the person said");
+    assert_eq!(records.iter().filter(|r| matches!(r, Record::Assistant(_))).count(), 3, "all is kept");
+    let calls = seen.borrow().clone();
+    assert_eq!(calls.len(), 4, "one more for the summary");
+    let (instructions, told) = &calls[2];
+    assert!(instructions.contains("Sum it up"), "{instructions}");
+    assert!(matches!(&told[..], [Record::User(t)] if t.contains("PERSON: one") && !t.contains("three")), "{told:?}");
+    assert_eq!(calls[3].1, [summary, Record::User("three".into())]);
+    assert!(a.held() < 200, "room again: {}", a.held());
+    let spent = records.last().and_then(|r| if let Record::Spent(s) = r { Some(s.calls) } else { None });
+    assert_eq!(spent, Some(2), "the summary is in what the turn cost");
+
+    let (mut again, seen) = counted(vec![says("Yes.")], u64::MAX);
+    again.restore(records);
+    again.send("four");
+    again.tick(&mut ());
+    let told = seen.borrow()[0].1.clone();
+    assert!(matches!(told.first(), Some(Record::Compacted { .. })), "{told:?}");
+    assert!(!told.iter().any(|r| matches!(r, Record::Assistant(t) if t.contains('y'))));
+}
+
+/// A server that cuts without a word is seen to: its count stays where it was. What it can really
+/// hold is known from then on, whatever it said.
+#[test]
+fn a_server_that_cuts_without_a_word_is_seen() {
+    let long = || says(&"y".repeat(2_000));
+    let (mut a, seen) = counted((0..8).map(|_| long()).collect(), 1_200);
+    a.set_context(Some(100_000));
+    for _ in 0..5 {
+        a.send("go on");
+        a.tick(&mut ());
+    }
+    assert_eq!(a.context(), Some(1_200));
+    a.send("go on");
+    a.tick(&mut ());
+    assert!(a.records().iter().any(|r| matches!(r, Record::Compacted { .. })), "{}", a.held());
+    assert!(seen.borrow().iter().any(|(i, _)| i.contains("Sum it up")));
+
+    // One that counts right is believed, whatever the turn did.
+    let (mut a, _) = counted(vec![long(), calls("read", json!({"letters": 900})), long(), long()], u64::MAX);
+    a.set_context(Some(100_000));
+    for _ in 0..3 {
+        a.send("go on");
+        a.tick(&mut ());
+    }
+    assert_eq!(a.context(), Some(100_000));
+}
+
+/// In one turn too: what a tool gives is refused when the model has no room for it, and says how
+/// much there is.
+#[test]
+fn a_result_too_long_for_the_room_left_is_refused() {
+    let read = |n: u64| calls("read", json!({"letters": n}));
+    let (mut a, _) = counted(vec![read(3_000), read(9_000), read(300), says("Done.")], u64::MAX);
+    a.set_context(Some(3_000));
+    a.send("go");
+    a.tick(&mut ());
+    let outcomes: Vec<bool> = a
+        .records()
+        .iter()
+        .filter_map(|r| if let Record::Returned(r) = r { Some(r.outcome.is_done()) } else { None })
+        .collect();
+    assert_eq!(outcomes, [true, false, true], "{:?}", a.records());
+}
+
+/// The person asks for it: all is summed up, with what they want kept; nothing new, nothing done.
+#[test]
+fn the_person_has_it_summed_up() {
+    let (mut a, seen) = counted(vec![says("Yes."), says(""), says("Again.")], u64::MAX);
+    assert!(!a.sum_up(""), "nothing was said");
+    a.send("one");
+    a.tick(&mut ());
+    assert!(a.sum_up("the dates"));
+    assert!(a.busy() && a.summing_up());
+    a.tick(&mut ());
+    assert!(!a.busy());
+    assert!(matches!(&seen.borrow()[1].1[..], [Record::User(t)] if t.ends_with("above all: the dates")));
+    // The model said nothing: the text itself, cut short, does instead.
+    let summary = a
+        .records()
+        .iter()
+        .find_map(|r| if let Record::Compacted { summary, tail: 0 } = r { Some(summary) } else { None });
+    assert_eq!(summary.map(String::as_str), Some("PERSON: one\n\nASSISTANT: Yes."));
+    assert!(!a.sum_up(""), "nothing since");
+    a.send("two");
+    a.tick(&mut ());
+    assert!(!a.busy());
+}
+
+/// The model can't be reached: the turn fails as any other, and the message is still there.
+#[test]
+fn a_summary_that_fails_ends_the_turn() {
+    struct Down;
+    impl Agent for Down {
+        fn start(&mut self, _: Turn<'_>) {}
+        fn poll(&mut self) -> Option<Event> {
+            Some(Event::Failed(Failure::Model("down".into())))
+        }
+        fn result(&mut self, _: &Returned) {}
+        fn stop(&mut self) {}
+    }
+    let mut a: Assistant<()> = Assistant::new("", Vec::new(), Box::new(Down));
+    a.set_context(Some(100));
+    a.restore(vec![Record::User("x".repeat(500)), Record::Assistant("y".into())]);
+    a.send("go");
+    a.tick(&mut ());
+    assert!(!a.busy());
+    let end = [Record::User("go".into()), Record::Failed(Failure::Model("down".into()))];
+    assert_eq!(a.records().get(2..), Some(&end[..]));
 }

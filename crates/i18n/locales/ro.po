@@ -6501,3 +6501,51 @@ msgstr "Șterge o notiță"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Restabilește o notiță ștearsă"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Rezumă conversația"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Fă o notiță din conversație"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Setează cât încape în model"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Capacitatea modelului"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Mii de tokenuri care încap în modelul chatului; după 80 %, începutul conversației îi este rezumat. 0: cum spune serverul lui"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Nimic de rezumat de data trecută"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Rezumă ce s-a spus…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} din cele {room} tokenuri care încap în model. După 80 %, începutul îi este rezumat; un clic o face acum"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} tokenuri. Nu se știe câte încap în model: Setări › Asistent. Un clic îi rezumă conversația"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n} %"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Ce s-a spus înainte este rezumat pentru model"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Notițe modificate: {notes}"

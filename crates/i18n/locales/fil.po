@@ -6496,3 +6496,51 @@ msgstr "Burahin ang isang tala"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Ibalik ang binurang tala"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Ibuod ang usapan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Gumawa ng tala mula sa usapan"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "Itakda kung gaano karami ang kasya sa modelo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "Ang kasya sa modelo"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Libo-libong token na kasya sa modelo ng chat; lampas sa 80% ng mga ito, ibinubuod para rito ang simula ng usapan. 0: ayon sa server nito"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "Walang ibubuod mula noong huli"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Ibinubuod ang mga nasabi…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} sa {room} token na kasya sa modelo. Lampas sa 80%, ibinubuod para rito ang simula; gagawin ito ngayon ng isang click"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Hindi alam kung ilan ang kasya sa modelo: Mga setting › Assistant. Ibubuod ng isang click ang usapan para rito"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "Ibinuod para sa modelo ang mga nasabi noon"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Mga binagong tala: {notes}"

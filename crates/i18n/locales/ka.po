@@ -6488,3 +6488,51 @@ msgstr "ჩანაწერის წაშლა"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "წაშლილი ჩანაწერის დაბრუნება"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "საუბრის შეჯამება"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "საუბრიდან ჩანაწერის შექმნა"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "მოდელის ტევადობის მითითება"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "მოდელის ტევადობა"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "ათასობით ტოკენი, რომელიც ჩატის მოდელში ეტევა; მათი 80%-ის შემდეგ საუბრის დასაწყისი მისთვის ჯამდება. 0: როგორც მისი სერვერი ამბობს"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "ბოლო ჯერის შემდეგ შესაჯამებელი არაფერია"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "ნათქვამს აჯამებს…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} მოდელში ჩატეული {room} ტოკენიდან. 80%-ის შემდეგ დასაწყისი მისთვის ჯამდება; დაწკაპუნება ამას ახლავე აკეთებს"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} ტოკენი. უცნობია, რამდენი ეტევა მოდელში: პარამეტრები › ასისტენტი. დაწკაპუნება მისთვის საუბარს აჯამებს"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "ადრე ნათქვამი მოდელისთვის შეჯამებულია"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "შეცვლილი ჩანაწერები: {notes}"

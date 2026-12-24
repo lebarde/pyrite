@@ -6492,3 +6492,51 @@ msgstr "Jegyzet törlése"
 #: crates/engine/src/cmd/note_files.rs
 msgid "Put Back a Deleted Note"
 msgstr "Törölt jegyzet visszaállítása"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Sum Up the Conversation"
+msgstr "Beszélgetés összefoglalása"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Make a Note of the Conversation"
+msgstr "Jegyzet készítése a beszélgetésből"
+
+#: crates/engine/src/cmd/chat.rs
+msgid "Set How Much the Model Holds"
+msgstr "A modell befogadóképességének megadása"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "What the model holds"
+msgstr "A modell befogadóképessége"
+
+#: crates/engine/src/cmd/settings.rs
+msgid "Thousands of tokens the chat's model holds; past 80% of them, the beginning of a conversation is summed up for it. 0: as its server says"
+msgstr "Ennyi ezer token fér a csevegés modelljébe; 80% felett a beszélgetés eleje összefoglalva kerül elé. 0: ahogy a kiszolgálója mondja"
+
+#: crates/ui/src/chat.rs
+msgid "Nothing to sum up since the last time"
+msgstr "A legutóbbi óta nincs mit összefoglalni"
+
+#: crates/ui/src/chat.rs
+msgid "Summing up what was said…"
+msgstr "Összefoglalja az elhangzottakat…"
+
+#: crates/ui/src/chat.rs
+msgid "{held} of the {room} tokens the model holds. Past 80%, the beginning is summed up for it; a click does it now"
+msgstr "{held} token a modellbe férő {room} tokenből. 80% felett az eleje összefoglalva kerül elé; egy kattintás most megteszi"
+
+#: crates/ui/src/chat.rs
+msgid "{held} tokens. How many the model holds isn't known: Settings › Assistant. A click sums the conversation up for it"
+msgstr "{held} token. Nem tudni, mennyi fér a modellbe: Beállítások › Asszisztens. Egy kattintás összefoglalja neki a beszélgetést"
+
+#: crates/ui/src/chat.rs
+msgid "{n}%"
+msgstr "{n}%"
+
+#: crates/ui/src/chat/written.rs
+msgid "Summed up for the model"
+msgstr "A korábban elhangzottak össze vannak foglalva a modellnek"
+
+#: crates/assistant/src/note.rs
+msgid "Notes changed: {notes}"
+msgstr "Módosított jegyzetek: {notes}"

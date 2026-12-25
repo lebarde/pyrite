@@ -295,7 +295,8 @@ fn a_query_that_does_too_much_stops() {
     let e = answer("LIST (\"abcdefghij\" * 10000) * 10000", &sight()).unwrap_err();
     assert!(e.contains("too long"), "{e}");
     assert!(answer("LIST regextest(\"(a{1000}){1000}\", \"a\")", &sight()).is_err());
-    assert!(start.elapsed().as_secs() < 60, "{:?}", start.elapsed());
+    // (Four seconds here; over a minute on the 32-bit ARM that GitHub emulates.)
+    assert!(start.elapsed().as_secs() < 300, "{:?}", start.elapsed());
 }
 
 /// `` `= this.x` `` shows its answer in the line, and what is wrong with it.

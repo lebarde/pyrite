@@ -624,6 +624,10 @@ fn side(right: bool) -> Side {
 /// which answers in a buffer all threads share. Two terminals opened at the same instant could get each
 /// other's, and a program would not start (seen on FreeBSD:
 /// `terminals_opened_at_the_same_time_all_start`).
+///
+/// Known, on FreeBSD: a program that ends while the library still holds its end of the terminal, about a
+/// millisecond after it starts, shows nothing: the system throws away what it wrote (tried apart from
+/// Pyrite: all of 60). A shell, which stays, is never one.
 fn open_pty(options: &Options, size: Size) -> std::io::Result<(tty::Pty, Option<String>)> {
     static OPENING: Mutex<()> = Mutex::new(());
     let _alone = lock(&OPENING);

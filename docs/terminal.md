@@ -123,4 +123,5 @@ Known limits:
 - Confirming Close others also passes `discard`, which drops other tabs' unsaved new notes too
   (the engine has one flag for both).
 - `alacritty_terminal` exits the process if the PTY's resize ioctl fails (its `die!`); not seen.
+- On FreeBSD, a program that ends about a millisecond after it starts may show nothing: the system throws away what it wrote while Pyrite still holds its end of the terminal. A shell never does that.
 - No command writes to a terminal (`terminal.write`): agents can't type in one, on purpose.

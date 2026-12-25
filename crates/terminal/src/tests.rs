@@ -135,10 +135,17 @@ mod pty {
 
     use super::*;
 
+    /// On FreeBSD, what a program writes is lost when it ends within the instant it is started in
+    /// ([`open_pty`]): a script stays a moment there.
+    fn lasting(arg: &str) -> String {
+        let is_script = cfg!(target_os = "freebsd") && arg.contains(' ');
+        if is_script { format!("trap 'sleep 0.2' EXIT; {arg}") } else { arg.to_string() }
+    }
+
     fn run(program: &str, args: &[&str]) -> Terminal {
         let options = Options {
             program: Some(program.into()),
-            args: args.iter().map(|a| a.to_string()).collect(),
+            args: args.iter().map(|a| lasting(a)).collect(),
             scrollback: 100,
             ..Options::default()
         };
@@ -201,7 +208,7 @@ mod pty {
         let dir = std::env::temp_dir();
         let options = Options {
             program: Some("/bin/sh".into()),
-            args: vec!["-c".into(), "printf '%s|%s|%s' \"$PWD\" \"$PYRITE_TEST\" \"$TERM\"".into()],
+            args: vec!["-c".into(), lasting("printf '%s|%s|%s' \"$PWD\" \"$PYRITE_TEST\" \"$TERM\"")],
             cwd: Some(dir.clone()),
             env: vec![("PYRITE_TEST".into(), "yes".into())],
             ..Options::default()
@@ -238,7 +245,7 @@ mod pty {
         let w = Arc::clone(&woken);
         let options = Options {
             program: Some("/bin/sh".into()),
-            args: vec!["-c".into(), "echo hi".into()],
+            args: vec!["-c".into(), lasting("echo hi")],
             ..Options::default()
         };
         let t = Terminal::spawn(&options, small(), Arc::new(move || w.store(true, Ordering::Release))).unwrap();

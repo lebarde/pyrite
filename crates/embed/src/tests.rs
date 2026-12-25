@@ -189,6 +189,17 @@ fn a_spoilt_model_never_panics() {
     }
 }
 
+/// Found by the tests on Windows, whose files had other line ends: the library stops there.
+#[test]
+fn a_tokenizer_that_contradicts_itself_is_an_error() {
+    let whole = tiny("xlm-roberta");
+    let mut said: serde_json::Value = serde_json::from_slice(&whole.tokenizer).unwrap();
+    let marks = said["post_processor"]["special_tokens"].as_object_mut().expect("a template");
+    marks.clear();
+    let k = Kept { tokenizer: serde_json::to_vec(&said).unwrap(), ..whole };
+    assert!(k.read().is_err_and(|e| e.to_string().contains("tokenizer.json")));
+}
+
 /// What this process holds in memory now, and held at most, in MB (Linux).
 fn memory() -> String {
     let status = std::fs::read_to_string("/proc/self/status").unwrap_or_default();

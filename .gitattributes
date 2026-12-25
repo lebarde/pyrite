@@ -1,0 +1,2 @@
+# The same bytes on every system: tests read files of the repository, and a line that ends otherwise is another text.
+* text=auto eol=lf

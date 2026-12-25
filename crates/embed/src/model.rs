@@ -1,6 +1,7 @@
 //! A model, read from its files, and what is the same for every kind: the text cut in pieces, a long one read in
 //! several windows, the vector brought to length 1.
 
+use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use candle_core::safetensors::SliceSafetensors;
@@ -128,8 +129,7 @@ impl Model {
     /// Read a model.
     pub fn read(files: &Files) -> Result<Model, Error> {
         check_steps(files.modules)?;
-        let mut tokenizer = Tokenizer::from_bytes(files.tokenizer)
-            .map_err(|e| Error::File { file: "tokenizer.json", why: e.to_string() })?;
+        let mut tokenizer = guarded(|| Tokenizer::from_bytes(files.tokenizer))?;
         // Windows are cut here, and texts read one by one: nothing to cut or to fill.
         let _ = tokenizer.with_truncation(None);
         tokenizer.with_padding(None);
@@ -175,6 +175,12 @@ impl Model {
 
     /// The vector of a text, of length 1; `None` when nothing in it says anything to the model.
     pub fn embed(&self, text: &str, role: Role) -> Embedded {
+        // (The sums' libraries stop on what they didn't foresee.)
+        let stopped = |_| Err(Error::Sums(candle_core::Error::Msg("its sums stopped".into())));
+        catch_unwind(AssertUnwindSafe(|| self.read_text(text, role))).unwrap_or_else(stopped)
+    }
+
+    fn read_text(&self, text: &str, role: Role) -> Embedded {
         let before = if role == Role::Question { &self.before_question } else { &self.before_passage };
         let whole = format!("{before}{}", text.trim());
         let encoder = match &self.kind {
@@ -245,11 +251,19 @@ impl Model {
     }
 }
 
+/// What the library that cuts texts gives. It trusts its file, and stops on one that contradicts itself (a mark
+/// named but never told, `a_tokenizer_that_contradicts_itself_is_an_error`): an error here, as any spoilt file is.
+fn guarded<T>(f: impl FnOnce() -> tokenizers::Result<T>) -> Result<T, Error> {
+    let why = |why: String| Error::File { file: "tokenizer.json", why };
+    match catch_unwind(AssertUnwindSafe(f)) {
+        Ok(done) => done.map_err(|e| why(e.to_string())),
+        Err(_) => Err(why("it contradicts itself".into())),
+    }
+}
+
 /// The numbers of a text's pieces.
 fn pieces(tokenizer: &Tokenizer, text: &str, with_marks: bool) -> Result<Vec<u32>, Error> {
-    let cut = tokenizer
-        .encode_fast(text, with_marks)
-        .map_err(|e| Error::File { file: "tokenizer.json", why: e.to_string() })?;
+    let cut = guarded(|| tokenizer.encode_fast(text, with_marks))?;
     Ok(cut.get_ids().to_vec())
 }
 

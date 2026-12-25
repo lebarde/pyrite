@@ -371,9 +371,16 @@ fn a_window_over_a_large_vault_goes_to_sleep() {
     assert!(!h.state().editor.drawings.at_work());
     h.run();
     let drawn = h.state().editor.drawings.drawn;
+    // (A thread asks for a last frame once its result is given: a busy machine sees it late.)
+    let asks = |h: &Harness<App>| h.output().viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
+    h.run_steps(5);
+    while asks(&h).is_zero() && start.elapsed().as_secs() < 30 {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+        h.step();
+    }
     h.run_steps(5);
     assert_eq!(h.state().editor.drawings.drawn, drawn);
-    let asks = h.output().viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
+    let asks = asks(&h);
     assert!(asks > std::time::Duration::from_secs(1), "{asks:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }

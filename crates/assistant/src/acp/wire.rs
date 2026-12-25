@@ -131,15 +131,20 @@ fn kind(tool: &str) -> &'static str {
     }
 }
 
+/// Where a note is on the disk, as this system writes it.
+fn on_disk(vault: &Path, note: &str) -> std::path::PathBuf {
+    note.split('/').fold(vault.to_path_buf(), |at, part| at.join(part))
+}
+
 /// The note a call is about, by its path on the disk: the editor opens it.
 fn locations(call: &Call, vault: &Path) -> Vec<Value> {
     let path = say::given(call, "path");
-    if path.is_empty() { Vec::new() } else { vec![json!({"path": vault.join(path)})] }
+    if path.is_empty() { Vec::new() } else { vec![json!({"path": on_disk(vault, path)})] }
 }
 
 /// What a change writes, as the editor's differences.
 fn diff(call: &Call, vault: &Path) -> Option<Value> {
-    let path = vault.join(say::given(call, "path"));
+    let path = on_disk(vault, say::given(call, "path"));
     match call.tool.as_str() {
         "edit_note" => Some(json!({"type": "diff", "path": path,
             "oldText": say::given(call, "old"), "newText": say::given(call, "new")})),
@@ -292,7 +297,23 @@ fn link(uri: &str, name: Option<&str>, vault: &Path) -> String {
 /// The vault's note a `file:` address names.
 fn note_at(uri: &str, vault: &Path) -> Option<String> {
     let path = pyrite_engine::formats::percent_decode(uri.strip_prefix("file://")?);
-    let inside = Path::new(&path).strip_prefix(vault).ok()?;
+    // (Windows: `file:///C:/Notes/A.md` is `C:/Notes/A.md`.)
+    let drive = path.strip_prefix('/').filter(|p| p.get(1..2) == Some(":"));
+    let inside = Path::new(drive.unwrap_or(&path)).strip_prefix(vault).ok()?;
     let note = inside.to_str()?.replace('\\', "/");
     (note.ends_with(".md") && !note.split('/').any(|p| p == "..")).then_some(note)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_notes_address_is_read_on_windows_too() {
+        let at = |uri: &str, vault: &str| note_at(uri, Path::new(vault));
+        assert_eq!(at("file:///home/me/Notes/a%20b/C.md", "/home/me/Notes").as_deref(), Some("a b/C.md"));
+        assert_eq!(at("file:///C:/Users/me/Notes/a/C.md", "C:/Users/me/Notes").as_deref(), Some("a/C.md"));
+        assert_eq!(at("file:///C:/Users/me/Other/C.md", "C:/Users/me/Notes"), None);
+        assert_eq!(at("file:///", "/home"), None);
+    }
 }

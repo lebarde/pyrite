@@ -163,8 +163,11 @@ pub(crate) fn for_model(s: &Session, error: &CmdError) -> String {
     let places = [(root, ""), (home.as_ref().and_then(|h| h.to_str()), "~/")];
     places
         .into_iter()
-        .filter_map(|(place, by)| Some((place?.trim_end_matches('/'), by)))
-        .fold(text, |text, (place, by)| if place.is_empty() { text } else { text.replace(&format!("{place}/"), by) })
+        .filter_map(|(place, by)| Some((place?.trim_end_matches(['/', '\\']), by)))
+        .filter(|(place, _)| !place.is_empty())
+        // (Windows writes its paths with either.)
+        .flat_map(|(place, by)| ['/', '\\'].map(|end| (format!("{place}{end}"), by)))
+        .fold(text, |text, (place, by)| text.replace(&place, by))
 }
 
 pub(crate) fn text<'a>(p: &'a Value, name: &str) -> Result<&'a str, String> {

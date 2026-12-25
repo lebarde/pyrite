@@ -346,6 +346,8 @@ fn the_model_isnt_told_where_the_vault_is() {
     let root = s.vault_root.clone().unwrap();
     let error = pyrite_engine::CmdError::Failed(format!("couldn't move {} to there", root.join("Long.md").display()));
     assert_eq!(crate::tools::for_model(&s, &error), "couldn't move Long.md to there");
+    let error = pyrite_engine::CmdError::Failed(format!("no {}\\Long.md", root.display()));
+    assert_eq!(crate::tools::for_model(&s, &error), "no Long.md", "as Windows writes it");
 
     // A note another program took meanwhile, the question waiting.
     let mut s = s;

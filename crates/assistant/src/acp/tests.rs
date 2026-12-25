@@ -163,7 +163,8 @@ fn all_that_is_sent_is_the_protocols() {
     let question = asked(&said).expect("asked");
     let diff = &question["params"]["toolCall"]["content"][0];
     assert_eq!((&diff["oldText"], &diff["newText"]), (&json!("May"), &json!("June")));
-    assert!(diff["path"].as_str().is_some_and(|p| p.ends_with("vault/Choir/Spring.md") && p.starts_with('/')));
+    let place = std::path::Path::new(diff["path"].as_str().unwrap());
+    assert!(place.is_absolute() && place.ends_with("vault/Choir/Spring.md"), "{place:?}");
     assert!(said.iter().all(|m| m.get("result").is_none()), "the turn waits");
     assert_eq!(note(&desk), "The concert is in May.");
 

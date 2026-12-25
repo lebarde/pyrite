@@ -77,6 +77,12 @@ opt-level = 1
 [profile.dev.package."*"]
 opt-level = 2
 
+# (It works out how much of a cache to use in 32 bits, where a server's of 300 MB is too much: the sum only
+# says how to cut the work, and a wrong one costs time. Found on GitHub's 32-bit Windows.)
+[profile.dev.package.gemm-common]
+opt-level = 2
+overflow-checks = false
+
 [profile.release]
 opt-level = 3
 lto = "thin"

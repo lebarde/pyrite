@@ -140,7 +140,7 @@ fn the_same_notes_give_the_same_map_everywhere() {
     assert_eq!(sum, GOLDEN, "{sum:#x}");
 }
 
-const GOLDEN: u64 = 0xcc3b_1a92_d925_e969;
+const GOLDEN: u64 = 0x265b_f294_4935_0c39;
 
 #[test]
 fn an_edit_moves_no_other_note() {
@@ -158,6 +158,8 @@ fn an_edit_moves_no_other_note() {
     list.push(("99998 new.md".into(), 1));
     let renamed = list[3].0.clone();
     list[3].0 = "00003 with another name.md".into();
+    // (Its title too: it said another subject, and a title counts for much.)
+    notes.last_mut().unwrap().title = "Loaf".into();
     notes.last_mut().unwrap().body = "Knead the dough, bake the loaf, flour everywhere.".into();
     let after = Atlas::of(&list, &|i| notes.get(i).map(read), None, Some(&before), &|_| true).unwrap();
     assert_eq!(after.changes(), 5, "two edited, one renamed, one new, one gone");

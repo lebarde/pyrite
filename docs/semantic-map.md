@@ -85,15 +85,15 @@ To judge a change: `PYRITE_ATLAS_NOTES=<folder> cargo test --release -p pyrite-a
 
 ## What it costs
 
-AMD Ryzen 9 9900X, release build, other work running on the machine (2026-12-24, `cargo xtask bench map`); generated notes of 60 to 300 words on forty subjects.
+AMD Ryzen 9 9900X, release build, 2026-12-25 (the memory: 2026-12-24; `cargo xtask bench map`); generated notes of 60 to 300 words on forty subjects.
 
 | Notes | From nothing | On one core | Found in the cache | After an edit | Memory at its peak | On disk |
 |---|---|---|---|---|---|---|
-| 1,000 | 0.65 s | 0.74 s | 8 ms | 7 ms | 35 MB | 3 MB |
-| 5,000 | 2.3 s | 5.8 s | 25 ms | 22 ms | 95 MB | 6 MB |
-| 20,000 | 7.7 s | 37 s | 58 ms | 46 ms | 258 MB | 12 MB |
+| 1,000 | 0.28 s | 0.49 s | 6 ms | 4 ms | 35 MB | 3 MB |
+| 5,000 | 0.83 s | 3.0 s | 19 ms | 16 ms | 95 MB | 6 MB |
+| 20,000 | 3.5 s | 18 s | 53 ms | 39 ms | 258 MB | 12 MB |
 
-None of it is on the window's thread. A frame of the map of 20,000 notes takes 3.8 ms, against some 15 for the same dots laid out by their links, which move; `link.related` 6 ms. Nothing moves on the map once the dots are there, and the window sleeps (`the_graph_goes_on_the_map_and_back`).
+None of it is on the window's thread. A frame of the map of 20,000 notes takes 2.6 ms, against some 11 for the same dots laid out by their links, which move; `link.related` 6 ms. Nothing moves on the map once the dots are there, and the window sleeps (`the_graph_goes_on_the_map_and_back`).
 
 **Where it is offered.** The owner wants it only where the machine can bear it. The measures give a simple ground: *is there a thread beside the window's?* With one, the first map of the biggest vault takes under a minute on a single core of this machine, so minutes at worst on a slow one, once, without holding anything up: every device but the web has it, up to 20,000 notes, the most the graph draws. On the web the page would freeze, so the limit is 750 notes. Over the limit, the command, the switch and the panel say why. (A phone was not measured.)
 

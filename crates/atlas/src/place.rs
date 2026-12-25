@@ -264,11 +264,10 @@ impl Dots {
         // For each dot: the push of the others, its share of the whole they are divided by, its ties' pull.
         let mut forces = vec![Forces::default(); self.at.len()];
         parallel::fill(&mut forces, PARALLEL_DOTS, &|from: usize, part: &mut [Forces]| {
-            let mut stack = Vec::with_capacity(64);
             for (j, out) in part.iter_mut().enumerate() {
                 let i = from + j;
                 let (Some(&(x, y)), Some(tied)) = (self.at.get(i), ties.get(i)) else { continue };
-                tree.visit((i, x, y), THETA2, &mut stack, |dx, dy, d2, mass| {
+                tree.visit((i, x, y), THETA2, |dx, dy, d2, mass| {
                     let near = 1.0 / (1.0 + d2);
                     out.share += f64::from(mass * near);
                     out.push.0 += dx * mass * near * near;

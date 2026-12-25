@@ -259,11 +259,10 @@ const PARALLEL_DOTS: usize = 2000;
 fn repulsion(tree: &Quadtree, xs: &[f32], ys: &[f32], k: f32) -> Vec<(f32, f32)> {
     let mut out = vec![(0.0, 0.0); xs.len()];
     crate::parallel::fill(&mut out, PARALLEL_DOTS, &|from: usize, part: &mut [(f32, f32)]| {
-        let mut stack = Vec::with_capacity(64);
         for (j, push) in part.iter_mut().enumerate() {
             let i = from + j;
             if let (Some(&x), Some(&y)) = (xs.get(i), ys.get(i)) {
-                *push = push_on(tree, (i, x, y), k, &mut stack);
+                *push = push_on(tree, (i, x, y), k);
             }
         }
     });
@@ -277,9 +276,9 @@ pub(super) fn add(v: &mut [f32], i: usize, d: f32) {
 }
 
 /// The push on one dot from every other; `k` < 0 repels.
-fn push_on(tree: &Quadtree, dot: (usize, f32, f32), k: f32, stack: &mut Vec<usize>) -> (f32, f32) {
+fn push_on(tree: &Quadtree, dot: (usize, f32, f32), k: f32) -> (f32, f32) {
     let (mut fx, mut fy) = (0.0f32, 0.0f32);
-    tree.visit(dot, THETA2, stack, |dx, dy, d2, mass| {
+    tree.visit(dot, THETA2, |dx, dy, d2, mass| {
         let w = k * mass / d2.max(1.0);
         fx += dx * w;
         fy += dy * w;

@@ -1,6 +1,6 @@
 # Performance
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-24 · **Change:** minor (the map of subjects; the extensions) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-25 · **Change:** minor (the graph and the map, twice as fast) · **Target:** Obsidian 1.8.10
 
 How fast Pyrite is on colossal data, how that is measured, and what to optimize next. From the
 code review of 2026-10-23 ([refactoring.md](refactoring.md), R5).
@@ -54,7 +54,7 @@ then `perf record -g` on one benchmark (`--ignored --exact bench::…`) and `per
 | Search pane: idle, or a keystroke in its query | 264 ms | 10.5 ms | 0.6 ms |
 | Search pane: the search itself | 91 ms | 24–41 ms | 10 ms |
 | Quick Switcher: opening it (every note listed) | 95 ms | 10 ms | 7 ms |
-| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (the version before, run alongside: 15–17) |
+| Graph of 20,000 notes and 170,000 links, settling | 100 ms | 13 ms | 15–16 ms (the version before, run alongside: 15–17); 2026-12-25: 11.4 ms |
 | Canvas of 10,000 cards, idle or scrolling | 81–85 ms | 12 ms | 5.5 ms |
 
 The left panel sliding open or closed (2026-12-11) narrows the note at each frame: 0.5 ms a frame on the note of 200,000 lines in readable lines (its rows don't change), 6 ms when its lines are as wide as the pane (those in view are laid out again).
@@ -72,7 +72,7 @@ note of 200,000 lines behind them in Live Preview:
 | Settings › Hotkeys, idle (some 500 commands; on an empty window) | 2.7 ms → 0.4 ms |
 | Theme changed (light or dark, a built-in theme): the frame after | 6.4 ms (the lines in view laid out again) |
 | A built-in theme, scrolling | 0.6 ms |
-| Graph of 20,000 notes and 170,000 links, zooming out (all in view) | 16.1 ms → 14.8 ms |
+| Graph of 20,000 notes and 170,000 links, zooming out (all in view) | 16.1 ms → 14.8 ms; 2026-12-25: 11.8 ms |
 | File explorer, 20,000 notes: the frame after a note is saved (autosave while typing) | some 24 ms → 7.2 ms |
 | Phone in portrait (412 × 915 points, `bench_frames_phone`): a note idle, scrolling, typing | 0.1 ms |
 | Phone: the files' drawer (20,000 notes), idle or scrolling | 0.4 ms |
@@ -134,8 +134,8 @@ Nothing reads the vault until something asks it a question: opening notes, a cal
 | `search.global`, no match (every note read) | not measured | 27 ms | 25 ms |
 | `nav.quickSwitcher`, a keystroke | 22 ms | 5.5 ms | 4 ms |
 | `link.mentions` with unlinked mentions (every note read) | 790 ms | 95 ms | 85–91 ms |
-| graph tick (the simulation's step, once per frame) | 16.4 ms | 6.9 ms | 6.9 ms |
-| `graph.data` (300 ticks of layout, then JSON) | 5,000 ms | 2,060 ms | 2,000 ms |
+| graph tick (the simulation's step, once per frame) | 16.4 ms | 6.9 ms | 6.9 ms; 2026-12-25: 3.7 ms |
+| `graph.data` (300 ticks of layout, then JSON) | 5,000 ms | 2,060 ms | 2,000 ms; 2026-12-25: 1,160 ms |
 | `text.insert` in a note of 200,000 lines | 2.8 ms | 3.0 ms | 1.7 ms |
 | `text.enter` in a note of 200,000 lines | — | 5.5 ms | 1.2 ms |
 | `edit.undo` in a note of 200,000 lines | 5.4 ms | 5.7 ms | 2.9 ms |
@@ -244,12 +244,12 @@ tick) is bound by reading its cells, not by these.
 
 Ranked by what a person would feel first.
 
-1. **The graph's frame** (15–16 ms, the budget is 16) is mostly the
-   simulation's tick (6.9 ms, of which the quadtree's build 3.7 ms on one core) and its
-   170,000 lines. Building the quadtree on every core (one subtree per quadrant), or ticking
-   on a thread of its own while the frame draws the last positions, would leave room.
+1. **The graph's frame** (11 ms on 20,000 notes, the budget is 16; 15 until 2026-12-25, when the
+   quadtree was built from sorted dots and the lines shared between the cores): the simulation's
+   tick 3.7 ms, the dots' circles and the copy of 680,000 vertices the rest. A slower computer
+   feels it from some 5,000 notes. Ticking on a thread of its own would leave more room.
 2. **`graph.data` and `graph.exportSvg` lay the graph out for 300 ticks** before answering:
-   2 s on 20,000 notes. An agent asking for the data waits. Options: answer the positions of
+   1.2 s on 20,000 notes. An agent asking for the data waits. Options: answer the positions of
    the window's layout when one is open; fewer ticks for big graphs; the tick above.
 3. **Every command on a note of 200,000 lines still copies the list of its lines** once (the
    rollback; 40 % of what typing costs there): a list in shared chunks (copying a chunk

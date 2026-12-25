@@ -70,6 +70,8 @@ const ARROW_ZOOM: f32 = 0.4;
 const ARROW_SIZE: f32 = 7.0;
 /// How warm a change of the forces makes the simulation.
 const REHEAT: f32 = 0.5;
+/// Lines put in triangles by one thread: fewer wouldn't be worth starting it.
+const LINES_AT_ONCE: usize = 12_000;
 /// Seconds the dots take from one layout to the other.
 const GLIDE: f32 = 0.8;
 /// On the map the dots are close together: their labels wait for this much more zoom.
@@ -937,38 +939,44 @@ impl GraphPane {
         let (plain_width, lit_width) = (width(&st.link), width(&st.link_active));
         let arrows = settings.arrows && self.zoom >= ARROW_ZOOM;
         let dots: Vec<Option<Pos2>> = (0..self.data.nodes.len()).map(|i| self.dot_at(scene, i)).collect();
-        let mut lines = LineBatch::with_room(self.data.links.len());
-        for (k, &(a, b)) in self.data.links.iter().enumerate() {
-            let (a, b) = (a as usize, b as usize);
-            let (Some(&Some(mut pa)), Some(&Some(mut pb))) = (dots.get(a), dots.get(b)) else { continue };
-            if let Some((grown, from_a)) = film.and_then(|f| f.links.get(k).copied()) {
-                // A line grows from the older dot toward the newborn one.
-                if grown <= 0.0 {
+        // Each part of the lines by a core: they are half of a big graph's frame.
+        let parts: Vec<usize> = (0..self.data.links.len()).step_by(LINES_AT_ONCE).collect();
+        let batch = |from: &usize| {
+            let links = self.data.links.iter().enumerate().skip(*from).take(LINES_AT_ONCE);
+            let mut lines = LineBatch::with_room(links.len());
+            for (k, &(a, b)) in links {
+                let (a, b) = (a as usize, b as usize);
+                let (Some(&Some(mut pa)), Some(&Some(mut pb))) = (dots.get(a), dots.get(b)) else { continue };
+                if let Some((grown, from_a)) = film.and_then(|f| f.links.get(k).copied()) {
+                    // A line grows from the older dot toward the newborn one.
+                    if grown <= 0.0 {
+                        continue;
+                    }
+                    if from_a {
+                        pb = pa + (pb - pa) * grown;
+                    } else {
+                        pa = pb + (pa - pb) * grown;
+                    }
+                }
+                if !scene.view.intersects(Rect::from_two_pos(pa, pb)) {
                     continue;
                 }
-                if from_a {
-                    pb = pa + (pb - pa) * grown;
-                } else {
-                    pa = pb + (pa - pb) * grown;
+                let active = focused.is_some_and(|f| f == a || f == b);
+                let (c, w) = if active { (lit, lit_width) } else { (plain_shown, plain_width) };
+                lines.add(pa, pb, w, c);
+                if arrows && film.is_none() {
+                    let way = self.data.ways.get(k).copied().unwrap_or(0);
+                    if way & graph_view::FORWARD != 0 {
+                        arrow_head(&mut lines, pa, pb, self.radius_of(scene, b), c);
+                    }
+                    if way & graph_view::BACKWARD != 0 {
+                        arrow_head(&mut lines, pb, pa, self.radius_of(scene, a), c);
+                    }
                 }
             }
-            if !scene.view.intersects(Rect::from_two_pos(pa, pb)) {
-                continue;
-            }
-            let active = focused.is_some_and(|f| f == a || f == b);
-            let (c, w) = if active { (lit, lit_width) } else { (plain_shown, plain_width) };
-            lines.add(pa, pb, w, c);
-            if arrows && film.is_none() {
-                let way = self.data.ways.get(k).copied().unwrap_or(0);
-                if way & graph_view::FORWARD != 0 {
-                    arrow_head(&mut lines, pa, pb, self.radius_of(scene, b), c);
-                }
-                if way & graph_view::BACKWARD != 0 {
-                    arrow_head(&mut lines, pb, pa, self.radius_of(scene, a), c);
-                }
-            }
-        }
-        painter.add(lines.into_shape());
+            lines.into_shape()
+        };
+        painter.extend(pyrite_engine::parallel::map_from(&parts, 2, &batch));
     }
 
     /// The dots in view. The answer is the labels to put on top of them all.

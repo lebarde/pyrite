@@ -13,7 +13,7 @@ use crate::weigh::{Basis, MOST_KEYS, Vector};
 use crate::words::mix;
 
 /// What the bytes start with: another number when their meaning, or how a map is drawn, changes.
-const MAGIC: &[u8; 8] = b"PYATLAS1";
+const MAGIC: &[u8; 8] = b"PYATLAS2";
 /// Longest text in it (a path, a word), in bytes.
 const LONGEST: usize = 4096;
 /// Most words in a name, and parts in a region.

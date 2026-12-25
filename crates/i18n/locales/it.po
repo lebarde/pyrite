@@ -7240,11 +7240,11 @@ msgstr "Embedding"
 msgid "Embedding model"
 msgstr "Modello di embedding"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Un piccolo modello linguistico che legge le note secondo il senso, per la mappa degli argomenti e le note affini: conosce i sinonimi e avvicina le lingue. Senza, contano le parole in comune"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Un piccolo modello linguistico che legge le note secondo il senso, per la ricerca, la mappa degli argomenti e le note affini: conosce i sinonimi e avvicina le lingue. Senza, contano le parole in comune"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "il più piccolo: una buona mappa, leggero per il computer"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "il più leggero per il computer: una buona mappa, tre volte più veloce"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "il più fine: distingue argomenti vicini, tre volte più lento"
@@ -7333,3 +7333,15 @@ msgstr "Ciò che l’assistente ricorda in questa cassaforte, una riga per cosa.
 
 msgid "its memory"
 msgstr "la sua memoria"
+
+msgid "Near in Meaning"
+msgstr "Vicine per senso"
+
+msgid "Search by Meaning"
+msgstr "Cerca per senso"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Anche ciò che cerca per senso va lì."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "nessun modello legge le note (Impostazioni › Embedding)"

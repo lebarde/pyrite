@@ -7144,11 +7144,11 @@ msgstr "Iegulumi"
 msgid "Embedding model"
 msgstr "Iegulšanas modelis"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Mazs valodas modelis, kas lasa piezīmes pēc nozīmes, tematu kartei un tuvajām piezīmēm: tas pazīst sinonīmus un tuvina valodas. Bez tā nozīme ir kopīgajiem vārdiem"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mazs valodas modelis, kas lasa piezīmes pēc nozīmes, meklēšanai, tematu kartei un tuvajām piezīmēm: tas pazīst sinonīmus un tuvina valodas. Bez tā nozīme ir kopīgajiem vārdiem"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "mazākais: laba karte, viegls datoram"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "vieglākais datoram: laba karte, trīs reizes ātrāks"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "smalkākais: atšķir tuvus tematus, trīs reizes lēnāks"
@@ -7237,3 +7237,15 @@ msgstr "Ko asistents atceras šajā glabātuvē, pa rindai katrai lietai. Tā ra
 
 msgid "its memory"
 msgstr "savu atmiņu"
+
+msgid "Near in Meaning"
+msgstr "Tuvas pēc nozīmes"
+
+msgid "Search by Meaning"
+msgstr "Meklēt pēc nozīmes"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Turp nonāk arī tas, ko meklējat pēc nozīmes."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "neviens modelis nelasa piezīmes (Iestatījumi › Iegulumi)"

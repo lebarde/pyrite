@@ -40,8 +40,8 @@ fn a_download_and_a_server_are_asked_about_first() {
     let (dir, mut h) = window("asked");
     h.state_mut().run("embeddings.use", json!({}));
     h.run_steps(4);
-    assert!(h.state().settings.is_some() && shows(&h, "the smallest"));
-    for ways in ["Bekko 8M", "Download…: Bekko 8M"] {
+    assert!(h.state().settings.is_some() && shows(&h, "the lightest"));
+    for ways in ["Granite 97M", "Download…: Granite 97M"] {
         press(&mut h, ways);
         assert!(shows(&h, "Hugging Face, which sees"), "{ways}");
         assert!(h.state().session.embeddings.errand.is_none() && h.state().session.embeddings.doing.is_none());
@@ -58,6 +58,40 @@ fn a_download_and_a_server_are_asked_about_first() {
     assert_eq!(h.state().session.embedding_model(), None);
     press(&mut h, "Send the notes");
     assert_eq!(h.state().session.embedding_model(), Some("Ollama/nomic-embed-text"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Under what the words found, what is near in meaning, a moment later, without the map being drawn; a click opens it.
+#[test]
+fn the_search_pane_finds_by_meaning_too() {
+    let (dir, mut h) = window("meant");
+    h.state_mut().run("workspace.showSearch", json!({"query": "bread"}));
+    h.run_steps(10);
+    assert!(!shows(&h, "Near in Meaning") && !shows(&h, "Search by Meaning"), "no model yet");
+    h.state_mut().run("embeddings.addFolder", json!({"path": tiny()}));
+    wait_for(&mut h, |a| a.session.embedding_model().is_some());
+    h.state_mut().settings = None;
+    // (Words the notes don't hold together: only the model answers.)
+    h.state_mut().run("workspace.showSearch", json!({"query": "flour stars pedal"}));
+    wait_for(&mut h, |a| !a.session.embeddings.is_sought() && a.session.embeddings.is_loaded());
+    h.run_steps(4);
+    assert!(h.state().search.results().is_empty() && shows(&h, "No matches"));
+    assert!(shows(&h, "Near in Meaning"));
+    assert!(pyrite_engine::vault_map::shown(&h.state().session).is_none(), "no map for it");
+    let first =
+        pyrite_engine::embeddings::search::found(&h.state().session, "flour stars pedal").unwrap().notes[0].clone();
+    let name = first.path.trim_end_matches(".md").to_string();
+    h.get_all_by_label(&name).last().unwrap().click();
+    h.run_steps(6);
+    assert!(h.state().session.tab.path.as_ref().unwrap().ends_with(&first.path));
+    // Operators say exactly what is wanted; and it can be turned off.
+    h.state_mut().run("workspace.showSearch", json!({"query": "path:x flour"}));
+    h.run_steps(30);
+    assert!(!shows(&h, "Near in Meaning"));
+    h.state_mut().run("search.setMeaning", json!({"value": false}));
+    h.state_mut().run("workspace.showSearch", json!({"query": "flour stars pedal"}));
+    h.run_steps(30);
+    assert!(!shows(&h, "Near in Meaning"));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

@@ -7121,11 +7121,11 @@ msgstr "Embedding"
 msgid "Embedding model"
 msgstr "Model embedding"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Model bahasa kecil yang membaca catatan menurut maknanya, untuk peta topik dan catatan terkait: ia mengenal sinonim dan mendekatkan bahasa. Tanpanya, kata yang sama yang dihitung"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Model bahasa kecil yang membaca catatan menurut maknanya, untuk pencarian, peta topik dan catatan terkait: ia mengenal sinonim dan mendekatkan bahasa. Tanpanya, kata yang sama yang dihitung"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "yang terkecil: peta yang baik, ringan bagi komputer"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "yang paling ringan bagi komputer: peta yang baik, tiga kali lebih cepat"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "yang terhalus: membedakan topik yang dekat, tiga kali lebih lambat"
@@ -7214,3 +7214,15 @@ msgstr "Yang diingat asisten di brankas ini, satu baris untuk setiap hal. Yang d
 
 msgid "its memory"
 msgstr "ingatannya"
+
+msgid "Near in Meaning"
+msgstr "Dekat maknanya"
+
+msgid "Search by Meaning"
+msgstr "Cari menurut makna"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Yang Anda cari menurut makna juga dikirim ke sana."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "tidak ada model yang membaca catatan (Pengaturan › Embedding)"

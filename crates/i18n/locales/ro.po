@@ -7145,11 +7145,11 @@ msgstr "Embeddinguri"
 msgid "Embedding model"
 msgstr "Model de embedding"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Un mic model lingvistic care citește notele după sens, pentru harta subiectelor și notele înrudite: cunoaște sinonimele și apropie limbile. Fără el, contează cuvintele comune"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Un mic model lingvistic care citește notele după sens, pentru căutare, harta subiectelor și notele înrudite: cunoaște sinonimele și apropie limbile. Fără el, contează cuvintele comune"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "cel mai mic: o hartă bună, ușor pentru calculator"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "cel mai ușor pentru calculator: o hartă bună, de trei ori mai rapid"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "cel mai fin: deosebește subiecte apropiate, de trei ori mai lent"
@@ -7238,3 +7238,15 @@ msgstr "Ce ține minte asistentul în acest seif, un rând pentru fiecare lucru.
 
 msgid "its memory"
 msgstr "memoria sa"
+
+msgid "Near in Meaning"
+msgstr "Apropiate ca sens"
+
+msgid "Search by Meaning"
+msgstr "Caută după sens"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Acolo ajunge și ceea ce căutați după sens."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "niciun model nu citește notele (Setări › Embeddinguri)"

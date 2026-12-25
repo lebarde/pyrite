@@ -803,6 +803,19 @@ impl Query {
         !pats.is_empty()
     }
 
+    /// Whether it is words and nothing else, side by side: no operator, no exclusion, no `OR`, no pattern. (Quotes
+    /// aren't seen here: a phrase is words too.)
+    pub fn is_only_words(&self) -> bool {
+        fn only(e: &Expr) -> bool {
+            match e {
+                Expr::And(all) => all.iter().all(only),
+                Expr::Term { field: Field::Content, pat: Pat::Text(_), .. } => true,
+                _ => false,
+            }
+        }
+        self.error.is_none() && !self.is_empty() && only(&self.expr)
+    }
+
     /// Whether a looked-for word is in the note's name (such notes rank first).
     pub fn names_match(&self, name: &str) -> bool {
         let mut pats = Vec::new();

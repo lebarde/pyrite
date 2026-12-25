@@ -7117,11 +7117,11 @@ msgstr "Nhúng"
 msgid "Embedding model"
 msgstr "Mô hình nhúng"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Một mô hình ngôn ngữ nhỏ đọc ghi chú theo ý nghĩa, cho bản đồ chủ đề và ghi chú liên quan: nó biết từ đồng nghĩa và kéo các ngôn ngữ lại gần. Không có nó thì dựa vào từ chung"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Một mô hình ngôn ngữ nhỏ đọc ghi chú theo ý nghĩa, cho tìm kiếm, bản đồ chủ đề và ghi chú liên quan: nó biết từ đồng nghĩa và kéo các ngôn ngữ lại gần. Không có nó thì dựa vào từ chung"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "nhỏ nhất: bản đồ tốt, nhẹ cho máy tính"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "nhẹ nhất cho máy tính: bản đồ tốt, nhanh gấp ba"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "tinh nhất: phân biệt chủ đề gần nhau, chậm gấp ba"
@@ -7210,3 +7210,15 @@ msgstr "Những gì trợ lý nhớ trong kho này, mỗi điều một dòng. B
 
 msgid "its memory"
 msgstr "trí nhớ của nó"
+
+msgid "Near in Meaning"
+msgstr "Gần về ý nghĩa"
+
+msgid "Search by Meaning"
+msgstr "Tìm theo ý nghĩa"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Những gì bạn tìm theo ý nghĩa cũng được gửi tới đó."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "không có mô hình nào đọc ghi chú (Cài đặt › Nhúng)"

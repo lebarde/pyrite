@@ -7139,11 +7139,11 @@ msgstr "Embeddings"
 msgid "Embedding model"
 msgstr "Embeddingmodel"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Een klein taalmodel dat de notities naar hun betekenis leest, voor de onderwerpenkaart en de verwante notities: het kent synoniemen en brengt talen samen. Zonder model tellen de gedeelde woorden"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Een klein taalmodel dat de notities naar hun betekenis leest, voor het zoeken, de onderwerpenkaart en de verwante notities: het kent synoniemen en brengt talen samen. Zonder model tellen de gedeelde woorden"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "het kleinste: een goede kaart, licht voor de computer"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "het lichtste voor de computer: een goede kaart, drie keer zo snel"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "het fijnste: onderscheidt verwante onderwerpen, drie keer zo traag"
@@ -7232,3 +7232,15 @@ msgstr "Wat de assistent in deze kluis onthoudt, een regel per ding. U hebt de r
 
 msgid "its memory"
 msgstr "zijn geheugen"
+
+msgid "Near in Meaning"
+msgstr "Verwant in betekenis"
+
+msgid "Search by Meaning"
+msgstr "Zoeken op betekenis"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Ook wat u op betekenis zoekt, gaat daarheen."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "geen model leest de notities (Instellingen › Embeddings)"

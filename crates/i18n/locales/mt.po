@@ -7159,11 +7159,11 @@ msgstr "Embeddings"
 msgid "Embedding model"
 msgstr "Mudell tal-embeddings"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Mudell żgħir tal-lingwa li jaqra n-noti skont it-tifsira tagħhom, għall-mappa tas-suġġetti u n-noti relatati: jaf is-sinonimi u jqarreb il-lingwi. Mingħajru, jgħoddu l-kliem komuni"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mudell żgħir tal-lingwa li jaqra n-noti skont it-tifsira tagħhom, għat-tfittxija, il-mappa tas-suġġetti u n-noti relatati: jaf is-sinonimi u jqarreb il-lingwi. Mingħajru, jgħoddu l-kliem komuni"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "l-iżgħar: mappa tajba, ħafif għall-kompjuter"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "l-eħfef għall-kompjuter: mappa tajba, tliet darbiet aktar mgħaġġel"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "l-aktar fin: jagħraf suġġetti qrib, tliet darbiet aktar bil-mod"
@@ -7252,3 +7252,15 @@ msgstr "X’jiftakar l-assistent f’din il-kaxxaforti, linja għal kull ħaġa.
 
 msgid "its memory"
 msgstr "il-memorja tiegħu"
+
+msgid "Near in Meaning"
+msgstr "Qrib fit-tifsira"
+
+msgid "Search by Meaning"
+msgstr "Fittex skont it-tifsira"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Dak li tfittex skont it-tifsira jmur hemm ukoll."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "l-ebda mudell ma jaqra n-noti (Settings › Embeddings)"

@@ -74,9 +74,12 @@ impl App {
         }
         if work.given_up != Some(now)
             && let Some(root) = root
-            && self.map_is_looked_at()
         {
-            self.begin_map(ctx, root);
+            let map = self.map_is_looked_at();
+            // A search by meaning needs the notes read, not the map.
+            if map || self.session.embeddings.is_sought() {
+                self.begin_map(ctx, root, map);
+            }
         }
         // A model that rests leaves the memory. (Asked at each frame: one drawn meanwhile forgets the wait.)
         if let Some(left) = self.session.embeddings.let_rest() {
@@ -91,9 +94,10 @@ impl App {
         self.fetch_model(ctx);
     }
 
-    fn begin_map(&mut self, ctx: &egui::Context, root: PathBuf) {
+    fn begin_map(&mut self, ctx: &egui::Context, root: PathBuf, map: bool) {
         let work = &mut self.map_work;
-        if work.drawing.is_none()
+        if map
+            && work.drawing.is_none()
             && let Some(drawing) = vault_map::work(&mut self.session)
         {
             let draw = move |go: crate::beside::Go| drawing.run(&|at| go((at * STEPS) as u64, STEPS as u64));

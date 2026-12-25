@@ -7131,11 +7131,11 @@ msgstr "Gömmeler"
 msgid "Embedding model"
 msgstr "Gömme modeli"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Notları anlamlarına göre okuyan küçük bir dil modeli; konu haritası ve yakın notlar için: eş anlamlıları bilir, dilleri yakınlaştırır. Onsuz ortak sözcükler sayılır"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Notları anlamlarına göre okuyan küçük bir dil modeli; arama, konu haritası ve yakın notlar için: eş anlamlıları bilir, dilleri yakınlaştırır. Onsuz ortak sözcükler sayılır"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "en küçüğü: iyi bir harita, bilgisayar için hafif"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "bilgisayar için en hafifi: iyi bir harita, üç kat daha hızlı"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "en incesi: yakın konuları ayırır, üç kat daha yavaş"
@@ -7224,3 +7224,15 @@ msgstr "Asistanın bu kasada hatırladıkları, her şey için bir satır. Onun 
 
 msgid "its memory"
 msgstr "belleğini"
+
+msgid "Near in Meaning"
+msgstr "Anlamca yakın"
+
+msgid "Search by Meaning"
+msgstr "Anlama göre ara"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Anlama göre aradıklarınız da oraya gider."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "notları okuyan bir model yok (Ayarlar › Gömmeler)"

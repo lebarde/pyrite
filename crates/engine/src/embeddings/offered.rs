@@ -26,18 +26,9 @@ pub struct Offered {
     pub why: &'static str,
 }
 
-/// All of them, the one to begin with first: the smallest network that reads words in their sentence.
+/// All of them, the one to begin with first: it finds a note asked for in other words the best, and is the least to
+/// download (the owner's choice, 2026-12-25).
 pub const ALL: &[Offered] = &[
-    Offered {
-        id: "bekko-embedding-v1-a8m",
-        owner: "hotchpotch",
-        revision: "c721113d59a1d91b447450324f51c4b3332c924a",
-        sha256: "5db74812b69eb6c17845f5ecaab533e6e0816877fcf9639a25dd187862d0e885",
-        megabytes: 246,
-        licence: "MIT",
-        name: "Bekko 8M",
-        why: "the smallest: a good map, light on the computer",
-    },
     Offered {
         id: "granite-embedding-97m-multilingual-r2",
         owner: "ibm-granite",
@@ -47,6 +38,16 @@ pub const ALL: &[Offered] = &[
         licence: "Apache-2.0",
         name: "Granite 97M",
         why: "the finest: tells close subjects apart, three times as slow",
+    },
+    Offered {
+        id: "bekko-embedding-v1-a8m",
+        owner: "hotchpotch",
+        revision: "c721113d59a1d91b447450324f51c4b3332c924a",
+        sha256: "5db74812b69eb6c17845f5ecaab533e6e0816877fcf9639a25dd187862d0e885",
+        megabytes: 246,
+        licence: "MIT",
+        name: "Bekko 8M",
+        why: "the lightest on the computer: a good map, three times as quick",
     },
     Offered {
         id: "blink-multilingual-64M",

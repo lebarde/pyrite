@@ -13,7 +13,7 @@ use std::time::Duration;
 
 use pyrite_atlas::Vectors;
 
-use super::{Source, fetch, here};
+use super::{Source, fetch, here, search};
 use crate::{FileAccess, Session, io, vault_map};
 
 /// What is given of a note to read, in characters: some thousand pieces of words, two windows of a small model.
@@ -36,7 +36,7 @@ pub(super) struct Key {
     model: String,
 }
 
-/// Notes to read, or a question, on any thread.
+/// Notes to read, a question of the map's, a search, on any thread.
 pub struct Work {
     access: FileAccess,
     key: Key,
@@ -47,6 +47,7 @@ pub struct Work {
     kept: Option<Arc<Vectors>>,
     file: Option<PathBuf>,
     question: Option<String>,
+    sought: Option<String>,
 }
 
 /// Notes read.
@@ -58,13 +59,16 @@ pub struct Done {
     /// All that were to be.
     whole: bool,
     question: Option<(String, Vec<f32>)>,
+    found: Option<search::Found>,
     problem: Option<String>,
 }
 
 /// The name of the vectors of a model: another file of weights under the same name is another model.
-fn mark(id: &str, source: &Source) -> String {
+fn mark(s: &Session, id: &str, source: &Source) -> String {
+    // (One offered is known to the byte when Pyrite downloaded it; in a folder of the person's, it may be another.)
+    let is_known = |folder: &PathBuf| super::offered::by_id(id).is_some() && folder.parent() == s.embeddings.home();
     match source {
-        Source::Here(folder) if super::offered::by_id(id).is_none() => {
+        Source::Here(folder) if !is_known(folder) => {
             let stamp = io::stamp(&FileAccess::Unrestricted, &folder.join(here::WEIGHTS));
             let since = stamp.and_then(|s| s.modified?.duration_since(std::time::UNIX_EPOCH).ok());
             format!("{id}@{:x}-{}", since.map_or(0, |d| d.as_secs()), stamp.map_or(0, |s| s.len))
@@ -75,16 +79,17 @@ fn mark(id: &str, source: &Source) -> String {
 
 fn key(s: &Session, id: &str, source: &Source) -> Option<Key> {
     let (root, excluded) = (s.vault_root.clone()?, s.options.excluded.clone());
-    Some(Key { root, graph: s.graph.version(), excluded, model: mark(id, source) })
+    Some(Key { root, graph: s.graph.version(), excluded, model: mark(s, id, source) })
 }
 
-/// The notes the vault's model is to read, or the question; `None` when there is nothing, no model, or when it failed on the
+/// The notes the vault's model is to read, or the questions; `None` when there is nothing, no model, or when it failed on the
 /// same ones.
 pub fn work(s: &mut Session) -> Option<Work> {
     let (id, source) = s.embedding_source()?;
     let key = key(s, &id, &source)?;
-    let question = s.embeddings.asked.clone();
-    if vault_map::refused(s).is_some() || (question.is_none() && s.embeddings.read_for.as_ref() == Some(&key)) {
+    let (question, sought) = (s.embeddings.asked.clone(), s.embeddings.sought.clone());
+    let idle = question.is_none() && sought.is_none();
+    if vault_map::refused(s).is_some() || (idle && s.embeddings.read_for.as_ref() == Some(&key)) {
         return None;
     }
     let excluded = crate::excluded::Filter::new(&key.excluded);
@@ -99,6 +104,7 @@ pub fn work(s: &mut Session) -> Option<Work> {
         source,
         engine,
         question,
+        sought,
         key,
     })
 }
@@ -112,7 +118,7 @@ fn kept_in(access: &FileAccess, file: Option<&PathBuf>, model: &str) -> Option<V
 /// The vectors the map of the open vault is drawn from now: its model's, when most of its notes were read.
 pub(crate) fn ready(s: &Session) -> Option<(String, Option<Vectors>)> {
     let (id, source) = s.embedding_source()?;
-    let model = mark(&id, &source);
+    let model = mark(s, &id, &source);
     if s.vault_map.vectors().is_some_and(|v| v.model == model) {
         return Some((model, None));
     }
@@ -138,22 +144,36 @@ impl Work {
         let kept = self.kept.take().map(|v| v.as_ref().clone());
         let vectors = kept.or_else(|| kept_in(&self.access, self.file.as_ref(), &self.key.model));
         let mut vectors = vectors.unwrap_or_else(|| Vectors { model: self.key.model.clone(), ..Vectors::default() });
-        let mut question = None;
-        let mut result = Ok(true);
-        if let Some(asked) = self.question.take() {
-            result = self.asked(&asked).map(|v| {
-                question = v.map(|v| (asked, v));
-                true
-            });
-        }
-        if result.is_ok() {
-            result = self.read(&mut vectors, go);
-        }
-        let (whole, problem) = match result {
+        let (mut question, mut found) = (None, None);
+        let (whole, problem) = match self.answer(&mut vectors, &mut question, &mut found, go) {
             Ok(whole) => (whole, None),
             Err(why) => (false, Some(why)),
         };
-        Done { key: self.key, id: self.id, engine: self.engine, vectors, whole, question, problem }
+        Done { key: self.key, id: self.id, engine: self.engine, vectors, whole, question, found, problem }
+    }
+
+    /// The questions first, which someone waits for; then the notes, and what the search finds among them. Whether it
+    /// went to its end.
+    fn answer(
+        &mut self,
+        vectors: &mut Vectors,
+        question: &mut Option<(String, Vec<f32>)>,
+        found: &mut Option<search::Found>,
+        go: &(dyn Fn(usize, usize) -> bool + Sync),
+    ) -> Result<bool, String> {
+        if let Some(asked) = self.question.take() {
+            *question = self.asked(&asked)?.map(|v| (asked, v));
+        }
+        let sought = match self.sought.take() {
+            Some(query) => Some((self.asked(&query)?.unwrap_or_default(), query)),
+            None => None,
+        };
+        let whole = self.read(vectors, go)?;
+        if let Some((vector, query)) = sought.filter(|_| whole) {
+            let notes = search::nearest(&self.access, &self.key.root, vectors, &vector);
+            *found = Some(search::Found { query, notes, graph: self.key.graph });
+        }
+        Ok(whole)
     }
 
     /// Whether it went to its end.
@@ -269,11 +289,15 @@ pub fn take(s: &mut Session, done: Done) {
     }
     if let Some(why) = &done.problem {
         crate::log::debug(&format!("the model {}: {why}", done.id));
-        s.embeddings.asked = None;
+        (s.embeddings.asked, s.embeddings.sought) = (None, None);
     }
     s.embeddings.problem = done.problem;
     if done.whole || is_enough(&done.vectors, s.graph.note_count()) {
         vault_map::set_vectors(s, done.vectors);
+    }
+    if let Some(found) = done.found {
+        s.embeddings.sought.take_if(|q| *q == found.query);
+        s.embeddings.found = Some(found);
     }
     if let Some((question, vector)) = done.question {
         if s.embeddings.asked.as_ref() == Some(&question) {

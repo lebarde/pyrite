@@ -1,11 +1,12 @@
 //! Vectors of the notes, by a small language model ([`pyrite_embed`]): what the map of subjects is drawn from when
-//! the person chose one, instead of the notes' words ([`crate::vault_map`]).
+//! the person chose one, instead of the notes' words ([`crate::vault_map`]), and what a search by meaning goes by
+//! ([`search`]).
 //!
 //! **Where a model may be**, each named by its id:
 //!
 //! | | Id | Where it runs |
 //! |---|---|---|
-//! | one Pyrite offers ([`offered`]), downloaded when asked | `bekko-embedding-v1-a8m` | in Pyrite |
+//! | one Pyrite offers ([`offered`]), downloaded when asked | `granite-embedding-97m-multilingual-r2` | in Pyrite |
 //! | any other of Hugging Face's of a kind it can run, downloaded when asked | its name there | in Pyrite |
 //! | a folder of the computer | the folder's name | in Pyrite |
 //! | a server of the chat's connectors ([`crate::chat`]) | `Ollama/nomic-embed-text` | there: **it gets the text of every note** |
@@ -22,6 +23,7 @@ mod fetch;
 mod here;
 pub mod offered;
 mod read;
+pub mod search;
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -76,6 +78,10 @@ pub struct Embeddings {
     read_for: Option<read::Key>,
     /// A question of the map's that waits for its vector.
     pub(crate) asked: Option<String>,
+    /// A search that waits for its vector.
+    pub(crate) sought: Option<String>,
+    /// What the last search by meaning found.
+    pub(crate) found: Option<search::Found>,
     /// What a window is to do beside itself, whose thread it would hold (`embeddings.download`,
     /// `embeddings.addFolder`).
     pub errand: Option<Errand>,
@@ -219,7 +225,7 @@ impl Embeddings {
 
     /// What failed is tried again, and what was read is looked at anew.
     pub(crate) fn begin_again(&mut self) {
-        (self.problem, self.read_for) = (None, None);
+        (self.problem, self.read_for, self.found) = (None, None, None);
     }
 
     /// Let go of a model that did nothing for two minutes; else in how long to look again, if one is in memory.
@@ -232,6 +238,11 @@ impl Embeddings {
             self.loaded = None;
         }
         left
+    }
+
+    /// Whether a search waits for the model.
+    pub fn is_sought(&self) -> bool {
+        self.sought.is_some()
     }
 
     /// Whether a model is in memory.
@@ -331,7 +342,7 @@ pub(crate) fn check_folder(s: &Session, folder: &Path) -> Result<(), CmdError> {
         return Err(CmdError::Params(format!("{} doesn't hold a model: it needs {files}", folder.display())));
     }
     let own = &s.embeddings;
-    let taken = offered::by_id(&id).is_some() || own.folder(&id).is_some() || own.setup.folders.len() >= MAX_FOLDERS;
+    let taken = own.folder(&id).is_some() || own.setup.folders.len() >= MAX_FOLDERS;
     if taken || id.contains('/') {
         return Err(CmdError::Params(format!("there is a model `{id}` already: give the folder another name")));
     }
@@ -361,7 +372,7 @@ pub(crate) fn remove(s: &mut Session, id: &str) -> Result<(), CmdError> {
 /// Another vault opens: what was read, asked and wrong was this one's.
 pub(crate) fn forget(s: &mut Session) {
     s.embeddings.begin_again();
-    (s.embeddings.asked, s.embeddings.reading) = (None, None);
+    (s.embeddings.asked, s.embeddings.sought, s.embeddings.reading) = (None, None, None);
 }
 
 #[cfg(test)]

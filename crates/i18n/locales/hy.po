@@ -7137,11 +7137,11 @@ msgstr "Ներդրումներ"
 msgid "Embedding model"
 msgstr "Ներդրումների մոդել"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Փոքր լեզվական մոդել, որը կարդում է նշումներն ըստ իմաստի՝ թեմաների քարտեզի և մոտ նշումների համար․ գիտի հոմանիշները և մոտեցնում է լեզուները։ Առանց դրա հաշվի են առնվում ընդհանուր բառերը"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Փոքր լեզվական մոդել, որը կարդում է նշումներն ըստ իմաստի՝ որոնման, թեմաների քարտեզի և մոտ նշումների համար․ գիտի հոմանիշները և մոտեցնում է լեզուները։ Առանց դրա հաշվի են առնվում ընդհանուր բառերը"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "ամենափոքրը․ լավ քարտեզ, թեթև համակարգչի համար"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "ամենաթեթևը համակարգչի համար․ լավ քարտեզ, երեք անգամ արագ"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "ամենաճշգրիտը․ տարբերում է մոտ թեմաները, երեք անգամ դանդաղ"
@@ -7230,3 +7230,15 @@ msgstr "Ինչ է հիշում օգնականն այս պահոցում, մեկ 
 
 msgid "its memory"
 msgstr "իր հիշողությունը"
+
+msgid "Near in Meaning"
+msgstr "Իմաստով մոտ"
+
+msgid "Search by Meaning"
+msgstr "Որոնել ըստ իմաստի"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Այնտեղ է գնում նաև այն, ինչ որոնում եք ըստ իմաստի։"
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ոչ մի մոդել չի կարդում նշումները (Կարգավորումներ › Ներդրումներ)"

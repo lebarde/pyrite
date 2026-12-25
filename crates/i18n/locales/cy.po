@@ -7180,11 +7180,11 @@ msgstr "Mewnblaniadau"
 msgid "Embedding model"
 msgstr "Model mewnblannu"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Model iaith bach sy’n darllen y nodiadau yn ôl eu hystyr, ar gyfer y map pynciau a’r nodiadau cysylltiedig: mae’n gwybod cyfystyron ac yn dod ag ieithoedd at ei gilydd. Hebddo, y geiriau cyffredin sy’n cyfrif"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Model iaith bach sy’n darllen y nodiadau yn ôl eu hystyr, ar gyfer y chwilio, y map pynciau a’r nodiadau cysylltiedig: mae’n gwybod cyfystyron ac yn dod ag ieithoedd at ei gilydd. Hebddo, y geiriau cyffredin sy’n cyfrif"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "y lleiaf: map da, ysgafn ar y cyfrifiadur"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "yr ysgafnaf i’r cyfrifiadur: map da, deirgwaith yn gyflymach"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "y manylaf: mae’n gwahaniaethu pynciau agos, deirgwaith yn arafach"
@@ -7273,3 +7273,15 @@ msgstr "Beth mae’r cynorthwyydd yn ei gofio yn y coffr hwn, llinell i bob peth
 
 msgid "its memory"
 msgstr "ei gof"
+
+msgid "Near in Meaning"
+msgstr "Agos o ran ystyr"
+
+msgid "Search by Meaning"
+msgstr "Chwilio yn ôl ystyr"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Mae’r hyn rydych yn chwilio amdano yn ôl ystyr yn mynd yno hefyd."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "nid oes model yn darllen y nodiadau (Gosodiadau › Mewnblaniadau)"

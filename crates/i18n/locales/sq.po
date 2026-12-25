@@ -7134,11 +7134,11 @@ msgstr "Përfshirje"
 msgid "Embedding model"
 msgstr "Modeli i përfshirjeve"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Një model i vogël gjuhësor që i lexon shënimet sipas kuptimit, për hartën e temave dhe shënimet e afërta: i njeh sinonimet dhe i afron gjuhët. Pa të, vlejnë fjalët e përbashkëta"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Një model i vogël gjuhësor që i lexon shënimet sipas kuptimit, për kërkimin, hartën e temave dhe shënimet e afërta: i njeh sinonimet dhe i afron gjuhët. Pa të, vlejnë fjalët e përbashkëta"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "më i vogli: hartë e mirë, i lehtë për kompjuterin"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "më i lehti për kompjuterin: hartë e mirë, tri herë më i shpejtë"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "më i holli: dallon tema të afërta, tri herë më i ngadaltë"
@@ -7227,3 +7227,15 @@ msgstr "Çfarë mban mend asistenti në këtë kasafortë, një rresht për çdo
 
 msgid "its memory"
 msgstr "kujtesën e vet"
+
+msgid "Near in Meaning"
+msgstr "Të afërta nga kuptimi"
+
+msgid "Search by Meaning"
+msgstr "Kërko sipas kuptimit"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Atje shkon edhe ajo që kërkoni sipas kuptimit."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "asnjë model nuk i lexon shënimet (Rregullime › Përfshirje)"

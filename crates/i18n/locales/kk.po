@@ -7132,11 +7132,11 @@ msgstr "Эмбеддингтер"
 msgid "Embedding model"
 msgstr "Эмбеддинг моделі"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Жазбаларды мағынасына қарай оқитын шағын тіл моделі, тақырыптар картасы мен жақын жазбалар үшін: синонимдерді біледі, тілдерді жақындастырады. Онсыз ортақ сөздер ескеріледі"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Жазбаларды мағынасына қарай оқитын шағын тіл моделі, іздеу, тақырыптар картасы мен жақын жазбалар үшін: синонимдерді біледі, тілдерді жақындастырады. Онсыз ортақ сөздер ескеріледі"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "ең кішісі: жақсы карта, компьютерге жеңіл"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "компьютерге ең жеңілі: жақсы карта, үш есе жылдам"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "ең дәлі: жақын тақырыптарды ажыратады, үш есе баяу"
@@ -7225,3 +7225,15 @@ msgstr "Көмекші осы қоймада есте сақтайтындар, 
 
 msgid "its memory"
 msgstr "өз жадын"
+
+msgid "Near in Meaning"
+msgstr "Мағынасы жақын"
+
+msgid "Search by Meaning"
+msgstr "Мағынасы бойынша іздеу"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Мағынасы бойынша іздегеніңіз де сонда жіберіледі."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "жазбаларды оқитын модель жоқ (Баптаулар › Эмбеддингтер)"

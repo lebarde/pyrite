@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
-use crate::given::{MAX_LENGTH, is_sound};
+use crate::given::{MAX_LENGTH, is_sound, length};
 use crate::store::{In, Out, sealed, unsealed};
 
 const MAGIC: &[u8; 8] = b"PYVECTS1";
@@ -36,6 +36,36 @@ impl Vectors {
         }
         self.notes.insert(note.to_string(), Kept { text, vector: vector.into() });
         true
+    }
+
+    /// The `count` notes that point the most the way `to` does, the nearest first, and how much: 1 the same way, 0
+    /// nothing in common. What all the vectors share is taken out first: a model's lean the same way, which
+    /// would make every note near every question. None for a vector of another length.
+    pub fn nearest(&self, to: &[f32], count: usize) -> Vec<(&str, f32)> {
+        let sound = |v: &[f32]| is_sound(v) && v.len() == to.len();
+        let notes: Vec<(&str, &[f32])> = self.notes.iter().map(|(n, k)| (n.as_str(), &*k.vector)).collect();
+        if !is_sound(to) || !notes.iter().all(|(_, v)| sound(v)) {
+            return Vec::new();
+        }
+        let mut middle = vec![0.0f64; to.len()];
+        for (_, v) in &notes {
+            let by = f64::from(length(v)) * notes.len() as f64;
+            middle.iter_mut().zip(*v).for_each(|(m, x)| *m += f64::from(*x) / by);
+        }
+        let own = |v: &[f32]| -> Vec<f32> {
+            let by = length(v);
+            let mut out: Vec<f32> = v.iter().zip(&middle).map(|(x, m)| x / by - *m as f32).collect();
+            let long = length(&out);
+            // (All that a note alone in its vault says is what all say.)
+            out.iter_mut().for_each(|x| *x = if long > 1e-6 { *x / long } else { 0.0 });
+            out
+        };
+        let to = own(to);
+        let near = |v: &[f32]| own(v).iter().zip(&to).map(|(x, y)| x * y).sum::<f32>();
+        let mut all: Vec<(&str, f32)> = notes.iter().map(|(n, v)| (*n, near(v))).filter(|(_, w)| *w > 0.0).collect();
+        all.sort_by(|a, b| b.1.total_cmp(&a.1).then(a.0.cmp(b.0)));
+        all.truncate(count);
+        all
     }
 
     /// Its bytes.
@@ -70,6 +100,22 @@ impl Vectors {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_nearest_are_told_by_what_the_vectors_dont_share() {
+        // They all lean the first way: only the two others tell them apart.
+        let mut v = Vectors::default();
+        assert!(v.keep("bread.md", 1, vec![9.0, 1.0, 0.0]) && v.keep("stars.md", 1, vec![9.0, 0.0, 1.0]));
+        assert!(v.keep("yeast.md", 1, vec![18.0, 1.9, 0.1]));
+        let near = v.nearest(&[9.0, 1.1, 0.0], 5);
+        assert_eq!(near.iter().map(|n| n.0).collect::<Vec<_>>(), ["bread.md", "yeast.md"]);
+        assert!(near[0].1 <= 1.001 && near[1].1 > 0.5, "{near:?}");
+        assert_eq!(v.nearest(&[9.0, 1.1, 0.0], 1).len(), 1);
+        assert!(v.nearest(&[1.0, 0.0], 5).is_empty() && v.nearest(&[f32::NAN; 3], 5).is_empty());
+        assert!(Vectors::default().nearest(&[1.0], 5).is_empty());
+        v.notes.retain(|n, _| n == "bread.md");
+        assert!(v.nearest(&[1.0, 0.0, 0.0], 5).is_empty(), "alone, it is near to nothing");
+    }
 
     #[test]
     fn vectors_come_back_as_they_were_kept() {

@@ -918,6 +918,7 @@ pub fn for_command(id: &str) -> &'static str {
         "search.setCollapsed" => "fold-all",
         "search.setContext" => "eye",
         "search.setIgnoreAccents" => "type",
+        "search.setMeaning" | "search.meaning" => "map",
         "search.copyResults" => "copy",
         "search.recent" => "history",
         "search.next" => "arrow-down",

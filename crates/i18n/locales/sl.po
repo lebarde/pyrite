@@ -7154,11 +7154,11 @@ msgstr "Vložitve"
 msgid "Embedding model"
 msgstr "Model vložitev"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Majhen jezikovni model, ki bere zapiske po pomenu, za zemljevid tem in sorodne zapiske: pozna sopomenke in zbližuje jezike. Brez njega štejejo skupne besede"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Majhen jezikovni model, ki bere zapiske po pomenu, za iskanje, zemljevid tem in sorodne zapiske: pozna sopomenke in zbližuje jezike. Brez njega štejejo skupne besede"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "najmanjši: dober zemljevid, lahek za računalnik"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "najlažji za računalnik: dober zemljevid, trikrat hitrejši"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "najnatančnejši: loči bližnje teme, trikrat počasnejši"
@@ -7247,3 +7247,15 @@ msgstr "Kaj si pomočnik zapomni v tem trezorju, vrstica za vsako stvar. Tiste, 
 
 msgid "its memory"
 msgstr "svoj spomin"
+
+msgid "Near in Meaning"
+msgstr "Blizu po pomenu"
+
+msgid "Search by Meaning"
+msgstr "Išči po pomenu"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Tja gre tudi tisto, kar iščete po pomenu."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "noben model ne bere zapiskov (Nastavitve › Vložitve)"

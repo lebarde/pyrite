@@ -7108,11 +7108,11 @@ msgstr "임베딩"
 msgid "Embedding model"
 msgstr "임베딩 모델"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "노트를 뜻으로 읽는 작은 언어 모델로, 주제 지도와 관련 노트에 쓰입니다. 동의어를 알고 여러 언어를 가깝게 모읍니다. 없으면 공통 단어를 따릅니다"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "노트를 뜻으로 읽는 작은 언어 모델로, 검색, 주제 지도, 관련 노트에 쓰입니다. 동의어를 알고 여러 언어를 가깝게 모읍니다. 없으면 공통 단어를 따릅니다"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "가장 작음: 좋은 지도, 컴퓨터에 가벼움"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "컴퓨터에 가장 가벼움: 좋은 지도, 세 배 빠름"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "가장 정밀함: 가까운 주제도 구별, 세 배 느림"
@@ -7201,3 +7201,15 @@ msgstr "이 보관함에서 어시스턴트가 기억하는 것, 한 가지에 �
 
 msgid "its memory"
 msgstr "자신의 기억"
+
+msgid "Near in Meaning"
+msgstr "뜻이 가까운 노트"
+
+msgid "Search by Meaning"
+msgstr "뜻으로 검색"
+
+msgid "What you search for by meaning goes there too."
+msgstr "뜻으로 검색하는 말도 그곳으로 보내집니다."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "노트를 읽는 모델이 없습니다(설정 › 임베딩)"

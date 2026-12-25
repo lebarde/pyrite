@@ -7134,11 +7134,11 @@ msgstr "Innfellingar"
 msgid "Embedding model"
 msgstr "Innfellingarlíkan"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Lítið mállíkan sem les minnispunktana eftir merkingu, fyrir efniskortið og skylda minnispunkta: það þekkir samheiti og færir tungumál saman. Án þess ráða sameiginleg orð"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Lítið mállíkan sem les minnispunktana eftir merkingu, fyrir leitina, efniskortið og skylda minnispunkta: það þekkir samheiti og færir tungumál saman. Án þess ráða sameiginleg orð"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "það minnsta: gott kort, létt fyrir tölvuna"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "það léttasta fyrir tölvuna: gott kort, þrisvar sinnum hraðara"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "það nákvæmasta: greinir skyld efni að, þrisvar sinnum hægara"
@@ -7227,3 +7227,15 @@ msgstr "Það sem aðstoðarmaðurinn man í þessari hvelfingu, ein lína fyrir
 
 msgid "its memory"
 msgstr "minni sitt"
+
+msgid "Near in Meaning"
+msgstr "Nálægt í merkingu"
+
+msgid "Search by Meaning"
+msgstr "Leita eftir merkingu"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Það sem þú leitar að eftir merkingu fer þangað líka."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ekkert líkan les minnispunktana (Stillingar › Innfellingar)"

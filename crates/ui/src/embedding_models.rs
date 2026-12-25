@@ -143,6 +143,7 @@ impl Editor {
                 Asking::Server(model, address) => {
                     ui.strong(tr("Your notes will be sent to this server"));
                     ui.label(fill(tr("The text of every note of this vault goes to {address}, again when a note changes. If it isn't on this computer, whoever runs it can read them. This vault only."), &[("address", address)]));
+                    ui.label(tr("What you search for by meaning goes there too."));
                     ui.weak(model);
                     tr("Send the notes")
                 }

@@ -134,6 +134,65 @@ fn a_servers_model_draws_the_map() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// A search by meaning asks the model, not the map: which isn't drawn for it. An edit is read before the answer.
+#[test]
+fn a_search_finds_what_it_means() {
+    let (dir, _) = vault("meaning");
+    let (mut s, server) = (keeping(&dir), server());
+    let e = s.run("search.meaning", &json!({"query": "xylo about garden"})).unwrap_err().to_string();
+    assert!(e.contains("no model reads the notes"), "{e}");
+    server.connect(&mut s);
+    let r = s.run("search.meaning", &json!({"query": " xylo about garden ", "limit": 5})).unwrap();
+    let found = paths(&r["results"]);
+    assert!(found.len() == 5 && found.iter().all(|p| subject(p) == "garden") && r["waiting"] == false, "{r}");
+    assert!(!r["results"][0]["begins"].as_str().unwrap().is_empty());
+    assert!(shown(&s).is_none(), "no map for it");
+    // The same again asks nothing; after an edit, for the note and the question.
+    let before = server.asked();
+    s.run("search.meaning", &json!({"query": "xylo about garden"})).unwrap();
+    assert_eq!(server.asked(), before);
+    std::fs::write(dir.join("vault/Xylo.md"), "All about garden.").unwrap();
+    s.run("vault.refresh", &json!({})).unwrap();
+    let r = s.run("search.meaning", &json!({"query": "xylo about garden", "limit": 50})).unwrap();
+    assert!(paths(&r["results"]).contains(&"Xylo.md".to_string()), "{r}");
+    assert_eq!(server.asked(), before + 2);
+    // In a window it comes in a moment.
+    s.vault_map.background = true;
+    let r = s.run("search.meaning", &json!({"query": "about rome"})).unwrap();
+    assert!(r["waiting"] == true && paths(&r["results"]).is_empty());
+    let work = work(&mut s).unwrap();
+    take(&mut s, work.run(&|_, _| true));
+    let r = s.run("search.meaning", &json!({"query": "about rome"})).unwrap();
+    assert!(r["waiting"] == false && subject(&paths(&r["results"])[0]) == "rome");
+    // The pane goes by meaning for words alone, on the whole vault, unless it is turned off.
+    let is_for = |s: &Session, q: &str| search::is_for(s, q);
+    assert!(is_for(&s, "how to sleep") && !is_for(&s, "ho") && !is_for(&s, "\"how to\"") && !is_for(&s, "-how sleep"));
+    assert!(!is_for(&s, "tag:#a sleep") && !is_for(&s, "a OR sleep") && !is_for(&s, "/sle+p/"));
+    s.run("search.setMeaning", &json!({})).unwrap();
+    assert!(!is_for(&s, "how to sleep"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// One of the offered, downloaded by other means, is taken from its folder; its weights may be others.
+#[test]
+fn an_offered_model_is_taken_from_a_folder_too() {
+    let (dir, _) = vault("by-hand");
+    let mut s = keeping(&dir);
+    let folder = dir.join("elsewhere").join(offered::ALL[0].id);
+    std::fs::create_dir_all(&folder).unwrap();
+    for f in here::NEEDED {
+        std::fs::copy(tiny("table").join(f), folder.join(f)).unwrap();
+    }
+    s.run("embeddings.addFolder", &json!({"path": folder.to_string_lossy()})).unwrap();
+    let row = s.embedding_models().into_iter().find(|r| r.model == offered::ALL[0].id).unwrap();
+    assert!(row.here && row.current && row.kind == "offered");
+    assert!(current(&mut s).unwrap().model().starts_with(&format!("{}@", offered::ALL[0].id)));
+    assert!(s.run("embeddings.addFolder", &json!({"path": folder.to_string_lossy()})).is_err(), "it is here already");
+    s.run("embeddings.remove", &json!({"model": offered::ALL[0].id})).unwrap();
+    assert!(folder.join("config.json").exists() && s.embedding_model().is_none());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Notes go to a server only after a yes, and only those of the vault it was given for.
 #[test]
 fn a_server_is_for_one_vault() {

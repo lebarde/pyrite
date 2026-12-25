@@ -7143,11 +7143,11 @@ msgstr "Vnorenia"
 msgid "Embedding model"
 msgstr "Model vnorení"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Malý jazykový model, ktorý číta poznámky podľa významu, pre mapu tém a príbuzné poznámky: pozná synonymá a zbližuje jazyky. Bez neho rozhodujú spoločné slová"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Malý jazykový model, ktorý číta poznámky podľa významu, pre hľadanie, mapu tém a príbuzné poznámky: pozná synonymá a zbližuje jazyky. Bez neho rozhodujú spoločné slová"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "najmenší: dobrá mapa, šetrný k počítaču"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "najľahší pre počítač: dobrá mapa, trikrát rýchlejší"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "najjemnejší: rozlíši blízke témy, trikrát pomalší"
@@ -7236,3 +7236,15 @@ msgstr "Čo si asistent v tomto trezore pamätá, riadok na každú vec. Tie, kt
 
 msgid "its memory"
 msgstr "svoju pamäť"
+
+msgid "Near in Meaning"
+msgstr "Blízke významom"
+
+msgid "Search by Meaning"
+msgstr "Hľadať podľa významu"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Ide tam aj to, čo hľadáte podľa významu."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "poznámky nečíta žiadny model (Nastavenia › Vnorenia)"

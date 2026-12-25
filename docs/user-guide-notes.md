@@ -35,8 +35,9 @@ Pyrite has no guide for the public yet. This page gathers what that guide must s
 - Without a model, the map reads the words of your notes, on your device, and nothing else: it doesn't know what they mean. Notes that say the same things in the same words are near; the same subject in two languages may make two regions, until some notes mix them.
 - It needs notes: with a handful for each subject it is a rough sketch, with twenty or more it is reliable. A clear title, headings and tags help it.
 - It changes as little as it can: a note you edit moves only if its subject did. *Redraw the Map* starts afresh. Another device draws its own: the same regions, not in the same places.
-- A model that knows meanings makes it much better, above all for a vault in several languages: Settings › Embeddings. Begin with Bekko 8M. It is downloaded once (some 250 MB), then works without the network; it takes up to 800 MB of memory while it reads.
+- A model that knows meanings makes it much better, above all for a vault in several languages: Settings › Embeddings. Begin with Granite 97M. It is downloaded once (220 MB), then works without the network; it takes some 600 MB of memory while it reads. Bekko 8M is three times as quick, for a slower computer.
 - Another model from Hugging Face works by its name, or from a folder: `hf download intfloat/multilingual-e5-small --local-dir ~/models/multilingual-e5-small`, then *From a folder…*. With Ollama: `ollama pull embeddinggemma`, then *From a server…*. A server gets the text of all the vault's notes: fine on your own computer, think twice elsewhere.
+- With a model, the search also finds notes that say it in other words, or in another language: ask as you would a person (*what to do about hard water*), without quotes or operators. They are under *Near in Meaning*, after the notes that hold your words.
 - Related Notes, in the right panel, is its everyday use: what you already wrote on this, that you haven't linked yet.
 
 ## Links

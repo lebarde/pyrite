@@ -7140,11 +7140,11 @@ msgstr "Ενσωματώσεις"
 msgid "Embedding model"
 msgstr "Μοντέλο ενσωμάτωσης"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Ένα μικρό γλωσσικό μοντέλο που διαβάζει τις σημειώσεις κατά το νόημά τους, για τον χάρτη των θεμάτων και τις συγγενικές σημειώσεις: γνωρίζει τα συνώνυμα και φέρνει κοντά τις γλώσσες. Χωρίς αυτό, μετρούν οι κοινές λέξεις"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Ένα μικρό γλωσσικό μοντέλο που διαβάζει τις σημειώσεις κατά το νόημά τους, για την αναζήτηση, τον χάρτη των θεμάτων και τις συγγενικές σημειώσεις: γνωρίζει τα συνώνυμα και φέρνει κοντά τις γλώσσες. Χωρίς αυτό, μετρούν οι κοινές λέξεις"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "το μικρότερο: καλός χάρτης, ελαφρύ για τον υπολογιστή"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "το ελαφρύτερο για τον υπολογιστή: καλός χάρτης, τρεις φορές πιο γρήγορο"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "το ακριβέστερο: ξεχωρίζει κοντινά θέματα, τρεις φορές πιο αργό"
@@ -7233,3 +7233,15 @@ msgstr "Τι θυμάται ο βοηθός σε αυτό το θησαυροφ�
 
 msgid "its memory"
 msgstr "τη μνήμη του"
+
+msgid "Near in Meaning"
+msgstr "Κοντινές στο νόημα"
+
+msgid "Search by Meaning"
+msgstr "Αναζήτηση κατά το νόημα"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Εκεί πηγαίνει και ό,τι αναζητάτε κατά το νόημα."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "κανένα μοντέλο δεν διαβάζει τις σημειώσεις (Ρυθμίσεις › Ενσωματώσεις)"

@@ -7134,11 +7134,11 @@ msgstr "ემბედინგები"
 msgid "Embedding model"
 msgstr "ემბედინგის მოდელი"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "პატარა ენობრივი მოდელი, რომელიც ჩანაწერებს აზრის მიხედვით კითხულობს, თემების რუკისა და ახლობელი ჩანაწერებისთვის: იცის სინონიმები და აახლოებს ენებს. მის გარეშე საერთო სიტყვები ითვლება"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "პატარა ენობრივი მოდელი, რომელიც ჩანაწერებს აზრის მიხედვით კითხულობს, ძიების, თემების რუკისა და ახლობელი ჩანაწერებისთვის: იცის სინონიმები და აახლოებს ენებს. მის გარეშე საერთო სიტყვები ითვლება"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "ყველაზე პატარა: კარგი რუკა, მსუბუქი კომპიუტერისთვის"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "ყველაზე მსუბუქი კომპიუტერისთვის: კარგი რუკა, სამჯერ სწრაფი"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "ყველაზე ზუსტი: ასხვავებს ახლო თემებს, სამჯერ ნელი"
@@ -7227,3 +7227,15 @@ msgstr "რა ახსოვს ასისტენტს ამ საც�
 
 msgid "its memory"
 msgstr "თავის მეხსიერებას"
+
+msgid "Near in Meaning"
+msgstr "აზრით ახლობელი"
+
+msgid "Search by Meaning"
+msgstr "ძიება აზრის მიხედვით"
+
+msgid "What you search for by meaning goes there too."
+msgstr "იქვე მიდის ისიც, რასაც აზრის მიხედვით ეძებთ."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "არც ერთი მოდელი არ კითხულობს ჩანაწერებს (პარამეტრები › ემბედინგები)"

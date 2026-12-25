@@ -70,6 +70,9 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
         CommandSpec::new("search.setIgnoreAccents", "Ignore Accents", loc, set_ignore_accents)
             .note("`e` finds `é`, `è`, `ê`: accents and other marks on a letter are left aside")
             .keeps_document(),
+        CommandSpec::new("search.setMeaning", "Search by Meaning", loc, set_meaning)
+            .note("under the notes the words found, those near in meaning, when a model reads the vault's notes (Settings › Embeddings); on at first")
+            .keeps_document(),
         CommandSpec::new("search.copyResults", "Copy Search Results", loc, copy_results)
             .note("the notes found as a list (links, paths or names), in the pane's order, to the clipboard")
             .example(r#"{"query": "Pyrite", "format": "links"}"#)
@@ -112,6 +115,13 @@ fn set_ignore_accents(s: &mut Session, v: Toggle) -> CmdResult {
     o.ignore_accents = v.value.unwrap_or(!o.ignore_accents);
     let on = o.ignore_accents;
     saved(s, json!({"ignoreAccents": on}))
+}
+
+fn set_meaning(s: &mut Session, v: Toggle) -> CmdResult {
+    let o = &mut s.options.search;
+    o.words_only = !v.value.unwrap_or(o.words_only);
+    let on = !o.words_only;
+    saved(s, json!({"meaning": on}))
 }
 
 fn set_collapsed(s: &mut Session, v: Toggle) -> CmdResult {

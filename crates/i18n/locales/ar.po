@@ -7166,11 +7166,11 @@ msgstr "التضمينات"
 msgid "Embedding model"
 msgstr "نموذج التضمين"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "نموذج لغوي صغير يقرأ الملاحظات بحسب معناها، لخريطة المواضيع والملاحظات القريبة: يعرف المترادفات ويقرّب بين اللغات. من دونه يُعتمد على الكلمات المشتركة"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "نموذج لغوي صغير يقرأ الملاحظات بحسب معناها، للبحث وخريطة المواضيع والملاحظات القريبة: يعرف المترادفات ويقرّب بين اللغات. من دونه يُعتمد على الكلمات المشتركة"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "الأصغر: خريطة جيدة، وخفيف على الحاسوب"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "الأخف على الحاسوب: خريطة جيدة، وأسرع بثلاث مرات"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "الأدق: يميّز المواضيع المتقاربة، وأبطأ بثلاث مرات"
@@ -7259,3 +7259,15 @@ msgstr "ما يتذكّره المساعد في هذه الخزنة، سطر ل�
 
 msgid "its memory"
 msgstr "ذاكرته"
+
+msgid "Near in Meaning"
+msgstr "قريبة في المعنى"
+
+msgid "Search by Meaning"
+msgstr "البحث بالمعنى"
+
+msgid "What you search for by meaning goes there too."
+msgstr "يذهب إليه أيضًا ما تبحث عنه بالمعنى."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "لا يوجد نموذج يقرأ الملاحظات (الإعدادات › التضمينات)"

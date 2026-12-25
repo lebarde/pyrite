@@ -7130,11 +7130,11 @@ msgstr "Embeddinqlər"
 msgid "Embedding model"
 msgstr "Embedding modeli"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Qeydləri mənasına görə oxuyan kiçik dil modeli; mövzular xəritəsi və yaxın qeydlər üçün: sinonimləri tanıyır, dilləri yaxınlaşdırır. Onsuz ortaq sözlər sayılır"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Qeydləri mənasına görə oxuyan kiçik dil modeli; axtarış, mövzular xəritəsi və yaxın qeydlər üçün: sinonimləri tanıyır, dilləri yaxınlaşdırır. Onsuz ortaq sözlər sayılır"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "ən kiçiyi: yaxşı xəritə, kompüter üçün yüngül"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "kompüter üçün ən yüngülü: yaxşı xəritə, üç dəfə sürətli"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "ən dəqiqi: yaxın mövzuları ayırır, üç dəfə yavaş"
@@ -7223,3 +7223,15 @@ msgstr "Köməkçinin bu anbarda yadında saxladıqları, hər şey üçün bir 
 
 msgid "its memory"
 msgstr "yaddaşını"
+
+msgid "Near in Meaning"
+msgstr "Mənaca yaxın"
+
+msgid "Search by Meaning"
+msgstr "Mənaya görə axtar"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Mənaya görə axtardıqlarınız da ora gedir."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "heç bir model qeydləri oxumur (Parametrlər › Embeddinqlər)"

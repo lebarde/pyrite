@@ -7136,11 +7136,11 @@ msgstr "Incrustacions"
 msgid "Embedding model"
 msgstr "Model d’incrustacions"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Un petit model de llengua que llegeix les notes pel seu sentit, per al mapa de temes i les notes afins: coneix els sinònims i acosta les llengües. Sense ell, compten les paraules comunes"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Un petit model de llengua que llegeix les notes pel seu sentit, per a la cerca, el mapa de temes i les notes afins: coneix els sinònims i acosta les llengües. Sense ell, compten les paraules comunes"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "el més petit: un bon mapa, lleuger per a l’ordinador"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "el més lleuger per a l’ordinador: un bon mapa, tres vegades més ràpid"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "el més fi: distingeix temes propers, tres vegades més lent"
@@ -7229,3 +7229,15 @@ msgstr "El que l’assistent recorda en aquesta caixa forta, una línia per cosa
 
 msgid "its memory"
 msgstr "la seva memòria"
+
+msgid "Near in Meaning"
+msgstr "Properes pel sentit"
+
+msgid "Search by Meaning"
+msgstr "Cerca pel sentit"
+
+msgid "What you search for by meaning goes there too."
+msgstr "També hi va el que cerqueu pel sentit."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "cap model no llegeix les notes (Configuració › Incrustacions)"

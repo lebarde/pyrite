@@ -7135,11 +7135,11 @@ msgstr "Beágyazások"
 msgid "Embedding model"
 msgstr "Beágyazási modell"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Kis nyelvi modell, amely jelentésük szerint olvassa a jegyzeteket, a témák térképéhez és a rokon jegyzetekhez: ismeri a rokon értelmű szavakat, és közelebb hozza a nyelveket. Nélküle a közös szavak számítanak"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Kis nyelvi modell, amely jelentésük szerint olvassa a jegyzeteket, a kereséshez, a témák térképéhez és a rokon jegyzetekhez: ismeri a rokon értelmű szavakat, és közelebb hozza a nyelveket. Nélküle a közös szavak számítanak"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "a legkisebb: jó térkép, kíméli a számítógépet"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "a legkönnyebb a számítógépnek: jó térkép, háromszor gyorsabb"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "a legfinomabb: a közeli témákat is megkülönbözteti, háromszor lassabb"
@@ -7228,3 +7228,15 @@ msgstr "Amire az asszisztens ebben a széfben emlékszik, dolgonként egy sor. A
 
 msgid "its memory"
 msgstr "a saját emlékezetét"
+
+msgid "Near in Meaning"
+msgstr "Jelentésben közeli"
+
+msgid "Search by Meaning"
+msgstr "Keresés jelentés szerint"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Az is oda kerül, amit jelentés szerint keres."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "egyetlen modell sem olvassa a jegyzeteket (Beállítások › Beágyazások)"

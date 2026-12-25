@@ -7107,11 +7107,11 @@ msgstr "嵌入"
 msgid "Embedding model"
 msgstr "嵌入模型"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "依含義閱讀筆記的小型語言模型，用於主題地圖和相關筆記：它懂得同義詞，並拉近不同語言。沒有它時，依據共同的詞語"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "依含義閱讀筆記的小型語言模型，用於搜尋、主題地圖和相關筆記：它懂得同義詞，並拉近不同語言。沒有它時，依據共同的詞語"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "最小：地圖不錯，電腦負擔輕"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "對電腦最輕：地圖不錯，速度快三倍"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "最精細：能區分相近的主題，速度慢三倍"
@@ -7200,3 +7200,15 @@ msgstr "助理在此儲存庫中記住的內容，每件事一行。它寫下的
 
 msgid "its memory"
 msgstr "它的記憶"
+
+msgid "Near in Meaning"
+msgstr "含義相近"
+
+msgid "Search by Meaning"
+msgstr "依含義搜尋"
+
+msgid "What you search for by meaning goes there too."
+msgstr "您依含義搜尋的內容也會傳送到那裡。"
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "沒有模型閱讀筆記（設定 › 嵌入）"

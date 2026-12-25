@@ -5,6 +5,7 @@
 
 use egui::epaint::text::TextWrapping;
 use egui::{Sense, vec2};
+use pyrite_engine::embeddings::search as meaning;
 use pyrite_engine::extend::Side;
 use pyrite_engine::names::Name;
 use pyrite_engine::style::{Node, State};
@@ -159,10 +160,15 @@ pub(crate) fn hint(ui: &mut egui::Ui, look: &mut Look, panel: Node<'static>, tex
 
 /// Seconds without a change before the search pane searches again.
 pub const SEARCH_PAUSE: f64 = 0.25;
+/// Most notes near in meaning shown under those the words found.
+const NEAR_SHOWN: usize = 8;
+/// So many notes found by their words leave the others in view under them.
+const FEW: usize = 3;
 
 /// What search results depend on: the query, the vault's files and index, the open note, and
 /// the pane's options (order, context, explanation).
-type SearchKey = (String, u64, u64, usize, bool, (&'static str, bool, bool, Option<pyrite_engine::model::VaultPath>));
+type SearchKey =
+    (String, u64, u64, usize, bool, (&'static str, bool, bool, bool, Option<pyrite_engine::model::VaultPath>));
 
 /// The search pane: a query field (`search.global`'s language), then each matching note and
 /// its lines, the hits highlighted. Searched again when the query, the vault or the open note
@@ -189,6 +195,8 @@ pub struct SearchPane {
     /// `heights_width`: a line out of view takes its place without being laid out.
     heights: std::collections::HashMap<(usize, usize), f32>,
     heights_width: f32,
+    /// The notes near in meaning are to be brought in view.
+    to_meaning: bool,
 }
 
 impl SearchPane {
@@ -230,6 +238,7 @@ impl SearchPane {
         if let Some(e) = &self.explain {
             explanation(ui, look, e);
         }
+        let near = self.near_in_meaning(s);
         if self.results.is_empty() {
             hint(
                 ui,
@@ -237,6 +246,10 @@ impl SearchPane {
                 EXPLORER,
                 if self.error.is_some() { tr("Type a word to look for") } else { tr("No matches") },
             );
+            if let Some(a) = self.results_list(ui, look, s, &near) {
+                remember(s, &self.query);
+                ask = Some(a);
+            }
             return ask;
         }
         let lines: usize = self.results.iter().map(|r| at(r, "matches").as_array().map_or(0, Vec::len)).sum();
@@ -255,7 +268,11 @@ impl SearchPane {
         if let Some(a) = self.replace_row(ui, look) {
             ask = Some(a);
         }
-        if let Some(a) = self.results_list(ui, look, s) {
+        // They are under the notes the words found: out of view when these are many.
+        if !near.is_empty() && self.results.len() > FEW && ui.link(tr("Near in Meaning")).clicked() {
+            self.to_meaning = true;
+        }
+        if let Some(a) = self.results_list(ui, look, s, &near) {
             ask = Some(a);
         }
         // A result opened: the query is kept among the recent searches.
@@ -310,7 +327,7 @@ impl SearchPane {
     /// `at_once`, or once the query stayed the same for a pause while it is typed.
     fn search_when_due(&mut self, ui: &egui::Ui, s: &mut Session, mut at_once: bool) {
         let o = &s.options.search;
-        let shape = (o.sort.as_str(), o.context, o.explain, s.search_file.clone());
+        let shape = (o.sort.as_str(), o.context, o.explain, o.words_only, s.search_file.clone());
         // An option changed: searched again at once.
         if self.key.as_ref().is_some_and(|k| k.5 != shape) {
             at_once = true;
@@ -356,6 +373,12 @@ impl SearchPane {
                     }
                 }
             };
+            // By meaning too, which comes a moment later (`near_in_meaning`).
+            let status = s.status.clone();
+            if self.error.is_none() && meaning::is_for(s, &self.query) {
+                let _ = s.run("search.meaning", &json!({"query": self.query}));
+                s.status = status;
+            }
             // A failed search is no news for the status bar.
             if self.error.is_some() {
                 s.status.clear();
@@ -365,12 +388,19 @@ impl SearchPane {
 
     /// The notes found, each with its lines (only those in view drawn: a line out of view takes
     /// the height it had); what a click asks.
-    fn results_list(&mut self, ui: &mut egui::Ui, look: &mut Look, s: &Session) -> Option<Ask> {
+    fn results_list(
+        &mut self,
+        ui: &mut egui::Ui,
+        look: &mut Look,
+        s: &Session,
+        near: &[(String, String)],
+    ) -> Option<Ask> {
         let mut ask = None;
         let collapsed = s.options.search.collapsed;
         let context = s.options.search.context;
         let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
         let item = look.style(&[EXPLORER, Node::new("item")]);
+        let to_meaning = std::mem::take(&mut self.to_meaning);
         let heights = &mut self.heights;
         let heights_width = &mut self.heights_width;
         // A line not measured yet: one row of the snippets' font.
@@ -419,8 +449,20 @@ impl SearchPane {
                 }
                 ui.add_space(4.0);
             }
+            if let Some(a) = meaning_rows(ui, look, s, near, to_meaning) {
+                ask = Some(a);
+            }
         });
         ask
+    }
+
+    /// The notes near in meaning that the words didn't find, and how each begins.
+    fn near_in_meaning(&self, s: &Session) -> Vec<(String, String)> {
+        let found = meaning::found(s, &self.query).filter(|_| meaning::is_for(s, &self.query));
+        let is_new = |path: &str| !self.results.iter().any(|r| at(r, "path").as_str() == Some(path));
+        let notes = found.map_or(&[][..], |f| &f.notes);
+        let new = notes.iter().filter(|n| is_new(&n.path)).take(NEAR_SHOWN);
+        new.map(|n| (n.path.clone(), n.begins.clone())).collect()
     }
 
     /// The pane's options over the results: the order, the query explained, the lines
@@ -445,7 +487,10 @@ impl SearchPane {
                 ("search.setContext", "eye", "Show More Context", o.context),
                 ("search.setIgnoreAccents", "type", "Ignore Accents", o.ignore_accents),
             ];
-            for (id, icon, label, on) in toggles {
+            // (Without a model, there is nothing to turn.)
+            let by_meaning =
+                s.embedding_model().map(|_| ("search.setMeaning", "map", "Search by Meaning", !o.words_only));
+            for (id, icon, label, on) in toggles.into_iter().chain(by_meaning) {
                 if icon_button(ui, look, EXPLORER, icon, tr(label), "", Some(on)).clicked() {
                     ask = Some(Ask::Run(id, json!({"value": !on})));
                 }
@@ -494,6 +539,56 @@ impl SearchPane {
         }
         None
     }
+}
+
+/// The notes near in meaning, under those the words found; how far the model is when it reads the vault first, or what
+/// went wrong.
+fn meaning_rows(
+    ui: &mut egui::Ui,
+    look: &mut Look,
+    s: &Session,
+    near: &[(String, String)],
+    bring: bool,
+) -> Option<Ask> {
+    if s.embeddings.is_sought()
+        && let Some((done, all)) = s.embeddings.reading.filter(|(_, all)| *all > 0)
+    {
+        ui.add_space(6.0);
+        hint(ui, look, EXPLORER, &fill(tr("The model reads the notes: {n} of {all}"), &[("n", &done), ("all", &all)]));
+    }
+    if near.is_empty() {
+        return None;
+    }
+    let item = look.style(&[EXPLORER, Node::new("item")]);
+    let mark = look.style(&[crate::editor::EDITOR, Node::new("p"), Node::new("mark")]);
+    ui.add_space(6.0);
+    let top = ui.cursor().min;
+    hint(ui, look, EXPLORER, tr("Near in Meaning"));
+    if bring {
+        ui.scroll_to_rect(egui::Rect::from_min_size(top, vec2(1.0, 1.0)), Some(egui::Align::Min));
+    }
+    let mut ask = None;
+    for (path, begins) in near {
+        let name = path.rsplit('/').next().unwrap_or(path);
+        let mut opened = crate::shell::opens(&row(
+            ui,
+            look,
+            EXPLORER,
+            &["note"],
+            0.0,
+            name.strip_suffix(".md").unwrap_or(name),
+            "",
+            None,
+        ));
+        if !s.options.search.collapsed && !begins.is_empty() {
+            opened = crate::shell::opens(&snippet_row(ui, look, &item, &mark, begins, &[])).or(opened);
+        }
+        if let Some(new_tab) = opened {
+            ask = Some(if new_tab { Ask::OpenInNewTab(path.clone()) } else { Ask::Open(path.clone()) });
+        }
+        ui.add_space(4.0);
+    }
+    ask
 }
 
 /// The query kept among the recent searches (`search.recent`), best effort.

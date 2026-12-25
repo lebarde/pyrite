@@ -99,18 +99,18 @@ None of it is on the window's thread. A frame of the map of 20,000 notes takes 3
 
 ## With a model
 
-A small language model (an *embedding* model) turns a text into some hundreds of numbers, near ones for near meanings: `oven` and `four`, `car` and `vehicle`. When the person chooses one, the map, the related notes and the questions asked of the map go by it. The words still name the regions, and stand for a note the model hasn't read yet.
+A small language model (an *embedding* model) turns a text into some hundreds of numbers, near ones for near meanings: `oven` and `four`, `car` and `vehicle`. When the person chooses one, the map, the related notes and the questions asked of the map go by it, and the search finds notes [by their meaning](#searching-by-meaning) too. The words still name the regions, and stand for a note the model hasn't read yet.
 
 ### Which ones
 
 | | Download | Its network | Notes a second | 1,038 notes, all told | Memory at its peak | Licence |
 |---|---|---|---|---|---|---|
 | None: the notes' words | | | | 0.4 s | 46 MB | |
-| **Bekko 8M** (`bekko-embedding-v1-a8m`), the one to begin with | 246 MB | 4 layers | 340 | 3.8 s | 790 MB | MIT |
-| Granite 97M (`granite-embedding-97m-multilingual-r2`) | 220 MB | 12 layers | 107 | 10 s | 620 MB | Apache-2.0 |
+| **Granite 97M** (`granite-embedding-97m-multilingual-r2`), the one to begin with | 220 MB | 12 layers | 107 | 10 s | 620 MB | Apache-2.0 |
+| Bekko 8M (`bekko-embedding-v1-a8m`) | 246 MB | 4 layers | 340 | 3.8 s | 790 MB | MIT |
 | Blink 64M (`blink-multilingual-64M`) | 268 MB | none: a table of pieces of words | 64,000 | 0.7 s | 600 MB | MIT |
 
-(AMD Ryzen 9 9900X, release build, 2026-12-24; a note of some 90 words. A second start finds everything kept: 0.03 s. The program grows by 6 MB.) The first is the smallest network that reads words in their sentence, hence the default the owner asked for: the three files are about as big, since most of each is its table of a hundred languages' pieces of words.
+(AMD Ryzen 9 9900X, release build, 2026-12-24; a note of some 90 words. A second start finds everything kept: 0.03 s. The program grows by 6 MB.) The first finds a note asked for in other words the best, and is the least to download; Bekko, the smallest network that reads words in their sentence, was the first choice for a day. The three files are about as big, since most of each is its table of a hundred languages' pieces of words.
 
 Any other can be used:
 
@@ -141,12 +141,29 @@ Yes, and much, on the notes of [the table above](#is-it-good-enough-without-a-mo
 
 The mixed vault of ordinary notes has fourteen subjects: the words make 25 regions of them, Granite and Blink 14, Bekko 15. In one language alone, on hard notes, Blink does worse than the words (0.47 against 0.54 for *Five* in French): it is for speed and for several languages. `multilingual-e5-small`, tried too, is no better than Bekko and three times as slow.
 
-The same limits hold: these are made-up notes, and nobody has judged it on their own vault yet. To judge a model: the command of the section above with `PYRITE_ATLAS_MODEL=<its folder>`.
+The same limits hold: these are made-up notes. In a vault in one language, whose subjects have words of their own (names above all), the map gains little: the search is what gains. To judge a model: the command of the section above with `PYRITE_ATLAS_MODEL=<its folder>`.
+
+### Searching by meaning
+
+The search pane shows, under the notes that hold the words, eight more at most that are near in meaning (*Near in Meaning*): *how to sleep better* finds the note on caffeine, and the one written in French. `search.meaning` gives them to agents and the command line.
+
+- **For words alone, on the whole vault.** A query with an operator, a phrase in quotes or an exclusion says exactly what it wants, and gets that. The pane's map button (*Search by Meaning*) turns it off, for the vault.
+- **It needs the notes read, not the map drawn.** The first search has the model read the vault, and says how far it is; then a search takes some hundredths of a second, after half a second to bring back a model that rested.
+- **Nothing says that the vault doesn't speak of something**: the first note for a question on nothing it holds is often as near as a good one. So they come after the words' own, few, and none less than half as near as the first.
+
+Twenty-eight questions, two for each subject of the 705 ordinary notes, one in each language, that avoid the subject's usual words (*the thing I ride to work squeaks*):
+
+| | The first note is on the subject | Among the eight shown | Notes of both languages |
+|---|---|---|---|
+| Words, all of them in the note | 0 | | 0 |
+| **Granite 97M** | 22 | 151 of 223 | 20 |
+| Bekko 8M | 21 | 140 of 179 | 19 |
+| Blink 64M | 19 | 117 of 180 | 16 |
 
 ### What it promises
 
 - **Nothing on the network without a yes, each time.** A download says first that Hugging Face sees who asks. Of the models offered, the revision is fixed and the weights are checked against the sum of those tried.
-- **A server gets the text of every note**, and again when one changes. So the yes says it, with the address; and it is for the vault open then, no other (`a_server_is_for_one_vault`). The choice is kept in the person's settings, never in a vault: one that comes from elsewhere can't have its notes sent.
+- **A server gets the text of every note**, again when one changes, and what is searched by meaning. So the yes says it, with the address; and it is for the vault open then, no other (`a_server_is_for_one_vault`). The choice is kept in the person's settings, never in a vault: one that comes from elsewhere can't have its notes sent.
 - **With a model that runs here, the notes stay here.**
 - **The numbers are the right ones**: the same as `sentence-transformers`, Hugging Face's own (a cosine of 0.99999 or more), for a tiny model of each kind in the tests (`the_vectors_are_the_references`) and for the three offered.
 - **A spoilt or hostile model is an error at worst** (`a_spoilt_model_never_panics`).
@@ -155,7 +172,7 @@ The same limits hold: these are made-up notes, and nobody has judged it on their
 
 `crates/embed` reads the model: `table.rs` for Model2Vec, `encoder.rs` for the others, over `candle` for the matrices and `tokenizers` for the pieces of words (both Hugging Face's, pure Rust with the features taken). A note is told as its title, tags, headings and text, 4,000 characters at most, read in windows of 512 pieces whose vectors are averaged.
 
-In a window the notes are read beside it, only when something shows the map or the related notes. Until four fifths of the vault have their vectors, the map is the words' one, with how far the reading is at its foot. What was read is written every twenty seconds: closed in the middle, it goes on from there. The vectors are kept in the user's cache folder, one file for each model; an edit has one note read again. A model that rests two minutes is let go, but the system gets back only part of its memory: on Linux, with Bekko, Pyrite goes from 160 MB to 900, then back to 710 until it closes (the rest is free for Pyrite's own use, in too many small parts to be given back). A session that finds every vector kept loads no model.
+In a window the notes are read beside it, only when something shows the map or the related notes, or a search goes by meaning. Until four fifths of the vault have their vectors, the map is the words' one, with how far the reading is at its foot. What was read is written every twenty seconds: closed in the middle, it goes on from there. The vectors are kept in the user's cache folder, one file for each model; an edit has one note read again. A model that rests two minutes is let go, but the system gets back only part of its memory: on Linux, with Bekko, Pyrite goes from 160 MB to 900, then back to 710 until it closes (the rest is free for Pyrite's own use, in too many small parts to be given back). A session that finds every vector kept loads no model.
 
 A question asked of the map is placed by its words at once, then by the model a moment later.
 
@@ -163,13 +180,13 @@ A map drawn from a model isn't promised to be the same to the last bit from one 
 
 ## The owner's choices
 
-On 2026-12-24, after a first version by words alone, which advised to stay there: a model run in Pyrite, two or three to choose from, the smallest by default, any other made easy, and a server such as Ollama as another way.
+On 2026-12-24, after a first version by words alone, which advised to stay there: a model run in Pyrite, two or three to choose from, the smallest by default, any other made easy, and a server such as Ollama as another way. On 2026-12-25: Granite 97M by default, and the search by meaning.
 
 **Whether the map becomes the graph's default** is still open. It isn't: the graph opens by links until told otherwise, and the vault remembers. The recommendation is to keep it so until the owner has lived with the map on a real vault. One line changes it (`GraphLayout`'s default).
 
 ## Not done
 
-- The model serves the map alone: the search of the vault still goes by words, and so does what the assistant looks for.
+- What the assistant looks for still goes by words. A search by meaning finds a note, not the passage in it.
 - The memory a model leaves behind until Pyrite closes: reading the notes in a process of its own would give it back whole.
 - Models in GGUF files, or with a last step of their own (`Dense`: LaBSE, EmbeddingGemma), aren't run here: a server can.
 - A model on a phone was not tried, and may be too much for its memory. The web has none.

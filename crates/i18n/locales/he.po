@@ -7133,11 +7133,11 @@ msgstr "הטמעות"
 msgid "Embedding model"
 msgstr "מודל הטמעה"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "מודל שפה קטן שקורא את הפתקים לפי משמעותם, עבור מפת הנושאים והפתקים הקרובים: הוא מכיר מילים נרדפות ומקרב בין שפות. בלעדיו, המילים המשותפות קובעות"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "מודל שפה קטן שקורא את הפתקים לפי משמעותם, עבור החיפוש, מפת הנושאים והפתקים הקרובים: הוא מכיר מילים נרדפות ומקרב בין שפות. בלעדיו, המילים המשותפות קובעות"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "הקטן ביותר: מפה טובה, קל למחשב"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "הקל ביותר למחשב: מפה טובה, מהיר פי שלושה"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "המדויק ביותר: מבחין בין נושאים קרובים, איטי פי שלושה"
@@ -7226,3 +7226,15 @@ msgstr "מה העוזר זוכר בכספת הזו, שורה לכל דבר. את
 
 msgid "its memory"
 msgstr "הזיכרון שלו"
+
+msgid "Near in Meaning"
+msgstr "קרובים במשמעות"
+
+msgid "Search by Meaning"
+msgstr "חיפוש לפי משמעות"
+
+msgid "What you search for by meaning goes there too."
+msgstr "גם מה שמחפשים לפי משמעות נשלח לשם."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "אין מודל שקורא את הפתקים (הגדרות › הטמעות)"

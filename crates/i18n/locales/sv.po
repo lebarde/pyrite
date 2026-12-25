@@ -7137,11 +7137,11 @@ msgstr "Inbäddningar"
 msgid "Embedding model"
 msgstr "Inbäddningsmodell"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "En liten språkmodell som läser anteckningarna efter betydelse, för ämneskartan och de besläktade anteckningarna: den kan synonymer och för språk samman. Utan den räknas gemensamma ord"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "En liten språkmodell som läser anteckningarna efter betydelse, för sökningen, ämneskartan och de besläktade anteckningarna: den kan synonymer och för språk samman. Utan den räknas gemensamma ord"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "den minsta: en bra karta, lätt för datorn"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "den lättaste för datorn: en bra karta, tre gånger så snabb"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "den finaste: skiljer närliggande ämnen åt, tre gånger så långsam"
@@ -7230,3 +7230,15 @@ msgstr "Vad assistenten minns i det här valvet, en rad för varje sak. Du har g
 
 msgid "its memory"
 msgstr "sitt minne"
+
+msgid "Near in Meaning"
+msgstr "Nära i betydelse"
+
+msgid "Search by Meaning"
+msgstr "Sök efter betydelse"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Det du söker efter betydelse skickas också dit."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ingen modell läser anteckningarna (Inställningar › Inbäddningar)"

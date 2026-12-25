@@ -7140,11 +7140,11 @@ msgstr "Upotukset"
 msgid "Embedding model"
 msgstr "Upotusmalli"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Pieni kielimalli, joka lukee muistiinpanot merkityksen mukaan aihekarttaa ja läheisiä muistiinpanoja varten: se tuntee synonyymit ja tuo kielet yhteen. Ilman sitä ratkaisevat yhteiset sanat"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Pieni kielimalli, joka lukee muistiinpanot merkityksen mukaan hakua, aihekarttaa ja läheisiä muistiinpanoja varten: se tuntee synonyymit ja tuo kielet yhteen. Ilman sitä ratkaisevat yhteiset sanat"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "pienin: hyvä kartta, kevyt tietokoneelle"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "kevein tietokoneelle: hyvä kartta, kolme kertaa nopeampi"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "tarkin: erottaa läheiset aiheet, kolme kertaa hitaampi"
@@ -7233,3 +7233,15 @@ msgstr "Mitä avustaja muistaa tässä holvissa, rivi kutakin asiaa kohti. Olet 
 
 msgid "its memory"
 msgstr "muistiaan"
+
+msgid "Near in Meaning"
+msgstr "Merkitykseltään läheiset"
+
+msgid "Search by Meaning"
+msgstr "Hae merkityksen mukaan"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Sinne menee myös se, mitä haet merkityksen mukaan."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "mikään malli ei lue muistiinpanoja (Asetukset › Upotukset)"

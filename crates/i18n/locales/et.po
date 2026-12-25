@@ -7133,11 +7133,11 @@ msgstr "Vektoresitused"
 msgid "Embedding model"
 msgstr "Vektormudel"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Väike keelemudel, mis loeb märkmeid tähenduse järgi, teemade kaardi ja lähedaste märkmete jaoks: see tunneb sünonüüme ja toob keeled kokku. Ilma selleta loevad ühised sõnad"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Väike keelemudel, mis loeb märkmeid tähenduse järgi, otsingu, teemade kaardi ja lähedaste märkmete jaoks: see tunneb sünonüüme ja toob keeled kokku. Ilma selleta loevad ühised sõnad"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "väikseim: hea kaart, arvutile kerge"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "arvutile kergeim: hea kaart, kolm korda kiirem"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "täpseim: eristab lähedasi teemasid, kolm korda aeglasem"
@@ -7226,3 +7226,15 @@ msgstr "Mida assistent selles hoidlas mäletab, rida iga asja kohta. Tema kirjut
 
 msgid "its memory"
 msgstr "oma mälu"
+
+msgid "Near in Meaning"
+msgstr "Tähenduselt lähedased"
+
+msgid "Search by Meaning"
+msgstr "Otsi tähenduse järgi"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Sinna läheb ka see, mida tähenduse järgi otsite."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ükski mudel ei loe märkmeid (Sätted › Vektoresitused)"

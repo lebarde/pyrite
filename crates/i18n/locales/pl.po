@@ -7143,11 +7143,11 @@ msgstr "Osadzenia"
 msgid "Embedding model"
 msgstr "Model osadzeń"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Mały model językowy, który czyta notatki według znaczenia, na potrzeby mapy tematów i pokrewnych notatek: zna synonimy i zbliża języki. Bez niego liczą się wspólne słowa"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Mały model językowy, który czyta notatki według znaczenia, na potrzeby wyszukiwania, mapy tematów i pokrewnych notatek: zna synonimy i zbliża języki. Bez niego liczą się wspólne słowa"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "najmniejszy: dobra mapa, lekki dla komputera"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "najlżejszy dla komputera: dobra mapa, trzy razy szybszy"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "najdokładniejszy: rozróżnia bliskie tematy, trzy razy wolniejszy"
@@ -7236,3 +7236,15 @@ msgstr "Co asystent pamięta w tym sejfie, po wierszu na każdą rzecz. Te, któ
 
 msgid "its memory"
 msgstr "swoją pamięć"
+
+msgid "Near in Meaning"
+msgstr "Bliskie znaczeniem"
+
+msgid "Search by Meaning"
+msgstr "Szukaj według znaczenia"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Trafia tam również to, czego szukasz według znaczenia."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "żaden model nie czyta notatek (Ustawienia › Osadzenia)"

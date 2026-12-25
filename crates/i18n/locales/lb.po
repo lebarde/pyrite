@@ -7139,11 +7139,11 @@ msgstr "Embeddings"
 msgid "Embedding model"
 msgstr "Embedding-Modell"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "E klengt Sproochmodell, dat d’Notize no hirem Sënn liest, fir d’Kaart vun den Themen an déi verwandt Notizen: et kennt Synonymmer a bréngt Sprooche beieneen. Ouni Modell zielen déi gemeinsam Wierder"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "E klengt Sproochmodell, dat d’Notize no hirem Sënn liest, fir d’Sich, d’Kaart vun den Themen an déi verwandt Notizen: et kennt Synonymmer a bréngt Sprooche beieneen. Ouni Modell zielen déi gemeinsam Wierder"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "dat klengst: eng gutt Kaart, liicht fir de Computer"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "dat liichtst fir de Computer: eng gutt Kaart, dräimol sou séier"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "dat feinst: ënnerscheet no Themen, dräimol sou lues"
@@ -7232,3 +7232,15 @@ msgstr "Wat den Assistent sech an dësem Tresor mierkt, eng Zeil fir all Saach. 
 
 msgid "its memory"
 msgstr "säi Gediechtnes"
+
+msgid "Near in Meaning"
+msgstr "No am Sënn"
+
+msgid "Search by Meaning"
+msgstr "Nom Sënn sichen"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Wat Dir nom Sënn sicht, geet och dohinner."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "kee Modell liest d’Notizen (Astellungen › Embeddings)"

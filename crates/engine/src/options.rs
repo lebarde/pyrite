@@ -276,6 +276,8 @@ pub struct SearchOptions {
     pub recent: Vec<String>,
     /// Accents aside: `e` finds `é` (`search.setIgnoreAccents`).
     pub ignore_accents: bool,
+    /// Nothing by meaning under the notes the words found, though a model reads the vault (`search.setMeaning`).
+    pub words_only: bool,
 }
 
 impl SearchOptions {

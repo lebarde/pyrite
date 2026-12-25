@@ -7136,11 +7136,11 @@ msgstr "Embedding-ak"
 msgid "Embedding model"
 msgstr "Embedding eredua"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Oharrak esanahiaren arabera irakurtzen dituen hizkuntza-eredu txiki bat, gaien maparako eta antzeko oharretarako: sinonimoak ezagutzen ditu eta hizkuntzak hurbiltzen ditu. Hura gabe, hitz komunak erabiltzen dira"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Oharrak esanahiaren arabera irakurtzen dituen hizkuntza-eredu txiki bat, bilaketarako, gaien maparako eta antzeko oharretarako: sinonimoak ezagutzen ditu eta hizkuntzak hurbiltzen ditu. Hura gabe, hitz komunak erabiltzen dira"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "txikiena: mapa ona, arina ordenagailuarentzat"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "ordenagailuarentzat arinena: mapa ona, hiru aldiz azkarragoa"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "zehatzena: hurbileko gaiak bereizten ditu, hiru aldiz motelagoa"
@@ -7229,3 +7229,15 @@ msgstr "Laguntzaileak kutxa gotor honetan gogoratzen duena, lerro bat gauza bako
 
 msgid "its memory"
 msgstr "bere memoria"
+
+msgid "Near in Meaning"
+msgstr "Esanahiz hurbilak"
+
+msgid "Search by Meaning"
+msgstr "Bilatu esanahiaren arabera"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Esanahiaren arabera bilatzen duzuna ere hara doa."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ez dago oharrak irakurtzen dituen eredurik (Ezarpenak › Embedding-ak)"

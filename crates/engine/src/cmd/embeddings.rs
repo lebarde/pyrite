@@ -51,18 +51,18 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
     let place = "Settings › Embeddings";
     vec![
         CommandSpec::new("embeddings.list", "List Embedding Models", place, list)
-            .note("the small language models that can read the notes for the map: those offered, those added, the server's in use; `current`: the one that draws this vault's map (null: the notes' words); `coming`: one being downloaded or tried, with the bytes done and to do")
+            .note("the small language models that can read the notes by their meaning, for the search and the map: those offered, those added, the server's in use; `current`: the one that draws this vault's map (null: the notes' words); `coming`: one being downloaded or tried, with the bytes done and to do")
             .not_in_palette()
             .keeps_document(),
         CommandSpec::new("embeddings.use", "Choose the Embedding Model", place, choose)
-            .note("what the map of subjects and the related notes are worked out from: a model that runs in Pyrite, for every vault, or a server's, for this one")
+            .note("what the search by meaning, the map of subjects and the related notes are worked out from: a model that runs in Pyrite, for every vault, or a server's, for this one")
             .example(r#"{"model": ""}"#)
             .when(embeddings::refused)
             .shows(Shows::SettingsAt(MODELS))
             .keeps_document(),
         CommandSpec::new("embeddings.download", "Download an Embedding Model", place, download)
             .note("goes on the network, to Hugging Face; a window asks first, and downloads beside itself (`embeddings.list` tells when it is here)")
-            .example(r#"{"model": "bekko-embedding-v1-a8m", "acceptNetwork": true}"#)
+            .example(r#"{"model": "granite-embedding-97m-multilingual-r2", "acceptNetwork": true}"#)
             .when(embeddings::refused)
             .shows(Shows::SettingsAt(MODELS))
             .keeps_document(),
@@ -74,7 +74,7 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .keeps_document(),
         CommandSpec::new("embeddings.remove", "Remove an Embedding Model", place, remove)
             .note("one Pyrite downloaded is deleted; one added from a folder is only taken off the list")
-            .example(r#"{"model": "bekko-embedding-v1-a8m"}"#)
+            .example(r#"{"model": "granite-embedding-97m-multilingual-r2"}"#)
             .when(embeddings::refused)
             .not_in_palette()
             .keeps_document(),
@@ -162,7 +162,7 @@ fn remove(s: &mut Session, v: Named) -> CmdResult {
 pub(super) fn section(s: &Session) -> Value {
     let mut row = json!({
         "id": MODELS, "label": "Embedding model", "kind": "embeddings",
-        "doc": "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words",
+        "doc": "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words",
         "connectors": s.chat.connectors(),
     });
     if let (Some(o), Value::Object(more)) = (row.as_object_mut(), described(s)) {

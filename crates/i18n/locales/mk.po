@@ -7135,11 +7135,11 @@ msgstr "Вградувања"
 msgid "Embedding model"
 msgstr "Модел за вградување"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Мал јазичен модел што ги чита белешките по значење, за мапата на теми и блиските белешки: знае синоними и ги зближува јазиците. Без него важат заедничките зборови"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Мал јазичен модел што ги чита белешките по значење, за пребарувањето, мапата на теми и блиските белешки: знае синоними и ги зближува јазиците. Без него важат заедничките зборови"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "најмалиот: добра мапа, лесен за компјутерот"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "најлесниот за компјутерот: добра мапа, трипати побрз"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "најфиниот: разликува блиски теми, трипати побавен"
@@ -7228,3 +7228,15 @@ msgstr "Што памети асистентот во овој трезор, п�
 
 msgid "its memory"
 msgstr "својата меморија"
+
+msgid "Near in Meaning"
+msgstr "Блиски по значење"
+
+msgid "Search by Meaning"
+msgstr "Барај по значење"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Таму оди и она што го барате по значење."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ниту еден модел не ги чита белешките (Поставки › Вградувања)"

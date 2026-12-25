@@ -69,6 +69,15 @@ params! {
 }
 
 params! {
+    pub struct Meaning {
+        /// A few words or a sentence. Default: the search pane's query.
+        query: Option<String>,
+        /// Notes, at most 50.
+        limit: Option<usize> = 10,
+    }
+}
+
+params! {
     pub struct Scope {
         /// The note the search pane looks in (its path in the vault); none: the whole vault.
         file: Option<String>,
@@ -131,7 +140,50 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .not_in_palette()
             .example(r#"{"query": "Pyrite"}"#)
             .keeps_document(),
+        CommandSpec::new("search.meaning", "Near in Meaning", "Search › Vault", search_meaning)
+            .note("the notes that speak of it, whatever their words and their language, by the model that reads the vault's notes: {\"query\", \"results\": [{\"path\", \"name\", \"near\": 0 to 1, \"begins\"}], \"waiting\"}. A window's model answers in a moment: `waiting` is true until then, ask again. A server's model gets the query")
+            .not_in_palette()
+            .example(r#"{"query": "how to sleep better"}"#)
+            .when(no_meaning)
+            .keeps_document(),
     ]
+}
+
+/// Longest question, in characters.
+const MAX_QUESTION: usize = 1000;
+
+fn no_meaning(s: &Session) -> Option<&'static str> {
+    let none = || s.embedding_source().is_none().then_some("no model reads the notes (Settings › Embeddings)");
+    crate::embeddings::refused(s).or_else(|| crate::vault_map::refused(s)).or_else(none)
+}
+
+/// The notes nearest in meaning: here and now, or by the window beside itself.
+fn search_meaning(s: &mut Session, v: Meaning) -> CmdResult {
+    use crate::embeddings::{self, search};
+    let query: String = v.query.unwrap_or_else(|| s.search_query.clone()).trim().chars().take(MAX_QUESTION).collect();
+    if query.trim().is_empty() {
+        return Err(CmdError::Params("`query` has nothing to look for".into()));
+    }
+    let query = query.trim().to_string();
+    let now = s.graph.version();
+    if search::found(s, &query).is_none_or(|f| f.is_behind(now)) {
+        s.embeddings.sought = Some(query.clone());
+        if !s.vault_map.background
+            && let Some(work) = embeddings::work(s)
+        {
+            embeddings::take(s, work.run(&|_, _| true));
+            if let Some(why) = &s.embeddings.problem {
+                return Err(CmdError::Failed(format!("the notes couldn't be read by the model: {why}")));
+            }
+        }
+    }
+    let near = search::found(s, &query).map_or(&[][..], |f| &f.notes);
+    let one = |n: &search::Near| {
+        let name = VaultPath::new(&n.path).map(|p| p.note_name().to_string()).unwrap_or_default();
+        json!({"path": n.path, "name": name, "near": (f64::from(n.near) * 100.0).round() / 100.0, "begins": n.begins})
+    };
+    let results: Vec<Value> = near.iter().take(v.limit.unwrap_or(10).clamp(1, search::MOST)).map(one).collect();
+    Ok(json!({"query": query, "results": results, "waiting": s.embeddings.is_sought()}))
 }
 
 /// Most matching lines listed per note.

@@ -7109,11 +7109,11 @@ msgstr "埋め込み"
 msgid "Embedding model"
 msgstr "埋め込みモデル"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "ノートを意味で読む小さな言語モデル。主題の地図と関連するノートに使われます。同義語を知り、異なる言語のノートを近づけます。なければ共通の単語で判断します"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "ノートを意味で読む小さな言語モデル。検索、主題の地図、関連するノートに使われます。同義語を知り、異なる言語のノートを近づけます。なければ共通の単語で判断します"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "最小：良い地図、パソコンに軽い"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "コンピューターに最も軽い：よい地図、3 倍速い"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "最も精密：近い主題を見分ける、3 倍遅い"
@@ -7202,3 +7202,15 @@ msgstr "この保管庫でアシスタントが覚えていること、1 件に�
 
 msgid "its memory"
 msgstr "自分の記憶"
+
+msgid "Near in Meaning"
+msgstr "意味の近いノート"
+
+msgid "Search by Meaning"
+msgstr "意味で検索"
+
+msgid "What you search for by meaning goes there too."
+msgstr "意味で検索した言葉もそこへ送られます。"
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "ノートを読むモデルがありません（設定 › 埋め込み）"

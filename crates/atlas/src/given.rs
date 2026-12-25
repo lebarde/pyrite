@@ -113,7 +113,7 @@ impl Other {
     }
 }
 
-fn length(vector: &[f32]) -> f32 {
+pub(crate) fn length(vector: &[f32]) -> f32 {
     vector.iter().map(|x| x * x).sum::<f32>().sqrt()
 }
 

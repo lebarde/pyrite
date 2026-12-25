@@ -7143,11 +7143,11 @@ msgstr "Ембединги"
 msgid "Embedding model"
 msgstr "Модель ембедингів"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Невелика мовна модель, яка читає нотатки за змістом, для мапи тем і близьких нотаток: вона знає синоніми та зближує мови. Без неї враховуються спільні слова"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Невелика мовна модель, яка читає нотатки за змістом, для пошуку, мапи тем і близьких нотаток: вона знає синоніми та зближує мови. Без неї враховуються спільні слова"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "найменша: добра мапа, легка для комп’ютера"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "найлегша для комп’ютера: добра мапа, утричі швидша"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "найточніша: розрізняє близькі теми, утричі повільніша"
@@ -7236,3 +7236,15 @@ msgstr "Що асистент пам’ятає в цьому сховищі, п
 
 msgid "its memory"
 msgstr "свою пам’ять"
+
+msgid "Near in Meaning"
+msgstr "Близькі за змістом"
+
+msgid "Search by Meaning"
+msgstr "Шукати за змістом"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Туди ж надходить і те, що ви шукаєте за змістом."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "жодна модель не читає нотатки (Налаштування › Ембединги)"

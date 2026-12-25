@@ -7139,11 +7139,11 @@ msgstr "Mga embedding"
 msgid "Embedding model"
 msgstr "Embedding model"
 
-msgid "A small language model that reads the notes by their meaning, for the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
-msgstr "Isang maliit na modelo ng wika na binabasa ang mga tala ayon sa kahulugan, para sa mapa ng mga paksa at mga kaugnay na tala: alam nito ang mga kasingkahulugan at pinaglalapit ang mga wika. Kung wala ito, ang magkakaparehong salita ang batayan"
+msgid "A small language model that reads the notes by their meaning, for the search, the map of subjects and the related notes: it knows synonyms and brings languages together. Without one, they go by shared words"
+msgstr "Isang maliit na modelo ng wika na binabasa ang mga tala ayon sa kahulugan, para sa paghahanap, sa mapa ng mga paksa at mga kaugnay na tala: alam nito ang mga kasingkahulugan at pinaglalapit ang mga wika. Kung wala ito, ang magkakaparehong salita ang batayan"
 
-msgid "the smallest: a good map, light on the computer"
-msgstr "ang pinakamaliit: magandang mapa, magaan sa computer"
+msgid "the lightest on the computer: a good map, three times as quick"
+msgstr "ang pinakamagaan sa computer: magandang mapa, tatlong beses na mas mabilis"
 
 msgid "the finest: tells close subjects apart, three times as slow"
 msgstr "ang pinakapino: napag-iiba ang magkakalapit na paksa, tatlong beses na mas mabagal"
@@ -7232,3 +7232,15 @@ msgstr "Ang natatandaan ng assistant sa vault na ito, isang linya sa bawat bagay
 
 msgid "its memory"
 msgstr "ang memorya nito"
+
+msgid "Near in Meaning"
+msgstr "Malapit sa kahulugan"
+
+msgid "Search by Meaning"
+msgstr "Maghanap ayon sa kahulugan"
+
+msgid "What you search for by meaning goes there too."
+msgstr "Pupunta rin doon ang hinahanap mo ayon sa kahulugan."
+
+msgid "no model reads the notes (Settings › Embeddings)"
+msgstr "walang modelong nagbabasa ng mga tala (Mga setting › Mga embedding)"

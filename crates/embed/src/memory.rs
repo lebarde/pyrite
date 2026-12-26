@@ -31,17 +31,16 @@ const POOL: usize = 64 * 1024 * 1024;
 ///
 /// glibc has each thread take its memory from a pool, and keeps the pool when the thread ends. `malloc_trim` gives back
 /// what is free between two blocks of a pool, but not its end, after the last one: here, all of it, 50 MB for
-/// each thread, and more threads at each batch of notes (measured: 1,100 MB left of 1,500, where 1 was in use). So a
-/// small block is put at the very end, past others that are freed at once: the pool is then free between two blocks.
-/// Nothing is written in those, so the system never has to find memory for them.
+/// each thread, and more threads at each batch of notes (measured: 1,100 MB left of 1,500, where 1 was in use). So
+/// blocks are taken until the pool is full, holes first, and all are freed but the last, which is then at its very end:
+/// the pool is free between two blocks. Nothing is written in them, so the system never has to find memory for them.
+/// (A smaller one asked for after them went into any hole that a pool that served before had, and left its end whole.)
 #[must_use]
 pub(crate) fn last_of_pool() -> Vec<u8> {
     if !cfg!(all(target_os = "linux", target_env = "gnu")) {
         return Vec::new();
     }
     let blocks: Vec<Vec<u8>> = (0..POOL / BLOCK).map(|_| Vec::with_capacity(BLOCK)).collect();
-    // (Longer than those a thread keeps aside for itself. `black_box`: used by nobody, they would be left out.)
-    let last = std::hint::black_box(vec![0; 2048]);
-    drop(std::hint::black_box(blocks));
-    last
+    // (`black_box`: used by nobody, they would be left out.)
+    std::hint::black_box(blocks).pop().unwrap_or_default()
 }

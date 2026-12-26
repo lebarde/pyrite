@@ -15,10 +15,10 @@ fn held() -> usize {
 #[test]
 fn the_memory_freed_goes_back_to_the_system() {
     let blocks: Vec<Vec<u8>> = (0..200_000).map(|i| vec![i as u8; 1000]).collect();
-    let kept: Vec<Vec<u8>> = blocks.into_iter().enumerate().filter(|(i, _)| i % 100 == 0).map(|(_, b)| b).collect();
+    // (Counted before they are freed: the other tests give back too, and use some meanwhile.)
     let before = held();
+    let kept: Vec<Vec<u8>> = blocks.into_iter().enumerate().filter(|(i, _)| i % 100 == 0).map(|(_, b)| b).collect();
     give_back();
-    // (The other tests use some meanwhile.)
     let after = held();
     assert!(after + 100 < before, "{before} MB, then {after}");
     assert!(kept.iter().enumerate().all(|(i, b)| b.iter().all(|x| *x == (i * 100) as u8)), "what stays is untouched");
@@ -28,13 +28,16 @@ fn the_memory_freed_goes_back_to_the_system() {
     let before = held();
     let all_there = std::sync::Barrier::new(8);
     let sums = || {
+        // A pool that served before has holes of every size.
+        let holes: Vec<Vec<u8>> = (0..64).map(|i| std::hint::black_box(vec![1; 1100 + i / 2 * 100])).collect();
+        let around: Vec<Vec<u8>> = holes.into_iter().enumerate().filter(|(i, _)| i % 2 == 0).map(|(_, b)| b).collect();
         let used: Vec<Vec<u8>> = (0..600).map(|_| std::hint::black_box(vec![1; 50_000])).collect();
         // (Each has a pool of its own as long as they are there together: 30 MB.)
         all_there.wait();
         drop(used);
-        last_of_pool()
+        (last_of_pool(), around)
     };
-    let ended: Vec<Vec<u8>> = std::thread::scope(|scope| {
+    let ended: Vec<_> = std::thread::scope(|scope| {
         let threads: Vec<_> = (0..8).map(|_| scope.spawn(sums)).collect();
         threads.into_iter().map(|t| t.join().unwrap()).collect()
     });

@@ -92,7 +92,10 @@ docker run --rm -v "$PWD":/src:ro -v /tmp/pyrite-dist:/out ubuntu:22.04 bash -c 
   CARGO_TARGET_DIR=/tmp/build cargo xtask package --formats tar,deb,rpm --out /out'
 ```
 
-NixOS itself has `nix build` ([flake.nix](../flake.nix)).
+NixOS itself has `nix build` ([flake.nix](../flake.nix)). Its compiler comes from the nixpkgs
+locked in `flake.lock`, which `nix flake update nixpkgs` renews. A Rust that a distribution built on
+an older LLVM can stop at `candle-core` with « intrinsic signature mismatch »: Rust 1.99 on LLVM 21
+does, on LLVM 23 it builds (`rustc -vV` tells which).
 
 ### The tools
 

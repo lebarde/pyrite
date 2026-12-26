@@ -119,24 +119,41 @@ fn cmd_wasm() -> Result<(), String> {
     let mut set = layers::wasm_set(&layers::from_metadata(&metadata()?)?);
     // The web app itself (built by `trunk`, see `apps/pyrite-web`).
     set.push("pyrite-web".to_string());
-    let mut failed = Vec::new();
-    for pkg in &set {
-        let mut c = cargo();
-        c.args(["check", "--target", "wasm32-unknown-unknown", "-p", pkg]);
-        if run(c, &format!("cargo check --target wasm32-unknown-unknown -p {pkg}")).is_err() {
-            failed.push(pkg.clone());
-        }
+    // All at once: one by one, what they stand on is built again for each set of its features.
+    let mut c = cargo();
+    c.args(["check", "--keep-going", "--target", "wasm32-unknown-unknown"]);
+    c.args(set.iter().flat_map(|pkg| ["-p", pkg]));
+    run(c, &format!("cargo check --target wasm32-unknown-unknown ({} crates)", set.len()))
+        .map_err(|e| format!("{e} (is the target installed? `rustup target add wasm32-unknown-unknown`)"))?;
+    println!("wasm: {} crate(s) build for wasm32-unknown-unknown", set.len());
+    Ok(())
+}
+
+/// Where Cargo puts what it builds.
+pub fn target_dir() -> Result<PathBuf, String> {
+    let meta = metadata()?;
+    let dir = meta.get("target_directory").and_then(|d| d.as_str());
+    dir.map(PathBuf::from).ok_or_else(|| "cargo metadata: no target directory".into())
+}
+
+/// rustdoc adds to its search index each time and takes nothing from it: at 48 MB, the step took 31 s rather than 5.
+/// Past 20 MB (8 when new), the generated pages are deleted, and made again.
+fn forget_a_grown_index() -> Result<(), String> {
+    const TOO_BIG: u64 = 20 << 20;
+    let doc = target_dir()?.join("doc");
+    if size_of_folder(&doc.join("search.index")) > TOO_BIG {
+        std::fs::remove_dir_all(&doc).map_err(|e| format!("{}: {e}", doc.display()))?;
     }
-    if failed.is_empty() {
-        println!("wasm: {} crate(s) build for wasm32-unknown-unknown", set.len());
-        Ok(())
-    } else {
-        Err(format!(
-            "{} crate(s) failed the wasm check: {} (is the target installed? `rustup target add wasm32-unknown-unknown`)",
-            failed.len(),
-            failed.join(", ")
-        ))
-    }
+    Ok(())
+}
+
+/// The bytes of a folder's files, those of its folders too; 0 for one that isn't there.
+fn size_of_folder(dir: &std::path::Path) -> u64 {
+    let entries = std::fs::read_dir(dir).into_iter().flatten().flatten();
+    entries
+        .filter_map(|e| Some((e.metadata().ok()?, e.path())))
+        .map(|(m, path)| if m.is_dir() { size_of_folder(&path) } else { m.len() })
+        .sum()
 }
 
 fn cmd_ci(rest: &[&str]) -> Result<(), String> {
@@ -167,6 +184,7 @@ fn cmd_ci(rest: &[&str]) -> Result<(), String> {
         ("layers", layers::run),
         ("docs", || {
             docs::run(&root())?;
+            forget_a_grown_index()?;
             let mut c = cargo();
             c.args(["doc", "--workspace", "--no-deps", "--document-private-items"]);
             c.env("RUSTDOCFLAGS", "-D warnings");

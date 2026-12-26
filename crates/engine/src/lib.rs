@@ -36,7 +36,7 @@
 //! - **No command ever panics, whatever it is given**: `hostile_params_never_panic` and
 //!   `hostile_params_per_schema_never_panic` throw junk at every field of every command.
 //! - **Every command works and undoes cleanly**: `every_example_runs_and_undo_restores`, also
-//!   on graph and canvas tabs (`every_example_runs_on_graph_and_canvas_tabs`).
+//!   on graph and canvas tabs (`every_example_runs_on`).
 //! - **A note is only changed by an edit of it**, and saved by replacing the file whole
 //!   ([`io::atomic_write`]): `editing_one_line_keeps_every_other_byte_of_the_file`.
 //! - **Only [`io`] touches the file system**, under the session's [`FileAccess`]; on the web

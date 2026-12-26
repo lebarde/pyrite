@@ -25,7 +25,7 @@ The debts are local. One of them (R1) grows with every new kind of tab, so it co
 undo, redo, graph view, canvas); the active one is `Session::tab` (`s.tab.doc`…), the others
 wait whole in `Tabs` and change places with it. `TabInfo` comes from one function, and
 `Rollback` puts back the whole tab and the layout, so a failed graph or canvas command leaves
-nothing half changed (`every_example_runs_on_graph_and_canvas_tabs`). Second half (R1b): the
+nothing half changed (`every_example_runs_on`). Second half (R1b): the
 panes are a tree, `panes::Layout` (`PaneNode::Pane` with its tab ids and the one it shows,
 `PaneNode::Split` with its direction and children; same-direction splits kept flat, at most
 16 panes); it orders the tabs, so `Split`, `follow_split` and the UI's second editor are gone.

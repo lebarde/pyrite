@@ -421,7 +421,8 @@ impl Default for Appearance {
             translucent: false,
             translucent_window: false,
             modules: Default::default(),
-            built: Arc::new(Theme::default()),
+            // (Made by `rebuild`. `Theme::default()` would read the built-in stylesheet again, 2 ms a session.)
+            built: Arc::new(Theme::new(Vec::new(), Scheme::Dark)),
         };
         a.rebuild();
         a

@@ -197,9 +197,12 @@ mod pty {
         assert!(!t.runs_a_program(), "the shell waits at its prompt");
         t.text("sleep 30\r", false);
         wait(&t, Terminal::runs_a_program);
-        // Ctrl+C interrupts it: the shell has the foreground again.
-        t.key(Key::Char('c'), Mods { ctrl: true, ..Mods::default() });
-        wait(&t, |t| !t.runs_a_program());
+        // Ctrl+C interrupts it: the shell has the foreground again. (Pressed until it does: the program has the
+        // foreground an instant before it is started, when the shell still ignores the key for it.)
+        wait(&t, |t| {
+            t.key(Key::Char('c'), Mods { ctrl: true, ..Mods::default() });
+            !t.runs_a_program()
+        });
         assert!(t.alive());
     }
 
@@ -250,7 +253,8 @@ mod pty {
         };
         let t = Terminal::spawn(&options, small(), Arc::new(move || w.store(true, Ordering::Release))).unwrap();
         wait(&t, |t| !t.alive());
-        assert!(woken.load(Ordering::Acquire));
+        // (Told just after the program's end is.)
+        wait(&t, |_| woken.load(Ordering::Acquire));
     }
 
     /// The window draws this terminal's tab or not: while it doesn't, what its program writes

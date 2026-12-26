@@ -724,14 +724,13 @@ fn command_traits_are_flags_matching_their_areas() {
 /// R1: every command's example runs while the active tab shows a note, the graph view or a
 /// canvas: nothing panics, and a command that fails leaves the tab (graph and canvas included)
 /// and the layout as they were.
-#[test]
-fn every_example_runs_on_graph_and_canvas_tabs() {
-    let dir = std::env::temp_dir().join(format!("pyrite-r1-tabs-{}", std::process::id()));
+fn every_example_runs_on(kind: &str) {
+    let dir = std::env::temp_dir().join(format!("pyrite-r1-{kind}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     std::fs::write(dir.join("example.md"), "# Example\nsome command text [[Other]]\n").unwrap();
     std::fs::write(dir.join("Other.md"), "other\n").unwrap();
-    let setup = |kind: &str| {
+    let setup = || {
         let mut s = Session::new(model::Document::new());
         s.run("vault.open", &json!({"path": dir.to_str().unwrap()})).unwrap();
         s.run("file.open", &json!({"path": "example.md"})).unwrap();
@@ -749,23 +748,37 @@ fn every_example_runs_on_graph_and_canvas_tabs() {
         s.access = FileAccess::confined(Some(&dir), Some(&dir)).unwrap();
         s
     };
-    for kind in ["note", "graph", "canvas"] {
-        for spec in cmd::registry().all() {
-            let mut s = setup(kind);
-            let before = (s.tab.clone(), s.workspace, s.tabs());
-            let params: Value = serde_json::from_str(spec.example).unwrap();
-            if let Err(e) = s.run(spec.id, &params) {
-                assert!(!e.to_string().contains("internal error"), "{kind} tab, {}: {e}", spec.id);
-                if s.tab_id() == before.0.id && spec.mutates {
-                    assert_eq!(s.tab.doc, before.0.doc, "{kind} tab, {}: failed but changed the note", spec.id);
-                    assert_eq!(s.tab.graph_view, before.0.graph_view, "{kind} tab, {}: graph half changed", spec.id);
-                    assert_eq!(s.tab.canvas, before.0.canvas, "{kind} tab, {}: canvas half changed", spec.id);
-                    assert_eq!(s.workspace, before.1, "{kind} tab, {}: layout half changed", spec.id);
-                }
+    for spec in cmd::registry().all() {
+        let mut s = setup();
+        let before = (s.tab.clone(), s.workspace, s.tabs());
+        let params: Value = serde_json::from_str(spec.example).unwrap();
+        if let Err(e) = s.run(spec.id, &params) {
+            assert!(!e.to_string().contains("internal error"), "{kind} tab, {}: {e}", spec.id);
+            if s.tab_id() == before.0.id && spec.mutates {
+                assert_eq!(s.tab.doc, before.0.doc, "{kind} tab, {}: failed but changed the note", spec.id);
+                assert_eq!(s.tab.graph_view, before.0.graph_view, "{kind} tab, {}: graph half changed", spec.id);
+                assert_eq!(s.tab.canvas, before.0.canvas, "{kind} tab, {}: canvas half changed", spec.id);
+                assert_eq!(s.workspace, before.1, "{kind} tab, {}: layout half changed", spec.id);
             }
         }
     }
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+// Three tests, so that they run at the same time.
+#[test]
+fn every_example_runs_on_a_note() {
+    every_example_runs_on("note");
+}
+
+#[test]
+fn every_example_runs_on_a_graph() {
+    every_example_runs_on("graph");
+}
+
+#[test]
+fn every_example_runs_on_a_canvas() {
+    every_example_runs_on("canvas");
 }
 
 /// i18n (owner's request, 2026-11-03; step 1 French, step 2 Spanish, Portuguese, German,

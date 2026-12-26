@@ -5,10 +5,17 @@
 use std::path::Path;
 
 pub fn run(root: &Path, check: bool) -> Result<(), String> {
-    let out = crate::cargo()
-        .args(["run", "-q", "-p", "pyrite-cli", "--", "parity", "--markdown"])
+    // The program the tests run, already built when the gate comes here. `cargo run -p pyrite-cli` would build all
+    // it stands on once more, with the features it asks for alone: a minute and a half, and gigabytes.
+    let mut c = crate::cargo();
+    c.args(["test", "-q", "--workspace", "--no-run", "--test", "cli"]);
+    crate::run(c, "cargo test --workspace --no-run --test cli")?;
+    let cli = crate::target_dir()?.join("debug").join(format!("pyrite-cli{}", std::env::consts::EXE_SUFFIX));
+    let out = std::process::Command::new(&cli)
+        .current_dir(root)
+        .args(["parity", "--markdown"])
         .output()
-        .map_err(|e| format!("cargo run pyrite-cli: {e}"))?;
+        .map_err(|e| format!("{}: {e}", cli.display()))?;
     if !out.status.success() {
         return Err(format!("pyrite-cli parity failed:\n{}", String::from_utf8_lossy(&out.stderr)));
     }

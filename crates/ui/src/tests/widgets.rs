@@ -369,18 +369,19 @@ fn a_window_over_a_large_vault_goes_to_sleep() {
         std::thread::sleep(std::time::Duration::from_millis(2));
     }
     assert!(!h.state().editor.drawings.at_work());
-    h.run();
+    h.run_steps(5);
     let drawn = h.state().editor.drawings.drawn;
-    // (A thread asks for a last frame once its result is given: a busy machine sees it late.)
-    let asks = |h: &Harness<App>| h.output().viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
-    h.run_steps(5);
-    while asks(&h).is_zero() && start.elapsed().as_secs() < 30 {
-        std::thread::sleep(std::time::Duration::from_millis(20));
+    // A thread gives its result, then asks for a frame: on a busy machine that comes late, even once
+    // the window sleeps. At rest is five frames in a row that ask for none; one that draws itself
+    // without end never has them.
+    let mut quiet = 0;
+    while quiet < 5 && start.elapsed().as_secs() < 30 {
         h.step();
+        let asks = h.output().viewport_output.values().map(|v| v.repaint_delay).min().unwrap();
+        quiet = if asks > std::time::Duration::from_secs(1) { quiet + 1 } else { 0 };
+        std::thread::sleep(std::time::Duration::from_millis(2));
     }
-    h.run_steps(5);
+    assert_eq!(quiet, 5, "the window rests");
     assert_eq!(h.state().editor.drawings.drawn, drawn);
-    let asks = asks(&h);
-    assert!(asks > std::time::Duration::from_secs(1), "{asks:?}");
     let _ = std::fs::remove_dir_all(&dir);
 }

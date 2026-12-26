@@ -7241,3 +7241,9 @@ msgstr "Esanahiaren arabera bilatzen duzuna ere hara doa."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ez dago oharrak irakurtzen dituen eredurik (Ezarpenak › Embedding-ak)"
+
+msgid "Free the Memory After"
+msgstr "Askatu memoria honen ondoren"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Lanik gabeko minutuak Pyriten dabilen eredu batek memoria utzi aurretik (0: Pyrite ixtean). Bere kabuz itzultzen da behar denean"

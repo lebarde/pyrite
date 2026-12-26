@@ -7238,3 +7238,9 @@ msgstr "Sinna läheb ka see, mida tähenduse järgi otsite."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ükski mudel ei loe märkmeid (Sätted › Vektoresitused)"
+
+msgid "Free the Memory After"
+msgstr "Vabasta mälu pärast"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Tööta möödunud minutid, enne kui Pyrite’is töötav mudel mälust lahkub (0: kui Pyrite suletakse). Vajaduse korral tuleb see ise tagasi"

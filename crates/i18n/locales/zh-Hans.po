@@ -7212,3 +7212,9 @@ msgstr "您按含义搜索的内容也会发送到那里。"
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "没有模型阅读笔记（设置 › 嵌入）"
+
+msgid "Free the Memory After"
+msgstr "释放内存前的等待时间"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "在 Pyrite 中运行的模型空闲多少分钟后离开内存（0：关闭 Pyrite 时）。需要时会自动回来"

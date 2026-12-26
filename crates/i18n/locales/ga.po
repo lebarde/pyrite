@@ -7279,3 +7279,9 @@ msgstr "Téann an méid a chuardaíonn tú de réir céille ansin freisin."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "níl aon samhail ag léamh na nótaí (Socruithe › Leabuithe)"
+
+msgid "Free the Memory After"
+msgstr "Saor an chuimhne tar éis"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Nóiméid gan obair sula bhfágann samhail atá ag rith in Pyrite an chuimhne (0: nuair a dhúntar Pyrite). Tagann sí ar ais uaithi féin nuair a bhíonn gá léi"

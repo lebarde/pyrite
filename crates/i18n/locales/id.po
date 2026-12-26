@@ -7226,3 +7226,9 @@ msgstr "Yang Anda cari menurut makna juga dikirim ke sana."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "tidak ada model yang membaca catatan (Pengaturan › Embedding)"
+
+msgid "Free the Memory After"
+msgstr "Bebaskan memori setelah"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Menit tanpa kerja sebelum model yang berjalan di Pyrite meninggalkan memori (0: saat Pyrite ditutup). Model kembali sendiri saat diperlukan"

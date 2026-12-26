@@ -7240,3 +7240,9 @@ msgstr "Az is oda kerül, amit jelentés szerint keres."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "egyetlen modell sem olvassa a jegyzeteket (Beállítások › Beágyazások)"
+
+msgid "Free the Memory After"
+msgstr "Memória felszabadítása ennyi idő után"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Ennyi perc munka nélkül, mielőtt a Pyrite-ban futó modell elhagyja a memóriát (0: a Pyrite bezárásakor). Magától visszatér, amikor szükség van rá"

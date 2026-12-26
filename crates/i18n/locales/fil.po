@@ -7244,3 +7244,9 @@ msgstr "Pupunta rin doon ang hinahanap mo ayon sa kahulugan."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "walang modelong nagbabasa ng mga tala (Mga setting › Mga embedding)"
+
+msgid "Free the Memory After"
+msgstr "Palayain ang memorya pagkatapos ng"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Mga minutong walang trabaho bago umalis sa memorya ang isang modelong tumatakbo sa Pyrite (0: kapag nagsara ang Pyrite). Kusa itong bumabalik kapag kailangan"

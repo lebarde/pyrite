@@ -161,6 +161,7 @@ const PALETTE_PROMPTS: &[&str] = &[
     "appearance.addSnippet",
     "editor.setIndentWidth",
     "app.setCommandRows",
+    "embeddings.setRest",
     "recovery.setKeepDays",
     "recovery.setInterval",
     "files.setNewNoteName",

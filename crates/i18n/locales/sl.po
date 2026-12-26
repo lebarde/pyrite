@@ -7259,3 +7259,9 @@ msgstr "Tja gre tudi tisto, kar iščete po pomenu."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "noben model ne bere zapiskov (Nastavitve › Vložitve)"
+
+msgid "Free the Memory After"
+msgstr "Sprosti pomnilnik po"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minute brez dela, preden model, ki teče v Pyritu, zapusti pomnilnik (0: ko se Pyrite zapre). Ko je potreben, se vrne sam"

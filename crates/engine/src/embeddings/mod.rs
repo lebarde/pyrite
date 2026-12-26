@@ -46,9 +46,11 @@ const FILE: &str = "embeddings.json";
 const MAX_FILE_BYTES: usize = 256 * 1024;
 /// Most folders kept in the list.
 const MAX_FOLDERS: usize = 100;
-/// A model that did nothing for this long leaves the memory: it holds hundreds of megabytes, and comes back in half
-/// a second.
-const REST: Duration = Duration::from_secs(120);
+/// After how many minutes without work a model leaves the memory, until the person says otherwise: it holds hundreds of
+/// megabytes, and comes back in half a second.
+const REST_MINUTES: u64 = 2;
+/// The most minutes they can say. 0: it stays until Pyrite closes.
+pub const MAX_REST_MINUTES: u64 = 60;
 
 /// What the file holds.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -60,6 +62,8 @@ struct Setup {
     servers: BTreeMap<String, String>,
     /// Folders of models that aren't ours.
     folders: Vec<PathBuf>,
+    /// After how many minutes without work a model leaves the memory; none said: [`REST_MINUTES`].
+    rest_minutes: Option<u64>,
 }
 
 /// What the session knows of the models.
@@ -215,10 +219,16 @@ impl Embeddings {
         self.home.as_deref()
     }
 
-    fn save(&mut self, setup: Setup) -> Result<(), CmdError> {
+    fn write(&mut self, setup: Setup) -> Result<(), CmdError> {
         let file = self.file.as_ref().ok_or_else(|| CmdError::Disabled("this session keeps no settings".into()))?;
         io::write_json::<Setup>(&FileAccess::Unrestricted, file, MAX_FILE_BYTES, &setup)?;
         self.setup = setup;
+        Ok(())
+    }
+
+    /// Another choice of model.
+    fn save(&mut self, setup: Setup) -> Result<(), CmdError> {
+        self.write(setup)?;
         self.begin_again();
         Ok(())
     }
@@ -228,16 +238,46 @@ impl Embeddings {
         (self.problem, self.read_for, self.found) = (None, None, None);
     }
 
-    /// Let go of a model that did nothing for two minutes; else in how long to look again, if one is in memory.
+    /// After how many minutes without work a model leaves the memory; 0: when Pyrite closes.
+    pub fn rest_minutes(&self) -> u64 {
+        // (A file changed by hand says what it likes.)
+        self.setup.rest_minutes.unwrap_or(REST_MINUTES).min(MAX_REST_MINUTES)
+    }
+
+    /// Say after how many.
+    pub(crate) fn set_rest_minutes(&mut self, minutes: u64) -> Result<(), CmdError> {
+        if minutes > MAX_REST_MINUTES {
+            return Err(CmdError::Params(format!("`minutes` is 0 to {MAX_REST_MINUTES}")));
+        }
+        self.write(Setup { rest_minutes: Some(minutes), ..self.setup.clone() })
+    }
+
+    /// Let go of a model that did nothing for as long as the person said; else in how long to look again, if one is in
+    /// memory and may leave it.
     pub fn let_rest(&mut self) -> Option<Duration> {
         let (.., used) = self.loaded.as_ref()?;
+        let rest = Duration::from_secs(self.rest_minutes().saturating_mul(60));
+        if rest.is_zero() {
+            return None;
+        }
+        // It is at work, for longer than that in a big vault: it rests from its end on.
+        if self.reading.is_some() {
+            return Some(rest);
+        }
         // (A clock set back: it rests from now on.)
         let since = crate::clock::system_now().duration_since(*used).unwrap_or_default();
-        let left = REST.checked_sub(since).filter(|left| !left.is_zero());
+        let left = rest.checked_sub(since).filter(|left| !left.is_zero());
         if left.is_none() {
-            self.loaded = None;
+            self.let_go();
         }
         left
+    }
+
+    /// The model in memory leaves it, and the system gets the memory back.
+    fn let_go(&mut self) {
+        if let Some((_, engine, _)) = self.loaded.take() {
+            here::let_go(engine);
+        }
     }
 
     /// Whether a search waits for the model.
@@ -261,6 +301,7 @@ fn is_id(id: &str) -> bool {
 /// vault; a server's, in this one.
 pub(crate) fn choose(s: &mut Session, id: Option<&str>) -> Result<(), CmdError> {
     let mut setup = s.embeddings.setup.clone();
+    let before = s.embedding_model().map(String::from);
     let root = s.vault_root.as_ref().map(|r| r.to_string_lossy().into_owned());
     match id {
         Some(id) if id.contains('/') => {
@@ -280,7 +321,11 @@ pub(crate) fn choose(s: &mut Session, id: Option<&str>) -> Result<(), CmdError> 
             setup.model = other.map(String::from);
         }
     }
-    s.embeddings.save(setup)
+    s.embeddings.save(setup)?;
+    if s.embedding_model() != before.as_deref() {
+        s.embeddings.let_go();
+    }
+    Ok(())
 }
 
 /// Something long to do for the models, on any thread.
@@ -365,7 +410,7 @@ pub(crate) fn remove(s: &mut Session, id: &str) -> Result<(), CmdError> {
     if setup.model.as_deref() == Some(id) {
         setup.model = None;
     }
-    s.embeddings.loaded = None;
+    s.embeddings.let_go();
     s.embeddings.save(setup)
 }
 

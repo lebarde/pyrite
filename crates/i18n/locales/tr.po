@@ -7236,3 +7236,9 @@ msgstr "Anlama göre aradıklarınız da oraya gider."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "notları okuyan bir model yok (Ayarlar › Gömmeler)"
+
+msgid "Free the Memory After"
+msgstr "Belleği boşaltma süresi"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Pyrite içinde çalışan bir modelin bellekten çıkması için geçecek işsiz dakikalar (0: Pyrite kapanınca). Gerektiğinde kendiliğinden geri gelir"

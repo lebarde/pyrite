@@ -7234,3 +7234,9 @@ msgstr "Det du søker etter mening, sendes også dit."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ingen modell leser notatene (Innstillinger › Innbygginger)"
+
+msgid "Free the Memory After"
+msgstr "Frigjør minnet etter"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minutter uten arbeid før en modell som kjører i Pyrite, forlater minnet (0: når Pyrite lukkes). Den kommer tilbake av seg selv når den trengs"

@@ -21,9 +21,11 @@
 //! `sentence-transformers` gives for the same tiny models (`tests/`), and `real` does it for whole ones.
 
 mod encoder;
+mod memory;
 mod model;
 mod table;
 
+pub use memory::give_back;
 pub use model::{Embedded, Files, Model, Role};
 
 /// Why a model can't be used, or a text turned.

@@ -340,10 +340,33 @@ fn a_model_that_rests_leaves_the_memory() {
     let mut s = keeping(&dir);
     s.run("embeddings.addFolder", &json!({"path": tiny("table").to_str().unwrap()})).unwrap();
     current(&mut s).unwrap();
-    assert!(s.embeddings.let_rest().is_some_and(|left| left <= REST) && s.embeddings.is_loaded());
-    let (_, _, used) = s.embeddings.loaded.as_mut().unwrap();
-    *used -= REST;
+    let minutes = |n: u64| std::time::Duration::from_secs(n * 60);
+    let rested = |s: &mut Session, n: u64| s.embeddings.loaded.as_mut().unwrap().2 -= minutes(n);
+    assert!(s.embeddings.let_rest().is_some_and(|left| left <= minutes(REST_MINUTES)) && s.embeddings.is_loaded());
+    // The person says how long, in their settings: nothing is read again for it. 0: until Pyrite closes.
+    for refused in [json!({"minutes": MAX_REST_MINUTES + 1}), json!({"minutes": -1}), json!({})] {
+        assert!(s.run("embeddings.setRest", &refused).is_err(), "{refused}");
+    }
+    rested(&mut s, REST_MINUTES);
+    s.run("embeddings.setRest", &json!({"minutes": 0})).unwrap();
+    assert!(s.embeddings.let_rest().is_none() && s.embeddings.is_loaded());
+    assert_eq!(keeping(&dir).embeddings.rest_minutes(), 0);
+    s.run("embeddings.setRest", &json!({"minutes": REST_MINUTES + 1})).unwrap();
+    assert!(s.embeddings.let_rest().is_some_and(|left| left <= minutes(1)) && s.embeddings.is_loaded());
+    assert!(work(&mut s).is_none());
+    // At work, it doesn't rest, however long that takes.
+    rested(&mut s, 5);
+    s.embeddings.reading = Some((1, 2));
+    assert!(s.embeddings.let_rest().is_some() && s.embeddings.is_loaded());
+    s.embeddings.reading = None;
     assert!(s.embeddings.let_rest().is_none() && !s.embeddings.is_loaded());
+    // It comes back when it is needed, and leaves when another way is chosen, whatever was said.
+    s.run("embeddings.setRest", &json!({"minutes": 0})).unwrap();
+    s.run("map.search", &json!({"query": "bread"})).unwrap();
+    current(&mut s).unwrap();
+    assert!(s.embeddings.is_loaded());
+    s.run("embeddings.use", &json!({"model": ""})).unwrap();
+    assert!(!s.embeddings.is_loaded());
     let _ = std::fs::remove_dir_all(&dir);
 }
 

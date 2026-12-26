@@ -172,7 +172,9 @@ Twenty-eight questions, two for each subject of the 705 ordinary notes, one in e
 
 `crates/embed` reads the model: `table.rs` for Model2Vec, `encoder.rs` for the others, over `candle` for the matrices and `tokenizers` for the pieces of words (both Hugging Face's, pure Rust with the features taken). A note is told as its title, tags, headings and text, 4,000 characters at most, read in windows of 512 pieces whose vectors are averaged.
 
-In a window the notes are read beside it, only when something shows the map or the related notes, or a search goes by meaning. Until four fifths of the vault have their vectors, the map is the words' one, with how far the reading is at its foot. What was read is written every twenty seconds: closed in the middle, it goes on from there. The vectors are kept in the user's cache folder, one file for each model; an edit has one note read again. A model that rests two minutes is let go, but the system gets back only part of its memory: on Linux, with Bekko, Pyrite goes from 160 MB to 900, then back to 710 until it closes (the rest is free for Pyrite's own use, in too many small parts to be given back). A session that finds every vector kept loads no model.
+In a window the notes are read beside it, only when something shows the map or the related notes, or a search goes by meaning. Until four fifths of the vault have their vectors, the map is the words' one, with how far the reading is at its foot. What was read is written every twenty seconds: closed in the middle, it goes on from there. The vectors are kept in the user's cache folder, one file for each model; an edit has one note read again. A model that did nothing for two minutes is let go, and comes back in half a second; Settings › Embeddings says after how many, 0 keeping it until Pyrite closes (`embeddings.setRest`). A session that finds every vector kept loads no model.
+
+**The memory goes back to the system** on Linux with glibc (`crates/embed/src/memory.rs`). With Granite 97M and 700 notes, in the window (2026-12-26): 47 MB of its own at the start, 400 once the notes are read, 103 once the model rests; it was 1,660 and 1,220. Freed memory stays with the C library otherwise, in a pool for each thread that did sums: `malloc_trim` empties them, one of Pyrite's few `unsafe`. Fewer pools for the whole program were tried and refused: a search of 20,000 notes took eight times as long.
 
 A question asked of the map is placed by its words at once, then by the model a moment later.
 
@@ -187,7 +189,7 @@ On 2026-12-24, after a first version by words alone, which advised to stay there
 ## Not done
 
 - What the assistant looks for still goes by words. A search by meaning finds a note, not the passage in it.
-- The memory a model leaves behind until Pyrite closes: reading the notes in a process of its own would give it back whole.
+- The memory a model leaves on macOS and Windows was not measured; there, the system's own library decides. `pyrite-cli`, when it stays open, keeps its model until it ends.
 - Models in GGUF files, or with a last step of their own (`Dense`: LaBSE, EmbeddingGemma), aren't run here: a server can.
 - A model on a phone was not tried, and may be too much for its memory. The web has none.
 - A person can't rename a region, nor join two.

@@ -22,5 +22,9 @@ num_cpus = "1"
 # Apache-2.0. `fancy-regex` in place of its default Oniguruma, which is C.
 tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
 
+# glibc's `malloc_trim` (`memory.rs`). MIT OR Apache-2.0, in the tree through nearly everything.
+[target.'cfg(all(target_os = "linux", target_env = "gnu"))'.dependencies]
+libc = "0.2"
+
 [lints]
 workspace = true

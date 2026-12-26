@@ -7345,3 +7345,9 @@ msgstr "O que pesquisar pelo sentido também vai para lá."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "nenhum modelo lê as notas (Configurações › Embeddings)"
+
+msgid "Free the Memory After"
+msgstr "Liberar a memória após"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minutos sem trabalho antes que um modelo que funciona no Pyrite saia da memória (0: ao fechar o Pyrite). Ele volta sozinho quando é preciso"

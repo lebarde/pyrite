@@ -280,6 +280,7 @@ pub fn take(s: &mut Session, done: Done) {
     let same = now.is_some_and(|k| (&k.root, &k.model) == (&done.key.root, &done.key.model));
     s.embeddings.reading = None;
     if !same {
+        done.engine.into_iter().for_each(here::let_go);
         return;
     }
     let used = crate::clock::system_now();

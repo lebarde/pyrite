@@ -7239,3 +7239,9 @@ msgstr "Það sem þú leitar að eftir merkingu fer þangað líka."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ekkert líkan les minnispunktana (Stillingar › Innfellingar)"
+
+msgid "Free the Memory After"
+msgstr "Losa minnið eftir"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Mínútur án vinnu áður en líkan sem keyrir í Pyrite fer úr minninu (0: þegar Pyrite er lokað). Það kemur sjálft aftur þegar þess er þörf"

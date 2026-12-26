@@ -7237,3 +7237,9 @@ msgstr "Мағынасы бойынша іздегеніңіз де сонда �
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "жазбаларды оқитын модель жоқ (Баптаулар › Эмбеддингтер)"
+
+msgid "Free the Memory After"
+msgstr "Жадты босату уақыты"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Pyrite ішінде істейтін модель жұмыссыз неше минуттан кейін жадтан шығады (0: Pyrite жабылғанда). Керек болғанда өзі қайтады"

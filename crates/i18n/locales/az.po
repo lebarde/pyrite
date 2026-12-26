@@ -7235,3 +7235,9 @@ msgstr "Mənaya görə axtardıqlarınız da ora gedir."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "heç bir model qeydləri oxumur (Parametrlər › Embeddinqlər)"
+
+msgid "Free the Memory After"
+msgstr "Yaddaşı boşalt"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Pyrite-da işləyən modelin yaddaşdan çıxmasına qədər işsiz keçən dəqiqələr (0: Pyrite bağlananda). Lazım olanda özü qayıdır"

@@ -10,6 +10,7 @@ use tokenizers::Tokenizer;
 
 use crate::Error;
 use crate::encoder::{Encoder, Shape};
+use crate::memory::{give_back, last_of_pool};
 use crate::table::Table;
 
 /// The most pieces read at once. A model may take thousands, but its time grows with their square, and those
@@ -237,14 +238,18 @@ impl Model {
             }
             Some(done)
         };
+        let whole = || (work(), last_of_pool());
         let alone = || match rayon::ThreadPoolBuilder::new().num_threads(1).build() {
-            Ok(pool) => pool.install(work),
-            Err(_) => work(),
+            Ok(pool) => pool.install(whole),
+            Err(_) => whole(),
         };
-        let parts: Option<Vec<_>> = std::thread::scope(|scope| {
+        let ended: Vec<(Option<Vec<_>>, Vec<u8>)> = std::thread::scope(|scope| {
             let threads: Vec<_> = (0..cores.min(texts.len())).map(|_| scope.spawn(alone)).collect();
-            threads.into_iter().map(|t| t.join().unwrap_or(None)).collect()
+            threads.into_iter().map(|t| t.join().unwrap_or_default()).collect()
         });
+        give_back();
+        let (parts, _last): (Vec<_>, Vec<_>) = ended.into_iter().unzip();
+        let parts: Option<Vec<_>> = parts.into_iter().collect();
         let mut all: Vec<(usize, Embedded)> = parts?.into_iter().flatten().collect();
         all.sort_by_key(|(i, _)| *i);
         Some(all.into_iter().map(|(_, v)| v).collect())

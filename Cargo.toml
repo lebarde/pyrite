@@ -45,8 +45,8 @@ proptest = "1"
 unicode-bidi = "0.3"
 
 [workspace.lints.rust]
-# Denied everywhere; `cargo xtask layers` allows it in one place only (UNSAFE_ALLOWED: Android's
-# entry point). `forbid` couldn't be lifted there.
+# Denied everywhere; `cargo xtask layers` allows it in a few places only (UNSAFE_ALLOWED).
+# `forbid` couldn't be lifted there.
 unsafe_code = "deny"
 # What a crate offers says what it is for (R8). Where the names say it all, `#[allow]` it and why:
 # a comment that repeats a name is one more thing to read.

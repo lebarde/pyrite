@@ -7245,3 +7245,9 @@ msgstr "Εκεί πηγαίνει και ό,τι αναζητάτε κατά τ�
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "κανένα μοντέλο δεν διαβάζει τις σημειώσεις (Ρυθμίσεις › Ενσωματώσεις)"
+
+msgid "Free the Memory After"
+msgstr "Αποδέσμευση μνήμης μετά από"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Λεπτά χωρίς εργασία πριν ένα μοντέλο που τρέχει στο Pyrite φύγει από τη μνήμη (0: όταν κλείνει το Pyrite). Επιστρέφει μόνο του όταν χρειάζεται"

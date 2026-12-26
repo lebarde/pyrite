@@ -2,6 +2,8 @@
 //! for them (`expected.json`; for the table, the mean written out with PyTorch): what is checked is the sums, not the
 //! sense. `real` checks whole models the same way.
 
+mod memory;
+
 use std::path::{Path, PathBuf};
 
 use crate::{Error, Files, Model, Role};

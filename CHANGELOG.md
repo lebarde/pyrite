@@ -4,6 +4,7 @@ What landed, most recent first. Commit messages hold the detail (`git log`).
 
 | Date | What landed |
 |---|---|
+| 2026-12-26 | The memory an embedding model took goes back to the system on Linux: 103 MB left after it rests, where it was 1,220, and 400 rather than 1,660 once 700 notes are read, as fast. How long it stays in memory without work is a setting (Settings › Embeddings › Free the Memory After: 2 minutes, 0 for never; `embeddings.setRest`) |
 | 2026-12-26 | `nix build` works again: the nixpkgs of `flake.lock` had a Rust built on LLVM 21, which refuses the AVX-512 code of the library that runs the embedding models; it is renewed (Rust 1.100, LLVM 23) |
 | 2026-12-25 | The graph and the map of subjects are worked out about twice as fast: a step of the graph's forces on 20,000 notes takes 3.7 ms (6.8 before) and its frame 11 ms (15), the map is drawn in 3.5 s (6.6) and `graph.data` answers in 1.2 s (2). The dots are sorted by place before their tree is built, and the lines are shared between the processor's cores. Maps kept are drawn again once |
 | 2026-12-25 | What the tests on Windows found: an embedding model whose `tokenizer.json` contradicts itself is an error, where it stopped the library that reads it, on every system; the assistant's errors no longer tell the model where the vault is on a Windows disk; and a note attached in an editor on Windows (`pyrite-cli acp`) is known as the vault's |

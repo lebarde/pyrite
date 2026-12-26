@@ -7236,3 +7236,9 @@ msgstr "Det, du søger efter betydning, sendes også dertil."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ingen model læser noterne (Indstillinger › Indlejringer)"
+
+msgid "Free the Memory After"
+msgstr "Frigiv hukommelsen efter"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minutter uden arbejde, før en model, der kører i Pyrite, forlader hukommelsen (0: når Pyrite lukkes). Den kommer selv tilbage, når der er brug for den"

@@ -7239,3 +7239,9 @@ msgstr "იქვე მიდის ისიც, რასაც აზრი�
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "არც ერთი მოდელი არ კითხულობს ჩანაწერებს (პარამეტრები › ემბედინგები)"
+
+msgid "Free the Memory After"
+msgstr "მეხსიერების გათავისუფლება"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "წუთები უსაქმოდ, რომლის შემდეგაც Pyrite-ში მომუშავე მოდელი მეხსიერებას ტოვებს (0: Pyrite-ის დახურვისას). საჭიროებისას თავად ბრუნდება"

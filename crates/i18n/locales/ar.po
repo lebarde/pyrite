@@ -7271,3 +7271,9 @@ msgstr "يذهب إليه أيضًا ما تبحث عنه بالمعنى."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "لا يوجد نموذج يقرأ الملاحظات (الإعدادات › التضمينات)"
+
+msgid "Free the Memory After"
+msgstr "تحرير الذاكرة بعد"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "الدقائق بلا عمل قبل أن يغادر النموذج الذي يعمل في Pyrite الذاكرة (0: عند إغلاق Pyrite). يعود من تلقاء نفسه عند الحاجة إليه"

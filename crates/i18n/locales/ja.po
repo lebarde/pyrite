@@ -7214,3 +7214,9 @@ msgstr "意味で検索した言葉もそこへ送られます。"
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ノートを読むモデルがありません（設定 › 埋め込み）"
+
+msgid "Free the Memory After"
+msgstr "メモリを解放するまでの時間"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Pyrite で動くモデルが、作業のないまま何分たつとメモリから外れるか（0：Pyrite を閉じるとき）。必要になると自動で戻ります"

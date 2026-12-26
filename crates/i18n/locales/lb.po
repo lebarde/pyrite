@@ -7244,3 +7244,9 @@ msgstr "Wat Dir nom Sënn sicht, geet och dohinner."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "kee Modell liest d’Notizen (Astellungen › Embeddings)"
+
+msgid "Free the Memory After"
+msgstr "Späicher fräiginn no"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minutten ouni Aarbecht, bis e Modell, dat a Pyrite leeft, de Späicher verléisst (0: wann Pyrite zougemaach gëtt). Et kënnt vum selwen zréck, wann et gebraucht gëtt"

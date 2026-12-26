@@ -7213,3 +7213,9 @@ msgstr "뜻으로 검색하는 말도 그곳으로 보내집니다."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "노트를 읽는 모델이 없습니다(설정 › 임베딩)"
+
+msgid "Free the Memory After"
+msgstr "메모리 비우기까지의 시간"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Pyrite에서 실행되는 모델이 작업 없이 몇 분이 지나면 메모리에서 나갈지 정합니다(0: Pyrite를 닫을 때). 필요하면 저절로 돌아옵니다"

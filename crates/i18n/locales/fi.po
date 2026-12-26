@@ -7245,3 +7245,9 @@ msgstr "Sinne menee myös se, mitä haet merkityksen mukaan."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "mikään malli ei lue muistiinpanoja (Asetukset › Upotukset)"
+
+msgid "Free the Memory After"
+msgstr "Vapauta muisti, kun on kulunut"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minuutit ilman työtä, ennen kuin Pyritessä toimiva malli poistuu muistista (0: kun Pyrite suljetaan). Se palaa itsestään, kun sitä tarvitaan"

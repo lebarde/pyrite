@@ -31,6 +31,7 @@ pub fn before(name: &str) -> Option<(&'static str, &'static str)> {
 #[cfg(not(target_arch = "wasm32"))]
 mod native {
     use std::path::Path;
+    use std::sync::Arc;
 
     use pyrite_embed::{Files, Model, Role};
 
@@ -76,6 +77,19 @@ mod native {
         Some(all.into_iter().collect::<Result<_, _>>().map_err(|e| e.to_string()))
     }
 
+    /// Drop a model, and give the system the memory it leaves; beside the window, which would wait some hundredths of a
+    /// second for it.
+    pub fn let_go(model: Arc<Engine>) {
+        let job = move || {
+            drop(model);
+            pyrite_embed::give_back();
+        };
+        // (No thread to be had: the job is dropped here, the model with it.)
+        if std::thread::Builder::new().name("rest".into()).spawn(job).is_err() {
+            pyrite_embed::give_back();
+        }
+    }
+
     /// The vector of a question.
     pub fn question(model: &Engine, text: &str) -> Result<Option<Vec<f32>>, String> {
         model.embed(text, Role::Question).map_err(|e| e.to_string())
@@ -108,6 +122,10 @@ mod native {
         match *model {}
     }
 
+    pub fn let_go(model: std::sync::Arc<Engine>) {
+        match *model {}
+    }
+
     pub fn question(model: &Engine, _: &str) -> Result<Option<Vec<f32>>, String> {
         match *model {}
     }
@@ -115,7 +133,7 @@ mod native {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub use native::could_run;
-pub use native::{Engine, notes, open, question};
+pub use native::{Engine, let_go, notes, open, question};
 
 /// Read a model and have it say something: what the person adds works, or they are told why it doesn't.
 pub fn try_out(folder: &Path) -> Result<(), String> {

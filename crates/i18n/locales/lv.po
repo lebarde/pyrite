@@ -7249,3 +7249,9 @@ msgstr "Turp nonāk arī tas, ko meklējat pēc nozīmes."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "neviens modelis nelasa piezīmes (Iestatījumi › Iegulumi)"
+
+msgid "Free the Memory After"
+msgstr "Atbrīvot atmiņu pēc"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minūtes bez darba, pirms modelis, kas darbojas Pyrite, atstāj atmiņu (0: aizverot Pyrite). Kad vajadzīgs, tas atgriežas pats"

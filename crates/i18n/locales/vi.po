@@ -7222,3 +7222,9 @@ msgstr "Những gì bạn tìm theo ý nghĩa cũng được gửi tới đó."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "không có mô hình nào đọc ghi chú (Cài đặt › Nhúng)"
+
+msgid "Free the Memory After"
+msgstr "Giải phóng bộ nhớ sau"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Số phút không làm việc trước khi mô hình chạy trong Pyrite rời bộ nhớ (0: khi đóng Pyrite). Mô hình tự trở lại khi cần"

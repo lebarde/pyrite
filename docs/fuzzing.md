@@ -13,7 +13,7 @@ nix shell nixpkgs#cargo-fuzz -c env RUSTC_BOOTSTRAP=1 cargo fuzz run --sanitizer
   -max_total_time=3600 -timeout=10 -rss_limit_mb=3000 -fork=2
 ```
 
-`--sanitizer none`: Pyrite has no `unsafe`, so AddressSanitizer would find little and slows the run; `RUSTC_BOOTSTRAP=1` lets the stable toolchain take cargo-fuzz's flags. A panic, a run over 10 s (a hang, a quadratic case) and a run over 3 GB are failures; libFuzzer writes the input to `fuzz/artifacts/<target>/`. Replay one with `target/…/release/<target> <file>`. `fuzz/corpus/`, `artifacts/` and `logs/` are not committed: seed a corpus from the docs and the demo vaults (notes, their formulas, diagrams and frontmatter).
+`--sanitizer none`: Pyrite has no `unsafe` in what is fuzzed, so AddressSanitizer would find little and slows the run; `RUSTC_BOOTSTRAP=1` lets the stable toolchain take cargo-fuzz's flags. A panic, a run over 10 s (a hang, a quadratic case) and a run over 3 GB are failures; libFuzzer writes the input to `fuzz/artifacts/<target>/`. Replay one with `target/…/release/<target> <file>`. `fuzz/corpus/`, `artifacts/` and `logs/` are not committed: seed a corpus from the docs and the demo vaults (notes, their formulas, diagrams and frontmatter).
 
 ## Targets
 

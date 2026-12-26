@@ -7242,3 +7242,9 @@ msgstr "Det du söker efter betydelse skickas också dit."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ingen modell läser anteckningarna (Inställningar › Inbäddningar)"
+
+msgid "Free the Memory After"
+msgstr "Frigör minnet efter"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minuter utan arbete innan en modell som körs i Pyrite lämnar minnet (0: när Pyrite stängs). Den kommer tillbaka av sig själv när den behövs"

@@ -7241,3 +7241,9 @@ msgstr "També hi va el que cerqueu pel sentit."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "cap model no llegeix les notes (Configuració › Incrustacions)"
+
+msgid "Free the Memory After"
+msgstr "Allibera la memòria després de"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minuts sense feina abans que un model que funciona a Pyrite deixi la memòria (0: quan es tanca Pyrite). Torna tot sol quan cal"

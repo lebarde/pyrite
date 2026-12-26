@@ -7239,3 +7239,9 @@ msgstr "Atje shkon edhe ajo që kërkoni sipas kuptimit."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "asnjë model nuk i lexon shënimet (Rregullime › Përfshirje)"
+
+msgid "Free the Memory After"
+msgstr "Liro kujtesën pas"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minuta pa punë para se një model që punon në Pyrite të largohet nga kujtesa (0: kur mbyllet Pyrite). Kthehet vetë kur nevojitet"

@@ -896,6 +896,7 @@ pub fn for_command(id: &str) -> &'static str {
         "embeddings.download" => "download",
         "embeddings.addFolder" => "folder-open",
         "embeddings.remove" => "minus-circle",
+        "embeddings.setRest" => "moon",
         "link.related" | "workspace.showRelated" => "related",
         "graph.close" => "x",
         "graph.zoomIn" => "zoom-in",

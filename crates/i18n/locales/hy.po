@@ -7242,3 +7242,9 @@ msgstr "Այնտեղ է գնում նաև այն, ինչ որոնում եք ը�
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "ոչ մի մոդել չի կարդում նշումները (Կարգավորումներ › Ներդրումներ)"
+
+msgid "Free the Memory After"
+msgstr "Ազատել հիշողությունը"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Առանց աշխատանքի րոպեներ, որից հետո Pyrite-ում աշխատող մոդելը լքում է հիշողությունը (0՝ երբ Pyrite-ը փակվում է)։ Այն ինքն է վերադառնում, երբ պետք է"

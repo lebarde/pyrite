@@ -7285,3 +7285,9 @@ msgstr "Mae’r hyn rydych yn chwilio amdano yn ôl ystyr yn mynd yno hefyd."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "nid oes model yn darllen y nodiadau (Gosodiadau › Mewnblaniadau)"
+
+msgid "Free the Memory After"
+msgstr "Rhyddhau’r cof ar ôl"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Munudau heb waith cyn i fodel sy’n rhedeg yn Pyrite adael y cof (0: pan fydd Pyrite yn cau). Daw’n ôl ohono’i hun pan fydd ei angen"

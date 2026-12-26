@@ -47,6 +47,13 @@ params! {
     }
 }
 
+params! {
+    pub struct Rest {
+        /// Minutes without work, 0 to 60; 0: it stays in memory until Pyrite closes.
+        minutes: u64,
+    }
+}
+
 pub(crate) fn specs() -> Vec<CommandSpec> {
     let place = "Settings › Embeddings";
     vec![
@@ -77,6 +84,11 @@ pub(crate) fn specs() -> Vec<CommandSpec> {
             .example(r#"{"model": "granite-embedding-97m-multilingual-r2"}"#)
             .when(embeddings::refused)
             .not_in_palette()
+            .keeps_document(),
+        CommandSpec::new("embeddings.setRest", "Free the Memory After", place, set_rest)
+            .note("a model that runs in Pyrite holds hundreds of megabytes: after this many minutes without work it leaves the memory, and comes back by itself when it is needed")
+            .example(r#"{"minutes": 2}"#)
+            .when(embeddings::refused)
             .keeps_document(),
     ]
 }
@@ -158,6 +170,11 @@ fn remove(s: &mut Session, v: Named) -> CmdResult {
     Ok(described(s))
 }
 
+fn set_rest(s: &mut Session, v: Rest) -> CmdResult {
+    s.embeddings.set_rest_minutes(v.minutes)?;
+    Ok(json!({"minutes": s.embeddings.rest_minutes()}))
+}
+
 /// The models' section of the settings (`kind: "embeddings"`).
 pub(super) fn section(s: &Session) -> Value {
     let mut row = json!({
@@ -168,5 +185,10 @@ pub(super) fn section(s: &Session) -> Value {
     if let (Some(o), Value::Object(more)) = (row.as_object_mut(), described(s)) {
         o.extend(more);
     }
-    json!({"id": MODELS, "label": "Embeddings", "settings": [row]})
+    let rest = json!({
+        "id": "embeddingsRest", "label": "Free the Memory After", "kind": "number", "value": s.embeddings.rest_minutes(),
+        "doc": "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed",
+        "min": 0, "max": embeddings::MAX_REST_MINUTES, "unit": "min", "command": "embeddings.setRest", "param": "minutes",
+    });
+    json!({"id": MODELS, "label": "Embeddings", "settings": [row, rest]})
 }

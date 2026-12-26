@@ -7242,3 +7242,9 @@ msgstr "Там отива и това, което търсите по смисъ
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "никой модел не чете бележките (Настройки › Вграждания)"
+
+msgid "Free the Memory After"
+msgstr "Освобождаване на паметта след"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Минути без работа, преди моделът, който работи в Pyrite, да напусне паметта (0: при затваряне на Pyrite). Връща се сам, когато потрябва"

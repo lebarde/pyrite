@@ -7264,3 +7264,9 @@ msgstr "Dak li tfittex skont it-tifsira jmur hemm ukoll."
 
 msgid "no model reads the notes (Settings › Embeddings)"
 msgstr "l-ebda mudell ma jaqra n-noti (Settings › Embeddings)"
+
+msgid "Free the Memory After"
+msgstr "Eħles il-memorja wara"
+
+msgid "Minutes without work before a model that runs in Pyrite leaves the memory (0: when Pyrite closes). It comes back by itself when it is needed"
+msgstr "Minuti mingħajr xogħol qabel ma mudell li jaħdem f’Pyrite jitlaq mill-memorja (0: meta jingħalaq Pyrite). Jerġa’ lura waħdu meta jkun meħtieġ"

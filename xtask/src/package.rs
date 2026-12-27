@@ -336,15 +336,22 @@ fn programs(job: &Job, build: bool, target_dir: &Path) -> Result<PathBuf, String
     Ok(dir)
 }
 
+/// Builds both programs, one after the other: optimizing one whole, as the Release workflow asks, takes some
+/// GB, and both at once are too much for GitHub's Mac and for its FreeBSD machine. (Both packages are named each time: with
+/// one alone, Cargo would choose the libraries' features anew, and build them again.)
 fn cargo_build(triple: &str, sound: bool) -> Result<(), String> {
-    let mut c = cargo();
-    c.args(["build", "--release", "--locked", "-p", "pyrite", "-p", "pyrite-cli", "--target", triple]);
-    if !sound {
-        c.arg("--no-default-features");
+    for program in ["pyrite", "pyrite-cli"] {
+        let mut c = cargo();
+        c.args(["build", "--release", "--locked", "-p", "pyrite", "-p", "pyrite-cli", "--bin", program]);
+        c.args(["--target", triple]);
+        if !sound {
+            c.arg("--no-default-features");
+        }
+        // The symbols out of the programs: a third smaller, as distributions ship them.
+        c.env("CARGO_PROFILE_RELEASE_STRIP", "symbols");
+        run(c, &format!("cargo build --release --locked --bin {program} --target {triple}"))?;
     }
-    // The symbols out of the programs: a third smaller, as distributions ship them.
-    c.env("CARGO_PROFILE_RELEASE_STRIP", "symbols");
-    run(c, &format!("cargo build --release --locked -p pyrite -p pyrite-cli --target {triple}"))
+    Ok(())
 }
 
 /// A Linux program linked against Nix's C library runs on NixOS only: it names a loader under

@@ -1,6 +1,6 @@
 # Packaging and releases
 
-> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-16 · **Change:** the iPhone and iPad app's unsigned `-ios.ipa`, for sideloading with a free Apple ID (a pushed tag publishes the release, with its changes and contributors) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-11-10 · **Last updated:** 2026-12-27 · **Change:** what is published is optimized as one piece, `nix build` and a build of one's own are not · **Target:** Obsidian 1.8.10
 
 How Pyrite becomes files people install (#10, the owner's list of
 2026-11-04). One command makes every
@@ -91,6 +91,22 @@ docker run --rm -v "$PWD":/src:ro -v /tmp/pyrite-dist:/out ubuntu:22.04 bash -c 
   git config --global --add safe.directory /src && cd /src &&
   CARGO_TARGET_DIR=/tmp/build cargo xtask package --formats tar,deb,rpm --out /out'
 ```
+
+### How far it is optimized
+
+| Build | Settings | `pyrite`, without symbols |
+|---|---|---|
+| the Release workflow | `lto = "fat"`, one unit of code (set at the top of [release.yml](../.github/workflows/release.yml)) | 63 MB |
+| `cargo build --release`, `cargo xtask package`, `nix build` | `Cargo.toml`'s `[profile.release]`: `lto = "thin"`, 16 units | 73 MB |
+
+Both are as fast in `cargo xtask bench`. The first takes much longer to build (on a Ryzen 9 9900X, 8 minutes for
+Pyrite's own crates and the two programs, where `nix build` takes a little over one), so it is kept for what is
+published. Its last step takes 3.8 GB of memory: `cargo xtask package` builds the two programs one after the other,
+as both at once take 6, too near what GitHub's Mac (7) and its FreeBSD machine (6) have. To have it on one's own machine:
+`CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_CODEGEN_UNITS=1` before `cargo build --release` or `cargo xtask
+package`. `nix build` doesn't see the variables of the shell.
+
+### NixOS
 
 NixOS itself has `nix build` ([flake.nix](../flake.nix)). Its compiler comes from the nixpkgs
 locked in `flake.lock`, which `nix flake update nixpkgs` renews. A Rust that a distribution built on

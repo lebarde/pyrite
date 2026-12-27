@@ -18,6 +18,10 @@ permissions:
 env:
   CARGO_TERM_COLOR: always
   CARGO_INCREMENTAL: 0
+  # What is published is optimized as one piece: 63 MB rather than 73, as fast, but much longer to build. So
+  # not in Cargo.toml: `cargo build --release` and `nix build` keep its lighter settings.
+  CARGO_PROFILE_RELEASE_LTO: fat
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: 1
 
 jobs:
   version:
@@ -89,6 +93,8 @@ jobs:
         with:
           release: "14.3"
           usesh: true
+          # The machine inside sees only the variables named here.
+          envs: CARGO_PROFILE_RELEASE_LTO CARGO_PROFILE_RELEASE_CODEGEN_UNITS
           prepare: pkg install -y curl git alsa-lib pkgconf
           run: |
             curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal

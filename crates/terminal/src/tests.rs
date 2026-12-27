@@ -172,6 +172,18 @@ mod pty {
         assert_eq!(green.look.fg, Palette::default().ansi[2]);
     }
 
+    /// The window holds the screen while the program writes its last words and ends.
+    #[test]
+    fn what_a_program_wrote_last_is_shown_even_when_the_window_was_reading() {
+        let t = run("/bin/sh", &["-c", "sleep 0.2; printf 'last words'"]);
+        {
+            let _reading = t.term.lock();
+            std::thread::sleep(Duration::from_millis(600));
+        }
+        wait(&t, |t| !t.alive());
+        assert_eq!(t.screen().text()[0], "last words");
+    }
+
     #[test]
     fn what_is_typed_reaches_the_program() {
         let t = run("/bin/sh", &["-c", "read line; printf 'got:%s' \"$line\""]);

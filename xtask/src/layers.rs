@@ -349,6 +349,7 @@ pub const UNSAFE_ALLOWED: &[(&str, usize)] = &[
     ("apps/pyrite-ios/src/keyboard.rs", 1),
     ("apps/pyrite-ios/src/share.rs", 1),
     ("crates/embed/src/memory.rs", 1),
+    ("crates/terminal/src/last_words.rs", 1),
 ];
 
 /// How many attributes of `source` allow `unsafe_code` (`allow` or `expect`, on an item or a

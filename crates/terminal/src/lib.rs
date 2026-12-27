@@ -14,6 +14,8 @@
 
 pub mod glyphs;
 pub mod input;
+#[cfg(unix)]
+mod last_words;
 mod palette;
 mod screen;
 pub mod shell;
@@ -258,11 +260,9 @@ impl EventListener for Listener {
                 shared.send(answer(size.window()).into_bytes());
             }
             Event::PtyWrite(text) => shared.send(text.into_bytes()),
-            Event::ChildExit(status) => {
-                *lock(&shared.exit_code) = status.code();
-                shared.alive.store(false, Ordering::Release);
-                shared.wake();
-            }
+            // Told before the program's last words are read: the terminal ends with `Exit`, once they are on the
+            // screen.
+            Event::ChildExit(status) => *lock(&shared.exit_code) = status.code(),
             Event::Exit => {
                 shared.alive.store(false, Ordering::Release);
                 shared.wake();
@@ -313,6 +313,8 @@ impl Terminal {
         let (pty, program) = open_pty(options, size).map_err(|e| e.to_string())?;
         #[cfg(unix)]
         let leader = Leader { master: pty.file().try_clone().map_err(|e| e.to_string())?, shell: pty.child().id() };
+        #[cfg(unix)]
+        let pty = last_words::LastWords(pty);
         let event_loop =
             EventLoop::new(Arc::clone(&terminal.term), listener, pty, true, false).map_err(|e| e.to_string())?;
         let sender = event_loop.channel();

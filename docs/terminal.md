@@ -1,6 +1,6 @@
 # Terminal
 
-> **Last reviewed:** 2026-12-14 · **Last updated:** 2026-12-14 · **Change:** minor (box-drawing, block and braille characters drawn on the cells; the weekend's work reviewed) · **Target:** Obsidian 1.8.10
+> **Last reviewed:** 2026-12-14 · **Last updated:** 2026-12-27 · **Change:** what a program writes just before it ends is always shown (`last_words.rs`) · **Target:** Obsidian 1.8.10
 
 A terminal in a tab, as the owner decided on 2026-12-12. Obsidian has none of its own (its
 community plugins add one); Pyrite's runs the system's shell in a tab like a note's.
@@ -39,6 +39,12 @@ each row as runs of cells of one look.
 show. A hidden tab asks for no frame: what its program wrote is kept as one frame owed, paid when
 the tab is drawn again, which shows the whole screen then. A background `cargo build` or a
 `tail -f` in a tab nobody sees leaves the window asleep.
+
+**The last words.** On Linux, reading a pseudo-terminal whose program ended fails (`EIO`). `alacritty_terminal` 0.26 then
+drops what it had read and not shown yet, when the window was reading the screen at that instant: 40 runs of 14,000
+under load lost the end of their output. `last_words.rs` stands between the two and says « nothing to read for now »
+instead; the end of the program is told by the system otherwise. It passes on one function that alacritty's trait
+declares `unsafe` (the owner's decision of 2026-12-27).
 
 Box-drawing, block and braille characters (U+2500 to U+259F, U+2800 to U+28FF), the triangles of U+25B2 to U+25C5 and Powerline's separators are drawn as shapes measured on the cell (`pyrite_terminal::glyphs`), not taken from the font: frames meet from line to line, blocks leave no seam, and they show even where the font lacks them. Other characters outside ASCII each have a run of their own, at their column, so that a symbol from a fallback font, often of another width, can't push the rest of its line off its cells (added 2026-12-14).
 

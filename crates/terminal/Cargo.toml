@@ -19,6 +19,9 @@ alacritty_terminal = { version = "0.26", default-features = false }
 # at the same version, that alacritty_terminal opens the PTY with (MIT/Apache-2.0).
 [target.'cfg(all(unix, not(target_arch = "wasm32")))'.dependencies]
 rustix = { version = "1", default-features = false, features = ["std", "termios", "process"] }
+# Only to name the types of the trait that `last_words.rs` implements: the version alacritty_terminal uses
+# (MIT/Apache-2.0).
+polling = "3"
 
 [lints]
 workspace = true
